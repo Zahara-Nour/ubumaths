@@ -1,0 +1,377 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Juger une égalité avec des exponentielles",
+	"description": "Une seule égalité, vraie ou fausse.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, l'égalité $\\left(\\mathrm{e}^{ x }\\right)^{ {{k}} }=\\mathrm{e}^{ {{k}}x }$ est :\n\n```choix\nmelanger: non\n- vraie\n- fausse\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Égalité vraie",
+							"message": "Pour une puissance d'exponentielle, les exposants se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une puissance, les exposants se multiplient : $\\left(\\mathrm{e}^{ x }\\right)^{ {{k}} }=\\mathrm{e}^{ {{k}}x }$.",
+					"L'égalité est vraie."
+				]
+			},
+			"hint": "Que deviennent les exposants dans une puissance d'exponentielle ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, l'égalité $\\mathrm{e}^{ x }+\\mathrm{e}^{ {{k}}x }=\\mathrm{e}^{ {{eval:k+1}}x }$ est :\n\n```choix\nmelanger: non\n- vraie\n- fausse\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Égalité fausse",
+							"message": "Les exposants s'ajoutent dans un produit, pas dans une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=0$, le membre de gauche vaut $1+1=2$ et celui de droite vaut $1$.",
+					"L'égalité est fausse."
+				]
+			},
+			"hint": "Essaie avec $x=0$."
+		},
+		{
+			"statement": "Pour tout réel $x$, l'égalité $\\mathrm{e}^{ x }\\times \\mathrm{e}^{ x }=\\mathrm{e}^{ x^2 }$ est :\n\n```choix\nmelanger: non\n- vraie\n- fausse\n```",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Égalité fausse",
+							"message": "Dans un produit, les exposants s'ajoutent : $x+x=2x$, pas $x^2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ x }\\times \\mathrm{e}^{ x }=\\mathrm{e}^{ x+x }=\\mathrm{e}^{ 2x }$.",
+					"L'égalité est fausse."
+				]
+			},
+			"hint": "Que deviennent les exposants dans un produit d'exponentielles ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, l'égalité $\\dfrac{ 1 }{ \\mathrm{e}^{ {{k}}x } }=\\mathrm{e}^{ -{{k}}x }$ est :\n\n```choix\nmelanger: non\n- vraie\n- fausse\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Égalité vraie",
+							"message": "L'inverse d'une exponentielle a l'exposant opposé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'inverse de $\\mathrm{e}^{A}$ est $\\mathrm{e}^{-A}$.", "L'égalité est vraie."]
+			},
+			"hint": "Calcule $\\mathrm{e}^{ {{k}}x }\\times \\mathrm{e}^{ -{{k}}x }$."
+		},
+		{
+			"statement": "Pour tout réel $x$, l'égalité $\\mathrm{e}^{ -{{k}}x }=-\\mathrm{e}^{ {{k}}x }$ est :\n\n```choix\nmelanger: non\n- vraie\n- fausse\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Égalité fausse",
+							"message": "Une exponentielle est toujours positive : le membre de droite est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ -{{k}}x }>0$ et $-\\mathrm{e}^{ {{k}}x }<0$.",
+					"L'égalité est fausse."
+				]
+			},
+			"hint": "Quel est le signe de chaque membre ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, l'égalité $\\mathrm{e}^{ x+{{a}} }=\\mathrm{e}^{ x }+\\mathrm{e}^{ {{a}} }$ est :\n\n```choix\nmelanger: non\n- vraie\n- fausse\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Égalité fausse",
+							"message": "L'exponentielle d'une somme est un produit, pas une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ x+{{a}} }=\\mathrm{e}^{ x }\\times \\mathrm{e}^{ {{a}} }$.",
+					"L'égalité est fausse."
+				]
+			},
+			"hint": "L'exponentielle d'une somme est-elle une somme ou un produit ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, l'égalité $\\mathrm{e}^{ {{k}}x }+\\mathrm{e}^{ {{k}}x }=2\\mathrm{e}^{ {{k}}x }$ est :\n\n```choix\nmelanger: non\n- vraie\n- fausse\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Égalité vraie",
+							"message": "On ajoute deux fois le même nombre, donc on le multiplie par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$A+A=2A$, avec $A=\\mathrm{e}^{ {{k}}x }$.", "L'égalité est vraie."]
+			},
+			"hint": "Pose $A=\\mathrm{e}^{ {{k}}x }$ : à quoi est égal $A+A$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité vraie",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance d'exponentielle, les exposants se multiplient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité fausse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants s'ajoutent dans un produit, pas dans une somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité fausse",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit, les exposants s'ajoutent : $x + x = 2 x$, pas $x^2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité vraie",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse d'une exponentielle a l'exposant opposé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité fausse",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours positive : le membre de droite est négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité fausse",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle d'une somme est un produit, pas une somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égalité vraie",
+			"variationIndex": 6,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute deux fois le même nombre, donc on le multiplie par $2$."
+			}
+		}
+	]
+}

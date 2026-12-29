@@ -1,0 +1,21 @@
+{
+	"Le second exposant contient $-2x$ : garde son signe moins.": "Le second exposant contient $-2 x$ : garde son signe moins.",
+	"On ajoute $-x$ et $3x$ : l'exposant diminue.": "On ajoute $-x$ et $3 x$ : l'exposant diminue.",
+	"$(A+B)^2$ contient aussi le double produit $2AB$.": "$\\left( A + B \\right)^2$ contient aussi le double produit $2 AB$.",
+	"Le dernier terme est le carré de $3$ : $3^2=9$.": "Le dernier terme est le carré de $3$ : $3^2 = 9$.",
+	"$(A-B)^2$ contient aussi le double produit $-2AB$.": "$\\left( A - B \\right)^2$ contient aussi le double produit $-2 AB$.",
+	"Le dernier terme est le carré de $5$ : $5^2=25$.": "Le dernier terme est le carré de $5$ : $5^2 = 25$.",
+	"Le dernier terme est le carré de $4$ : $4^2=16$.": "Le dernier terme est le carré de $4$ : $4^2 = 16$.",
+	"Le premier terme laisse $3x$ dans la parenthèse.": "Le premier terme laisse $3 x$ dans la parenthèse.",
+	"Il y a une somme dans la parenthèse : $x-3$.": "Il y a une somme dans la parenthèse : $x - 3$.",
+	"$2x$ et $5$ ne s'ajoutent pas : la parenthèse contient $2x+5$.": "$2 x$ et $5$ ne s'ajoutent pas : la parenthèse contient $2 x + 5$.",
+	"Il y a une différence dans la parenthèse : $4-x$.": "Il y a une différence dans la parenthèse : $4 - x$.",
+	"$A^2-B^2=(A-B)(A+B)$ : les deux facteurs n'ont pas le même signe.": "$A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ : les deux facteurs n'ont pas le même signe.",
+	"$9=3^2$ : c'est $3$ qui va dans les parenthèses.": "$9 = 3^2$ : c'est $3$ qui va dans les parenthèses.",
+	"$25=5^2$ : c'est $5$ qui va dans les parenthèses.": "$25 = 5^2$ : c'est $5$ qui va dans les parenthèses.",
+	"$16=4^2$ : c'est $4$ qui va dans les parenthèses.": "$16 = 4^2$ : c'est $4$ qui va dans les parenthèses.",
+	"Dans un produit, les exposants s'ajoutent : $x+x=2x$, pas $x^2$.": "Dans un produit, les exposants s'ajoutent : $x + x = 2 x$, pas $x^2$.",
+	"$\\mathrm{e}^{ 2x }$ a pour exposant $2x$, pas $x^2$.": "$\\mathrm{e}^{ 2x }$ a pour exposant $2 x$, pas $x^2$.",
+	"L'exposant de $\\left(\\mathrm{e}^{ x }\\right)^{ 3 }$ est $3x$ : c'est un produit, pas une puissance de $x$.": "L'exposant de $\\left(\\mathrm{e}^{ x }\\right)^{ 3 }$ est $3 x$ : c'est un produit, pas une puissance de $x$.",
+	"Diviser par $\\mathrm{e}^{ -2x }$ ajoute $2x$ à l'exposant.": "Diviser par $\\mathrm{e}^{ -2x }$ ajoute $2 x$ à l'exposant."
+}

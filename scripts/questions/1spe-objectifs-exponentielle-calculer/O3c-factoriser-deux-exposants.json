@@ -1,0 +1,254 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Factoriser avec des exponentielles : cas 2",
+	"description": "Deux exponentielles d'exposants différents.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{p}}x }{{a;+}}\\mathrm{e}^{ x }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..7"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["p+a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ x }(\\mathrm{e}^{ {{eval:p-1}}x }{{a;+}})",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ x }(\\mathrm{e}^{ {{p}}x }{{a;+}})",
+							"label": "Exposants",
+							"message": "$\\mathrm{e}^{ {{p}}x }=\\mathrm{e}^{ x }\\times \\mathrm{e}^{ {{eval:p-1}}x }$ : les exposants s'ajoutent."
+						},
+						{
+							"answer": "\\mathrm{e}^{ x }(\\mathrm{e}^{ {{eval:p-1}}x }{{eval:-a;+}})",
+							"label": "Signe",
+							"message": "Garde le signe de ${{a}}$ dans la parenthèse."
+						},
+						{
+							"answer": "\\mathrm{e}^{ x }({{p}}{{a;+}})",
+							"label": "Exponentielle perdue",
+							"message": "$\\mathrm{e}^{ {{p}}x }$ n'est pas ${{p}}\\mathrm{e}^{ x }$."
+						}
+					],
+					"requiredForm": "product"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{p}}x }=\\mathrm{e}^{ x }\\times \\mathrm{e}^{ {{eval:p-1}}x }$ : $\\mathrm{e}^{ x }$ est un facteur commun.",
+					"On obtient $\\mathrm{e}^{ x }\\left(\\mathrm{e}^{ {{eval:p-1}}x }{{a;+}}\\right)$."
+				]
+			},
+			"hint": "Écris l'exponentielle qui a le plus grand exposant comme un produit de deux exponentielles."
+		},
+		{
+			"statement": "$${{a}}\\mathrm{e}^{ {{p}}x }{{b;+}}\\mathrm{e}^{ {{q}}x }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "4..8"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["p-q > 1", "abs(a+b) > 1", "gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{q}}x }({{a}}\\mathrm{e}^{ {{eval:p-q}}x }{{b;+}})",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{q}}x }({{a}}\\mathrm{e}^{ {{p}}x }{{b;+}})",
+							"label": "Exposants",
+							"message": "$\\mathrm{e}^{ {{p}}x }=\\mathrm{e}^{ {{q}}x }\\times \\mathrm{e}^{ {{eval:p-q}}x }$ : les exposants s'ajoutent."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{q}}x }({{a}}\\mathrm{e}^{ {{eval:p-q}}x }{{eval:-b;+}})",
+							"label": "Signe",
+							"message": "Garde le signe de ${{b}}$ dans la parenthèse."
+						},
+						{
+							"answer": "{{eval:a+b}}\\mathrm{e}^{ {{eval:p+q}}x }",
+							"label": "Termes ajoutés",
+							"message": "Une somme d'exponentielles ne se réduit pas : cherche un facteur commun."
+						}
+					],
+					"requiredForm": "product"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{p}}x }=\\mathrm{e}^{ {{q}}x }\\times \\mathrm{e}^{ {{eval:p-q}}x }$ : $\\mathrm{e}^{ {{q}}x }$ est un facteur commun.",
+					"On obtient $\\mathrm{e}^{ {{q}}x }\\left({{a}}\\mathrm{e}^{ {{eval:p-q}}x }{{b;+}}\\right)$."
+				]
+			},
+			"hint": "Écris l'exponentielle qui a le plus grand exposant comme un produit de deux exponentielles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ x }(\\mathrm{e}^{ 2x }-2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ x }(\\mathrm{e}^{ 3x }-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 3x }=\\mathrm{e}^{ x }\\times \\mathrm{e}^{ 2x }$ : les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ x }(\\mathrm{e}^{ 2x }+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe de $-2$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "Exponentielle perdue",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ x }(3-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 3x }$ n'est pas $3\\mathrm{e}^{ x }$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 3x }-2\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }(3\\mathrm{e}^{ 3x }-5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }(3\\mathrm{e}^{ 5x }-5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 5x }=\\mathrm{e}^{ 2x }\\times \\mathrm{e}^{ 3x }$ : les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }(3\\mathrm{e}^{ 3x }+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe de $-5$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "Termes ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["-2\\mathrm{e}^{ 7x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme d'exponentielles ne se réduit pas : cherche un facteur commun."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["3\\mathrm{e}^{ 5x }-5\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	],
+	"exerciseInstruction": "Factorise."
+}

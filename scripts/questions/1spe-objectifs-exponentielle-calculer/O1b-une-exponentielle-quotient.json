@@ -1,0 +1,325 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Écrire une seule exponentielle : cas 2",
+	"description": "Quotient, avec un exposant ax + b au dénominateur.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{ {{a}}x{{c;+}} } }{ \\mathrm{e}^{ {{b}}x{{d;+}} } }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c != d", "c+d != 0", "abs(a-b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b}}x{{eval:c-d;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b}}x{{eval:c+d;+}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout l'exposant du dénominateur : le signe de ${{d}}$ change aussi."
+						},
+						{
+							"answer": "{{eval:a+b}}x{{eval:c+d;+}}",
+							"label": "Exposants ajoutés",
+							"message": "Dans un quotient d'exponentielles, les exposants se soustraient."
+						},
+						{
+							"answer": "{{eval:b-a}}x{{eval:d-c;+}}",
+							"label": "Soustraction inversée",
+							"message": "On soustrait l'exposant du dénominateur à celui du numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{a}}x{{c;+}}-\\left({{b}}x{{d;+}}\\right)$.",
+					"L'exposant est ${{eval:a-b}}x{{eval:c-d;+}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{ {{a}}x } }{ \\mathrm{e}^{ {{b}}x{{d;+}} } }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(a-b) > 1", "abs(a+b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b}}x{{eval:-d;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b}}x{{eval:d;+}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout l'exposant du dénominateur : le signe de ${{d}}$ change aussi."
+						},
+						{
+							"answer": "{{eval:a+b}}x{{eval:d;+}}",
+							"label": "Exposants ajoutés",
+							"message": "Dans un quotient d'exponentielles, les exposants se soustraient."
+						},
+						{
+							"answer": "{{eval:b-a}}x{{eval:d;+}}",
+							"label": "Soustraction inversée",
+							"message": "On soustrait l'exposant du dénominateur à celui du numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{a}}x-\\left({{b}}x{{d;+}}\\right)$.",
+					"L'exposant est ${{eval:a-b}}x{{eval:-d;+}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e} }{ \\mathrm{e}^{ {{b}}x{{d;+}} } }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["d != -1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b}}x{{eval:1-d;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b}}x{{eval:1+d;+}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout l'exposant du dénominateur : le signe de ${{d}}$ change aussi."
+						},
+						{
+							"answer": "{{eval:b}}x{{eval:d+1;+}}",
+							"label": "Exposants ajoutés",
+							"message": "Dans un quotient d'exponentielles, les exposants se soustraient."
+						},
+						{
+							"answer": "{{eval:-b}}x{{eval:-d;+}}",
+							"label": "e oublié",
+							"message": "$\\mathrm{e}=\\mathrm{e}^{1}$ : l'exposant du numérateur est $1$, pas $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}=\\mathrm{e}^{1}$, et on soustrait les exposants : $1-\\left({{b}}x{{d;+}}\\right)$.",
+					"L'exposant est ${{eval:-b}}x{{eval:1-d;+}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["3x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["3x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout l'exposant du dénominateur : le signe de $-3$ change aussi."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["7x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient d'exponentielles, les exposants se soustraient."
+			}
+		},
+		{
+			"description": "Soustraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["-3x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait l'exposant du dénominateur à celui du numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"d": "4"
+			},
+			"answers": ["4x-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"d": "4"
+			},
+			"answers": ["4x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout l'exposant du dénominateur : le signe de $4$ change aussi."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"d": "4"
+			},
+			"answers": ["10x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient d'exponentielles, les exposants se soustraient."
+			}
+		},
+		{
+			"description": "Soustraction inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"d": "4"
+			},
+			"answers": ["-4x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait l'exposant du dénominateur à celui du numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "5"
+			},
+			"answers": ["-2x-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "5"
+			},
+			"answers": ["-2x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout l'exposant du dénominateur : le signe de $5$ change aussi."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "5"
+			},
+			"answers": ["2x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient d'exponentielles, les exposants se soustraient."
+			}
+		},
+		{
+			"description": "e oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "5"
+			},
+			"answers": ["-2x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}=\\mathrm{e}^{1}$ : l'exposant du numérateur est $1$, pas $0$."
+			}
+		}
+	]
+}
