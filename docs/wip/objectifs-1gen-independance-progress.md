@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 14 objectifs proposée le 2026-12-29, **pas encore validée**.
-- **Prochaine action** : après l'accord de David sur la liste, étape 2, les paquets du groupe « Probabilités
-  conditionnelles ».
-- **En attente de David** : valider ou corriger la liste ci-dessous.
+- **État** : étape 1 validée (14 objectifs). Étape 2 : paquets du groupe « Probabilités conditionnelles » proposés, **pas
+  encore validés**.
+- **Prochaine action** : après l'accord de David, les paquets du groupe « Arbres pondérés ».
+- **En attente de David** : valider ou corriger les paquets des objectifs 1 à 4.
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance`.
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 - Le chapitre de 1re spé « Quantifier le hasard » (`c7546180`) a déjà des objectifs sur les mêmes notions (ses n° 1 à
   17), avec leurs modèles publiés.
 
-## Les objectifs (PROPOSITION du 2026-12-29, à valider)
+## Les 14 objectifs (validés par David le 2026-12-29)
 
 **Probabilités conditionnelles**
 
@@ -59,3 +59,25 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 - Le n° 11 n'est pas nommé par le programme ; il le suppose (« épreuves identiques et indépendantes »).
 - Objectifs de la 1re spé non repris : partition de l'univers ; probabilité manquante dans un arbre ; deux épreuves
   différentes (arbre, tableau, calcul). Aucun des 9 points ne les demande.
+
+## Les deux paquets de chaque objectif (étape 2)
+
+(ids courts)
+
+**Probabilités conditionnelles : PROPOSITION du 2026-12-29, à valider.** Les mêmes paquets que les n° 1 à 4 de la 1re spé, rien à
+créer. Les modèles marqués * ont les niveaux `2` et `1_SPE`, sans `1_GEN` ; pris tels quels, sans modifier le modèle.
+
+1. Quelle probabilité décrit une phrase ou un pourcentage
+   - M'entraîner : `23b6bb77`, `406224a9`, `31096bae`.
+   - Me tester : B sachant A, `f6af5e47`* ; A sachant B, `a694b7f7`* ; A et B, `d641fc64`*.
+2. Probabilité conditionnelle dans un tableau croisé
+   - M'entraîner : `2745226e`, `4016b05c`, `77d6fedc`, `94b22887`.
+   - Me tester : sachant la colonne, `f3e68e4b` ; sachant la ligne, `9afaf63d`* ; tableau sans totaux, `95da97a4`*.
+3. P(A et B) quand je connais B sachant A
+   - M'entraîner : `8513366b`, `15216ac9`*.
+   - Me tester : choisir le bon produit, `c199622b`* ; énoncé en pourcentages, `e4e08488`*.
+4. B sachant A quand je connais P(A et B)
+   - M'entraîner : `462d5ee0`, `e0517333`*.
+   - Me tester : choisir le bon quotient, `77dbd7ee`* ; énoncé en pourcentages, `cd9bec57`*.
+
+Dans aucun paquet : `289a085b` (mélange les n° 3 et 4) et `cf548ea1` (P(A) et P(A et B) dans un tableau, programme de 2de).
