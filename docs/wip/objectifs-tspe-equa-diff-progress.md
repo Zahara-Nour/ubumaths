@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : relevé fait, liste de 27 objectifs en cinq groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : étape 2, paquets du troisième groupe, une fois le deuxième validé.
-- **En attente de David** : validation des paquets du groupe « Trouver une primitive d'une fonction composée ».
+- **Prochaine action** : étape 2, paquets du quatrième groupe, une fois le troisième validé.
+- **En attente de David** : validation des paquets du groupe « Résoudre une équation différentielle ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
@@ -130,7 +130,7 @@ Tous les modèles repris ont le niveau Tle spé. `4329e837`, `3dbc5a7b`, `fe25be
 servent aussi à des séries de Tle complémentaires : repris tels quels. Pour 4 à 6, toute primitive juste est acceptée, quelle
 que soit la constante (`answerKind: primitive`). `d0930e8c` contient aussi eˣ (v1, v5).
 
-**Trouver une primitive d'une fonction composée : proposé le 2026-12-29, à valider.** 10 modèles à créer, 26 en tout.
+**Trouver une primitive d'une fonction composée : validé par David le 2026-12-29.** 10 modèles à créer, 26 en tout.
 
 8. Choisir la forme à reconnaître
    - M'entraîner : `118082b2`.
@@ -154,3 +154,30 @@ Pour 9 à 12, toute primitive juste est acceptée. Écarté : `9a165e2a`, dont l
 juste en Tle complémentaires, faux en Tle spé (c'est u′u²). `e332140f` mêle les formes de 9 et de 12 (sa v2 est x cos(x²)) : il
 sert à l'entraînement des deux. Partagés avec la Tle complémentaires, repris tels quels : `5439aae4`, `0cbbbe91`, `11eac96b`,
 `194a7c10`, `f01270c2`, `2d480f3d`.
+
+**Résoudre une équation différentielle : proposé le 2026-12-29, à valider.** 13 modèles à créer, 39 en tout.
+
+13. Vérifier si une fonction est solution
+    - M'entraîner : `efb12f4b`, `233f68c0`.
+    - Me tester, à créer, quatre fonctions proposées dont une seule convient : équation y′ = ay + b ; équation dont le second
+      membre contient x, comme y′ = y + eˣ, avec des produits à dériver, comme (x + 2)eˣ.
+14. Résoudre y′ = f
+    - M'entraîner : `b822359e` ; et le modèle neuf « y′ à isoler ».
+    - Me tester, à créer, toutes les solutions, avec la constante C : y′ = f (l'erreur : oublier C) ; y′ à isoler d'abord, comme
+      2y′ − 6x = 4.
+15. Résoudre y′ = ay
+    - M'entraîner : `25638771`, `968f4295`.
+    - Me tester, à créer : toutes les solutions de y′ = ay ; y′ à isoler, comme 2y′ + 3y = 0 ; la solution telle que f(0) = k.
+16. Solution constante de y′ = ay + b
+    - M'entraîner : `32bb4b83`.
+    - Me tester, à créer : y′ = ay + b (tiré de v0) ; y′ à isoler (tiré de v1, v2).
+17. Résoudre y′ = ay + b
+    - M'entraîner : `c79a1c43`, `2a1413ff`.
+    - Me tester, à créer, toutes les solutions : y′ = ay + b (tiré de v3, v4 de `2a1413ff`) ; y′ à isoler, comme y′ + 3y = 6.
+18. Solution de y′ = ay + b avec une condition initiale
+    - M'entraîner : `91ec014d`, `2a1413ff`.
+    - Me tester, à créer : condition en 0 (l'erreur : C = f(0)) ; condition ailleurs qu'en 0, comme f(1) = 5.
+
+Niveaux : `233f68c0`, `25638771` et `91ec014d` n'ont que le niveau Tle complémentaires (déjà dans des séries du chapitre).
+`efb12f4b`, `968f4295`, `32bb4b83`, `c79a1c43` et `2a1413ff` ont les deux niveaux. Tous repris tels quels. La condition initiale
+pour y′ = ay est dans l'objectif 15, car le titre de 18 ne parle que de y′ = ay + b.
