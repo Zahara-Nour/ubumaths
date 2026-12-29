@@ -4,6 +4,32 @@
 		"id": "f5d83082-df19-423c-a660-ccfc4e3c8c0a"
 	},
 	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "47479c88-f3b6-44e3-a0fc-9ad6bc3467c2",
+			"titre": "Term Spé · Courbes et cercle trigonométrique · Applications"
+		},
+		{
+			"id": "bebd92f9-809f-4e8b-bbc0-d8fa442146f1",
+			"titre": "Term Spé · Parité et périodicité · Applications"
+		},
+		{
+			"id": "92908ac9-262c-4699-b005-b2c2bfe8fa85",
+			"titre": "Term Spé · Dérivées et variations · Applications"
+		},
+		{
+			"id": "f3577bb5-623e-431d-9215-c3dc5e904182",
+			"titre": "Term Spé · Équations · Applications"
+		},
+		{
+			"id": "76d80a0b-790f-4c20-93ec-d2ac80d3b3c2",
+			"titre": "Term Spé · Inéquations · Applications"
+		},
+		{
+			"id": "6b0d0d16-6b92-4b45-ad6a-229d21e88ed9",
+			"titre": "Term Spé · Étudier une fonction trigonométrique · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Passer d'un point du cercle trigonométrique au point de la courbe de sinus ou de cosinus",
