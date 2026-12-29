@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; les 28 modèles neufs sont écrits et mergés (#4840). Rien d'écrit en prod.
-- **Prochaine action** : brouillons créés → commiter les ids écrits dans les fichiers, migration de rangement
-  (`migration-rangement.ts`), `security-auditor`, merge, `db:migrate`, puis relecture dans `/dev/modeles`.
-- **En attente de David** : lancer `create-questions --publier` sur les deux dossiers (simulation verte), avec le chemin
-  absolu de ce worktree.
+- **État** : étape 3 ; les 28 modèles neufs sont en prod, en brouillon (ids dans les fichiers `O…`). Migration de rangement
+  `20261229190807` : test d'intégration vert, `security-auditor` sans finding bloquant.
+- **Prochaine action** : migration mergée → `db:migrate`, vérifier nœuds et tags en prod, relecture dans `/dev/modeles`,
+  publication par David, puis étape 4 (fichier des objectifs).
+- **En attente de David** : la relecture des 28 modèles, une fois la migration passée.
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
