@@ -1,0 +1,564 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-311"
+	},
+	"title": "Dire si deux vecteurs du plan sont orthogonaux : cas 2",
+	"description": "Sans repère, avec des normes.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\|\\vec{u}\\|=3$, $\\|\\vec{v}\\|=4$ et $\\|\\vec{u}+\\vec{v}\\|=5$.\n\n$\\vec{u}\\cdot\\vec{v}=?$\n\nDonc $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Produit des normes",
+							"message": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$25=3^2+2\\,\\vec{u}\\cdot\\vec{v}+4^2$, donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Donc $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux**."
+				]
+			},
+			"hint": "Développe $\\|\\vec{u}+\\vec{v}\\|^2$ pour trouver le produit scalaire."
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|=4$, $\\|\\vec{v}\\|=5$ et $\\|\\vec{u}+\\vec{v}\\|=6$.\n\n$\\vec{u}\\cdot\\vec{v}=?$\n\nDonc $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{5}{2}",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Moitié oubliée",
+							"message": "Le double produit donne deux fois le produit scalaire : divise par $2$."
+						},
+						{
+							"answer": "\\dfrac{5}{2}",
+							"label": "Signe",
+							"message": "Vérifie le signe du double produit."
+						},
+						{
+							"answer": "20",
+							"label": "Produit des normes",
+							"message": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$36=4^2+2\\,\\vec{u}\\cdot\\vec{v}+5^2$, donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ -\\dfrac{5}{2} }$.",
+					"Donc $\\vec{u}$ et $\\vec{v}$ sont **non orthogonaux**."
+				]
+			},
+			"hint": "Développe $\\|\\vec{u}+\\vec{v}\\|^2$ pour trouver le produit scalaire."
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|=2$, $\\|\\vec{v}\\|=3$ et $\\|\\vec{u}-\\vec{v}\\|=\\sqrt{13}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$\n\nDonc $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Produit des normes",
+							"message": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}-\\vec{v}\\|^2=\\|\\vec{u}\\|^2-2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$13=2^2-2\\,\\vec{u}\\cdot\\vec{v}+3^2$, donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Donc $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux**."
+				]
+			},
+			"hint": "Développe $\\|\\vec{u}-\\vec{v}\\|^2$ pour trouver le produit scalaire."
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|=6$, $\\|\\vec{v}\\|=3$ et $\\|\\vec{u}-\\vec{v}\\|=7$.\n\n$\\vec{u}\\cdot\\vec{v}=?$\n\nDonc $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Moitié oubliée",
+							"message": "Le double produit donne deux fois le produit scalaire : divise par $2$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie le signe du double produit."
+						},
+						{
+							"answer": "18",
+							"label": "Produit des normes",
+							"message": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}-\\vec{v}\\|^2=\\|\\vec{u}\\|^2-2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$49=6^2-2\\,\\vec{u}\\cdot\\vec{v}+3^2$, donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ -2 }$.",
+					"Donc $\\vec{u}$ et $\\vec{v}$ sont **non orthogonaux**."
+				]
+			},
+			"hint": "Développe $\\|\\vec{u}-\\vec{v}\\|^2$ pour trouver le produit scalaire."
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|=5$, $\\|\\vec{v}\\|=12$ et $\\|\\vec{u}-\\vec{v}\\|=13$.\n\n$\\vec{u}\\cdot\\vec{v}=?$\n\nDonc $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "60",
+							"label": "Produit des normes",
+							"message": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}-\\vec{v}\\|^2=\\|\\vec{u}\\|^2-2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$169=5^2-2\\,\\vec{u}\\cdot\\vec{v}+12^2$, donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Donc $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux**."
+				]
+			},
+			"hint": "Développe $\\|\\vec{u}-\\vec{v}\\|^2$ pour trouver le produit scalaire."
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|=2$, $\\|\\vec{v}\\|=4$ et $\\|\\vec{u}+\\vec{v}\\|=2\\sqrt{5}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$\n\nDonc $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Produit des normes",
+							"message": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$20=2^2+2\\,\\vec{u}\\cdot\\vec{v}+4^2$, donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Donc $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux**."
+				]
+			},
+			"hint": "Développe $\\|\\vec{u}+\\vec{v}\\|^2$ pour trouver le produit scalaire."
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|=3$, $\\|\\vec{v}\\|=5$ et $\\|\\vec{u}+\\vec{v}\\|=\\sqrt{30}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$\n\nDonc $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Moitié oubliée",
+							"message": "Le double produit donne deux fois le produit scalaire : divise par $2$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie le signe du double produit."
+						},
+						{
+							"answer": "15",
+							"label": "Produit des normes",
+							"message": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$30=3^2+2\\,\\vec{u}\\cdot\\vec{v}+5^2$, donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ -2 }$.",
+					"Donc $\\vec{u}$ et $\\vec{v}$ sont **non orthogonaux**."
+				]
+			},
+			"hint": "Développe $\\|\\vec{u}+\\vec{v}\\|^2$ pour trouver le produit scalaire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des normes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-\\dfrac{5}{2}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit donne deux fois le produit scalaire : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{5}{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du double produit."
+			}
+		},
+		{
+			"description": "Produit des normes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["20", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-\\dfrac{5}{2}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des normes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit donne deux fois le produit scalaire : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du double produit."
+			}
+		},
+		{
+			"description": "Produit des normes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["18", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des normes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["60", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des normes",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit donne deux fois le produit scalaire : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du double produit."
+			}
+		},
+		{
+			"description": "Produit des normes",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["15", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des normes ne donne le produit scalaire que pour des vecteurs de même sens."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux quand leur produit scalaire est nul, et seulement dans ce cas."
+			}
+		}
+	]
+}

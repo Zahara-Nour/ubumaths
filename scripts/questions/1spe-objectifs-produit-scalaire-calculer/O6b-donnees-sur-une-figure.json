@@ -1,0 +1,311 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-321"
+	},
+	"title": "Choisir l'expression du produit scalaire dans le plan : cas 2",
+	"description": "Données lues sur une figure.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On utilise les données portées sur la figure.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 4.6\ntaille: moyenne\ndescription: Triangle ABC avec la hauteur issue de C, de pied H ; AH mesure 2 et HB mesure 4.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"droite\")\nC = point(2, 3.6, etiquette=\"haut\")\nH = point(2, 0, etiquette=\"bas\")\npolygone(A, B, C)\nsegment(C, H, trait=\"tirets\")\nangle(C, H, B, marque=\"carre\")\nmAH = point(1, -0.4, visible=faux)\ntexte(mAH, \"2\", dx=0, dy=0, ancre=\"centre\")\nmHB = point(4, -0.4, visible=faux)\ntexte(mHB, \"4\", dx=0, dy=0, ancre=\"centre\")\n```\n\nPour calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec le projeté orthogonal\n- celle avec deux normes et le cosinus d'un angle\n- celle avec les coordonnées\n- celle avec trois normes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois longueurs qu'il faudrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace un point par son projeté : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$.",
+					"On choisit donc **celle avec le projeté orthogonal**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné : un angle droit et un projeté, un angle, des coordonnées, des longueurs ?"
+		},
+		{
+			"statement": "On utilise les données portées sur la figure.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 4.6\ntaille: moyenne\ndescription: Triangle ABC ; AB mesure 6, AC mesure 4,1 et l'angle en A mesure 61 degrés.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"droite\")\nC = point(2, 3.6, etiquette=\"haut\")\npolygone(A, B, C)\nangle(B, A, C)\nk = point(1.25, 0.62, visible=faux)\ntexte(k, \"61°\", dx=0, dy=0, ancre=\"centre\")\nmAB = point(3, -0.4, visible=faux)\ntexte(mAB, \"6\", dx=0, dy=0, ancre=\"centre\")\nmAC = point(0.65, 1.99, visible=faux)\ntexte(mAC, \"4,1\", dx=0, dy=0, ancre=\"centre\")\n```\n\nPour calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec le projeté orthogonal\n- celle avec deux normes et le cosinus d'un angle\n- celle avec les coordonnées\n- celle avec trois normes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Projeté",
+							"message": "L'énoncé ne donne pas de projeté orthogonal."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois longueurs qu'il faudrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=AB\\times AC\\times\\cos\\widehat{BAC}$.",
+					"On choisit donc **celle avec deux normes et le cosinus d'un angle**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné : un angle droit et un projeté, un angle, des coordonnées, des longueurs ?"
+		},
+		{
+			"statement": "Le quadrillage porte un repère orthonormé.\n\n```figure\nfenetre: -3 ; 5 ; -2 ; 4\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage muni d'un repère orthonormé d'origine O ; vecteurs AB et AC.\n---\nA = point(-2, -1, etiquette=\"bas\")\nB = point(4, 1, etiquette=\"droite\")\nC = point(0, 3, etiquette=\"haut\")\nO = point(0, 0, etiquette=\"gauche\")\ni = point(1, 0, visible=faux)\nj = point(0, 1, visible=faux)\nvecteur(O, i, couleur=\"noir\")\nvecteur(O, j, couleur=\"noir\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\nPour calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec le projeté orthogonal\n- celle avec deux normes et le cosinus d'un angle\n- celle avec les coordonnées\n- celle avec trois normes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Projeté",
+							"message": "L'énoncé ne donne pas de projeté orthogonal."
+						},
+						{
+							"answer": "1",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "3",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois longueurs qu'il faudrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées donnent directement le produit scalaire : $xx'+yy'$.",
+					"On choisit donc **celle avec les coordonnées**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné : un angle droit et un projeté, un angle, des coordonnées, des longueurs ?"
+		},
+		{
+			"statement": "On utilise les données portées sur la figure.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 4.6\ntaille: moyenne\ndescription: Triangle ABC ; AB mesure 6, AC mesure 4 et BC mesure 5.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"droite\")\nC = point(2, 3.6, etiquette=\"haut\")\npolygone(A, B, C)\nmAB = point(3, -0.4, visible=faux)\ntexte(mAB, \"6\", dx=0, dy=0, ancre=\"centre\")\nmAC = point(0.65, 1.99, visible=faux)\ntexte(mAC, \"4\", dx=0, dy=0, ancre=\"centre\")\nmBC = point(4.27, 2.1, visible=faux)\ntexte(mBC, \"5\", dx=0, dy=0, ancre=\"centre\")\n```\n\nPour calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec le projeté orthogonal\n- celle avec deux normes et le cosinus d'un angle\n- celle avec les coordonnées\n- celle avec trois normes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Projeté",
+							"message": "L'énoncé ne donne pas de projeté orthogonal."
+						},
+						{
+							"answer": "1",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré d'une norme : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$.",
+					"On choisit donc **celle avec trois normes**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné : un angle droit et un projeté, un angle, des coordonnées, des longueurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois longueurs qu'il faudrait."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Projeté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de projeté orthogonal."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois longueurs qu'il faudrait."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Projeté",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de projeté orthogonal."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois longueurs qu'il faudrait."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Projeté",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de projeté orthogonal."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		}
+	]
+}

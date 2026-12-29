@@ -1,0 +1,139 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-318"
+	},
+	"title": "Ranger la démonstration d'une orthogonalité dans le plan : cas 2",
+	"description": "Droites perpendiculaires, avec la relation de Chasles.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un carré, $I$ est le milieu de $[AB]$ et $J$ celui de $[BC]$. On veut démontrer que les droites $(AJ)$ et $(DI)$ sont perpendiculaires. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{AJ}=\\overrightarrow{AB}+\\overrightarrow{BJ}$ et $\\overrightarrow{DI}=\\overrightarrow{DA}+\\overrightarrow{AI}$.\n- On écrit tout avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ : $\\overrightarrow{AJ}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$ et $\\overrightarrow{DI}=-\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AB}$.\n- On développe, avec $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=0$ : $\\overrightarrow{AJ}\\cdot\\overrightarrow{DI}=\\dfrac{1}{2}AB^2-\\dfrac{1}{2}AD^2$.\n- Or $AB=AD$, donc $\\overrightarrow{AJ}\\cdot\\overrightarrow{DI}=0$.\n- Les vecteurs sont orthogonaux : $(AJ)$ et $(DI)$ sont perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On décompose les deux vecteurs, on les écrit avec deux côtés de la figure, puis on développe.",
+					"Le produit scalaire est nul : les droites sont perpendiculaires."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "$ABCD$ est un losange. On veut démontrer que les droites $(AC)$ et $(BD)$ sont perpendiculaires. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}$ et $\\overrightarrow{BD}=\\overrightarrow{BA}+\\overrightarrow{AD}$.\n- On écrit tout avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ : $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.\n- On développe : $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=AD^2-AB^2$.\n- Or $AB=AD$, donc $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=0$.\n- Les vecteurs sont orthogonaux : $(AC)$ et $(BD)$ sont perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On décompose les deux vecteurs, on les écrit avec deux côtés de la figure, puis on développe.",
+					"Le produit scalaire est nul : les droites sont perpendiculaires."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "$ABCD$ est un rectangle tel que $AB=2AD$, et $K$ est le milieu de $[CD]$. On veut démontrer que les droites $(AK)$ et $(BK)$ sont perpendiculaires. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{AK}=\\overrightarrow{AD}+\\overrightarrow{DK}$ et $\\overrightarrow{BK}=\\overrightarrow{BC}+\\overrightarrow{CK}$.\n- On écrit tout avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ : $\\overrightarrow{AK}=\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AB}$ et $\\overrightarrow{BK}=\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AB}$.\n- On développe, avec $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=0$ : $\\overrightarrow{AK}\\cdot\\overrightarrow{BK}=AD^2-\\dfrac{1}{4}AB^2$.\n- Or $AB=2AD$, donc $\\overrightarrow{AK}\\cdot\\overrightarrow{BK}=0$.\n- Les vecteurs sont orthogonaux : $(AK)$ et $(BK)$ sont perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On décompose les deux vecteurs, on les écrit avec deux côtés de la figure, puis on développe.",
+					"Le produit scalaire est nul : les droites sont perpendiculaires."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

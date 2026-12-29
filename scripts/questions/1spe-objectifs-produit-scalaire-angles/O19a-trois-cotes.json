@@ -1,0 +1,439 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-316"
+	},
+	"title": "Calculer un angle dans un triangle dont on connaît les trois côtés : cas 1",
+	"description": "Sommet variable, angle aigu ou obtus.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, $AB=5$, $AC=6$ et $BC=7$. En degrés, arrondis à l'unité.\n\n$\\widehat{BAC}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "78",
+					"expectedErrors": [
+						{
+							"answer": "102",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "57",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté en face de l'angle cherché est $[BC]$. D'après la formule d'Al-Kashi :",
+					"$\\cos \\widehat{BAC}=\\dfrac{5^2+6^2-7^2}{2\\times 5\\times 6}=\\dfrac{1}{5}$.",
+					"La calculatrice donne $\\widehat{BAC}\\approx \\textcolor{{{color:primary.0}}}{ 78 }^\\circ$."
+				]
+			},
+			"hint": "Écris la formule d'Al-Kashi avec le côté opposé à l'angle cherché, puis isole le cosinus."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=4$, $AC=8$ et $BC=5$. En degrés, arrondis à l'unité.\n\n$\\widehat{ABC}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "125",
+					"expectedErrors": [
+						{
+							"answer": "55",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "31",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté en face de l'angle cherché est $[AC]$. D'après la formule d'Al-Kashi :",
+					"$\\cos \\widehat{ABC}=\\dfrac{4^2+5^2-8^2}{2\\times 4\\times 5}=-\\dfrac{23}{40}$.",
+					"La calculatrice donne $\\widehat{ABC}\\approx \\textcolor{{{color:primary.0}}}{ 125 }^\\circ$."
+				]
+			},
+			"hint": "Écris la formule d'Al-Kashi avec le côté opposé à l'angle cherché, puis isole le cosinus."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=5$, $AC=6$ et $BC=7$. En degrés, arrondis à l'unité.\n\n$\\widehat{ACB}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "44",
+					"expectedErrors": [
+						{
+							"answer": "136",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "78",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté en face de l'angle cherché est $[AB]$. D'après la formule d'Al-Kashi :",
+					"$\\cos \\widehat{ACB}=\\dfrac{6^2+7^2-5^2}{2\\times 6\\times 7}=\\dfrac{5}{7}$.",
+					"La calculatrice donne $\\widehat{ACB}\\approx \\textcolor{{{color:primary.0}}}{ 44 }^\\circ$."
+				]
+			},
+			"hint": "Écris la formule d'Al-Kashi avec le côté opposé à l'angle cherché, puis isole le cosinus."
+		},
+		{
+			"statement": "Dans le triangle $DEF$, $DE=3$, $DF=8$ et $EF=6$. En degrés, arrondis à l'unité.\n\n$\\widehat{DEF}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "122",
+					"expectedErrors": [
+						{
+							"answer": "58",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "40",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté en face de l'angle cherché est $[DF]$. D'après la formule d'Al-Kashi :",
+					"$\\cos \\widehat{DEF}=\\dfrac{3^2+6^2-8^2}{2\\times 3\\times 6}=-\\dfrac{19}{36}$.",
+					"La calculatrice donne $\\widehat{DEF}\\approx \\textcolor{{{color:primary.0}}}{ 122 }^\\circ$."
+				]
+			},
+			"hint": "Écris la formule d'Al-Kashi avec le côté opposé à l'angle cherché, puis isole le cosinus."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=9$, $AC=7$ et $BC=4$. En degrés, arrondis à l'unité.\n\n$\\widehat{BAC}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "155",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "48",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté en face de l'angle cherché est $[BC]$. D'après la formule d'Al-Kashi :",
+					"$\\cos \\widehat{BAC}=\\dfrac{9^2+7^2-4^2}{2\\times 9\\times 7}=\\dfrac{19}{21}$.",
+					"La calculatrice donne $\\widehat{BAC}\\approx \\textcolor{{{color:primary.0}}}{ 25 }^\\circ$."
+				]
+			},
+			"hint": "Écris la formule d'Al-Kashi avec le côté opposé à l'angle cherché, puis isole le cosinus."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=5$, $AC=11$ et $BC=8$. En degrés, arrondis à l'unité.\n\n$\\widehat{ABC}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "114",
+					"expectedErrors": [
+						{
+							"answer": "66",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "42",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté en face de l'angle cherché est $[AC]$. D'après la formule d'Al-Kashi :",
+					"$\\cos \\widehat{ABC}=\\dfrac{5^2+8^2-11^2}{2\\times 5\\times 8}=-\\dfrac{2}{5}$.",
+					"La calculatrice donne $\\widehat{ABC}\\approx \\textcolor{{{color:primary.0}}}{ 114 }^\\circ$."
+				]
+			},
+			"hint": "Écris la formule d'Al-Kashi avec le côté opposé à l'angle cherché, puis isole le cosinus."
+		},
+		{
+			"statement": "Dans le triangle $MNP$, $MN=10$, $MP=9$ et $NP=8$. En degrés, arrondis à l'unité.\n\n$\\widehat{MNP}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "59",
+					"expectedErrors": [
+						{
+							"answer": "121",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "49",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté en face de l'angle cherché est $[MP]$. D'après la formule d'Al-Kashi :",
+					"$\\cos \\widehat{MNP}=\\dfrac{10^2+8^2-9^2}{2\\times 10\\times 8}=\\dfrac{83}{160}$.",
+					"La calculatrice donne $\\widehat{MNP}\\approx \\textcolor{{{color:primary.0}}}{ 59 }^\\circ$."
+				]
+			},
+			"hint": "Écris la formule d'Al-Kashi avec le côté opposé à l'angle cherché, puis isole le cosinus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["78"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["102"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["125"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["44"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["136"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["122"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["155"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["114"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["121"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		}
+	]
+}

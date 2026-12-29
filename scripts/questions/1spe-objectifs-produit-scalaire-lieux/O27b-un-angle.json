@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire",
+		"point": "1SPE-436"
+	},
+	"title": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 2",
+	"description": "Trouver un angle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une régate suit un triangle de côtés $5~\\unit{km}$, $8~\\unit{km}$ et $11~\\unit{km}$. Quel angle forment les côtés de $5~\\unit{km}$ et de $8~\\unit{km}$ ? Arrondis au degré.\n\n$?~^\\circ$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "114",
+					"expectedErrors": [
+						{
+							"answer": "66",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "42",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $\\theta$ l'angle cherché : $11^2=5^2+8^2-2\\times 5\\times 8\\times\\cos\\theta$.",
+					"$\\cos\\theta=-\\dfrac{2}{5}$, donc $\\theta\\approx \\textcolor{{{color:primary.0}}}{ 114 }^\\circ$."
+				]
+			},
+			"hint": "Fais un schéma : quel est le côté en face de l'angle cherché ?"
+		},
+		{
+			"statement": "Les deux pieds d'un compas mesurent chacun $12~\\unit{cm}$. Leurs pointes sont écartées de $7~\\unit{cm}$. Quel angle forment les deux pieds ? Arrondis au degré.\n\n$?~^\\circ$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "34",
+					"expectedErrors": [
+						{
+							"answer": "146",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "73",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $\\theta$ l'angle cherché : $7^2=12^2+12^2-2\\times 12\\times 12\\times\\cos\\theta$.",
+					"$\\cos\\theta=\\dfrac{239}{288}$, donc $\\theta\\approx \\textcolor{{{color:primary.0}}}{ 34 }^\\circ$."
+				]
+			},
+			"hint": "Fais un schéma : quel est le côté en face de l'angle cherché ?"
+		},
+		{
+			"statement": "Un terrain triangulaire a des côtés de $30~\\unit{m}$, $40~\\unit{m}$ et $45~\\unit{m}$. Quel angle forment les côtés de $30~\\unit{m}$ et de $40~\\unit{m}$ ? Arrondis au degré.\n\n$?~^\\circ$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "79",
+					"expectedErrors": [
+						{
+							"answer": "101",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "61",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $\\theta$ l'angle cherché : $45^2=30^2+40^2-2\\times 30\\times 40\\times\\cos\\theta$.",
+					"$\\cos\\theta=\\dfrac{19}{96}$, donc $\\theta\\approx \\textcolor{{{color:primary.0}}}{ 79 }^\\circ$."
+				]
+			},
+			"hint": "Fais un schéma : quel est le côté en face de l'angle cherché ?"
+		},
+		{
+			"statement": "Une voile triangulaire a des côtés de $6~\\unit{m}$, $7~\\unit{m}$ et $4~\\unit{m}$. Quel angle forment les côtés de $6~\\unit{m}$ et de $7~\\unit{m}$ ? Arrondis au degré.\n\n$?~^\\circ$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "35",
+					"expectedErrors": [
+						{
+							"answer": "145",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "86",
+							"label": "Mauvais côté opposé",
+							"message": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $\\theta$ l'angle cherché : $4^2=6^2+7^2-2\\times 6\\times 7\\times\\cos\\theta$.",
+					"$\\cos\\theta=\\dfrac{23}{28}$, donc $\\theta\\approx \\textcolor{{{color:primary.0}}}{ 35 }^\\circ$."
+				]
+			},
+			"hint": "Fais un schéma : quel est le côté en face de l'angle cherché ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["114"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["146"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["79"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["101"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Mauvais côté opposé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["86"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté à retrancher est celui qui est en face de l'angle cherché."
+			}
+		}
+	]
+}

@@ -1,0 +1,385 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-320"
+	},
+	"title": "Calculer l'aire d'un triangle avec un produit scalaire : cas 1",
+	"description": "Avec les coordonnées des sommets.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;0)$, $B(4\\,;4)$ et $C(6\\,;0)$. $H$ est le projeté orthogonal de $C$ sur $(AB)$.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "20",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "\\dfrac{25}{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}5\\\\0\\end{pmatrix}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=15$ et $AB=5$.",
+					"$AB\\times AH=15$, donc $AH=3$.",
+					"Pythagore dans $ACH$ : $CH^2=AC^2-AH^2=25-9=16$, donc $CH=4$.",
+					"L'aire vaut $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ 10 }$."
+				]
+			},
+			"hint": "Le produit scalaire donne $AH$ ; le théorème de Pythagore donne ensuite la hauteur $CH$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;1)$, $B(4\\,;4)$ et $C(1\\,;8)$. $H$ est le projeté orthogonal de $C$ sur $(AB)$.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{25}{2}",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "\\dfrac{25\\sqrt{2}}{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}4\\\\3\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}1\\\\7\\end{pmatrix}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=25$ et $AB=5$.",
+					"$AB\\times AH=25$, donc $AH=5$.",
+					"Pythagore dans $ACH$ : $CH^2=AC^2-AH^2=50-25=25$, donc $CH=5$.",
+					"L'aire vaut $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{25}{2} }$."
+				]
+			},
+			"hint": "Le produit scalaire donne $AH$ ; le théorème de Pythagore donne ensuite la hauteur $CH$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;3)$, $B(4\\,;-5)$ et $C(5\\,;2)$. $H$ est le projeté orthogonal de $C$ sur $(AB)$.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "50",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "25\\sqrt{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}6\\\\-8\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}7\\\\-1\\end{pmatrix}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=50$ et $AB=10$.",
+					"$AB\\times AH=50$, donc $AH=5$.",
+					"Pythagore dans $ACH$ : $CH^2=AC^2-AH^2=50-25=25$, donc $CH=5$.",
+					"L'aire vaut $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ 25 }$."
+				]
+			},
+			"hint": "Le produit scalaire donne $AH$ ; le théorème de Pythagore donne ensuite la hauteur $CH$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;1)$, $B(5\\,;5)$ et $C(-5\\,;0)$. $H$ est le projeté orthogonal de $C$ sur $(AB)$.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{25}{2}",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "\\dfrac{25\\sqrt{2}}{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}-7\\\\-1\\end{pmatrix}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-25$ et $AB=5$.",
+					"$AB\\times AH=25$, donc $AH=5$.",
+					"Pythagore dans $ACH$ : $CH^2=AC^2-AH^2=50-25=25$, donc $CH=5$.",
+					"L'aire vaut $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{25}{2} }$."
+				]
+			},
+			"hint": "Le produit scalaire donne $AH$ ; le théorème de Pythagore donne ensuite la hauteur $CH$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$, $B(5\\,;-1)$ et $C(12\\,;0)$. $H$ est le projeté orthogonal de $C$ sur $(AB)$.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{25}{2}",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "\\dfrac{25\\sqrt{5}}{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}4\\\\-3\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}11\\\\-2\\end{pmatrix}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=50$ et $AB=5$.",
+					"$AB\\times AH=50$, donc $AH=10$.",
+					"Pythagore dans $ACH$ : $CH^2=AC^2-AH^2=125-100=25$, donc $CH=5$.",
+					"L'aire vaut $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{25}{2} }$."
+				]
+			},
+			"hint": "Le produit scalaire donne $AH$ ; le théorème de Pythagore donne ensuite la hauteur $CH$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(3\\,;-1)$, $B(6\\,;3)$ et $C(-2\\,;9)$. $H$ est le projeté orthogonal de $C$ sur $(AB)$.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "50",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "\\dfrac{25\\sqrt{5}}{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}-5\\\\10\\end{pmatrix}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=25$ et $AB=5$.",
+					"$AB\\times AH=25$, donc $AH=5$.",
+					"Pythagore dans $ACH$ : $CH^2=AC^2-AH^2=125-25=100$, donc $CH=10$.",
+					"L'aire vaut $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ 25 }$."
+				]
+			},
+			"hint": "Le produit scalaire donne $AH$ ; le théorème de Pythagore donne ensuite la hauteur $CH$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{25}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{25\\sqrt{2}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["25\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{25}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{25\\sqrt{2}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{25}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{25\\sqrt{5}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\dfrac{25\\sqrt{5}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche la hauteur issue de $C$."
+			}
+		}
+	]
+}

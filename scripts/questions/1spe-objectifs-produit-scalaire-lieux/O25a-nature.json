@@ -1,0 +1,432 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > lieux de points",
+		"point": "1SPE-317"
+	},
+	"title": "Trouver l'ensemble des points M tels que MA·MB = k : cas 1",
+	"description": "Nature de l'ensemble selon k ; mêmes trois choix.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux points tels que $AB=6$. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=16$ est :\n\n```choix\nmelanger: non\n- un cercle\n- un seul point\n- l'ensemble vide\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul point",
+							"message": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble vide",
+							"message": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=9$.",
+					"$MI^2=16+9=25$. $M$ est à la distance $5$ de $I$.",
+					"L'ensemble est **un cercle**."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$. Quel est alors le signe de $MI^2$ ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points tels que $AB=6$. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-9$ est :\n\n```choix\nmelanger: non\n- un cercle\n- un seul point\n- l'ensemble vide\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle",
+							"message": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble vide",
+							"message": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=9$.",
+					"$MI^2=-9+9=0$. $M$ est confondu avec $I$.",
+					"L'ensemble est **un seul point**."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$. Quel est alors le signe de $MI^2$ ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points tels que $AB=6$. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-12$ est :\n\n```choix\nmelanger: non\n- un cercle\n- un seul point\n- l'ensemble vide\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle",
+							"message": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+						},
+						{
+							"answer": "1",
+							"label": "Un seul point",
+							"message": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=9$.",
+					"$MI^2=-12+9=-3$. Un carré n'est jamais négatif.",
+					"L'ensemble est **l'ensemble vide**."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$. Quel est alors le signe de $MI^2$ ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points tels que $AB=10$. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-20$ est :\n\n```choix\nmelanger: non\n- un cercle\n- un seul point\n- l'ensemble vide\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul point",
+							"message": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble vide",
+							"message": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=25$.",
+					"$MI^2=-20+25=5$. $M$ est à la distance $\\sqrt{5}$ de $I$.",
+					"L'ensemble est **un cercle**."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$. Quel est alors le signe de $MI^2$ ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points tels que $AB=4$. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-4$ est :\n\n```choix\nmelanger: non\n- un cercle\n- un seul point\n- l'ensemble vide\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle",
+							"message": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble vide",
+							"message": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=4$.",
+					"$MI^2=-4+4=0$. $M$ est confondu avec $I$.",
+					"L'ensemble est **un seul point**."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$. Quel est alors le signe de $MI^2$ ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points tels que $AB=8$. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-20$ est :\n\n```choix\nmelanger: non\n- un cercle\n- un seul point\n- l'ensemble vide\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle",
+							"message": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+						},
+						{
+							"answer": "1",
+							"label": "Un seul point",
+							"message": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=16$.",
+					"$MI^2=-20+16=-4$. Un carré n'est jamais négatif.",
+					"L'ensemble est **l'ensemble vide**."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$. Quel est alors le signe de $MI^2$ ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points tels que $AB=2$. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=3$ est :\n\n```choix\nmelanger: non\n- un cercle\n- un seul point\n- l'ensemble vide\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul point",
+							"message": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble vide",
+							"message": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=1$.",
+					"$MI^2=3+1=4$. $M$ est à la distance $2$ de $I$.",
+					"L'ensemble est **un cercle**."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$. Quel est alors le signe de $MI^2$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+			}
+		},
+		{
+			"description": "Un seul point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un cercle, le carré de $MI$ doit être strictement positif."
+			}
+		},
+		{
+			"description": "Un seul point",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul point",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'un seul point quand le carré de $MI$ est nul."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble est vide quand le carré de $MI$ serait négatif."
+			}
+		}
+	]
+}

@@ -1,0 +1,367 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-310"
+	},
+	"title": "Donner le signe d'un produit scalaire : cas 2",
+	"description": "Signe à partir d'un angle ou de la place du projeté.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une mesure de l'angle entre les vecteurs non nuls $\\vec{u}$ et $\\vec{v}$ est $110^\\circ$.\n\nLe produit scalaire $\\vec{u}\\cdot\\vec{v}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Un produit scalaire est positif quand l'angle entre les vecteurs, placés au même point, est aigu."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle est obtus : son cosinus est négatif.",
+					"Le produit scalaire $\\vec{u}\\cdot\\vec{v}$ est **strictement négatif**."
+				]
+			},
+			"hint": "Le signe du produit scalaire est celui du cosinus de l'angle."
+		},
+		{
+			"statement": "Une mesure de l'angle entre les vecteurs non nuls $\\vec{u}$ et $\\vec{v}$ est $\\dfrac{\\pi}{5}$.\n\nLe produit scalaire $\\vec{u}\\cdot\\vec{v}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle est aigu, car $\\dfrac{\\pi}{5}<\\dfrac{\\pi}{2}$ : son cosinus est positif.",
+					"Le produit scalaire $\\vec{u}\\cdot\\vec{v}$ est **strictement positif**."
+				]
+			},
+			"hint": "Le signe du produit scalaire est celui du cosinus de l'angle."
+		},
+		{
+			"statement": "Soit $A$, $B$ et $C$ trois points distincts et $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. Le point $A$ est entre $H$ et $B$.\n\nLe produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Un produit scalaire est positif quand l'angle entre les vecteurs, placés au même point, est aigu."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$. Ces deux vecteurs sont de sens contraires.",
+					"Le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est **strictement négatif**."
+				]
+			},
+			"hint": "Remplace $C$ par $H$ : les deux vecteurs ont-ils le même sens ?"
+		},
+		{
+			"statement": "Soit $A$, $B$ et $C$ trois points distincts et $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. Le point $H$ est entre $A$ et $B$.\n\nLe produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$. Ces deux vecteurs sont de même sens.",
+					"Le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est **strictement positif**."
+				]
+			},
+			"hint": "Remplace $C$ par $H$ : les deux vecteurs ont-ils le même sens ?"
+		},
+		{
+			"statement": "Soit $A$, $B$ et $C$ trois points distincts et $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. Les points $H$ et $A$ sont confondus.\n\nLe produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Un produit scalaire est positif quand l'angle entre les vecteurs, placés au même point, est aigu."
+						},
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$. Or $\\overrightarrow{AH}$ est le vecteur nul.",
+					"Le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est **nul**."
+				]
+			},
+			"hint": "Remplace $C$ par $H$ : les deux vecteurs ont-ils le même sens ?"
+		},
+		{
+			"statement": "Soit $A$, $B$ et $C$ trois points distincts et $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. Le point $B$ est entre $A$ et $H$.\n\nLe produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$. Ces deux vecteurs sont de même sens.",
+					"Le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est **strictement positif**."
+				]
+			},
+			"hint": "Remplace $C$ par $H$ : les deux vecteurs ont-ils le même sens ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est positif quand l'angle entre les vecteurs, placés au même point, est aigu."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est positif quand l'angle entre les vecteurs, placés au même point, est aigu."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est positif quand l'angle entre les vecteurs, placés au même point, est aigu."
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est négatif quand l'angle entre les vecteurs, placés au même point, est obtus."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit scalaire est nul seulement quand les vecteurs sont orthogonaux."
+			}
+		}
+	]
+}

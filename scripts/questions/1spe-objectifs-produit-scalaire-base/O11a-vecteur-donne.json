@@ -1,0 +1,518 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-414"
+	},
+	"title": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 1",
+	"description": "Vecteur donné, avec des coordonnées négatives.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}3\\\\-4\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "7",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{3^2+(-4)^2}$.",
+					"$\\|\\vec{u}\\|=\\sqrt{25}=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}-2\\\\5\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{29}",
+					"expectedErrors": [
+						{
+							"answer": "29",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "7",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": ["$\\|\\vec{u}\\|=\\sqrt{(-2)^2+5^2}$.", "$\\|\\vec{u}\\|=\\sqrt{29}$."]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}-6\\\\-2\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{10}",
+					"expectedErrors": [
+						{
+							"answer": "40",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "8",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						},
+						{
+							"answer": "4\\sqrt{2}",
+							"label": "Carré d'un négatif",
+							"message": "Le carré d'un nombre négatif est positif : les deux carrés s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{(-6)^2+(-2)^2}$.",
+					"$\\|\\vec{u}\\|=\\sqrt{40}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{10} }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}-5\\\\12\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "13",
+					"expectedErrors": [
+						{
+							"answer": "169",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "17",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{(-5)^2+12^2}$.",
+					"$\\|\\vec{u}\\|=\\sqrt{169}=\\textcolor{{{color:primary.0}}}{ 13 }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}4\\\\-4\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "32",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "8",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{4^2+(-4)^2}$.",
+					"$\\|\\vec{u}\\|=\\sqrt{32}=\\textcolor{{{color:primary.0}}}{ 4\\sqrt{2} }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}-1\\\\-7\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "50",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "8",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{(-1)^2+(-7)^2}$.",
+					"$\\|\\vec{u}\\|=\\sqrt{50}=\\textcolor{{{color:primary.0}}}{ 5\\sqrt{2} }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}6\\\\-3\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3\\sqrt{5}",
+					"expectedErrors": [
+						{
+							"answer": "45",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "9",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						},
+						{
+							"answer": "3\\sqrt{3}",
+							"label": "Carré d'un négatif",
+							"message": "Le carré d'un nombre négatif est positif : les deux carrés s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{6^2+(-3)^2}$.",
+					"$\\|\\vec{u}\\|=\\sqrt{45}=\\textcolor{{{color:primary.0}}}{ 3\\sqrt{5} }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}-8\\\\6\\end{pmatrix}$.\n\n$\\|\\vec{u}\\|=?$ (valeur exacte)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "100",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "14",
+							"label": "Coordonnées ajoutées",
+							"message": "Élève chaque coordonnée au carré avant d'ajouter."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{(-8)^2+6^2}$.",
+					"$\\|\\vec{u}\\|=\\sqrt{100}=\\textcolor{{{color:primary.0}}}{ 10 }$."
+				]
+			},
+			"hint": "La norme est la racine carrée de la somme des carrés des coordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "Carré d'un négatif",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : les deux carrés s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["169"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["3\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		},
+		{
+			"description": "Carré d'un négatif",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : les deux carrés s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque coordonnée au carré avant d'ajouter."
+			}
+		}
+	]
+}

@@ -1,0 +1,433 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-313"
+	},
+	"title": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 2",
+	"description": "Vecteurs entre des points donnés par leurs coordonnées.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$, $B(4\\,;3)$ et $C(-1\\,;5)$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "35",
+							"label": "Coordonnées ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						},
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+						},
+						{
+							"answer": "-9",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}-2\\\\3\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3\\times(-2)+1\\times3=\\textcolor{{{color:primary.0}}}{ -3 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de chaque vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;1)$, $B(3\\,;-1)$ et $C(0\\,;4)$.\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Coordonnées ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						},
+						{
+							"answer": "-25",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+						},
+						{
+							"answer": "5",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BA}\\begin{pmatrix}-5\\\\2\\end{pmatrix}$ et $\\overrightarrow{BC}\\begin{pmatrix}-3\\\\5\\end{pmatrix}$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-5\\times(-3)+2\\times5=\\textcolor{{{color:primary.0}}}{ 25 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de chaque vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;-3)$, $B(2\\,;1)$, $C(5\\,;2)$ et $D(1\\,;4)$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-16",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\4\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}-4\\\\2\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=2\\times(-4)+4\\times2=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de chaque vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;1)$, $B(-1\\,;2)$ et $C(2\\,;-3)$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-20",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						},
+						{
+							"answer": "20",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+						},
+						{
+							"answer": "-10",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}-5\\\\1\\end{pmatrix}$ et $\\overrightarrow{BC}\\begin{pmatrix}3\\\\-5\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-5\\times3+1\\times(-5)=\\textcolor{{{color:primary.0}}}{ -20 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de chaque vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-3\\,;-2)$, $B(1\\,;3)$, $C(2\\,;5)$ et $D(4\\,;-1)$.\n\n$\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-13",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnées ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						},
+						{
+							"answer": "13",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+						},
+						{
+							"answer": "43",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AC}\\begin{pmatrix}5\\\\7\\end{pmatrix}$ et $\\overrightarrow{BD}\\begin{pmatrix}3\\\\-4\\end{pmatrix}$.",
+					"$\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=5\\times3+7\\times(-4)=\\textcolor{{{color:primary.0}}}{ -13 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de chaque vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(6\\,;0)$, $B(2\\,;3)$ et $C(1\\,;-2)$.\n\n$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "15",
+					"expectedErrors": [
+						{
+							"answer": "19",
+							"label": "Coordonnées ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						},
+						{
+							"answer": "-15",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+						},
+						{
+							"answer": "-5",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CA}\\begin{pmatrix}5\\\\2\\end{pmatrix}$ et $\\overrightarrow{CB}\\begin{pmatrix}1\\\\5\\end{pmatrix}$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=5\\times1+2\\times5=\\textcolor{{{color:primary.0}}}{ 15 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de chaque vecteur : arrivée moins départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		}
+	]
+}

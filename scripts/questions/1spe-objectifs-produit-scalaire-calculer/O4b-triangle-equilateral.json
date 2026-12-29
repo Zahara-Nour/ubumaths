@@ -1,0 +1,633 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-321"
+	},
+	"title": "Calculer un produit scalaire dans une figure usuelle : cas 2",
+	"description": "Triangle équilatéral, avec un milieu.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle équilatéral de côté ${{a}}$.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5.33\ntaille: moyenne\ndescription: Triangle équilatéral ABC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(2.5, 4.33, etiquette=\"haut\")\npolygone(A, B, C)\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1/2)*a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(-1/2)*a^2}}",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteurs crus orthogonaux",
+							"message": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+						},
+						{
+							"answer": "{{eval:(1)*a^2}}",
+							"label": "Moitié oubliée",
+							"message": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos 60^\\circ=\\dfrac{1}{2}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{a}}\\times{{a}}\\times\\dfrac{1}{2}={{eval:a^2/2}}$.",
+					"Donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\textcolor{{{color:primary.0}}}{ {{eval:(1/2)*a^2}} }$."
+				]
+			},
+			"hint": "Écris chaque vecteur avec les côtés de la figure qui partent de $A$, puis développe."
+		},
+		{
+			"statement": "$ABC$ est un triangle équilatéral de côté ${{a}}$.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5.33\ntaille: moyenne\ndescription: Triangle équilatéral ABC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(2.5, 4.33, etiquette=\"haut\")\npolygone(A, B, C)\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(-1/2)*a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1/2)*a^2}}",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteurs crus orthogonaux",
+							"message": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+						},
+						{
+							"answer": "{{eval:(-1)*a^2}}",
+							"label": "Moitié oubliée",
+							"message": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+					"$\\cos 60^\\circ=\\dfrac{1}{2}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{a}}\\times{{a}}\\times\\dfrac{1}{2}={{eval:a^2/2}}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-AB^2+\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-{{a}}^2+{{eval:a^2/2}}=\\textcolor{{{color:primary.0}}}{ {{eval:(-1/2)*a^2}} }$."
+				]
+			},
+			"hint": "Écris chaque vecteur avec les côtés de la figure qui partent de $A$, puis développe."
+		},
+		{
+			"statement": "$ABC$ est un triangle équilatéral de côté ${{a}}$.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5.33\ntaille: moyenne\ndescription: Triangle équilatéral ABC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(2.5, 4.33, etiquette=\"haut\")\npolygone(A, B, C)\n```\n\n$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1/2)*a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(-1/2)*a^2}}",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteurs crus orthogonaux",
+							"message": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+						},
+						{
+							"answer": "{{eval:(1)*a^2}}",
+							"label": "Moitié oubliée",
+							"message": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CA}=-\\overrightarrow{AC}$ et $\\overrightarrow{CB}=\\overrightarrow{AB}-\\overrightarrow{AC}$.",
+					"$\\cos 60^\\circ=\\dfrac{1}{2}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{a}}\\times{{a}}\\times\\dfrac{1}{2}={{eval:a^2/2}}$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=AC^2-\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}={{a}}^2-{{eval:a^2/2}}=\\textcolor{{{color:primary.0}}}{ {{eval:(1/2)*a^2}} }$."
+				]
+			},
+			"hint": "Écris chaque vecteur avec les côtés de la figure qui partent de $A$, puis développe."
+		},
+		{
+			"statement": "$ABC$ est un triangle équilatéral de côté ${{a}}$, et $I$ est le milieu de $[BC]$.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5.33\ntaille: moyenne\ndescription: Triangle équilatéral ABC ; I est le milieu du côté BC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(2.5, 4.33, etiquette=\"haut\")\nI = point(3.75, 2.17, etiquette=\"haut-droite\")\npolygone(A, B, C)\nmarque_segment(B, I, traits=2)\nmarque_segment(I, C, traits=2)\nsegment(A, I)\n```\n\n$\\overrightarrow{AI}\\cdot\\overrightarrow{BC}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Orthogonalité non vue",
+							"message": "Regarde l'angle entre ces deux vecteurs : il est droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AI}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AC}$ et $\\overrightarrow{BC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AI}\\cdot\\overrightarrow{BC}=-\\dfrac{1}{2}AB^2+\\dfrac{1}{2}AC^2$.",
+					"$\\overrightarrow{AI}\\cdot\\overrightarrow{BC}=-\\dfrac{1}{2}\\times {{a}}^2+\\dfrac{1}{2}\\times {{a}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:0}} }$."
+				]
+			},
+			"hint": "Écris chaque vecteur avec les côtés de la figure qui partent de $A$, puis développe."
+		},
+		{
+			"statement": "$ABC$ est un triangle équilatéral de côté ${{a}}$, et $I$ est le milieu de $[AB]$.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5.33\ntaille: moyenne\ndescription: Triangle équilatéral ABC ; I est le milieu du côté AB.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(2.5, 4.33, etiquette=\"haut\")\nI = point(2.5, 0, etiquette=\"bas\")\npolygone(A, B, C)\nmarque_segment(A, I, traits=2)\nmarque_segment(I, B, traits=2)\n```\n\n$\\overrightarrow{IB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4|8|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1/4)*a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(-1/4)*a^2}}",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteurs crus orthogonaux",
+							"message": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+						},
+						{
+							"answer": "{{eval:(1/2)*a^2}}",
+							"label": "Moitié oubliée",
+							"message": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IB}=\\dfrac{1}{2}\\overrightarrow{AB}$.",
+					"$\\cos 60^\\circ=\\dfrac{1}{2}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{a}}\\times{{a}}\\times\\dfrac{1}{2}={{eval:a^2/2}}$.",
+					"$\\overrightarrow{IB}\\cdot\\overrightarrow{AC}=\\dfrac{1}{2}\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$.",
+					"$\\overrightarrow{IB}\\cdot\\overrightarrow{AC}=\\dfrac{1}{2}\\times {{eval:a^2/2}}=\\textcolor{{{color:primary.0}}}{ {{eval:(1/4)*a^2}} }$."
+				]
+			},
+			"hint": "Écris chaque vecteur avec les côtés de la figure qui partent de $A$, puis développe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["-36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonalité non vue",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'angle entre ces deux vecteurs : il est droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonalité non vue",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'angle entre ces deux vecteurs : il est droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : un vecteur retourné change le signe."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ne sont pas orthogonaux : leur produit scalaire n'est pas nul."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une division par $2$ : relis la place du milieu ou la valeur du cosinus."
+			}
+		}
+	]
+}

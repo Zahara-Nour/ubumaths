@@ -1,0 +1,319 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-415"
+	},
+	"title": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 3",
+	"description": "L'inconnue est dans les coordonnées d'un point.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$, $B(3\\,;5)$ et $C(4\\,;m)$, où $m$ est un réel.\n\nLe triangle $ABC$ est rectangle en $A$ pour $m=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Coordonnée du sommet oubliée",
+							"message": "Calcule bien les coordonnées des vecteurs qui partent de $A$."
+						},
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\3\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}3\\\\m-2\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3m$.",
+					"L'angle en $A$ est droit quand $3m=0$, soit $m=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "L'angle droit est au sommet indiqué : quels sont les deux vecteurs qui partent de ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;3)$, $B(2\\,;1)$ et $C(m\\,;5)$, où $m$ est un réel.\n\nLe triangle $ABC$ est rectangle en $B$ pour $m=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{14}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{8}{3}",
+							"label": "Coordonnée du sommet oubliée",
+							"message": "Calcule bien les coordonnées des vecteurs qui partent de $B$."
+						},
+						{
+							"answer": "-\\dfrac{2}{3}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BA}\\begin{pmatrix}-3\\\\2\\end{pmatrix}$ et $\\overrightarrow{BC}\\begin{pmatrix}m-2\\\\4\\end{pmatrix}$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-3m+14$.",
+					"L'angle en $B$ est droit quand $-3m+14=0$, soit $m=\\textcolor{{{color:primary.0}}}{ \\dfrac{14}{3} }$."
+				]
+			},
+			"hint": "L'angle droit est au sommet indiqué : quels sont les deux vecteurs qui partent de ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;3)$, $B(1\\,;4)$ et $C(2\\,;m)$, où $m$ est un réel.\n\nLe triangle $ABC$ est rectangle en $A$ pour $m=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "-6",
+							"label": "Coordonnée du sommet oubliée",
+							"message": "Calcule bien les coordonnées des vecteurs qui partent de $A$."
+						},
+						{
+							"answer": "9",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}3\\\\m-3\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=m+3$.",
+					"L'angle en $A$ est droit quand $m+3=0$, soit $m=\\textcolor{{{color:primary.0}}}{ -3 }$."
+				]
+			},
+			"hint": "L'angle droit est au sommet indiqué : quels sont les deux vecteurs qui partent de ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;1)$, $B(3\\,;-2)$ et $C(m\\,;2)$, où $m$ est un réel.\n\nLe triangle $ABC$ est rectangle en $B$ pour $m=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Coordonnée du sommet oubliée",
+							"message": "Calcule bien les coordonnées des vecteurs qui partent de $B$."
+						},
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BA}\\begin{pmatrix}-2\\\\3\\end{pmatrix}$ et $\\overrightarrow{BC}\\begin{pmatrix}m-3\\\\4\\end{pmatrix}$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-2m+18$.",
+					"L'angle en $B$ est droit quand $-2m+18=0$, soit $m=\\textcolor{{{color:primary.0}}}{ 9 }$."
+				]
+			},
+			"hint": "L'angle droit est au sommet indiqué : quels sont les deux vecteurs qui partent de ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;2)$, $B(3\\,;m)$ et $C(2\\,;3)$, où $m$ est un réel.\n\nLe triangle $ABC$ est rectangle en $C$ pour $m=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnée du sommet oubliée",
+							"message": "Calcule bien les coordonnées des vecteurs qui partent de $C$."
+						},
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CA}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ et $\\overrightarrow{CB}\\begin{pmatrix}1\\\\m-3\\end{pmatrix}$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-m+5$.",
+					"L'angle en $C$ est droit quand $-m+5=0$, soit $m=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "L'angle droit est au sommet indiqué : quels sont les deux vecteurs qui partent de ce point ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée du sommet oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule bien les coordonnées des vecteurs qui partent de $A$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{14}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée du sommet oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{8}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule bien les coordonnées des vecteurs qui partent de $B$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-\\dfrac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée du sommet oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule bien les coordonnées des vecteurs qui partent de $A$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée du sommet oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule bien les coordonnées des vecteurs qui partent de $B$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée du sommet oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule bien les coordonnées des vecteurs qui partent de $C$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		}
+	]
+}

@@ -1,0 +1,530 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire",
+		"point": "1SPE-436"
+	},
+	"title": "Choisir la formule pour une longueur ou un angle dans un triangle : cas 1",
+	"description": "Données sans figure.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle. On connaît $AB$, $AC$ et $\\widehat{BAC}$.\n\nPour calculer $BC$, on utilise directement :\n\n```choix\nmelanger: non\n- la formule d'Al-Kashi, pour une longueur\n- la formule d'Al-Kashi, pour un angle\n- le produit scalaire avec des coordonnées\n- les formules du triangle rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Al-Kashi, angle",
+							"message": "Pour un angle, cette formule demande les trois longueurs."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Triangle rectangle",
+							"message": "Rien ne dit que le triangle est rectangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment ; on cherche le troisième côté.",
+					"On utilise **la formule d'Al-Kashi, pour une longueur**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné, puis regarde ce qu'on cherche : une longueur ou un angle ?"
+		},
+		{
+			"statement": "$ABC$ est un triangle. On connaît $AB$, $AC$ et $BC$.\n\nPour calculer $\\widehat{ABC}$, on utilise directement :\n\n```choix\nmelanger: non\n- la formule d'Al-Kashi, pour une longueur\n- la formule d'Al-Kashi, pour un angle\n- le produit scalaire avec des coordonnées\n- les formules du triangle rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Al-Kashi, longueur",
+							"message": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Triangle rectangle",
+							"message": "Rien ne dit que le triangle est rectangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît les trois longueurs ; on cherche un angle.",
+					"On utilise **la formule d'Al-Kashi, pour un angle**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné, puis regarde ce qu'on cherche : une longueur ou un angle ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de $A$, $B$ et $C$.\n\nPour calculer $\\widehat{BAC}$, on utilise directement :\n\n```choix\nmelanger: non\n- la formule d'Al-Kashi, pour une longueur\n- la formule d'Al-Kashi, pour un angle\n- le produit scalaire avec des coordonnées\n- les formules du triangle rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Al-Kashi, longueur",
+							"message": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+						},
+						{
+							"answer": "1",
+							"label": "Al-Kashi, angle",
+							"message": "Pour un angle, cette formule demande les trois longueurs."
+						},
+						{
+							"answer": "3",
+							"label": "Triangle rectangle",
+							"message": "Rien ne dit que le triangle est rectangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît les coordonnées : elles donnent le produit scalaire et les normes, donc le cosinus.",
+					"On utilise **le produit scalaire avec des coordonnées**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné, puis regarde ce qu'on cherche : une longueur ou un angle ?"
+		},
+		{
+			"statement": "$ABC$ est un triangle rectangle en $A$. On connaît $AB$ et $\\widehat{ABC}$.\n\nPour calculer $BC$, on utilise directement :\n\n```choix\nmelanger: non\n- la formule d'Al-Kashi, pour une longueur\n- la formule d'Al-Kashi, pour un angle\n- le produit scalaire avec des coordonnées\n- les formules du triangle rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Al-Kashi, longueur",
+							"message": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+						},
+						{
+							"answer": "1",
+							"label": "Al-Kashi, angle",
+							"message": "Pour un angle, cette formule demande les trois longueurs."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle est rectangle : le cosinus, le sinus, la tangente ou Pythagore suffisent.",
+					"On utilise **les formules du triangle rectangle**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné, puis regarde ce qu'on cherche : une longueur ou un angle ?"
+		},
+		{
+			"statement": "$EFG$ est un triangle. On connaît $EF$, $FG$ et $\\widehat{EFG}$.\n\nPour calculer $EG$, on utilise directement :\n\n```choix\nmelanger: non\n- la formule d'Al-Kashi, pour une longueur\n- la formule d'Al-Kashi, pour un angle\n- le produit scalaire avec des coordonnées\n- les formules du triangle rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Al-Kashi, angle",
+							"message": "Pour un angle, cette formule demande les trois longueurs."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Triangle rectangle",
+							"message": "Rien ne dit que le triangle est rectangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment ; on cherche le troisième côté.",
+					"On utilise **la formule d'Al-Kashi, pour une longueur**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné, puis regarde ce qu'on cherche : une longueur ou un angle ?"
+		},
+		{
+			"statement": "$ABC$ est un triangle isocèle en $A$. On connaît $AB$ et $BC$.\n\nPour calculer $\\widehat{BAC}$, on utilise directement :\n\n```choix\nmelanger: non\n- la formule d'Al-Kashi, pour une longueur\n- la formule d'Al-Kashi, pour un angle\n- le produit scalaire avec des coordonnées\n- les formules du triangle rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Al-Kashi, longueur",
+							"message": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Triangle rectangle",
+							"message": "Rien ne dit que le triangle est rectangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît les trois longueurs ; on cherche un angle.",
+					"On utilise **la formule d'Al-Kashi, pour un angle**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné, puis regarde ce qu'on cherche : une longueur ou un angle ?"
+		},
+		{
+			"statement": "$ABC$ est un triangle rectangle en $B$. On connaît $AB$ et $AC$.\n\nPour calculer $\\widehat{BAC}$, on utilise directement :\n\n```choix\nmelanger: non\n- la formule d'Al-Kashi, pour une longueur\n- la formule d'Al-Kashi, pour un angle\n- le produit scalaire avec des coordonnées\n- les formules du triangle rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Al-Kashi, longueur",
+							"message": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+						},
+						{
+							"answer": "1",
+							"label": "Al-Kashi, angle",
+							"message": "Pour un angle, cette formule demande les trois longueurs."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle est rectangle : le cosinus, le sinus, la tangente ou Pythagore suffisent.",
+					"On utilise **les formules du triangle rectangle**."
+				]
+			},
+			"hint": "Fais la liste de ce qui est donné, puis regarde ce qu'on cherche : une longueur ou un angle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Al-Kashi, angle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un angle, cette formule demande les trois longueurs."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Triangle rectangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que le triangle est rectangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Al-Kashi, longueur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Triangle rectangle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que le triangle est rectangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Al-Kashi, longueur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+			}
+		},
+		{
+			"description": "Al-Kashi, angle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un angle, cette formule demande les trois longueurs."
+			}
+		},
+		{
+			"description": "Triangle rectangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que le triangle est rectangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Al-Kashi, longueur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+			}
+		},
+		{
+			"description": "Al-Kashi, angle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un angle, cette formule demande les trois longueurs."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Al-Kashi, angle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un angle, cette formule demande les trois longueurs."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Triangle rectangle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que le triangle est rectangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Al-Kashi, longueur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Triangle rectangle",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que le triangle est rectangle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Al-Kashi, longueur",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une longueur, cette formule demande deux côtés et l'angle qu'ils forment."
+			}
+		},
+		{
+			"description": "Al-Kashi, angle",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un angle, cette formule demande les trois longueurs."
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		}
+	]
+}

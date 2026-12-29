@@ -1,0 +1,475 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-412"
+	},
+	"title": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 2",
+	"description": "Vecteurs colinéaires, de même sens ou de sens contraires.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\vec{u}$ et $\\vec{v}$ sont colinéaires, de même sens, avec $\\|\\vec{u}\\|={{a}}$ et $\\|\\vec{v}\\|={{b}}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b}}",
+							"label": "Signe",
+							"message": "Regarde le sens des vecteurs : c'est lui qui donne le signe."
+						},
+						{
+							"answer": "0",
+							"label": "Confusion avec orthogonaux",
+							"message": "Le produit scalaire est nul pour des vecteurs orthogonaux, pas pour des vecteurs colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les vecteurs sont de même sens : le cosinus de leur angle vaut $1$.",
+					"$\\vec{u}\\cdot\\vec{v}={{a}}\\times{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b}} }$."
+				]
+			},
+			"hint": "Quel est l'angle entre deux vecteurs colinéaires ? Son cosinus est très simple."
+		},
+		{
+			"statement": "$\\vec{u}$ et $\\vec{v}$ sont colinéaires, de sens contraires, avec $\\|\\vec{u}\\|={{a}}$ et $\\|\\vec{v}\\|={{b}}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Signe",
+							"message": "Regarde le sens des vecteurs : c'est lui qui donne le signe."
+						},
+						{
+							"answer": "0",
+							"label": "Confusion avec orthogonaux",
+							"message": "Le produit scalaire est nul pour des vecteurs orthogonaux, pas pour des vecteurs colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les vecteurs sont de sens contraires : le cosinus de leur angle vaut $-1$.",
+					"$\\vec{u}\\cdot\\vec{v}=-{{a}}\\times{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:-a*b}} }$."
+				]
+			},
+			"hint": "Quel est l'angle entre deux vecteurs colinéaires ? Son cosinus est très simple."
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|={{a}}$ et $\\vec{v}={{k}}\\,\\vec{u}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k*a^2}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde si les vecteurs ont le même sens."
+						},
+						{
+							"answer": "{{eval:k*a}}",
+							"label": "Carré oublié",
+							"message": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\vec{u}\\cdot\\left({{k}}\\,\\vec{u}\\right)={{k}}\\times\\|\\vec{u}\\|^2$.",
+					"$\\vec{u}\\cdot\\vec{v}={{k}}\\times{{a}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:k*a^2}} }$."
+				]
+			},
+			"hint": "Les deux vecteurs sont-ils de même sens ? Quelle est la norme de $\\vec{v}$ ?"
+		},
+		{
+			"statement": "$\\|\\vec{u}\\|={{a}}$ et $\\vec{v}=-{{k}}\\,\\vec{u}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k*a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*a^2}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde si les vecteurs ont le même sens."
+						},
+						{
+							"answer": "{{eval:-k*a}}",
+							"label": "Carré oublié",
+							"message": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\vec{u}\\cdot\\left(-{{k}}\\,\\vec{u}\\right)=-{{k}}\\times\\|\\vec{u}\\|^2$.",
+					"$\\vec{u}\\cdot\\vec{v}=-{{k}}\\times{{a}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:-k*a^2}} }$."
+				]
+			},
+			"hint": "Les deux vecteurs sont-ils de même sens ? Quelle est la norme de $\\vec{v}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des vecteurs : c'est lui qui donne le signe."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire est nul pour des vecteurs orthogonaux, pas pour des vecteurs colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["-24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des vecteurs : c'est lui qui donne le signe."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire est nul pour des vecteurs orthogonaux, pas pour des vecteurs colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des vecteurs : c'est lui qui donne le signe."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire est nul pour des vecteurs orthogonaux, pas pour des vecteurs colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["-24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des vecteurs : c'est lui qui donne le signe."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire est nul pour des vecteurs orthogonaux, pas pour des vecteurs colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde si les vecteurs ont le même sens."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["-100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde si les vecteurs ont le même sens."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde si les vecteurs ont le même sens."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["-100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde si les vecteurs ont le même sens."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		}
+	]
+}

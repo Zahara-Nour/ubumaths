@@ -1,0 +1,399 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-314"
+	},
+	"title": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 2",
+	"description": "Produits scalaires avec un multiple ou une somme des vecteurs de la base.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\left(\\vec{i},\\vec{j}\\right)$ est une base orthonormée. Un vecteur $\\vec{u}$ vérifie $\\vec{u}\\cdot\\left({{k}}\\vec{i}\\right)={{eval:k*x}}$ et $\\vec{u}\\cdot\\left(-\\vec{j}\\right)={{eval:-y}}$.\n\n$\\vec{u}(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["x != y", "x != -y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*x}}",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient sort du produit scalaire : il faut diviser."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-y}}",
+							"label": "Signe",
+							"message": "Le produit scalaire avec $-\\vec{j}$ est l'opposé de l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}\\times\\vec{u}\\cdot\\vec{i}={{eval:k*x}}$, donc $\\vec{u}\\cdot\\vec{i}={{x}}$.",
+					"$-\\vec{u}\\cdot\\vec{j}={{eval:-y}}$, donc $\\vec{u}\\cdot\\vec{j}={{y}}$.",
+					"$\\vec{u}\\left(\\textcolor{{{color:primary.0}}}{ {{x}} }\\,;\\textcolor{{{color:primary.0}}}{ {{y}} }\\right)$."
+				]
+			},
+			"hint": "Développe chaque produit scalaire pour faire apparaître $\\vec{u}\\cdot\\vec{i}$ et $\\vec{u}\\cdot\\vec{j}$."
+		},
+		{
+			"statement": "$\\left(\\vec{i},\\vec{j}\\right)$ est une base orthonormée. Un vecteur $\\vec{u}$ vérifie $\\vec{u}\\cdot\\left({{k}}\\vec{i}\\right)={{eval:k*x}}$ et $\\vec{u}\\cdot\\left(\\vec{i}+\\vec{j}\\right)={{eval:x+y}}$.\n\n$\\vec{u}(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["x != y", "x != -y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*x}}",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient sort du produit scalaire : il faut diviser."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x+y}}",
+							"label": "Somme prise pour l'ordonnée",
+							"message": "Ce produit scalaire est la somme des deux coordonnées : enlève l'abscisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}\\times\\vec{u}\\cdot\\vec{i}={{eval:k*x}}$, donc $\\vec{u}\\cdot\\vec{i}={{x}}$.",
+					"$\\vec{u}\\cdot\\vec{i}+\\vec{u}\\cdot\\vec{j}={{eval:x+y}}$, donc $\\vec{u}\\cdot\\vec{j}={{eval:x+y}}-{{x;()}}={{y}}$.",
+					"$\\vec{u}\\left(\\textcolor{{{color:primary.0}}}{ {{x}} }\\,;\\textcolor{{{color:primary.0}}}{ {{y}} }\\right)$."
+				]
+			},
+			"hint": "Développe chaque produit scalaire pour faire apparaître $\\vec{u}\\cdot\\vec{i}$ et $\\vec{u}\\cdot\\vec{j}$."
+		},
+		{
+			"statement": "$\\left(\\vec{i},\\vec{j}\\right)$ est une base orthonormée. Un vecteur $\\vec{u}$ vérifie $\\vec{u}\\cdot\\vec{j}={{y}}$ et $\\vec{u}\\cdot\\left(\\vec{i}-\\vec{j}\\right)={{eval:x-y}}$.\n\n$\\vec{u}(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["x != y", "x != -y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x-y}}",
+							"label": "Différence prise pour l'abscisse",
+							"message": "Ce produit scalaire est l'abscisse moins l'ordonnée : ajoute l'ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x}}",
+							"label": "Coordonnées échangées",
+							"message": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{j}={{y}}$ : c'est l'ordonnée.",
+					"$\\vec{u}\\cdot\\vec{i}-\\vec{u}\\cdot\\vec{j}={{eval:x-y}}$, donc $\\vec{u}\\cdot\\vec{i}={{eval:x-y}}+{{y;()}}={{x}}$.",
+					"$\\vec{u}\\left(\\textcolor{{{color:primary.0}}}{ {{x}} }\\,;\\textcolor{{{color:primary.0}}}{ {{y}} }\\right)$."
+				]
+			},
+			"hint": "Développe chaque produit scalaire pour faire apparaître $\\vec{u}\\cdot\\vec{i}$ et $\\vec{u}\\cdot\\vec{j}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5",
+				"k": "2"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5",
+				"k": "2"
+			},
+			"answers": ["6", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient sort du produit scalaire : il faut diviser."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5",
+				"k": "2"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $-\\vec{j}$ est l'opposé de l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7",
+				"k": "3"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7",
+				"k": "3"
+			},
+			"answers": ["-12", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient sort du produit scalaire : il faut diviser."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7",
+				"k": "3"
+			},
+			"answers": ["-4", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $-\\vec{j}$ est l'opposé de l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5",
+				"k": "2"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5",
+				"k": "2"
+			},
+			"answers": ["6", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient sort du produit scalaire : il faut diviser."
+			}
+		},
+		{
+			"description": "Somme prise pour l'ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5",
+				"k": "2"
+			},
+			"answers": ["3", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit scalaire est la somme des deux coordonnées : enlève l'abscisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7",
+				"k": "3"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7",
+				"k": "3"
+			},
+			"answers": ["-12", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient sort du produit scalaire : il faut diviser."
+			}
+		},
+		{
+			"description": "Somme prise pour l'ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7",
+				"k": "3"
+			},
+			"answers": ["-4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit scalaire est la somme des deux coordonnées : enlève l'abscisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence prise pour l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["8", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit scalaire est l'abscisse moins l'ordonnée : ajoute l'ordonnée."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence prise pour l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-11", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit scalaire est l'abscisse moins l'ordonnée : ajoute l'ordonnée."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		}
+	]
+}

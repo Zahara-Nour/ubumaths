@@ -1,0 +1,373 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-414"
+	},
+	"title": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 2",
+	"description": "Vecteur entre deux points.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$ et $B(4\\,;6)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{89}",
+							"label": "Coordonnées des points ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\4\\end{pmatrix}$.",
+					"$\\|\\overrightarrow{AB}\\|=\\sqrt{3^2+4^2}=\\sqrt{25}=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;3)$ et $B(1\\,;-1)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{5}",
+							"label": "Coordonnées des points ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\-4\\end{pmatrix}$.",
+					"$\\|\\overrightarrow{AB}\\|=\\sqrt{3^2+(-4)^2}=\\sqrt{25}=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $C(3\\,;-1)$ et $D(-1\\,;1)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{CD}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{5}",
+					"expectedErrors": [
+						{
+							"answer": "20",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées des points ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CD}\\begin{pmatrix}-4\\\\2\\end{pmatrix}$.",
+					"$\\|\\overrightarrow{CD}\\|=\\sqrt{(-4)^2+2^2}=\\sqrt{20}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{5} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-4\\,;-2)$ et $B(-1\\,;4)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3\\sqrt{5}",
+					"expectedErrors": [
+						{
+							"answer": "45",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{29}",
+							"label": "Coordonnées des points ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\6\\end{pmatrix}$.",
+					"$\\|\\overrightarrow{AB}\\|=\\sqrt{3^2+6^2}=\\sqrt{45}=\\textcolor{{{color:primary.0}}}{ 3\\sqrt{5} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $E(0\\,;5)$ et $F(-5\\,;-2)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{EF}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{74}",
+					"expectedErrors": [
+						{
+							"answer": "74",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{34}",
+							"label": "Coordonnées des points ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EF}\\begin{pmatrix}-5\\\\-7\\end{pmatrix}$.",
+					"$\\|\\overrightarrow{EF}\\|=\\sqrt{(-5)^2+(-7)^2}=\\sqrt{74}$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;-3)$ et $B(-3\\,;2)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "50",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{2}",
+							"label": "Coordonnées des points ajoutées",
+							"message": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}-5\\\\5\\end{pmatrix}$.",
+					"$\\|\\overrightarrow{AB}\\|=\\sqrt{(-5)^2+5^2}=\\sqrt{50}=\\textcolor{{{color:primary.0}}}{ 5\\sqrt{2} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées des points ajoutées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{89}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées des points ajoutées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées des points ajoutées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées des points ajoutées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{74}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées des points ajoutées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{34}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Coordonnées des points ajoutées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées d'un vecteur sont des différences : arrivée moins départ."
+			}
+		}
+	]
+}

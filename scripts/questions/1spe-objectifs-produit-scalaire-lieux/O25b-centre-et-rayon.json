@@ -1,0 +1,871 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > lieux de points",
+		"point": "1SPE-317"
+	},
+	"title": "Trouver l'ensemble des points M tels que MA·MB = k : cas 2",
+	"description": "Centre et rayon, avec des coordonnées et k non nul.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$ et $B(5\\,;2)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=5$ est un cercle de centre $I$ et de rayon $r$. Donne les valeurs exactes.\n\n$I(?\\,;\\,?)$\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "6",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "4",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "9",
+							"label": "Racine oubliée",
+							"message": "C'est le carré du rayon : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{21}",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient."
+						},
+						{
+							"answer": "2",
+							"label": "Cas du produit nul",
+							"message": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$, milieu de $[AB]$, a pour coordonnées $\\left(\\textcolor{{{color:primary.0}}}{ 3 }\\,;\\textcolor{{{color:primary.0}}}{ 2 }\\right)$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=\\dfrac{AB^2}{4}=4$.",
+					"$MI^2=5+4=9$, donc $r=\\textcolor{{{color:primary.0}}}{ 3 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;1)$ et $B(4\\,;1)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-5$ est un cercle de centre $I$ et de rayon $r$. Donne les valeurs exactes.\n\n$I(?\\,;\\,?)$\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "2",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "2",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Racine oubliée",
+							"message": "C'est le carré du rayon : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{31}",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient."
+						},
+						{
+							"answer": "3",
+							"label": "Cas du produit nul",
+							"message": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$, milieu de $[AB]$, a pour coordonnées $\\left(\\textcolor{{{color:primary.0}}}{ 1 }\\,;\\textcolor{{{color:primary.0}}}{ 1 }\\right)$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=\\dfrac{AB^2}{4}=9$.",
+					"$MI^2=-5+9=4$, donc $r=\\textcolor{{{color:primary.0}}}{ 2 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;-1)$ et $B(6\\,;7)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=11$ est un cercle de centre $I$ et de rayon $r$. Donne les valeurs exactes.\n\n$I(?\\,;\\,?)$\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "6",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "6",
+					"expectedErrors": [
+						{
+							"answer": "36",
+							"label": "Racine oubliée",
+							"message": "C'est le carré du rayon : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{111}",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient."
+						},
+						{
+							"answer": "5",
+							"label": "Cas du produit nul",
+							"message": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$, milieu de $[AB]$, a pour coordonnées $\\left(\\textcolor{{{color:primary.0}}}{ 3 }\\,;\\textcolor{{{color:primary.0}}}{ 3 }\\right)$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=\\dfrac{AB^2}{4}=25$.",
+					"$MI^2=11+25=36$, donc $r=\\textcolor{{{color:primary.0}}}{ 6 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(3\\,;4)$ et $B(1\\,;-2)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=6$ est un cercle de centre $I$ et de rayon $r$. Donne les valeurs exactes.\n\n$I(?\\,;\\,?)$\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "4",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "2",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Racine oubliée",
+							"message": "C'est le carré du rayon : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{46}",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient."
+						},
+						{
+							"answer": "\\sqrt{10}",
+							"label": "Cas du produit nul",
+							"message": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$, milieu de $[AB]$, a pour coordonnées $\\left(\\textcolor{{{color:primary.0}}}{ 2 }\\,;\\textcolor{{{color:primary.0}}}{ 1 }\\right)$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=\\dfrac{AB^2}{4}=10$.",
+					"$MI^2=6+10=16$, donc $r=\\textcolor{{{color:primary.0}}}{ 4 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;3)$ et $B(3\\,;5)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-1$ est un cercle de centre $I$ et de rayon $r$. Donne les valeurs exactes.\n\n$I(?\\,;\\,?)$\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "8",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Racine oubliée",
+							"message": "C'est le carré du rayon : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{19}",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient."
+						},
+						{
+							"answer": "\\sqrt{5}",
+							"label": "Cas du produit nul",
+							"message": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$, milieu de $[AB]$, a pour coordonnées $\\left(\\textcolor{{{color:primary.0}}}{ 1 }\\,;\\textcolor{{{color:primary.0}}}{ 4 }\\right)$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=\\dfrac{AB^2}{4}=5$.",
+					"$MI^2=-1+5=4$, donc $r=\\textcolor{{{color:primary.0}}}{ 2 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;-3)$ et $B(-4\\,;5)$. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=-9$ est un cercle de centre $I$ et de rayon $r$. Donne les valeurs exactes.\n\n$I(?\\,;\\,?)$\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "-2",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Différence au lieu de la somme",
+							"message": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+						},
+						{
+							"answer": "2",
+							"label": "Moitié oubliée",
+							"message": "Divise la somme par deux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Racine oubliée",
+							"message": "C'est le carré du rayon : prends la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{91}",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient."
+						},
+						{
+							"answer": "5",
+							"label": "Cas du produit nul",
+							"message": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$, milieu de $[AB]$, a pour coordonnées $\\left(\\textcolor{{{color:primary.0}}}{ -1 }\\,;\\textcolor{{{color:primary.0}}}{ 1 }\\right)$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, et $IA^2=\\dfrac{AB^2}{4}=25$.",
+					"$MI^2=-9+25=16$, donc $r=\\textcolor{{{color:primary.0}}}{ 4 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "2", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : prends la racine carrée."
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "2", "\\sqrt{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient."
+			}
+		},
+		{
+			"description": "Cas du produit nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : prends la racine carrée."
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "\\sqrt{31}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient."
+			}
+		},
+		{
+			"description": "Cas du produit nul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6", "3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "4", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : prends la racine carrée."
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3", "\\sqrt{111}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient."
+			}
+		},
+		{
+			"description": "Cas du produit nul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "-3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "2", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : prends la racine carrée."
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1", "\\sqrt{46}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient."
+			}
+		},
+		{
+			"description": "Cas du produit nul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1", "\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "4", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2", "4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "8", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : prends la racine carrée."
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "4", "\\sqrt{19}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient."
+			}
+		},
+		{
+			"description": "Cas du produit nul",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "4", "\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-3", "1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2", "1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Différence au lieu de la somme",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du milieu sont des moyennes : ajoute, puis divise par deux."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "2", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par deux."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "1", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : prends la racine carrée."
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "1", "\\sqrt{91}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient."
+			}
+		},
+		{
+			"description": "Cas du produit nul",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rayon est celui du cercle obtenu quand le produit scalaire est nul."
+			}
+		}
+	]
+}

@@ -1,0 +1,551 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-318"
+	},
+	"title": "Dire si un triangle est rectangle avec des produits scalaires : cas 1",
+	"description": "Coordonnées des trois sommets ; mêmes quatre choix.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;1)$, $B(3\\,;2)$ et $C(0\\,;3)$.\n\nLe triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit non vu",
+							"message": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2\\times(-1)+1\\times2=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-2\\times(-3)+(-1)\\times1=\\textcolor{{{color:primary.0}}}{ 5 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=1\\times3+(-2)\\times(-1)=\\textcolor{{{color:primary.0}}}{ 5 }$.",
+					"L'angle en $A$ est droit.",
+					"Le triangle $ABC$ est **rectangle en $A$**."
+				]
+			},
+			"hint": "Un sommet à la fois : calcule le produit scalaire des deux vecteurs qui partent de ce point."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;4)$, $B(1\\,;1)$ et $C(7\\,;3)$.\n\nLe triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit non vu",
+							"message": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=1\\times7+(-3)\\times(-1)=\\textcolor{{{color:primary.0}}}{ 10 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-1\\times6+3\\times2=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-7\\times(-6)+1\\times(-2)=\\textcolor{{{color:primary.0}}}{ 40 }$.",
+					"L'angle en $B$ est droit.",
+					"Le triangle $ABC$ est **rectangle en $B$**."
+				]
+			},
+			"hint": "Un sommet à la fois : calcule le produit scalaire des deux vecteurs qui partent de ce point."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;2)$, $B(4\\,;1)$ et $C(0\\,;-1)$.\n\nLe triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=5\\times1+(-1)\\times(-3)=\\textcolor{{{color:primary.0}}}{ 8 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-5\\times(-4)+1\\times(-2)=\\textcolor{{{color:primary.0}}}{ 18 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-1\\times4+3\\times2=\\textcolor{{{color:primary.0}}}{ 2 }$.",
+					"Aucun de ces produits scalaires n'est nul.",
+					"Le triangle $ABC$ est **non rectangle**."
+				]
+			},
+			"hint": "Un sommet à la fois : calcule le produit scalaire des deux vecteurs qui partent de ce point."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;0)$, $B(3\\,;1)$ et $C(1\\,;4)$.\n\nLe triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=5\\times3+1\\times4=\\textcolor{{{color:primary.0}}}{ 19 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-5\\times(-2)+(-1)\\times3=\\textcolor{{{color:primary.0}}}{ 7 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-3\\times2+(-4)\\times(-3)=\\textcolor{{{color:primary.0}}}{ 6 }$.",
+					"Aucun de ces produits scalaires n'est nul.",
+					"Le triangle $ABC$ est **non rectangle**."
+				]
+			},
+			"hint": "Un sommet à la fois : calcule le produit scalaire des deux vecteurs qui partent de ce point."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;-1)$, $B(5\\,;5)$ et $C(0\\,;0)$.\n\nLe triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit non vu",
+							"message": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3\\times(-2)+6\\times1=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-3\\times(-5)+(-6)\\times(-5)=\\textcolor{{{color:primary.0}}}{ 45 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=2\\times5+(-1)\\times5=\\textcolor{{{color:primary.0}}}{ 5 }$.",
+					"L'angle en $A$ est droit.",
+					"Le triangle $ABC$ est **rectangle en $A$**."
+				]
+			},
+			"hint": "Un sommet à la fois : calcule le produit scalaire des deux vecteurs qui partent de ce point."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;0)$, $B(4\\,;1)$ et $C(1\\,;5)$.\n\nLe triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4\\times1+1\\times5=\\textcolor{{{color:primary.0}}}{ 9 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-4\\times(-3)+(-1)\\times4=\\textcolor{{{color:primary.0}}}{ 8 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-1\\times3+(-5)\\times(-4)=\\textcolor{{{color:primary.0}}}{ 17 }$.",
+					"Aucun de ces produits scalaires n'est nul.",
+					"Le triangle $ABC$ est **non rectangle**."
+				]
+			},
+			"hint": "Un sommet à la fois : calcule le produit scalaire des deux vecteurs qui partent de ce point."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-3\\,;1)$, $B(1\\,;3)$ et $C(2\\,;1)$.\n\nLe triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sommet",
+							"message": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit non vu",
+							"message": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4\\times5+2\\times0=\\textcolor{{{color:primary.0}}}{ 20 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-4\\times1+(-2)\\times(-2)=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-5\\times(-1)+0\\times2=\\textcolor{{{color:primary.0}}}{ 5 }$.",
+					"L'angle en $B$ est droit.",
+					"Le triangle $ABC$ est **rectangle en $B$**."
+				]
+			},
+			"hint": "Un sommet à la fois : calcule le produit scalaire des deux vecteurs qui partent de ce point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Angle droit non vu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Angle droit non vu",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Angle droit non vu",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $B$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $A$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Mauvais sommet",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des deux vecteurs qui partent de $C$ : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Angle droit non vu",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois produits scalaires, un par sommet : l'un d'eux est nul."
+			}
+		}
+	]
+}
