@@ -9,8 +9,9 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 2 ; liste de 14 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : proposer les paquets du groupe « Suites géométriques ».
-- **En attente de David** : rien.
+- **Prochaine action** : après la validation du groupe « Suites géométriques », proposer les paquets du groupe
+  « Modéliser une évolution exponentielle ».
+- **En attente de David** : valider les paquets du groupe « Suites géométriques » (objectifs 1 à 7).
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
@@ -64,3 +65,41 @@ Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches :
 
 Les 12 points sont couverts pour les suites ; la partie « continu » de 038, 056, 044 et 061 revient au chapitre des
 fonctions exponentielles. L'objectif 14 ne vient d'aucun point : il vient de la situation « modèle de Malthus » du BO.
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs portent un coup de pouce, vu seulement dans « M'entraîner », et la notation u(n). Presque tous les
+« Me tester » de 1re spé tirent des termes ou des raisons négatifs : ils ne se reprennent pas.
+
+**Suites géométriques : proposé le 2026-12-29, à valider.** 16 modèles à créer.
+
+1. Reconnaître
+   - M'entraîner : `dfa271c2`, `d2067413`, `a43de156`.
+   - Me tester, à créer, « coche les suites géométriques » : parmi des listes de premiers termes ; parmi des formules
+     explicites ; parmi des relations de récurrence.
+2. Raison
+   - M'entraîner : `0b5c3db6`, `e8ca3f03`, et les deux modèles neufs.
+   - Me tester, à créer : deux termes qui se suivent (raison décimale, souvent plus petite que 1) ; formule explicite.
+3. Terme général
+   - M'entraîner : `c4887e49`, et les trois modèles neufs.
+   - Me tester, à créer : u(0) et la relation de récurrence ; u(1) et la raison ; deux termes qui se suivent.
+4. N'importe quel terme
+   - M'entraîner : `e0f3ac2f`, `f15045ec`, `a516b799`, et les trois modèles neufs.
+   - Me tester : `f15045ec` (formule explicite) ; à créer : relation de récurrence, rang éloigné ; rang plus petit ;
+     deux termes donnés, sans la raison.
+5. Sens de variation
+   - M'entraîner : `569e0140`, et le modèle neuf.
+   - Me tester : `acdf2fc5` (premier terme et raison) ; à créer : formule explicite ou relation de récurrence, écrite
+     avec une division ou un pourcentage.
+6. Placer les premiers termes
+   - M'entraîner : `13388e8f`, et les deux modèles neufs.
+   - Me tester, à créer : par la formule explicite ; par la relation de récurrence.
+7. Du nuage à la suite
+   - M'entraîner : `e8f08a19`, et les deux modèles neufs.
+   - Me tester, à créer : lire u(0) et la raison, nuage croissant ou décroissant ; écrire u(n) en fonction de n, nuage
+     qui commence au rang 1.
+
+Sans `1_GEN` : `a43de156`, `acdf2fc5` (1re spé).
+
+Écartés : `4f8f420a` (une variation arithmétique, des raisons négatives dans les choix), `e5bcf304` (v3 sur les termes
+nuls), `fa0fdde8` (deux termes de rangs p et p + 2, raison négative ; non attendu ici).
