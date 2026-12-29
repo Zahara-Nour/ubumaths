@@ -10,8 +10,8 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1 finie : liste de 30 objectifs en 7 groupes **validée par David le 2026-12-29**. Étape 2 en cours.
-- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 et 2 validés, groupe 3 proposé.
+- **État** : étape 1 finie : liste **validée par David le 2026-12-29** ; 29 objectifs en 7 groupes depuis le retrait du n° 14 (les autres gardent leur numéro). Étape 2 en cours.
+- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 à 3 validés, groupe 4 proposé.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
@@ -49,7 +49,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 11. Décomposer un entier en produit de facteurs premiers
 12. Dire si une fraction est irréductible
 13. Rendre une fraction irréductible
-14. Calculer avec des fractions et donner le résultat sous forme irréductible
+14. ~~Calculer avec des fractions et donner le résultat sous forme irréductible~~ (retiré, fait par `2de-calcul-algebrique`)
 
 **Problèmes sur les entiers**
 
@@ -86,7 +86,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 | 2-236, 2-418 multiple, diviseur              | 1 à 5, 8                                                  |
 | 2-419 pair, impair                           | 6, 7                                                      |
 | 2-239, 2-240 démonstrations                  | 9                                                         |
-| 2-238 fractions irréductibles                | 10 à 14                                                   |
+| 2-238 fractions irréductibles                | 10 à 13                                                   |
 | 2-237 problèmes                              | 15 à 18                                                   |
 | 2-208                                        | 19                                                        |
 | 2-209, 2-215, 2-412                          | 20, 22                                                    |
@@ -146,7 +146,7 @@ Sans le niveau 2de : `faf57d3b`, `c05f73ee`, `e81493f7`, `8cf8128d`, `815f1426` 
 
 `d264f7aa` mélange les objectifs 6 et 7 : dans aucun paquet, il reste au Bilan.
 
-**Nombres premiers et fractions : proposé le 2026-12-29, à valider.** 5 modèles à créer.
+**Nombres premiers et fractions : validé par David le 2026-12-29.** 5 modèles à créer.
 
 10. Nombre premier
     - M'entraîner : `415db113`, `2539c3fc`, `00f35c55` (3e).
@@ -162,7 +162,27 @@ Sans le niveau 2de : `faf57d3b`, `c05f73ee`, `e81493f7`, `8cf8128d`, `815f1426` 
 13. Rendre une fraction irréductible
     - M'entraîner : `9ffa1a39`, `cd02a2c3`, `90dca27a` (3e), `b0c57a57` (2de).
     - Me tester, à créer (tirés de `b0c57a57`) : facteurs communs 2 et 3 ; facteurs communs cachés, 7, 11 ou 13.
-14. Calculer avec des fractions : **retrait proposé**. Double les objectifs 15 à 17 de « Choisir la bonne écriture : le
+14. Calculer avec des fractions : **retiré, accord de David le 2026-12-29**. Double les objectifs 15 à 17 de « Choisir la bonne écriture : le
     calcul algébrique » (`2de-calcul-algebrique`, liste validée). `c8b439d7` reste au Bilan.
 
 Tous les modèles de 3e cités n'ont pas le niveau 2de ; `37ffa268`, `f15363a0` et `cd02a2c3` sont déjà dans les séries du chapitre.
+
+**Problèmes sur les entiers : proposé le 2026-12-29, à valider.** 10 modèles à créer.
+
+15. Quotient et reste
+    - M'entraîner : `c98c7039`, `3f4bacc6` (6e), `1c7a2f93` (3e).
+    - Me tester, à créer : le quotient et le reste (équipes complètes, élèves sans équipe) ; le quotient plus 1 (cars à
+      réserver) ; le reste seul (quel jour de la semaine dans 100 jours).
+16. Partage sans reste
+    - M'entraîner : `57519bba` (5e), `49a3d8ad` (3e).
+    - Me tester, à créer : le plus grand nombre de lots identiques et le contenu d'un lot ; cocher tous les nombres de lots
+      possibles parmi cinq.
+17. Deux évènements qui se reproduisent ensemble
+    - M'entraîner : `967a9f5b` (5e), `f4a88e1a` (3e, déjà dans les séries du chapitre).
+    - Me tester, à créer : au bout de combien de temps ; à quelle heure.
+18. Entiers consécutifs
+    - M'entraîner, à créer : écrire la somme de n, n + 1 et n + 2 en fonction de n ; et les deux modèles de « Me tester ».
+    - Me tester, à créer (tirés de `53c55b4a`) : trois entiers consécutifs ; deux nombres pairs ou deux impairs consécutifs.
+
+Les mots PGCD et PPCM ne sont pas dans le programme de 2de : les modèles neufs parlent de diviseur commun et de multiple
+commun. `0bd51758` et `53c55b4a` mélangent plusieurs objectifs : dans aucun paquet.
