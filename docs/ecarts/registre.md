@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V435 · L283 · M85 · C72 · D67 · T63 · E127
+Derniers numéros : V436 · L283 · M85 · C72 · D67 · T63 · E127
 
 ## Écarts
 
@@ -939,3 +939,4 @@ Derniers numéros : V435 · L283 · M85 · C72 · D67 · T63 · E127
 - L283 · bug latent · tests · Test instable en CI (`src/routes/api/srs/review/submit/__tests__/coup-de-pouce.test.ts`, premier test du fichier) : dépassement des 5 s le 2026-12-28 (PR #4783, shard 1/4), vert à la relance et en 84 ms en local ; rouge non systématique, cause non cherchée · preuve : à la main · à faire
 - V434 · bug visible · cours · Page « Mon cours » d'une classe (prof), à 390 px de large : le titre des chapitres n'apparaît pas et le numéro est écrasé, la ligne n'a plus de place entre la poignée et les boutons (`src/routes/(protected)/dashboard/teacher/cours/[classId]/+page.svelte`). Vu à l'écran le 2026-12-28, base locale. · preuve : à la main · à faire
 - V435 · bug visible · questions · Réponse à arrondir (precision decimal) dont l'attendu est une fraction calculée par eval : la bonne réponse montrée à l'élève est la fraction exacte (972/3125) au lieu de l'arrondi (0,311). Modèle publié a3aa8f4a (aperçu admin, répondre faux, lire la bonne réponse) ; à vérifier aussi : 27d77564, d95b5eff, 5ec00b89, 4057b985. Remède dans un modèle : finir l'expression par ;a3 · preuve : à la main · à faire
+- V436 · bug visible · questions · Réponse « vecteur » dans l'espace : si l'élève n'écrit pas un vecteur, le message dit « ses coordonnées (a ; b) », deux coordonnées, alors qu'il en faut trois (src/lib/questions/vectors/vector-answer.ts, VECTOR_FEEDBACK.notVector). Vu à l'écran le 2026-12-29, base locale, lot objectifs-tspe-equations-espace. · preuve : commande `f=src/lib/questions/vectors/vector-answer.ts; test -f "$f" && ! grep -q 'ses coordonnées (a ; b), séparées' "$f"` · à faire
