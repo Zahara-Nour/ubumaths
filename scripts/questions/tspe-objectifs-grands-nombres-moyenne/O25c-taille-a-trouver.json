@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-533"
+	},
+	"title": "Choisir la démarche pour un écart à l'espérance : cas 3",
+	"description": "Taille d'échantillon à trouver.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La masse d'un pain, en grammes, a pour espérance $250$ et pour variance $16$. On veut savoir combien de pains peser pour que la moyenne de leurs masses s'écarte de $250$ d'au moins $2$ grammes avec une probabilité inférieure à $0{,}05$.\n\nQuelle démarche choisis-tu ?\n\n```choix\n- Appliquer l'inégalité de Bienaymé-Tchebychev à une seule variable\n- Appliquer l'inégalité de concentration, avec la valeur de $n$ donnée\n- Écrire l'inégalité de concentration, puis résoudre une inéquation d'inconnue $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Il s'agit d'une moyenne, pas d'une seule variable."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "La taille de l'échantillon n'est pas connue : c'est elle qu'on cherche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On étudie une moyenne, et on cherche la taille $n$ de l'échantillon.",
+					"On écrit que le majorant de l'inégalité de concentration est inférieur ou égal à $0{,}05$, puis on résout."
+				]
+			},
+			"hint": "S'agit-il d'une seule variable ou d'une moyenne ? La taille de l'échantillon est-elle connue ?"
+		},
+		{
+			"statement": "On lance une punaise plusieurs fois pour estimer la probabilité $p$ qu'elle tombe sur la pointe. On veut que la fréquence observée soit à moins de $0{,}1$ de $p$ avec une probabilité d'au moins $0{,}9$. Combien de lancers faut-il faire ?\n\nQuelle démarche choisis-tu ?\n\n```choix\n- Appliquer l'inégalité de Bienaymé-Tchebychev à une seule variable\n- Appliquer l'inégalité de concentration, avec la valeur de $n$ donnée\n- Écrire l'inégalité de concentration, puis résoudre une inéquation d'inconnue $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Il s'agit d'une moyenne, pas d'une seule variable."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "La taille de l'échantillon n'est pas connue : c'est elle qu'on cherche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fréquence est une moyenne de variables de Bernoulli, et on cherche le nombre $n$ de lancers.",
+					"On écrit une condition sur le majorant de l'inégalité de concentration, puis on résout."
+				]
+			},
+			"hint": "S'agit-il d'une seule variable ou d'une moyenne ? La taille de l'échantillon est-elle connue ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'agit d'une moyenne, pas d'une seule variable."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La taille de l'échantillon n'est pas connue : c'est elle qu'on cherche."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'agit d'une moyenne, pas d'une seule variable."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La taille de l'échantillon n'est pas connue : c'est elle qu'on cherche."
+			}
+		}
+	]
+}

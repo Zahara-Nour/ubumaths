@@ -1,0 +1,252 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Résoudre un problème sur un total : cas 2",
+	"description": "Score formé de deux hasards différents.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à six faces et une pièce équilibrée. Le score $S$ est le numéro du dé, plus ${{a}}$ points si la pièce tombe sur « pile ». On admet que la variance du numéro du dé est $\\dfrac{ 35 }{ 12 }$.\n\nArrondis l'écart type au centième.\n\n$E(S)=?$ et $\\sigma(S)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8|10"
+				}
+			],
+			"conditions": ["floor(100*(sqrt(35/12+a^2/4))) != 100*(sqrt(35/12+a^2/4))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:7/2+a/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:7/2+a}}",
+							"label": "Probabilité oubliée",
+							"message": "« Pile » ne sort qu'une fois sur deux."
+						},
+						{
+							"answer": "{{eval:7/2}}",
+							"label": "Pièce oubliée",
+							"message": "Le score compte aussi la pièce."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sqrt(35/12+a^2/4);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(35/12)+a/2))/100}}",
+							"label": "Écarts types ajoutés",
+							"message": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+						},
+						{
+							"answer": "{{eval:round(100*(35/12+a^2/4))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance du total : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dé : espérance $3{,}5$. Pièce : ${{a}}$ ou $0$ point, espérance ${{eval:a/2}}$. Donc $E(S)=3{,}5+{{eval:a/2}}={{eval:7/2+a/2;d}}$.",
+					"La variance des points de la pièce est ${{eval:a/2}}^2={{eval:a^2/4}}$ : chaque valeur est à ${{eval:a/2}}$ de l'espérance.",
+					"Les deux lancers sont indépendants : $\\sigma(S)=\\sqrt{ \\dfrac{ 35 }{ 12 }+{{eval:a^2/4}} }\\approx{{eval:sqrt(35/12+a^2/4);a2}}$."
+				]
+			},
+			"hint": "Quelle est la loi des points apportés par la pièce ? Calcule son espérance et sa variance."
+		},
+		{
+			"statement": "Une roue donne $1$, $2$, $3$ ou $4$ points, avec la même probabilité : la variance de ce nombre est $1{,}25$. Une seconde roue donne ${{a}}$ points avec la probabilité $0{,}2$, et rien sinon. Les deux roues sont indépendantes. $S$ est le total des points.\n\nArrondis l'écart type au centième.\n\n$E(S)=?$ et $\\sigma(S)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|10|15|20"
+				}
+			],
+			"conditions": ["floor(100*(sqrt(5/4+4*a^2/25))) != 100*(sqrt(5/4+4*a^2/25))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5/2+a/5;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5/2+a}}",
+							"label": "Probabilité oubliée",
+							"message": "La seconde roue ne donne ${{a}}$ points qu'une fois sur cinq."
+						},
+						{
+							"answer": "{{eval:a/5}}",
+							"label": "Première roue oubliée",
+							"message": "Le total compte aussi la première roue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sqrt(5/4+4*a^2/25);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(5/4)+2*a/5))/100}}",
+							"label": "Écarts types ajoutés",
+							"message": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+						},
+						{
+							"answer": "{{eval:round(100*(5/4+4*a^2/25))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance du total : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Première roue : espérance $2{,}5$. Seconde roue : ${{a}}\\times0{,}2={{eval:a/5}}$. Donc $E(S)=2{,}5+{{eval:a/5}}={{eval:5/2+a/5;d}}$.",
+					"La seconde roue donne ${{a}}$ fois une variable de Bernoulli : sa variance est ${{a}}^2\\times0{,}2\\times0{,}8={{eval:4*a^2/25}}$.",
+					"Les roues sont indépendantes : $\\sigma(S)=\\sqrt{1{,}25+{{eval:4*a^2/25}}}\\approx{{eval:sqrt(5/4+4*a^2/25);a2}}$."
+				]
+			},
+			"hint": "Les points de la seconde roue sont ${{a}}$ fois une variable de Bernoulli."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["8{,}5", "5{,}28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["\\frac{27}{2}", "5{,}28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Pile » ne sort qu'une fois sur deux."
+			}
+		},
+		{
+			"description": "Pièce oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["\\frac{7}{2}", "5{,}28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le score compte aussi la pièce."
+			}
+		},
+		{
+			"description": "Écarts types ajoutés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["8{,}5", "6{,}71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["8{,}5", "27{,}92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance du total : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["4{,}5", "4{,}15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["\\frac{25}{2}", "4{,}15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde roue ne donne $10$ points qu'une fois sur cinq."
+			}
+		},
+		{
+			"description": "Première roue oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["2", "4{,}15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le total compte aussi la première roue."
+			}
+		},
+		{
+			"description": "Écarts types ajoutés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["4{,}5", "5{,}12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["4{,}5", "17{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance du total : l'écart type est sa racine carrée."
+			}
+		}
+	]
+}

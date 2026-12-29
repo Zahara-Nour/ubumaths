@@ -1,0 +1,212 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-621"
+	},
+	"title": "Calculer la dispersion d'une loi binomiale : cas 1",
+	"description": "Variance, n et p donnés.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit la loi binomiale $\\mathcal{B}\\left({{n}}\\,;{{eval:t/10;d}}\\right)$.\n\n$V(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|30|40|50|80|100"
+				},
+				{
+					"name": "t",
+					"expression": "1|2|3|4|6|7|8|9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(t)*(10-(t))/10^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(t)/10}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance $np$ : la variance est $np(1-p)$."
+						},
+						{
+							"answer": "{{eval:(t)*(10-(t))/10^2}}",
+							"label": "n oublié",
+							"message": "C'est la variance pour une seule épreuve : il y en a $n$."
+						},
+						{
+							"answer": "{{eval:n*(t)^2/10^2}}",
+							"label": "p au carré",
+							"message": "La variance est $np(1-p)$, pas $np^2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(X)=np(1-p)={{n}}\\times{{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:n*(t)*(10-(t))/10^2;d}}$."
+				]
+			},
+			"hint": "La variance fait intervenir la probabilité du succès et celle de l'échec."
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi binomiale $\\mathcal{B}\\left({{n}}\\,;\\dfrac{ 1 }{ {{q}} }\\right)$.\n\n$V(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12|18|24|30|36|48|60"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(1)*(q-(1))/q^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(1)/q}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance $np$ : la variance est $np(1-p)$."
+						},
+						{
+							"answer": "{{eval:(1)*(q-(1))/q^2}}",
+							"label": "n oublié",
+							"message": "C'est la variance pour une seule épreuve : il y en a $n$."
+						},
+						{
+							"answer": "{{eval:n*(1)^2/q^2}}",
+							"label": "p au carré",
+							"message": "La variance est $np(1-p)$, pas $np^2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(X)=np(1-p)={{n}}\\times\\dfrac{ 1 }{ {{q}} }\\times\\dfrac{ {{eval:q-1}} }{ {{q}} }={{eval:n*(1)*(q-(1))/q^2}}$."
+				]
+			},
+			"hint": "La variance fait intervenir la probabilité du succès et celle de l'échec."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"t": "3"
+			},
+			"answers": ["10{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"t": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance $n p$ : la variance est $n p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"t": "3"
+			},
+			"answers": ["\\frac{21}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance pour une seule épreuve : il y en a $n$."
+			}
+		},
+		{
+			"description": "p au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"t": "3"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est $n p \\left( 1 - p \\right)$, pas $n p^2$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "36",
+				"q": "5"
+			},
+			"answers": ["\\frac{144}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "36",
+				"q": "5"
+			},
+			"answers": ["\\frac{36}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance $n p$ : la variance est $n p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "36",
+				"q": "5"
+			},
+			"answers": ["\\frac{4}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance pour une seule épreuve : il y en a $n$."
+			}
+		},
+		{
+			"description": "p au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "36",
+				"q": "5"
+			},
+			"answers": ["\\frac{36}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est $n p \\left( 1 - p \\right)$, pas $n p^2$."
+			}
+		}
+	]
+}

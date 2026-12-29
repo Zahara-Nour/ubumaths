@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-522"
+	},
+	"title": "Résoudre un problème avec une transformation de X : cas 3",
+	"description": "Montant qui dépend du nombre d'échecs.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une compagnie vend ${{n}}$ billets. Chaque passager se présente avec la probabilité ${{eval:t/100;d}}$, indépendamment des autres. $X$ est le nombre de passagers présents. La compagnie rembourse ${{r}}$ € à chaque passager absent. $R$ est le montant remboursé, en euros.\n\nArrondis l'écart type au centième.\n\n$E(R)=?$ et $\\sigma(R)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "100|150|200|250"
+				},
+				{
+					"name": "t",
+					"expression": "80|85|90|95|96"
+				},
+				{
+					"name": "r",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": [
+				"floor(100*(abs(-r)*sqrt(n*(t)*(100-(t))/100^2))) != 100*(abs(-r)*sqrt(n*(t)*(100-(t))/100^2))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(-r)*n*(t)/100+(r*n);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*n*(t)/100}}",
+							"label": "Succès comptés",
+							"message": "Ce sont les passagers absents qui sont remboursés."
+						},
+						{
+							"answer": "{{eval:n-n*(t)/100}}",
+							"label": "Montant oublié",
+							"message": "C'est le nombre moyen d'absents : chacun reçoit ${{r}}$ €."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(-r)*sqrt(n*(t)*(100-(t))/100^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(t)*(100-(t))/100^2)))/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+						},
+						{
+							"answer": "{{eval:round(100*((-r)^2*n*(t)*(100-(t))/100^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{eval:t/100;d}})$ : $E(X)={{eval:n*(t)/100;d}}$ et $V(X)={{eval:n*(t)*(100-(t))/100^2;d}}$.",
+					"$R={{r}}({{n}}-X)=-{{r}}X+{{eval:r*n}}$, donc $E(R)={{eval:(-r)*n*(t)/100+(r*n);d}}$.",
+					"$\\sigma(R)=\\lvert-{{r}}\\rvert\\,\\sigma(X)\\approx{{eval:abs(r)*sqrt(n*(t)*(100-(t))/100^2);a2}}$."
+				]
+			},
+			"hint": "Combien y a-t-il de passagers absents quand $X$ sont présents ?"
+		},
+		{
+			"statement": "Un livreur dépose ${{n}}$ colis. Chacun arrive à l'heure avec la probabilité ${{eval:t/100;d}}$, indépendamment des autres. $X$ est le nombre de colis à l'heure. Chaque colis en retard lui coûte ${{r}}$ €. $M$ est le montant total des pénalités, en euros.\n\nArrondis l'écart type au centième.\n\n$E(M)=?$ et $\\sigma(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "40|50|60|80"
+				},
+				{
+					"name": "t",
+					"expression": "75|80|85|90"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"floor(100*(abs(-r)*sqrt(n*(t)*(100-(t))/100^2))) != 100*(abs(-r)*sqrt(n*(t)*(100-(t))/100^2))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(-r)*n*(t)/100+(r*n);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*n*(t)/100}}",
+							"label": "Succès comptés",
+							"message": "Ce sont les colis en retard qui coûtent une pénalité."
+						},
+						{
+							"answer": "{{eval:n-n*(t)/100}}",
+							"label": "Montant oublié",
+							"message": "C'est le nombre moyen de colis en retard : chacun coûte ${{r}}$ €."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(-r)*sqrt(n*(t)*(100-(t))/100^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(t)*(100-(t))/100^2)))/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+						},
+						{
+							"answer": "{{eval:round(100*((-r)^2*n*(t)*(100-(t))/100^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{eval:t/100;d}})$ : $E(X)={{eval:n*(t)/100;d}}$ et $V(X)={{eval:n*(t)*(100-(t))/100^2;d}}$.",
+					"$M={{r}}({{n}}-X)=-{{r}}X+{{eval:r*n}}$, donc $E(M)={{eval:(-r)*n*(t)/100+(r*n);d}}$.",
+					"$\\sigma(M)=\\lvert-{{r}}\\rvert\\,\\sigma(X)\\approx{{eval:abs(r)*sqrt(n*(t)*(100-(t))/100^2);a2}}$."
+				]
+			},
+			"hint": "Combien y a-t-il de colis en retard quand $X$ sont à l'heure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "250",
+				"t": "96",
+				"r": "50"
+			},
+			"answers": ["500", "154{,}92"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès comptés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "250",
+				"t": "96",
+				"r": "50"
+			},
+			"answers": ["12000", "154{,}92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les passagers absents qui sont remboursés."
+			}
+		},
+		{
+			"description": "Montant oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "250",
+				"t": "96",
+				"r": "50"
+			},
+			"answers": ["10", "154{,}92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'absents : chacun reçoit $50$ €."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "250",
+				"t": "96",
+				"r": "50"
+			},
+			"answers": ["500", "3{,}10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "250",
+				"t": "96",
+				"r": "50"
+			},
+			"answers": ["500", "24000{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "80",
+				"t": "75",
+				"r": "6"
+			},
+			"answers": ["120", "23{,}24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès comptés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "80",
+				"t": "75",
+				"r": "6"
+			},
+			"answers": ["360", "23{,}24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les colis en retard qui coûtent une pénalité."
+			}
+		},
+		{
+			"description": "Montant oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "80",
+				"t": "75",
+				"r": "6"
+			},
+			"answers": ["20", "23{,}24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de colis en retard : chacun coûte $6$ €."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "80",
+				"t": "75",
+				"r": "6"
+			},
+			"answers": ["120", "3{,}87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "80",
+				"t": "75",
+				"r": "6"
+			},
+			"answers": ["120", "540{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		}
+	]
+}

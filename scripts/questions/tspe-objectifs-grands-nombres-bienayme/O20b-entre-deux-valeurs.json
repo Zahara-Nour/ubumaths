@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-530"
+	},
+	"title": "Traduire un encadrement par un écart à l'espérance : cas 1",
+	"description": "X strictement entre deux valeurs.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nombre $X$ de clients d'un magasin en une heure a pour espérance ${{m}}$.\n\nQuelle probabilité est égale à $P({{eval:m-h}}<X<{{eval:m+h}})$ ?\n\n```choix\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:h}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:2*h}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|\\geqslant {{eval:h}}\\right)$\n- $P\\left(\\left|X-{{h}}\\right|<{{eval:m}}\\right)$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "30..80"
+				},
+				{
+					"name": "h",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Largeur au lieu de la distance",
+							"message": "${{eval:2*h}}$ est la distance entre les deux bornes : prends la distance de ${{m}}$ à une borne."
+						},
+						{
+							"answer": "2",
+							"label": "Contraire",
+							"message": "Cette écriture dit que $X$ est loin de ${{m}}$ : c'est le contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Rôles échangés",
+							"message": "L'écart se mesure à partir de l'espérance ${{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:m-h}}$ et ${{eval:m+h}}$ sont à la distance ${{h}}$ de ${{m}}$.",
+					"$X$ est strictement entre les deux : $\\left|X-{{m}}\\right|<{{eval:h}}$."
+				]
+			},
+			"hint": "À quelle distance de ${{m}}$ se trouvent les deux bornes ?"
+		},
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance ${{m}}$.\n\nQuelle probabilité est égale à $P\\left(X\\in\\left]{{eval:m-h}}\\,;{{eval:m+h}}\\right[\\right)$ ?\n\n```choix\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:h}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:2*h}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|\\geqslant {{eval:h}}\\right)$\n- $P\\left(\\left|X-{{h}}\\right|<{{eval:m}}\\right)$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "30..80"
+				},
+				{
+					"name": "h",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Largeur au lieu de la distance",
+							"message": "${{eval:2*h}}$ est la distance entre les deux bornes : prends la distance de ${{m}}$ à une borne."
+						},
+						{
+							"answer": "2",
+							"label": "Contraire",
+							"message": "Cette écriture dit que $X$ est loin de ${{m}}$ : c'est le contraire."
+						},
+						{
+							"answer": "3",
+							"label": "Rôles échangés",
+							"message": "L'écart se mesure à partir de l'espérance ${{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:m-h}}$ et ${{eval:m+h}}$ sont à la distance ${{h}}$ de ${{m}}$.",
+					"$X$ est strictement entre les deux : $\\left|X-{{m}}\\right|<{{eval:h}}$."
+				]
+			},
+			"hint": "À quelle distance de ${{m}}$ se trouvent les deux bornes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "71",
+				"h": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Largeur au lieu de la distance",
+			"variationIndex": 0,
+			"variables": {
+				"m": "71",
+				"h": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$34$ est la distance entre les deux bornes : prends la distance de $71$ à une borne."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "71",
+				"h": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture dit que $X$ est loin de $71$ : c'est le contraire."
+			}
+		},
+		{
+			"description": "Rôles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "71",
+				"h": "17"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart se mesure à partir de l'espérance $71$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "63",
+				"h": "14"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Largeur au lieu de la distance",
+			"variationIndex": 1,
+			"variables": {
+				"m": "63",
+				"h": "14"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$28$ est la distance entre les deux bornes : prends la distance de $63$ à une borne."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "63",
+				"h": "14"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture dit que $X$ est loin de $63$ : c'est le contraire."
+			}
+		},
+		{
+			"description": "Rôles échangés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "63",
+				"h": "14"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart se mesure à partir de l'espérance $63$."
+			}
+		}
+	]
+}

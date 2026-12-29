@@ -1,0 +1,284 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-525"
+	},
+	"title": "Écrire une variable comme somme : entrainement",
+	"description": "Nombre de succès, total de plusieurs parties, total avec un coefficient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On tire ${{n}}$ fois une carte dans un jeu, avec remise. $X$ est le nombre d'as obtenus. Pour chaque $k$, $B_k$ vaut $1$ si la $k$-ième carte est un as, et $0$ sinon.\n\nQuelle écriture est juste ?\n\n```choix\n- $X=B_1+B_2+\\cdots+B_{ {{n}} }$\n- $X={{n}}B_1$\n- $X=B_1\\times B_2\\times\\cdots\\times B_{ {{n}} }$\n- $X=\\dfrac{ B_1+B_2+\\cdots+B_{ {{n}} } }{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule épreuve",
+							"message": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "Ce produit vaut $1$ seulement si toutes les épreuves réussissent, et $0$ sinon."
+						},
+						{
+							"answer": "3",
+							"label": "Moyenne",
+							"message": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque succès compte pour $1$, chaque échec pour $0$ : ajouter les $B_k$ compte les succès.",
+					"$X=B_1+B_2+\\cdots+B_{ {{n}} }$."
+				]
+			},
+			"hint": "Que vaut chaque terme pour une seule épreuve ? Comment les rassembler ?"
+		},
+		{
+			"statement": "Zoé joue ${{n}}$ parties d'un même jeu. $G_k$ est son gain à la $k$-ième partie et $T$ son gain total.\n\nQuelle écriture est juste ?\n\n```choix\n- $T=G_1+G_2+\\cdots+G_{ {{n}} }$\n- $T={{n}}G_1$\n- $T=\\dfrac{ G_1+G_2+\\cdots+G_{ {{n}} } }{ {{n}} }$\n- $T=G_1\\times G_2\\times\\cdots\\times G_{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule épreuve",
+							"message": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+						},
+						{
+							"answer": "2",
+							"label": "Moyenne",
+							"message": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Pour un total, on ajoute les gains, on ne les multiplie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le gain total est la somme des gains de chaque partie.",
+					"$T=G_1+G_2+\\cdots+G_{ {{n}} }$. Ce n'est pas ${{n}}G_1$ : les parties n'ont pas toutes le même résultat."
+				]
+			},
+			"hint": "Que vaut chaque terme pour une seule épreuve ? Comment les rassembler ?"
+		},
+		{
+			"statement": "On lance un dé rouge, de numéro $R$, et un dé bleu, de numéro $B$. Le score $S$ est ${{a}}$ fois le numéro du dé rouge, plus le numéro du dé bleu.\n\nQuelle écriture est juste ?\n\n```choix\n- $S={{a}}R+B$\n- $S={{a}}(R+B)$\n- $S=R+{{a}}B$\n- $S={{a}}RB$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coefficient sur les deux dés",
+							"message": "Seul le numéro du dé rouge est multiplié par ${{a}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Dés échangés",
+							"message": "C'est le dé rouge qui compte ${{a}}$ fois, pas le dé bleu."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Les deux parties du score s'ajoutent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dé rouge apporte ${{a}}R$ points, le dé bleu apporte $B$ points.",
+					"$S={{a}}R+B$."
+				]
+			},
+			"hint": "Combien de points apporte chaque dé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit vaut $1$ seulement si toutes les épreuves réussissent, et $0$ sinon."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un total, on ajoute les gains, on ne les multiplie pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient sur les deux dés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le numéro du dé rouge est multiplié par $2$."
+			}
+		},
+		{
+			"description": "Dés échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dé rouge qui compte $2$ fois, pas le dé bleu."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parties du score s'ajoutent."
+			}
+		}
+	]
+}

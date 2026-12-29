@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-520"
+	},
+	"title": "Choisir la propriété à utiliser : cas 4",
+	"description": "Variance d'une somme, variables non indépendantes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance $10$ fois une pièce. $X$ est le nombre de « pile », $Y$ le nombre de « face ». On connaît $V(X)$ et $V(Y)$. On pose $S=X+Y$.\n\nQuelle propriété donne $V(S)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une espérance, et on cherche une variance."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette propriété demande que $X$ et $Y$ soient indépendantes, et elles ne le sont pas."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette propriété ne parle que d'une seule variable $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Y=10-X$ : les variables ne sont pas indépendantes, on ne peut pas ajouter les variances.",
+					"D'ailleurs $S=10$ à chaque fois, donc $V(S)=0$."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		},
+		{
+			"statement": "Un client achète $X$ pains et $Y$ gâteaux ; plus il achète de pains, plus il achète de gâteaux. On connaît $V(X)$ et $V(Y)$. Le nombre d'articles est $N=X+Y$.\n\nQuelle propriété donne $V(N)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une espérance, et on cherche une variance."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette propriété demande que $X$ et $Y$ soient indépendantes, et elles ne le sont pas."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette propriété ne parle que d'une seule variable $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche la variance d'une somme, mais $X$ et $Y$ ne sont pas indépendantes.",
+					"On ne peut pas ajouter les variances : il faudrait connaitre la loi de $N$."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une espérance, et on cherche une variance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété demande que $X$ et $Y$ soient indépendantes, et elles ne le sont pas."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété ne parle que d'une seule variable $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une espérance, et on cherche une variance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété demande que $X$ et $Y$ soient indépendantes, et elles ne le sont pas."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété ne parle que d'une seule variable $X$."
+			}
+		}
+	]
+}

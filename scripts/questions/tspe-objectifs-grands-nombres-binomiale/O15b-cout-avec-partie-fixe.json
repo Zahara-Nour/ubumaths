@@ -1,0 +1,310 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-522"
+	},
+	"title": "Résoudre un problème avec une transformation de X : cas 2",
+	"description": "Coût ou salaire avec une partie fixe.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un lot de ${{n}}$ pièces, chacune est défectueuse avec la probabilité ${{eval:t/100;d}}$, indépendamment des autres. Contrôler le lot coûte ${{b}}$ €, et réparer une pièce défectueuse coûte ${{a}}$ €. $C$ est le coût total, en euros.\n\nArrondis l'écart type au centième.\n\n$E(C)=?$ et $\\sigma(C)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "50|100|150|200"
+				},
+				{
+					"name": "t",
+					"expression": "2|4|5|6|8"
+				},
+				{
+					"name": "a",
+					"expression": "8..15"
+				},
+				{
+					"name": "b",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": [
+				"floor(100*(abs(a)*sqrt(n*(t)*(100-(t))/100^2))) != 100*(abs(a)*sqrt(n*(t)*(100-(t))/100^2))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*n*(t)/100+(b);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n*(t)/100}}",
+							"label": "Part fixe oubliée",
+							"message": "Il faut aussi payer le contrôle du lot."
+						},
+						{
+							"answer": "{{eval:n*(t)/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est le nombre moyen de pièces défectueuses, pas le coût."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(a)*sqrt(n*(t)*(100-(t))/100^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(t)*(100-(t))/100^2)))/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+						},
+						{
+							"answer": "{{eval:round(100*((a)^2*n*(t)*(100-(t))/100^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de pièces défectueuses suit la loi $\\mathcal{B}({{n}}\\,;{{eval:t/100;d}})$ : $E(X)={{eval:n*(t)/100;d}}$ et $V(X)={{eval:n*(t)*(100-(t))/100^2;d}}$.",
+					"$C={{a}}X+{{b}}$, donc $E(C)={{eval:(a)*n*(t)/100+(b);d}}$.",
+					"$\\sigma(C)={{a}}\\,\\sigma(X)\\approx{{eval:abs(a)*sqrt(n*(t)*(100-(t))/100^2);a2}}$."
+				]
+			},
+			"hint": "Écris $C$ avec le nombre $X$ de pièces défectueuses."
+		},
+		{
+			"statement": "Une vendeuse reçoit ${{b}}$ € par jour, plus ${{a}}$ € par abonnement vendu. Elle appelle ${{n}}$ personnes dans la journée ; chacune s'abonne avec la probabilité ${{eval:t/100;d}}$, indépendamment des autres. $S$ est son salaire du jour, en euros.\n\nArrondis l'écart type au centième.\n\n$E(S)=?$ et $\\sigma(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "40|50|60|80"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20"
+				},
+				{
+					"name": "a",
+					"expression": "4..12"
+				},
+				{
+					"name": "b",
+					"expression": "30|40|50|60"
+				}
+			],
+			"conditions": [
+				"floor(100*(abs(a)*sqrt(n*(t)*(100-(t))/100^2))) != 100*(abs(a)*sqrt(n*(t)*(100-(t))/100^2))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*n*(t)/100+(b);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n*(t)/100}}",
+							"label": "Part fixe oubliée",
+							"message": "Elle reçoit aussi une somme fixe chaque jour."
+						},
+						{
+							"answer": "{{eval:n*(t)/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est le nombre moyen d'abonnements vendus, pas le salaire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(a)*sqrt(n*(t)*(100-(t))/100^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(t)*(100-(t))/100^2)))/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+						},
+						{
+							"answer": "{{eval:round(100*((a)^2*n*(t)*(100-(t))/100^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ d'abonnements suit la loi $\\mathcal{B}({{n}}\\,;{{eval:t/100;d}})$ : $E(X)={{eval:n*(t)/100;d}}$ et $V(X)={{eval:n*(t)*(100-(t))/100^2;d}}$.",
+					"$S={{a}}X+{{b}}$, donc $E(S)={{eval:(a)*n*(t)/100+(b);d}}$.",
+					"$\\sigma(S)={{a}}\\,\\sigma(X)\\approx{{eval:abs(a)*sqrt(n*(t)*(100-(t))/100^2);a2}}$."
+				]
+			},
+			"hint": "Écris $S$ avec le nombre $X$ d'abonnements vendus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "4",
+				"a": "14",
+				"b": "30"
+			},
+			"answers": ["86", "27{,}43"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part fixe oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "4",
+				"a": "14",
+				"b": "30"
+			},
+			"answers": ["56", "27{,}43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi payer le contrôle du lot."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "4",
+				"a": "14",
+				"b": "30"
+			},
+			"answers": ["4", "27{,}43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de pièces défectueuses, pas le coût."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "4",
+				"a": "14",
+				"b": "30"
+			},
+			"answers": ["86", "1{,}96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100",
+				"t": "4",
+				"a": "14",
+				"b": "30"
+			},
+			"answers": ["86", "752{,}64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"t": "15",
+				"a": "5",
+				"b": "30"
+			},
+			"answers": ["60", "11{,}29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part fixe oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"t": "15",
+				"a": "5",
+				"b": "30"
+			},
+			"answers": ["30", "11{,}29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle reçoit aussi une somme fixe chaque jour."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"t": "15",
+				"a": "5",
+				"b": "30"
+			},
+			"answers": ["6", "11{,}29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'abonnements vendus, pas le salaire."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"t": "15",
+				"a": "5",
+				"b": "30"
+			},
+			"answers": ["60", "2{,}26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"t": "15",
+				"a": "5",
+				"b": "30"
+			},
+			"answers": ["60", "127{,}50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		}
+	]
+}

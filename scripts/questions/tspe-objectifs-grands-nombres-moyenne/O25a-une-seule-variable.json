@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-530"
+	},
+	"title": "Choisir la démarche pour un écart à l'espérance : cas 1",
+	"description": "Une seule variable.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La masse d'un pain, en grammes, a pour espérance $250$ et pour variance $16$. On achète un pain. On veut majorer la probabilité que sa masse s'écarte de $250$ d'au moins $10$ grammes.\n\nQuelle démarche choisis-tu ?\n\n```choix\n- Appliquer l'inégalité de Bienaymé-Tchebychev à une seule variable\n- Appliquer l'inégalité de concentration, avec la valeur de $n$ donnée\n- Écrire l'inégalité de concentration, puis résoudre une inéquation d'inconnue $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On étudie la masse d'un seul pain : c'est une seule variable, dont on connaît l'espérance et la variance.",
+					"L'inégalité de Bienaymé-Tchebychev suffit."
+				]
+			},
+			"hint": "S'agit-il d'une seule variable ou d'une moyenne ? La taille de l'échantillon est-elle connue ?"
+		},
+		{
+			"statement": "On lance $100$ fois une pièce équilibrée. Le nombre $X$ de « pile » suit une loi binomiale. On veut majorer la probabilité que $X$ s'écarte de $50$ d'au moins $20$.\n\nQuelle démarche choisis-tu ?\n\n```choix\n- Appliquer l'inégalité de Bienaymé-Tchebychev à une seule variable\n- Appliquer l'inégalité de concentration, avec la valeur de $n$ donnée\n- Écrire l'inégalité de concentration, puis résoudre une inéquation d'inconnue $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On étudie le nombre $X$ de « pile », pas une moyenne. On sait calculer $E(X)$ et $V(X)$.",
+					"L'inégalité de Bienaymé-Tchebychev, appliquée à $X$, suffit."
+				]
+			},
+			"hint": "S'agit-il d'une seule variable ou d'une moyenne ? La taille de l'échantillon est-elle connue ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."
+			}
+		}
+	]
+}

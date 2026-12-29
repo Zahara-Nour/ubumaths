@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Calculer la dispersion d'une moyenne d'échantillon : cas 1",
+	"description": "Variance de la moyenne.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On pèse ${{n}}$ fois le même objet, de façon indépendante. La variance d'une pesée est ${{eval:v/10;d}}$. $M$ est la moyenne des pesées.\n\n$V(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|25|40|50"
+				},
+				{
+					"name": "v",
+					"expression": "12..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v/10)/n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v/10}}",
+							"label": "Une seule variable",
+							"message": "C'est la variance d'une seule variable."
+						},
+						{
+							"answer": "{{eval:n*v/10}}",
+							"label": "Variance de la somme",
+							"message": "C'est la variance de la somme, pas celle de la moyenne."
+						},
+						{
+							"answer": "{{eval:v/(10*n^2)}}",
+							"label": "n au carré",
+							"message": "$V(S)$ vaut déjà ${{n}}$ fois la variance de la loi : en divisant par ${{n}}^2$, il reste une division par ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(M)=\\dfrac{ V(S) }{ {{n}}^2 }=\\dfrac{ {{n}}\\times{{eval:v/10;d}} }{ {{n}}^2 }=\\dfrac{ {{eval:v/10;d}} }{ {{n}} }={{eval:(v/10)/n;d}}$."
+				]
+			},
+			"hint": "$M=\\dfrac{ S }{ {{n}} }$ : par quoi la variance est-elle divisée ?"
+		},
+		{
+			"statement": "$(X_1, \\ldots, X_{ {{n}} })$ est un échantillon de taille ${{n}}$ d'une loi d'écart type ${{s}}$. On note $M=\\dfrac{ X_1+\\cdots+X_{ {{n}} } }{ {{n}} }$ sa moyenne.\n\n$V(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|25|40|50|100"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(s^2)/n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s/n}}",
+							"label": "Écart type au lieu de la variance",
+							"message": "${{s}}$ est un écart type : mets-le au carré."
+						},
+						{
+							"answer": "{{eval:s^2/n^2}}",
+							"label": "n au carré",
+							"message": "$V(S)$ vaut déjà ${{n}}$ fois la variance de la loi : en divisant par ${{n}}^2$, il reste une division par ${{n}}$."
+						},
+						{
+							"answer": "{{eval:n*s^2}}",
+							"label": "Variance de la somme",
+							"message": "C'est la variance de la somme, pas celle de la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi a pour variance ${{s}}^2={{eval:s^2}}$.",
+					"$V(M)=\\dfrac{ V(S) }{ {{n}}^2 }=\\dfrac{ {{n}}\\times{{eval:s^2;d}} }{ {{n}}^2 }=\\dfrac{ {{eval:s^2;d}} }{ {{n}} }={{eval:(s^2)/n;d}}$."
+				]
+			},
+			"hint": "$M=\\dfrac{ S }{ {{n}} }$ : par quoi la variance est-elle divisée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"v": "27"
+			},
+			"answers": ["0{,}135"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule variable",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"v": "27"
+			},
+			"answers": ["\\frac{27}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance d'une seule variable."
+			}
+		},
+		{
+			"description": "Variance de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"v": "27"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de la somme, pas celle de la moyenne."
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"v": "27"
+			},
+			"answers": ["\\frac{27}{4000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$V \\left( S \\right)$ vaut déjà $20$ fois la variance de la loi : en divisant par $20^2$, il reste une division par $20$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"s": "2"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart type au lieu de la variance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"s": "2"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est un écart type : mets-le au carré."
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"s": "2"
+			},
+			"answers": ["\\frac{1}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$V \\left( S \\right)$ vaut déjà $10$ fois la variance de la loi : en divisant par $10^2$, il reste une division par $10$."
+			}
+		},
+		{
+			"description": "Variance de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"s": "2"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de la somme, pas celle de la moyenne."
+			}
+		}
+	]
+}

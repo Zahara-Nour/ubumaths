@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-531"
+	},
+	"title": "Majorer la probabilité qu'une moyenne s'écarte de l'espérance : cas 2",
+	"description": "Fréquence de succès, variance à calculer.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ fois une punaise, qui tombe sur la pointe avec la probabilité ${{eval:t/10;d}}$. $F$ est la fréquence des lancers où elle tombe sur la pointe.\n\nD'après l'inégalité de concentration :\n\n$P\\left(\\left|F-{{eval:t/10;d}}\\right|\\geqslant{{eval:k/100;d}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "500|1000|2000|4000|5000"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "5|10"
+				}
+			],
+			"conditions": ["t*(10-t)/100 < n*(k/100)^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t*(10-t)/100/(n*(k/100)^2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(t/10)/(n*(k/100)^2)}}",
+							"label": "p au lieu de p(1 − p)",
+							"message": "La variance d'une épreuve de Bernoulli est $p(1-p)$, pas $p$."
+						},
+						{
+							"answer": "{{eval:t*(10-t)/100/(n*k/100)}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						},
+						{
+							"answer": "{{eval:t*(10-t)/100/(k/100)^2}}",
+							"label": "n oublié",
+							"message": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque épreuve a pour variance $p(1-p)={{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:t*(10-t)/100;d}}$.",
+					"Le majorant est $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times{{eval:k/100;d}}^2 }={{eval:t*(10-t)/100/(n*(k/100)^2);d}}$."
+				]
+			},
+			"hint": "La fréquence est la moyenne de variables de Bernoulli. Quelle est leur variance ?"
+		},
+		{
+			"statement": "Une urne contient une proportion ${{eval:t/10;d}}$ de boules rouges. On tire ${{n}}$ fois une boule, avec remise. $F$ est la fréquence des boules rouges obtenues.\n\nD'après l'inégalité de concentration :\n\nLa probabilité que $F$ s'écarte de ${{eval:t/10;d}}$ d'au moins ${{eval:k/100;d}}$ est inférieure ou égale à $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "500|1000|2000|4000|5000"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "5|10"
+				}
+			],
+			"conditions": ["t*(10-t)/100 < n*(k/100)^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t*(10-t)/100/(n*(k/100)^2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(t/10)/(n*(k/100)^2)}}",
+							"label": "p au lieu de p(1 − p)",
+							"message": "La variance d'une épreuve de Bernoulli est $p(1-p)$, pas $p$."
+						},
+						{
+							"answer": "{{eval:t*(10-t)/100/(n*k/100)}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						},
+						{
+							"answer": "{{eval:t*(10-t)/100/(k/100)^2}}",
+							"label": "n oublié",
+							"message": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque épreuve a pour variance $p(1-p)={{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:t*(10-t)/100;d}}$.",
+					"Le majorant est $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times{{eval:k/100;d}}^2 }={{eval:t*(10-t)/100/(n*(k/100)^2);d}}$."
+				]
+			},
+			"hint": "La fréquence est la moyenne de variables de Bernoulli. Quelle est leur variance ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1000",
+				"t": "9",
+				"k": "10"
+			},
+			"answers": ["0{,}009"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p au lieu de p(1 − p)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1000",
+				"t": "9",
+				"k": "10"
+			},
+			"answers": ["\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance d'une épreuve de Bernoulli est $p \\left( 1 - p \\right)$, pas $p$."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1000",
+				"t": "9",
+				"k": "10"
+			},
+			"answers": ["\\frac{9}{10000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1000",
+				"t": "9",
+				"k": "10"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5000",
+				"t": "7",
+				"k": "5"
+			},
+			"answers": ["0{,}0168"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p au lieu de p(1 − p)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5000",
+				"t": "7",
+				"k": "5"
+			},
+			"answers": ["\\frac{7}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance d'une épreuve de Bernoulli est $p \\left( 1 - p \\right)$, pas $p$."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5000",
+				"t": "7",
+				"k": "5"
+			},
+			"answers": ["\\frac{21}{25000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5000",
+				"t": "7",
+				"k": "5"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+			}
+		}
+	]
+}

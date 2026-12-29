@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Calculer la dispersion d'une somme d'échantillon : cas 1",
+	"description": "Variance de la somme.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On mesure ${{n}}$ fois la durée d'une réaction, de façon indépendante. La variance d'une mesure est ${{eval:v/10;d}}$. $S$ est la somme des mesures.\n\n$V(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|25|30|40|50"
+				},
+				{
+					"name": "v",
+					"expression": "12..48"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(v/10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v/10}}",
+							"label": "Une seule variable",
+							"message": "C'est la variance d'une seule variable."
+						},
+						{
+							"answer": "{{eval:n^2*v/10}}",
+							"label": "n au carré",
+							"message": "Les ${{n}}$ variables sont indépendantes : les variances s'ajoutent, on multiplie par ${{n}}$ et pas par ${{n}}^2$."
+						},
+						{
+							"answer": "{{eval:v/(10*n)}}",
+							"label": "Divisée par n",
+							"message": "Diviser par ${{n}}$ sert pour la moyenne ; pour la somme, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les variables sont indépendantes, les variances s'ajoutent : $V(S)={{n}}\\times{{eval:v/10;d}}={{eval:n*(v/10);d}}$."
+				]
+			},
+			"hint": "Les variances s'ajoutent : commence par $V(S)$."
+		},
+		{
+			"statement": "$(X_1, \\ldots, X_{ {{n}} })$ est un échantillon de taille ${{n}}$ d'une loi d'écart type ${{eval:s/10;d}}$. On pose $S=X_1+\\cdots+X_{ {{n}} }$.\n\n$V(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|30|40|50|100"
+				},
+				{
+					"name": "s",
+					"expression": "11..29"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(s^2/100);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*s/10}}",
+							"label": "Écart type au lieu de la variance",
+							"message": "${{eval:s/10;d}}$ est un écart type : mets-le au carré."
+						},
+						{
+							"answer": "{{eval:n^2*s^2/100}}",
+							"label": "n au carré",
+							"message": "Les ${{n}}$ variables sont indépendantes : les variances s'ajoutent, on multiplie par ${{n}}$ et pas par ${{n}}^2$."
+						},
+						{
+							"answer": "{{eval:s^2/100}}",
+							"label": "Une seule variable",
+							"message": "C'est la variance d'une seule variable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi a pour variance ${{eval:s/10;d}}^2={{eval:s^2/100;d}}$.",
+					"Les variables sont indépendantes, les variances s'ajoutent : $V(S)={{n}}\\times{{eval:s^2/100;d}}={{eval:n*(s^2/100);d}}$."
+				]
+			},
+			"hint": "Les variances s'ajoutent : commence par $V(S)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"v": "13"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule variable",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"v": "13"
+			},
+			"answers": ["\\frac{13}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance d'une seule variable."
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"v": "13"
+			},
+			"answers": ["3250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $50$ variables sont indépendantes : les variances s'ajoutent, on multiplie par $50$ et pas par $50^2$."
+			}
+		},
+		{
+			"description": "Divisée par n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "50",
+				"v": "13"
+			},
+			"answers": ["\\frac{13}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par $50$ sert pour la moyenne ; pour la somme, on multiplie."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"s": "24"
+			},
+			"answers": ["230{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart type au lieu de la variance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"s": "24"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2.4$ est un écart type : mets-le au carré."
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"s": "24"
+			},
+			"answers": ["9216"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $40$ variables sont indépendantes : les variances s'ajoutent, on multiplie par $40$ et pas par $40^2$."
+			}
+		},
+		{
+			"description": "Une seule variable",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40",
+				"s": "24"
+			},
+			"answers": ["\\frac{144}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance d'une seule variable."
+			}
+		}
+	]
+}

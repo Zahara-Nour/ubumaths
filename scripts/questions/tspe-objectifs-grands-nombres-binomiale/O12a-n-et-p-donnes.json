@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-522"
+	},
+	"title": "Calculer l'espérance d'une loi binomiale : cas 1",
+	"description": "n et p sont donnés.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ suit la loi binomiale $\\mathcal{B}\\left({{n}}\\,;{{eval:t/100;d}}\\right)$.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|40|50|60|80|120|150|200"
+				},
+				{
+					"name": "t",
+					"expression": "5..45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(t)*(100-(t))/100^2}}",
+							"label": "Variance",
+							"message": "C'est la variance : l'espérance est $np$."
+						},
+						{
+							"answer": "{{eval:n*(100-(t))/100}}",
+							"label": "Échecs comptés",
+							"message": "C'est le nombre moyen d'échecs : l'espérance est $np$."
+						},
+						{
+							"answer": "{{eval:(t)/100}}",
+							"label": "n oublié",
+							"message": "C'est l'espérance pour une seule épreuve : il y en a $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$E(X)=np={{n}}\\times{{eval:t/100;d}}={{eval:n*t/100;d}}$."]
+			},
+			"hint": "Combien de succès, en moyenne, sur $n$ épreuves ?"
+		},
+		{
+			"statement": "La variable aléatoire $X$ suit la loi binomiale $\\mathcal{B}\\left({{n}}\\,;\\dfrac{ 1 }{ {{q}} }\\right)$.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12|18|24|30|36|48|60"
+				},
+				{
+					"name": "q",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(1)*(q-(1))/q^2}}",
+							"label": "Variance",
+							"message": "C'est la variance : l'espérance est $np$."
+						},
+						{
+							"answer": "{{eval:n*(q-(1))/q}}",
+							"label": "Échecs comptés",
+							"message": "C'est le nombre moyen d'échecs : l'espérance est $np$."
+						},
+						{
+							"answer": "{{eval:(1)/q}}",
+							"label": "n oublié",
+							"message": "C'est l'espérance pour une seule épreuve : il y en a $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$E(X)=np={{n}}\\times\\dfrac{ 1 }{ {{q}} }={{eval:n/q}}$."]
+			},
+			"hint": "Combien de succès, en moyenne, sur $n$ épreuves ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "150",
+				"t": "13"
+			},
+			"answers": ["19{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance",
+			"variationIndex": 0,
+			"variables": {
+				"n": "150",
+				"t": "13"
+			},
+			"answers": ["\\frac{3393}{200}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'espérance est $n p$."
+			}
+		},
+		{
+			"description": "Échecs comptés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "150",
+				"t": "13"
+			},
+			"answers": ["\\frac{261}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'échecs : l'espérance est $n p$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "150",
+				"t": "13"
+			},
+			"answers": ["\\frac{13}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance pour une seule épreuve : il y en a $n$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18",
+				"q": "7"
+			},
+			"answers": ["\\frac{18}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18",
+				"q": "7"
+			},
+			"answers": ["\\frac{108}{49}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'espérance est $n p$."
+			}
+		},
+		{
+			"description": "Échecs comptés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18",
+				"q": "7"
+			},
+			"answers": ["\\frac{108}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'échecs : l'espérance est $n p$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18",
+				"q": "7"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance pour une seule épreuve : il y en a $n$."
+			}
+		}
+	]
+}

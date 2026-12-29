@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-530"
+	},
+	"title": "Minorer la probabilité d'un intervalle centré : entrainement",
+	"description": "L'intervalle est donné, variance ou écart type.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance ${{m}}$ et pour variance ${{v}}$.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\n$P({{eval:m-r}}<X<{{eval:m+r}})\\geqslant?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "40..90"
+				},
+				{
+					"name": "c",
+					"expression": "0..16"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|2|{{if:c==1|3|{{if:c==2|4|{{if:c==3|6|{{if:c==4|7|{{if:c==5|9|{{if:c==6|12|{{if:c==7|16|{{if:c==8|9|{{if:c==9|12|{{if:c==10|15|{{if:c==11|20|{{if:c==12|25|{{if:c==13|30|{{if:c==14|36|{{if:c==15|50|60}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|5|{{if:c==1|5|{{if:c==2|5|{{if:c==3|5|{{if:c==4|5|{{if:c==5|5|{{if:c==6|5|{{if:c==7|5|{{if:c==8|10|{{if:c==9|10|{{if:c==10|10|{{if:c==11|10|{{if:c==12|10|{{if:c==13|10|{{if:c==14|20|{{if:c==15|20|20}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(v)/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v)/r^2}}",
+							"label": "Contraire oublié",
+							"message": "Ce nombre majore la probabilité d'être loin de l'espérance : passe au contraire."
+						},
+						{
+							"answer": "{{eval:1-(v)/(4*r^2)}}",
+							"label": "Largeur au lieu de l'écart",
+							"message": "L'écart est la distance de ${{m}}$ à une borne, pas la largeur de l'intervalle."
+						},
+						{
+							"answer": "{{eval:1-v/r}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise la variance par le **carré** de l'écart."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:m-r}}<X<{{eval:m+r}}$ veut dire $\\left|X-{{m}}\\right|<{{r}}$.",
+					"C'est le contraire de $\\left|X-{{m}}\\right|\\geqslant{{r}}$, de probabilité au plus $\\dfrac{ {{v}} }{ {{r}}^2 }={{eval:(v)/r^2;d}}$.",
+					"Le minorant est $1-{{eval:(v)/r^2;d}}={{eval:1-(v)/r^2;d}}$."
+				]
+			},
+			"hint": "Écris l'encadrement avec une valeur absolue, puis passe au contraire."
+		},
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance ${{m}}$ et pour écart type ${{s}}$.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\n$P({{eval:m-r}}<X<{{eval:m+r}})\\geqslant?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "40..90"
+				},
+				{
+					"name": "c",
+					"expression": "0..13"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|2|{{if:c==1|3|{{if:c==2|4|{{if:c==3|3|{{if:c==4|4|{{if:c==5|5|{{if:c==6|6|{{if:c==7|7|{{if:c==8|4|{{if:c==9|6|{{if:c==10|5|{{if:c==11|10|{{if:c==12|8|10}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|5|{{if:c==1|5|{{if:c==2|5|{{if:c==3|10|{{if:c==4|10|{{if:c==5|10|{{if:c==6|10|{{if:c==7|10|{{if:c==8|20|{{if:c==9|20|{{if:c==10|20|{{if:c==11|25|{{if:c==12|20|20}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": ["(1-(s^2)/(4*r^2)) != (1-s/r^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(s^2)/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(s^2)/r^2}}",
+							"label": "Contraire oublié",
+							"message": "Ce nombre majore la probabilité d'être loin de l'espérance : passe au contraire."
+						},
+						{
+							"answer": "{{eval:1-(s^2)/(4*r^2)}}",
+							"label": "Largeur au lieu de l'écart",
+							"message": "L'écart est la distance de ${{m}}$ à une borne, pas la largeur de l'intervalle."
+						},
+						{
+							"answer": "{{eval:1-s/r^2}}",
+							"label": "Écart type au lieu de la variance",
+							"message": "${{s}}$ est l'écart type : la variance est son carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:m-r}}<X<{{eval:m+r}}$ veut dire $\\left|X-{{m}}\\right|<{{r}}$. De plus, $V(X)={{s}}^2={{eval:s^2}}$.",
+					"C'est le contraire de $\\left|X-{{m}}\\right|\\geqslant{{r}}$, de probabilité au plus $\\dfrac{ {{eval:s^2}} }{ {{r}}^2 }={{eval:(s^2)/r^2;d}}$.",
+					"Le minorant est $1-{{eval:(s^2)/r^2;d}}={{eval:1-(s^2)/r^2;d}}$."
+				]
+			},
+			"hint": "Écris l'encadrement avec une valeur absolue, puis passe au contraire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "41",
+				"c": "12"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "41",
+				"c": "12"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre majore la probabilité d'être loin de l'espérance : passe au contraire."
+			}
+		},
+		{
+			"description": "Largeur au lieu de l'écart",
+			"variationIndex": 0,
+			"variables": {
+				"m": "41",
+				"c": "12"
+			},
+			"answers": ["\\frac{15}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart est la distance de $41$ à une borne, pas la largeur de l'intervalle."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"m": "41",
+				"c": "12"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise la variance par le **carré** de l'écart."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "71",
+				"c": "5"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "71",
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre majore la probabilité d'être loin de l'espérance : passe au contraire."
+			}
+		},
+		{
+			"description": "Largeur au lieu de l'écart",
+			"variationIndex": 1,
+			"variables": {
+				"m": "71",
+				"c": "5"
+			},
+			"answers": ["\\frac{15}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart est la distance de $71$ à une borne, pas la largeur de l'intervalle."
+			}
+		},
+		{
+			"description": "Écart type au lieu de la variance",
+			"variationIndex": 1,
+			"variables": {
+				"m": "71",
+				"c": "5"
+			},
+			"answers": ["\\frac{19}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$ est l'écart type : la variance est son carré."
+			}
+		}
+	]
+}
