@@ -8,9 +8,10 @@ status: étape 1 validée, étape 2 en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 22 objectifs validée par David le 2026-12-29.
+- **État** : relevé en prod fait ; liste de 22 objectifs et paquets du groupe 1 (13 modèles) validés par David le 2026-12-29 ;
+  paquets du groupe 2 proposés.
 - **Prochaine action** : les deux paquets de chaque objectif, groupe par groupe (étape 2).
-- **En attente de David** : valider les paquets du premier groupe.
+- **En attente de David** : valider les paquets du groupe 2 (projeté orthogonal et distance).
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
@@ -78,7 +79,7 @@ vecteur normal. La tangente a déjà des modèles dans le chapitre (`9901905a` v
 
 `71d10661`, `e710f32f` et `ecb6c280` servent aussi en Tle spé : ne pas les découper sur place.
 
-**Vecteur normal et équations de droites : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+**Vecteur normal et équations de droites : validé par David le 2026-12-29.** 13 modèles à créer.
 
 1. Donner un vecteur normal
    - M'entraîner : `71d10661`.
@@ -103,3 +104,21 @@ vecteur normal. La tangente a déjà des modèles dans le chapitre (`9901905a` v
      [AB] ; vecteur BC et A) : un modèle, où l'on demande une médiatrice, une hauteur, une perpendiculaire ou une tangente.
 
 `ecb6c280` n'est dans aucun paquet : question de cours, elle reste dans la série Cours.
+
+**Projeté orthogonal et distance : proposé le 2026-12-29, à valider.** 8 modèles à créer. `e0f35980` sert aussi en Tle spé ;
+question de cours, il n'est dans aucun paquet.
+
+7. Projeté orthogonal ou non
+   - M'entraîner, à créer : un modèle guidé (H est-il sur d ? le vecteur MH est-il colinéaire au vecteur normal ?).
+   - Me tester, à créer : un modèle à trois choix (oui ; non, H n'est pas sur d ; non, (MH) n'est pas perpendiculaire à d).
+8. Coordonnées du projeté orthogonal
+   - M'entraîner : `bd4bf029`, `9bea5ec2`.
+   - Me tester, à créer : droite donnée par une équation, dont une droite parallèle à un axe ; droite donnée par deux
+     points, ou par un point et un vecteur directeur.
+9. Distance d'un point à une droite
+   - M'entraîner : `4cb98be9`, `f6c423de`.
+   - Me tester, à créer, en valeur exacte et sans parler du projeté : droite donnée par une équation ; droite donnée par
+     deux points.
+10. Symétrique d'un point par rapport à une droite
+    - M'entraîner, à créer : un modèle guidé (le projeté H, puis H milieu de [MM′]).
+    - Me tester, à créer : un modèle.
