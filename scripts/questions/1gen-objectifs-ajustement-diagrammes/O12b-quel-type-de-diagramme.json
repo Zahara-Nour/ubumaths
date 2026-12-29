@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "1GEN-006"
+	},
+	"title": "Choisir un diagramme : cas 2",
+	"description": "Type de diagramme à demander au tableur selon ce qu'on veut montrer.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une feuille de calcul contient le budget d'une famille : loyer, courses, transports, loisirs. On veut montrer quelle part du budget total prend chaque dépense.\n\nLe diagramme qui convient le mieux est :\n\n```choix\nmelanger: non\n- un diagramme circulaire\n- des barres côte à côte\n- un nuage de points\n- une courbe en fonction du temps\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "des barres côte à côte",
+							"message": "Des barres comparent des effectifs, catégorie par catégorie."
+						},
+						{
+							"answer": "2",
+							"label": "un nuage de points",
+							"message": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+						},
+						{
+							"answer": "3",
+							"label": "une courbe en fonction du temps",
+							"message": "Une courbe suit une seule quantité au cours du temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On montre comment un total se partage : chaque dépense est une part du disque.",
+					"On choisit **un diagramme circulaire**."
+				]
+			},
+			"hint": "Que veut-on montrer : un partage, une comparaison, un lien entre deux nombres ou une évolution ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient le nombre de filles et le nombre de garçons qui pratiquent le judo, la natation, le tennis et la danse. On veut comparer, pour chaque sport, ces deux nombres.\n\nLe diagramme qui convient le mieux est :\n\n```choix\nmelanger: non\n- un diagramme circulaire\n- des barres côte à côte\n- un nuage de points\n- une courbe en fonction du temps\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "un diagramme circulaire",
+							"message": "Un diagramme circulaire montre comment un seul total se partage."
+						},
+						{
+							"answer": "2",
+							"label": "un nuage de points",
+							"message": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+						},
+						{
+							"answer": "3",
+							"label": "une courbe en fonction du temps",
+							"message": "Une courbe suit une seule quantité au cours du temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare deux effectifs dans chaque catégorie : il faut deux barres voisines par sport.",
+					"On choisit **des barres côte à côte**."
+				]
+			},
+			"hint": "Que veut-on montrer : un partage, une comparaison, un lien entre deux nombres ou une évolution ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient la taille et la pointure de 40 personnes. On veut voir si les personnes les plus grandes ont aussi les plus grands pieds.\n\nLe diagramme qui convient le mieux est :\n\n```choix\nmelanger: non\n- un diagramme circulaire\n- des barres côte à côte\n- un nuage de points\n- une courbe en fonction du temps\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "un diagramme circulaire",
+							"message": "Un diagramme circulaire montre comment un seul total se partage."
+						},
+						{
+							"answer": "1",
+							"label": "des barres côte à côte",
+							"message": "Des barres comparent des effectifs, catégorie par catégorie."
+						},
+						{
+							"answer": "3",
+							"label": "une courbe en fonction du temps",
+							"message": "Une courbe suit une seule quantité au cours du temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un lien entre deux nombres : chaque personne donne un point, sa taille en abscisse et sa pointure en ordonnée.",
+					"On choisit **un nuage de points**."
+				]
+			},
+			"hint": "Que veut-on montrer : un partage, une comparaison, un lien entre deux nombres ou une évolution ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient la température d'une salle, relevée toutes les heures pendant une journée. On veut montrer comment elle évolue.\n\nLe diagramme qui convient le mieux est :\n\n```choix\nmelanger: non\n- un diagramme circulaire\n- des barres côte à côte\n- un nuage de points\n- une courbe en fonction du temps\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "un diagramme circulaire",
+							"message": "Un diagramme circulaire montre comment un seul total se partage."
+						},
+						{
+							"answer": "1",
+							"label": "des barres côte à côte",
+							"message": "Des barres comparent des effectifs, catégorie par catégorie."
+						},
+						{
+							"answer": "2",
+							"label": "un nuage de points",
+							"message": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suit une seule quantité au cours de la journée : les heures sont en abscisse, la température en ordonnée.",
+					"On choisit **une courbe en fonction du temps**."
+				]
+			},
+			"hint": "Que veut-on montrer : un partage, une comparaison, un lien entre deux nombres ou une évolution ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient le nombre de votes obtenus par quatre candidats. On veut montrer si l'un d'eux a eu plus de la moitié des voix.\n\nLe diagramme qui convient le mieux est :\n\n```choix\nmelanger: non\n- un diagramme circulaire\n- des barres côte à côte\n- un nuage de points\n- une courbe en fonction du temps\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "des barres côte à côte",
+							"message": "Des barres comparent des effectifs, catégorie par catégorie."
+						},
+						{
+							"answer": "2",
+							"label": "un nuage de points",
+							"message": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+						},
+						{
+							"answer": "3",
+							"label": "une courbe en fonction du temps",
+							"message": "Une courbe suit une seule quantité au cours du temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moitié des voix, c'est un demi-disque : un secteur plus grand se voit tout de suite.",
+					"On choisit **un diagramme circulaire**."
+				]
+			},
+			"hint": "Que veut-on montrer : un partage, une comparaison, un lien entre deux nombres ou une évolution ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient la surface et le prix de 30 appartements. On veut voir si le prix dépend de la surface.\n\nLe diagramme qui convient le mieux est :\n\n```choix\nmelanger: non\n- un diagramme circulaire\n- des barres côte à côte\n- un nuage de points\n- une courbe en fonction du temps\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "un diagramme circulaire",
+							"message": "Un diagramme circulaire montre comment un seul total se partage."
+						},
+						{
+							"answer": "1",
+							"label": "des barres côte à côte",
+							"message": "Des barres comparent des effectifs, catégorie par catégorie."
+						},
+						{
+							"answer": "3",
+							"label": "une courbe en fonction du temps",
+							"message": "Une courbe suit une seule quantité au cours du temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un lien entre deux nombres : chaque appartement donne un point, sa surface en abscisse et son prix en ordonnée.",
+					"On choisit **un nuage de points**."
+				]
+			},
+			"hint": "Que veut-on montrer : un partage, une comparaison, un lien entre deux nombres ou une évolution ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "des barres côte à côte",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des barres comparent des effectifs, catégorie par catégorie."
+			}
+		},
+		{
+			"description": "un nuage de points",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+			}
+		},
+		{
+			"description": "une courbe en fonction du temps",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe suit une seule quantité au cours du temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un diagramme circulaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diagramme circulaire montre comment un seul total se partage."
+			}
+		},
+		{
+			"description": "un nuage de points",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+			}
+		},
+		{
+			"description": "une courbe en fonction du temps",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe suit une seule quantité au cours du temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un diagramme circulaire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diagramme circulaire montre comment un seul total se partage."
+			}
+		},
+		{
+			"description": "des barres côte à côte",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des barres comparent des effectifs, catégorie par catégorie."
+			}
+		},
+		{
+			"description": "une courbe en fonction du temps",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe suit une seule quantité au cours du temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un diagramme circulaire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diagramme circulaire montre comment un seul total se partage."
+			}
+		},
+		{
+			"description": "des barres côte à côte",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des barres comparent des effectifs, catégorie par catégorie."
+			}
+		},
+		{
+			"description": "un nuage de points",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "des barres côte à côte",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des barres comparent des effectifs, catégorie par catégorie."
+			}
+		},
+		{
+			"description": "un nuage de points",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nuage montre le lien entre deux nombres relevés sur les mêmes individus."
+			}
+		},
+		{
+			"description": "une courbe en fonction du temps",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe suit une seule quantité au cours du temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un diagramme circulaire",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un diagramme circulaire montre comment un seul total se partage."
+			}
+		},
+		{
+			"description": "des barres côte à côte",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des barres comparent des effectifs, catégorie par catégorie."
+			}
+		},
+		{
+			"description": "une courbe en fonction du temps",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe suit une seule quantité au cours du temps."
+			}
+		}
+	]
+}

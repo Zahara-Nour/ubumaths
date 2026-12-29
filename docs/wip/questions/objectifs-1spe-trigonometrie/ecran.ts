@@ -58,6 +58,11 @@ for (const f of readdirSync(dossier).filter((n) => n.endsWith('.json') && n.incl
 			.locator('[role="tabpanel"]:visible')
 			.first()
 			.screenshot({ path: `${sortie}/${nom}-v${v}.png` });
+		// Bloc de l'énoncé plus large que son cadre (tableau, dessin d'un choix) : coupé sur téléphone
+		const coupe = await page.evaluate<string[]>(
+			`[...document.querySelectorAll('[role="tabpanel"] *')].filter((e) => e.checkVisibility() && e.clientWidth > 60 && e.scrollWidth - e.clientWidth > 2 && getComputedStyle(e).overflowX !== 'visible').map((e) => e.tagName + ' +' + (e.scrollWidth - e.clientWidth) + ' px')`
+		);
+		if (coupe.length) console.log(`⚠️ ${nom} variation ${v} : énoncé coupé (${coupe.join(', ')})`);
 		await page.getByRole('tab', { name: 'En classe' }).click();
 		await page.waitForTimeout(300);
 		const bouton = page.getByRole('button', { name: 'Voir le verso' });

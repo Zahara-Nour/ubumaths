@@ -1,0 +1,819 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "1GEN-001"
+	},
+	"title": "Lire un effectif dans un tableau croisé : cas 2",
+	"description": "Total d'une catégorie, tableau donné sans ses totaux.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\ntotaux: non\n```\n\nLe nombre d'élèves qui viennent à pied est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1+b1) - (a1) != 0",
+				"(a1+b1) - (b1) != 0",
+				"(a1+b1) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(a1) - (b1) != 0",
+				"(a1) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(b1) - (a1+a2+a3+b1+b2+b3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1+b1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1}}",
+							"label": "Première ligne seule",
+							"message": "Tu as compté seulement les filles : ajoute les garçons."
+						},
+						{
+							"answer": "{{eval:b1}}",
+							"label": "Seconde ligne seule",
+							"message": "Tu as compté seulement les garçons : ajoute les filles."
+						},
+						{
+							"answer": "{{eval:a1+a2+a3+b1+b2+b3}}",
+							"label": "Effectif total",
+							"message": "Tu as additionné tout le tableau : on veut une seule colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On additionne les deux cases de la colonne « À pied ».",
+					"${{a1}}+{{b1}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+b1}} }$."
+				]
+			},
+			"hint": "Quelles cases du tableau comptent ? Entoure-les, puis additionne-les."
+		},
+		{
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\ntotaux: non\n```\n\nLe nombre d'adultes est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(b1+b2+b3) - (b1+b2) != 0",
+				"(b1+b2+b3) - (a1+a2+a3) != 0",
+				"(b1+b2+b3) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(b1+b2) - (a1+a2+a3) != 0",
+				"(b1+b2) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(a1+a2+a3) - (a1+a2+a3+b1+b2+b3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b1+b2+b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b1+b2}}",
+							"label": "Une colonne oubliée",
+							"message": "Tu as oublié une colonne : la ligne a trois cases."
+						},
+						{
+							"answer": "{{eval:a1+a2+a3}}",
+							"label": "Autre ligne",
+							"message": "Tu as additionné les cases de l'autre ligne."
+						},
+						{
+							"answer": "{{eval:a1+a2+a3+b1+b2+b3}}",
+							"label": "Effectif total",
+							"message": "Tu as additionné tout le tableau : on veut une seule ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On additionne les trois cases de la ligne « Adultes ».",
+					"${{b1}}+{{b2}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2+b3}} }$."
+				]
+			},
+			"hint": "Quelles cases du tableau comptent ? Entoure-les, puis additionne-les."
+		},
+		{
+			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\ntotaux: non\n```\n\nLe nombre de BD empruntées est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a2+b2) - (a2) != 0",
+				"(a2+b2) - (b2) != 0",
+				"(a2+b2) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(a2) - (b2) != 0",
+				"(a2) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(b2) - (a1+a2+a3+b1+b2+b3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a2+b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a2}}",
+							"label": "Première ligne seule",
+							"message": "Tu as compté seulement les prêts des adultes : ajoute ceux des jeunes."
+						},
+						{
+							"answer": "{{eval:b2}}",
+							"label": "Seconde ligne seule",
+							"message": "Tu as compté seulement ceux des jeunes : ajoute les prêts des adultes."
+						},
+						{
+							"answer": "{{eval:a1+a2+a3+b1+b2+b3}}",
+							"label": "Effectif total",
+							"message": "Tu as additionné tout le tableau : on veut une seule colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On additionne les deux cases de la colonne « BD ».",
+					"${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$."
+				]
+			},
+			"hint": "Quelles cases du tableau comptent ? Entoure-les, puis additionne-les."
+		},
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\ntotaux: non\n```\n\nLe nombre de filles est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1+a2+a3) - (a1+a2) != 0",
+				"(a1+a2+a3) - (b1+b2+b3) != 0",
+				"(a1+a2+a3) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(a1+a2) - (b1+b2+b3) != 0",
+				"(a1+a2) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(b1+b2+b3) - (a1+a2+a3+b1+b2+b3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1+a2+a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+a2}}",
+							"label": "Une colonne oubliée",
+							"message": "Tu as oublié une colonne : la ligne a trois cases."
+						},
+						{
+							"answer": "{{eval:b1+b2+b3}}",
+							"label": "Autre ligne",
+							"message": "Tu as additionné les cases de l'autre ligne."
+						},
+						{
+							"answer": "{{eval:a1+a2+a3+b1+b2+b3}}",
+							"label": "Effectif total",
+							"message": "Tu as additionné tout le tableau : on veut une seule ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On additionne les trois cases de la ligne « Filles ».",
+					"${{a1}}+{{a2}}+{{a3}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2+a3}} }$."
+				]
+			},
+			"hint": "Quelles cases du tableau comptent ? Entoure-les, puis additionne-les."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["77"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les filles : ajoute les garçons."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les garçons : ajoute les filles."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["91"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les filles : ajoute les garçons."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les garçons : ajoute les filles."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["203"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["82"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une colonne : la ligne a trois cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les cases de l'autre ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["153"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["89"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une colonne : la ligne a trois cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les cases de l'autre ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["137"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["92"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les prêts des adultes : ajoute ceux des jeunes."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement ceux des jeunes : ajoute les prêts des adultes."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["237"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les prêts des adultes : ajoute ceux des jeunes."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement ceux des jeunes : ajoute les prêts des adultes."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["189"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une colonne : la ligne a trois cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les cases de l'autre ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["151"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "17",
+				"a2": "42",
+				"a3": "15",
+				"b1": "44",
+				"b2": "27",
+				"b3": "43"
+			},
+			"answers": ["74"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "17",
+				"a2": "42",
+				"a3": "15",
+				"b1": "44",
+				"b2": "27",
+				"b3": "43"
+			},
+			"answers": ["59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une colonne : la ligne a trois cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "17",
+				"a2": "42",
+				"a3": "15",
+				"b1": "44",
+				"b2": "27",
+				"b3": "43"
+			},
+			"answers": ["114"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les cases de l'autre ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "17",
+				"a2": "42",
+				"a3": "15",
+				"b1": "44",
+				"b2": "27",
+				"b3": "43"
+			},
+			"answers": ["188"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné tout le tableau : on veut une seule ligne."
+			}
+		}
+	]
+}

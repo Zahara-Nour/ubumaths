@@ -1,0 +1,731 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés",
+		"point": "1GEN-001"
+	},
+	"title": "Comparer deux groupes avec des diagrammes : cas 2",
+	"description": "Pourcentages et effectif de chaque groupe donnés : comparer des nombres, les pourcentages trompent.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a interrogé ${{s}}$ filles et ${{t}}$ garçons sur leur façon de venir au lycée.\n\n```circulaire\ntitre: Filles (en %)\nétiquettes: pourcentages\nVélo = {{eval:5*u1}} %\nBus = {{eval:5*u2}} %\nMarche = {{eval:5*u3}} %\n```\n\n```circulaire\ntitre: Garçons (en %)\nétiquettes: pourcentages\nVélo = {{eval:5*v1}} %\nBus = {{eval:5*v2}} %\nMarche = {{eval:5*v3}} %\n```\n\nNombre de filles à vélo : $?$\n\nNombre de garçons à vélo : $?$\n\nQui est le plus nombreux à venir à vélo ?\n\n```choix\nmelanger: non\n- Les filles\n- Les garçons\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..20"
+				},
+				{
+					"name": "k",
+					"expression": "4..20"
+				},
+				{
+					"name": "s",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "eval:20*k"
+				},
+				{
+					"name": "u1",
+					"expression": "2..12"
+				},
+				{
+					"name": "u2",
+					"expression": "2..12"
+				},
+				{
+					"name": "v1",
+					"expression": "2..12"
+				},
+				{
+					"name": "v2",
+					"expression": "2..12"
+				},
+				{
+					"name": "u3",
+					"expression": "eval:20-u1-u2"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:20-v1-v2"
+				}
+			],
+			"conditions": [
+				"u3 >= 2",
+				"v3 >= 2",
+				"(u1-v1)*(u1*m-v1*k) < 0",
+				"(u1*m) - (5*u1) != 0",
+				"(u1*m) - (u1*k) != 0",
+				"(5*u1) - (u1*k) != 0",
+				"(v1*k) - (5*v1) != 0",
+				"(v1*k) - (v1*m) != 0",
+				"(5*v1) - (v1*m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*u1}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+						},
+						{
+							"answer": "{{eval:u1*k}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:v1*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*v1}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+						},
+						{
+							"answer": "{{eval:v1*m}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:u1*m > v1*k|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:u1*m > v1*k|1|0}}",
+							"label": "Conclusion",
+							"message": "Compare les deux nombres de personnes, pas les pourcentages."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Nombre de filles à vélo : $\\dfrac{ {{eval:5*u1}} }{100}\\times{{s}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*m}} }$.",
+					"Nombre de garçons à vélo : $\\dfrac{ {{eval:5*v1}} }{100}\\times{{t}}=\\textcolor{{{color:primary.0}}}{ {{eval:v1*k}} }$.",
+					"On compare ces deux nombres : **{{if:u1*m > v1*k|Les filles|Les garçons}}**."
+				]
+			},
+			"hint": "Un pourcentage plus grand ne donne pas toujours plus de personnes : cela dépend de l'effectif du groupe."
+		},
+		{
+			"statement": "Le club A compte ${{s}}$ adhérents et le club B en compte ${{t}}$.\n\n```barres\ntitre: Club A (en %)\nvaleurs: oui\nNatation = {{eval:5*u1}} %\nTennis = {{eval:5*u2}} %\nJudo = {{eval:5*u3}} %\n```\n\n```barres\ntitre: Club B (en %)\nvaleurs: oui\nNatation = {{eval:5*v1}} %\nTennis = {{eval:5*v2}} %\nJudo = {{eval:5*v3}} %\n```\n\nNombre de nageurs dans le club A : $?$\n\nNombre de nageurs dans le club B : $?$\n\nQuel club a le plus de nageurs ?\n\n```choix\nmelanger: non\n- Le club A\n- Le club B\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..20"
+				},
+				{
+					"name": "k",
+					"expression": "4..20"
+				},
+				{
+					"name": "s",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "eval:20*k"
+				},
+				{
+					"name": "u1",
+					"expression": "2..12"
+				},
+				{
+					"name": "u2",
+					"expression": "2..12"
+				},
+				{
+					"name": "v1",
+					"expression": "2..12"
+				},
+				{
+					"name": "v2",
+					"expression": "2..12"
+				},
+				{
+					"name": "u3",
+					"expression": "eval:20-u1-u2"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:20-v1-v2"
+				}
+			],
+			"conditions": [
+				"u3 >= 2",
+				"v3 >= 2",
+				"(u1-v1)*(u1*m-v1*k) < 0",
+				"(u1*m) - (5*u1) != 0",
+				"(u1*m) - (u1*k) != 0",
+				"(5*u1) - (u1*k) != 0",
+				"(v1*k) - (5*v1) != 0",
+				"(v1*k) - (v1*m) != 0",
+				"(5*v1) - (v1*m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*u1}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+						},
+						{
+							"answer": "{{eval:u1*k}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:v1*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*v1}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+						},
+						{
+							"answer": "{{eval:v1*m}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:u1*m > v1*k|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:u1*m > v1*k|1|0}}",
+							"label": "Conclusion",
+							"message": "Compare les deux nombres de personnes, pas les pourcentages."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Nombre de nageurs dans le club A : $\\dfrac{ {{eval:5*u1}} }{100}\\times{{s}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*m}} }$.",
+					"Nombre de nageurs dans le club B : $\\dfrac{ {{eval:5*v1}} }{100}\\times{{t}}=\\textcolor{{{color:primary.0}}}{ {{eval:v1*k}} }$.",
+					"On compare ces deux nombres : **{{if:u1*m > v1*k|Le club A|Le club B}}**."
+				]
+			},
+			"hint": "Un pourcentage plus grand ne donne pas toujours plus de personnes : cela dépend de l'effectif du groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"k": "15",
+				"s": "140",
+				"t": "300",
+				"u1": "11",
+				"u2": "2",
+				"v1": "10",
+				"v2": "5",
+				"u3": "7",
+				"v3": "5"
+			},
+			"answers": ["77", "150", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"k": "15",
+				"s": "140",
+				"t": "300",
+				"u1": "11",
+				"u2": "2",
+				"v1": "10",
+				"v2": "5",
+				"u3": "7",
+				"v3": "5"
+			},
+			"answers": ["55", "150", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"k": "15",
+				"s": "140",
+				"t": "300",
+				"u1": "11",
+				"u2": "2",
+				"v1": "10",
+				"v2": "5",
+				"u3": "7",
+				"v3": "5"
+			},
+			"answers": ["165", "150", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"k": "15",
+				"s": "140",
+				"t": "300",
+				"u1": "11",
+				"u2": "2",
+				"v1": "10",
+				"v2": "5",
+				"u3": "7",
+				"v3": "5"
+			},
+			"answers": ["77", "50", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"k": "15",
+				"s": "140",
+				"t": "300",
+				"u1": "11",
+				"u2": "2",
+				"v1": "10",
+				"v2": "5",
+				"u3": "7",
+				"v3": "5"
+			},
+			"answers": ["77", "70", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"k": "15",
+				"s": "140",
+				"t": "300",
+				"u1": "11",
+				"u2": "2",
+				"v1": "10",
+				"v2": "5",
+				"u3": "7",
+				"v3": "5"
+			},
+			"answers": ["77", "150", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux nombres de personnes, pas les pourcentages."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"k": "12",
+				"s": "280",
+				"t": "240",
+				"u1": "9",
+				"u2": "4",
+				"v1": "10",
+				"v2": "2",
+				"u3": "7",
+				"v3": "8"
+			},
+			"answers": ["126", "120", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"k": "12",
+				"s": "280",
+				"t": "240",
+				"u1": "9",
+				"u2": "4",
+				"v1": "10",
+				"v2": "2",
+				"u3": "7",
+				"v3": "8"
+			},
+			"answers": ["45", "120", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"k": "12",
+				"s": "280",
+				"t": "240",
+				"u1": "9",
+				"u2": "4",
+				"v1": "10",
+				"v2": "2",
+				"u3": "7",
+				"v3": "8"
+			},
+			"answers": ["108", "120", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"k": "12",
+				"s": "280",
+				"t": "240",
+				"u1": "9",
+				"u2": "4",
+				"v1": "10",
+				"v2": "2",
+				"u3": "7",
+				"v3": "8"
+			},
+			"answers": ["126", "50", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"k": "12",
+				"s": "280",
+				"t": "240",
+				"u1": "9",
+				"u2": "4",
+				"v1": "10",
+				"v2": "2",
+				"u3": "7",
+				"v3": "8"
+			},
+			"answers": ["126", "140", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"k": "12",
+				"s": "280",
+				"t": "240",
+				"u1": "9",
+				"u2": "4",
+				"v1": "10",
+				"v2": "2",
+				"u3": "7",
+				"v3": "8"
+			},
+			"answers": ["126", "120", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux nombres de personnes, pas les pourcentages."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"k": "15",
+				"s": "200",
+				"t": "300",
+				"u1": "9",
+				"u2": "7",
+				"v1": "7",
+				"v2": "3",
+				"u3": "4",
+				"v3": "10"
+			},
+			"answers": ["90", "105", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"k": "15",
+				"s": "200",
+				"t": "300",
+				"u1": "9",
+				"u2": "7",
+				"v1": "7",
+				"v2": "3",
+				"u3": "4",
+				"v3": "10"
+			},
+			"answers": ["45", "105", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"k": "15",
+				"s": "200",
+				"t": "300",
+				"u1": "9",
+				"u2": "7",
+				"v1": "7",
+				"v2": "3",
+				"u3": "4",
+				"v3": "10"
+			},
+			"answers": ["135", "105", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"k": "15",
+				"s": "200",
+				"t": "300",
+				"u1": "9",
+				"u2": "7",
+				"v1": "7",
+				"v2": "3",
+				"u3": "4",
+				"v3": "10"
+			},
+			"answers": ["90", "35", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"k": "15",
+				"s": "200",
+				"t": "300",
+				"u1": "9",
+				"u2": "7",
+				"v1": "7",
+				"v2": "3",
+				"u3": "4",
+				"v3": "10"
+			},
+			"answers": ["90", "70", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"k": "15",
+				"s": "200",
+				"t": "300",
+				"u1": "9",
+				"u2": "7",
+				"v1": "7",
+				"v2": "3",
+				"u3": "4",
+				"v3": "10"
+			},
+			"answers": ["90", "105", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux nombres de personnes, pas les pourcentages."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"k": "4",
+				"s": "160",
+				"t": "80",
+				"u1": "2",
+				"u2": "12",
+				"v1": "3",
+				"v2": "10",
+				"u3": "6",
+				"v3": "7"
+			},
+			"answers": ["16", "12", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"k": "4",
+				"s": "160",
+				"t": "80",
+				"u1": "2",
+				"u2": "12",
+				"v1": "3",
+				"v2": "10",
+				"u3": "6",
+				"v3": "7"
+			},
+			"answers": ["10", "12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"k": "4",
+				"s": "160",
+				"t": "80",
+				"u1": "2",
+				"u2": "12",
+				"v1": "3",
+				"v2": "10",
+				"u3": "6",
+				"v3": "7"
+			},
+			"answers": ["8", "12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"k": "4",
+				"s": "160",
+				"t": "80",
+				"u1": "2",
+				"u2": "12",
+				"v1": "3",
+				"v2": "10",
+				"u3": "6",
+				"v3": "7"
+			},
+			"answers": ["16", "15", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : applique-le à l'effectif du groupe."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"k": "4",
+				"s": "160",
+				"t": "80",
+				"u1": "2",
+				"u2": "12",
+				"v1": "3",
+				"v2": "10",
+				"u3": "6",
+				"v3": "7"
+			},
+			"answers": ["16", "24", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage à l'effectif de l'autre groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"k": "4",
+				"s": "160",
+				"t": "80",
+				"u1": "2",
+				"u2": "12",
+				"v1": "3",
+				"v2": "10",
+				"u3": "6",
+				"v3": "7"
+			},
+			"answers": ["16", "12", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux nombres de personnes, pas les pourcentages."
+			}
+		}
+	]
+}

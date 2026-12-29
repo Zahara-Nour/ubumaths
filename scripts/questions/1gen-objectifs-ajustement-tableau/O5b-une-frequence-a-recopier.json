@@ -1,0 +1,526 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "1GEN-006"
+	},
+	"title": "Choisir la formule de tableur : cas 2",
+	"description": "Fréquence à recopier : bloquer la ligne, la colonne ou les deux.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une feuille de calcul contient le tableau croisé des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n|   | A | B | C | D |\n|---|---|---|---|---|\n| 1 |   | Vélo | Bus | Total |\n| 2 | Filles | {{a1}} | {{a2}} | {{eval:a1+a2}} |\n| 3 | Garçons | {{b1}} | {{b2}} | {{eval:b1+b2}} |\n| 4 | Total | {{eval:a1+b1}} | {{eval:a2+b2}} | {{eval:a1+a2+b1+b2}} |\n| 5 |   |   |   |   |\n| 6 | Part des filles |   |   |   |\n| 7 | Part des garçons |   |   |   |\n\nEn B6, on veut la part des filles parmi les élèves qui viennent à vélo. On recopie ensuite la formule vers le bas, en B7, pour les garçons. Quelle formule écrire en B6 ?\n\n```choix\n- =B2/B\\$4\n- =B2/B4\n- =B\\$2/B\\$4\n- =B2/\\$B4\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "5..40"
+				},
+				{
+					"name": "a2",
+					"expression": "5..40"
+				},
+				{
+					"name": "b1",
+					"expression": "5..40"
+				},
+				{
+					"name": "b2",
+					"expression": "5..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Recopiée en B7, cette formule divise par B5, une cellule vide."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Recopiée en B7, cette formule donne encore la part des filles."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Ici le symbole dollar bloque la colonne : vers le bas, c'est la ligne qui se décale."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La part des filles est B2 divisé par B4. En B7, il faut B3 divisé par B4 : la ligne 4 ne doit pas bouger.",
+					"On bloque la ligne 4. La formule est **=B2/B\\$4**."
+				]
+			},
+			"hint": "En recopiant, le tableur décale les lignes ou les colonnes. Le symbole dollar bloque ce qui est écrit juste après lui : que faut-il bloquer ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient le tableau croisé des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n|   | A | B | C | D |\n|---|---|---|---|---|\n| 1 |   | Vélo | Bus | Total |\n| 2 | Filles | {{a1}} | {{a2}} | {{eval:a1+a2}} |\n| 3 | Garçons | {{b1}} | {{b2}} | {{eval:b1+b2}} |\n| 4 | Total | {{eval:a1+b1}} | {{eval:a2+b2}} | {{eval:a1+a2+b1+b2}} |\n| 5 |   | Vélo | Bus |   |\n| 6 | Filles |   |   |   |\n\nEn B6, on veut la part du vélo parmi les filles. On recopie ensuite la formule vers la droite, en C6, pour la part du bus parmi les filles. Quelle formule écrire en B6 ?\n\n```choix\n- =B2/\\$D2\n- =B2/D2\n- =\\$B2/\\$D2\n- =B2/D\\$2\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "5..40"
+				},
+				{
+					"name": "a2",
+					"expression": "5..40"
+				},
+				{
+					"name": "b1",
+					"expression": "5..40"
+				},
+				{
+					"name": "b2",
+					"expression": "5..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Recopiée en C6, cette formule divise par E2, une cellule vide."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Recopiée en C6, cette formule donne encore la part du vélo."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Ici le symbole dollar bloque la ligne : vers la droite, c'est la colonne qui se décale."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La part du vélo est B2 divisé par D2. En C6, il faut C2 divisé par D2 : la colonne D ne doit pas bouger.",
+					"On bloque la colonne D. La formule est **=B2/\\$D2**."
+				]
+			},
+			"hint": "En recopiant, le tableur décale les lignes ou les colonnes. Le symbole dollar bloque ce qui est écrit juste après lui : que faut-il bloquer ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient le tableau croisé des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n|   | A | B | C | D |\n|---|---|---|---|---|\n| 1 |   | Vélo | Bus | Total |\n| 2 | Filles | {{a1}} | {{a2}} | {{eval:a1+a2}} |\n| 3 | Garçons | {{b1}} | {{b2}} | {{eval:b1+b2}} |\n| 4 | Total | {{eval:a1+b1}} | {{eval:a2+b2}} | {{eval:a1+a2+b1+b2}} |\n| 5 |   | Vélo | Bus |   |\n| 6 | Filles |   |   |   |\n| 7 | Garçons |   |   |   |\n\nEn B6, on veut la part des filles à vélo parmi tous les élèves. On recopie ensuite la formule vers la droite et vers le bas, jusqu'en C7. Quelle formule écrire en B6 ?\n\n```choix\n- =B2/\\$D\\$4\n- =B2/D4\n- =B2/D\\$4\n- =\\$B\\$2/\\$D\\$4\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "5..40"
+				},
+				{
+					"name": "a2",
+					"expression": "5..40"
+				},
+				{
+					"name": "b1",
+					"expression": "5..40"
+				},
+				{
+					"name": "b2",
+					"expression": "5..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "En la recopiant, la cellule de l'effectif total se décale : il faut la bloquer."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "La ligne est bloquée, mais vers la droite la colonne D devient E."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "La cellule B2 est bloquée aussi : tu obtiens quatre fois la même part."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise toujours par l'effectif total, en D4 : ni la colonne D ni la ligne 4 ne doivent bouger.",
+					"La formule est **=B2/\\$D\\$4**."
+				]
+			},
+			"hint": "En recopiant, le tableur décale les lignes ou les colonnes. Le symbole dollar bloque ce qui est écrit juste après lui : que faut-il bloquer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en B7, cette formule divise par B5, une cellule vide."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en B7, cette formule donne encore la part des filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici le symbole dollar bloque la colonne : vers le bas, c'est la ligne qui se décale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en B7, cette formule divise par B5, une cellule vide."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en B7, cette formule donne encore la part des filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici le symbole dollar bloque la colonne : vers le bas, c'est la ligne qui se décale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en C6, cette formule divise par E2, une cellule vide."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en C6, cette formule donne encore la part du vélo."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici le symbole dollar bloque la ligne : vers la droite, c'est la colonne qui se décale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en C6, cette formule divise par E2, une cellule vide."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopiée en C6, cette formule donne encore la part du vélo."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici le symbole dollar bloque la ligne : vers la droite, c'est la colonne qui se décale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En la recopiant, la cellule de l'effectif total se décale : il faut la bloquer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La ligne est bloquée, mais vers la droite la colonne D devient E."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La cellule B2 est bloquée aussi : tu obtiens quatre fois la même part."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En la recopiant, la cellule de l'effectif total se décale : il faut la bloquer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La ligne est bloquée, mais vers la droite la colonne D devient E."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La cellule B2 est bloquée aussi : tu obtiens quatre fois la même part."
+			}
+		}
+	]
+}

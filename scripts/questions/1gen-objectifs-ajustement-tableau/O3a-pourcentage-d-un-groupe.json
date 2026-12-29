@@ -1,0 +1,997 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "1GEN-001"
+	},
+	"title": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 1",
+	"description": "Le pourcentage porte sur un seul groupe.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé le sexe et le régime des élèves d'un lycée. On sait que ${{p}}\\,\\%$ des filles sont internes.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{eval:na-x1}}\nGarçons = {{y1}} ; {{eval:nb-y1}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Interne ; Filles/Externe ; Garçons/Interne ; Garçons/Externe\n```\n\nComplète.\n\nFilles internes : $?$\n\nGarçons internes : $?$\n\nGarçons externes : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..8"
+				},
+				{
+					"name": "w",
+					"expression": "3..8"
+				},
+				{
+					"name": "r",
+					"expression": "2..12"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:20*w"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:p*(na)/100"
+				},
+				{
+					"name": "y1",
+					"expression": "4..70"
+				}
+			],
+			"conditions": [
+				"x1 < na-3",
+				"y1 < nb-3",
+				"(x1) - (p*(na+nb)/100) != 0",
+				"(x1) - (p) != 0",
+				"(p*(na+nb)/100) - (p) != 0",
+				"(y1) - (x1+y1) != 0",
+				"(nb-y1) - (nb) != 0",
+				"(nb-y1) - (na+nb-x1-y1) != 0",
+				"(nb) - (na+nb-x1-y1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*(na+nb)/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Le pourcentage porte sur les filles, pas sur tous les élèves."
+						},
+						{
+							"answer": "{{eval:p}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:nb-y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:nb}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+						},
+						{
+							"answer": "{{eval:na+nb-x1-y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pourcentage porte sur les filles : ${{eval:na}}$ personnes.",
+					"Filles internes : $\\dfrac{ {{p}} }{100}\\times{{eval:na}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1}} }$.",
+					"Garçons internes : ${{eval:x1+y1}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Garçons externes : ${{nb}}-{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:nb-y1}} }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{eval:na-x1}}\nGarçons = {{y1}} ; {{eval:nb-y1}}\ncoin: Sexe \\ Régime\n```"
+				]
+			},
+			"hint": "Lis bien de quoi on prend le pourcentage : un seul groupe, ou tout le monde ? Commence par cette case."
+		},
+		{
+			"statement": "On a relevé l'âge des adhérents d'un club et s'ils font de la compétition. On sait que ${{p}}\\,\\%$ des majeurs font de la compétition.\n\n```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{eval:na-x1}}\nMineurs = {{y1}} ; {{eval:nb-y1}}\ncoin: Âge \\ Pratique\nmasquer: Majeurs/Compétition ; Majeurs/Loisir ; Mineurs/Compétition ; Mineurs/Loisir\n```\n\nComplète.\n\nMajeurs en compétition : $?$\n\nMineurs en compétition : $?$\n\nMineurs en loisir : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..8"
+				},
+				{
+					"name": "w",
+					"expression": "3..8"
+				},
+				{
+					"name": "r",
+					"expression": "2..12"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:20*w"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:p*(na)/100"
+				},
+				{
+					"name": "y1",
+					"expression": "4..70"
+				}
+			],
+			"conditions": [
+				"x1 < na-3",
+				"y1 < nb-3",
+				"(x1) - (p*(na+nb)/100) != 0",
+				"(x1) - (p) != 0",
+				"(p*(na+nb)/100) - (p) != 0",
+				"(y1) - (x1+y1) != 0",
+				"(nb-y1) - (nb) != 0",
+				"(nb-y1) - (na+nb-x1-y1) != 0",
+				"(nb) - (na+nb-x1-y1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*(na+nb)/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Le pourcentage porte sur les majeurs, pas sur tous les adhérents."
+						},
+						{
+							"answer": "{{eval:p}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:nb-y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:nb}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+						},
+						{
+							"answer": "{{eval:na+nb-x1-y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pourcentage porte sur les majeurs : ${{eval:na}}$ personnes.",
+					"Majeurs en compétition : $\\dfrac{ {{p}} }{100}\\times{{eval:na}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1}} }$.",
+					"Mineurs en compétition : ${{eval:x1+y1}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Mineurs en loisir : ${{nb}}-{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:nb-y1}} }$.",
+					"```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{eval:na-x1}}\nMineurs = {{y1}} ; {{eval:nb-y1}}\ncoin: Âge \\ Pratique\n```"
+				]
+			},
+			"hint": "Lis bien de quoi on prend le pourcentage : un seul groupe, ou tout le monde ? Commence par cette case."
+		},
+		{
+			"statement": "On a relevé, pour les clients d'un magasin, le moyen de paiement et le montant. On sait que ${{p}}\\,\\%$ des clients qui paient par carte dépensent plus de 20 €.\n\n```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{eval:na-x1}}\nEspèces = {{y1}} ; {{eval:nb-y1}}\ncoin: Paiement \\ Montant\nmasquer: Carte/Plus de 20 € ; Carte/Moins de 20 € ; Espèces/Plus de 20 € ; Espèces/Moins de 20 €\n```\n\nComplète.\n\nCarte, plus de 20 € : $?$\n\nEspèces, plus de 20 € : $?$\n\nEspèces, moins de 20 € : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..8"
+				},
+				{
+					"name": "w",
+					"expression": "3..8"
+				},
+				{
+					"name": "r",
+					"expression": "2..12"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:20*w"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:p*(na)/100"
+				},
+				{
+					"name": "y1",
+					"expression": "4..70"
+				}
+			],
+			"conditions": [
+				"x1 < na-3",
+				"y1 < nb-3",
+				"(x1) - (p*(na+nb)/100) != 0",
+				"(x1) - (p) != 0",
+				"(p*(na+nb)/100) - (p) != 0",
+				"(y1) - (x1+y1) != 0",
+				"(nb-y1) - (nb) != 0",
+				"(nb-y1) - (na+nb-x1-y1) != 0",
+				"(nb) - (na+nb-x1-y1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*(na+nb)/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Le pourcentage porte sur ceux qui paient par carte, pas sur tous les clients."
+						},
+						{
+							"answer": "{{eval:p}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:nb-y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:nb}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+						},
+						{
+							"answer": "{{eval:na+nb-x1-y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pourcentage porte sur ceux qui paient par carte : ${{eval:na}}$ personnes.",
+					"Carte, plus de 20 € : $\\dfrac{ {{p}} }{100}\\times{{eval:na}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1}} }$.",
+					"Espèces, plus de 20 € : ${{eval:x1+y1}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Espèces, moins de 20 € : ${{nb}}-{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:nb-y1}} }$.",
+					"```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{eval:na-x1}}\nEspèces = {{y1}} ; {{eval:nb-y1}}\ncoin: Paiement \\ Montant\n```"
+				]
+			},
+			"hint": "Lis bien de quoi on prend le pourcentage : un seul groupe, ou tout le monde ? Commence par cette case."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "50"
+			},
+			"answers": ["9", "50", "90"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "50"
+			},
+			"answers": ["30", "50", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage porte sur les filles, pas sur tous les élèves."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "50"
+			},
+			"answers": ["15", "50", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "50"
+			},
+			"answers": ["9", "59", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "50"
+			},
+			"answers": ["9", "50", "140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "50"
+			},
+			"answers": ["9", "50", "141"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "3",
+				"r": "10",
+				"p": "50",
+				"na": "140",
+				"nb": "60",
+				"x1": "70",
+				"y1": "31"
+			},
+			"answers": ["70", "31", "29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "3",
+				"r": "10",
+				"p": "50",
+				"na": "140",
+				"nb": "60",
+				"x1": "70",
+				"y1": "31"
+			},
+			"answers": ["100", "31", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage porte sur les filles, pas sur tous les élèves."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "3",
+				"r": "10",
+				"p": "50",
+				"na": "140",
+				"nb": "60",
+				"x1": "70",
+				"y1": "31"
+			},
+			"answers": ["50", "31", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "3",
+				"r": "10",
+				"p": "50",
+				"na": "140",
+				"nb": "60",
+				"x1": "70",
+				"y1": "31"
+			},
+			"answers": ["70", "101", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "3",
+				"r": "10",
+				"p": "50",
+				"na": "140",
+				"nb": "60",
+				"x1": "70",
+				"y1": "31"
+			},
+			"answers": ["70", "31", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "3",
+				"r": "10",
+				"p": "50",
+				"na": "140",
+				"nb": "60",
+				"x1": "70",
+				"y1": "31"
+			},
+			"answers": ["70", "31", "99"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "4",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "80",
+				"x1": "9",
+				"y1": "58"
+			},
+			"answers": ["9", "58", "22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "4",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "80",
+				"x1": "9",
+				"y1": "58"
+			},
+			"answers": ["21", "58", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage porte sur les majeurs, pas sur tous les adhérents."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "4",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "80",
+				"x1": "9",
+				"y1": "58"
+			},
+			"answers": ["15", "58", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "4",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "80",
+				"x1": "9",
+				"y1": "58"
+			},
+			"answers": ["9", "67", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "4",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "80",
+				"x1": "9",
+				"y1": "58"
+			},
+			"answers": ["9", "58", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "4",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "80",
+				"x1": "9",
+				"y1": "58"
+			},
+			"answers": ["9", "58", "73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "32"
+			},
+			"answers": ["9", "32", "108"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "32"
+			},
+			"answers": ["30", "32", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage porte sur les majeurs, pas sur tous les adhérents."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "32"
+			},
+			"answers": ["15", "32", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "32"
+			},
+			"answers": ["9", "41", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "32"
+			},
+			"answers": ["9", "32", "140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"r": "3",
+				"p": "15",
+				"na": "60",
+				"nb": "140",
+				"x1": "9",
+				"y1": "32"
+			},
+			"answers": ["9", "32", "159"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "8",
+				"r": "11",
+				"p": "55",
+				"na": "160",
+				"nb": "160",
+				"x1": "88",
+				"y1": "11"
+			},
+			"answers": ["88", "11", "149"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "8",
+				"r": "11",
+				"p": "55",
+				"na": "160",
+				"nb": "160",
+				"x1": "88",
+				"y1": "11"
+			},
+			"answers": ["176", "11", "149"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage porte sur ceux qui paient par carte, pas sur tous les clients."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "8",
+				"r": "11",
+				"p": "55",
+				"na": "160",
+				"nb": "160",
+				"x1": "88",
+				"y1": "11"
+			},
+			"answers": ["55", "11", "149"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "8",
+				"r": "11",
+				"p": "55",
+				"na": "160",
+				"nb": "160",
+				"x1": "88",
+				"y1": "11"
+			},
+			"answers": ["88", "99", "149"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "8",
+				"r": "11",
+				"p": "55",
+				"na": "160",
+				"nb": "160",
+				"x1": "88",
+				"y1": "11"
+			},
+			"answers": ["88", "11", "160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "8",
+				"r": "11",
+				"p": "55",
+				"na": "160",
+				"nb": "160",
+				"x1": "88",
+				"y1": "11"
+			},
+			"answers": ["88", "11", "221"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "7",
+				"w": "7",
+				"r": "8",
+				"p": "40",
+				"na": "140",
+				"nb": "140",
+				"x1": "56",
+				"y1": "10"
+			},
+			"answers": ["56", "10", "130"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"u": "7",
+				"w": "7",
+				"r": "8",
+				"p": "40",
+				"na": "140",
+				"nb": "140",
+				"x1": "56",
+				"y1": "10"
+			},
+			"answers": ["112", "10", "130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage porte sur ceux qui paient par carte, pas sur tous les clients."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "7",
+				"w": "7",
+				"r": "8",
+				"p": "40",
+				"na": "140",
+				"nb": "140",
+				"x1": "56",
+				"y1": "10"
+			},
+			"answers": ["40", "10", "130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "7",
+				"w": "7",
+				"r": "8",
+				"p": "40",
+				"na": "140",
+				"nb": "140",
+				"x1": "56",
+				"y1": "10"
+			},
+			"answers": ["56", "66", "130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "7",
+				"w": "7",
+				"r": "8",
+				"p": "40",
+				"na": "140",
+				"nb": "140",
+				"x1": "56",
+				"y1": "10"
+			},
+			"answers": ["56", "10", "140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "7",
+				"w": "7",
+				"r": "8",
+				"p": "40",
+				"na": "140",
+				"nb": "140",
+				"x1": "56",
+				"y1": "10"
+			},
+			"answers": ["56", "10", "214"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		}
+	]
+}

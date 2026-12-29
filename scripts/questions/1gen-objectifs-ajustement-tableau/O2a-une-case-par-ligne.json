@@ -1,0 +1,1018 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "1GEN-001"
+	},
+	"title": "Compléter un tableau croisé à l'aide des totaux : cas 1",
+	"description": "Une seule valeur manque dans chaque ligne.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\nmasquer: Filles/Bus ; Garçons/À pied ; Total/Vélo\n```\n\nComplète.\n\nFilles en bus : $?$\n\nGarçons à pied : $?$\n\nTotal à vélo : $?$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a3) - (a3+b3) != 0",
+				"(a3) - (a1+a2) != 0",
+				"(a3+b3) - (a1+a2) != 0",
+				"(b1) - (a1+b1) != 0",
+				"(b1) - (b2+b3) != 0",
+				"(a1+b1) - (b2+b3) != 0",
+				"(a2+b2) - (a2) != 0",
+				"(a2+b2) - (b2) != 0",
+				"(a2) - (b2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+						},
+						{
+							"answer": "{{eval:a1+a2}}",
+							"label": "Soustraction oubliée",
+							"message": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+b1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						},
+						{
+							"answer": "{{eval:b2+b3}}",
+							"label": "Soustraction oubliée",
+							"message": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a2+b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a2}}",
+							"label": "Première ligne seule",
+							"message": "Un total de colonne additionne les deux cases de la colonne."
+						},
+						{
+							"answer": "{{eval:b2}}",
+							"label": "Seconde ligne seule",
+							"message": "Un total de colonne additionne les deux cases de la colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans chaque ligne et dans chaque colonne, le total est la somme des cases.",
+					"Filles en bus : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"Garçons à pied : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
+					"Total à vélo : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\n```"
+				]
+			},
+			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
+		},
+		{
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\nmasquer: Juniors/Golf ; Adultes/Judo ; Total/Danse\n```\n\nComplète.\n\nJuniors au golf : $?$\n\nAdultes au judo : $?$\n\nTotal de la danse : $?$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a3) - (a3+b3) != 0",
+				"(a3) - (a1+a2) != 0",
+				"(a3+b3) - (a1+a2) != 0",
+				"(b1) - (a1+b1) != 0",
+				"(b1) - (b2+b3) != 0",
+				"(a1+b1) - (b2+b3) != 0",
+				"(a2+b2) - (a2) != 0",
+				"(a2+b2) - (b2) != 0",
+				"(a2) - (b2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+						},
+						{
+							"answer": "{{eval:a1+a2}}",
+							"label": "Soustraction oubliée",
+							"message": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+b1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						},
+						{
+							"answer": "{{eval:b2+b3}}",
+							"label": "Soustraction oubliée",
+							"message": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a2+b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a2}}",
+							"label": "Première ligne seule",
+							"message": "Un total de colonne additionne les deux cases de la colonne."
+						},
+						{
+							"answer": "{{eval:b2}}",
+							"label": "Seconde ligne seule",
+							"message": "Un total de colonne additionne les deux cases de la colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans chaque ligne et dans chaque colonne, le total est la somme des cases.",
+					"Juniors au golf : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"Adultes au judo : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
+					"Total de la danse : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
+					"```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\n```"
+				]
+			},
+			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
+		},
+		{
+			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\nmasquer: Adultes/CD ; Jeunes/Romans ; Total/BD\n```\n\nComplète.\n\nCD, adultes : $?$\n\nRomans, jeunes : $?$\n\nTotal des BD : $?$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a3) - (a3+b3) != 0",
+				"(a3) - (a1+a2) != 0",
+				"(a3+b3) - (a1+a2) != 0",
+				"(b1) - (a1+b1) != 0",
+				"(b1) - (b2+b3) != 0",
+				"(a1+b1) - (b2+b3) != 0",
+				"(a2+b2) - (a2) != 0",
+				"(a2+b2) - (b2) != 0",
+				"(a2) - (b2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+						},
+						{
+							"answer": "{{eval:a1+a2}}",
+							"label": "Soustraction oubliée",
+							"message": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+b1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						},
+						{
+							"answer": "{{eval:b2+b3}}",
+							"label": "Soustraction oubliée",
+							"message": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a2+b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a2}}",
+							"label": "Première ligne seule",
+							"message": "Un total de colonne additionne les deux cases de la colonne."
+						},
+						{
+							"answer": "{{eval:b2}}",
+							"label": "Seconde ligne seule",
+							"message": "Un total de colonne additionne les deux cases de la colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans chaque ligne et dans chaque colonne, le total est la somme des cases.",
+					"CD, adultes : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"Romans, jeunes : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
+					"Total des BD : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
+					"```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\n```"
+				]
+			},
+			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["14", "31", "87"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["25", "31", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["102", "31", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["14", "91", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["14", "56", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["14", "31", "42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["14", "31", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["10", "13", "56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["44", "13", "56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["61", "13", "56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["10", "53", "56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["10", "69", "56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["10", "13", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["10", "13", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["13", "43", "58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["24", "43", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["35", "43", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["13", "55", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["13", "46", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["13", "43", "23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["13", "43", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["15", "22", "92"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["63", "22", "92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["104", "22", "92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["15", "82", "92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["15", "96", "92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["15", "22", "44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["15", "22", "48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["44", "45", "44"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["55", "45", "44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["56", "45", "44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["44", "90", "44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["44", "44", "44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["44", "45", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["44", "45", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["43", "16", "36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["77", "16", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["32", "16", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["43", "38", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Soustraction oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["43", "60", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cases connues : retire cette somme du total de la ligne."
+			}
+		},
+		{
+			"description": "Première ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["43", "16", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		},
+		{
+			"description": "Seconde ligne seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["43", "16", "26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne additionne les deux cases de la colonne."
+			}
+		}
+	]
+}

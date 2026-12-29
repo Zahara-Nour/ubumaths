@@ -1,0 +1,802 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "1GEN-001"
+	},
+	"title": "Comparer deux groupes avec un tableau croisé",
+	"description": "Les deux groupes à comparer sont les colonnes ; les effectifs trompent.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la façon de venir au lycée des élèves de Seconde et de Première.\n\n```tableau-croise\nlignes: Vélo ; Autre moyen\ncolonnes: Seconde ; Première\nVélo = {{a1}} ; {{a2}}\nAutre moyen = {{b1}} ; {{b2}}\ncoin: Transport \\ Classe\n```\n\nDonne les pourcentages arrondis à $0{,}1\\,\\%$ près.\n\nPart des élèves à vélo en Seconde : $?\\,\\%$\n\nPart des élèves à vélo en Première : $?\\,\\%$\n\nEn proportion, où vient-on le plus à vélo ?\n\n```choix\nmelanger: non\n- En Seconde\n- En Première\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "12..95"
+				},
+				{
+					"name": "a2",
+					"expression": "12..95"
+				},
+				{
+					"name": "b1",
+					"expression": "12..95"
+				},
+				{
+					"name": "b2",
+					"expression": "12..95"
+				}
+			],
+			"conditions": [
+				"(a1-a2)*(a1*(a2+b2)-a2*(a1+b1)) < 0",
+				"abs(a1/(a1+b1)-a2/(a2+b2)) > 1/20",
+				"(round(1000*a1/(a1+b1))/10) - (round(1000*a1/(a1+a2))/10) != 0",
+				"(round(1000*a1/(a1+b1))/10) - (round(1000*a1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a1/(a1+a2))/10) - (round(1000*a1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a2/(a2+b2))/10) - (round(1000*a2/(a1+a2))/10) != 0",
+				"(round(1000*a2/(a2+b2))/10) - (round(1000*a2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a2/(a1+a2))/10) - (round(1000*a2/(a1+a2+b1+b2))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(1000*a1/(a1+b1))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a1/(a1+a2))/10;d}}",
+							"label": "Division par la ligne",
+							"message": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+						},
+						{
+							"answer": "{{eval:round(1000*a1/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : le groupe est une colonne."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:round(1000*a2/(a2+b2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a2/(a1+a2))/10;d}}",
+							"label": "Division par la ligne",
+							"message": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+						},
+						{
+							"answer": "{{eval:round(1000*a2/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : le groupe est une colonne."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a1*(a2+b2) > a2*(a1+b1)|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a1*(a2+b2) > a2*(a1+b1)|1|0}}",
+							"label": "Effectifs comparés",
+							"message": "Compare les deux pourcentages, pas les effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Part des élèves à vélo en Seconde : $\\dfrac{ {{a1}} }{ {{eval:a1+b1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*a1/(a1+b1))/10;d}}\\,\\% }$.",
+					"Part des élèves à vélo en Première : $\\dfrac{ {{a2}} }{ {{eval:a2+b2}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*a2/(a2+b2))/10;d}}\\,\\% }$.",
+					"On compare ces deux pourcentages, pas les effectifs : **{{if:a1*(a2+b2) > a2*(a1+b1)|En Seconde|En Première}}**."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : calcule la part dans chaque groupe avant de comparer."
+		},
+		{
+			"statement": "On a testé deux traitements sur des plants de tomates. Le tableau donne le nombre de plants guéris.\n\n```tableau-croise\nlignes: Guéri ; Non guéri\ncolonnes: A ; B\nGuéri = {{a1}} ; {{a2}}\nNon guéri = {{b1}} ; {{b2}}\ncoin: Résultat \\ Traitement\n```\n\nDonne les pourcentages arrondis à $0{,}1\\,\\%$ près.\n\nPart des plants guéris avec le traitement A : $?\\,\\%$\n\nPart des plants guéris avec le traitement B : $?\\,\\%$\n\nQuel traitement guérit la plus grande part des plants ?\n\n```choix\nmelanger: non\n- Le traitement A\n- Le traitement B\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "12..95"
+				},
+				{
+					"name": "a2",
+					"expression": "12..95"
+				},
+				{
+					"name": "b1",
+					"expression": "12..95"
+				},
+				{
+					"name": "b2",
+					"expression": "12..95"
+				}
+			],
+			"conditions": [
+				"(a1-a2)*(a1*(a2+b2)-a2*(a1+b1)) < 0",
+				"abs(a1/(a1+b1)-a2/(a2+b2)) > 1/20",
+				"(round(1000*a1/(a1+b1))/10) - (round(1000*a1/(a1+a2))/10) != 0",
+				"(round(1000*a1/(a1+b1))/10) - (round(1000*a1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a1/(a1+a2))/10) - (round(1000*a1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a2/(a2+b2))/10) - (round(1000*a2/(a1+a2))/10) != 0",
+				"(round(1000*a2/(a2+b2))/10) - (round(1000*a2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a2/(a1+a2))/10) - (round(1000*a2/(a1+a2+b1+b2))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(1000*a1/(a1+b1))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a1/(a1+a2))/10;d}}",
+							"label": "Division par la ligne",
+							"message": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+						},
+						{
+							"answer": "{{eval:round(1000*a1/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : le groupe est une colonne."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:round(1000*a2/(a2+b2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a2/(a1+a2))/10;d}}",
+							"label": "Division par la ligne",
+							"message": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+						},
+						{
+							"answer": "{{eval:round(1000*a2/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : le groupe est une colonne."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a1*(a2+b2) > a2*(a1+b1)|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a1*(a2+b2) > a2*(a1+b1)|1|0}}",
+							"label": "Effectifs comparés",
+							"message": "Compare les deux pourcentages, pas les effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Part des plants guéris avec le traitement A : $\\dfrac{ {{a1}} }{ {{eval:a1+b1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*a1/(a1+b1))/10;d}}\\,\\% }$.",
+					"Part des plants guéris avec le traitement B : $\\dfrac{ {{a2}} }{ {{eval:a2+b2}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*a2/(a2+b2))/10;d}}\\,\\% }$.",
+					"On compare ces deux pourcentages, pas les effectifs : **{{if:a1*(a2+b2) > a2*(a1+b1)|Le traitement A|Le traitement B}}**."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : calcule la part dans chaque groupe avant de comparer."
+		},
+		{
+			"statement": "Deux magasins ont compté leurs clients satisfaits.\n\n```tableau-croise\nlignes: Satisfait ; Non satisfait\ncolonnes: 1 ; 2\nSatisfait = {{a1}} ; {{a2}}\nNon satisfait = {{b1}} ; {{b2}}\ncoin: Avis \\ Magasin\n```\n\nDonne les pourcentages arrondis à $0{,}1\\,\\%$ près.\n\nPart des clients satisfaits dans le magasin 1 : $?\\,\\%$\n\nPart des clients satisfaits dans le magasin 2 : $?\\,\\%$\n\nQuel magasin a la plus grande part de clients satisfaits ?\n\n```choix\nmelanger: non\n- Le magasin 1\n- Le magasin 2\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "12..95"
+				},
+				{
+					"name": "a2",
+					"expression": "12..95"
+				},
+				{
+					"name": "b1",
+					"expression": "12..95"
+				},
+				{
+					"name": "b2",
+					"expression": "12..95"
+				}
+			],
+			"conditions": [
+				"(a1-a2)*(a1*(a2+b2)-a2*(a1+b1)) < 0",
+				"abs(a1/(a1+b1)-a2/(a2+b2)) > 1/20",
+				"(round(1000*a1/(a1+b1))/10) - (round(1000*a1/(a1+a2))/10) != 0",
+				"(round(1000*a1/(a1+b1))/10) - (round(1000*a1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a1/(a1+a2))/10) - (round(1000*a1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a2/(a2+b2))/10) - (round(1000*a2/(a1+a2))/10) != 0",
+				"(round(1000*a2/(a2+b2))/10) - (round(1000*a2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a2/(a1+a2))/10) - (round(1000*a2/(a1+a2+b1+b2))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(1000*a1/(a1+b1))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a1/(a1+a2))/10;d}}",
+							"label": "Division par la ligne",
+							"message": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+						},
+						{
+							"answer": "{{eval:round(1000*a1/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : le groupe est une colonne."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:round(1000*a2/(a2+b2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a2/(a1+a2))/10;d}}",
+							"label": "Division par la ligne",
+							"message": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+						},
+						{
+							"answer": "{{eval:round(1000*a2/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : le groupe est une colonne."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a1*(a2+b2) > a2*(a1+b1)|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a1*(a2+b2) > a2*(a1+b1)|1|0}}",
+							"label": "Effectifs comparés",
+							"message": "Compare les deux pourcentages, pas les effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Part des clients satisfaits dans le magasin 1 : $\\dfrac{ {{a1}} }{ {{eval:a1+b1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*a1/(a1+b1))/10;d}}\\,\\% }$.",
+					"Part des clients satisfaits dans le magasin 2 : $\\dfrac{ {{a2}} }{ {{eval:a2+b2}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*a2/(a2+b2))/10;d}}\\,\\% }$.",
+					"On compare ces deux pourcentages, pas les effectifs : **{{if:a1*(a2+b2) > a2*(a1+b1)|Le magasin 1|Le magasin 2}}**."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : calcule la part dans chaque groupe avant de comparer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["75.3", "53.1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["40.3", "53.1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["24.3", "53.1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["75.3", "59.7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["75.3", "36", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["75.3", "53.1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "86",
+				"a2": "85",
+				"b1": "93",
+				"b2": "36"
+			},
+			"answers": ["48", "70.2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "86",
+				"a2": "85",
+				"b1": "93",
+				"b2": "36"
+			},
+			"answers": ["50.3", "70.2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "86",
+				"a2": "85",
+				"b1": "93",
+				"b2": "36"
+			},
+			"answers": ["28.7", "70.2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "86",
+				"a2": "85",
+				"b1": "93",
+				"b2": "36"
+			},
+			"answers": ["48", "49.7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "86",
+				"a2": "85",
+				"b1": "93",
+				"b2": "36"
+			},
+			"answers": ["48", "28.3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "86",
+				"a2": "85",
+				"b1": "93",
+				"b2": "36"
+			},
+			"answers": ["48", "70.2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "59",
+				"a2": "24",
+				"b1": "82",
+				"b2": "20"
+			},
+			"answers": ["41.8", "54.5", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "59",
+				"a2": "24",
+				"b1": "82",
+				"b2": "20"
+			},
+			"answers": ["71.1", "54.5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "59",
+				"a2": "24",
+				"b1": "82",
+				"b2": "20"
+			},
+			"answers": ["31.9", "54.5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "59",
+				"a2": "24",
+				"b1": "82",
+				"b2": "20"
+			},
+			"answers": ["41.8", "28.9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "59",
+				"a2": "24",
+				"b1": "82",
+				"b2": "20"
+			},
+			"answers": ["41.8", "13", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "59",
+				"a2": "24",
+				"b1": "82",
+				"b2": "20"
+			},
+			"answers": ["41.8", "54.5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "94",
+				"a2": "85",
+				"b1": "69",
+				"b2": "48"
+			},
+			"answers": ["57.7", "63.9", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "94",
+				"a2": "85",
+				"b1": "69",
+				"b2": "48"
+			},
+			"answers": ["52.5", "63.9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "94",
+				"a2": "85",
+				"b1": "69",
+				"b2": "48"
+			},
+			"answers": ["31.8", "63.9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "94",
+				"a2": "85",
+				"b1": "69",
+				"b2": "48"
+			},
+			"answers": ["57.7", "47.5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "94",
+				"a2": "85",
+				"b1": "69",
+				"b2": "48"
+			},
+			"answers": ["57.7", "28.7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "94",
+				"a2": "85",
+				"b1": "69",
+				"b2": "48"
+			},
+			"answers": ["57.7", "63.9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "57",
+				"a2": "33",
+				"b1": "90",
+				"b2": "26"
+			},
+			"answers": ["38.8", "55.9", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "57",
+				"a2": "33",
+				"b1": "90",
+				"b2": "26"
+			},
+			"answers": ["63.3", "55.9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "57",
+				"a2": "33",
+				"b1": "90",
+				"b2": "26"
+			},
+			"answers": ["27.7", "55.9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "57",
+				"a2": "33",
+				"b1": "90",
+				"b2": "26"
+			},
+			"answers": ["38.8", "36.7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "57",
+				"a2": "33",
+				"b1": "90",
+				"b2": "26"
+			},
+			"answers": ["38.8", "16", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "57",
+				"a2": "33",
+				"b1": "90",
+				"b2": "26"
+			},
+			"answers": ["38.8", "55.9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "90",
+				"a2": "84",
+				"b1": "52",
+				"b2": "28"
+			},
+			"answers": ["63.4", "75", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "90",
+				"a2": "84",
+				"b1": "52",
+				"b2": "28"
+			},
+			"answers": ["51.7", "75", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "90",
+				"a2": "84",
+				"b1": "52",
+				"b2": "28"
+			},
+			"answers": ["35.4", "75", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "90",
+				"a2": "84",
+				"b1": "52",
+				"b2": "28"
+			},
+			"answers": ["63.4", "48.3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "90",
+				"a2": "84",
+				"b1": "52",
+				"b2": "28"
+			},
+			"answers": ["63.4", "33.1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : le groupe est une colonne."
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "90",
+				"a2": "84",
+				"b1": "52",
+				"b2": "28"
+			},
+			"answers": ["63.4", "75", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		}
+	]
+}
