@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1, liste de 35 objectifs proposée à David, pas encore validée.
-- **Prochaine action** : après sa réponse, corriger la liste, puis étape 2 (paquets, groupe Puissances d'abord).
-- **En attente de David** : la validation de la liste.
+- **État** : étape 1 finie (35 objectifs, validés par David le 2026-12-29) ; étape 2 en cours.
+- **Prochaine action** : étape 2, paquets groupe par groupe, Puissances d'abord.
+- **En attente de David** : la validation des paquets, un groupe par message.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique`.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
   liée, 27 séries.
 - 23 points du programme reliés, dont 3 approfondissements (2-283, 2-284, 2-285).
 
-## Étape 1 : la liste (PROPOSÉE, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Puissances**
 
