@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 28 objectifs validée ; étape 2 (paquets) en cours, groupe par groupe.
-- **Prochaine action** : après validation des paquets du groupe 6, étape 3 : écrire les 74 modèles neufs, un dossier par groupe.
-- **En attente de David** : les paquets du dernier groupe, « Moyenne d'un échantillon et loi des grands nombres » (étape 2 ci-dessous).
+- **État** : étapes 1 et 2 finies : 28 objectifs et les paquets des six groupes validés le 2026-12-29 ; étape 3 (modèles) commencée.
+- **Prochaine action** : étape 3 : écrire les 74 modèles neufs, un dossier `scripts/questions/tspe-objectifs-grands-nombres-<groupe>/` par groupe.
+- **En attente de David** : rien pour l'instant ; ensuite la relecture des brouillons.
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
@@ -205,7 +205,7 @@ Dans aucun paquet : `aced2e6c` (mélange les n° 17 et 18 ; reste dans le Bilan)
 
 Dans aucun paquet : `0943e867` (mélange les n° 21 à 23 ; reste dans le Bilan) et `b527b6f1` (vrai ou faux de cours).
 
-**Moyenne d'un échantillon et loi des grands nombres : proposé le 2026-12-29, PAS validé.** 14 modèles neufs (74 en tout).
+**Moyenne d'un échantillon et loi des grands nombres : validé par David le 2026-12-29.** 14 modèles neufs (74 en tout).
 
 24. Majorer la probabilité que la moyenne s'éloigne de l'espérance
     - M'entraîner : `95f73515` (v2 demande un minorant).
