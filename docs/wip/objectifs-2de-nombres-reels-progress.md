@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
-- **Prochaine action** : les deux paquets, groupe par groupe (étape 2), en commençant par « Ensembles et symboles ».
-- **En attente de David** : valider les paquets du groupe « Ensembles et symboles » (étape 2 ci-dessous).
+- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; le 1er est validé, le suivant est « Ensembles de nombres ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -72,7 +72,7 @@ démonstrations « 1/3 n'est pas décimal » et « √2 est irrationnel », qui 
 
 Rien n'est découpé sur place : les « Me tester » sont des modèles neufs, à côté. (vN = variation N)
 
-**Ensembles et symboles : proposé le 2026-12-29, à valider.** 10 modèles à créer.
+**Ensembles et symboles : validé par David le 2026-12-29**, coups de pouce compris. 10 modèles à créer.
 
 1. Choisir le bon symbole
    - M'entraîner : `e41081cc`, `c22d387e`, `5062197a`.
