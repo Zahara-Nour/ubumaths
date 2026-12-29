@@ -1,25 +1,22 @@
 ---
 title: Objectifs de « Ajouter la même quantité : la variation linéaire » (1re générale)
 date: 2026-12-29
-status: en cours
+status: terminé le 2026-12-29 ; 21 objectifs en base, 25 modèles neufs, 8 séries retirées
 ---
 
 # Objectifs du chapitre « Ajouter la même quantité : la variation linéaire » (1re générale)
 
 ## Reprendre ici
 
-- **État** : étape 5 ; les 21 objectifs sont **en base** (2026-12-29), vérifiés : 3 groupes de 7, une section, aucun
-  modèle non publié, « conformes au fichier » (#4841).
-- **Prochaine action** : avec l'accord de David, retrait des 8 séries (simulation verte), puis étape 6 (lots, archive).
-- **En attente de David** : accord sur le retrait des 6 séries Applications et des 2 séries Problèmes, puis
-  `retirer-series-remplacees.ts --publier`. Seul modèle qui sort du chapitre : `89594aa7` (motif en triangle ou en carré).
-- **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
-  Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
-  `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
-- **Worktree** : aucun (retiré après #4841).
+- **État** : **terminé** le 2026-12-29 (#4835, #4841). En prod, vérifié en base : 21 objectifs en 3 groupes de 7 dans « Les
+  exercices », 86 modèles tous publiés, dont 25 neufs ; 8 séries retirées du modèle de chapitre (accord de David), 16
+  restent. Le modèle de chapitre est toujours en brouillon, sans classe.
+- **Sorti du chapitre** : `89594aa7` (motif en triangle ou en carré, formules en n²), toujours publié dans la banque.
+- **Non vu à l'écran** : les objectifs sur la page du chapitre ; les gestes au doigt (placer, tracer, associer) des
+  modèles neufs. Leurs questions et corrections ont été vues au format iPhone.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
-[suites (1re spé)](../archive/wip/objectifs-1spe-suites-progress.md), dont les modèles « Suites arithmétiques » existent déjà.
+[suites (1re spé)](objectifs-1spe-suites-progress.md), dont les modèles « Suites arithmétiques » existent déjà.
 
 Scripts qui écrivent les modèles : `docs/wip/questions/objectifs-1gen-lineaire/` (`g1.py`, `g2.py`, `g3.py`, contrôle
 par `verifier.sh`). Noms des fichiers : ceux des paquets, sauf O17c → `O17a`, O17d → `O17b`, O20b → `O20a`,
