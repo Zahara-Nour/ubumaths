@@ -1,0 +1,139 @@
+{
+	"id": "1d91b515-d328-47ea-988f-34481168d733",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-052"
+	},
+	"title": "Trouver l'axe de symétrie avec deux points de même ordonnée",
+	"description": "Milieu des abscisses.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points $A({{p}}\\,;{{y}})$ et $B({{q}}\\,;{{y}})$ sont sur la parabole qui représente une fonction du second degré.\n\nSon axe de symétrie a pour équation $x=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-5..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "eval:m-d"
+				},
+				{
+					"name": "q",
+					"expression": "eval:m+d"
+				},
+				{
+					"name": "y",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["m != 0", "d != m", "d != 2*m", "y != m", "y != 2*m", "y != d", "q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Division par 2 oubliée",
+							"message": "Tu as additionné les abscisses sans diviser par $2$ : l'axe passe par leur milieu."
+						},
+						{
+							"answer": "{{y}}",
+							"label": "Ordonnée",
+							"message": "C'est l'ordonnée des deux points : l'axe est vertical, regarde leurs abscisses."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Demi-écart",
+							"message": "Tu as pris la moitié de l'écart entre les abscisses : l'axe passe par leur milieu."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même ordonnée : ils sont symétriques par rapport à l'axe de la parabole.",
+					"L'axe passe par le milieu de leurs abscisses : $x=\\dfrac{ {{p}}{{eval:q;+}} }{2}={{m}}$."
+				]
+			},
+			"hint": "Deux points de même ordonnée sont symétriques par rapport à l'axe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"d": "3",
+				"y": "7",
+				"p": "-1",
+				"q": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par 2 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"d": "3",
+				"y": "7",
+				"p": "-1",
+				"q": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les abscisses sans diviser par $2$ : l'axe passe par leur milieu."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"d": "3",
+				"y": "7",
+				"p": "-1",
+				"q": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée des deux points : l'axe est vertical, regarde leurs abscisses."
+			}
+		},
+		{
+			"description": "Demi-écart",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"d": "3",
+				"y": "7",
+				"p": "-1",
+				"q": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de l'écart entre les abscisses : l'axe passe par leur milieu."
+			}
+		}
+	]
+}
