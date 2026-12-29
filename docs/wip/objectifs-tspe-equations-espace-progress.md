@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 28 objectifs proposée.
-- **Prochaine action** : une fois la liste validée, étape 2, les paquets groupe par groupe.
-- **En attente de David** : la validation de la liste (étape 1).
+- **État** : liste de 28 objectifs validée.
+- **Prochaine action** : étape 2, les paquets groupe par groupe.
+- **En attente de David** : la validation des paquets du premier groupe.
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
   20 séries (dont 6 « Applications »), aucun objectif.
 - 19 points du programme : 15 attendus, 4 approfondissements.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Droites et représentations paramétriques**
 
@@ -86,3 +86,27 @@ Approfondissements, donc jamais objectifs : 374, 375, 376, 377.
 L'alignement, la colinéarité et la coplanarité ont déjà leurs objectifs au chapitre des vecteurs (7, 8, 11, 12), avec des
 coordonnées ; ici, ils n'apparaissent que comme systèmes à écrire (11). L'objectif 12 est la méthode par système que ce
 chapitre-là avait laissée à celui-ci.
+
+## Étape 2 : les deux paquets
+
+**Droites et représentations paramétriques : proposé le 2026-12-29, à valider.** 9 modèles à créer. Les modèles repris ne
+servent qu'en Tle spé, dans ce chapitre.
+
+1. Écrire une représentation paramétrique
+   - M'entraîner : `6c2e48c3`.
+   - Me tester, à créer : un point et un vecteur directeur, dont une coordonnée nulle ; deux points ; un point et une
+     droite parallèle donnée par une représentation paramétrique.
+2. Donner un point et un vecteur directeur
+   - M'entraîner, à créer : un modèle guidé.
+   - Me tester, à créer : donner un point et un vecteur directeur, avec une coordonnée constante ou sans terme constant ;
+     « coche tous les vecteurs directeurs de la droite ».
+3. Point d'une droite ou non
+   - M'entraîner : `33be404b`.
+   - Me tester, à créer : un modèle, dont le cas où une seule des trois équations échoue.
+4. Même droite ou non
+   - M'entraîner, à créer : un modèle guidé.
+   - Me tester, à créer : un modèle à trois choix (la même droite ; deux droites strictement parallèles ; deux droites de
+     directions différentes).
+
+`33be404b` a deux variations sur cinq qui relèvent de l'objectif 2 ; il n'est pas découpé. `0003deae` (vecteur directeur
+de (AB)) n'est dans aucun paquet. `bc200726` attend l'objectif 10.
