@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 2 ; liste de 21 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : proposer les paquets de « Fonctions affines », puis de « Modéliser une évolution linéaire ».
-- **En attente de David** : rien.
+- **Prochaine action** : les paquets de « Modéliser une évolution linéaire », puis écrire les modèles.
+- **En attente de David** : valider les paquets du groupe « Fonctions affines ».
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
@@ -101,3 +101,31 @@ sans `1_GEN` sont pris tels quels.
 
 Niveaux : `61e2ac1f`, `f63408c5`, `d2943133`, `86db3cc4`, `2e6b5733` (déjà dans les séries du chapitre), `55bb8507`,
 `0ed78a9f`, `3a0720ae`, `ad77ee99`, `c5b892da`, `eab3089a`, `5844f452`, `1da60cc6`, `306b2644`, `e953e528` n'ont pas `1_GEN`.
+
+**Fonctions affines : proposé le 2026-12-29, à valider.** 9 modèles à créer.
+
+8. Coefficient directeur par deux points
+   - M'entraîner : `912d267f`, `7d6cf480`, `ddb2bf4e`.
+   - Me tester, à créer : deux points, coefficient entier ou fractionnaire, souvent négatif (`7d6cf480` peut tirer
+     « la droite a-t-elle une pente ? »).
+9. Tracer avec un point et le coefficient directeur
+   - M'entraîner : `dc5d7cb6`.
+   - Me tester, à créer : coefficient fractionnaire, positif ou négatif.
+10. Tracer la droite d'une fonction affine
+    - M'entraîner : `3b107d4d`, `216555e7`.
+    - Me tester, à créer : formule écrite b − ax ; coefficient fractionnaire.
+11. Image et antécédent sur la droite
+    - À créer, dans les deux paquets : lire une image ; lire un antécédent. (`e17ce5be` mélange quatre questions : dans
+      aucun paquet, il reste dans le Bilan.)
+12. Expression à partir de la droite
+    - M'entraîner : `bd86ee42`, `51a8db37`, `f5585668`.
+    - Me tester, à créer : coefficient fractionnaire.
+13. Sens de variation
+    - M'entraîner : `7c0ee046`.
+    - Me tester, à créer, même question et mêmes choix : par la formule (b − ax, k(x − c)) ; par deux images.
+14. Suite arithmétique et fonction affine
+    - M'entraîner : `bd27e002`.
+    - Me tester : `baffdda7` (droite → u₀ et r), `43dfabd8` (suite → droite).
+
+Sans `1_GEN` : `912d267f`, `ddb2bf4e`, `7c0ee046` (2de), `3b107d4d`, `51a8db37`, `bd86ee42` (3e), `f5585668`, `baffdda7`,
+`43dfabd8`.
