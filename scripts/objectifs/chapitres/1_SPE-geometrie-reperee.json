@@ -1,0 +1,479 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer pour démontrer : la géométrie repérée",
+		"id": "aa4c302c-bfd1-4ba3-b970-f155074f486f"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "b76665b7-5ff8-4a96-8707-48be0f864964",
+			"titre": "1ère Spé · Vecteur normal et équation de droite · Applications"
+		},
+		{
+			"id": "9b1bd5da-4f9c-4805-b5e9-40e9d43968e3",
+			"titre": "1ère Spé · Projeté orthogonal · Applications"
+		},
+		{
+			"id": "9d168495-3052-483d-b29c-a96867ae7d04",
+			"titre": "1ère Spé · Équation de cercle · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Donner un vecteur normal à une droite",
+			"group_name": "Vecteur normal et équations de droites",
+			"entrainer": [
+				{
+					"templateId": "71d10661-2f62-47df-9e00-37e2a6789080",
+					"modele": "Lire un vecteur normal sur une équation de droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "12163d17-01a2-4cf2-a87c-aefc94c30491",
+					"modele": "Donner un vecteur normal à une droite : cas 1"
+				},
+				{
+					"templateId": "5bf9cae7-c652-43b9-b662-a480d24b68b3",
+					"modele": "Donner un vecteur normal à une droite : cas 2"
+				},
+				{
+					"templateId": "2f27c074-e2de-4b56-a091-eaaa8aeec951",
+					"modele": "Donner un vecteur normal à une droite : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites données par leurs équations sont perpendiculaires",
+			"group_name": "Vecteur normal et équations de droites",
+			"entrainer": [
+				{
+					"templateId": "12e0afd8-f58d-4ba7-9ced-05e52f40cc72",
+					"modele": "Dire si deux droites données par leurs équations sont perpendiculaires : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b83b82dc-5347-49ed-b7a1-e593e4b31187",
+					"modele": "Dire si deux droites données par leurs équations sont perpendiculaires : cas 1"
+				},
+				{
+					"templateId": "82a344c4-9db9-44aa-a389-7595d9e8d991",
+					"modele": "Dire si deux droites données par leurs équations sont perpendiculaires : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation d'une droite avec un point et un vecteur normal",
+			"group_name": "Vecteur normal et équations de droites",
+			"entrainer": [
+				{
+					"templateId": "03e2dd42-2f30-4a4e-aab3-5b643b19c42e",
+					"modele": "Méthode : équation par un point et un vecteur normal"
+				},
+				{
+					"templateId": "e710f32f-993f-4c49-9b18-f06ace3f1af7",
+					"modele": "Équation de droite : un point et un vecteur normal"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f2ab10b5-4ec3-4184-bbf6-94da70fb1176",
+					"modele": "Écrire une équation d'une droite avec un point et un vecteur normal"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation de la perpendiculaire à une droite passant par un point",
+			"group_name": "Vecteur normal et équations de droites",
+			"entrainer": [
+				{
+					"templateId": "518f7f0b-389b-4cf2-b67c-5591ca00afb9",
+					"modele": "Droite perpendiculaire passant par un point"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6cdab396-40a6-4495-8afd-0faed37f0a6b",
+					"modele": "Écrire une équation de la perpendiculaire à une droite passant par un point : cas 1"
+				},
+				{
+					"templateId": "1a5fcc99-39e3-468d-b45e-3c0fe7fe7647",
+					"modele": "Écrire une équation de la perpendiculaire à une droite passant par un point : cas 2"
+				},
+				{
+					"templateId": "a0d31a04-3adf-4dc7-8c74-fff4fc158d35",
+					"modele": "Écrire une équation de la perpendiculaire à une droite passant par un point : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation d'une médiatrice ou d'une hauteur",
+			"group_name": "Vecteur normal et équations de droites",
+			"entrainer": [
+				{
+					"templateId": "c2add21a-3c8a-4f02-bb87-59755c033510",
+					"modele": "Équation de la médiatrice d'un segment"
+				},
+				{
+					"templateId": "81811b59-b17c-4d94-bbd4-7f5515b4dd6d",
+					"modele": "Équation d'une hauteur d'un triangle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a93a9b97-3be7-4028-be35-10aefe5ef5d7",
+					"modele": "Écrire une équation d'une médiatrice ou d'une hauteur : cas 1"
+				},
+				{
+					"templateId": "51c5a5d9-34e6-4f15-bce4-4a0ecce2b8d0",
+					"modele": "Écrire une équation d'une médiatrice ou d'une hauteur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir un point et un vecteur normal pour écrire une équation de droite",
+			"group_name": "Vecteur normal et équations de droites",
+			"entrainer": [
+				{
+					"templateId": "9901905a-a479-4dfd-bc15-6ed869ec7f2c",
+					"modele": "Méthode : quel vecteur normal prendre ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9bed5739-3c45-455d-9323-2a7d55167a1e",
+					"modele": "Choisir un point et un vecteur normal pour écrire une équation de droite"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est le projeté orthogonal d'un autre sur une droite",
+			"group_name": "Projeté orthogonal et distance",
+			"entrainer": [
+				{
+					"templateId": "bf0f0ab7-e0ed-4317-b50f-868b5c51882c",
+					"modele": "Dire si un point est le projeté orthogonal d'un autre sur une droite : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ac7d909d-ec15-4c89-b840-e20686c96612",
+					"modele": "Dire si un point est le projeté orthogonal d'un autre sur une droite"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du projeté orthogonal d'un point sur une droite",
+			"group_name": "Projeté orthogonal et distance",
+			"entrainer": [
+				{
+					"templateId": "bd4bf029-d6c6-4652-853c-f299a9b3a9cd",
+					"modele": "Méthode : coordonnées du projeté orthogonal"
+				},
+				{
+					"templateId": "9bea5ec2-237f-4ad8-bc21-b4374b85c6f4",
+					"modele": "Coordonnées du projeté orthogonal d'un point sur une droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9ee6270b-0aa8-4abb-9304-0d223e5c7005",
+					"modele": "Dans le plan, calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 1"
+				},
+				{
+					"templateId": "acbe4e72-6ccf-4dbd-ad93-5935dabfe255",
+					"modele": "Dans le plan, calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance d'un point à une droite",
+			"group_name": "Projeté orthogonal et distance",
+			"entrainer": [
+				{
+					"templateId": "4cb98be9-77b1-46fd-aae5-946c9eb1cd71",
+					"modele": "Méthode : distance d'un point à une droite"
+				},
+				{
+					"templateId": "f6c423de-acdf-4e7e-a622-feabdb289cce",
+					"modele": "Distance d'un point à une droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8e26b917-4adf-4e14-94fa-283bec9780a9",
+					"modele": "Calculer la distance d'un point à une droite : cas 1"
+				},
+				{
+					"templateId": "919ca820-8d91-40d6-bc9b-7893f0211028",
+					"modele": "Calculer la distance d'un point à une droite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du symétrique d'un point par rapport à une droite",
+			"group_name": "Projeté orthogonal et distance",
+			"entrainer": [
+				{
+					"templateId": "65741481-1ab7-4e55-b855-e57d5200f9f3",
+					"modele": "Calculer les coordonnées du symétrique d'un point par rapport à une droite : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "05590cd4-ba45-4608-8057-dff308776cd7",
+					"modele": "Calculer les coordonnées du symétrique d'un point par rapport à une droite"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation d'un cercle avec son centre et son rayon",
+			"group_name": "Équations de cercles",
+			"entrainer": [
+				{
+					"templateId": "3a6583b5-9cc4-4005-9eb8-742828c5f7b4",
+					"modele": "Équation d’un cercle de centre et rayon donnés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d07c1cfc-c7a7-4ebc-af02-428758e48c65",
+					"modele": "Écrire une équation d'un cercle avec son centre et son rayon : cas 1"
+				},
+				{
+					"templateId": "cdb09fe4-0c18-41b8-8e2e-3943cb535e89",
+					"modele": "Écrire une équation d'un cercle avec son centre et son rayon : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation d'un cercle avec son centre et un de ses points, ou avec un de ses diamètres",
+			"group_name": "Équations de cercles",
+			"entrainer": [
+				{
+					"templateId": "9982b4f8-bfac-44a1-b770-c1f8204594d5",
+					"modele": "Méthode : équation d'un cercle, que calculer ?"
+				},
+				{
+					"templateId": "a6d7b414-b42d-4378-a3fd-eff48890cc72",
+					"modele": "Équation d’un cercle : centre et point, ou diamètre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9af00d38-8fcd-47e0-8516-ecb1d0431ce5",
+					"modele": "Écrire une équation d'un cercle avec son centre et un de ses points, ou avec un de ses diamètres : cas 1"
+				},
+				{
+					"templateId": "931b0dbf-7f29-4d3c-9d05-3cafb12e996f",
+					"modele": "Écrire une équation d'un cercle avec son centre et un de ses points, ou avec un de ses diamètres : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire le centre et le rayon d'un cercle sur son équation",
+			"group_name": "Équations de cercles",
+			"entrainer": [
+				{
+					"templateId": "72ae4d67-16b7-4e43-8555-55f299307ac8",
+					"modele": "Cours : lire le centre et le rayon d'un cercle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a5bbc370-ef6f-4434-996f-0b2e7bd2e86c",
+					"modele": "Lire le centre et le rayon d'un cercle sur son équation"
+				}
+			]
+		},
+		{
+			"content": "Trouver le centre et le rayon d'un cercle à partir de son équation développée",
+			"group_name": "Équations de cercles",
+			"entrainer": [
+				{
+					"templateId": "fbdb68f9-49a2-44e3-9f34-bde029f16ec8",
+					"modele": "Méthode : centre et rayon d'une équation développée"
+				},
+				{
+					"templateId": "60a428b9-72d0-4375-99a3-26ef6f594d3b",
+					"modele": "Centre et rayon d’un cercle à partir de son équation développée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5178807c-df13-4764-aed4-31548312e71d",
+					"modele": "Trouver le centre et le rayon d'un cercle à partir de son équation développée : cas 1"
+				},
+				{
+					"templateId": "64c69f95-51b5-4284-8a24-70c33717fd58",
+					"modele": "Trouver le centre et le rayon d'un cercle à partir de son équation développée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une équation est celle d'un cercle, d'un point ou de l'ensemble vide",
+			"group_name": "Équations de cercles",
+			"entrainer": [
+				{
+					"templateId": "d7ad48d8-614c-44e3-905d-b60f6630d2f5",
+					"modele": "Est-ce l’équation d’un cercle ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c3fb5565-aa10-43cd-84c6-65ee3925fa65",
+					"modele": "Dire si une équation est celle d'un cercle, d'un point ou de l'ensemble vide : cas 1"
+				},
+				{
+					"templateId": "6732ae35-d621-4cb8-996b-228b5cf599ec",
+					"modele": "Dire si une équation est celle d'un cercle, d'un point ou de l'ensemble vide : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur",
+			"group_name": "Équations de cercles",
+			"entrainer": [
+				{
+					"templateId": "1602c40d-818f-4218-beb9-0d7f116992a4",
+					"modele": "Un point appartient-il à un cercle ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8df0d71b-519f-4e9b-b76a-4865c02470b1",
+					"modele": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation de la tangente à un cercle en un point",
+			"group_name": "Équations de cercles",
+			"entrainer": [
+				{
+					"templateId": "269916ff-49c9-4d79-b1ed-7193ce61e3e6",
+					"modele": "Écrire une équation de la tangente à un cercle en un point : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c4ad9a17-86aa-4084-9d48-eb49f4d4757f",
+					"modele": "Écrire une équation de la tangente à un cercle en un point : cas 1"
+				},
+				{
+					"templateId": "e9a9653c-dbab-47bb-8d8e-c9456252ebda",
+					"modele": "Écrire une équation de la tangente à un cercle en un point : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir un repère adapté à une figure",
+			"group_name": "Étudier une figure dans un repère",
+			"entrainer": [
+				{
+					"templateId": "75d7d754-e136-47d8-b547-3cd8f13ea2e4",
+					"modele": "Méthode : choisir un repère pour étudier une figure"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eae35363-063b-4ad0-8797-6cd39ce3ac99",
+					"modele": "Choisir un repère adapté à une figure"
+				}
+			]
+		},
+		{
+			"content": "Donner les coordonnées des points d'une figure dans un repère choisi",
+			"group_name": "Étudier une figure dans un repère",
+			"entrainer": [
+				{
+					"templateId": "9f4c4a19-1408-412c-ad7b-0c31c8b0ee42",
+					"modele": "Étudier une configuration dans un repère"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7d46a635-977b-4ee2-8615-7a469ea44f6a",
+					"modele": "Donner les coordonnées des points d'une figure dans un repère choisi : cas 1"
+				},
+				{
+					"templateId": "b30552f5-1f86-4e58-95a2-4e9fc6622504",
+					"modele": "Donner les coordonnées des points d'une figure dans un repère choisi : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées",
+			"group_name": "Étudier une figure dans un repère",
+			"entrainer": [
+				{
+					"templateId": "31af88ed-8603-47fe-bf20-527fdcca6d6d",
+					"modele": "Méthode : triangle rectangle par les coordonnées"
+				},
+				{
+					"templateId": "9052c01b-7e74-4d33-9a23-f9a8def56551",
+					"modele": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "17a90ed3-6c1e-4d55-84f5-381e2b950b2f",
+					"modele": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées : cas 1"
+				},
+				{
+					"templateId": "52115bf9-98a8-460a-9415-456b5455403e",
+					"modele": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret à l'aide d'un repère",
+			"group_name": "Étudier une figure dans un repère",
+			"entrainer": [
+				{
+					"templateId": "376b97ef-3d6e-4c57-824c-c8357f7a6b2f",
+					"modele": "Problème : le phare et le bateau"
+				},
+				{
+					"templateId": "c244ebc1-9f8a-41f6-b25c-7b8dc1d99996",
+					"modele": "Problème : la route tangente au rond-point"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "376b97ef-3d6e-4c57-824c-c8357f7a6b2f",
+					"modele": "Problème : le phare et le bateau"
+				},
+				{
+					"templateId": "c244ebc1-9f8a-41f6-b25c-7b8dc1d99996",
+					"modele": "Problème : la route tangente au rond-point"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème qui enchaîne droites, projeté orthogonal et cercle",
+			"group_name": "Étudier une figure dans un repère",
+			"entrainer": [
+				{
+					"templateId": "75a03073-8b67-47f3-bb4e-c566f200cf0f",
+					"modele": "Synthèse : droite, perpendiculaire, projeté et cercle"
+				},
+				{
+					"templateId": "bbafb6dd-72b6-4d13-b435-fbbea6b669ba",
+					"modele": "Synthèse avec le produit scalaire : carré, projeté et cercle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "58185b8e-6391-4094-84a9-4cc995d0940d",
+					"modele": "Résoudre un problème qui enchaîne droites, projeté orthogonal et cercle : cas 1"
+				},
+				{
+					"templateId": "d351bbfa-e0ca-4b14-b994-29a5999c2bfc",
+					"modele": "Résoudre un problème qui enchaîne droites, projeté orthogonal et cercle : cas 2"
+				}
+			]
+		}
+	]
+}
