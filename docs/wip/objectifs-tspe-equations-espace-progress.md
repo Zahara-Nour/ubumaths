@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 56 brouillons créés en prod par David le 2026-12-29 (ids dans les fichiers) ; migration de rangement écrite et auditée.
-- **Prochaine action** : PR de la migration, merge, `pnpm db:migrate`, puis relecture dans `/dev/modeles`.
-- **En attente de David** : rien.
+- **État** : 56 brouillons en prod, rangés et tagués (#4803, #4806 ; migration appliquée le 2026-12-29).
+- **Prochaine action** : après la relecture, simuler `publier-lot.ts` sur les cinq dossiers, puis David publie.
+- **En attente de David** : relire les 56 brouillons (adresses en fin de journal).
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-equations-espace`, branche `feat/objectifs-tspe-equations-espace-rangement`.
+- **Worktree** : à recréer pour l'étape 4 (le précédent a été retiré au merge de #4806).
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [produit scalaire](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
@@ -234,3 +234,9 @@ Contrôles du 2026-12-29 :
 
 Rangement : migration `20261229100731`. Points corrigés avant la PR : objectif 21 sur TSPE-357 et objectif 22 sur TSPE-563
 (ils visaient TSPE-559, la connaissance « orthogonalité d'un plan et d'une droite »). `security-auditor` : rien de bloquant.
+
+## Relecture des 56 brouillons
+
+- `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd` (Espace, 32)
+- `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~77bce7c1-9774-44f8-a188-e497a50632d7` (Orthogonalité et
+  distances dans l'espace, 24)
