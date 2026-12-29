@@ -1,0 +1,1323 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés",
+		"point": "1GEN-001"
+	},
+	"title": "Comparer deux groupes avec des diagrammes : cas 1",
+	"description": "Effectifs donnés : comparer des proportions, les effectifs trompent.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a demandé à des lycéens comment ils viennent au lycée.\n\n```circulaire\ntitre: Filles\nétiquettes: effectifs\nVélo = {{x1}}\nBus = {{x2}}\nMarche = {{x3}}\n```\n\n```circulaire\ntitre: Garçons\nétiquettes: effectifs\nVélo = {{y1}}\nBus = {{y2}}\nMarche = {{y3}}\n```\n\nPart des filles à vélo : $?\\,\\%$\n\nPart des garçons à vélo : $?\\,\\%$\n\nEn proportion, qui vient le plus à vélo ?\n\n```choix\nmelanger: non\n- Les filles\n- Les garçons\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "20|25"
+				},
+				{
+					"name": "t",
+					"expression": "eval:2*s"
+				},
+				{
+					"name": "x1",
+					"expression": "5..8"
+				},
+				{
+					"name": "x2",
+					"expression": "3..8"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:s-x1-x2"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:x1+1}}..{{eval:2*x1-2}}"
+				},
+				{
+					"name": "y2",
+					"expression": "6..14"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:t-y1-y2"
+				}
+			],
+			"conditions": [
+				"x3 >= 3",
+				"y3 >= 3",
+				"(100*x1/s) - (x1) != 0",
+				"(100*x1/s) - (round(1000*x1/(s+t))/10) != 0",
+				"(x1) - (round(1000*x1/(s+t))/10) != 0",
+				"(100*y1/t) - (y1) != 0",
+				"(100*y1/t) - (round(1000*y1/(s+t))/10) != 0",
+				"(y1) - (round(1000*y1/(s+t))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*x1/s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*x1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*y1/t;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*y1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:x1*t > y1*s|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:x1*t > y1*s|1|0}}",
+							"label": "Conclusion",
+							"message": "Compare les deux pourcentages, pas les effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les effectifs des groupes sont ${{x1}}+{{x2}}+{{x3}}={{s}}$ et ${{y1}}+{{y2}}+{{y3}}={{t}}$.",
+					"Part des filles à vélo : $\\dfrac{ {{x1}} }{ {{s}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*x1/s;d}}\\,\\% }$.",
+					"Part des garçons à vélo : $\\dfrac{ {{y1}} }{ {{t}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*y1/t;d}}\\,\\% }$.",
+					"On compare ces deux pourcentages : **{{if:x1*t > y1*s|Les filles|Les garçons}}**."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : calcule d'abord l'effectif de chaque groupe, puis une part dans chacun."
+		},
+		{
+			"statement": "On a demandé à des lycéens comment ils viennent au lycée.\n\n```circulaire\ntitre: Filles\nétiquettes: effectifs\nVélo = {{x1}}\nBus = {{x2}}\nMarche = {{x3}}\n```\n\n```circulaire\ntitre: Garçons\nétiquettes: effectifs\nVélo = {{y1}}\nBus = {{y2}}\nMarche = {{y3}}\n```\n\nPart des filles à vélo : $?\\,\\%$\n\nPart des garçons à vélo : $?\\,\\%$\n\nEn proportion, qui vient le plus à vélo ?\n\n```choix\nmelanger: non\n- Les filles\n- Les garçons\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "20|25"
+				},
+				{
+					"name": "s",
+					"expression": "eval:2*t"
+				},
+				{
+					"name": "y1",
+					"expression": "5..8"
+				},
+				{
+					"name": "y2",
+					"expression": "3..8"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:t-y1-y2"
+				},
+				{
+					"name": "x1",
+					"expression": "{{eval:y1+1}}..{{eval:2*y1-2}}"
+				},
+				{
+					"name": "x2",
+					"expression": "6..14"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:s-x1-x2"
+				}
+			],
+			"conditions": [
+				"x3 >= 3",
+				"y3 >= 3",
+				"(100*x1/s) - (x1) != 0",
+				"(100*x1/s) - (round(1000*x1/(s+t))/10) != 0",
+				"(x1) - (round(1000*x1/(s+t))/10) != 0",
+				"(100*y1/t) - (y1) != 0",
+				"(100*y1/t) - (round(1000*y1/(s+t))/10) != 0",
+				"(y1) - (round(1000*y1/(s+t))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*x1/s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*x1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*y1/t;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*y1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:x1*t > y1*s|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:x1*t > y1*s|1|0}}",
+							"label": "Conclusion",
+							"message": "Compare les deux pourcentages, pas les effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les effectifs des groupes sont ${{x1}}+{{x2}}+{{x3}}={{s}}$ et ${{y1}}+{{y2}}+{{y3}}={{t}}$.",
+					"Part des filles à vélo : $\\dfrac{ {{x1}} }{ {{s}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*x1/s;d}}\\,\\% }$.",
+					"Part des garçons à vélo : $\\dfrac{ {{y1}} }{ {{t}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*y1/t;d}}\\,\\% }$.",
+					"On compare ces deux pourcentages : **{{if:x1*t > y1*s|Les filles|Les garçons}}**."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : calcule d'abord l'effectif de chaque groupe, puis une part dans chacun."
+		},
+		{
+			"statement": "Deux clubs ont relevé le sport de leurs adhérents.\n\n```barres\ntitre: Club A\nvaleurs: oui\nNatation = {{x1}}\nTennis = {{x2}}\nJudo = {{x3}}\n```\n\n```barres\ntitre: Club B\nvaleurs: oui\nNatation = {{y1}}\nTennis = {{y2}}\nJudo = {{y3}}\n```\n\nPart des nageurs dans le club A : $?\\,\\%$\n\nPart des nageurs dans le club B : $?\\,\\%$\n\nEn proportion, quel club a le plus de nageurs ?\n\n```choix\nmelanger: non\n- Le club A\n- Le club B\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "20|25"
+				},
+				{
+					"name": "t",
+					"expression": "eval:2*s"
+				},
+				{
+					"name": "x1",
+					"expression": "5..8"
+				},
+				{
+					"name": "x2",
+					"expression": "3..8"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:s-x1-x2"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:x1+1}}..{{eval:2*x1-2}}"
+				},
+				{
+					"name": "y2",
+					"expression": "6..14"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:t-y1-y2"
+				}
+			],
+			"conditions": [
+				"x3 >= 3",
+				"y3 >= 3",
+				"(100*x1/s) - (x1) != 0",
+				"(100*x1/s) - (round(1000*x1/(s+t))/10) != 0",
+				"(x1) - (round(1000*x1/(s+t))/10) != 0",
+				"(100*y1/t) - (y1) != 0",
+				"(100*y1/t) - (round(1000*y1/(s+t))/10) != 0",
+				"(y1) - (round(1000*y1/(s+t))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*x1/s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*x1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*y1/t;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*y1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:x1*t > y1*s|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:x1*t > y1*s|1|0}}",
+							"label": "Conclusion",
+							"message": "Compare les deux pourcentages, pas les effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les effectifs des groupes sont ${{x1}}+{{x2}}+{{x3}}={{s}}$ et ${{y1}}+{{y2}}+{{y3}}={{t}}$.",
+					"Part des nageurs dans le club A : $\\dfrac{ {{x1}} }{ {{s}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*x1/s;d}}\\,\\% }$.",
+					"Part des nageurs dans le club B : $\\dfrac{ {{y1}} }{ {{t}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*y1/t;d}}\\,\\% }$.",
+					"On compare ces deux pourcentages : **{{if:x1*t > y1*s|Le club A|Le club B}}**."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : calcule d'abord l'effectif de chaque groupe, puis une part dans chacun."
+		},
+		{
+			"statement": "Deux clubs ont relevé le sport de leurs adhérents.\n\n```barres\ntitre: Club A\nvaleurs: oui\nNatation = {{x1}}\nTennis = {{x2}}\nJudo = {{x3}}\n```\n\n```barres\ntitre: Club B\nvaleurs: oui\nNatation = {{y1}}\nTennis = {{y2}}\nJudo = {{y3}}\n```\n\nPart des nageurs dans le club A : $?\\,\\%$\n\nPart des nageurs dans le club B : $?\\,\\%$\n\nEn proportion, quel club a le plus de nageurs ?\n\n```choix\nmelanger: non\n- Le club A\n- Le club B\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "20|25"
+				},
+				{
+					"name": "s",
+					"expression": "eval:2*t"
+				},
+				{
+					"name": "y1",
+					"expression": "5..8"
+				},
+				{
+					"name": "y2",
+					"expression": "3..8"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:t-y1-y2"
+				},
+				{
+					"name": "x1",
+					"expression": "{{eval:y1+1}}..{{eval:2*y1-2}}"
+				},
+				{
+					"name": "x2",
+					"expression": "6..14"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:s-x1-x2"
+				}
+			],
+			"conditions": [
+				"x3 >= 3",
+				"y3 >= 3",
+				"(100*x1/s) - (x1) != 0",
+				"(100*x1/s) - (round(1000*x1/(s+t))/10) != 0",
+				"(x1) - (round(1000*x1/(s+t))/10) != 0",
+				"(100*y1/t) - (y1) != 0",
+				"(100*y1/t) - (round(1000*y1/(s+t))/10) != 0",
+				"(y1) - (round(1000*y1/(s+t))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*x1/s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*x1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*y1/t;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1;d}}",
+							"label": "Effectif recopié",
+							"message": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+						},
+						{
+							"answer": "{{eval:round(1000*y1/(s+t))/10;d}}",
+							"label": "Les deux groupes ensemble",
+							"message": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:x1*t > y1*s|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:x1*t > y1*s|1|0}}",
+							"label": "Conclusion",
+							"message": "Compare les deux pourcentages, pas les effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les effectifs des groupes sont ${{x1}}+{{x2}}+{{x3}}={{s}}$ et ${{y1}}+{{y2}}+{{y3}}={{t}}$.",
+					"Part des nageurs dans le club A : $\\dfrac{ {{x1}} }{ {{s}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*x1/s;d}}\\,\\% }$.",
+					"Part des nageurs dans le club B : $\\dfrac{ {{y1}} }{ {{t}} }=\\textcolor{{{color:primary.0}}}{ {{eval:100*y1/t;d}}\\,\\% }$.",
+					"On compare ces deux pourcentages : **{{if:x1*t > y1*s|Le club A|Le club B}}**."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : calcule d'abord l'effectif de chaque groupe, puis une part dans chacun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "25",
+				"t": "50",
+				"x1": "6",
+				"x2": "6",
+				"x3": "13",
+				"y1": "7",
+				"y2": "7",
+				"y3": "36"
+			},
+			"answers": ["24", "14", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "25",
+				"t": "50",
+				"x1": "6",
+				"x2": "6",
+				"x3": "13",
+				"y1": "7",
+				"y2": "7",
+				"y3": "36"
+			},
+			"answers": ["6", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"s": "25",
+				"t": "50",
+				"x1": "6",
+				"x2": "6",
+				"x3": "13",
+				"y1": "7",
+				"y2": "7",
+				"y3": "36"
+			},
+			"answers": ["8", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "25",
+				"t": "50",
+				"x1": "6",
+				"x2": "6",
+				"x3": "13",
+				"y1": "7",
+				"y2": "7",
+				"y3": "36"
+			},
+			"answers": ["24", "7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"s": "25",
+				"t": "50",
+				"x1": "6",
+				"x2": "6",
+				"x3": "13",
+				"y1": "7",
+				"y2": "7",
+				"y3": "36"
+			},
+			"answers": ["24", "9.3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"s": "25",
+				"t": "50",
+				"x1": "6",
+				"x2": "6",
+				"x3": "13",
+				"y1": "7",
+				"y2": "7",
+				"y3": "36"
+			},
+			"answers": ["24", "14", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "7",
+				"x2": "7",
+				"x3": "6",
+				"y1": "8",
+				"y2": "14",
+				"y3": "18"
+			},
+			"answers": ["35", "20", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "7",
+				"x2": "7",
+				"x3": "6",
+				"y1": "8",
+				"y2": "14",
+				"y3": "18"
+			},
+			"answers": ["7", "20", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "7",
+				"x2": "7",
+				"x3": "6",
+				"y1": "8",
+				"y2": "14",
+				"y3": "18"
+			},
+			"answers": ["11.7", "20", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "7",
+				"x2": "7",
+				"x3": "6",
+				"y1": "8",
+				"y2": "14",
+				"y3": "18"
+			},
+			"answers": ["35", "8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "7",
+				"x2": "7",
+				"x3": "6",
+				"y1": "8",
+				"y2": "14",
+				"y3": "18"
+			},
+			"answers": ["35", "13.3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "7",
+				"x2": "7",
+				"x3": "6",
+				"y1": "8",
+				"y2": "14",
+				"y3": "18"
+			},
+			"answers": ["35", "20", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "3",
+				"y3": "12",
+				"x1": "7",
+				"x2": "12",
+				"x3": "21"
+			},
+			"answers": ["17.5", "25", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "3",
+				"y3": "12",
+				"x1": "7",
+				"x2": "12",
+				"x3": "21"
+			},
+			"answers": ["7", "25", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "3",
+				"y3": "12",
+				"x1": "7",
+				"x2": "12",
+				"x3": "21"
+			},
+			"answers": ["11.7", "25", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "3",
+				"y3": "12",
+				"x1": "7",
+				"x2": "12",
+				"x3": "21"
+			},
+			"answers": ["17.5", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "3",
+				"y3": "12",
+				"x1": "7",
+				"x2": "12",
+				"x3": "21"
+			},
+			"answers": ["17.5", "8.3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "3",
+				"y3": "12",
+				"x1": "7",
+				"x2": "12",
+				"x3": "21"
+			},
+			"answers": ["17.5", "25", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "6",
+				"y2": "3",
+				"y3": "11",
+				"x1": "10",
+				"x2": "6",
+				"x3": "24"
+			},
+			"answers": ["25", "30", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "6",
+				"y2": "3",
+				"y3": "11",
+				"x1": "10",
+				"x2": "6",
+				"x3": "24"
+			},
+			"answers": ["10", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "6",
+				"y2": "3",
+				"y3": "11",
+				"x1": "10",
+				"x2": "6",
+				"x3": "24"
+			},
+			"answers": ["16.7", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "6",
+				"y2": "3",
+				"y3": "11",
+				"x1": "10",
+				"x2": "6",
+				"x3": "24"
+			},
+			"answers": ["25", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "6",
+				"y2": "3",
+				"y3": "11",
+				"x1": "10",
+				"x2": "6",
+				"x3": "24"
+			},
+			"answers": ["25", "10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "6",
+				"y2": "3",
+				"y3": "11",
+				"x1": "10",
+				"x2": "6",
+				"x3": "24"
+			},
+			"answers": ["25", "30", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "8",
+				"x3": "6",
+				"y1": "7",
+				"y2": "12",
+				"y3": "21"
+			},
+			"answers": ["30", "17.5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "8",
+				"x3": "6",
+				"y1": "7",
+				"y2": "12",
+				"y3": "21"
+			},
+			"answers": ["6", "17.5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "8",
+				"x3": "6",
+				"y1": "7",
+				"y2": "12",
+				"y3": "21"
+			},
+			"answers": ["10", "17.5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "8",
+				"x3": "6",
+				"y1": "7",
+				"y2": "12",
+				"y3": "21"
+			},
+			"answers": ["30", "7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "8",
+				"x3": "6",
+				"y1": "7",
+				"y2": "12",
+				"y3": "21"
+			},
+			"answers": ["30", "11.7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "8",
+				"x3": "6",
+				"y1": "7",
+				"y2": "12",
+				"y3": "21"
+			},
+			"answers": ["30", "17.5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "3",
+				"x3": "11",
+				"y1": "8",
+				"y2": "10",
+				"y3": "22"
+			},
+			"answers": ["30", "20", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "3",
+				"x3": "11",
+				"y1": "8",
+				"y2": "10",
+				"y3": "22"
+			},
+			"answers": ["6", "20", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "3",
+				"x3": "11",
+				"y1": "8",
+				"y2": "10",
+				"y3": "22"
+			},
+			"answers": ["10", "20", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "3",
+				"x3": "11",
+				"y1": "8",
+				"y2": "10",
+				"y3": "22"
+			},
+			"answers": ["30", "8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "3",
+				"x3": "11",
+				"y1": "8",
+				"y2": "10",
+				"y3": "22"
+			},
+			"answers": ["30", "13.3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"t": "40",
+				"x1": "6",
+				"x2": "3",
+				"x3": "11",
+				"y1": "8",
+				"y2": "10",
+				"y3": "22"
+			},
+			"answers": ["30", "20", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"t": "25",
+				"s": "50",
+				"y1": "6",
+				"y2": "7",
+				"y3": "12",
+				"x1": "7",
+				"x2": "10",
+				"x3": "33"
+			},
+			"answers": ["14", "24", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 3,
+			"variables": {
+				"t": "25",
+				"s": "50",
+				"y1": "6",
+				"y2": "7",
+				"y3": "12",
+				"x1": "7",
+				"x2": "10",
+				"x3": "33"
+			},
+			"answers": ["7", "24", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "25",
+				"s": "50",
+				"y1": "6",
+				"y2": "7",
+				"y3": "12",
+				"x1": "7",
+				"x2": "10",
+				"x3": "33"
+			},
+			"answers": ["9.3", "24", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 3,
+			"variables": {
+				"t": "25",
+				"s": "50",
+				"y1": "6",
+				"y2": "7",
+				"y3": "12",
+				"x1": "7",
+				"x2": "10",
+				"x3": "33"
+			},
+			"answers": ["14", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "25",
+				"s": "50",
+				"y1": "6",
+				"y2": "7",
+				"y3": "12",
+				"x1": "7",
+				"x2": "10",
+				"x3": "33"
+			},
+			"answers": ["14", "8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {
+				"t": "25",
+				"s": "50",
+				"y1": "6",
+				"y2": "7",
+				"y3": "12",
+				"x1": "7",
+				"x2": "10",
+				"x3": "33"
+			},
+			"answers": ["14", "24", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "7",
+				"y3": "8",
+				"x1": "8",
+				"x2": "9",
+				"x3": "23"
+			},
+			"answers": ["20", "25", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 3,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "7",
+				"y3": "8",
+				"x1": "8",
+				"x2": "9",
+				"x3": "23"
+			},
+			"answers": ["8", "25", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "7",
+				"y3": "8",
+				"x1": "8",
+				"x2": "9",
+				"x3": "23"
+			},
+			"answers": ["13.3", "25", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 3,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "7",
+				"y3": "8",
+				"x1": "8",
+				"x2": "9",
+				"x3": "23"
+			},
+			"answers": ["20", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : on veut un pourcentage du groupe."
+			}
+		},
+		{
+			"description": "Les deux groupes ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "7",
+				"y3": "8",
+				"x1": "8",
+				"x2": "9",
+				"x3": "23"
+			},
+			"answers": ["20", "8.3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif des deux groupes réunis : prends un seul groupe."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {
+				"t": "20",
+				"s": "40",
+				"y1": "5",
+				"y2": "7",
+				"y3": "8",
+				"x1": "8",
+				"x2": "9",
+				"x3": "23"
+			},
+			"answers": ["20", "25", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux pourcentages, pas les effectifs."
+			}
+		}
+	]
+}
