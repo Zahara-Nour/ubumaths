@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > intervalles",
+		"point": "2-251"
+	},
+	"title": "Représenter un intervalle sur une droite graduée : cas 2",
+	"description": "Intervalle avec une borne infinie.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Représente sur la droite graduée l'intervalle ${{if:s==1|[|]}}{{a}}\\,;\\,+\\infty[$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:s==1|[|]}}{{a}}, +inf[\n```",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "0..8"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(a0)-4"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"${{a}}$ est {{if:s==1|compris|exclu}}.",
+					"Les réels qui conviennent sont à droite de ${{a}}$ : le trait va jusqu'au bout de la droite."
+				]
+			},
+			"hint": "Place la borne, choisis le sens de son crochet, puis cherche de quel côté se trouvent les réels qui conviennent."
+		},
+		{
+			"statement": "Représente sur la droite graduée l'intervalle $]-\\infty\\,;\\,{{a}}{{if:s==1|]|[}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: ]-inf, {{a}}{{if:s==1|]|[}}\n```",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "0..8"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(a0)-4"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"${{a}}$ est {{if:s==1|compris|exclu}}.",
+					"Les réels qui conviennent sont à gauche de ${{a}}$ : le trait va jusqu'au bout de la droite."
+				]
+			},
+			"hint": "Place la borne, choisis le sens de son crochet, puis cherche de quel côté se trouvent les réels qui conviennent."
+		},
+		{
+			"statement": "Représente sur la droite graduée l'ensemble des réels $x$ tels que $x{{if:s==1|\\geqslant|>}} {{a}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:s==1|[|]}}{{a}}, +inf[\n```",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "0..8"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(a0)-4"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"${{a}}$ est {{if:s==1|compris|exclu}}.",
+					"Les réels qui conviennent sont à droite de ${{a}}$ : le trait va jusqu'au bout de la droite."
+				]
+			},
+			"hint": "Place la borne, choisis le sens de son crochet, puis cherche de quel côté se trouvent les réels qui conviennent."
+		},
+		{
+			"statement": "Représente sur la droite graduée l'ensemble des réels $x$ tels que $x{{if:s==1|\\leqslant|<}} {{a}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: ]-inf, {{a}}{{if:s==1|]|[}}\n```",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "0..8"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(a0)-4"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"${{a}}$ est {{if:s==1|compris|exclu}}.",
+					"Les réels qui conviennent sont à gauche de ${{a}}$ : le trait va jusqu'au bout de la droite."
+				]
+			},
+			"hint": "Place la borne, choisis le sens de son crochet, puis cherche de quel côté se trouvent les réels qui conviennent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["[2 ; +∞["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochet inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]2 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]-∞ ; 2]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]-∞ ; 2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochet inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]-∞ ; 2["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["[2 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["[2 ; +∞["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochet inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]2 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]-∞ ; 2]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]-∞ ; 2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochet inversé",
+			"variationIndex": 3,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["]-∞ ; 2["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"a0": "6",
+				"a": "2",
+				"s": "1"
+			},
+			"answers": ["[2 ; +∞["],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,366 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Opérations sur les ensembles",
+		"point": "2-405"
+	},
+	"title": "Trouver la réunion et l'intersection de deux intervalles : cas 3",
+	"description": "Intervalles avec une borne infinie.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère les intervalles $I=]-\\infty;{{b}}]$ et $J=]{{a}};+\\infty[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{a}};{{b}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;+\\infty[",
+							"label": "Réunion au lieu d'intersection",
+							"message": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+						},
+						{
+							"answer": "[{{a}};{{b}}]",
+							"label": "Crochet",
+							"message": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "]-\\infty;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{a}};{{b}}]",
+							"label": "Intersection au lieu de réunion",
+							"message": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Partie commune : $I\\cap J=]{{a}};{{b}}]$.",
+					"Tous les réels sont dans l'un ou dans l'autre : $I\\cup J=\\mathbb{R}$."
+				]
+			},
+			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
+		},
+		{
+			"statement": "On considère les intervalles $I=]-\\infty;{{a}}[$ et $J=[{{b}};+\\infty[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{a}}[\\cup[{{b}};+\\infty[",
+							"label": "Réunion au lieu d'intersection",
+							"message": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+						},
+						{
+							"answer": "[{{a}};{{b}}[",
+							"label": "Trou entre les deux intervalles",
+							"message": "Tu as donné ce qui sépare les deux intervalles : ce n'est pas leur partie commune."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "]-\\infty;{{a}}[\\cup[{{b}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Intersection au lieu de réunion",
+							"message": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+						},
+						{
+							"answer": "]-\\infty;+\\infty[",
+							"label": "Trou oublié",
+							"message": "Entre les deux intervalles, des réels ne sont dans aucun des deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun réel n'est dans les deux intervalles : $I\\cap J=\\varnothing$.",
+					"Les deux morceaux ne se touchent pas : $I\\cup J=]-\\infty;{{a}}[\\cup[{{b}};+\\infty[$."
+				]
+			},
+			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
+		},
+		{
+			"statement": "On considère les intervalles $I=[{{a}};+\\infty[$ et $J=]{{b}};+\\infty[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{b}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};+\\infty[",
+							"label": "Réunion au lieu d'intersection",
+							"message": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+						},
+						{
+							"answer": "[{{b}};+\\infty[",
+							"label": "Crochet",
+							"message": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "[{{a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{b}};+\\infty[",
+							"label": "Intersection au lieu de réunion",
+							"message": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J$ est inclus dans $I$ : $I\\cap J=J=]{{b}};+\\infty[$.",
+					"Pour la même raison, $I\\cup J=I=[{{a}};+\\infty[$."
+				]
+			},
+			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-2;3]", "]-\\infty;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réunion au lieu d'intersection",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;+\\infty[", "]-\\infty;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;3]", "]-\\infty;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+			}
+		},
+		{
+			"description": "Intersection au lieu de réunion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-2;3]", "]-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["\\varnothing", "]-\\infty;-2[\\cup[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réunion au lieu d'intersection",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup[3;+\\infty[", "]-\\infty;-2[\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+			}
+		},
+		{
+			"description": "Trou entre les deux intervalles",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;3[", "]-\\infty;-2[\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné ce qui sépare les deux intervalles : ce n'est pas leur partie commune."
+			}
+		},
+		{
+			"description": "Intersection au lieu de réunion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["\\varnothing", "\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+			}
+		},
+		{
+			"description": "Trou oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["\\varnothing", "]-\\infty;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre les deux intervalles, des réels ne sont dans aucun des deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]3;+\\infty[", "[-2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réunion au lieu d'intersection",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;+\\infty[", "[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[3;+\\infty[", "[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+			}
+		},
+		{
+			"description": "Intersection au lieu de réunion",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]3;+\\infty[", "]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+			}
+		}
+	]
+}

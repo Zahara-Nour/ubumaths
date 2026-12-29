@@ -1,0 +1,329 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > intervalles",
+		"point": "2-407"
+	},
+	"title": "Passer d'une inégalité à un intervalle, et inversement : cas 2",
+	"description": "Une seule inégalité : l'intervalle a une borne infinie.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris l'ensemble des réels $x$ tels que $x{{if:s==1|\\geqslant|>}} {{a}}$ sous la forme d'un intervalle.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|[|]}}{{a}};+\\infty[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{a}}{{if:s==1|]|[}}",
+							"label": "Mauvais côté",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						},
+						{
+							"answer": "{{if:s==1|]|[}}{{a}};+\\infty[",
+							"label": "Crochet inversé",
+							"message": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les réels qui conviennent sont à droite de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
+					"C'est l'intervalle ${{if:s==1|[|]}}{{a}}\\,;\\,+\\infty[$."
+				]
+			},
+			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
+		},
+		{
+			"statement": "Écris l'ensemble des réels $x$ tels que $x{{if:s==1|\\leqslant|<}} {{a}}$ sous la forme d'un intervalle.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}{{if:s==1|]|[}}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|[|]}}{{a}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						},
+						{
+							"answer": "]-\\infty;{{a}}{{if:s==1|[|]}}",
+							"label": "Crochet inversé",
+							"message": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les réels qui conviennent sont à gauche de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
+					"C'est l'intervalle $]-\\infty\\,;\\,{{a}}{{if:s==1|]|[}}$."
+				]
+			},
+			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
+		},
+		{
+			"statement": "Écris l'ensemble des réels $x$ tels que ${{a}}{{if:s==1|\\leqslant|<}} x$ sous la forme d'un intervalle.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|[|]}}{{a}};+\\infty[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{a}}{{if:s==1|]|[}}",
+							"label": "Mauvais côté",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						},
+						{
+							"answer": "{{if:s==1|]|[}}{{a}};+\\infty[",
+							"label": "Crochet inversé",
+							"message": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}{{if:s==1|\\leqslant|<}} x$ veut dire $x{{if:s==1|\\geqslant|>}} {{a}}$.",
+					"Les réels qui conviennent sont à droite de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
+					"C'est l'intervalle ${{if:s==1|[|]}}{{a}}\\,;\\,+\\infty[$."
+				]
+			},
+			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
+		},
+		{
+			"statement": "Écris l'ensemble des réels $x$ tels que ${{a}}{{if:s==1|\\geqslant|>}} x$ sous la forme d'un intervalle.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}{{if:s==1|]|[}}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|[|]}}{{a}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						},
+						{
+							"answer": "]-\\infty;{{a}}{{if:s==1|[|]}}",
+							"label": "Crochet inversé",
+							"message": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}{{if:s==1|\\geqslant|>}} x$ veut dire $x{{if:s==1|\\leqslant|<}} {{a}}$.",
+					"Les réels qui conviennent sont à gauche de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
+					"C'est l'intervalle $]-\\infty\\,;\\,{{a}}{{if:s==1|]|[}}$."
+				]
+			},
+			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;-1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"s": "0"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"s": "0"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"s": "0"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"s": "1"
+			},
+			"answers": ["]-\\infty;4]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"s": "1"
+			},
+			"answers": ["[4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"s": "1"
+			},
+			"answers": ["]-\\infty;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+			}
+		}
+	]
+}

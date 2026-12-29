@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Logique > Proposition mathématique > et, ou, non",
+		"point": "2-408"
+	},
+	"title": "Traduire « et », « ou » par un ensemble de réels : cas 2",
+	"description": "« ou » entre deux inégalités de sens contraires.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Donne l'ensemble des réels $x$ tels que « $x<{{a}}$ ou $x\\geqslant {{b}}$ ». Écris-le sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}[\\cup[{{b}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "« et » au lieu de « ou »",
+							"message": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+						},
+						{
+							"answer": "[{{a}};{{b}}[",
+							"label": "Entre les bornes",
+							"message": "Prends un nombre de ton intervalle : il ne vérifie aucune des deux inégalités."
+						},
+						{
+							"answer": "]-\\infty;{{a}}]\\cup[{{b}};+\\infty[",
+							"label": "Crochet",
+							"message": "Vérifie les crochets : une inégalité stricte exclut la borne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les réels plus petits que ${{a}}$ conviennent, et ceux supérieurs ou égaux à ${{b}}$ aussi.",
+					"$S=]-\\infty;{{a}}[\\cup[{{b}};+\\infty[$."
+				]
+			},
+			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
+		},
+		{
+			"statement": "Donne l'ensemble des réels $x$ tels que « $x\\leqslant {{b}}$ ou $x>{{a}}$ ». Écris-le sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{a}};{{b}}]",
+							"label": "« et » au lieu de « ou »",
+							"message": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tout réel est inférieur ou égal à ${{b}}$, ou plus grand que ${{a}}$.",
+					"$S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+			}
+		},
+		{
+			"description": "Entre les bornes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends un nombre de ton intervalle : il ne vérifie aucune des deux inégalités."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : une inégalité stricte exclut la borne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+			}
+		},
+		{
+			"description": "ℝ écrit en lettre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

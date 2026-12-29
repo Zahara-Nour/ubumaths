@@ -1,0 +1,350 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Opérations sur les ensembles",
+		"point": "2-405"
+	},
+	"title": "Trouver la réunion et l'intersection de deux intervalles : cas 1",
+	"description": "Intervalles qui se chevauchent.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère les intervalles $I=[{{a}};{{c}}]$ et $J=]{{b}};{{d}}[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..2"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(b)+(q)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(c)+(r)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{b}};{{c}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}[",
+							"label": "Réunion au lieu d'intersection",
+							"message": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+						},
+						{
+							"answer": "[{{b}};{{c}}]",
+							"label": "Crochet",
+							"message": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "[{{a}};{{d}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{b}};{{c}}]",
+							"label": "Intersection au lieu de réunion",
+							"message": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+						},
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Crochet",
+							"message": "Vérifie les crochets : un nombre est dans la réunion s'il est dans l'un des deux intervalles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Partie commune : $I\\cap J=]{{b}};{{c}}]$.",
+					"Tout ce qui est couvert : $I\\cup J=[{{a}};{{d}}[$."
+				]
+			},
+			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
+		},
+		{
+			"statement": "On considère les intervalles $I=]{{b}};{{d}}]$ et $J=[{{a}};{{c}}[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..2"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(b)+(q)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(c)+(r)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{b}};{{c}}[",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Réunion au lieu d'intersection",
+							"message": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+						},
+						{
+							"answer": "[{{b}};{{c}}]",
+							"label": "Crochets",
+							"message": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "[{{a}};{{d}}]",
+					"expectedErrors": [
+						{
+							"answer": "]{{b}};{{c}}[",
+							"label": "Intersection au lieu de réunion",
+							"message": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+						},
+						{
+							"answer": "]{{a}};{{d}}]",
+							"label": "Crochet",
+							"message": "Vérifie les crochets : un nombre est dans la réunion s'il est dans l'un des deux intervalles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Partie commune : $I\\cap J=]{{b}};{{c}}[$.",
+					"Tout ce qui est couvert : $I\\cup J=[{{a}};{{d}}]$."
+				]
+			},
+			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["]-1;1]", "[-3;4["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réunion au lieu d'intersection",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["[-3;4[", "[-3;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["[-1;1]", "[-3;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+			}
+		},
+		{
+			"description": "Intersection au lieu de réunion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["]-1;1]", "]-1;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["]-1;1]", "[-3;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : un nombre est dans la réunion s'il est dans l'un des deux intervalles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["]-1;1[", "[-3;4]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réunion au lieu d'intersection",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["[-3;4]", "[-3;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la réunion : l'intersection est la partie commune aux deux intervalles."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["[-1;1]", "[-3;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : un nombre est dans l'intersection s'il est dans les deux intervalles."
+			}
+		},
+		{
+			"description": "Intersection au lieu de réunion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["]-1;1[", "]-1;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intersection : la réunion prend tout ce qui est dans l'un ou dans l'autre."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2",
+				"r": "3",
+				"b": "-1",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["]-1;1[", "]-3;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : un nombre est dans la réunion s'il est dans l'un des deux intervalles."
+			}
+		}
+	]
+}
