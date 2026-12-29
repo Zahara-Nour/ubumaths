@@ -1,19 +1,22 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: liste et paquets validés, modèles à écrire
+status: modèles écrits, à créer en prod puis à relire
 ---
 
 # Chantier `objectifs-1gen-ajustement`
 
 ## Reprendre ici
 
-- **État** : liste de 29 objectifs et paquets des six groupes validés par David le 2026-12-29.
-- **Prochaine action** : étape 3, écrire les 40 modèles neufs, groupe par groupe (A : 8, B : 3, C : 7, D : 5, E : 10, F : 7),
-  dans `scripts/questions/1gen-objectifs-ajustement-<groupe>/`, puis les coups de pouce des modèles publiés.
-- **En attente de David** : rien ; ensuite, la relecture des modèles (validation 3).
-- **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
-  séries de ce chapitre : ne pas les découper sur place.
+- **État** : 29 objectifs et paquets validés par David le 2026-12-29. 40 modèles neufs écrits (specs vertes, tous
+  photographiés sur téléphone, aucun énoncé coupé) ; 37 coups de pouce ajoutés aux 15 modèles publiés
+  (migration `20261229155621`).
+- **Prochaine action** : PR mergée → `db:migrate` ; David crée les brouillons (`create-questions --publier`, six dossiers),
+  commit des ids, migration de rangement, relecture dans `/dev/modeles` (validation 3).
+- **En attente de David** : rien avant le merge.
+- **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
+  Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
+  découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-ajustement`, branche `feat/objectifs-1gen-ajustement`.
 
 ## Relevé en prod (lecture seule, 2026-12-29)

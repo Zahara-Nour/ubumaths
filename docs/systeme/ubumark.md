@@ -1624,6 +1624,8 @@ Danse = 7            ```                                     ```
   « Diagramme semi-circulaire » ; écran (`StatChart`, dessin coupé sous le diamètre) et PDF lisent la
   même scène. `forme:` hors ` ```circulaire ` refusé —
   `src/lib/ubumark/__tests__/stat-chart/demi-disque.test.ts`.
+- ` ```circulaire ` sur téléphone : le disque rétrécit avec son cadre (`.stat-disque`, sans largeur minimale : il ne porte que
+  des repères), par exemple dans une proposition de choix ; les autres graphiques gardent 300 px au moins et défilent.
 - ` ```circulaire ` avec **`étiquettes: fractions`** (outil 44, CM2-124, CM2-158) : la légende écrit
   la part de chaque catégorie, part ÷ total, irréductible et exacte (`exactShares` : 2 sur 10 → 1/5,
   35 % → 7/20 ; 0 et 1 en entier). `SceneLegendItem.fraction` (`{ num, den }`) porte la fraction en
