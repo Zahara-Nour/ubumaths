@@ -1,0 +1,561 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-045"
+	},
+	"title": "Déterminer quand une valeur sera dépassée : cas 1",
+	"description": "La quantité augmente.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé chaque année le nombre $y$ d'abonnés d'une chaîne (en milliers) depuis ${{d0}}$ (rang $x=1$ pour ${{d0}}$). Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$, où $x$ est le rang de l'année.\n\nSelon cette droite, la première année où le nombre d'abonnés dépasse ${{z}}$ milliers est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..28"
+				},
+				{
+					"name": "b",
+					"expression": "20..60"
+				},
+				{
+					"name": "d0",
+					"expression": "2010|2012|2015|2016"
+				},
+				{
+					"name": "g",
+					"expression": "12..25"
+				},
+				{
+					"name": "z",
+					"expression": "eval:round(b+u*(2*g-1)/20)"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"u*g/10 > z-b",
+				"u*(g-1)/10 < z-b",
+				"mod(u,10) != 0",
+				"(w) - (g) != 0",
+				"(w) - (w-1) != 0",
+				"(w) - (w+1) != 0",
+				"(g) - (w-1) != 0",
+				"(g) - (w+1) != 0",
+				"(w-1) - (w+1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g}}",
+							"label": "Rang au lieu de l'année",
+							"message": "Tu as donné le rang : reviens à l'année."
+						},
+						{
+							"answer": "{{eval:w-1}}",
+							"label": "Une année trop tôt",
+							"message": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+						},
+						{
+							"answer": "{{eval:w+1}}",
+							"label": "Rang décalé",
+							"message": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que ${{eval:u/10;d}}x+{{b}}>{{z}}$.",
+					"On obtient $x>\\dfrac{ {{eval:z-b}} }{ {{eval:u/10;d}} }$, soit environ ${{eval:round(1000*(z-b)/u)/100;d}}$.",
+					"Le premier rang entier qui convient est ${{g}}$ : c'est l'année ${{d0}}+{{g}}-1=\\textcolor{{{color:primary.0}}}{ {{eval:w}} }$."
+				]
+			},
+			"hint": "Écris une inégalité avec l'équation de la droite, trouve le premier rang entier qui convient, puis reviens à l'année."
+		},
+		{
+			"statement": "On a relevé chaque année le prix $y$ d'un abonnement de transport (en euros) depuis ${{d0}}$ (rang $x=1$ pour ${{d0}}$). Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$, où $x$ est le rang de l'année.\n\nSelon cette droite, la première année où le prix de l'abonnement dépasse ${{z}}$ euros est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..28"
+				},
+				{
+					"name": "b",
+					"expression": "150..250"
+				},
+				{
+					"name": "d0",
+					"expression": "2010|2012|2015|2016"
+				},
+				{
+					"name": "g",
+					"expression": "12..25"
+				},
+				{
+					"name": "z",
+					"expression": "eval:round(b+u*(2*g-1)/20)"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"u*g/10 > z-b",
+				"u*(g-1)/10 < z-b",
+				"mod(u,10) != 0",
+				"(w) - (g) != 0",
+				"(w) - (w-1) != 0",
+				"(w) - (w+1) != 0",
+				"(g) - (w-1) != 0",
+				"(g) - (w+1) != 0",
+				"(w-1) - (w+1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g}}",
+							"label": "Rang au lieu de l'année",
+							"message": "Tu as donné le rang : reviens à l'année."
+						},
+						{
+							"answer": "{{eval:w-1}}",
+							"label": "Une année trop tôt",
+							"message": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+						},
+						{
+							"answer": "{{eval:w+1}}",
+							"label": "Rang décalé",
+							"message": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que ${{eval:u/10;d}}x+{{b}}>{{z}}$.",
+					"On obtient $x>\\dfrac{ {{eval:z-b}} }{ {{eval:u/10;d}} }$, soit environ ${{eval:round(1000*(z-b)/u)/100;d}}$.",
+					"Le premier rang entier qui convient est ${{g}}$ : c'est l'année ${{d0}}+{{g}}-1=\\textcolor{{{color:primary.0}}}{ {{eval:w}} }$."
+				]
+			},
+			"hint": "Écris une inégalité avec l'équation de la droite, trouve le premier rang entier qui convient, puis reviens à l'année."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"z": "76",
+				"w": "2037"
+			},
+			"answers": ["2037"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"z": "76",
+				"w": "2037"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang : reviens à l'année."
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"z": "76",
+				"w": "2037"
+			},
+			"answers": ["2036"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"z": "76",
+				"w": "2037"
+			},
+			"answers": ["2038"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"z": "45",
+				"w": "2026"
+			},
+			"answers": ["2026"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"z": "45",
+				"w": "2026"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang : reviens à l'année."
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"z": "45",
+				"w": "2026"
+			},
+			"answers": ["2025"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"z": "45",
+				"w": "2026"
+			},
+			"answers": ["2027"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "52",
+				"d0": "2012",
+				"g": "12",
+				"z": "67",
+				"w": "2023"
+			},
+			"answers": ["2023"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "52",
+				"d0": "2012",
+				"g": "12",
+				"z": "67",
+				"w": "2023"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang : reviens à l'année."
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "52",
+				"d0": "2012",
+				"g": "12",
+				"z": "67",
+				"w": "2023"
+			},
+			"answers": ["2022"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "52",
+				"d0": "2012",
+				"g": "12",
+				"z": "67",
+				"w": "2023"
+			},
+			"answers": ["2024"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "205",
+				"d0": "2016",
+				"g": "13",
+				"z": "222",
+				"w": "2028"
+			},
+			"answers": ["2028"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "205",
+				"d0": "2016",
+				"g": "13",
+				"z": "222",
+				"w": "2028"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang : reviens à l'année."
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "205",
+				"d0": "2016",
+				"g": "13",
+				"z": "222",
+				"w": "2028"
+			},
+			"answers": ["2027"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "205",
+				"d0": "2016",
+				"g": "13",
+				"z": "222",
+				"w": "2028"
+			},
+			"answers": ["2029"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"z": "183",
+				"w": "2027"
+			},
+			"answers": ["2027"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année",
+			"variationIndex": 1,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"z": "183",
+				"w": "2027"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang : reviens à l'année."
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"z": "183",
+				"w": "2027"
+			},
+			"answers": ["2026"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"z": "183",
+				"w": "2027"
+			},
+			"answers": ["2028"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"z": "209",
+				"w": "2030"
+			},
+			"answers": ["2030"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang au lieu de l'année",
+			"variationIndex": 1,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"z": "209",
+				"w": "2030"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang : reviens à l'année."
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"z": "209",
+				"w": "2030"
+			},
+			"answers": ["2029"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette année-là, le seuil n'est pas encore franchi : vérifie ton arrondi et le rang de la première année."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"z": "209",
+				"w": "2030"
+			},
+			"answers": ["2031"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi l'année d'avant : la première année a le rang 1."
+			}
+		}
+	]
+}

@@ -1,0 +1,839 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-005"
+	},
+	"title": "Dire si une estimation est fiable",
+	"description": "Trois cas : interpolation et bon ajustement, extrapolation lointaine, mauvais ajustement.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une chaîne a relevé son nombre d'abonnés pendant ses huit premiers mois.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*1+n1}} ; {{eval:b+a*2+n2}} ; {{eval:b+a*3+n3}} ; {{eval:b+a*4+n4}} ; {{eval:b+a*5+n5}} ; {{eval:b+a*6+n6}} ; {{eval:b+a*7+n7}} ; {{eval:b+a*8+n8}}\nnom x: Mois\nnom y: Abonnés (milliers)\najustement: affine\n```\n\nOn utilise la droite pour estimer le nombre d'abonnés au bout de ${{k}}$ mois et demi.\n\nCette estimation est :\n\n```choix\nmelanger: non\n- fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite\n- peu fiable : elle est faite loin des valeurs observées\n- peu fiable : les points sont loin de la droite\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "10..30"
+				},
+				{
+					"name": "n1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n7",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n8",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Regarde l'axe horizontal : la valeur est comprise entre les valeurs observées."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise conclusion",
+							"message": "Regarde le nuage : les points restent proches de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La durée demandée est comprise entre $1$ et $8$ mois, et les points sont presque alignés.",
+					"Cette estimation est **fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite**."
+				]
+			},
+			"hint": "Pose-toi deux questions : la valeur est-elle entre les valeurs observées ? Les points sont-ils proches de la droite ?"
+		},
+		{
+			"statement": "Un café a relevé ses ventes de boissons chaudes pendant huit semaines.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*1+n1}} ; {{eval:b+a*2+n2}} ; {{eval:b+a*3+n3}} ; {{eval:b+a*4+n4}} ; {{eval:b+a*5+n5}} ; {{eval:b+a*6+n6}} ; {{eval:b+a*7+n7}} ; {{eval:b+a*8+n8}}\nnom x: Semaine\nnom y: Ventes\najustement: affine\n```\n\nLe café était fermé quelques jours entre la semaine ${{k}}$ et la suivante. On utilise la droite pour estimer les ventes à ce moment-là.\n\nCette estimation est :\n\n```choix\nmelanger: non\n- fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite\n- peu fiable : elle est faite loin des valeurs observées\n- peu fiable : les points sont loin de la droite\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "10..30"
+				},
+				{
+					"name": "n1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n7",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n8",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Regarde l'axe horizontal : la valeur est comprise entre les valeurs observées."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise conclusion",
+							"message": "Regarde le nuage : les points restent proches de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le moment demandé est compris entre la semaine $1$ et la semaine $8$, et les points sont presque alignés.",
+					"Cette estimation est **fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite**."
+				]
+			},
+			"hint": "Pose-toi deux questions : la valeur est-elle entre les valeurs observées ? Les points sont-ils proches de la droite ?"
+		},
+		{
+			"statement": "Une chaîne a relevé son nombre d'abonnés pendant ses huit premiers mois.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*1+n1}} ; {{eval:b+a*2+n2}} ; {{eval:b+a*3+n3}} ; {{eval:b+a*4+n4}} ; {{eval:b+a*5+n5}} ; {{eval:b+a*6+n6}} ; {{eval:b+a*7+n7}} ; {{eval:b+a*8+n8}}\nnom x: Mois\nnom y: Abonnés (milliers)\najustement: affine\n```\n\nOn utilise la droite pour estimer le nombre d'abonnés au bout de ${{k}}$ mois.\n\nCette estimation est :\n\n```choix\nmelanger: non\n- fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite\n- peu fiable : elle est faite loin des valeurs observées\n- peu fiable : les points sont loin de la droite\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "10..30"
+				},
+				{
+					"name": "n1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n7",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n8",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "48|60|72"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise conclusion",
+							"message": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise conclusion",
+							"message": "Regarde le nuage : les points restent proches de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points sont presque alignés, mais ${{k}}$ mois est très loin des huit mois observés : rien ne dit que la tendance va durer.",
+					"Cette estimation est **peu fiable : elle est faite loin des valeurs observées**."
+				]
+			},
+			"hint": "Pose-toi deux questions : la valeur est-elle entre les valeurs observées ? Les points sont-ils proches de la droite ?"
+		},
+		{
+			"statement": "Un café a relevé ses ventes de boissons chaudes pendant huit semaines.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*1+n1}} ; {{eval:b+a*2+n2}} ; {{eval:b+a*3+n3}} ; {{eval:b+a*4+n4}} ; {{eval:b+a*5+n5}} ; {{eval:b+a*6+n6}} ; {{eval:b+a*7+n7}} ; {{eval:b+a*8+n8}}\nnom x: Semaine\nnom y: Ventes\najustement: affine\n```\n\nOn utilise la droite pour estimer les ventes de la semaine ${{k}}$.\n\nCette estimation est :\n\n```choix\nmelanger: non\n- fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite\n- peu fiable : elle est faite loin des valeurs observées\n- peu fiable : les points sont loin de la droite\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "10..30"
+				},
+				{
+					"name": "n1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n7",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n8",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "40|45|52"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise conclusion",
+							"message": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise conclusion",
+							"message": "Regarde le nuage : les points restent proches de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points sont presque alignés, mais la semaine ${{k}}$ est très loin des huit semaines observées : rien ne dit que la tendance va durer.",
+					"Cette estimation est **peu fiable : elle est faite loin des valeurs observées**."
+				]
+			},
+			"hint": "Pose-toi deux questions : la valeur est-elle entre les valeurs observées ? Les points sont-ils proches de la droite ?"
+		},
+		{
+			"statement": "Une chaîne a relevé son nombre d'abonnés pendant ses huit premiers mois.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:c-8+n1}} ; {{eval:c+12+n2}} ; {{eval:c-5+n3}} ; {{eval:c+9+n4}} ; {{eval:c+14+n5}} ; {{eval:c-11+n6}} ; {{eval:c+10+n7}} ; {{eval:c-6+n8}}\nnom x: Mois\nnom y: Abonnés (milliers)\najustement: affine\n```\n\nOn utilise la droite pour estimer le nombre d'abonnés au bout de ${{k}}$ mois et demi.\n\nCette estimation est :\n\n```choix\nmelanger: non\n- fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite\n- peu fiable : elle est faite loin des valeurs observées\n- peu fiable : les points sont loin de la droite\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "30..45"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise conclusion",
+							"message": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "La valeur est comprise entre les valeurs observées : le défaut est ailleurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La durée demandée est comprise entre $1$ et $8$ mois, mais beaucoup de points sont loin de la droite.",
+					"Cette estimation est **peu fiable : les points sont loin de la droite**."
+				]
+			},
+			"hint": "Pose-toi deux questions : la valeur est-elle entre les valeurs observées ? Les points sont-ils proches de la droite ?"
+		},
+		{
+			"statement": "Un café a relevé ses ventes de boissons chaudes pendant huit semaines.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:c-8+n1}} ; {{eval:c+12+n2}} ; {{eval:c-5+n3}} ; {{eval:c+9+n4}} ; {{eval:c+14+n5}} ; {{eval:c-11+n6}} ; {{eval:c+10+n7}} ; {{eval:c-6+n8}}\nnom x: Semaine\nnom y: Ventes\najustement: affine\n```\n\nLe café était fermé quelques jours entre la semaine ${{k}}$ et la suivante. On utilise la droite pour estimer les ventes à ce moment-là.\n\nCette estimation est :\n\n```choix\nmelanger: non\n- fiable : elle est faite entre des valeurs observées, et les points sont proches de la droite\n- peu fiable : elle est faite loin des valeurs observées\n- peu fiable : les points sont loin de la droite\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "30..45"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise conclusion",
+							"message": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "La valeur est comprise entre les valeurs observées : le défaut est ailleurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le moment demandé est compris entre la semaine $1$ et la semaine $8$, mais beaucoup de points sont loin de la droite.",
+					"Cette estimation est **peu fiable : les points sont loin de la droite**."
+				]
+			},
+			"hint": "Pose-toi deux questions : la valeur est-elle entre les valeurs observées ? Les points sont-ils proches de la droite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "14",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1",
+				"n7": "0",
+				"n8": "1",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "14",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1",
+				"n7": "0",
+				"n8": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'axe horizontal : la valeur est comprise entre les valeurs observées."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "14",
+				"n1": "0",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1",
+				"n7": "0",
+				"n8": "1",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le nuage : les points restent proches de la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "16",
+				"n1": "-1",
+				"n2": "-1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "-1",
+				"n6": "-1",
+				"n7": "-1",
+				"n8": "1",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "16",
+				"n1": "-1",
+				"n2": "-1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "-1",
+				"n6": "-1",
+				"n7": "-1",
+				"n8": "1",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'axe horizontal : la valeur est comprise entre les valeurs observées."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "16",
+				"n1": "-1",
+				"n2": "-1",
+				"n3": "0",
+				"n4": "0",
+				"n5": "-1",
+				"n6": "-1",
+				"n7": "-1",
+				"n8": "1",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le nuage : les points restent proches de la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "28",
+				"n1": "-1",
+				"n2": "-1",
+				"n3": "1",
+				"n4": "1",
+				"n5": "1",
+				"n6": "-1",
+				"n7": "1",
+				"n8": "1",
+				"k": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "28",
+				"n1": "-1",
+				"n2": "-1",
+				"n3": "1",
+				"n4": "1",
+				"n5": "1",
+				"n6": "-1",
+				"n7": "1",
+				"n8": "1",
+				"k": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "28",
+				"n1": "-1",
+				"n2": "-1",
+				"n3": "1",
+				"n4": "1",
+				"n5": "1",
+				"n6": "-1",
+				"n7": "1",
+				"n8": "1",
+				"k": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le nuage : les points restent proches de la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "17",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "0",
+				"n5": "0",
+				"n6": "-1",
+				"n7": "1",
+				"n8": "-1",
+				"k": "52"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "17",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "0",
+				"n5": "0",
+				"n6": "-1",
+				"n7": "1",
+				"n8": "-1",
+				"k": "52"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "17",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "-1",
+				"n4": "0",
+				"n5": "0",
+				"n6": "-1",
+				"n7": "1",
+				"n8": "-1",
+				"k": "52"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le nuage : les points restent proches de la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"c": "39",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "2",
+				"n6": "-1",
+				"n7": "0",
+				"n8": "-2",
+				"k": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 4,
+			"variables": {
+				"c": "39",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "2",
+				"n6": "-1",
+				"n7": "0",
+				"n8": "-2",
+				"k": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 4,
+			"variables": {
+				"c": "39",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "2",
+				"n6": "-1",
+				"n7": "0",
+				"n8": "-2",
+				"k": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur est comprise entre les valeurs observées : le défaut est ailleurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"c": "32",
+				"n1": "2",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "2",
+				"n7": "1",
+				"n8": "0",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 5,
+			"variables": {
+				"c": "32",
+				"n1": "2",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "2",
+				"n7": "1",
+				"n8": "0",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : la valeur est-elle entre les valeurs observées, et les points sont-ils proches de la droite ?"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 5,
+			"variables": {
+				"c": "32",
+				"n1": "2",
+				"n2": "-2",
+				"n3": "2",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "2",
+				"n7": "1",
+				"n8": "0",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur est comprise entre les valeurs observées : le défaut est ailleurs."
+			}
+		}
+	]
+}

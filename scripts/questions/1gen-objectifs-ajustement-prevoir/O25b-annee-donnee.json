@@ -1,0 +1,589 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-045"
+	},
+	"title": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 2",
+	"description": "Une année est donnée : il faut d'abord trouver son rang.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé chaque année le nombre $y$ d'abonnés d'une chaîne (en milliers) depuis ${{d0}}$ (rang $x=1$ pour ${{d0}}$). Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$, où $x$ est le rang de l'année.\n\nEn ${{w}}$, on estime le nombre d'abonnés à $?$ milliers.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..28"
+				},
+				{
+					"name": "b",
+					"expression": "20..60"
+				},
+				{
+					"name": "d0",
+					"expression": "2010|2012|2015|2016"
+				},
+				{
+					"name": "g",
+					"expression": "12..25"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(u*g/10+b) - (u*(g-1)/10+b) != 0",
+				"(u*g/10+b) - (u*w/10+b) != 0",
+				"(u*g/10+b) - (u*g/10) != 0",
+				"(u*(g-1)/10+b) - (u*w/10+b) != 0",
+				"(u*(g-1)/10+b) - (u*g/10) != 0",
+				"(u*w/10+b) - (u*g/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*g/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u*(g-1)/10+b;d}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang 1, pas le rang 0."
+						},
+						{
+							"answer": "{{eval:u*w/10+b;d}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:u*g/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
+					"$y={{eval:u/10;d}}\\times{{g}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:u*g/10+b;d}} }$ (milliers)."
+				]
+			},
+			"hint": "Dans l'équation, x est un rang. Quel est le rang de l'année demandée, si la première année a le rang 1 ?"
+		},
+		{
+			"statement": "On a relevé chaque année les émissions $y$ de CO₂ d'une région (en millions de tonnes) depuis ${{d0}}$ (rang $x=1$ pour ${{d0}}$). Une droite d'ajustement a pour équation $y=-{{eval:u/10;d}}x+{{b}}$, où $x$ est le rang de l'année.\n\nEn ${{w}}$, on estime les émissions à $?$ millions de tonnes.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..28"
+				},
+				{
+					"name": "b",
+					"expression": "85..120"
+				},
+				{
+					"name": "d0",
+					"expression": "2010|2012|2015|2016"
+				},
+				{
+					"name": "g",
+					"expression": "12..25"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(-u*g/10+b) - (-u*(g-1)/10+b) != 0",
+				"(-u*g/10+b) - (-u*w/10+b) != 0",
+				"(-u*g/10+b) - (-u*g/10) != 0",
+				"(-u*(g-1)/10+b) - (-u*w/10+b) != 0",
+				"(-u*(g-1)/10+b) - (-u*g/10) != 0",
+				"(-u*w/10+b) - (-u*g/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-u*g/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-u*(g-1)/10+b;d}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang 1, pas le rang 0."
+						},
+						{
+							"answer": "{{eval:-u*w/10+b;d}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:-u*g/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
+					"$y={{eval:-u/10;d}}\\times{{g}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:-u*g/10+b;d}} }$ (millions de tonnes)."
+				]
+			},
+			"hint": "Dans l'équation, x est un rang. Quel est le rang de l'année demandée, si la première année a le rang 1 ?"
+		},
+		{
+			"statement": "On a relevé chaque année le prix $y$ d'un abonnement de transport (en euros) depuis ${{d0}}$ (rang $x=1$ pour ${{d0}}$). Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$, où $x$ est le rang de l'année.\n\nEn ${{w}}$, on estime le prix de l'abonnement à $?$ euros.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..28"
+				},
+				{
+					"name": "b",
+					"expression": "150..250"
+				},
+				{
+					"name": "d0",
+					"expression": "2010|2012|2015|2016"
+				},
+				{
+					"name": "g",
+					"expression": "12..25"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(u*g/10+b) - (u*(g-1)/10+b) != 0",
+				"(u*g/10+b) - (u*w/10+b) != 0",
+				"(u*g/10+b) - (u*g/10) != 0",
+				"(u*(g-1)/10+b) - (u*w/10+b) != 0",
+				"(u*(g-1)/10+b) - (u*g/10) != 0",
+				"(u*w/10+b) - (u*g/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*g/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u*(g-1)/10+b;d}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang 1, pas le rang 0."
+						},
+						{
+							"answer": "{{eval:u*w/10+b;d}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:u*g/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
+					"$y={{eval:u/10;d}}\\times{{g}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:u*g/10+b;d}} }$ (euros)."
+				]
+			},
+			"hint": "Dans l'équation, x est un rang. Quel est le rang de l'année demandée, si la première année a le rang 1 ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"w": "2037"
+			},
+			"answers": ["77.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"w": "2037"
+			},
+			"answers": ["75.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"w": "2037"
+			},
+			"answers": ["4510.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"b": "29",
+				"d0": "2016",
+				"g": "22",
+				"w": "2037"
+			},
+			"answers": ["48.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"w": "2026"
+			},
+			"answers": ["46.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"w": "2026"
+			},
+			"answers": ["44.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"w": "2026"
+			},
+			"answers": ["2657.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"b": "24",
+				"d0": "2010",
+				"g": "17",
+				"w": "2026"
+			},
+			"answers": ["22.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"b": "117",
+				"d0": "2012",
+				"g": "12",
+				"w": "2023"
+			},
+			"answers": ["101.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"b": "117",
+				"d0": "2012",
+				"g": "12",
+				"w": "2023"
+			},
+			"answers": ["102.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"b": "117",
+				"d0": "2012",
+				"g": "12",
+				"w": "2023"
+			},
+			"answers": ["-2512.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"b": "117",
+				"d0": "2012",
+				"g": "12",
+				"w": "2023"
+			},
+			"answers": ["-15.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "112",
+				"d0": "2016",
+				"g": "13",
+				"w": "2028"
+			},
+			"answers": ["93.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "112",
+				"d0": "2016",
+				"g": "13",
+				"w": "2028"
+			},
+			"answers": ["95.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "112",
+				"d0": "2016",
+				"g": "13",
+				"w": "2028"
+			},
+			"answers": ["-2727.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "14",
+				"b": "112",
+				"d0": "2016",
+				"g": "13",
+				"w": "2028"
+			},
+			"answers": ["-18.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"w": "2027"
+			},
+			"answers": ["183.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 2,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"w": "2027"
+			},
+			"answers": ["181.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 2,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"w": "2027"
+			},
+			"answers": ["4012.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "19",
+				"b": "161",
+				"d0": "2016",
+				"g": "12",
+				"w": "2027"
+			},
+			"answers": ["22.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"w": "2030"
+			},
+			"answers": ["209.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"w": "2030"
+			},
+			"answers": ["208"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"w": "2030"
+			},
+			"answers": ["3223"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "178",
+				"d0": "2010",
+				"g": "21",
+				"w": "2030"
+			},
+			"answers": ["31.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		}
+	]
+}
