@@ -8,16 +8,14 @@ status: étape 3, modèles écrits, brouillons à créer
 
 ## Reprendre ici
 
-- **État** : liste (23 objectifs) et paquets validés. Les 44 modèles neufs sont écrits dans
-  `scripts/questions/2de-objectifs-information-chiffree-{proportions,comparer,evolutions,successives,python}/`
-  (générateurs : `docs/wip/questions/objectifs-2de-information-chiffree/`). Specs vertes, 96 variations vues au format
-  iPhone. PR des fichiers ouverte.
-- **Prochaine action** : PR mergée, faire créer les brouillons par David, commiter les ids, migration de rangement,
-  coup de pouce des quatre modèles du n° 12 (`migration-contenu.ts`).
-- **En attente de David** : rien avant le merge.
+- **État** : liste (23 objectifs) et paquets validés. Les 44 modèles neufs sont sur main (PR #4854, 2026-12-29), pas
+  encore en prod. Coup de pouce des quatre modèles du n° 12 : migration de contenu générée sur cette branche.
+- **Prochaine action** : ids écrits par la création → les commiter, `migration-rangement.ts` sur les cinq dossiers, test
+  d'intégration, `security-auditor`, PR, `db:migrate`, puis relecture dans `/dev/modeles`.
+- **En attente de David** : créer les 44 brouillons (`create-questions --publier`, cinq dossiers, chemin absolu du worktree).
 - **Pièges** : relancer un générateur efface les `id` des fichiers ; bloc `associer` de l'O9a : la réponse attendue est
   la place affichée de l'étiquette.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree-rangement`.
 
 Démarche : skill `/objectifs-chapitre`.
 
