@@ -1,6 +1,6 @@
 """Écrit les 13 modèles neufs des objectifs « Équations de cercles » (11 à 17), géométrie repérée, 1re spé.
 
-Paquets validés par David le 2026-12-29 : docs/wip/objectifs-1spe-geometrie-reperee-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-29 : docs/archive/wip/objectifs-1spe-geometrie-reperee-progress.md, « Étape 2 ».
 
 Usage : python3 docs/wip/questions/objectifs-1spe-repere-cercle.py scripts/questions/1spe-objectifs-repere-cercle
 """

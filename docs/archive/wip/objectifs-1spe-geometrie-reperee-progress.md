@@ -1,25 +1,23 @@
 ---
 title: Objectifs de « Calculer pour démontrer : la géométrie repérée » (1re spé)
 date: 2026-12-29
-status: étapes 1 et 2 validées, étape 3 en cours (modèles relus, publication et écriture des objectifs à lancer)
+status: terminé
 ---
 
 # Objectifs du chapitre « Calculer pour démontrer : la géométrie repérée » (1re spé)
 
 ## Reprendre ici
 
-- **État** : 42 modèles relus et validés par David le 2026-12-29 ; fichier des 22 objectifs écrit
-  (`scripts/objectifs/chapitres/1_SPE-geometrie-reperee.json`, section « Les exercices »). Retrait de quatre séries
-  accordé par David le 2026-12-29 : les trois « Applications » et « Configurations dans un repère · Problèmes ».
-- **Prochaine action** : une fois les modèles publiés, simuler `creer-objectifs-chapitre.ts` puis donner à David la commande
-  `--publier` ; vérifier en base ; puis `retirer-series-remplacees.ts` ; puis étape 6 (`objectifs-lots.md`, archivage).
-- **En attente de David** : lancer `publier-lot.ts --publier` sur `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}`.
-- **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
-  équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee-suite`.
+**Chantier fini le 2026-12-29.** 42 modèles publiés (#4825), 22 objectifs en base (#4828), quatre séries retirées du modèle de
+chapitre (les trois « Applications » et « Configurations dans un repère · Problèmes », accord de David), 12 séries restent ;
+le tout relu en base. Aucun worktree.
+
+- Aucune classe liée au modèle de chapitre, encore en brouillon.
+- Trois points du chapitre sont des approfondissements : aucun objectif ne les porte, « Pour aller plus loin » les garde.
+- Non vu à l'écran : la page d'aperçu du chapitre avec ses objectifs.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
-[équations dans l'espace (Tle spé)](../archive/wip/objectifs-tspe-equations-espace-progress.md).
+[équations dans l'espace (Tle spé)](objectifs-tspe-equations-espace-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
