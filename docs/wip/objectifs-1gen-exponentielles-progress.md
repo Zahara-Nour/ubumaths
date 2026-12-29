@@ -8,14 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 4 ; les 33 modèles neufs sont publiés (2026-12-29) ; le fichier des 19 objectifs
-  (`scripts/objectifs/chapitres/1_GEN-exponentielles.json`, 52 modèles) passe la simulation.
-- **Prochaine action** : objectifs écrits → les vérifier en base, puis étape 5 (retrait des séries, avec l'accord de David).
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier … --publier` depuis le dépôt principal à jour ;
-  ensuite, son accord sur le retrait de 8 séries (7 Applications, 1 Problèmes) ; aucun modèle ne sort du chapitre.
+- **État** : étape 5 ; les 19 objectifs sont **en base** (2026-12-29, #4848), « conformes au fichier ».
+- **Prochaine action** : avec l'accord de David, retrait des 8 séries (simulation verte), puis étape 6 (lots, archive).
+- **En attente de David** : accord sur le retrait de 8 séries (7 Applications, 1 Problèmes), puis
+  `retirer-series-remplacees.ts --fichier … --publier`. Aucun modèle ne sort du chapitre.
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
-- **Worktree** : aucun (retiré après #4844) ; prochaine PR → nouveau worktree.
+- **Worktree** : aucun (retiré après #4848).
 
 Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches : les lots `1gen-geometriques` et `1gen-variation-lineaire`.
 
