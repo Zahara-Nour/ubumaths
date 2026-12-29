@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie : liste de 30 objectifs en 7 groupes **validée par David le 2026-12-29**. Étape 2 en cours.
-- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupe 1 validé, groupe 2 proposé.
+- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 et 2 validés, groupe 3 proposé.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
@@ -123,7 +123,7 @@ L'implication (2-213), l'équivalence (2-409, 2-410) et l'absurde (2-217) sont r
 Sans le niveau 2de : `faf57d3b`, `c05f73ee`, `e81493f7`, `8cf8128d`, `815f1426` (5e), `c04b78f8` (6e), `9c69a637` (CM2),
 `f7d51551` (3e). `fa65910d` et `2be2c495` mélangent plusieurs objectifs : dans aucun paquet du groupe, ils restent au Bilan.
 
-**Prouver avec des lettres : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+**Prouver avec des lettres : validé par David le 2026-12-29.** 13 modèles à créer.
 
 5. Expression multiple d'un entier donné
    - M'entraîner : à créer, cocher les expressions toujours multiples de 3 (intrus 3n + 4) ; et les deux modèles de
@@ -145,3 +145,24 @@ Sans le niveau 2de : `faf57d3b`, `c05f73ee`, `e81493f7`, `8cf8128d`, `815f1426` 
      nombre impair.
 
 `d264f7aa` mélange les objectifs 6 et 7 : dans aucun paquet, il reste au Bilan.
+
+**Nombres premiers et fractions : proposé le 2026-12-29, à valider.** 5 modèles à créer.
+
+10. Nombre premier
+    - M'entraîner : `415db113`, `2539c3fc`, `00f35c55` (3e).
+    - Me tester, à créer : cocher les nombres premiers (pièges 1, 51, 57, 87, 91) ; un nombre entre 100 et 200, premier ou
+      divisible par 7, 11 ou 13 (v3 de `415db113`).
+11. Décomposer en facteurs premiers
+    - M'entraîner : `afe95ea0`, `6458af89`, `77ab770d` (3e).
+    - Me tester : `1550954d` (3e, réponse libre avec puissances, jusqu'à 2 500).
+12. Fraction irréductible ou non
+    - M'entraîner : `37ffa268`, `f15363a0` (3e).
+    - Me tester, à créer : cocher les fractions irréductibles (pièges 91/65, 51/34 ; deux impairs, deux nombres dont un
+      premier).
+13. Rendre une fraction irréductible
+    - M'entraîner : `9ffa1a39`, `cd02a2c3`, `90dca27a` (3e), `b0c57a57` (2de).
+    - Me tester, à créer (tirés de `b0c57a57`) : facteurs communs 2 et 3 ; facteurs communs cachés, 7, 11 ou 13.
+14. Calculer avec des fractions : **retrait proposé**. Double les objectifs 15 à 17 de « Choisir la bonne écriture : le
+    calcul algébrique » (`2de-calcul-algebrique`, liste validée). `c8b439d7` reste au Bilan.
+
+Tous les modèles de 3e cités n'ont pas le niveau 2de ; `37ffa268`, `f15363a0` et `cd02a2c3` sont déjà dans les séries du chapitre.
