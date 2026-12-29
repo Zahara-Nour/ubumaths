@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets du groupe 1 validés, ceux du groupe 2 proposés ; ensuite le groupe 3 (étape 2).
-- **En attente de David** : la validation des paquets du groupe 2, « Calculer une intégrale avec une primitive ».
+- **Prochaine action** : paquets des groupes 1 et 2 validés ; proposer ceux du groupe 3 (étape 2).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -137,7 +137,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 `6ed907d7`, `a32e6d38` et `affbbde3` servent aussi à des séries de Tle complémentaires : repris tels quels. Écarté : `2378be0c`,
 questions de cours.
 
-**Calculer une intégrale avec une primitive : proposé le 2026-12-29, à valider.** 9 modèles à créer, 18 en tout. Valeur exacte
+**Calculer une intégrale avec une primitive : validé par David le 2026-12-29**, reprise de `cbf68747` comprise. 9 modèles à créer, 18 en tout. Valeur exacte
 demandée partout.
 
 5. Calculer l'intégrale d'un polynôme
