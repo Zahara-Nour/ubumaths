@@ -1,0 +1,207 @@
+{
+	"id": "f7d8e6eb-fbec-4f2c-8208-e0c41a47bab0",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1GEN-050"
+	},
+	"title": "Écrire la formule d'une suite à partir de son nuage de points",
+	"description": "Nuage qui commence au rang 1.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite arithmétique $u$ commence au rang $1$. Voici ses premiers termes : le point d'abscisse $n$ a pour ordonnée $u(n)$.\n\n```courbe\nx: -1 ; 6\ny: -7 ; 11\ngrille: 1 ; 1\nu(n) = {{b}}+({{r}})*n pour n de 1 à 5   bleu\ntaille: moyenne\ndescription: Nuage de cinq points alignés, d'abscisses 1 à 5 ; le premier est (1 ; {{t}}), le deuxième (2 ; {{eval:t+r}}).\n```\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "-6..10"
+				},
+				{
+					"name": "r",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:t-r"
+				}
+			],
+			"conditions": [
+				"t+4*r >= -6",
+				"t+4*r <= 10",
+				"b != 0",
+				"t != 0",
+				"t+r != 0",
+				"b != r",
+				"t != r",
+				"b != -r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}{{r;+}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{t}}{{r;+}}n",
+							"label": "u(1) pris pour u(0)",
+							"message": "Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui."
+						},
+						{
+							"answer": "{{r}}{{b;+}}n",
+							"label": "Nombres échangés",
+							"message": "C'est la raison qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:t+r}}{{eval:-r;+}}n",
+							"label": "Sens",
+							"message": "Regarde si les points montent ou descendent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $u(1)={{t}}$ et $u(2)={{eval:t+r}}$ : la raison est ${{r}}$.",
+					"On revient d'un rang : ${{t}}-{{r;()}}={{b}}$, donc $u(n)={{b}}{{r;+}}n$."
+				]
+			},
+			"hint": "Lis la raison, puis cherche ce que vaudrait $u(0)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"r": "2",
+				"b": "-1"
+			},
+			"answers": ["-1+2n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u(1) pris pour u(0)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"r": "2",
+				"b": "-1"
+			},
+			"answers": ["1+2n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"r": "2",
+				"b": "-1"
+			},
+			"answers": ["2-1n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la raison qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"r": "2",
+				"b": "-1"
+			},
+			"answers": ["3-2n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si les points montent ou descendent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "9",
+				"r": "-3",
+				"b": "12"
+			},
+			"answers": ["12-3n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u(1) pris pour u(0)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "9",
+				"r": "-3",
+				"b": "12"
+			},
+			"answers": ["9-3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "9",
+				"r": "-3",
+				"b": "12"
+			},
+			"answers": ["-3+12n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la raison qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"t": "9",
+				"r": "-3",
+				"b": "12"
+			},
+			"answers": ["6+3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si les points montent ou descendent."
+			}
+		},
+		{
+			"description": "forme non développée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "9",
+				"r": "-3",
+				"b": "12"
+			},
+			"answers": ["9-3(n-1)"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

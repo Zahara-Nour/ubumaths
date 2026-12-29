@@ -1,0 +1,114 @@
+{
+	"id": "40cf9bb4-2436-46ea-ae1b-9f61cd0e139b",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "1GEN-063"
+	},
+	"title": "Tracer une droite avec un point et son coefficient directeur",
+	"description": "Coefficient fractionnaire.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;{{ya}})$ et son coefficient directeur est ${{if:k<0|-}}\\dfrac{ {{eval:abs(k)}} }{ {{q}} }$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: y = {{k}}/{{q}}x + {{c}}/{{q}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-5..2"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:q*ya-k*xa"
+				}
+			],
+			"conditions": ["gcd(abs(k),q) == 1", "abs(ya+k) <= 6"],
+			"correction": {
+				"steps": [
+					"On place $A({{xa}}\\,;{{ya}})$.",
+					"Le coefficient directeur est ${{if:k<0|-}}\\dfrac{ {{eval:abs(k)}} }{ {{q}} }$ : quand on avance de ${{q}}$, on {{if:k>0|monte|descend}} de ${{eval:abs(k)}}$. On arrive en $B({{eval:xa+q}}\\,;{{eval:ya+k}})$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{k}})/({{q}})*x+({{c}})/({{q}})   bleu   nom=d\npoints: A({{xa}} ; {{ya}}), B({{eval:xa+q}} ; {{eval:ya+k}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Le dénominateur dit de combien avancer, le numérateur de combien monter ou descendre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A et B",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"xa": "-1",
+				"ya": "2",
+				"c": "4"
+			},
+			"answers": ["-1;2/2;0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux autres points",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"xa": "-1",
+				"ya": "2",
+				"c": "4"
+			},
+			"answers": ["-4;4/5;-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "numérateur et dénominateur échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"xa": "-1",
+				"ya": "2",
+				"c": "4"
+			},
+			"answers": ["-1;2/1;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"xa": "-1",
+				"ya": "2",
+				"c": "4"
+			},
+			"answers": ["-1;2/2;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

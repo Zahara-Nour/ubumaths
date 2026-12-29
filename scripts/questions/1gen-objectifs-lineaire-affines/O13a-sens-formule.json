@@ -1,0 +1,241 @@
+{
+	"id": "7666f6b0-0f2f-459b-9525-01b2433371fb",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "1GEN-051"
+	},
+	"title": "Donner le sens de variation d'une fonction affine : cas 1",
+	"description": "Par la formule.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{b}}-{{a}}x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Le nombre qui multiplie $x$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction affine garde toujours le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Le coefficient directeur est $-{{a}}$, négatif : $f$ est décroissante."]
+			},
+			"hint": "Quel nombre multiplie $x$ ? Son signe décide."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-{{b}}+{{a}}x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Le nombre qui multiplie $x$ est positif."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction affine garde toujours le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Le coefficient directeur est ${{a}}$, positif : $f$ est croissante."]
+			},
+			"hint": "Quel nombre multiplie $x$ ? Son signe décide."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-{{a}}(x-{{b}})$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Le nombre qui multiplie $x$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction affine garde toujours le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=-{{a}}x+{{eval:a*b}}$ : le coefficient directeur est $-{{a}}$, négatif. $f$ est décroissante."
+				]
+			},
+			"hint": "Développe : quel nombre multiplie $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui multiplie $x$ est négatif."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction affine garde toujours le même sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui multiplie $x$ est positif."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction affine garde toujours le même sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui multiplie $x$ est négatif."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction affine garde toujours le même sens."
+			}
+		}
+	]
+}

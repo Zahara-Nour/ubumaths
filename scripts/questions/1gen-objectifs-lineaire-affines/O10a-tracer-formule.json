@@ -1,0 +1,90 @@
+{
+	"id": "cb6ffb18-3974-495e-9f60-22ced7f53025",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "1GEN-020"
+	},
+	"title": "Tracer la droite d'une fonction affine : cas 1",
+	"description": "Formule écrite b − ax ou b + ax.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{b}}{{a;+}}x$.\n\nTrace la droite qui la représente : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: y = {{a}}x + {{b}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["a != b", "abs(a+b) <= 6"],
+			"correction": {
+				"steps": [
+					"$f(0)={{b}}$ : la droite passe par $A(0\\,;{{b}})$.",
+					"Le coefficient directeur est ${{a}}$ : quand on avance de $1$, on {{if:a>0|monte|descend}} de ${{eval:abs(a)}}$. On arrive en $B(1\\,;{{eval:a+b}})$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B(1 ; {{eval:a+b}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Place le point d'abscisse $0$, puis sers-toi du coefficient directeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["0;3/1;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux autres points",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["-1;5/3;-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "nombres échangés : y = 3x − 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["0;-2/1;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["0;3/1;5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

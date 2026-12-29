@@ -1,0 +1,254 @@
+{
+	"id": "160ecd4d-d7bc-4f5f-b037-1dad5e4baa3d",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "1GEN-051"
+	},
+	"title": "Lire une image sur la droite d'une fonction affine",
+	"description": "Coefficient entier, puis demi-entier.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f ; elle passe par (0 ; {{b}}) et ({{c}} ; {{y}}).\n```\n\n$f({{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-4..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*c+b"
+				}
+			],
+			"conditions": [
+				"abs(y) <= 5",
+				"(y) - (b) != 0",
+				"(y) - (-y) != 0",
+				"(y) - ((c-b)/a) != 0",
+				"(b) - (-y) != 0",
+				"(b) - ((c-b)/a) != 0",
+				"(-y) - ((c-b)/a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée à l'origine",
+							"message": "Tu as lu l'image de $0$ : pars de l'abscisse ${{c}}$."
+						},
+						{
+							"answer": "{{eval:-y}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de l'ordonnée lue."
+						},
+						{
+							"answer": "{{eval:(c-b)/a}}",
+							"label": "Antécédent lu",
+							"message": "Tu as lu un antécédent : pars de l'abscisse ${{c}}$, puis lis l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la droite d'abscisse ${{c}}$ a pour ordonnée ${{y}}$ : $f({{c}})={{y}}$."
+				]
+			},
+			"hint": "Une image se lit sur l'axe des ordonnées : pars de l'abscisse ${{c}}$."
+		},
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f ; elle passe par (0 ; {{b}}) et ({{c}} ; {{y}}).\n```\n\n$f({{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-1.5|-0.5|0.5|1.5"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "-4|-2|2|4"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*c+b"
+				}
+			],
+			"conditions": [
+				"abs(y) <= 5",
+				"(y) - (b) != 0",
+				"(y) - (-y) != 0",
+				"(y) - ((c-b)/a) != 0",
+				"(b) - (-y) != 0",
+				"(b) - ((c-b)/a) != 0",
+				"(-y) - ((c-b)/a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée à l'origine",
+							"message": "Tu as lu l'image de $0$ : pars de l'abscisse ${{c}}$."
+						},
+						{
+							"answer": "{{eval:-y}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de l'ordonnée lue."
+						},
+						{
+							"answer": "{{eval:(c-b)/a}}",
+							"label": "Antécédent lu",
+							"message": "Tu as lu un antécédent : pars de l'abscisse ${{c}}$, puis lis l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la droite d'abscisse ${{c}}$ a pour ordonnée ${{y}}$ : $f({{c}})={{y}}$."
+				]
+			},
+			"hint": "Une image se lit sur l'axe des ordonnées : pars de l'abscisse ${{c}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2",
+				"y": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2",
+				"y": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'image de $0$ : pars de l'abscisse $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2",
+				"y": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'ordonnée lue."
+			}
+		},
+		{
+			"description": "Antécédent lu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2",
+				"y": "3"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un antécédent : pars de l'abscisse $2$, puis lis l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-0.5",
+				"b": "3",
+				"c": "-4",
+				"y": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-0.5",
+				"b": "3",
+				"c": "-4",
+				"y": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'image de $0$ : pars de l'abscisse $-4$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-0.5",
+				"b": "3",
+				"c": "-4",
+				"y": "5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'ordonnée lue."
+			}
+		},
+		{
+			"description": "Antécédent lu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-0.5",
+				"b": "3",
+				"c": "-4",
+				"y": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un antécédent : pars de l'abscisse $-4$, puis lis l'ordonnée."
+			}
+		}
+	]
+}
