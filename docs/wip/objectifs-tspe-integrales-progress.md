@@ -1,21 +1,23 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 3, brouillons validés, à publier par David
+status: étape 4, objectifs à écrire par David
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 32 objectifs et leurs paquets validés ; étape 3 : les 60 brouillons sont en prod, rangés et tagués (#4814, #4820,
-  migration `20261229114036` appliquée et vérifiée le 2026-12-29).
-- **Prochaine action** : brouillons validés par David le 2026-12-29 (aucun verdict dans l'appli), publication simulée : 60 passent,
-  0 refus. Après la publication, vérifier 60 `published` en prod, puis étape 4 (fichier des objectifs, worktree neuf).
-- **En attente de David** : publier les sept lots `scripts/questions/tspe-objectifs-integrales-*` (`publier-lot.ts --publier`).
+- **État** : étape 3 finie, les 60 modèles sont publiés (2026-12-29) ; étape 4 : fichier `T_SPE-integrales.json` des 32
+  objectifs (86 modèles) écrit, simulation sans refus.
+- **Prochaine action** : après l'écriture par David, vérifier en base (32 objectifs, 7 groupes, section « Les exercices », 0 modèle
+  non publié), puis étape 5 (retrait des séries) et étape 6 (finir).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-integrales.json
+--publier` ; dire oui au retrait des dix séries en double (neuf Applications et « Interpréter en contexte · Problèmes » ; aucune
+  n'est rattachée ailleurs ni liée à une classe), puis `retirer-series-remplacees.ts`, même fichier, `--publier`.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour les corrections ou l'étape 4.
+- **Worktree** : aucun une fois la PR du fichier mergée.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
