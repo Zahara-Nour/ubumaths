@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des groupes 1 à 5 validés ; proposer ceux du groupe 6 (étape 2).
-- **En attente de David** : rien.
+- **Prochaine action** : paquets des groupes 1 à 5 validés, ceux du groupe 6 proposés ; ensuite le groupe 7, le dernier (étape 2).
+- **En attente de David** : la validation des paquets du groupe 6, « Calculer une aire ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -236,3 +236,24 @@ l'entraînement de 15 et de 16, avec les deux familles mêlées. Écarté : `b45
 `dd0ee69a` sert aussi à des séries de Tle complémentaires : repris tel quel. `6035aa61` et `cdfcedb6`, de Tle spé seule, mêlent
 plusieurs objectifs : ils servent à l'entraînement de chacun. Écartés : `caa5cd6f` (valeur exacte ou estimation : aucun objectif de
 la liste ne le demande) et `a4fab858` (encadrement de Hₙ : approfondissement).
+
+**Calculer une aire : proposé le 2026-12-29, à valider.** 7 modèles à créer, 53 en tout.
+
+24. Écrire une aire à l'aide d'intégrales
+    - M'entraîner : `2bab4895`.
+    - Me tester, à créer, figure donnée, quatre expressions proposées : courbe et axe des abscisses, f change de signe (l'erreur :
+      une seule intégrale) ; deux courbes qui se croisent dans l'intervalle.
+25. Calculer l'aire entre une courbe et l'axe des abscisses
+    - M'entraîner : `2c643669` (f toujours positive ; v4 en cm²) ; et le modèle neuf « signe ».
+    - Me tester, à créer : f négative ou qui change de signe, zéro à trouver (l'erreur : donner l'intégrale) ; aire en cm², unités
+      des axes différentes de 1 cm.
+26. Calculer l'aire entre deux courbes dont la position relative est connue
+    - M'entraîner : `164edf6b`.
+    - Me tester, à créer : la courbe du dessus est donnée (les erreurs : l'ordre de la soustraction, la parenthèse oubliée).
+27. Calculer l'aire entre deux courbes dont il faut trouver la position relative
+    - M'entraîner : les deux modèles neufs de « Me tester », avec le coup de pouce.
+    - Me tester, à créer, sans figure : domaine fermé entre deux courbes, points d'intersection à trouver ; intervalle donné,
+      courbes qui se croisent à l'intérieur, donc deux intégrales.
+
+`2bab4895` et `2c643669` n'ont que le niveau Tle complémentaires (déjà dans des séries du chapitre) ; `164edf6b` a les deux. Tous
+repris tels quels.
