@@ -29,13 +29,13 @@ def enc(avant,integ,b1,b2,vs,st,h,dr,cond=()): return V(avant+"\n\n$?\\leqslant 
 LA="Il manque la largeur de l'intervalle : une constante $m$ intégrée de $a$ à $b$ donne $m(b-a)$."
 SW="C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
 IAB=it('{{a}}','{{b}}')
-M(D,'O18a-encadrement-donne',T18%1,"Encadrement de la fonction donné.",NPI,'TSPE-608',1,60,[
+M(D,'O18a-encadrement-donne',T18%1,"Encadrement de la fonction donné.",NAA,'TSPE-608',1,60,[
  enc("$f$ est une fonction continue. Pour tout $x$ de $\\left[{{a}}\\,;{{b}}\\right]$, ${{m}}\\leqslant f(x)\\leqslant{{M}}$. En intégrant cet encadrement, on obtient :",IAB,
   B(ev('m*(b-a)'),('{{m}}','Largeur oubliée',LA),(ev('m*b'),'Multiplié par b',"La largeur de l'intervalle est $b-a$, pas $b$.")),B(ev('M*(b-a)'),('{{M}}','Largeur oubliée',LA),(ev('M*b'),'Multiplié par b',"La largeur de l'intervalle est $b-a$, pas $b$.")),
   {'a':'-4..3','b':'2..8','m':'-6..4','M':'2..9'},["$"+it('{{a}}','{{b}}','{{m;()}}')+"={{m;()}}\\times{{eval:b-a}}={{eval:m*(b-a)}}$ et $"+it('{{a}}','{{b}}','{{M}}')+"={{M}}\\times{{eval:b-a}}={{eval:M*(b-a)}}$.","Donc ${{eval:m*(b-a)}}\\leqslant "+IAB+"\\leqslant{{eval:M*(b-a)}}$."],"L'ordre est conservé quand on intègre. Que vaut l'intégrale d'une constante ?",{'a':1,'b':4,'m':2,'M':5},['a != 0','b-a >= 2','m < M','m != 0'])])
 MO="La fonction $f$ définie par $f(x)=%s$ est monotone sur $\\left[%s\\,;%s\\right]$. En encadrant $f$ par ses valeurs aux bornes, on obtient :"
 H18="Calcule la valeur de $f$ aux deux bornes : laquelle est la plus petite ? N'oublie pas la largeur de l'intervalle."
-M(D,'O18b-fonction-monotone',T18%2,"Fonction monotone donnée par son expression.",NPI,'TSPE-608',2,90,[
+M(D,'O18b-fonction-monotone',T18%2,"Fonction monotone donnée par son expression.",NAA,'TSPE-608',2,90,[
  enc(MO%(fr('{{k}}','x^2+{{c}}'),'0','{{b}}'),it('0','{{b}}'),B(ev('b*k/(b^2+c)'),(ev('k/(b^2+c)'),'Largeur oubliée',LA),(ev('b*k/c'),'Côtés échangés',SW)),B(ev('b*k/c'),(ev('k/c'),'Largeur oubliée',LA),(ev('b*k/(b^2+c)'),'Côtés échangés',SW)),{'k':'1..6','c':'1..5','b':'2..4'},
   ["$f$ est décroissante : pour tout $x$ de $\\left[0\\,;{{b}}\\right]$, $f({{b}})\\leqslant f(x)\\leqslant f(0)$, c'est-à-dire ${{eval:k/(b^2+c)}}\\leqslant f(x)\\leqslant{{eval:k/c}}$.","La largeur de l'intervalle est ${{b}}$ : ${{eval:b*k/(b^2+c)}}\\leqslant "+it('0','{{b}}')+"\\leqslant{{eval:b*k/c}}$."],H18,{'k':3,'c':1,'b':2}),
  enc(MO%('\\sqrt{x{{c;+}}}','{{eval:p^2-c}}','{{eval:q^2-c}}'),it('{{eval:p^2-c}}','{{eval:q^2-c}}'),B(ev('p*(q^2-p^2)'),('{{p}}','Largeur oubliée',LA),(ev('q*(q^2-p^2)'),'Côtés échangés',SW)),B(ev('q*(q^2-p^2)'),('{{q}}','Largeur oubliée',LA),(ev('p*(q^2-p^2)'),'Côtés échangés',SW)),{'p':'1..3','q':'2..4','c':'1..9'},
