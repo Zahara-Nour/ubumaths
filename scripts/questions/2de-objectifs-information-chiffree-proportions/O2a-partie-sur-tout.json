@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Calculer une proportion en pourcentage : cas 1",
+	"description": "Partie et tout donnés, résultat arrondi.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un lycée compte ${{N}}$ élèves, dont ${{k}}$ internes.\n\nLes internes représentent environ $?\\,\\%$ des élèves (arrondis à l'unité).",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "600..1400"
+				},
+				{
+					"name": "k",
+					"expression": "60..450"
+				},
+				{
+					"name": "q",
+					"expression": "eval:100*k/N"
+				}
+			],
+			"conditions": ["k < 0.45*N", "mod(100*k,N) != 0", "abs(q-floor(q)-0.5) > 0.05"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*k/N);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*N/k)}}",
+							"label": "Division inversée",
+							"message": "Tu as divisé le tout par la partie : c'est l'inverse."
+						},
+						{
+							"answer": "{{eval:100-round(100*k/N);d}}",
+							"label": "Pourcentage des autres",
+							"message": "Tu as donné le pourcentage des autres : relis la phrase à compléter."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Effectif recopié",
+							"message": "Tu as recopié un effectif : on cherche ce qu'il représente sur cent."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Proportion $=\\dfrac{\\text{partie}}{\\text{tout}}=\\dfrac{ {{k}} }{ {{N}} }\\approx{{eval:round(100000*k/N)/100000;d}}$.",
+					"En pourcentage, arrondi à l'unité : ${{eval:round(100*k/N);d}}\\,\\%$."
+				]
+			},
+			"hint": "Divise la partie par le tout, passe en pourcentage, et n'arrondis qu'à la fin."
+		},
+		{
+			"statement": "Sur ${{N}}$ paquets livrés par une entreprise, ${{k}}$ sont arrivés en retard.\n\nLa proportion de paquets en retard est d'environ $?\\,\\%$ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1500..6000"
+				},
+				{
+					"name": "k",
+					"expression": "40..400"
+				},
+				{
+					"name": "q",
+					"expression": "eval:1000*k/N"
+				}
+			],
+			"conditions": ["k < 0.2*N", "mod(1000*k,N) != 0", "abs(q-floor(q)-0.5) > 0.05"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(1000*k/N)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*N/k)}}",
+							"label": "Division inversée",
+							"message": "Tu as divisé le tout par la partie : c'est l'inverse."
+						},
+						{
+							"answer": "{{eval:100-round(1000*k/N)/10;d}}",
+							"label": "Pourcentage des autres",
+							"message": "Tu as donné le pourcentage des autres : relis la phrase à compléter."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Effectif recopié",
+							"message": "Tu as recopié un effectif : on cherche ce qu'il représente sur cent."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Proportion $=\\dfrac{\\text{partie}}{\\text{tout}}=\\dfrac{ {{k}} }{ {{N}} }\\approx{{eval:round(100000*k/N)/100000;d}}$.",
+					"En pourcentage, arrondi au dixième : ${{eval:round(1000*k/N)/10;d}}\\,\\%$."
+				]
+			},
+			"hint": "Divise la partie par le tout, passe en pourcentage, et n'arrondis qu'à la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "900",
+				"k": "250",
+				"q": "27.77777777777778"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division inversée",
+			"variationIndex": 0,
+			"variables": {
+				"N": "900",
+				"k": "250",
+				"q": "27.77777777777778"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le tout par la partie : c'est l'inverse."
+			}
+		},
+		{
+			"description": "Pourcentage des autres",
+			"variationIndex": 0,
+			"variables": {
+				"N": "900",
+				"k": "250",
+				"q": "27.77777777777778"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage des autres : relis la phrase à compléter."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"N": "900",
+				"k": "250",
+				"q": "27.77777777777778"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un effectif : on cherche ce qu'il représente sur cent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3000",
+				"k": "125",
+				"q": "41.666666666666664"
+			},
+			"answers": ["4.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division inversée",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3000",
+				"k": "125",
+				"q": "41.666666666666664"
+			},
+			"answers": ["2400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le tout par la partie : c'est l'inverse."
+			}
+		},
+		{
+			"description": "Pourcentage des autres",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3000",
+				"k": "125",
+				"q": "41.666666666666664"
+			},
+			"answers": ["95.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage des autres : relis la phrase à compléter."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 1,
+			"variables": {
+				"N": "3000",
+				"k": "125",
+				"q": "41.666666666666664"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un effectif : on cherche ce qu'il représente sur cent."
+			}
+		}
+	]
+}

@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
+	"title": "Calculer l'effet d'une évolution répétée : cas 2",
+	"description": "Taux global de plusieurs baisses de même taux.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La valeur d'une voiture baisse de ${{t}}\\,\\%$ par an pendant ${{n}}$ ans.\n\nTaux d'évolution global (arrondi à l'unité) : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|8|10|12|15|20"
+				},
+				{
+					"name": "n",
+					"expression": "4..8"
+				},
+				{
+					"name": "G",
+					"expression": "eval:round(100*(1-t/100)^n)"
+				}
+			],
+			"conditions": ["n*t-(100-G) > 2", "abs(2*G-100) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:G-100}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:n*t}}",
+							"label": "Taux multiplié",
+							"message": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "{{G}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est ce qu'il reste, en pourcentage : le taux compare à la valeur de départ."
+						},
+						{
+							"answer": "{{eval:100-G}}",
+							"label": "Signe oublié",
+							"message": "C'est une baisse : le taux d'évolution est négatif."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, on multiplie par ${{eval:1-t/100;d}}$. En tout : ${{eval:1-t/100;d}}^{ {{n}} }\\approx{{eval:round(10000*(1-t/100)^n)/10000;d}}$.",
+					"${{eval:round(10000*(1-t/100)^n)/10000;d}}-1={{eval:round(10000*(1-t/100)^n)/10000-1;d}}$, soit environ ${{eval:G-100}}\\,\\%$."
+				]
+			},
+			"hint": "Répéter une évolution, c'est multiplier plusieurs fois par le même coefficient : quelle puissance apparaît ?"
+		},
+		{
+			"statement": "À chaque lavage, un tissu perd ${{t}}\\,\\%$ de sa couleur. On le lave ${{n}}$ fois.\n\nTaux d'évolution global (arrondi à l'unité) : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|8|10|12|15|20"
+				},
+				{
+					"name": "n",
+					"expression": "3..7"
+				},
+				{
+					"name": "G",
+					"expression": "eval:round(100*(1-t/100)^n)"
+				}
+			],
+			"conditions": ["n*t-(100-G) > 2", "abs(2*G-100) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:G-100}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:n*t}}",
+							"label": "Taux multiplié",
+							"message": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "{{G}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est ce qu'il reste, en pourcentage : le taux compare à la valeur de départ."
+						},
+						{
+							"answer": "{{eval:100-G}}",
+							"label": "Signe oublié",
+							"message": "C'est une baisse : le taux d'évolution est négatif."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, on multiplie par ${{eval:1-t/100;d}}$. En tout : ${{eval:1-t/100;d}}^{ {{n}} }\\approx{{eval:round(10000*(1-t/100)^n)/10000;d}}$.",
+					"${{eval:round(10000*(1-t/100)^n)/10000;d}}-1={{eval:round(10000*(1-t/100)^n)/10000-1;d}}$, soit environ ${{eval:G-100}}\\,\\%$."
+				]
+			},
+			"hint": "Répéter une évolution, c'est multiplier plusieurs fois par le même coefficient : quelle puissance apparaît ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["-41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'il reste, en pourcentage : le taux compare à la valeur de départ."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une baisse : le taux d'évolution est négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["-41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qu'il reste, en pourcentage : le taux compare à la valeur de départ."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10",
+				"n": "5",
+				"G": "59"
+			},
+			"answers": ["41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une baisse : le taux d'évolution est négatif."
+			}
+		}
+	]
+}

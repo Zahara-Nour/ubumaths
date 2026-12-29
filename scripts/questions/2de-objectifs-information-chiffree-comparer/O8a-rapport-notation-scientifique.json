@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > comparaison et encadrement",
+		"point": "2-425"
+	},
+	"title": "Comparer deux nombres par leur rapport",
+	"description": "Deux nombres en notation scientifique.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On compare $a={{u}}\\times10^{ {{n}} }$ et $b={{v}}\\times10^{ {{eval:n+1}} }$ par leur rapport.\n\n$$\\dfrac{b}{a}=?$$\n\nOn en déduit que :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "v",
+					"expression": "1..7"
+				},
+				{
+					"name": "n",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["v < u", "10*v > u"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*v/u;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v/u;d}}",
+							"label": "Puissances oubliées",
+							"message": "Tu as divisé les nombres sans tenir compte des puissances de dix."
+						},
+						{
+							"answer": "{{eval:u/(10*v)}}",
+							"label": "Rapport inversé",
+							"message": "Tu as calculé le rapport dans l'autre sens."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Le rapport est plus grand que un, et le nombre au numérateur est le second."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{b}{a}=\\dfrac{ {{v}} }{ {{u}} }\\times10={{eval:10*v/u;d}}$.",
+					"Le rapport est plus grand que $1$, donc $b>a$, même si ${{v}}<{{u}}$."
+				]
+			},
+			"hint": "Écris le rapport comme un produit de deux quotients : celui des nombres, et celui des puissances de $10$."
+		},
+		{
+			"statement": "On compare $a={{u}}\\times10^{ -{{n}} }$ et $b={{v}}\\times10^{ -{{eval:n+1}} }$ par leur rapport.\n\n$$\\dfrac{a}{b}=?$$\n\nOn en déduit que :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "u",
+					"expression": "1..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["u < v", "10*u > v"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*u/v;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u/v;d}}",
+							"label": "Puissances oubliées",
+							"message": "Tu as divisé les nombres sans tenir compte des puissances de dix."
+						},
+						{
+							"answer": "{{eval:u/(10*v);d}}",
+							"label": "Exposants mal soustraits",
+							"message": "Compare les deux puissances de dix : la première est dix fois plus grande que la seconde."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Le rapport est plus grand que un, et le nombre au numérateur est le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{10^{ -{{n}} }}{10^{ -{{eval:n+1}} }}=10$, donc $\\dfrac{a}{b}=\\dfrac{ {{u}} }{ {{v}} }\\times10={{eval:10*u/v;d}}$.",
+					"Le rapport est plus grand que $1$, donc $a>b$, même si ${{u}}<{{v}}$."
+				]
+			},
+			"hint": "Écris le rapport comme un produit de deux quotients : celui des nombres, et celui des puissances de $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["7.5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissances oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["0.75", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les nombres sans tenir compte des puissances de dix."
+			}
+		},
+		{
+			"description": "Rapport inversé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{2}{15}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le rapport dans l'autre sens."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["7.5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rapport est plus grand que un, et le nombre au numérateur est le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "8",
+				"u": "2",
+				"n": "5"
+			},
+			"answers": ["2.5", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissances oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"v": "8",
+				"u": "2",
+				"n": "5"
+			},
+			"answers": ["0.25", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les nombres sans tenir compte des puissances de dix."
+			}
+		},
+		{
+			"description": "Exposants mal soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"v": "8",
+				"u": "2",
+				"n": "5"
+			},
+			"answers": ["0.025", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux puissances de dix : la première est dix fois plus grande que la seconde."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"v": "8",
+				"u": "2",
+				"n": "5"
+			},
+			"answers": ["2.5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rapport est plus grand que un, et le nombre au numérateur est le premier."
+			}
+		}
+	]
+}

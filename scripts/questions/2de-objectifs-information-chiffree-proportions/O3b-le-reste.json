@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Calculer une partie d'un tout : cas 2",
+	"description": "Ceux qui ne font pas partie de la partie donnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un train transporte ${{N}}$ voyageurs ; ${{p}}\\,\\%$ d'entre eux ont une carte de réduction.\n\n$?$ voyageurs n'ont pas cette carte.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..40"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "p",
+					"expression": "15|20|25|30|35|40|45|60|65|70"
+				},
+				{
+					"name": "R",
+					"expression": "eval:N*p/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N-R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{R}}",
+							"label": "La partie donnée",
+							"message": "Tu as calculé la partie dont parle l'énoncé : on cherche le reste."
+						},
+						{
+							"answer": "{{eval:N-p}}",
+							"label": "Pourcentage retiré",
+							"message": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+						},
+						{
+							"answer": "{{eval:100-p}}",
+							"label": "Pourcentage du reste",
+							"message": "C'est le pourcentage du reste : on cherche un nombre de voyageurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$100-{{p}}={{eval:100-p}}$ : ${{eval:100-p}}\\,\\%$ des voyageurs n'ont pas la carte.",
+					"${{N}}\\times{{eval:(100-p)/100;d}}={{eval:N-R}}$."
+				]
+			},
+			"hint": "Attention à ce qu'on cherche : quelle proportion du tout représentent ceux dont parle la dernière phrase ?"
+		},
+		{
+			"statement": "Un livre compte ${{N}}$ pages. Léa en a lu les $\\dfrac{ {{a}} }{ {{b}} }$.\n\nIl lui reste $?$ pages à lire.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|8|9"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "12..40"
+				},
+				{
+					"name": "N",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "R",
+					"expression": "eval:a*m"
+				}
+			],
+			"conditions": ["a < b-1", "gcd(a,b) == 1", "(N-R) - (R) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N-R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{R}}",
+							"label": "La partie donnée",
+							"message": "Tu as calculé la partie dont parle l'énoncé : on cherche le reste."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Une seule part",
+							"message": "Tu as calculé une seule part : combien de parts reste-t-il ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $1-\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:b-a}} }{ {{b}} }$ du livre.",
+					"${{N}}\\times\\dfrac{ {{eval:b-a}} }{ {{b}} }={{eval:N-R}}$."
+				]
+			},
+			"hint": "Attention à ce qu'on cherche : quelle proportion du tout représentent ceux dont parle la dernière phrase ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "30",
+				"p": "35",
+				"N": "600",
+				"R": "210"
+			},
+			"answers": ["390"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "La partie donnée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "30",
+				"p": "35",
+				"N": "600",
+				"R": "210"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la partie dont parle l'énoncé : on cherche le reste."
+			}
+		},
+		{
+			"description": "Pourcentage retiré",
+			"variationIndex": 0,
+			"variables": {
+				"m": "30",
+				"p": "35",
+				"N": "600",
+				"R": "210"
+			},
+			"answers": ["565"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+			}
+		},
+		{
+			"description": "Pourcentage du reste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "30",
+				"p": "35",
+				"N": "600",
+				"R": "210"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage du reste : on cherche un nombre de voyageurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "30",
+				"N": "240",
+				"R": "90"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "La partie donnée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "30",
+				"N": "240",
+				"R": "90"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la partie dont parle l'énoncé : on cherche le reste."
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "30",
+				"N": "240",
+				"R": "90"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une seule part : combien de parts reste-t-il ?"
+			}
+		}
+	]
+}

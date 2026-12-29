@@ -1,0 +1,595 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"title": "Lire un graphique de taux d'évolution : cas 1",
+	"description": "Sens et pourcentage d'une année.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le graphique donne le taux d'évolution annuel du prix du gaz : chaque point compare une année à la précédente.\n\n```courbe\nx: {{eval:Y-1}} ; {{eval:Y+8}}\ny: -4 ; 5\ngrille: 1 ; 0.5\naxes: x = Année ; y = Taux d'évolution (%)\ntaille: grande\ndescription: Taux d'évolution annuel du prix du gaz, en pourcentage, de {{Y}} à {{eval:Y+7}}.\ndonnées: ({{eval:Y+0}} ; {{eval:t0/2;d}}) ; ({{eval:Y+1}} ; {{eval:t1/2;d}}) ; ({{eval:Y+2}} ; {{eval:t2/2;d}}) ; ({{eval:Y+3}} ; {{eval:t3/2;d}}) ; ({{eval:Y+4}} ; {{eval:t4/2;d}}) ; ({{eval:Y+5}} ; {{eval:t5/2;d}}) ; ({{eval:Y+6}} ; {{eval:t6/2;d}}) ; ({{eval:Y+7}} ; {{eval:t7/2;d}})\n```\n\nEntre {{eval:Y+k-1}} et {{eval:Y+k}}, le prix du gaz :\n\n```choix\nmelanger: non\n- a augmenté\n- a baissé\n```\n\nLe changement est de $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "Y",
+					"expression": "2012..2017"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "2..8"
+				},
+				{
+					"name": "l",
+					"expression": "-6..-1"
+				},
+				{
+					"name": "n",
+					"expression": "1..8"
+				},
+				{
+					"name": "u0",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u1",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u2",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u3",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u4",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u5",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u6",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u7",
+					"expression": "-6..8"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:u0+max(0,1-abs(k-0))*(r-u0)+max(0,1-abs(k-1-0))*(l-u0)+max(0,1-abs(k+1-0))*(n-u0)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:u1+max(0,1-abs(k-1))*(r-u1)+max(0,1-abs(k-1-1))*(l-u1)+max(0,1-abs(k+1-1))*(n-u1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:u2+max(0,1-abs(k-2))*(r-u2)+max(0,1-abs(k-1-2))*(l-u2)+max(0,1-abs(k+1-2))*(n-u2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:u3+max(0,1-abs(k-3))*(r-u3)+max(0,1-abs(k-1-3))*(l-u3)+max(0,1-abs(k+1-3))*(n-u3)"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:u4+max(0,1-abs(k-4))*(r-u4)+max(0,1-abs(k-1-4))*(l-u4)+max(0,1-abs(k+1-4))*(n-u4)"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:u5+max(0,1-abs(k-5))*(r-u5)+max(0,1-abs(k-1-5))*(l-u5)+max(0,1-abs(k+1-5))*(n-u5)"
+				},
+				{
+					"name": "t6",
+					"expression": "eval:u6+max(0,1-abs(k-6))*(r-u6)+max(0,1-abs(k-1-6))*(l-u6)+max(0,1-abs(k+1-6))*(n-u6)"
+				},
+				{
+					"name": "t7",
+					"expression": "eval:u7+max(0,1-abs(k-7))*(r-u7)+max(0,1-abs(k-1-7))*(l-u7)+max(0,1-abs(k+1-7))*(n-u7)"
+				}
+			],
+			"conditions": ["abs(l) != abs(r)", "abs(n) != abs(r)", "abs(l) != abs(n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "C'est le signe du taux qui dit si la grandeur augmente ou baisse, pas la pente entre deux points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(r)/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-abs(r)/2;d}}",
+							"label": "Signe gardé",
+							"message": "Le sens est déjà dit : le pourcentage s'écrit sans signe."
+						},
+						{
+							"answer": "{{eval:abs(l)/2;d}}",
+							"label": "Année d'avant",
+							"message": "Tu as lu le point de l'année d'avant."
+						},
+						{
+							"answer": "{{eval:abs(n)/2;d}}",
+							"label": "Année d'après",
+							"message": "Tu as lu le point de l'année d'après."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de {{eval:Y+k}} donne le taux entre {{eval:Y+k-1}} et {{eval:Y+k}} : ${{eval:r/2;d}}\\,\\%$.",
+					"Le taux est positif : la grandeur a augmenté de ${{eval:abs(r)/2;d}}\\,\\%$."
+				]
+			},
+			"hint": "Un point donne le taux de l'année, pas la valeur de la grandeur. Que dit le signe du taux ?"
+		},
+		{
+			"statement": "Le graphique donne le taux d'évolution annuel du nombre de visiteurs d'un zoo : chaque point compare une année à la précédente.\n\n```courbe\nx: {{eval:Y-1}} ; {{eval:Y+8}}\ny: -4 ; 5\ngrille: 1 ; 0.5\naxes: x = Année ; y = Taux d'évolution (%)\ntaille: grande\ndescription: Taux d'évolution annuel du nombre de visiteurs, en pourcentage, de {{Y}} à {{eval:Y+7}}.\ndonnées: ({{eval:Y+0}} ; {{eval:t0/2;d}}) ; ({{eval:Y+1}} ; {{eval:t1/2;d}}) ; ({{eval:Y+2}} ; {{eval:t2/2;d}}) ; ({{eval:Y+3}} ; {{eval:t3/2;d}}) ; ({{eval:Y+4}} ; {{eval:t4/2;d}}) ; ({{eval:Y+5}} ; {{eval:t5/2;d}}) ; ({{eval:Y+6}} ; {{eval:t6/2;d}}) ; ({{eval:Y+7}} ; {{eval:t7/2;d}})\n```\n\nEntre {{eval:Y+k-1}} et {{eval:Y+k}}, le nombre de visiteurs :\n\n```choix\nmelanger: non\n- a augmenté\n- a baissé\n```\n\nLe changement est de $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "Y",
+					"expression": "2012..2017"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "-7..-2"
+				},
+				{
+					"name": "l",
+					"expression": "1..8"
+				},
+				{
+					"name": "n",
+					"expression": "1..8"
+				},
+				{
+					"name": "u0",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u1",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u2",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u3",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u4",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u5",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u6",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u7",
+					"expression": "-6..8"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:u0+max(0,1-abs(k-0))*(r-u0)+max(0,1-abs(k-1-0))*(l-u0)+max(0,1-abs(k+1-0))*(n-u0)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:u1+max(0,1-abs(k-1))*(r-u1)+max(0,1-abs(k-1-1))*(l-u1)+max(0,1-abs(k+1-1))*(n-u1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:u2+max(0,1-abs(k-2))*(r-u2)+max(0,1-abs(k-1-2))*(l-u2)+max(0,1-abs(k+1-2))*(n-u2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:u3+max(0,1-abs(k-3))*(r-u3)+max(0,1-abs(k-1-3))*(l-u3)+max(0,1-abs(k+1-3))*(n-u3)"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:u4+max(0,1-abs(k-4))*(r-u4)+max(0,1-abs(k-1-4))*(l-u4)+max(0,1-abs(k+1-4))*(n-u4)"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:u5+max(0,1-abs(k-5))*(r-u5)+max(0,1-abs(k-1-5))*(l-u5)+max(0,1-abs(k+1-5))*(n-u5)"
+				},
+				{
+					"name": "t6",
+					"expression": "eval:u6+max(0,1-abs(k-6))*(r-u6)+max(0,1-abs(k-1-6))*(l-u6)+max(0,1-abs(k+1-6))*(n-u6)"
+				},
+				{
+					"name": "t7",
+					"expression": "eval:u7+max(0,1-abs(k-7))*(r-u7)+max(0,1-abs(k-1-7))*(l-u7)+max(0,1-abs(k+1-7))*(n-u7)"
+				}
+			],
+			"conditions": ["abs(l) != abs(r)", "abs(n) != abs(r)", "abs(l) != abs(n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "C'est le signe du taux qui dit si la grandeur augmente ou baisse, pas la pente entre deux points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(r)/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-abs(r)/2;d}}",
+							"label": "Signe gardé",
+							"message": "Le sens est déjà dit : le pourcentage s'écrit sans signe."
+						},
+						{
+							"answer": "{{eval:abs(l)/2;d}}",
+							"label": "Année d'avant",
+							"message": "Tu as lu le point de l'année d'avant."
+						},
+						{
+							"answer": "{{eval:abs(n)/2;d}}",
+							"label": "Année d'après",
+							"message": "Tu as lu le point de l'année d'après."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de {{eval:Y+k}} donne le taux entre {{eval:Y+k-1}} et {{eval:Y+k}} : ${{eval:r/2;d}}\\,\\%$.",
+					"Le taux est négatif : la grandeur a baissé de ${{eval:abs(r)/2;d}}\\,\\%$."
+				]
+			},
+			"hint": "Un point donne le taux de l'année, pas la valeur de la grandeur. Que dit le signe du taux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "4",
+				"l": "-3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "-3",
+				"t3": "4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "4",
+				"l": "-3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "-3",
+				"t3": "4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le signe du taux qui dit si la grandeur augmente ou baisse, pas la pente entre deux points."
+			}
+		},
+		{
+			"description": "Signe gardé",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "4",
+				"l": "-3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "-3",
+				"t3": "4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens est déjà dit : le pourcentage s'écrit sans signe."
+			}
+		},
+		{
+			"description": "Année d'avant",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "4",
+				"l": "-3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "-3",
+				"t3": "4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["0", "1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point de l'année d'avant."
+			}
+		},
+		{
+			"description": "Année d'après",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "4",
+				"l": "-3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "-3",
+				"t3": "4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point de l'année d'après."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "-4",
+				"l": "3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "3",
+				"t3": "-4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "-4",
+				"l": "3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "3",
+				"t3": "-4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le signe du taux qui dit si la grandeur augmente ou baisse, pas la pente entre deux points."
+			}
+		},
+		{
+			"description": "Signe gardé",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "-4",
+				"l": "3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "3",
+				"t3": "-4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens est déjà dit : le pourcentage s'écrit sans signe."
+			}
+		},
+		{
+			"description": "Année d'avant",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "-4",
+				"l": "3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "3",
+				"t3": "-4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["1", "1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point de l'année d'avant."
+			}
+		},
+		{
+			"description": "Année d'après",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"r": "-4",
+				"l": "3",
+				"n": "6",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "3",
+				"t3": "-4",
+				"t4": "6",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point de l'année d'après."
+			}
+		}
+	]
+}

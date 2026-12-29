@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "2-376"
+	},
+	"title": "Calculer un pourcentage de pourcentage : cas 2",
+	"description": "L'une des deux proportions est à retrouver.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un lycée, ${{p1}}\\,\\%$ des élèves sont en seconde, et les élèves de seconde internes représentent ${{eval:p1*p2/100;d}}\\,\\%$ des élèves du lycée.\n\nParmi les élèves de seconde, $?\\,\\%$ sont internes.",
+			"variables": [
+				{
+					"name": "p1",
+					"expression": "20|40|50|60"
+				},
+				{
+					"name": "p2",
+					"expression": "10|15|20|25|30|35|40|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p1*p1*p2/10000;d}}",
+							"label": "Proportions multipliées",
+							"message": "Tu as multiplié les deux proportions données : l'une d'elles est déjà le produit."
+						},
+						{
+							"answer": "{{eval:p1-p1*p2/100;d}}",
+							"label": "Pourcentages soustraits",
+							"message": "On ne soustrait pas ces pourcentages : la proportion dans le tout est un produit."
+						},
+						{
+							"answer": "{{eval:p1*p2/100;d}}",
+							"label": "Pourcentage recopié",
+							"message": "Ce pourcentage est pris sur tous les élèves du lycée : on cherche celui pris sur les élèves de seconde."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $p$ tel que ${{eval:p1/100;d}}\\times p={{eval:p1*p2/10000;d}}$.",
+					"$p=\\dfrac{ {{eval:p1*p2/10000;d}} }{ {{eval:p1/100;d}} }={{eval:p2/100;d}}$, soit ${{p2}}\\,\\%$."
+				]
+			},
+			"hint": "Proportion dans le tout $=$ première proportion $\\times$ seconde proportion. Laquelle des trois cherches-tu ?"
+		},
+		{
+			"statement": "Dans un club, ${{p2}}\\,\\%$ des mineurs font de la natation, et les mineurs qui font de la natation représentent ${{eval:p1*p2/100;d}}\\,\\%$ de tous les adhérents.\n\nLes mineurs représentent $?\\,\\%$ des adhérents.",
+			"variables": [
+				{
+					"name": "p1",
+					"expression": "15|25|30|35|40|45|60|70"
+				},
+				{
+					"name": "p2",
+					"expression": "20|40|50|80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p1*p2*p2/10000;d}}",
+							"label": "Proportions multipliées",
+							"message": "Tu as multiplié les deux proportions données : l'une d'elles est déjà le produit."
+						},
+						{
+							"answer": "{{eval:p2-p1*p2/100;d}}",
+							"label": "Pourcentages soustraits",
+							"message": "On ne soustrait pas ces pourcentages : la proportion dans le tout est un produit."
+						},
+						{
+							"answer": "{{eval:p2+p1*p2/100;d}}",
+							"label": "Pourcentages additionnés",
+							"message": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $p$ tel que $p\\times{{eval:p2/100;d}}={{eval:p1*p2/10000;d}}$.",
+					"$p=\\dfrac{ {{eval:p1*p2/10000;d}} }{ {{eval:p2/100;d}} }={{eval:p1/100;d}}$, soit ${{p1}}\\,\\%$."
+				]
+			},
+			"hint": "Proportion dans le tout $=$ première proportion $\\times$ seconde proportion. Laquelle des trois cherches-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "15"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proportions multipliées",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "15"
+			},
+			"answers": ["2.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux proportions données : l'une d'elles est déjà le produit."
+			}
+		},
+		{
+			"description": "Pourcentages soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "15"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas ces pourcentages : la proportion dans le tout est un produit."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "15"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage est pris sur tous les élèves du lycée : on cherche celui pris sur les élèves de seconde."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p1": "30",
+				"p2": "40"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proportions multipliées",
+			"variationIndex": 1,
+			"variables": {
+				"p1": "30",
+				"p2": "40"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux proportions données : l'une d'elles est déjà le produit."
+			}
+		},
+		{
+			"description": "Pourcentages soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"p1": "30",
+				"p2": "40"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas ces pourcentages : la proportion dans le tout est un produit."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"p1": "30",
+				"p2": "40"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+			}
+		}
+	]
+}

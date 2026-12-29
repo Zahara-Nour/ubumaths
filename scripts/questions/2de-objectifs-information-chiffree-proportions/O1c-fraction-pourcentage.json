@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération",
+		"point": "2-501"
+	},
+	"title": "Écrire une proportion en pourcentage : cas 2",
+	"description": "D'une fraction à un pourcentage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "$$ \\dfrac{ {{a}} }{ {{b}} }=?\\,\\% $$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5|20|25|50"
+				},
+				{
+					"name": "a",
+					"expression": "1..23"
+				}
+			],
+			"conditions": ["a < b", "gcd(a,b) == 1", "(100*a/b) - (a+b/10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a/b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Numérateur recopié",
+							"message": "Tu as recopié le numérateur : il compte des parts, pas des centièmes."
+						},
+						{
+							"answer": "{{eval:a/b;d}}",
+							"label": "Écriture décimale",
+							"message": "C'est l'écriture décimale de la fraction : il reste à la passer en pourcentage."
+						},
+						{
+							"answer": "{{eval:a+b/10;d}}",
+							"label": "Barre lue comme une virgule",
+							"message": "La barre de fraction n'est pas une virgule : c'est une division."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule l'écriture décimale, puis on multiplie par $100$.",
+					"$$ \\dfrac{ {{a}} }{ {{b}} }={{eval:a/b;d}}={{eval:100*a/b;d}}\\,\\% $$"
+				]
+			},
+			"hint": "Écris la fraction avec le dénominateur $100$, ou calcule d'abord son écriture décimale."
+		},
+		{
+			"statement": "$$ \\dfrac{ {{a}} }{ {{b}} }=?\\,\\% $$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "8|40"
+				},
+				{
+					"name": "a",
+					"expression": "1..23"
+				}
+			],
+			"conditions": ["a < b", "gcd(a,b) == 1", "(100*a/b) - (a+b/10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a/b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Numérateur recopié",
+							"message": "Tu as recopié le numérateur : il compte des parts, pas des centièmes."
+						},
+						{
+							"answer": "{{eval:a/b;d}}",
+							"label": "Écriture décimale",
+							"message": "C'est l'écriture décimale de la fraction : il reste à la passer en pourcentage."
+						},
+						{
+							"answer": "{{eval:a+b/10;d}}",
+							"label": "Barre lue comme une virgule",
+							"message": "La barre de fraction n'est pas une virgule : c'est une division."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule l'écriture décimale, puis on multiplie par $100$.",
+					"$$ \\dfrac{ {{a}} }{ {{b}} }={{eval:a/b;d}}={{eval:100*a/b;d}}\\,\\% $$"
+				]
+			},
+			"hint": "Écris la fraction avec le dénominateur $100$, ou calcule d'abord son écriture décimale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le numérateur : il compte des parts, pas des centièmes."
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écriture décimale de la fraction : il reste à la passer en pourcentage."
+			}
+		},
+		{
+			"description": "Barre lue comme une virgule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre de fraction n'est pas une virgule : c'est une division."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["37.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le numérateur : il compte des parts, pas des centièmes."
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["0.375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écriture décimale de la fraction : il reste à la passer en pourcentage."
+			}
+		},
+		{
+			"description": "Barre lue comme une virgule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["3.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre de fraction n'est pas une virgule : c'est une division."
+			}
+		}
+	]
+}

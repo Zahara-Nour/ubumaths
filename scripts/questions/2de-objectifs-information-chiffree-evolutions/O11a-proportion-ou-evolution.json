@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"title": "Dire si un pourcentage exprime une proportion ou une évolution",
+	"description": "Phrases à trier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une évolution** ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- « Le loyer a pris ${{p}}\\,\\%$ en trois ans. »\n- « La fréquentation du musée recule de ${{p}}\\,\\%$. »\n- « ${{p}}\\,\\%$ des élèves sont internes. »\n- « La forêt couvre ${{p}}\\,\\%$ du pays. »\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12|15|18|24|32|35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proportion",
+							"message": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+						},
+						{
+							"answer": "3",
+							"label": "Proportion",
+							"message": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour les phrases à cocher : ce pourcentage compare une valeur à sa valeur d'avant : c'est une évolution.",
+					"Pour les autres : ce pourcentage compare une partie à un tout : c'est une proportion."
+				]
+			},
+			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à sa valeur d'avant ?"
+		},
+		{
+			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une proportion** ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- « Les moins de $20$ ans forment ${{p}}\\,\\%$ de la population. »\n- « Ce fromage contient ${{p}}\\,\\%$ de matières grasses. »\n- « Tout le magasin est à moins ${{p}}\\,\\%$. »\n- « Le nombre d'abonnés a gagné ${{p}}\\,\\%$ ce mois-ci. »\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12|15|18|24|32|35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Évolution",
+							"message": "Ce pourcentage compare une valeur à sa valeur d'avant : c'est une évolution."
+						},
+						{
+							"answer": "3",
+							"label": "Évolution",
+							"message": "Ce pourcentage compare une valeur à sa valeur d'avant : c'est une évolution."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour les phrases à cocher : ce pourcentage compare une partie à un tout : c'est une proportion.",
+					"Pour les autres : ce pourcentage compare une valeur à sa valeur d'avant : c'est une évolution."
+				]
+			},
+			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à sa valeur d'avant ?"
+		},
+		{
+			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une évolution** ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- « Ce téléphone a perdu ${{p}}\\,\\%$ de sa valeur en un an. »\n- « Les ventes de vélos ont bondi de ${{p}}\\,\\%$. »\n- « Le candidat a obtenu ${{p}}\\,\\%$ des voix. »\n- « Un salarié sur quatre, soit $25\\,\\%$, vient à vélo. »\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12|15|18|24|32|35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proportion",
+							"message": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+						},
+						{
+							"answer": "3",
+							"label": "Proportion",
+							"message": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour les phrases à cocher : ce pourcentage compare une valeur à sa valeur d'avant : c'est une évolution.",
+					"Pour les autres : ce pourcentage compare une partie à un tout : c'est une proportion."
+				]
+			},
+			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à sa valeur d'avant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proportion",
+			"variationIndex": 0,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+			}
+		},
+		{
+			"description": "Proportion",
+			"variationIndex": 0,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution",
+			"variationIndex": 1,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage compare une valeur à sa valeur d'avant : c'est une évolution."
+			}
+		},
+		{
+			"description": "Évolution",
+			"variationIndex": 1,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage compare une valeur à sa valeur d'avant : c'est une évolution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proportion",
+			"variationIndex": 2,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+			}
+		},
+		{
+			"description": "Proportion",
+			"variationIndex": 2,
+			"variables": {
+				"p": "18"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage compare une partie à un tout : c'est une proportion."
+			}
+		}
+	]
+}

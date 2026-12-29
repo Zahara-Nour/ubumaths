@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
+	"title": "Dire si une valeur a augmenté ou baissé : cas 1",
+	"description": "Une hausse et une baisse de même taux.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un prix augmente de ${{t}}\\,\\%$, puis baisse de ${{t}}\\,\\%$.\n\nAprès ces deux évolutions, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|10|20|30|40|50|60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Taux compensés",
+							"message": "Les deux taux se compensent en apparence seulement : le second s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "0",
+							"label": "Sens faux",
+							"message": "Calcule le coefficient global, puis compare-le à un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient global : ${{eval:1+t/100;d}}\\times{{eval:1-t/100;d}}={{eval:(100+t)*(100-t)/10000;d}}$.",
+					"Il est plus petit que $1$ : la valeur est plus petite qu'au départ."
+				]
+			},
+			"hint": "Pars d'une valeur de $100$ et applique les deux évolutions, l'une après l'autre."
+		},
+		{
+			"statement": "Une population baisse de ${{t}}\\,\\%$, puis augmente de ${{t}}\\,\\%$.\n\nAprès ces deux évolutions, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|10|20|30|40|50|60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Taux compensés",
+							"message": "Les deux taux se compensent en apparence seulement : le second s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "0",
+							"label": "Dernière évolution seule",
+							"message": "Calcule le coefficient global, puis compare-le à un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient global : ${{eval:1-t/100;d}}\\times{{eval:1+t/100;d}}={{eval:(100-t)*(100+t)/10000;d}}$.",
+					"Il est plus petit que $1$ : la valeur est plus petite qu'au départ."
+				]
+			},
+			"hint": "Pars d'une valeur de $100$ et applique les deux évolutions, l'une après l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux compensés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux taux se compensent en apparence seulement : le second s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Sens faux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le coefficient global, puis compare-le à un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux compensés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux taux se compensent en apparence seulement : le second s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Dernière évolution seule",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le coefficient global, puis compare-le à un."
+			}
+		}
+	]
+}
