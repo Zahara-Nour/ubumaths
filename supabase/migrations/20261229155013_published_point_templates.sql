@@ -22,7 +22,8 @@
 --
 -- Prouvée par tests/integration/modeles-publies-des-points.test.ts.
 --
--- Additive. Rollback :
+-- Additive, à appliquer AVANT de mettre le code en ligne. Rollback, après être revenu
+-- au code précédent (sinon la Chatterie est indisponible) :
 --   drop function if exists public.published_point_templates(uuid[]);
 -- ============================================================================
 

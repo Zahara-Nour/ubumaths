@@ -662,7 +662,7 @@ Phase 0 validée par David le 2026-10-21 ([journal](../wip/mathoux-prof-progress
 - **Onglet « Mathoux »** de la Gamification (`/dashboard/teacher/gamification/mathoux`) : une carte
   par classe active, dépliée à la demande ; par élève, « 7 Mathoux, dont 2 grands matous »
   (`memoryCountsPhrase`). Ces compteurs viennent de la **mémoire seule**
-  (`loadMathouxCountsByStudent`) : le calcul complet coûterait une quarantaine de requêtes par
+  (`loadMathouxCountsByStudent`) : le calcul complet coûterait des dizaines de requêtes par
   élève. Un Mathou né depuis la dernière séance de l'élève n'y paraît donc qu'à la suivante, et les
   siestes ne s'y voient pas. Une notion archivée, ou dont la branche l'est, n'est pas comptée. La
   mémoire est lue par lots de 100 élèves, par pages de 1 000 lignes.

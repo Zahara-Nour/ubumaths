@@ -13,7 +13,8 @@
  *   - plus de 1 000 tags : rien n'est tronqué (plafond de lignes de PostgREST) ;
  *   - liste de plus de 5 000 points refusée, visiteur anonyme refusé.
  *
- * DOIVENT échouer sans la migration `published_point_templates`.
+ * Tous DOIVENT échouer sans la migration `published_point_templates`, sauf le témoin
+ * « la RLS ouvre bien le brouillon au prof ».
  *
  * @vitest-environment node
  */
@@ -187,6 +188,26 @@ describe('published_point_templates : les modèles publiés des points en une de
 			[points.deux]: expected,
 			[points.autre_niveau]: [[templates.a, 30]]
 		});
+	});
+
+	it('même contenu que l’ancienne lecture (tags joints aux modèles publiés), aux droits de l’élève', async () => {
+		const list = ids('deux', 'brouillon', 'vide', 'autre_niveau');
+		const old = await eleve
+			.from('question_template_points')
+			.select('point_id, template_id, question_templates!inner(status, delay)')
+			.eq('question_templates.status', 'published')
+			.in('point_id', list)
+			.order('point_id')
+			.order('template_id');
+		expect(old.error).toBeNull();
+		expect(old.data?.length).toBe(3);
+		const expected: Record<string, unknown[]> = {};
+		for (const row of old.data ?? []) {
+			(expected[row.point_id] ??= []).push([row.template_id, row.question_templates.delay]);
+		}
+		const { data, error } = await eleve.rpc('published_point_templates', { p_point_ids: list });
+		expect(error).toBeNull();
+		expect(data).toEqual(expected);
 	});
 
 	it('la RLS ouvre bien le brouillon au prof : c’est la fonction qui l’écarte', async () => {
