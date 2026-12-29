@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **proposée**, pas encore validée.
-- **Prochaine action** : après la validation de la liste, les deux paquets, groupe par groupe (étape 2).
-- **En attente de David** : valider la liste (étape 1 ci-dessous).
+- **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
+- **Prochaine action** : les deux paquets, groupe par groupe (étape 2), en commençant par « Ensembles et symboles ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -19,7 +19,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Approfondissements, donc jamais des objectifs : balayage de √2 (2-257), développement décimal illimité (2-258) et
   périodique (2-259).
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Ensembles et symboles**
 
