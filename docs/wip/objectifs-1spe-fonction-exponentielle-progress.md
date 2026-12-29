@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Fonction exponentielle » (1re spé)
 date: 2026-12-29
-status: en cours, étape 1 (liste proposée, à valider)
+status: en cours, étape 2 (paquets)
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé)
@@ -10,9 +10,9 @@ status: en cours, étape 1 (liste proposée, à valider)
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1, liste de 25 objectifs proposée, **pas encore validée**.
-- **Prochaine action** : après validation de la liste, les paquets du premier groupe (étape 2).
-- **En attente de David** : valider la liste (« Étape 1 » ci-dessous).
+- **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
+- **Prochaine action** : paquets du groupe « Calculer avec l’exponentielle », à proposer à David.
+- **En attente de David** : rien.
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   `3962d3c0` est celui de la 1re générale (lot `1gen-exponentielles`).
 - Six sections, dont « Les exercices ». Aucune série n'est rangée dans une section.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Calculer avec l'exponentielle**
 
