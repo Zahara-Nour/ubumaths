@@ -118,7 +118,7 @@ M(D,'O19b-extremum-a-une-borne',T19%2,"Atteint à une borne de l'intervalle.",TD
 F1="C'est $f'(x)$ : dérive encore une fois."
 H20="Dérive deux fois. La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$."
 q20="$f''(x)=?$"
-M(D,'O20e-calculer-f-seconde',"Étudier la convexité d'une fonction avec cos ou sin : calculer f″","Dérivée seconde.",DS,'TSPE-454',2,90,[
+M(D,'O20e-calculer-f-seconde',"Étudier la convexité d'une fonction avec cos ou sin : calculer f″","Dérivée seconde.",TD,'TSPE-454',2,90,[
  dr_('{{a}}\\sin x{{b;+}}\\cos x','{{eval:-a}}\\sin x{{eval:-b;+}}\\cos x',[('{{a}}\\cos x{{eval:-b;+}}\\sin x','Dérivée première',F1),('{{eval:-a}}\\sin x{{b;+}}\\cos x','Signe',DC)],{'a':'2..9;±','b':'2..9;±'},["$f'(x)={{a}}\\cos x{{eval:-b;+}}\\sin x$.","$f''(x)={{eval:-a}}\\sin x{{eval:-b;+}}\\cos x$."],H20,{'a':3,'b':2},q=q20),
  dr_('{{a}}x^2{{b;+}}\\sin x','{{eval:2*a}}{{eval:-b;+}}\\sin x',[('{{eval:2*a}}x{{b;+}}\\cos x','Dérivée première',F1),('{{eval:2*a}}{{b;+}}\\sin x','Signe',DC)],{'a':'2..5;±','b':'2..9;±'},["$f'(x)={{eval:2*a}}x{{b;+}}\\cos x$.","$f''(x)={{eval:2*a}}{{eval:-b;+}}\\sin x$."],H20,{'a':2,'b':3},q=q20),
  dr_(P('cos','{{k}}x')+'{{b;+}}x','{{eval:-k^2}}'+P('cos','{{k}}x'),[('-{{k}}'+P('sin','{{k}}x')+'{{b;+}}','Dérivée première',F1),('-'+P('cos','{{k}}x'),"u' oublié",UO),('{{eval:k^2}}'+P('cos','{{k}}x'),'Signe',DCu)],{'k':'2..9','b':'2..9;±'},["$f'(x)=-{{k}}"+P('sin','{{k}}x')+"{{b;+}}$.","$f''(x)=-{{k}}\\times{{k}}"+P('cos','{{k}}x')+"={{eval:-k^2}}"+P('cos','{{k}}x')+"$."],"Dérive deux fois. $\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$.",{'k':3,'b':2},q=q20),
@@ -130,7 +130,7 @@ def cc(f,I_,g,z,d_z,c,zf,vs,st,dr,cond=()):
     return V(soit(f,'sur $'+I_+'$')+"\n\n"+CCV,vs,[I(si(c,ap,av),(si(c,av,ap),'Autre côté',AUTRE)),I(si(c,av,ap),(si(c,ap,av),'Autre côté',AUTRE))],st,H20a,dr,cond)
 T20="Étudier la convexité d'une fonction avec cos ou sin : cas %d"
 nv_="{{if:%s>0|négatif|positif}}"; pv_="{{if:%s>0|positif|négatif}}"
-M(D,'O20a-intervalles-de-convexite',T20%1,"Intervalles où la fonction est convexe ou concave.",CA,'TSPE-600',2,120,[
+M(D,'O20a-intervalles-de-convexite',T20%1,"Intervalles où la fonction est convexe ou concave.",TD,'TSPE-600',2,120,[
  cc('{{k}}\\sin x{{a;+}}x',IT,'0','\\pi','2\\pi','k',None,{'k':'2..9;±','a':'2..9;±'},["$f'(x)={{k}}\\cos x{{a;+}}$ et $f''(x)={{eval:-k}}\\sin x$.","$\\sin x$ est positif avant $\\pi$, négatif après : $f''(x)$ est "+nv_%'k'+" avant $\\pi$, "+pv_%'k'+" après."],{'k':2,'a':3}),
  cc('{{k}}\\cos x{{a;+}}x',IO,'0',pf(1,2),'\\pi','k',None,{'k':'2..9;±','a':'2..9;±'},["$f'(x)={{eval:-k}}\\sin x{{a;+}}$ et $f''(x)={{eval:-k}}\\cos x$.","$\\cos x$ est positif avant $\\dfrac{\\pi}{2}$, négatif après : $f''(x)$ est "+nv_%'k'+" avant $\\dfrac{\\pi}{2}$, "+pv_%'k'+" après."],{'k':2,'a':3}),
  cc('{{a}}x^2{{eval:4*a;+}}\\sin x',IH,pf(-1,2),pf(1,6),pf(1,2),'-a',None,vAS,["$f'(x)={{eval:2*a}}x{{eval:4*a;+}}\\cos x$ et $f''(x)={{eval:2*a}}{{eval:-4*a;+}}\\sin x$, qui s'annule quand $\\sin x=\\dfrac{1}{2}$, en $x=\\dfrac{\\pi}{6}$.","Avant $\\dfrac{\\pi}{6}$, $\\sin x<\\dfrac{1}{2}$ : $f''(x)$ est "+pv_%'a'+". Après, il est "+nv_%'a'+"."],{'a':2}),
@@ -139,7 +139,7 @@ def inf_(f,I_,x,ex_,y,ey,vs,st,dr,cond=()): return V(soit(f,'sur $'+I_+'$')+"\n\
 XI="C'est l'abscisse : pour l'ordonnée, calcule $f(x)$ en ce point."; OY="C'est $\\cos x$ ou $\\sin x$ de $f''(x)$ qui doit s'annuler, pas celui de $f'(x)$."
 Kab={'k':'2..9;±','a':'2..9;±','b':'1..9;±'}
 Pn=lambda d,m=1:sel('a',{k:pf(k*m,d) for k in list(range(2,10))+list(range(-9,-1))})
-M(D,'O20b-point-d-inflexion',T20%2,"Point d'inflexion.",PIF,'TSPE-600',2,120,[
+M(D,'O20b-point-d-inflexion',T20%2,"Point d'inflexion.",TD,'TSPE-600',2,120,[
  inf_('{{k}}\\cos x{{a;+}}x{{b;+}}',IO,pf(1,2),[('0','Zéro du sinus',"$f''(x)={{eval:-k}}\\cos x$ s'annule en $\\dfrac{\\pi}{2}$, pas en $0$.")],Pn(2)+'{{b;+}}',[('{{b}}','Terme oublié',"N'oublie pas ${{a}}x$ dans $f(x)$."),(pf(1,2),'Abscisse',XI)],Kab,["$f'(x)={{eval:-k}}\\sin x{{a;+}}$ et $f''(x)={{eval:-k}}\\cos x$, qui s'annule en changeant de signe en $\\dfrac{\\pi}{2}$.","$f\\left(\\dfrac{\\pi}{2}\\right)={{k}}\\times0"+sel('a',{k:('+' if k>0 else '')+pf(k,2) for k in list(range(2,10))+list(range(-9,-1))})+"{{b;+}}="+Pn(2)+"{{b;+}}$."],{'k':3,'a':2,'b':1}),
  inf_('{{k}}\\sin x{{a;+}}x{{b;+}}','\\left[\\dfrac{\\pi}{2}\\,;\\dfrac{3\\pi}{2}\\right]','\\pi',[(pf(1,2),'Zéro du cosinus',"$f''(x)={{eval:-k}}\\sin x$ s'annule en $\\pi$, pas en $\\dfrac{\\pi}{2}$.")],'{{a}}\\pi{{b;+}}',[('{{b}}','Terme oublié',"N'oublie pas ${{a}}x$ dans $f(x)$."),('{{a}}\\pi{{eval:b-k;+}}','sin π',"$\\sin\\pi=0$, et non $-1$.")],Kab,["$f'(x)={{k}}\\cos x{{a;+}}$ et $f''(x)={{eval:-k}}\\sin x$, qui s'annule en changeant de signe en $\\pi$.","$f(\\pi)={{k}}\\times0{{a;+}}\\pi{{b;+}}={{a}}\\pi{{b;+}}$."],{'k':3,'a':2,'b':1}),
  inf_('{{k}}'+P('cos','2x')+'{{b;+}}',IQ,pf(1,4),[(pf(1,2),'2x oublié',DDX)],'{{b}}',[('{{eval:b+k}}','cos π/2',"$\\cos\\left(2\\times\\dfrac{\\pi}{4}\\right)=\\cos\\dfrac{\\pi}{2}=0$."),(pf(1,4),'Abscisse',XI)],{'k':'2..9;±','b':'1..9;±'},["$f'(x)={{eval:-2*k}}"+P('sin','2x')+"$ et $f''(x)={{eval:-4*k}}"+P('cos','2x')+"$, qui s'annule en changeant de signe en $\\dfrac{\\pi}{4}$.","$f\\left(\\dfrac{\\pi}{4}\\right)={{k}}\\times0{{b;+}}={{b}}$."],{'k':3,'b':2})],LIBRE)
