@@ -8,14 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 4, les 71 modèles sont publiés (2026-12-29). Fichier des 28 objectifs simulé sans refus, 7 séries
-  ôtées du JSON des séries.
-- **Prochaine action** : PR du fichier mergée → David lance `creer-objectifs-chapitre … --publier` depuis le dépôt
-  principal ; vérifier en base (28 objectifs, 6 groupes) ; puis `retirer-series-remplacees … --publier` (étape 5).
-- **En attente de David** : ces deux commandes, l'une après l'autre.
+- **État** : étape 4, les 71 modèles sont validés par David et publiés (2026-12-29) ; fichier des 28 objectifs mergé (#4800),
+  simulé sans refus.
+- **Prochaine action** : quand David a écrit les objectifs, vérifier en base (28 objectifs, 6 groupes, une section), puis
+  lui donner `retirer-series-remplacees … --publier` (étape 5), puis étape 6 (tableau des lots, archivage).
+- **En attente de David** : `creer-objectifs-chapitre --fichier scripts/objectifs/chapitres/T_SPE-produit-scalaire.json --publier`.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-fichier`.
+- **Worktree** : aucun, retiré au merge ; la suite se fait depuis le dépôt principal (doc seule).
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [vecteurs de l'espace](../archive/wip/objectifs-tspe-vecteurs-de-l-espace-progress.md).
