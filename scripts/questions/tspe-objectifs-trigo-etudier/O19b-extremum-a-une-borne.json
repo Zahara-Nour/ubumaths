@@ -1,0 +1,376 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-600"
+	},
+	"title": "Trouver le maximum ou le minimum d'une fonction avec cos ou sin : cas 2",
+	"description": "Atteint à une borne de l'intervalle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{a}}x{{b;+}}+{{k}}\\sin x$.\n\nSon maximum est atteint pour $x=?$.\n\nCe maximum vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\pi",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Maximum de sin",
+							"message": "$\\sin x$ est maximal en $\\dfrac{\\pi}{2}$, mais $f$ continue d'augmenter : étudie $f'(x)$."
+						},
+						{
+							"answer": "0",
+							"label": "Autre borne",
+							"message": "$f$ augmente : en $0$, c'est le minimum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}\\pi{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$ : le minimum."
+						},
+						{
+							"answer": "{{a}}\\pi{{b;+}}+{{k}}",
+							"label": "sin π",
+							"message": "$\\sin\\pi=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}+{{k}}\\cos x\\geqslant{{a}}-{{k}}>0$ : $f$ est strictement croissante.",
+					"Son maximum est atteint en $\\pi$ : $f(\\pi)={{a}}\\pi{{b;+}}$."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$ sur l'intervalle, valeurs aux bornes comprises, puis compare."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)=-{{a}}x+{{k}}\\cos x{{b;+}}$.\n\nSon maximum est atteint pour $x=?$.\n\nCe maximum vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "\\pi",
+							"label": "Autre borne",
+							"message": "$f$ diminue : en $\\pi$, c'est le minimum."
+						},
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Zéro du cosinus",
+							"message": "$f'(x)$ ne s'annule pas en $\\dfrac{\\pi}{2}$ : étudie son signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "cos 0 oublié",
+							"message": "$\\cos 0=1$, et non $0$."
+						},
+						{
+							"answer": "-{{a}}\\pi{{eval:b-k;+}}",
+							"label": "Valeur en π",
+							"message": "C'est $f(\\pi)$ : le minimum."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-{{a}}-{{k}}\\sin x<0$ sur $\\left[0\\,;\\pi\\right]$ : $f$ est strictement décroissante.",
+					"Son maximum est atteint en $0$ : $f(0)={{eval:k+b}}$."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$ sur l'intervalle, valeurs aux bornes comprises, puis compare."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{a}}x{{b;+}}-{{eval:2*a}}\\sin x$.\n\nSon maximum est atteint pour $x=?$.\n\nCe maximum vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\pi",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Minimum",
+							"message": "En $\\dfrac{\\pi}{3}$, $f'(x)$ passe de négatif à positif : c'est le minimum."
+						},
+						{
+							"answer": "0",
+							"label": "Autre borne",
+							"message": "Compare $f(0)={{b}}$ et $f(\\pi)={{a}}\\pi{{b;+}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}\\pi{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$, qui est plus petit que $f(\\pi)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}-{{eval:2*a}}\\cos x$ est négatif avant $\\dfrac{\\pi}{3}$, positif après : $f$ diminue, puis augmente.",
+					"Le maximum est donc à une borne : $f(0)={{b}}$ et $f(\\pi)={{a}}\\pi{{b;+}}$, qui est plus grand."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$ sur l'intervalle, valeurs aux bornes comprises, puis compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi", "5\\pi+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum de sin (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}", "5\\pi+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin x$ est maximal en $\\dfrac{\\pi}{2}$, mais $f$ continue d'augmenter : étudie $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Autre borne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["0", "5\\pi+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ augmente : en $0$, c'est le minimum."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$ : le minimum."
+			}
+		},
+		{
+			"description": "sin π (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi", "5\\pi+1+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin\\pi=0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre borne (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ diminue : en $\\pi$, c'est le minimum."
+			}
+		},
+		{
+			"description": "Zéro du cosinus (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ ne s'annule pas en $\\dfrac{\\pi}{2}$ : étudie son signe."
+			}
+		},
+		{
+			"description": "cos 0 oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos 0=1$, et non $0$."
+			}
+		},
+		{
+			"description": "Valeur en π (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["0", "-5\\pi-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( \\pi \\right)$ : le minimum."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\pi", "2\\pi+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\frac{\\pi}{3}", "2\\pi+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\dfrac{\\pi}{3}$, $f'\\left( x \\right)$ passe de négatif à positif : c'est le minimum."
+			}
+		},
+		{
+			"description": "Autre borne (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0", "2\\pi+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( 0 \\right) = 3$ et $f\\left( \\pi \\right) = 2 \\pi + 3$."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\pi", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$, qui est plus petit que $f\\left( \\pi \\right)$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

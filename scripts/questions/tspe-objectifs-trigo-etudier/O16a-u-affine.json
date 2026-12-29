@@ -1,0 +1,298 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Dériver une fonction de la forme cos(u(x)) ou sin(u(x)) : cas 1",
+	"description": "u affine.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\cos\\left({{a}}x{{b;+}}\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}\\sin\\left({{a}}x{{b;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "-\\sin\\left({{a}}x{{b;+}}\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						},
+						{
+							"answer": "{{a}}\\sin\\left({{a}}x{{b;+}}\\right)",
+							"label": "Signe",
+							"message": "$\\left(\\cos u\\right)'=-u'\\sin u$ : attention au signe."
+						},
+						{
+							"answer": "-{{a}}\\sin x",
+							"label": "u changé",
+							"message": "La parenthèse ne change pas : on garde $u(x)$ dans le sinus ou le cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x{{b;+}}$, donc $u'(x)={{a}}$.",
+					"$f'(x)=-{{a}}\\sin\\left({{a}}x{{b;+}}\\right)$."
+				]
+			},
+			"hint": "$\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$ : commence par calculer $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}\\sin\\left({{a}}x{{b;+}}\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*a}}\\cos\\left({{a}}x{{b;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\cos\\left({{a}}x{{b;+}}\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						},
+						{
+							"answer": "{{eval:-c*a}}\\cos\\left({{a}}x{{b;+}}\\right)",
+							"label": "Signe",
+							"message": "$\\left(\\sin u\\right)'=u'\\cos u$, sans signe moins."
+						},
+						{
+							"answer": "{{eval:c*a}}\\cos\\left({{a}}\\right)",
+							"label": "u changé",
+							"message": "La parenthèse ne change pas : on garde $u(x)$ dans le sinus ou le cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x{{b;+}}$, donc $u'(x)={{a}}$.",
+					"$f'(x)={{c}}\\times{{a}}\\cos\\left({{a}}x{{b;+}}\\right)$",
+					"$f'(x)={{eval:c*a}}\\cos\\left({{a}}x{{b;+}}\\right)$."
+				]
+			},
+			"hint": "$\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$ : commence par calculer $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\cos\\left({{b}}-{{a}}x\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\sin\\left({{b}}-{{a}}x\\right)",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}\\sin\\left({{b}}-{{a}}x\\right)",
+							"label": "Signe",
+							"message": "$u'(x)=-{{a}}$ : les deux signes moins se compensent."
+						},
+						{
+							"answer": "-\\sin\\left({{b}}-{{a}}x\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{b}}-{{a}}x$, donc $u'(x)=-{{a}}$.",
+					"$f'(x)=-(-{{a}})\\sin\\left({{b}}-{{a}}x\\right)={{a}}\\sin\\left({{b}}-{{a}}x\\right)$."
+				]
+			},
+			"hint": "$\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$ : commence par calculer $u'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["-3\\sin\\left(3x+1\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["-\\sin\\left(3x+1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["3\\sin\\left(3x+1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\cos u\\right)'=-u'\\sin u$ : attention au signe."
+			}
+		},
+		{
+			"description": "u changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["-3\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse ne change pas : on garde $u\\left( x \\right)$ dans le sinus ou le cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"a": "3",
+				"b": "-1"
+			},
+			"answers": ["6\\cos\\left(3x-1\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"a": "3",
+				"b": "-1"
+			},
+			"answers": ["2\\cos\\left(3x-1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"a": "3",
+				"b": "-1"
+			},
+			"answers": ["-6\\cos\\left(3x-1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\sin u\\right)'=u'\\cos u$, sans signe moins."
+			}
+		},
+		{
+			"description": "u changé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"a": "3",
+				"b": "-1"
+			},
+			"answers": ["6\\cos\\left(3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse ne change pas : on garde $u\\left( x \\right)$ dans le sinus ou le cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["2\\sin\\left(5-2x\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["-2\\sin\\left(5-2x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u'\\left( x \\right) = -2$ : les deux signes moins se compensent."
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["-\\sin\\left(5-2x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

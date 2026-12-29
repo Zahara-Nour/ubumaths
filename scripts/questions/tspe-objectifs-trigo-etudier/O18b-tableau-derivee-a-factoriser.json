@@ -1,0 +1,515 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-600"
+	},
+	"title": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 2",
+	"description": "Dérivée à factoriser.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{k}}\\sin^2 x{{k;+}}\\cos x{{b;+}}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: 0, ?\\frac{\\pi}{3}, \\pi\n\nsign: f'(x)\n  0: z\n  0,\\frac{\\pi}{3}: ?{{if:-(-k)>0|+|-}}\n  \\frac{\\pi}{3}: z\n  \\frac{\\pi}{3},\\pi: ?{{if:-k>0|+|-}}\n  \\pi: z\n\nvariation: f(x)\n  0: ?{{eval:k+b}}, {{if:-k>0|top|bottom}}\n  \\frac{\\pi}{3}: ?{{eval:5*k/4+b}}, {{if:-k>0|bottom|top}}\n  \\pi: ?{{eval:b-k}}, {{if:-k>0|top|bottom}}\n  0,\\frac{\\pi}{3}: ?flèche\n  \\frac{\\pi}{3},\\pi: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "4|8|12|-4|-8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["k+b != 0", "5*k/4+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{2\\pi}{3}",
+							"label": "Signe",
+							"message": "Résous $2\\cos x-1=0$ : attention au signe."
+						},
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "Vérifie la valeur remarquable : place le point sur le cercle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "cos 0 oublié",
+							"message": "$\\cos 0=1$, et non $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*k/4}}",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+k}}",
+							"label": "cos π",
+							"message": "$\\cos\\pi=-1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*k}}\\sin x\\cos x{{eval:-k;+}}\\sin x$",
+					"$f'(x)={{k}}\\sin x\\left(2\\cos x-1\\right)$.",
+					"Sur $\\left[0\\,;\\pi\\right]$, $\\sin x\\geqslant0$ : $f'(x)$ a le signe de ${{k}}\\left(2\\cos x-1\\right)$, qui s'annule en $\\dfrac{\\pi}{3}$.",
+					"```variation\nvariable: x\ndomain: 0, \\frac{\\pi}{3}, \\pi\n\nsign: f'(x)\n  0: z\n  0,\\frac{\\pi}{3}: {{if:-(-k)>0|+|-}}\n  \\frac{\\pi}{3}: z\n  \\frac{\\pi}{3},\\pi: {{if:-k>0|+|-}}\n  \\pi: z\n\nvariation: f(x)\n  0: {{eval:k+b}}, {{if:-k>0|top|bottom}}\n  \\frac{\\pi}{3}: {{eval:5*k/4+b}}, {{if:-k>0|bottom|top}}\n  \\pi: {{eval:b-k}}, {{if:-k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Factorise $f'(x)$ par $\\sin x$, puis étudie le signe de chaque facteur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{k}}\\sin^2 x{{eval:-k;+}}\\cos x{{b;+}}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: 0, ?\\frac{2\\pi}{3}, \\pi\n\nsign: f'(x)\n  0: z\n  0,\\frac{2\\pi}{3}: ?{{if:-(-k)>0|+|-}}\n  \\frac{2\\pi}{3}: z\n  \\frac{2\\pi}{3},\\pi: ?{{if:-k>0|+|-}}\n  \\pi: z\n\nvariation: f(x)\n  0: ?{{eval:b-k}}, {{if:-k>0|top|bottom}}\n  \\frac{2\\pi}{3}: ?{{eval:5*k/4+b}}, {{if:-k>0|bottom|top}}\n  \\pi: ?{{eval:b+k}}, {{if:-k>0|top|bottom}}\n  0,\\frac{2\\pi}{3}: ?flèche\n  \\frac{2\\pi}{3},\\pi: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "4|8|12|-4|-8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["k != b", "5*k/4+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Signe",
+							"message": "Résous $2\\cos x+1=0$ : attention au signe."
+						},
+						{
+							"answer": "\\frac{5\\pi}{6}",
+							"label": "Angle",
+							"message": "Vérifie la valeur remarquable : place le point sur le cercle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "cos 0 oublié",
+							"message": "$\\cos 0=1$, et non $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*k/4}}",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-k}}",
+							"label": "cos π",
+							"message": "$\\cos\\pi=-1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*k}}\\sin x\\cos x{{k;+}}\\sin x$",
+					"$f'(x)={{k}}\\sin x\\left(2\\cos x+1\\right)$.",
+					"Sur $\\left[0\\,;\\pi\\right]$, $\\sin x\\geqslant0$ : $f'(x)$ a le signe de ${{k}}\\left(2\\cos x+1\\right)$, qui s'annule en $\\dfrac{2\\pi}{3}$.",
+					"```variation\nvariable: x\ndomain: 0, \\frac{2\\pi}{3}, \\pi\n\nsign: f'(x)\n  0: z\n  0,\\frac{2\\pi}{3}: {{if:-(-k)>0|+|-}}\n  \\frac{2\\pi}{3}: z\n  \\frac{2\\pi}{3},\\pi: {{if:-k>0|+|-}}\n  \\pi: z\n\nvariation: f(x)\n  0: {{eval:b-k}}, {{if:-k>0|top|bottom}}\n  \\frac{2\\pi}{3}: {{eval:5*k/4+b}}, {{if:-k>0|bottom|top}}\n  \\pi: {{eval:b+k}}, {{if:-k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Factorise $f'(x)$ par $\\sin x$, puis étudie le signe de chaque facteur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{k}}\\sin x\\left(1+\\cos x\\right){{b;+}}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: 0, ?\\frac{\\pi}{3}, \\pi\n\nsign: f'(x)\n  0,\\frac{\\pi}{3}: ?{{if:-(-k)>0|+|-}}\n  \\frac{\\pi}{3}: z\n  \\frac{\\pi}{3},\\pi: ?{{if:-k>0|+|-}}\n  \\pi: z\n\nvariation: f(x)\n  0: ?{{b}}, {{if:-k>0|top|bottom}}\n  \\frac{\\pi}{3}: ?{{if:k==4|3\\sqrt{3}}}{{if:k==8|6\\sqrt{3}}}{{if:k==12|9\\sqrt{3}}}{{if:k==-4|-3\\sqrt{3}}}{{if:k==-8|-6\\sqrt{3}}}{{b;+}}, {{if:-k>0|bottom|top}}\n  \\pi: ?{{b}}, {{if:-k>0|top|bottom}}\n  0,\\frac{\\pi}{3}: ?flèche\n  \\frac{\\pi}{3},\\pi: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "4|8|12|-4|-8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "Vérifie la valeur remarquable : place le point sur le cercle."
+						},
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Maximum de sin",
+							"message": "C'est $f'(x)$ qui doit s'annuler, pas la dérivée de $\\sin x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==4|3\\sqrt{3}}}{{if:k==8|6\\sqrt{3}}}{{if:k==12|9\\sqrt{3}}}{{if:k==-4|-3\\sqrt{3}}}{{if:k==-8|-6\\sqrt{3}}}",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\left(\\cos x+\\cos^2 x-\\sin^2 x\\right)$",
+					"$\\sin^2 x=1-\\cos^2 x$, donc $f'(x)={{k}}\\left(2\\cos^2 x+\\cos x-1\\right)$.",
+					"$f'(x)={{k}}\\left(2\\cos x-1\\right)\\left(\\cos x+1\\right)$.",
+					"Sur $\\left[0\\,;\\pi\\right]$, $\\cos x+1\\geqslant0$ : $f'(x)$ a le signe de ${{k}}\\left(2\\cos x-1\\right)$, qui s'annule en $\\dfrac{\\pi}{3}$.",
+					"```variation\nvariable: x\ndomain: 0, \\frac{\\pi}{3}, \\pi\n\nsign: f'(x)\n  0,\\frac{\\pi}{3}: {{if:-(-k)>0|+|-}}\n  \\frac{\\pi}{3}: z\n  \\frac{\\pi}{3},\\pi: {{if:-k>0|+|-}}\n  \\pi: z\n\nvariation: f(x)\n  0: {{b}}, {{if:-k>0|top|bottom}}\n  \\frac{\\pi}{3}: {{if:k==4|3\\sqrt{3}}}{{if:k==8|6\\sqrt{3}}}{{if:k==12|9\\sqrt{3}}}{{if:k==-4|-3\\sqrt{3}}}{{if:k==-8|-6\\sqrt{3}}}{{b;+}}, {{if:-k>0|bottom|top}}\n  \\pi: {{b}}, {{if:-k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Remplace $\\sin^2 x$ par $1-\\cos^2 x$ dans $f'(x)$, puis factorise en posant $X=\\cos x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "5", "↗", "6", "↘", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "+", "-", "5", "↗", "6", "↘", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2\\cos x-1=0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{6}", "+", "-", "5", "↗", "6", "↘", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la valeur remarquable : place le point sur le cercle."
+			}
+		},
+		{
+			"description": "cos 0 oublié (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "1", "↗", "6", "↘", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos 0=1$, et non $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "5", "↗", "5", "↘", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		},
+		{
+			"description": "cos π (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "5", "↗", "6", "↘", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\pi=-1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "+", "-", "-3", "↗", "6", "↘", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "-3", "↗", "6", "↘", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2\\cos x+1=0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{5\\pi}{6}", "+", "-", "-3", "↗", "6", "↘", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la valeur remarquable : place le point sur le cercle."
+			}
+		},
+		{
+			"description": "cos 0 oublié (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "+", "-", "1", "↗", "6", "↘", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos 0=1$, et non $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 6)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "+", "-", "-3", "↗", "5", "↘", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		},
+		{
+			"description": "cos π (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "+", "-", "-3", "↗", "6", "↘", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\pi=-1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "1", "↗", "3\\sqrt{3}+1", "↘", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{6}", "+", "-", "1", "↗", "3\\sqrt{3}+1", "↘", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la valeur remarquable : place le point sur le cercle."
+			}
+		},
+		{
+			"description": "Maximum de sin (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}", "+", "-", "1", "↗", "3\\sqrt{3}+1", "↘", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ qui doit s'annuler, pas la dérivée de $\\sin x$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "0", "↗", "3\\sqrt{3}+1", "↘", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 6)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "1", "↗", "3\\sqrt{3}", "↘", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 8)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "+", "-", "1", "↗", "3\\sqrt{3}+1", "↘", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

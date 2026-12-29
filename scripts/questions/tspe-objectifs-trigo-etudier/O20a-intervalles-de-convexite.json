@@ -1,0 +1,357 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-600"
+	},
+	"title": "Étudier la convexité d'une fonction avec cos ou sin : cas 1",
+	"description": "Intervalles où la fonction est convexe ou concave.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;2\\pi\\right]$ par $f(x)={{k}}\\sin x{{a;+}}x$.\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|[\\pi;2\\pi]|[0;\\pi]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|[0;\\pi]|[\\pi;2\\pi]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:k>0|[0;\\pi]|[\\pi;2\\pi]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|[\\pi;2\\pi]|[0;\\pi]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\cos x{{a;+}}$ et $f''(x)={{eval:-k}}\\sin x$.",
+					"$\\sin x$ est positif avant $\\pi$, négatif après : $f''(x)$ est {{if:k>0|négatif|positif}} avant $\\pi$, {{if:k>0|positif|négatif}} après."
+				]
+			},
+			"hint": "Calcule $f''(x)$ et cherche son signe : $f$ est convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{k}}\\cos x{{a;+}}x$.\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|[\\frac{\\pi}{2};\\pi]|[0;\\frac{\\pi}{2}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|[0;\\frac{\\pi}{2}]|[\\frac{\\pi}{2};\\pi]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:k>0|[0;\\frac{\\pi}{2}]|[\\frac{\\pi}{2};\\pi]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|[\\frac{\\pi}{2};\\pi]|[0;\\frac{\\pi}{2}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:-k}}\\sin x{{a;+}}$ et $f''(x)={{eval:-k}}\\cos x$.",
+					"$\\cos x$ est positif avant $\\dfrac{\\pi}{2}$, négatif après : $f''(x)$ est {{if:k>0|négatif|positif}} avant $\\dfrac{\\pi}{2}$, {{if:k>0|positif|négatif}} après."
+				]
+			},
+			"hint": "Calcule $f''(x)$ et cherche son signe : $f$ est convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$ par $f(x)={{a}}x^2{{eval:4*a;+}}\\sin x$.\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-a>0|[\\frac{\\pi}{6};\\frac{\\pi}{2}]|[-\\frac{\\pi}{2};\\frac{\\pi}{6}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|[-\\frac{\\pi}{2};\\frac{\\pi}{6}]|[\\frac{\\pi}{6};\\frac{\\pi}{2}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:-a>0|[-\\frac{\\pi}{2};\\frac{\\pi}{6}]|[\\frac{\\pi}{6};\\frac{\\pi}{2}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|[\\frac{\\pi}{6};\\frac{\\pi}{2}]|[-\\frac{\\pi}{2};\\frac{\\pi}{6}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*a}}x{{eval:4*a;+}}\\cos x$ et $f''(x)={{eval:2*a}}{{eval:-4*a;+}}\\sin x$, qui s'annule quand $\\sin x=\\dfrac{1}{2}$, en $x=\\dfrac{\\pi}{6}$.",
+					"Avant $\\dfrac{\\pi}{6}$, $\\sin x<\\dfrac{1}{2}$ : $f''(x)$ est {{if:a>0|positif|négatif}}. Après, il est {{if:a>0|négatif|positif}}."
+				]
+			},
+			"hint": "Calcule $f''(x)$ et cherche son signe : $f$ est convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\dfrac{\\pi}{2}\\right]$ par $f(x)={{k}}\\cos\\left(2x\\right){{a;+}}$.\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|[\\frac{\\pi}{4};\\frac{\\pi}{2}]|[0;\\frac{\\pi}{4}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|[0;\\frac{\\pi}{4}]|[\\frac{\\pi}{4};\\frac{\\pi}{2}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:k>0|[0;\\frac{\\pi}{4}]|[\\frac{\\pi}{4};\\frac{\\pi}{2}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|[\\frac{\\pi}{4};\\frac{\\pi}{2}]|[0;\\frac{\\pi}{4}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:-2*k}}\\sin\\left(2x\\right)$ et $f''(x)={{eval:-4*k}}\\cos\\left(2x\\right)$.",
+					"$\\cos(2x)$ est positif avant $\\dfrac{\\pi}{4}$, négatif après : $f''(x)$ est {{if:k>0|négatif|positif}} avant $\\dfrac{\\pi}{4}$, {{if:k>0|positif|négatif}} après."
+				]
+			},
+			"hint": "Calcule $f''(x)$ et cherche son signe : $f$ est convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["[\\pi;2\\pi]", "[0;\\pi]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["[0;\\pi]", "[0;\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["[\\pi;2\\pi]", "[\\pi;2\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["[\\frac{\\pi}{2};\\pi]", "[0;\\frac{\\pi}{2}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["[0;\\frac{\\pi}{2}]", "[0;\\frac{\\pi}{2}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["[\\frac{\\pi}{2};\\pi]", "[\\frac{\\pi}{2};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[-\\frac{\\pi}{2};\\frac{\\pi}{6}]", "[\\frac{\\pi}{6};\\frac{\\pi}{2}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[\\frac{\\pi}{6};\\frac{\\pi}{2}]", "[\\frac{\\pi}{6};\\frac{\\pi}{2}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[-\\frac{\\pi}{2};\\frac{\\pi}{6}]", "[-\\frac{\\pi}{2};\\frac{\\pi}{6}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"a": "1"
+			},
+			"answers": ["[\\frac{\\pi}{4};\\frac{\\pi}{2}]", "[0;\\frac{\\pi}{4}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"a": "1"
+			},
+			"answers": ["[0;\\frac{\\pi}{4}]", "[0;\\frac{\\pi}{4}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"a": "1"
+			},
+			"answers": ["[\\frac{\\pi}{4};\\frac{\\pi}{2}]", "[\\frac{\\pi}{4};\\frac{\\pi}{2}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

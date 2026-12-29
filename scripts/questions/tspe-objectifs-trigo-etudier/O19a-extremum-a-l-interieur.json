@@ -1,0 +1,463 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-600"
+	},
+	"title": "Trouver le maximum ou le minimum d'une fonction avec cos ou sin : cas 1",
+	"description": "Atteint à l'intérieur de l'intervalle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\dfrac{\\pi}{2}\\right]$ par $f(x)={{a}}x{{b;+}}+{{eval:2*a}}\\cos x$.\n\nSon maximum est atteint pour $x=?$.\n\nCe maximum vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{6}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Angle",
+							"message": "$\\sin x=\\dfrac{1}{2}$ donne $x=\\dfrac{\\pi}{6}$."
+						},
+						{
+							"answer": "0",
+							"label": "Borne",
+							"message": "La fonction augmente encore après $0$ : étudie le signe de $f'(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a==2|\\frac{\\pi}{3}}}{{if:a==3|\\frac{\\pi}{2}}}{{if:a==4|\\frac{2\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{6}}}{{b;+}}+{{a}}\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Valeur de x",
+							"message": "C'est la valeur de $x$ : on demande ici la valeur de $f(x)$."
+						},
+						{
+							"answer": "{{eval:2*a+b}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$, qui est plus petit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}-{{eval:2*a}}\\sin x$ s'annule quand $\\sin x=\\dfrac{1}{2}$, donc en $x=\\dfrac{\\pi}{6}$.",
+					"$f'(x)$ est positif avant $\\dfrac{\\pi}{6}$, négatif après : $f$ augmente, puis diminue.",
+					"$f\\left(\\dfrac{\\pi}{6}\\right)={{if:a==2|\\frac{\\pi}{3}}}{{if:a==3|\\frac{\\pi}{2}}}{{if:a==4|\\frac{2\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{6}}}{{b;+}}+{{a}}\\sqrt{3}$."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$ sur l'intervalle, valeurs aux bornes comprises, puis compare."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{a}}x{{b;+}}-{{eval:2*a}}\\sin x$.\n\nSon minimum est atteint pour $x=?$.\n\nCe minimum vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{3}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Borne",
+							"message": "La fonction commence par diminuer : étudie le signe de $f'(x)$."
+						},
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "$\\cos x=\\dfrac{1}{2}$ donne $x=\\dfrac{\\pi}{3}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a==2|\\frac{2\\pi}{3}}}{{if:a==3|\\pi}}{{if:a==4|\\frac{4\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{3}}}{{b;+}}-{{a}}\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Valeur de x",
+							"message": "C'est la valeur de $x$ : on demande ici la valeur de $f(x)$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$, qui est plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}-{{eval:2*a}}\\cos x$ s'annule quand $\\cos x=\\dfrac{1}{2}$, donc en $x=\\dfrac{\\pi}{3}$.",
+					"$f'(x)$ est négatif avant $\\dfrac{\\pi}{3}$, positif après : $f$ diminue, puis augmente.",
+					"$f\\left(\\dfrac{\\pi}{3}\\right)={{if:a==2|\\frac{2\\pi}{3}}}{{if:a==3|\\pi}}{{if:a==4|\\frac{4\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{3}}}{{b;+}}-{{a}}\\sqrt{3}$."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$ sur l'intervalle, valeurs aux bornes comprises, puis compare."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{k}}\\sin x+{{k}}\\cos x$.\n\nSon maximum est atteint pour $x=?$.\n\nCe maximum vaut $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{4}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Maximum de cos",
+							"message": "En $0$, seul $\\cos x$ est maximal : étudie $f'(x)$."
+						},
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Maximum de sin",
+							"message": "En $\\dfrac{\\pi}{2}$, seul $\\sin x$ est maximal : étudie $f'(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$, qui est plus petit."
+						},
+						{
+							"answer": "{{eval:2*k}}",
+							"label": "Maximums ajoutés",
+							"message": "$\\sin x$ et $\\cos x$ ne valent pas $1$ en même temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\cos x-{{k}}\\sin x$ s'annule quand $\\cos x=\\sin x$, donc en $x=\\dfrac{\\pi}{4}$ sur $\\left[0\\,;\\pi\\right]$.",
+					"$f'(x)$ est positif avant $\\dfrac{\\pi}{4}$, négatif après.",
+					"$f\\left(\\dfrac{\\pi}{4}\\right)=2\\times{{k}}\\times\\dfrac{\\sqrt{2}}{2}={{k}}\\sqrt{2}$."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$ sur l'intervalle, valeurs aux bornes comprises, puis compare."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{k}}\\sin x\\left(1+\\cos x\\right)$.\n\nSon maximum est atteint pour $x=?$.\n\nCe maximum vaut $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Maximum de sin",
+							"message": "En $\\dfrac{\\pi}{2}$, seul $\\sin x$ est maximal : étudie $f'(x)$."
+						},
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "$\\cos x=\\dfrac{1}{2}$ donne $x=\\dfrac{\\pi}{3}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k==2|\\frac{3\\sqrt{3}}{2}}}{{if:k==3|\\frac{9\\sqrt{3}}{4}}}{{if:k==4|3\\sqrt{3}}}{{if:k==5|\\frac{15\\sqrt{3}}{4}}}{{if:k==6|\\frac{9\\sqrt{3}}{2}}}{{if:k==7|\\frac{21\\sqrt{3}}{4}}}{{if:k==8|6\\sqrt{3}}}{{if:k==9|\\frac{27\\sqrt{3}}{4}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Valeur en π/2",
+							"message": "C'est $f\\left(\\dfrac{\\pi}{2}\\right)$, qui est plus petit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\left(2\\cos^2 x+\\cos x-1\\right)$",
+					"$f'(x)={{k}}\\left(2\\cos x-1\\right)\\left(\\cos x+1\\right)$.",
+					"Sur $\\left[0\\,;\\pi\\right]$, $f'(x)$ est positif avant $\\dfrac{\\pi}{3}$, négatif après.",
+					"$f\\left(\\dfrac{\\pi}{3}\\right)={{k}}\\times\\dfrac{\\sqrt{3}}{2}\\times\\dfrac{3}{2}={{if:k==2|\\frac{3\\sqrt{3}}{2}}}{{if:k==3|\\frac{9\\sqrt{3}}{4}}}{{if:k==4|3\\sqrt{3}}}{{if:k==5|\\frac{15\\sqrt{3}}{4}}}{{if:k==6|\\frac{9\\sqrt{3}}{2}}}{{if:k==7|\\frac{21\\sqrt{3}}{4}}}{{if:k==8|6\\sqrt{3}}}{{if:k==9|\\frac{27\\sqrt{3}}{4}}}$."
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$ sur l'intervalle, valeurs aux bornes comprises, puis compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{6}", "\\frac{\\pi}{3}+1+2\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "\\frac{\\pi}{3}+1+2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin x=\\dfrac{1}{2}$ donne $x=\\dfrac{\\pi}{6}$."
+			}
+		},
+		{
+			"description": "Borne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["0", "\\frac{\\pi}{3}+1+2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction augmente encore après $0$ : étudie le signe de $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Valeur de x (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{6}", "\\frac{\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : on demande ici la valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{6}", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$, qui est plus petit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{3}", "\\pi+2-3\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0", "\\pi+2-3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction commence par diminuer : étudie le signe de $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{6}", "\\pi+2-3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos x=\\dfrac{1}{2}$ donne $x=\\dfrac{\\pi}{3}$."
+			}
+		},
+		{
+			"description": "Valeur de x (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{3}", "\\frac{\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : on demande ici la valeur de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{3}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$, qui est plus grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "3\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum de cos (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0", "3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, seul $\\cos x$ est maximal : étudie $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Maximum de sin (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{\\pi}{2}", "3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\dfrac{\\pi}{2}$, seul $\\sin x$ est maximal : étudie $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$, qui est plus petit."
+			}
+		},
+		{
+			"description": "Maximums ajoutés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin x$ et $\\cos x$ ne valent pas $1$ en même temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum de sin (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{\\pi}{2}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\dfrac{\\pi}{2}$, seul $\\sin x$ est maximal : étudie $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{\\pi}{6}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos x=\\dfrac{1}{2}$ donne $x=\\dfrac{\\pi}{3}$."
+			}
+		},
+		{
+			"description": "Valeur en π/2 (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left(\\dfrac{\\pi}{2}\\right)$, qui est plus petit."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

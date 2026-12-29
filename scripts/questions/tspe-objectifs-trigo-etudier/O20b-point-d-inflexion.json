@@ -1,0 +1,338 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > point d'inflexion",
+		"point": "TSPE-600"
+	},
+	"title": "Étudier la convexité d'une fonction avec cos ou sin : cas 2",
+	"description": "Point d'inflexion.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{k}}\\cos x{{a;+}}x{{b;+}}$.\n\nSur cet intervalle, la courbe de $f$ a un seul point d'inflexion : son abscisse est $?$ et son ordonnée est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{2}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro du sinus",
+							"message": "$f''(x)={{eval:-k}}\\cos x$ s'annule en $\\dfrac{\\pi}{2}$, pas en $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a==2|\\pi}}{{if:a==3|\\frac{3\\pi}{2}}}{{if:a==4|2\\pi}}{{if:a==5|\\frac{5\\pi}{2}}}{{if:a==6|3\\pi}}{{if:a==7|\\frac{7\\pi}{2}}}{{if:a==8|4\\pi}}{{if:a==9|\\frac{9\\pi}{2}}}{{if:a==-9|-\\frac{9\\pi}{2}}}{{if:a==-8|-4\\pi}}{{if:a==-7|-\\frac{7\\pi}{2}}}{{if:a==-6|-3\\pi}}{{if:a==-5|-\\frac{5\\pi}{2}}}{{if:a==-4|-2\\pi}}{{if:a==-3|-\\frac{3\\pi}{2}}}{{if:a==-2|-\\pi}}{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Terme oublié",
+							"message": "N'oublie pas ${{a}}x$ dans $f(x)$."
+						},
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Abscisse",
+							"message": "C'est l'abscisse : pour l'ordonnée, calcule $f(x)$ en ce point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:-k}}\\sin x{{a;+}}$ et $f''(x)={{eval:-k}}\\cos x$, qui s'annule en changeant de signe en $\\dfrac{\\pi}{2}$.",
+					"$f\\left(\\dfrac{\\pi}{2}\\right)={{k}}\\times0{{if:a==2|+\\pi}}{{if:a==3|+\\frac{3\\pi}{2}}}{{if:a==4|+2\\pi}}{{if:a==5|+\\frac{5\\pi}{2}}}{{if:a==6|+3\\pi}}{{if:a==7|+\\frac{7\\pi}{2}}}{{if:a==8|+4\\pi}}{{if:a==9|+\\frac{9\\pi}{2}}}{{if:a==-9|-\\frac{9\\pi}{2}}}{{if:a==-8|-4\\pi}}{{if:a==-7|-\\frac{7\\pi}{2}}}{{if:a==-6|-3\\pi}}{{if:a==-5|-\\frac{5\\pi}{2}}}{{if:a==-4|-2\\pi}}{{if:a==-3|-\\frac{3\\pi}{2}}}{{if:a==-2|-\\pi}}{{b;+}}={{if:a==2|\\pi}}{{if:a==3|\\frac{3\\pi}{2}}}{{if:a==4|2\\pi}}{{if:a==5|\\frac{5\\pi}{2}}}{{if:a==6|3\\pi}}{{if:a==7|\\frac{7\\pi}{2}}}{{if:a==8|4\\pi}}{{if:a==9|\\frac{9\\pi}{2}}}{{if:a==-9|-\\frac{9\\pi}{2}}}{{if:a==-8|-4\\pi}}{{if:a==-7|-\\frac{7\\pi}{2}}}{{if:a==-6|-3\\pi}}{{if:a==-5|-\\frac{5\\pi}{2}}}{{if:a==-4|-2\\pi}}{{if:a==-3|-\\frac{3\\pi}{2}}}{{if:a==-2|-\\pi}}{{b;+}}$."
+				]
+			},
+			"hint": "Calcule $f''(x)$, puis cherche où il s'annule en changeant de signe. L'ordonnée est la valeur de $f$ en ce point."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[\\dfrac{\\pi}{2}\\,;\\dfrac{3\\pi}{2}\\right]$ par $f(x)={{k}}\\sin x{{a;+}}x{{b;+}}$.\n\nSur cet intervalle, la courbe de $f$ a un seul point d'inflexion : son abscisse est $?$ et son ordonnée est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\pi",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Zéro du cosinus",
+							"message": "$f''(x)={{eval:-k}}\\sin x$ s'annule en $\\pi$, pas en $\\dfrac{\\pi}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}\\pi{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Terme oublié",
+							"message": "N'oublie pas ${{a}}x$ dans $f(x)$."
+						},
+						{
+							"answer": "{{a}}\\pi{{eval:b-k;+}}",
+							"label": "sin π",
+							"message": "$\\sin\\pi=0$, et non $-1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\cos x{{a;+}}$ et $f''(x)={{eval:-k}}\\sin x$, qui s'annule en changeant de signe en $\\pi$.",
+					"$f(\\pi)={{k}}\\times0{{a;+}}\\pi{{b;+}}={{a}}\\pi{{b;+}}$."
+				]
+			},
+			"hint": "Calcule $f''(x)$, puis cherche où il s'annule en changeant de signe. L'ordonnée est la valeur de $f$ en ce point."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\dfrac{\\pi}{2}\\right]$ par $f(x)={{k}}\\cos\\left(2x\\right){{b;+}}$.\n\nSur cet intervalle, la courbe de $f$ a un seul point d'inflexion : son abscisse est $?$ et son ordonnée est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{4}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "2x oublié",
+							"message": "C'est la valeur de $2x$ : divise-la par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+k}}",
+							"label": "cos π/2",
+							"message": "$\\cos\\left(2\\times\\dfrac{\\pi}{4}\\right)=\\cos\\dfrac{\\pi}{2}=0$."
+						},
+						{
+							"answer": "\\frac{\\pi}{4}",
+							"label": "Abscisse",
+							"message": "C'est l'abscisse : pour l'ordonnée, calcule $f(x)$ en ce point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:-2*k}}\\sin\\left(2x\\right)$ et $f''(x)={{eval:-4*k}}\\cos\\left(2x\\right)$, qui s'annule en changeant de signe en $\\dfrac{\\pi}{4}$.",
+					"$f\\left(\\dfrac{\\pi}{4}\\right)={{k}}\\times0{{b;+}}={{b}}$."
+				]
+			},
+			"hint": "Calcule $f''(x)$, puis cherche où il s'annule en changeant de signe. L'ordonnée est la valeur de $f$ en ce point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}", "\\pi+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro du sinus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["0", "\\pi+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''(x)=-3\\cos x$ s'annule en $\\dfrac{\\pi}{2}$, pas en $0$."
+			}
+		},
+		{
+			"description": "Terme oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $2 x$ dans $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Abscisse (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}", "\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse : pour l'ordonnée, calcule $f\\left( x \\right)$ en ce point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi", "2\\pi+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro du cosinus (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}", "2\\pi+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''(x)=-3\\sin x$ s'annule en $\\pi$, pas en $\\dfrac{\\pi}{2}$."
+			}
+		},
+		{
+			"description": "Terme oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $2 x$ dans $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "sin π (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi", "2\\pi-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin\\pi=0$, et non $-1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{4}", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2x oublié (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{2}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $2 x$ : divise-la par $2$."
+			}
+		},
+		{
+			"description": "cos π/2 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{4}", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\left(2\\times\\dfrac{\\pi}{4}\\right)=\\cos\\dfrac{\\pi}{2}=0$."
+			}
+		},
+		{
+			"description": "Abscisse (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{\\pi}{4}", "\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse : pour l'ordonnée, calcule $f\\left( x \\right)$ en ce point."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

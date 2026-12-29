@@ -1,0 +1,336 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Dériver une fonction qui contient cos x ou sin x : cas 1",
+	"description": "Somme.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\sin x{{b;+}}\\cos x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\cos x{{eval:-b;+}}\\sin x",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\cos x{{b;+}}\\sin x",
+							"label": "Dérivée de cos",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:-a}}\\cos x{{b;+}}\\sin x",
+							"label": "Signes échangés",
+							"message": "C'est la dérivée de $\\cos x$ qui prend un signe moins, pas celle de $\\sin x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$.",
+					"$f'(x)={{a}}\\cos x{{eval:-b;+}}\\sin x$."
+				]
+			},
+			"hint": "Dérive terme à terme. La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^2{{b;+}}\\cos x{{c;+}}$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}x{{eval:-b;+}}\\sin x",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x{{b;+}}\\sin x",
+							"label": "Dérivée de cos",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:2*a}}x{{eval:-b;+}}\\sin x{{c;+}}",
+							"label": "Constante gardée",
+							"message": "La dérivée d'une constante est $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de ${{a}}x^2$ est ${{eval:2*a}}x$, celle de $\\cos x$ est $-\\sin x$, celle de ${{c}}$ est $0$.",
+					"$f'(x)={{eval:2*a}}x{{eval:-b;+}}\\sin x$."
+				]
+			},
+			"hint": "Dérive terme à terme. La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x{{b;+}}\\sin x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}{{b;+}}\\cos x",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}{{eval:-b;+}}\\cos x",
+							"label": "Dérivée de sin",
+							"message": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+						},
+						{
+							"answer": "{{a}}x{{b;+}}\\cos x",
+							"label": "Terme non dérivé",
+							"message": "La dérivée de ${{a}}x$ est ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de ${{a}}x$ est ${{a}}$, celle de $\\sin x$ est $\\cos x$.",
+					"$f'(x)={{a}}{{b;+}}\\cos x$."
+				]
+			},
+			"hint": "Dérive terme à terme. La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{m}}\\mathrm{e}^{x}{{b;+}}\\cos x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}\\mathrm{e}^{x}{{eval:-b;+}}\\sin x",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}\\mathrm{e}^{x}{{b;+}}\\sin x",
+							"label": "Dérivée de cos",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						},
+						{
+							"answer": "{{m}}x\\mathrm{e}^{x}{{eval:-b;+}}\\sin x",
+							"label": "Dérivée de l'exponentielle",
+							"message": "La dérivée de $\\mathrm{e}^{x}$ est $\\mathrm{e}^{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $\\mathrm{e}^{x}$ est $\\mathrm{e}^{x}$, celle de $\\cos x$ est $-\\sin x$.",
+					"$f'(x)={{m}}\\mathrm{e}^{x}{{eval:-b;+}}\\sin x$."
+				]
+			},
+			"hint": "Dérive terme à terme. La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3\\cos x-2\\sin x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de cos",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3\\cos x+2\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-3\\cos x+2\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dérivée de $\\cos x$ qui prend un signe moins, pas celle de $\\sin x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["4x-3\\sin x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de cos",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["4x+3\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "Constante gardée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["4x-3\\sin x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'une constante est $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-3"
+			},
+			"answers": ["4-3\\cos x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de sin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-3"
+			},
+			"answers": ["4+3\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+			}
+		},
+		{
+			"description": "Terme non dérivé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-3"
+			},
+			"answers": ["4x-3\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $4 x$ est $4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2",
+				"b": "5"
+			},
+			"answers": ["2\\mathrm{e}^{x}-5\\sin x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de cos",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2",
+				"b": "5"
+			},
+			"answers": ["2\\mathrm{e}^{x}+5\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "Dérivée de l'exponentielle",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2",
+				"b": "5"
+			},
+			"answers": ["2x\\mathrm{e}^{x}-5\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{x}$ est $\\mathrm{e}^{x}$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
