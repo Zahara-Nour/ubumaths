@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 2 ; liste de 21 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : proposer les paquets du groupe « Suites arithmétiques ».
-- **En attente de David** : rien.
+- **Prochaine action** : après validation du groupe « Suites arithmétiques », les paquets de « Fonctions affines ».
+- **En attente de David** : valider les paquets du groupe « Suites arithmétiques ».
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
@@ -69,3 +69,34 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 
 Les 15 points sont couverts. L'objectif 21 ne vient d'aucun point : il vient de la situation « offre et demande, point
 d'équilibre » du BO. La situation « barème de l'impôt » (fonction affine par morceaux) n'a ni objectif ni modèle.
+
+## Étape 2 : les deux paquets
+
+**Suites arithmétiques : proposé le 2026-12-29, à valider.** 7 modèles à créer.
+
+1. Reconnaître
+   - M'entraîner : `61e2ac1f`, `f63408c5`, `d2943133`, `55bb8507`, `86db3cc4`, `2e6b5733`.
+   - Me tester : `0ed78a9f` (listes de premiers termes) ; à créer, « coche les suites arithmétiques » : parmi des
+     formules explicites ; parmi des relations de récurrence. Ceux de 1re spé (`4804425a`, `262525dd`) sont trop durs.
+2. Raison
+   - M'entraîner : `1315d326`, `c23840b6`.
+   - Me tester : `c23840b6` (deux termes éloignés), `3a0720ae` (formule explicite).
+3. Terme général
+   - M'entraîner : `65e96f31`, `373fc5b4`, `0af4bf32`.
+   - Me tester : `ad77ee99` (récurrence), `c5b892da` (un terme et la raison), `eab3089a` (deux termes).
+4. N'importe quel terme
+   - M'entraîner : `7247dbb0`, `337d31c3`, `8ed02829`, `a8b51d16`, `c494b6f9`, et les deux modèles neufs.
+   - Me tester : `5844f452` (rang plus petit), `1da60cc6` (deux termes, sans la raison) ; à créer : par la formule
+     explicite ; par la relation de récurrence, rang éloigné.
+5. Sens de variation
+   - M'entraîner : `5cb7f6ce`.
+   - Me tester : `306b2644` (premier terme et raison de signes contraires), `e953e528` (formule explicite).
+6. Placer les premiers termes
+   - M'entraîner : `96668141`.
+   - Me tester, à créer : par la formule explicite ; par la relation de récurrence.
+7. Du nuage à la suite
+   - M'entraîner : `817d257f`, `8d4e5302`.
+   - Me tester : `8d4e5302` (lire u₀ et r) ; à créer : écrire u(n) en fonction de n, nuage qui commence au rang 1.
+
+Niveaux : `61e2ac1f`, `f63408c5`, `d2943133`, `86db3cc4`, `2e6b5733` (déjà dans les séries du chapitre), `55bb8507`,
+`0ed78a9f`, `3a0720ae`, `ad77ee99`, `c5b892da`, `eab3089a`, `5844f452`, `1da60cc6`, `306b2644`, `e953e528` n'ont pas `1_GEN`.
