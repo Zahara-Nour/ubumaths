@@ -9,8 +9,8 @@ status: étape 2, les paquets, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 26 objectifs en 5 groupes validée par David le 2026-12-29.
-- **Prochaine action** : après validation du groupe 4, proposer le groupe 5 (paquets déjà en brouillon plus bas).
-- **En attente de David** : la validation des paquets du groupe 4, « Modéliser par une fonction ».
+- **Prochaine action** : après validation du groupe 5, étape 3 : écrire les 56 modèles, un dossier par groupe.
+- **En attente de David** : la validation des paquets du groupe 5, « Fonctions en Python ».
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
@@ -168,7 +168,7 @@ Pas pris : `7c07749c` (3e), oui / non sans calcul demandé ; `2f7df238` et `0f52
     - Me tester, à créer, mêmes choix partout : O17a, on n'a que la courbe ; O17b, on veut la valeur exacte et
       l'équation se résout ; O17c, on veut une valeur approchée et on ne sait pas résoudre.
 
-**Modéliser par une fonction : proposé le 2026-12-29, à valider.** 11 modèles à créer.
+**Modéliser par une fonction : validé par David le 2026-12-29.** 11 modèles à créer.
 
 18. Exprimer une grandeur en fonction d'une autre
     - M'entraîner : `2c7c2bc1`, `cb545bd7` (4e), O18a à O18c.
@@ -188,9 +188,19 @@ Pas pris : `7c07749c` (3e), oui / non sans calcul demandé ; `2f7df238` et `0f52
     - Me tester, à créer, une seule question, sans étapes : O22a, par le calcul (fonction affine) ; O22b, sur une
       courbe donnée (aire).
 
-### Brouillon du groupe 5 (pas encore proposé à David)
+**Fonctions en Python : proposé le 2026-12-29, à valider.** 8 modèles à créer. Pour écrire, l'élève tape du vrai code
+(`python-a-ecrire`), jugé sur des essais.
 
-23. Appel Python : `8d46dd50`, `da04078f` ; O23a, plusieurs arguments ; O23b, appels combinés, f(f(2)).
-24. Écrire : `c84a1b13` dans les deux, `6afa0305` ; O24a, avec `if` / `else`.
-25. Comprendre : `e4784c78` ; O25a, condition ; O25b, `for` ; O25c, `while`.
-26. Compléter ou modifier : `333c2268`, `5a0a2ea8` ; O26a, compléter ; O26b, corriger une fonction fausse.
+23. Prévoir ce que renvoie l'appel d'une fonction
+    - M'entraîner : `da04078f`, `8d46dd50`, O23a, O23b.
+    - Me tester, à créer : O23a, plusieurs arguments, dont l'ordre compte ; O23b, appels combinés, comme f(f(2)).
+24. Écrire une fonction simple
+    - M'entraîner : `c84a1b13`, `6afa0305`, O24a.
+    - Me tester : `c84a1b13` (une formule) ; à créer, O24a : avec `if` et `else`.
+25. Comprendre une fonction avec une boucle ou une condition
+    - M'entraîner : `e4784c78`, O25a à O25c.
+    - Me tester, à créer, même question « Que renvoie l'appel… ? » : O25a, une condition ; O25b, une boucle `for` ;
+      O25c, une boucle `while`.
+26. Compléter ou modifier une fonction
+    - M'entraîner : `333c2268`, `5a0a2ea8`, O26a, O26b.
+    - Me tester, à créer : O26a, compléter une boucle ; O26b, corriger une fonction qui ne renvoie pas le bon résultat.
