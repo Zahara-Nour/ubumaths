@@ -1,26 +1,23 @@
 ---
 title: Objectifs de « Calculer angles et longueurs dans tout triangle : le produit scalaire » (1re spé)
 date: 2026-12-29
-status: en cours
+status: fini, 27 objectifs en base, 8 séries retirées (2026-12-29)
 ---
 
 # Objectifs du chapitre « Calculer angles et longueurs dans tout triangle : le produit scalaire » (1re spé)
 
 ## Reprendre ici
 
-- **État** : 61 modèles neufs publiés en prod ; fichier des 27 objectifs dans la PR #4833. Retrait des 8 séries
-  « Applications » accepté par David (2026-12-29) : aucune ne sert ailleurs ; `seriesRemplacees` rempli, séries ôtées du
-  fichier des séries (19 restent).
-- **Prochaine action** : David lance `creer-objectifs-chapitre.ts --publier` (après #4833), vérifier en base ; puis
-  `retirer-series-remplacees.ts --publier` (après la PR du retrait) ; puis étape 6 du skill (finir).
-- **En attente de David** : les deux commandes ci-dessus, dans cet ordre.
+- **État** : fini le 2026-12-29. 27 objectifs et 93 modèles en prod (61 neufs, #4829, #4830, #4833) ; les 8 séries
+  « Applications » retirées du chapitre (#4834), 19 restent.
+- **Prochaine action** : aucune.
+- **Pas vu à l'écran** : l'aperçu du chapitre en prod (connexion nécessaire), la fin des corrections longues, les coups
+  de pouce, une partie des photos.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire-retrait`, branche
-  `feat/objectifs-1spe-produit-scalaire-retrait`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
-[produit scalaire de Tle spé](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
+[produit scalaire de Tle spé](objectifs-tspe-produit-scalaire-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
