@@ -8,12 +8,12 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 ## Reprendre ici
 
-- **État** : 25 objectifs, 60 modèles neufs relus et publiés (2026-12-29). Fichier
-  `scripts/objectifs/chapitres/T_SPE-trigo.json` mergé (#4811), simulation verte (25 objectifs, 84 modèles).
-- **Prochaine action** : après l'écriture par David, vérifier en base (nombre, groupes, ordre, section, 0 non publié) et
-  relancer la simulation (« conformes ») ; puis étape 5, les séries en double.
-- **En attente de David** : écriture des objectifs (`creer-objectifs-chapitre.ts --publier`, depuis le dépôt principal).
-  Ensuite, une question à la fois : séries à retirer (voir étape 5) ; coup de pouce ou non aux modèles publiés sans.
+- **État** : les 25 objectifs sont écrits en prod (2026-12-29), vérifiés en base : 4 groupes, section « Les exercices », 0
+  modèle non publié, simulation « conformes ».
+- **Prochaine action** : à l'accord de David, mettre les séries dans `seriesRemplacees` et les ôter de
+  `scripts/series/chapitres/T_SPE-trigo.json`, simuler, PR ; puis étape 6.
+- **En attente de David** : accord pour retirer les six séries de l'étape 5. Ensuite : ajouter ou non un coup de pouce aux
+  modèles publiés qui n'en ont pas.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : aucun (retiré après #4811) ; en ouvrir un pour l'étape 5.
@@ -217,3 +217,6 @@ Modèles de chaque série déjà dans au moins un objectif :
 - Équations · Applications (`f3577bb5`) : 6 sur 6.
 - Inéquations · Applications (`76d80a0b`) : 4 sur 4.
 - Étudier une fonction trigonométrique · Problèmes (`6b0d0d16`) : 3 sur 3.
+
+Relevé du 2026-12-29 : rattachées à ce seul chapitre ; aucune évaluation, aucun devoir, aucun jeu. Tous leurs modèles sont
+aussi dans un Bilan, y compris les deux qui ne sont dans aucun objectif. Resteraient 13 séries.
