@@ -1,0 +1,379 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-310"
+	},
+	"title": "Calculer un produit scalaire sur un quadrillage : cas 1",
+	"description": "Un des vecteurs suit les lignes du quadrillage.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et AC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(3, 4, etiquette=\"haut\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "15",
+					"expectedErrors": [
+						{
+							"answer": "-15",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "25",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est horizontal : on projette $\\overrightarrow{AC}$ sur cette direction.",
+					"$\\overrightarrow{AB}$ mesure $5$ et le projeté de $\\overrightarrow{AC}$ mesure $3$ ; ils sont de même sens.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=5\\times3=\\textcolor{{{color:primary.0}}}{ 15 }$."
+				]
+			},
+			"hint": "Un des vecteurs suit les lignes du quadrillage : projette l'autre sur cette direction, en comptant les carreaux."
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -4 ; 5 ; -1 ; 3\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et AC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(4, 0, etiquette=\"droite\")\nC = point(-3, 2, etiquette=\"gauche\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-12",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "4\\sqrt{13}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est horizontal : on projette $\\overrightarrow{AC}$ sur cette direction.",
+					"$\\overrightarrow{AB}$ mesure $4$ et le projeté de $\\overrightarrow{AC}$ mesure $3$ ; ils sont de sens contraires.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-4\\times3=\\textcolor{{{color:primary.0}}}{ -12 }$."
+				]
+			},
+			"hint": "Un des vecteurs suit les lignes du quadrillage : projette l'autre sur cette direction, en comptant les carreaux."
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et AC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(0, 4, etiquette=\"haut-gauche\")\nC = point(5, 3, etiquette=\"droite\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "12",
+					"expectedErrors": [
+						{
+							"answer": "-12",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "4\\sqrt{34}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est vertical : on projette $\\overrightarrow{AC}$ sur cette direction.",
+					"$\\overrightarrow{AB}$ mesure $4$ et le projeté de $\\overrightarrow{AC}$ mesure $3$ ; ils sont de même sens.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4\\times3=\\textcolor{{{color:primary.0}}}{ 12 }$."
+				]
+			},
+			"hint": "Un des vecteurs suit les lignes du quadrillage : projette l'autre sur cette direction, en comptant les carreaux."
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 5\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et CD.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(1, 2, etiquette=\"gauche\")\nD = point(4, 4, etiquette=\"haut-droite\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "18",
+					"expectedErrors": [
+						{
+							"answer": "-18",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "6\\sqrt{13}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est horizontal : on projette $\\overrightarrow{CD}$ sur cette direction.",
+					"$\\overrightarrow{AB}$ mesure $6$ et le projeté de $\\overrightarrow{CD}$ mesure $3$ ; ils sont de même sens.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=6\\times3=\\textcolor{{{color:primary.0}}}{ 18 }$."
+				]
+			},
+			"hint": "Un des vecteurs suit les lignes du quadrillage : projette l'autre sur cette direction, en comptant les carreaux."
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 6\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et CD.\n---\nA = point(0, 5, etiquette=\"haut-gauche\")\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(2, 1, etiquette=\"bas-gauche\")\nD = point(6, 4, etiquette=\"haut-droite\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-15",
+					"expectedErrors": [
+						{
+							"answer": "15",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "25",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est vertical : on projette $\\overrightarrow{CD}$ sur cette direction.",
+					"$\\overrightarrow{AB}$ mesure $5$ et le projeté de $\\overrightarrow{CD}$ mesure $3$ ; ils sont de sens contraires.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=-5\\times3=\\textcolor{{{color:primary.0}}}{ -15 }$."
+				]
+			},
+			"hint": "Un des vecteurs suit les lignes du quadrillage : projette l'autre sur cette direction, en comptant les carreaux."
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et CD.\n---\nA = point(5, 0, etiquette=\"bas-droite\")\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(3, 1, etiquette=\"bas-droite\")\nD = point(1, 4, etiquette=\"haut-gauche\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "-10",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "5\\sqrt{13}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est horizontal : on projette $\\overrightarrow{CD}$ sur cette direction.",
+					"$\\overrightarrow{AB}$ mesure $5$ et le projeté de $\\overrightarrow{CD}$ mesure $2$ ; ils sont de même sens.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=5\\times2=\\textcolor{{{color:primary.0}}}{ 10 }$."
+				]
+			},
+			"hint": "Un des vecteurs suit les lignes du quadrillage : projette l'autre sur cette direction, en comptant les carreaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4\\sqrt{34}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		}
+	]
+}

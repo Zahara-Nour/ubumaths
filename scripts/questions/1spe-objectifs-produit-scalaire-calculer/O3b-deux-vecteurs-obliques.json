@@ -1,0 +1,454 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-321"
+	},
+	"title": "Calculer un produit scalaire sur un quadrillage : cas 2",
+	"description": "Les deux vecteurs sont obliques.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 5 ; -1 ; 4\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et AC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(4, 1, etiquette=\"droite\")\nC = point(2, 3, etiquette=\"haut\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "11",
+					"expectedErrors": [
+						{
+							"answer": "-11",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "\\sqrt{221}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						},
+						{
+							"answer": "5",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ : 4 carreaux vers la droite et 1 carreau vers le haut. $\\overrightarrow{AC}$ : 2 carreaux vers la droite et 3 carreaux vers le haut.",
+					"On multiplie les déplacements horizontaux entre eux, les déplacements verticaux entre eux, puis on ajoute.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4\\times2+1\\times3=\\textcolor{{{color:primary.0}}}{ 11 }$."
+				]
+			},
+			"hint": "Décompose chaque vecteur en un déplacement horizontal et un déplacement vertical. Que vaut le produit scalaire d'un horizontal et d'un vertical ?"
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -5 ; 4 ; -1 ; 3\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et AC.\n---\nA = point(0, 0, etiquette=\"bas-droite\")\nB = point(3, 2, etiquette=\"droite\")\nC = point(-4, 1, etiquette=\"gauche\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-10",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "\\sqrt{221}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						},
+						{
+							"answer": "-14",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ : 3 carreaux vers la droite et 2 carreaux vers le haut. $\\overrightarrow{AC}$ : 4 carreaux vers la gauche et 1 carreau vers le haut.",
+					"On multiplie les déplacements horizontaux entre eux, les déplacements verticaux entre eux, puis on ajoute.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3\\times(-4)+2\\times1=\\textcolor{{{color:primary.0}}}{ -10 }$."
+				]
+			},
+			"hint": "Décompose chaque vecteur en un déplacement horizontal et un déplacement vertical. Que vaut le produit scalaire d'un horizontal et d'un vertical ?"
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 5 ; -2 ; 5\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et AC.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(2, 4, etiquette=\"haut\")\nC = point(4, -1, etiquette=\"bas-droite\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "2\\sqrt{85}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						},
+						{
+							"answer": "12",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ : 2 carreaux vers la droite et 4 carreaux vers le haut. $\\overrightarrow{AC}$ : 4 carreaux vers la droite et 1 carreau vers le bas.",
+					"On multiplie les déplacements horizontaux entre eux, les déplacements verticaux entre eux, puis on ajoute.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2\\times4+4\\times(-1)=\\textcolor{{{color:primary.0}}}{ 4 }$."
+				]
+			},
+			"hint": "Décompose chaque vecteur en un déplacement horizontal et un déplacement vertical. Que vaut le produit scalaire d'un horizontal et d'un vertical ?"
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 6\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et CD.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(3, 1, etiquette=\"bas\")\nC = point(1, 5, etiquette=\"haut-gauche\")\nD = point(5, 2, etiquette=\"droite\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "-9",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "5\\sqrt{10}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						},
+						{
+							"answer": "15",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ : 3 carreaux vers la droite et 1 carreau vers le haut. $\\overrightarrow{CD}$ : 4 carreaux vers la droite et 3 carreaux vers le bas.",
+					"On multiplie les déplacements horizontaux entre eux, les déplacements verticaux entre eux, puis on ajoute.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=3\\times4+1\\times(-3)=\\textcolor{{{color:primary.0}}}{ 9 }$."
+				]
+			},
+			"hint": "Décompose chaque vecteur en un déplacement horizontal et un déplacement vertical. Que vaut le produit scalaire d'un horizontal et d'un vertical ?"
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 4\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et CD.\n---\nA = point(0, 3, etiquette=\"haut-gauche\")\nB = point(2, 0, etiquette=\"bas-gauche\")\nC = point(3, 1, etiquette=\"bas\")\nD = point(6, 3, etiquette=\"haut-droite\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "13",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						},
+						{
+							"answer": "12",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ : 2 carreaux vers la droite et 3 carreaux vers le bas. $\\overrightarrow{CD}$ : 3 carreaux vers la droite et 2 carreaux vers le haut.",
+					"On multiplie les déplacements horizontaux entre eux, les déplacements verticaux entre eux, puis on ajoute.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=2\\times3+(-3)\\times2=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Décompose chaque vecteur en un déplacement horizontal et un déplacement vertical. Que vaut le produit scalaire d'un horizontal et d'un vertical ?"
+		},
+		{
+			"statement": "L'unité est le côté d'un carreau.\n\n```figure\nfenetre: -1 ; 6 ; -1 ; 5\ntaille: moyenne\ngrille: oui\ndescription: Quadrillage ; vecteurs AB et CD.\n---\nA = point(5, 4, etiquette=\"haut-droite\")\nB = point(3, 1, etiquette=\"bas-droite\")\nC = point(0, 0, etiquette=\"bas-gauche\")\nD = point(1, 3, etiquette=\"haut-gauche\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-11",
+					"expectedErrors": [
+						{
+							"answer": "11",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs le long d'une même direction."
+						},
+						{
+							"answer": "\\sqrt{130}",
+							"label": "Produit des longueurs",
+							"message": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+						},
+						{
+							"answer": "7",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ : 2 carreaux vers la gauche et 3 carreaux vers le bas. $\\overrightarrow{CD}$ : 1 carreau vers la droite et 3 carreaux vers le haut.",
+					"On multiplie les déplacements horizontaux entre eux, les déplacements verticaux entre eux, puis on ajoute.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=-2\\times1+(-3)\\times3=\\textcolor{{{color:primary.0}}}{ -11 }$."
+				]
+			},
+			"hint": "Décompose chaque vecteur en un déplacement horizontal et un déplacement vertical. Que vaut le produit scalaire d'un horizontal et d'un vertical ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{221}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{221}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{85}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["5\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs le long d'une même direction."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\sqrt{130}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les longueurs des deux vecteurs : ils n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent : horizontal avec horizontal, vertical avec vertical."
+			}
+		}
+	]
+}

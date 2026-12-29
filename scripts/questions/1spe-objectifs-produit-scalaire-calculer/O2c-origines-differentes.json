@@ -1,0 +1,589 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-412"
+	},
+	"title": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 3",
+	"description": "Vecteurs qui ne partent pas du même point : l'angle n'est pas celui du triangle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $BC={{b}}$ et $\\widehat{ABC}=60^\\circ$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/2}}",
+							"label": "Angle du triangle pris tel quel",
+							"message": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+						},
+						{
+							"answer": "{{eval:-a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Il manque la valeur du cosinus de l'angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-\\overrightarrow{BA}\\cdot\\overrightarrow{BC}$ : les deux vecteurs partent maintenant de $B$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-{{a}}\\times{{b}}\\times\\dfrac{1}{2}=\\textcolor{{{color:primary.0}}}{ {{eval:-a*b/2}} }$."
+				]
+			},
+			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $AC={{b}}$ et $\\widehat{BAC}=45^\\circ$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CA}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b/2}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/2}}\\sqrt{2}",
+							"label": "Angle du triangle pris tel quel",
+							"message": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+						},
+						{
+							"answer": "{{eval:-a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Il manque la valeur du cosinus de l'angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CA}=-\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ : les deux vecteurs partent maintenant de $A$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CA}=-{{a}}\\times{{b}}\\times\\dfrac{\\sqrt{2}}{2}=\\textcolor{{{color:primary.0}}}{ {{eval:-a*b/2}}\\sqrt{2} }$."
+				]
+			},
+			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $BC={{a}}$, $AC={{b}}$ et $\\widehat{BCA}=120^\\circ$.\n\n$\\overrightarrow{BC}\\cdot\\overrightarrow{CA}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b/2}}",
+							"label": "Angle du triangle pris tel quel",
+							"message": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Il manque la valeur du cosinus de l'angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BC}\\cdot\\overrightarrow{CA}=-\\overrightarrow{CB}\\cdot\\overrightarrow{CA}$ : les deux vecteurs partent maintenant de $C$.",
+					"$\\overrightarrow{BC}\\cdot\\overrightarrow{CA}=-{{a}}\\times{{b}}\\times\\left(-\\dfrac{1}{2}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:a*b/2}} }$."
+				]
+			},
+			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $AC={{b}}$ et $\\widehat{BAC}=135^\\circ$.\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{CA}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b/2}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/2}}\\sqrt{2}",
+							"label": "Signe",
+							"message": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+						},
+						{
+							"answer": "{{eval:-a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Il manque la valeur du cosinus de l'angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{CA}=\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ : les deux vecteurs partent maintenant de $A$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{CA}={{a}}\\times{{b}}\\times\\left(-\\dfrac{\\sqrt{2}}{2}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:-a*b/2}}\\sqrt{2} }$."
+				]
+			},
+			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $BC={{a}}$, $AB={{b}}$ et $\\widehat{CBA}=30^\\circ$.\n\n$\\overrightarrow{CB}\\cdot\\overrightarrow{AB}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/2}}\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b/2}}\\sqrt{3}",
+							"label": "Signe",
+							"message": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Il manque la valeur du cosinus de l'angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CB}\\cdot\\overrightarrow{AB}=\\overrightarrow{BC}\\cdot\\overrightarrow{BA}$ : les deux vecteurs partent maintenant de $B$.",
+					"$\\overrightarrow{CB}\\cdot\\overrightarrow{AB}={{a}}\\times{{b}}\\times\\dfrac{\\sqrt{3}}{2}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b/2}}\\sqrt{3} }$."
+				]
+			},
+			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle du triangle pris tel quel",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle du triangle pris tel quel",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle du triangle pris tel quel",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle du triangle pris tel quel",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle du triangle pris tel quel",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle du triangle pris tel quel",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais partir les deux vecteurs du même point avant de lire l'angle."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur du cosinus de l'angle."
+			}
+		}
+	]
+}

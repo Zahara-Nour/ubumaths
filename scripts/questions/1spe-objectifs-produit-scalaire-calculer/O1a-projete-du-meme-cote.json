@@ -1,0 +1,516 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-310"
+	},
+	"title": "Calculer un produit scalaire avec un projeté orthogonal : cas 1",
+	"description": "Le projeté est du même côté : résultat positif.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, $H$ est le pied de la hauteur issue de $C$. On donne $AB={{c}}$, $AH={{p}}$ et $CH={{h}}$.\n\n```figure\nfenetre: -1.3 ; {{eval:c+1.3}} ; -1.3 ; {{eval:h+1.2}}\ntaille: moyenne\ndescription: Triangle ABC ; H, pied de la hauteur issue de C, est situé entre A et B.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point({{c}}, 0, etiquette=\"bas-droite\")\nC = point({{p}}, {{h}}, etiquette=\"haut\")\nH = point({{p}}, 0, etiquette=\"bas\")\npolygone(A, B, C)\nsegment(C, H, trait=\"tirets\")\nangle(C, H, B, marque=\"carre\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "5..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "h",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"p < c-1",
+				"(c*p) - (-c*p) != 0",
+				"(c*p) - (c*h) != 0",
+				"(c*p) - (p*(c-p)) != 0",
+				"(-c*p) - (c*h) != 0",
+				"(-c*p) - (p*(c-p)) != 0",
+				"(c*h) - (p*(c-p)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-c*p}}",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+						},
+						{
+							"answer": "{{eval:c*h}}",
+							"label": "Hauteur utilisée",
+							"message": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+						},
+						{
+							"answer": "{{eval:p*(c-p)}}",
+							"label": "Mauvaise longueur",
+							"message": "Il faut multiplier par toute la longueur $AB$, pas par $HB$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$H$ est le projeté orthogonal de $C$ sur $(AB)$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$.",
+					"Les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de même sens.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{c}}\\times{{p}}=\\textcolor{{{color:primary.0}}}{ {{eval:c*p}} }$."
+				]
+			},
+			"hint": "Remplace $C$ par son projeté $H$ : les deux vecteurs sont alors sur la même droite. Ont-ils le même sens ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $H$ est le pied de la hauteur issue de $C$. On donne $AB={{c}}$, $AH={{p}}$ et $CH={{h}}$.\n\n```figure\nfenetre: -1.3 ; {{eval:c+1.3}} ; -1.3 ; {{eval:h+1.2}}\ntaille: moyenne\ndescription: Triangle ABC ; H, pied de la hauteur issue de C, est situé entre A et B.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point({{c}}, 0, etiquette=\"bas-droite\")\nC = point({{p}}, {{h}}, etiquette=\"haut\")\nH = point({{p}}, 0, etiquette=\"bas\")\npolygone(A, B, C)\nsegment(C, H, trait=\"tirets\")\nangle(C, H, B, marque=\"carre\")\n```\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "5..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "h",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"p < c-1",
+				"(c*(c-p)) - (-c*(c-p)) != 0",
+				"(c*(c-p)) - (c*h) != 0",
+				"(c*(c-p)) - (c*p) != 0",
+				"(-c*(c-p)) - (c*h) != 0",
+				"(-c*(c-p)) - (c*p) != 0",
+				"(c*h) - (c*p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*(c-p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-c*(c-p)}}",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+						},
+						{
+							"answer": "{{eval:c*h}}",
+							"label": "Hauteur utilisée",
+							"message": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+						},
+						{
+							"answer": "{{eval:c*p}}",
+							"label": "Mauvais côté",
+							"message": "Les vecteurs partent de $B$ : il faut $BH$, pas $AH$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$H$ est le projeté orthogonal de $C$ sur $(AB)$, donc $\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=\\overrightarrow{BA}\\cdot\\overrightarrow{BH}$.",
+					"$BH={{c}}-{{p}}={{eval:c-p}}$, et les vecteurs $\\overrightarrow{BA}$ et $\\overrightarrow{BH}$ sont de même sens.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}={{c}}\\times{{eval:c-p}}=\\textcolor{{{color:primary.0}}}{ {{eval:c*(c-p)}} }$."
+				]
+			},
+			"hint": "Remplace $C$ par son projeté $H$ : les deux vecteurs sont alors sur la même droite. Ont-ils le même sens ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $H$ est le pied de la hauteur issue de $C$. On donne $AB={{c}}$, $BH={{p}}$ et $CH={{h}}$.\n\n```figure\nfenetre: -1.3 ; {{eval:c+p+1.3}} ; -1.3 ; {{eval:h+1.2}}\ntaille: moyenne\ndescription: Triangle ABC ; H, pied de la hauteur issue de C, est sur la droite (AB), du côté de B, hors du segment.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point({{c}}, 0, etiquette=\"bas\")\nC = point({{eval:c+p}}, {{h}}, etiquette=\"haut\")\nH = point({{eval:c+p}}, 0, etiquette=\"bas-droite\")\npolygone(A, B, C)\nsegment(C, H, trait=\"tirets\")\nsegment(B, H, trait=\"tirets\")\nangle(C, H, A, marque=\"carre\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "5..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "h",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"(c*(c+p)) - (-c*(c+p)) != 0",
+				"(c*(c+p)) - (c*h) != 0",
+				"(c*(c+p)) - (c*p) != 0",
+				"(-c*(c+p)) - (c*h) != 0",
+				"(-c*(c+p)) - (c*p) != 0",
+				"(c*h) - (c*p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*(c+p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-c*(c+p)}}",
+							"label": "Signe",
+							"message": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+						},
+						{
+							"answer": "{{eval:c*h}}",
+							"label": "Hauteur utilisée",
+							"message": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+						},
+						{
+							"answer": "{{eval:c*p}}",
+							"label": "Mauvaise longueur",
+							"message": "Les vecteurs partent de $A$ : il faut $AH$, pas $BH$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$H$ est le projeté orthogonal de $C$ sur $(AB)$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$.",
+					"$AH={{c}}+{{p}}={{eval:c+p}}$, et les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de même sens.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{c}}\\times{{eval:c+p}}=\\textcolor{{{color:primary.0}}}{ {{eval:c*(c+p)}} }$."
+				]
+			},
+			"hint": "Remplace $C$ par son projeté $H$ : les deux vecteurs sont alors sur la même droite. Ont-ils le même sens ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+			}
+		},
+		{
+			"description": "Hauteur utilisée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+			}
+		},
+		{
+			"description": "Mauvaise longueur",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut multiplier par toute la longueur $AB$, pas par $HB$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["-54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+			}
+		},
+		{
+			"description": "Hauteur utilisée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+			}
+		},
+		{
+			"description": "Mauvaise longueur",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut multiplier par toute la longueur $AB$, pas par $HB$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["-35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+			}
+		},
+		{
+			"description": "Hauteur utilisée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs partent de $B$ : il faut $BH$, pas $AH$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["-27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+			}
+		},
+		{
+			"description": "Hauteur utilisée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"c": "9",
+				"p": "6",
+				"h": "5"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs partent de $B$ : il faut $BH$, pas $AH$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["-63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+			}
+		},
+		{
+			"description": "Hauteur utilisée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+			}
+		},
+		{
+			"description": "Mauvaise longueur",
+			"variationIndex": 2,
+			"variables": {
+				"c": "7",
+				"p": "2",
+				"h": "4"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs partent de $A$ : il faut $AH$, pas $BH$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "6",
+				"p": "1",
+				"h": "5"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"c": "6",
+				"p": "1",
+				"h": "5"
+			},
+			"answers": ["-42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux vecteurs une fois $C$ remplacé par $H$."
+			}
+		},
+		{
+			"description": "Hauteur utilisée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "6",
+				"p": "1",
+				"h": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur $CH$ ne sert pas : c'est la longueur entre le sommet et $H$ qu'il faut."
+			}
+		},
+		{
+			"description": "Mauvaise longueur",
+			"variationIndex": 2,
+			"variables": {
+				"c": "6",
+				"p": "1",
+				"h": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs partent de $A$ : il faut $AH$, pas $BH$."
+			}
+		}
+	]
+}
