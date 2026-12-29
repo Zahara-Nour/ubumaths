@@ -10,7 +10,7 @@ status: en cours
 
 - **État** : liste de 28 objectifs validée.
 - **Prochaine action** : étape 2, les paquets groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe 3 (systèmes).
+- **En attente de David** : la validation des paquets du groupe 4 (positions relatives et intersections).
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
@@ -139,7 +139,7 @@ de (AB)) n'est dans aucun paquet. `bc200726` attend l'objectif 10.
 `d192da3e` n'est dans aucun paquet : deux de ses huit variations sont des approfondissements (trouver un vecteur normal) et
 servent à « Pour aller plus loin ». `8767110f` : partagé avec le chapitre du produit scalaire.
 
-**Systèmes d'équations : proposé le 2026-12-29, à valider.** 9 modèles à créer. Aucun modèle guidé neuf : chaque objectif a
+**Systèmes d'équations : validé par David le 2026-12-29.** 9 modèles à créer. Aucun modèle guidé neuf : chaque objectif a
 déjà le sien.
 
 11. Écrire le système qui traduit un problème
@@ -157,3 +157,32 @@ déjà le sien.
     - M'entraîner : `833cf1f1`.
     - Me tester, à créer, même question partout (« Que peut-on en déduire ? ») : une droite et un plan ; deux droites ; deux
       plans. Les solutions sont données, l'élève ne les cherche pas.
+
+**Positions relatives et intersections : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+
+15. Position relative de deux droites
+    - M'entraîner : `35c6fad0`.
+    - Me tester, à créer, même question et mêmes quatre choix (sécantes ; strictement parallèles ; confondues ; non
+      coplanaires) : vecteurs directeurs colinéaires ; vecteurs directeurs non colinéaires.
+16. Point d'intersection de deux droites
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer : deux représentations paramétriques ; une droite donnée par deux points et une représentation.
+17. Position relative d'une droite et d'un plan
+    - M'entraîner : `3bace561`.
+    - Me tester, à créer : un modèle à trois choix (sécants ; strictement parallèles ; droite contenue dans le plan).
+18. Point d'intersection d'une droite et d'un plan
+    - M'entraîner : `0808e518`.
+    - Me tester, à créer : droite donnée par une représentation paramétrique ; par deux points ; dans un cube ou un pavé
+      muni d'un repère.
+19. Position relative de deux plans
+    - M'entraîner : `3bace561`.
+    - Me tester, à créer : un modèle à trois choix (sécants ; strictement parallèles ; confondus).
+20. Choisir la démarche
+    - M'entraîner : `7744065b`.
+    - Me tester, à créer, même question (« Quel est le calcul le plus direct ? ») et mêmes cinq choix partout (comparer les
+      vecteurs directeurs ; comparer les vecteurs normaux ; produit scalaire d'un vecteur directeur et d'un vecteur normal ;
+      remplacer x, y, z dans l'équation du plan ; égaler les deux représentations paramétriques) : parallélisme ; point
+      d'intersection.
+
+`35c6fad0` et `3bace561` mêlent deux objectifs, sans être découpés. `6af86b6c` (diagonale d'un cube) reste dans la série
+Problèmes.
