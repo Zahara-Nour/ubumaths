@@ -173,3 +173,25 @@ Dans aucun paquet : `9408c663` (carte de cours), `efd6bdb4` (démonstration).
 
 Dans aucun paquet : `3614ae45` (carte de cours) ; `9882dc64` (entier + fraction plus petite que 1, encadrement : c'est
 l'objet du chapitre « nombres réels »).
+
+**Développer et factoriser : PROPOSÉ, à valider.** 16 modèles à créer.
+
+21. Opposé sans parenthèses
+    - M'entraîner : `34e569e7`.
+    - Me tester, à créer : −(5 − 3x), −(2x² − 3x + 1).
+22. Carré d'une somme ou d'une différence
+    - M'entraîner : `85f6e96e`, `288c2bf0`, `1338da34`, `6909bfde`, `a1f649aa`.
+    - Me tester, à créer : (3x + 2)² ; (2x − 5)² ; coefficient en fraction ((x/2 − 3)²).
+23. Développer et réduire
+    - M'entraîner : `9c51a729`, `33eb676e`.
+    - Me tester, à créer : (x + 3)(2x − 5) + 4x ; 5 − (2x − 1)² (signe moins devant) ; (x + 2)² − (x − 3)(x + 3).
+24. Factoriser, même énoncé partout (« Factorise, si c'est possible »)
+    - M'entraîner : `d1648508`.
+    - Me tester, à créer : 6x² − 4x ; (x + 1)(2x − 3) − (x + 1)(x + 5) ; 9x² − 25 ; x² − 10x + 25 ; x² + 9 (impossible).
+25. Choisir la méthode pour factoriser
+    - M'entraîner : `1ea30a49`.
+    - Me tester, à créer, mêmes quatre choix : facteur commun ; différence de deux carrés ; carré d'une somme ou d'une
+      différence ; aucune des trois.
+
+Dans aucun paquet : `5aeb9eb4` (carte de cours), `f44a9209` et `f5cc8558` (approfondissements), `2aa118c4` (une variation
+sur (a + b + c)²).
