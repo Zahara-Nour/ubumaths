@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire entre deux courbes",
+		"point": "TSPE-490"
+	},
+	"title": "Calculer l'aire entre deux courbes sans figure : cas 1",
+	"description": "Domaine fermé, points d'intersection à trouver.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soient $f$ et $g$ les fonctions définies par $f(x)=x^2{{r;+}}$ et $g(x)={{eval:p+q}}x{{eval:r-p*q;+}}$. Les deux courbes se coupent en deux points et délimitent un domaine fermé.\n\nAire du domaine (en unités d'aire, valeur exacte) : $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-3..2"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [
+				"p < q",
+				"p+q != 0",
+				"p != 0",
+				"q-p != 6",
+				"r != p*q",
+				"q != 3*p",
+				"p+q != 1",
+				"p+q != -1",
+				"p*q != -1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(q-p)^3/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(q-p)^3/6}}",
+							"label": "Ordre",
+							"message": "Une aire est positive : cherche quelle courbe est au-dessus entre les points d'intersection."
+						},
+						{
+							"answer": "{{eval:q^2*(q-3*p)/6}}",
+							"label": "F(p) oublié",
+							"message": "Retranche aussi la valeur de la primitive en ${{p}}$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=g(x)$ quand $x^2{{eval:-p-q;+}}x{{eval:p*q;+}}=0$, c'est-à-dire pour $x={{p}}$ et $x={{q}}$. Entre ces valeurs, $g(x)\\geqslant f(x)$.",
+					"L'aire est $\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\left(g(x)-f(x)\\right)\\,\\mathrm{d}x={{eval:(q-p)^3/6}}$."
+				]
+			},
+			"hint": "Résous $f(x)=g(x)$ pour trouver les bornes. Cherche ensuite quelle courbe est au-dessus entre elles."
+		},
+		{
+			"statement": "Soient $f$ et $g$ les fonctions définies par $f(x)=x^2{{v;+}}x{{r;+}}$ et $g(x)=-x^2{{eval:2*(p+q)+v;+}}x{{eval:r-2*p*q;+}}$. Les deux courbes se coupent en deux points et délimitent un domaine fermé.\n\nAire du domaine (en unités d'aire, valeur exacte) : $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-3..2"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [
+				"p < q",
+				"p+q != 0",
+				"p != 0",
+				"q-p != 6",
+				"r != 2*p*q",
+				"q != 3*p",
+				"abs(2*(p+q)+v) > 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(q-p)^3/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(q-p)^3/3}}",
+							"label": "Ordre",
+							"message": "Une aire est positive : cherche quelle courbe est au-dessus entre les points d'intersection."
+						},
+						{
+							"answer": "{{eval:q^2*(q-3*p)/3}}",
+							"label": "F(p) oublié",
+							"message": "Retranche aussi la valeur de la primitive en ${{p}}$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=g(x)$ quand $2x^2{{eval:-2*(p+q);+}}x{{eval:2*p*q;+}}=0$, c'est-à-dire pour $x={{p}}$ et $x={{q}}$. Entre ces valeurs, $g(x)\\geqslant f(x)$.",
+					"L'aire est $\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\left(g(x)-f(x)\\right)\\,\\mathrm{d}x={{eval:(q-p)^3/3}}$."
+				]
+			},
+			"hint": "Résous $f(x)=g(x)$ pour trouver les bornes. Cherche ensuite quelle courbe est au-dessus entre elles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"q": "3",
+				"r": "3"
+			},
+			"answers": ["\\frac{32}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"q": "3",
+				"r": "3"
+			},
+			"answers": ["-\\frac{32}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire est positive : cherche quelle courbe est au-dessus entre les points d'intersection."
+			}
+		},
+		{
+			"description": "F(p) oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"q": "3",
+				"r": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retranche aussi la valeur de la primitive en $-1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"r": "1",
+				"v": "-2"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"r": "1",
+				"v": "-2"
+			},
+			"answers": ["-\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire est positive : cherche quelle courbe est au-dessus entre les points d'intersection."
+			}
+		},
+		{
+			"description": "F(p) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"r": "1",
+				"v": "-2"
+			},
+			"answers": ["-\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retranche aussi la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		}
+	]
+}

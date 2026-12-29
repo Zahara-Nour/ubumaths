@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Fonction intégrale > dérivée d'une fonction intégrale",
+		"point": "TSPE-476"
+	},
+	"title": "Trouver les variations d'une fonction définie par une intégrale : cas 1",
+	"description": "Le signe de f s'étudie avec son expression.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $F$ la fonction définie sur $\\mathbb{R}$ par $F(x)=\\displaystyle\\int_{ {{a}} }^{ x }\\left({{if:s>0|t{{eval:-r;+}}|{{r}}-t}}\\right)\\sqrt{t^2+{{c}}}\\,\\mathrm{d}t$.\n\n$F$ est croissante sur $?$\n\n$F$ est décroissante sur $?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "0..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+						},
+						{
+							"answer": "{{if:s>0|[{{a}};+\\infty[|]-\\infty;{{a}}]}}",
+							"label": "Borne de l'intégrale",
+							"message": "${{a}}$ est la borne de l'intégrale : $F({{a}})=0$, mais cela ne dit rien des variations de $F$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:s>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+						},
+						{
+							"answer": "{{if:s>0|]-\\infty;{{a}}]|[{{a}};+\\infty[}}",
+							"label": "Borne de l'intégrale",
+							"message": "${{a}}$ est la borne de l'intégrale : $F({{a}})=0$, mais cela ne dit rien des variations de $F$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'(x)=\\left({{if:s>0|x{{eval:-r;+}}|{{r}}-x}}\\right)\\sqrt{x^2+{{c}}}$, et la racine carrée est strictement positive : $F'(x)$ a le signe de ${{if:s>0|x{{eval:-r;+}}|{{r}}-x}}$.",
+					"$F$ est croissante sur ${{if:s>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}$ et décroissante sur ${{if:s>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}$."
+				]
+			},
+			"hint": "$F'=f$ : pour connaître les variations de $F$, étudie le **signe** de $f$."
+		},
+		{
+			"statement": "Soit $F$ la fonction définie sur $\\mathbb{R}$ par $F(x)=\\displaystyle\\int_{ {{a}} }^{ x }\\dfrac{ {{if:s>0||-}}t^2{{eval:s*(p+q)*-1;+}}t{{eval:s*p*q;+}} }{ t^2+{{c}} }\\,\\mathrm{d}t$.\n\n$F$ est {{if:s>0|décroissante|croissante}} sur $?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-5..1"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "0..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["p+q != 0", "p != 0", "abs(p+q) != 1", "abs(p*q) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]\\cup[{{q}};+\\infty[",
+							"label": "Autres intervalles",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+						},
+						{
+							"answer": "[{{eval:-q}};{{eval:-p}}]",
+							"label": "Signe des racines",
+							"message": "Vérifie les racines du trinôme : remplace $x$ par la valeur trouvée."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'(x)$ a le signe du trinôme ${{if:s>0||-}}x^2{{eval:s*(p+q)*-1;+}}x{{eval:s*p*q;+}}$, de racines ${{p}}$ et ${{q}}$.",
+					"Entre ses racines, il est {{if:s>0|négatif|positif}} : $F$ est {{if:s>0|décroissante|croissante}} sur $\\left[{{p}}\\,;{{q}}\\right]$."
+				]
+			},
+			"hint": "Le dénominateur est positif. Cherche les racines du trinôme, puis son signe entre elles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "2",
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "2",
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["]-\\infty;2]", "]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+			}
+		},
+		{
+			"description": "Borne de l'intégrale (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "2",
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["[0;+\\infty[", "]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0$ est la borne de l'intégrale : $F\\left( 0 \\right) = 0$, mais cela ne dit rien des variations de $F$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "2",
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["[2;+\\infty[", "[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+			}
+		},
+		{
+			"description": "Borne de l'intégrale (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "2",
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0$ est la borne de l'intégrale : $F\\left( 0 \\right) = 0$, mais cela ne dit rien des variations de $F$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"q": "3",
+				"a": "0",
+				"c": "1"
+			},
+			"answers": ["[-1;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autres intervalles",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"q": "3",
+				"a": "0",
+				"c": "1"
+			},
+			"answers": ["]-\\infty;-1]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+			}
+		},
+		{
+			"description": "Signe des racines",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"q": "3",
+				"a": "0",
+				"c": "1"
+			},
+			"answers": ["[-3;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les racines du trinôme : remplace $x$ par la valeur trouvée."
+			}
+		}
+	]
+}

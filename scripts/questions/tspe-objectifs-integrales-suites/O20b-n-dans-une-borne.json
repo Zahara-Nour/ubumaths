@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > suites d'intégrales",
+		"point": "TSPE-491"
+	},
+	"title": "Trouver le sens de variation d'une suite d'intégrales : cas 2",
+	"description": "L'entier n est dans une borne.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ n }{{if:s>0||\\left(-}}\\mathrm{e}^{ -x^2 }{{if:s>0||\\right)}}\\,\\mathrm{d}x$.\n\nQuel est le sens de variation de cette suite ?\n\n```choix\n- $(I_n)$ est {{if:s>0|croissante|décroissante}}\n- $(I_n)$ est {{if:s>0|décroissante|croissante}}\n- $(I_n)$ n'est ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "D'après la relation de Chasles, $I_{n+1}-I_n$ est l'intégrale de $n$ à $n+1$ : la fonction y est {{if:s>0|positive|négative}}."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "La fonction à intégrer dans $I_{n+1}-I_n$ garde un signe constant entre les bornes : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après la relation de Chasles, $I_{n+1}-I_n=\\displaystyle\\int_{ n }^{ n+1 }{{if:s>0||\\left(-}}\\mathrm{e}^{ -x^2 }{{if:s>0||\\right)}}\\,\\mathrm{d}x$.",
+					"La fonction est {{if:s>0|positive|négative}}, donc la différence aussi : $(I_n)$ est {{if:s>0|croissante|décroissante}}."
+				]
+			},
+			"hint": "Avec la relation de Chasles, $I_{n+1}-I_n$ est une intégrale sur un petit intervalle. Quel est le signe de la fonction sur cet intervalle ?"
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_{ -n }^{ 0 }{{if:s>0||\\left(-}}\\dfrac{ {{k}} }{ 1+x^2 }{{if:s>0||\\right)}}\\,\\mathrm{d}x$.\n\nQuel est le sens de variation de cette suite ?\n\n```choix\n- $(I_n)$ est {{if:s>0|croissante|décroissante}}\n- $(I_n)$ est {{if:s>0|décroissante|croissante}}\n- $(I_n)$ n'est ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "D'après la relation de Chasles, $I_{n+1}-I_n$ est l'intégrale de $-n-1$ à $-n$ : la fonction y est {{if:s>0|positive|négative}}."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "La fonction à intégrer dans $I_{n+1}-I_n$ garde un signe constant entre les bornes : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après la relation de Chasles, $I_{n+1}-I_n=\\displaystyle\\int_{ -n-1 }^{ -n }{{if:s>0||\\left(-}}\\dfrac{ {{k}} }{ 1+x^2 }{{if:s>0||\\right)}}\\,\\mathrm{d}x$.",
+					"La fonction est {{if:s>0|positive|négative}}, donc la différence aussi : $(I_n)$ est {{if:s>0|croissante|décroissante}}."
+				]
+			},
+			"hint": "Avec la relation de Chasles, $I_{n+1}-I_n$ est une intégrale sur un petit intervalle. Quel est le signe de la fonction sur cet intervalle ?"
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ n }(x-{{r}})\\,\\mathrm{d}x$.\n\nQuel est le sens de variation de cette suite ?\n\n```choix\n- $(I_n)$ n'est ni croissante, ni décroissante\n- $(I_n)$ est croissante\n- $(I_n)$ est décroissante\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Croissante",
+							"message": "$x-{{r}}$ est négatif quand $x<{{r}}$ : regarde ce qui se passe pour les petites valeurs de $n$."
+						},
+						{
+							"answer": "2",
+							"label": "Décroissante",
+							"message": "$x-{{r}}$ est positif quand $x>{{r}}$ : regarde ce qui se passe pour les grandes valeurs de $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après la relation de Chasles, $I_{n+1}-I_n=\\displaystyle\\int_{ n }^{ n+1 }(x-{{r}})\\,\\mathrm{d}x$.",
+					"Cette différence est négative tant que $n<{{r}}$, puis positive : la suite n'est ni croissante, ni décroissante."
+				]
+			},
+			"hint": "Avec la relation de Chasles, $I_{n+1}-I_n$ est une intégrale sur un petit intervalle. Quel est le signe de la fonction sur cet intervalle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D'après la relation de Chasles, $I_{n + 1} - I_n$ est l'intégrale de $n$ à $n + 1$ : la fonction y est positive."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction à intégrer dans $I_{n + 1} - I_n$ garde un signe constant entre les bornes : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D'après la relation de Chasles, $I_{n + 1} - I_n$ est l'intégrale de $-n - 1$ à $-n$ : la fonction y est positive."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction à intégrer dans $I_{n + 1} - I_n$ garde un signe constant entre les bornes : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x - 3$ est négatif quand $x < 3$ : regarde ce qui se passe pour les petites valeurs de $n$."
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x - 3$ est positif quand $x > 3$ : regarde ce qui se passe pour les grandes valeurs de $n$."
+			}
+		}
+	]
+}

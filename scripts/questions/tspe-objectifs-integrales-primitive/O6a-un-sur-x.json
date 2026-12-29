@@ -1,0 +1,415 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TSPE-487"
+	},
+	"title": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 1",
+	"description": "Somme avec un terme en 1/x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left(\\dfrac{ {{a}} }{ x }{{b;+}}\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["b*(n-1) != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*(n-1);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*(n-1)-a;+}}",
+							"label": "ln 1 = 1",
+							"message": "$\\ln 1=0$, et non $1$."
+						},
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*n;+}}",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "{{eval:a/n-a}}",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "$x\\mapsto\\dfrac{1}{x}$ a pour primitive $\\ln$. Tu as pris les valeurs de la fonction elle-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln x{{b;+}}x$.",
+					"L'intégrale est $\\left[{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln x{{b;+}}x\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut $\\left({{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*n;+}}\\right)-{{if:b<0|\\left({{eval:b}}\\right)|{{eval:b}}}}$, c'est-à-dire ${{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*(n-1);+}}$."
+				]
+			},
+			"hint": "Une primitive de $\\dfrac{1}{x}$ est $\\ln x$. N'oublie pas la valeur en $1$ : combien vaut $\\ln 1$ ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left({{eval:2*b}}x{{if:a>0|+|-}}\\dfrac{ {{eval:abs(a)}} }{ x }\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": ["b*(n^2-1) != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*(n^2-1)}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*(n^2-1)-a}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})",
+							"label": "ln 1 = 1",
+							"message": "$\\ln 1=0$, et non $1$."
+						},
+						{
+							"answer": "{{eval:b*n^2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "{{eval:b*(n^2-1)+a/n-a}}",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "$x\\mapsto\\dfrac{1}{x}$ a pour primitive $\\ln$. Tu as pris les valeurs de la fonction elle-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{b}}x^2{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x$.",
+					"L'intégrale est $\\left[{{b}}x^2{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut $\\left({{eval:b*n^2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})\\right)-{{b}}$, c'est-à-dire ${{eval:b*(n^2-1)}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})$."
+				]
+			},
+			"hint": "Une primitive de $\\dfrac{1}{x}$ est $\\ln x$. N'oublie pas la valeur en $1$ : combien vaut $\\ln 1$ ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }\\left(\\dfrac{ {{a}} }{ x }{{b;+}}\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}\\mathrm{e}{{eval:a-b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}\\left(\\mathrm{e}-1\\right)",
+							"label": "ln 1 = 1",
+							"message": "$\\ln 1=0$, et non $1$."
+						},
+						{
+							"answer": "{{a}}{{b;+}}\\mathrm{e}",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "\\dfrac{ {{a}} }{ \\mathrm{e} }-{{a}}",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "$x\\mapsto\\dfrac{1}{x}$ a pour primitive $\\ln$. Tu as pris les valeurs de la fonction elle-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{a}}\\ln x{{b;+}}x$.",
+					"L'intégrale est $\\left[{{a}}\\ln x{{b;+}}x\\right]_{ 1 }^{ \\mathrm{e} }$.",
+					"Elle vaut $\\left({{a}}{{b;+}}\\mathrm{e}\\right)-{{if:b<0|\\left({{eval:b}}\\right)|{{eval:b}}}}$, c'est-à-dire ${{b}}\\mathrm{e}{{eval:a-b;+}}$."
+				]
+			},
+			"hint": "Une primitive de $\\dfrac{1}{x}$ est $\\ln x$. N'oublie pas la valeur en $1$ : combien vaut $\\ln 1$ ? Et $\\ln \\mathrm{e}$ ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{n}} }\\dfrac{ x^2{{a;+}} }{ x }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": ["(n^2-1)/2 != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n^2-1)/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n^2-1)/2-a}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})",
+							"label": "ln 1 = 1",
+							"message": "$\\ln 1=0$, et non $1$."
+						},
+						{
+							"answer": "{{eval:n^2/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "\\left({{eval:(n^3-1)/3+a*(n-1)}}\\right)\\ln({{n}})",
+							"label": "Quotient des primitives",
+							"message": "Une primitive d'un quotient n'est pas le quotient des primitives. Sépare d'abord la fraction en deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{x^2{{a;+}}}{x}=x{{if:a>0|+|-}}\\dfrac{ {{eval:abs(a)}} }{x}$.",
+					"L'intégrale est $\\left[\\dfrac{x^2}{2}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut $\\left({{eval:n^2/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})\\right)-\\dfrac{1}{2}$, c'est-à-dire ${{eval:(n^2-1)/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})$."
+				]
+			},
+			"hint": "Sépare la fraction : $\\dfrac{x^2}{x}$ se simplifie. Prends ensuite une primitive de chaque terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"n": "5"
+			},
+			"answers": ["3\\ln(5)-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln 1 = 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"n": "5"
+			},
+			"answers": ["3\\ln(5)-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 1=0$, et non $1$."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"n": "5"
+			},
+			"answers": ["3\\ln(5)-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"n": "5"
+			},
+			"answers": ["-\\frac{12}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x\\mapsto\\dfrac{1}{x}$ a pour primitive $\\ln$. Tu as pris les valeurs de la fonction elle-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "3",
+				"n": "2"
+			},
+			"answers": ["9-4\\ln(2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln 1 = 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "3",
+				"n": "2"
+			},
+			"answers": ["13-4\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 1=0$, et non $1$."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "3",
+				"n": "2"
+			},
+			"answers": ["12-4\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-4",
+				"b": "3",
+				"n": "2"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x\\mapsto\\dfrac{1}{x}$ a pour primitive $\\ln$. Tu as pris les valeurs de la fonction elle-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["2\\mathrm{e}+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln 1 = 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["2\\left(\\mathrm{e}-1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 1=0$, et non $1$."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["4+2\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["\\dfrac{ 4 }{ \\mathrm{e} }-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x\\mapsto\\dfrac{1}{x}$ a pour primitive $\\ln$. Tu as pris les valeurs de la fonction elle-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{3}{2}+3\\ln(2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln 1 = 1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["-\\frac{3}{2}+3\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 1=0$, et non $1$."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["2+3\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Quotient des primitives",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["\\left(\\frac{16}{3}\\right)\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive d'un quotient n'est pas le quotient des primitives. Sépare d'abord la fraction en deux."
+			}
+		}
+	]
+}

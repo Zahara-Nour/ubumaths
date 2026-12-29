@@ -1,0 +1,93 @@
+# Groupe 1 « Intégrale et aire » : O1 à O4. Relancer : python3 g1.py (garde les id déjà écrits)
+from lib import *
+D='tspe-objectifs-integrales-aire'
+UA="L'unité d'aire est l'aire d'un carreau."
+# O1 : figure simple
+T1="Calculer une intégrale à partir de l'aire d'une figure : cas %d"
+H1="La fonction est positive : l'intégrale est l'aire sous la courbe. Quelle figure reconnais-tu ? Attention aux deux hauteurs."
+A1='{{a}}'; B1='{{eval:a+L}}'
+tr=lambda p,q:[('{{eval:%s*L}}'%p,'Hauteur de gauche seule',"Tu as compté un rectangle avec la hauteur de gauche. Le domaine est un trapèze : prends la moyenne des deux hauteurs."),('{{eval:%s*L}}'%q,'Hauteur de droite seule',"Tu as compté un rectangle avec la hauteur de droite. Le domaine est un trapèze : prends la moyenne des deux hauteurs."),('{{eval:(%s+%s)*L}}'%(p,q),'Oubli du ½',"L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**.")]
+M(D,'O1a-trapeze',T1%1,"Fonction affine positive : l'aire d'un trapèze.",NAA,'TSPE-475',1,60,[
+ V("La fonction $f$ est affine sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$. Voici sa courbe dans un repère orthonormé.\n\n"+cou('{{eval:a-1}} ; {{eval:a+L+1}}','-1 ; 8',['f(x) = {{p}}+({{q}}-{{p}})*(x-({{a}}))/{{L}} sur [{{a}} ; {{eval:a+L}}]   bleu   nom=C_f'],"Segment oblique au-dessus de l'axe des abscisses, du point ({{a}} ; {{p}}) au point ({{eval:a+L}} ; {{q}}), domaine colorié sous le segment.",['f ; {{a}} ; {{eval:a+L}}'])+"\n\n$"+it(A1,B1)+"=?$",
+  {'a':'-3..2','L':'2..5','p':'1..6','q':'1..6'},[B('{{eval:(p+q)*L/2}}',*tr('p','q'))],
+  ["$f$ est positive : l'intégrale est l'aire d'un trapèze de bases $f({{a}})={{p}}$ et $f({{eval:a+L}})={{q}}$, et de hauteur ${{L}}$.","$"+it(A1,B1)+"=\\dfrac{({{p}}+{{q}})\\times{{L}}}{2}={{eval:(p+q)*L/2}}$."],H1,{'a':-1,'L':3,'p':2,'q':5},['p != q']),
+ V("Soit $f$ la fonction définie sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$ par $f(x)="+co('m')+"x{{eval:p-m*a;+}}$.\n\n$"+it(A1,B1)+"=?$",
+  {'a':'1..3','L':'2..5','m':'1..3','p':'2..6','q':'eval:p+m*L'},[B('{{eval:(p+q)*L/2}}',*tr('p','q'))],
+  ["$f$ est affine, avec $f({{a}})={{p}}$ et $f({{eval:a+L}})={{q}}$ : elle est positive, et le domaine sous sa courbe est un trapèze.","$"+it(A1,B1)+"=\\dfrac{({{p}}+{{q}})\\times{{L}}}{2}={{eval:(p+q)*L/2}}$."],
+  "La courbe est un segment. Calcule les valeurs de $f$ aux deux bornes, puis reconnais la figure sous ce segment.",{'a':1,'L':2,'m':3,'p':4},['p != m*a'])])
+H1b="Coupe le domaine en deux par un trait vertical, là où la courbe change de direction. Ajoute les deux aires."
+def br(_,f,g,de,ans,er,st,dr,vs,cond=(),h='{{eval:h+2}}'):
+    return V("La courbe de la fonction $f$, continue et positive sur $\\left[0\\,;{{eval:L+M}}\\right]$, est formée de deux segments. La voici dans un repère orthonormé.\n\n"+cou('-1 ; {{eval:L+M+1}}','-1 ; '+h,['f(x) = '+f+' sur [0 ; {{L}}]   bleu   nom=C_f','g(x) = '+g+' sur [{{L}} ; {{eval:L+M}}]   bleu'],de,['f ; 0 ; {{L}}','g ; {{L}} ; {{eval:L+M}}'])+"\n\n$"+it('0','{{eval:L+M}}')+"=?$",vs,[B(ans,*er)],st,H1b,dr,cond)
+TOT="$"+it('0','{{eval:L+M}}')+"=%s=%s$."
+M(D,'O1b-figure-a-decouper',T1%2,"Ligne brisée : un rectangle et un triangle, ou un trapèze.",NAA,'TSPE-475',2,75,[
+ br('','{{h}}*x/{{L}}','{{h}}',"Une montée depuis l'origine jusqu'au point ({{L}} ; {{h}}), puis un palier ; domaine colorié sous la courbe.",'{{eval:h*L/2+h*M}}',
+  [('{{eval:h*(L+M)}}','Triangle compté comme un rectangle',"À gauche, le domaine est un triangle : son aire est la moitié de celle du rectangle."),('{{eval:h*(L+M)/2}}','Tout divisé par 2',"À droite, le domaine est un rectangle : on ne divise par $2$ que l'aire du triangle."),('{{eval:h*M}}','Triangle oublié',"Tu n'as compté que le rectangle de droite : ajoute l'aire du triangle de gauche.")],
+  ["À gauche, un triangle d'aire $\\dfrac{ {{L}}\\times{{h}} }{2}={{eval:h*L/2}}$ ; à droite, un rectangle d'aire ${{M}}\\times{{h}}={{eval:h*M}}$.",TOT%('{{eval:h*L/2}}+{{eval:h*M}}','{{eval:h*L/2+h*M}}')],{'h':3,'L':2,'M':4},{'h':'1..5','L':'2..4','M':'1..4'}),
+ br('','{{h}}','{{h}}-{{h}}*(x-{{L}})/{{M}}',"Un palier à la hauteur {{h}} jusqu'à x = {{L}}, puis une descente jusqu'à l'axe des abscisses ; domaine colorié sous la courbe.",'{{eval:h*L+h*M/2}}',
+  [('{{eval:h*(L+M)}}','Triangle compté comme un rectangle',"À droite, le domaine est un triangle : son aire est la moitié de celle du rectangle."),('{{eval:h*(L+M)/2}}','Tout divisé par 2',"À gauche, le domaine est un rectangle : on ne divise par $2$ que l'aire du triangle."),('{{eval:h*L}}','Triangle oublié',"Tu n'as compté que le rectangle de gauche : ajoute l'aire du triangle de droite.")],
+  ["À gauche, un rectangle d'aire ${{L}}\\times{{h}}={{eval:h*L}}$ ; à droite, un triangle d'aire $\\dfrac{ {{M}}\\times{{h}} }{2}={{eval:h*M/2}}$.",TOT%('{{eval:h*L}}+{{eval:h*M/2}}','{{eval:h*L+h*M/2}}')],{'h':4,'L':3,'M':2},{'h':'1..5','L':'1..4','M':'2..4'}),
+ br('','{{p}}','{{p}}+({{h}}-{{p}})*(x-{{L}})/{{M}}',"Un palier à la hauteur {{p}} jusqu'à x = {{L}}, puis une montée jusqu'au point ({{eval:L+M}} ; {{h}}) ; domaine colorié sous la courbe.",'{{eval:p*L+(p+h)*M/2}}',
+  [('{{eval:p*(L+M)}}','Tout en rectangle',"Tu as gardé la hauteur ${{p}}$ partout, mais la courbe monte à partir de ${{L}}$."),('{{eval:p*L+h*M}}','Hauteur de droite seule',"À droite, le domaine est un trapèze : prends la moyenne de ses deux hauteurs, ${{p}}$ et ${{h}}$."),('{{eval:p*L+(h-p)*M/2}}','Rectangle sous le triangle oublié',"À droite, tu n'as compté que le triangle du haut : il reste un rectangle de hauteur ${{p}}$ en dessous.")],
+  ["À gauche, un rectangle d'aire ${{L}}\\times{{p}}={{eval:p*L}}$ ; à droite, un trapèze d'aire $\\dfrac{({{p}}+{{h}})\\times{{M}}}{2}={{eval:(p+h)*M/2}}$.",TOT%('{{eval:p*L}}+{{eval:(p+h)*M/2}}','{{eval:p*L+(p+h)*M/2}}')],{'p':1,'h':4,'L':2,'M':2},{'p':'1..3','h':'3..6','L':'1..4','M':'2..4'},['p < h'])])
+# O2 : signe quelconque
+T2="Calculer une intégrale quand la fonction change de signe : cas %d"
+H2="Au-dessus de l'axe des abscisses, une aire compte positivement ; en dessous, elle compte négativement."
+SO="Tu as additionné les aires. En dessous de l'axe des abscisses, l'aire se retranche."
+SG="Vérifie les signes : c'est l'aire en dessous de l'axe des abscisses qui se retranche."
+U2=lambda s:"{{if:s>0|%s|%s}}"%s
+M(D,'O2a-deux-triangles',T2%1,"Deux triangles de part et d'autre de l'axe.",NAA,'TSPE-479',2,75,[
+ V("La fonction $f$ est affine. Voici sa courbe sur $\\left[0\\,;{{eval:c+d}}\\right]$, dans un repère orthonormé.\n\n"+cou('-1 ; {{eval:c+d+1}}','{{eval:-m*max(c,d)-1}} ; {{eval:m*max(c,d)+1}}',['f(x) = {{eval:s*m}}*(x-{{c}}) sur [0 ; {{eval:c+d}}]   bleu   nom=C_f'],"Segment qui coupe l'axe des abscisses en x = {{c}} : un triangle {{if:s>0|en dessous|au-dessus}} de l'axe, puis un triangle {{if:s>0|au-dessus|en dessous}}.",['f ; 0 ; {{eval:c+d}}'])+"\n\n$"+it('0','{{eval:c+d}}')+"=?$",
+  {'s':'1|-1','m':'1|2','c':'1..3','d':'1..4'},[B('{{eval:s*m*(d^2-c^2)/2}}',('{{eval:m*(d^2+c^2)/2}}','Aires additionnées',SO),('{{eval:s*m*(c^2-d^2)/2}}','Signe',SG),('{{eval:s*m*(d^2-c^2)}}','Oubli du ½',"Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."))],
+  ["De $0$ à ${{c}}$, un triangle {{if:s>0|en dessous|au-dessus}} de l'axe, d'aire $\\dfrac{ {{c}}\\times{{eval:m*c}} }{2}={{eval:m*c^2/2}}$. De ${{c}}$ à ${{eval:c+d}}$, un triangle {{if:s>0|au-dessus|en dessous}}, d'aire $\\dfrac{ {{d}}\\times{{eval:m*d}} }{2}={{eval:m*d^2/2}}$.","$"+it('0','{{eval:c+d}}')+"={{if:s>0|{{eval:m*d^2/2}}-{{eval:m*c^2/2}}|{{eval:m*c^2/2}}-{{eval:m*d^2/2}}}}={{eval:s*m*(d^2-c^2)/2}}$."],H2,{'s':1,'m':2,'c':3,'d':1},['c != d']),
+ V("La courbe de la fonction $f$, continue sur $\\left[0\\,;{{eval:L+M}}\\right]$, est formée de deux segments. La voici dans un repère orthonormé.\n\n"+cou('-1 ; {{eval:L+M+1}}','{{eval:-max(h,k)-1}} ; {{eval:max(h,k)+1}}',['f(x) = {{eval:s*h}}*(1-x/{{L}}) sur [0 ; {{L}}]   bleu   nom=C_f','g(x) = {{eval:-s*k}}*(x-{{L}})/{{M}} sur [{{L}} ; {{eval:L+M}}]   bleu'],"Ligne brisée du point (0 ; {{eval:s*h}}) au point ({{L}} ; 0), puis au point ({{eval:L+M}} ; {{eval:-s*k}}).",['f ; 0 ; {{L}}','g ; {{L}} ; {{eval:L+M}}'])+"\n\n$"+it('0','{{eval:L+M}}')+"=?$",
+  {'s':'1|-1','h':'1..5','k':'1..5','L':'2..4','M':'1..4'},[B('{{eval:s*(h*L-k*M)/2}}',('{{eval:(h*L+k*M)/2}}','Aires additionnées',SO),('{{eval:-s*(h*L-k*M)/2}}','Signe',SG),('{{eval:s*(h*L-k*M)}}','Oubli du ½',"Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."))],
+  ["De $0$ à ${{L}}$, un triangle {{if:s>0|au-dessus|en dessous}} de l'axe, d'aire $\\dfrac{ {{L}}\\times{{h}} }{2}={{eval:h*L/2}}$. De ${{L}}$ à ${{eval:L+M}}$, un triangle {{if:s>0|en dessous|au-dessus}}, d'aire $\\dfrac{ {{M}}\\times{{k}} }{2}={{eval:k*M/2}}$.","$"+it('0','{{eval:L+M}}')+"={{if:s>0|{{eval:h*L/2}}-{{eval:k*M/2}}|{{eval:k*M/2}}-{{eval:h*L/2}}}}={{eval:s*(h*L-k*M)/2}}$."],H2,{'s':-1,'h':2,'k':4,'L':3,'M':2},['h*L != k*M','h != k','3*k*M != h*L','3*h*L != k*M'])])
+M(D,'O2b-aires-donnees',T2%2,"Trois domaines dont les aires sont données.",NAA,'TSPE-479',2,60,[
+ V("La fonction $f$, continue sur $\\left[{{a}}\\,;{{d}}\\right]$, est "+U2(('positive','négative'))+" sur $\\left[{{a}}\\,;{{b}}\\right]$, "+U2(('négative','positive'))+" sur $\\left[{{b}}\\,;{{c}}\\right]$ et "+U2(('positive','négative'))+" sur $\\left[{{c}}\\,;{{d}}\\right]$.\n\nSur ces trois intervalles, dans cet ordre, les aires des domaines compris entre sa courbe et l'axe des abscisses sont ${{p}}$, ${{q}}$ et ${{r}}$ unités d'aire.\n\n$"+it('{{a}}','{{d}}')+"=?$",
+  {'s':'1|-1','a':'-3..0','b':'1..2','c':'3..5','d':'6..8','p':'1..9','q':'1..9','r':'1..9'},[B('{{eval:s*(p-q+r)}}',('{{eval:p+q+r}}','Aires additionnées',SO),('{{eval:-s*(p-q+r)}}','Signe',SG),('{{eval:s*(p-q-r)}}','Troisième signe',"Regarde le signe de $f$ sur le troisième intervalle : cette aire ne compte pas comme la deuxième."))],
+  ["Une aire compte positivement là où $f$ est positive, négativement là où $f$ est négative.","$"+it('{{a}}','{{d}}')+"={{if:s>0|{{p}}-{{q}}+{{r}}|-{{p}}+{{q}}-{{r}}}}={{eval:s*(p-q+r)}}$."],H2,{'s':1,'a':-1,'b':2,'c':4,'d':6,'p':3,'q':5,'r':1},['p+r != q','p != q'])])
+# O3 : estimer
+T3="Estimer une intégrale avec un quadrillage : cas %d"
+k3=lambda a,b,c:'{{if:k==0|%s|{{if:k==1|%s|%s}}}}'%(a,b,c)
+def est(txt,cour,opts,er,st,h): return V("Voici la courbe d'une fonction $f$ continue et positive sur $\\left[0\\,;%s\\right]$ ; le domaine sous la courbe est colorié.\n\n"%txt+cour+"\n\nLaquelle de ces valeurs est la meilleure estimation de $"+it('0',txt)+"$ ?\n\n"+choix(['$'+o+'$' for o in opts]),{'k':'0..2'},[B('0',*[(str(i+1),l,m) for i,(l,m) in enumerate(er)])],st,h,{'k':0})
+DC=k3("Courbe croissante, de plus en plus aplatie","Courbe décroissante, de plus en plus aplatie","Arc de parabole tourné vers le bas")
+PE=('Trop petit',"C'est trop peu : les carreaux entiers situés sous la courbe donnent déjà davantage.")
+GR=('Trop grand',"C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur.")
+M(D,'O3a-carreau-unite',T3%1,"Un carreau vaut une unité d'aire.",NAA,'TSPE-485',1,75,[
+ est('4',cou('-0.5 ; 4.5','-0.5 ; 5.5',['f(x) = '+k3('2*sqrt(x)+1','5*exp(-x/2)','4-(x-2)^2/2')+' sur [0 ; 4]   bleu   nom=C_f'],DC+", au-dessus d'un quadrillage d'un carreau par unité, domaine colorié sous la courbe.",['f ; 0 ; 4']),[k3(15,9,13),k3(10,4,8),k3(20,14,18),k3(30,20,24)],[PE,GR,GR],
+  ["$f$ est positive : l'intégrale est l'aire du domaine colorié. Un carreau mesure $1$ sur $1$ : il vaut $1$ unité d'aire.","On compte les carreaux entiers, puis on regroupe les morceaux : environ $"+k3(15,9,13)+"$ carreaux, donc $"+it('0','4')+"\\approx"+k3(15,9,13)+"$."],"L'intégrale est l'aire du domaine colorié. Compte les carreaux entiers, puis regroupe les morceaux.")])
+CO=('Carreaux comptés pour 1',"C'est le nombre de carreaux. Regarde les graduations : un carreau ne vaut pas $1$ unité d'aire.")
+H3b="Regarde les graduations des deux axes : combien vaut un carreau, en unités d'aire ?"
+M(D,'O3b-autre-carreau',T3%2,"Un carreau ne vaut pas une unité d'aire.",NAA,'TSPE-485',2,75,[
+ est('4',cou('-0.5 ; 4.5','-1 ; 11',['f(x) = '+k3('4*sqrt(x)+2','10*exp(-x/2)','8-(x-2)^2')+' sur [0 ; 4]   bleu   nom=C_f'],DC+", au-dessus d'un quadrillage au pas de 1 en abscisse et de 2 en ordonnée, domaine colorié sous la courbe.",['f ; 0 ; 4'],'','1 ; 2'),[k3(29,17,27),k3(15,9,13),k3(40,28,36),k3(60,40,48)],[CO,GR,GR],
+  ["Un carreau mesure $1$ en abscisse et $2$ en ordonnée : il vaut $2$ unités d'aire.","On compte environ $"+k3('14{,}5','8{,}5','13{,}5')+"$ carreaux, donc $"+it('0','4')+"\\approx2\\times"+k3('14{,}5','8{,}5','13{,}5')+"="+k3(29,17,27)+"$."],H3b),
+ est('2',cou('-0.25 ; 2.25','-0.5 ; 5.5',['f(x) = '+k3('2*sqrt(2*x)+1','5*exp(-x)','4-2*(x-1)^2')+' sur [0 ; 2]   bleu   nom=C_f'],DC+", au-dessus d'un quadrillage au pas de 0,5 en abscisse et de 1 en ordonnée, domaine colorié sous la courbe.",['f ; 0 ; 2'],'','0.5 ; 1'),[k3(7,4,7),k3(15,9,13),k3(10,7,9),k3(20,13,18)],[CO,GR,GR],
+  ["Un carreau mesure $0{,}5$ en abscisse et $1$ en ordonnée : il vaut $0{,}5$ unité d'aire.","On compte environ $"+k3(14,8,14)+"$ carreaux, donc $"+it('0','2')+"\\approx0{,}5\\times"+k3(14,8,14)+"="+k3(7,4,7)+"$."],H3b)])
+# O4 : signe
+T4="Trouver le signe d'une intégrale : cas %d"
+Q4="On pose $I=%s$. Quel est le signe de $I$ ?\n\n%s"
+def sg(c): return choix(['$I'+si(c,'>','<')+'0$','$I'+si(c,'<','>')+'0$','$I=0$'])
+def sgn(avant,integ,c,vs,opp,nul,st,h,dr,cond=()): return V(avant+Q4%(integ,sg(c)),vs,[B('0',('1','Signe contraire',opp),('2','Nulle',nul))],st,h,dr,cond)
+NU="Une intégrale est nulle si les aires de part et d'autre de l'axe se compensent. Ici, la fonction garde le même signe."
+H4="Étudie le signe de la fonction entre les deux bornes. Vérifie aussi que les bornes sont dans l'ordre croissant."
+CR="Les bornes sont dans l'ordre croissant : $I$ a le même signe que la fonction. Donc $I%s0$."
+M(D,'O4a-signe-constant',T4%1,"Fonction de signe constant, bornes dans l'ordre croissant.",NPI,'TSPE-481',2,60,[
+ sgn('',it('{{p}}','{{q}}','\\left('+si('s','','-')+'x^2{{eval:-s*(p+q);+}}x{{eval:s*p*q;+}}\\right)'),'-s',{'s':'1|-1','p':'1..4','q':'2..7'},"Entre ses racines, un trinôme a le signe contraire de celui de son coefficient dominant.",NU,
+  ["Le trinôme a pour racines ${{p}}$ et ${{q}}$ : entre elles, il est "+si('s','négatif','positif')+".",CR%si('s','<','>')],"Cherche les racines du trinôme : que valent-elles par rapport aux bornes ?",{'s':1,'p':1,'q':3},['p < q','p+q != 0']),
+ sgn('',it('\\frac{1}{ {{n}} }','1',si('s','','(-')+'\\ln x'+si('s','',')')),'-s',{'s':'1|-1','n':'2..9'},"Sur $\\left]0\\,;1\\right]$, $\\ln x$ est négatif.",NU,
+  ["Pour $x$ entre $\\dfrac{1}{ {{n}} }$ et $1$, $\\ln x\\leqslant0$"+si('s','',", donc $-\\ln x\\geqslant0$")+".",CR%si('s','<','>')],"Quel est le signe de $\\ln x$ quand $x$ est entre $0$ et $1$ ?",{'s':1,'n':2}),
+ sgn('',it('{{eval:-b}}','{{eval:-a}}',si('s','','\\left(-')+'\\dfrac{ {{k}} }{x^2}'+si('s','','\\right)')),'s',{'s':'1|-1','k':'1..9','a':'1..3','b':'4..7'},"Les bornes sont négatives, mais c'est le signe de la fonction qui compte, et $x^2$ est positif.",NU,
+  ["Pour tout $x$ non nul, $x^2>0$ : la fonction est "+si('s','positive','négative')+" entre les bornes.",CR%si('s','>','<')],H4,{'s':1,'k':3,'a':1,'b':4})])
+DEC="$I$ a le signe contraire de celui de la fonction : les bornes sont dans l'ordre décroissant."
+M(D,'O4b-bornes-decroissantes',T4%2,"Bornes dans l'ordre décroissant.",NPI,'TSPE-481',2,60,[
+ sgn('',it('{{b}}','{{a}}',si('s','{{k}}','\\left(-{{k}}')+ex('x')+si('s','','\\right)')),'-s',{'s':'1|-1','k':'2..9','a':'-3..0','b':'1..4'},DEC,NU,
+  ["$"+e+"^x>0$ pour tout $x$ : la fonction est "+si('s','positive','négative')+".","${{b}}>{{a}}$ : les bornes sont dans l'ordre décroissant, donc $I$ est "+si('s','négatif','positif')+"."],H4,{'s':1,'k':3,'a':0,'b':2}),
+ sgn('',it('{{a}}','{{eval:-b}}','\\left('+si('s','','-')+'x^2{{eval:s*k;+}}\\right)'),'-s',{'s':'1|-1','k':'1..9','a':'0..3','b':'1..4'},DEC,NU,
+  ["$x^2+{{k}}>0$ pour tout $x$ : la fonction est "+si('s','positive','négative')+".","${{a}}>{{eval:-b}}$ : les bornes sont dans l'ordre décroissant, donc $I$ est "+si('s','négatif','positif')+"."],H4,{'s':-1,'k':1,'a':1,'b':2}),
+ sgn('',it('{{n}}','1',si('s','','\\left(-')+'\\ln x'+si('s','','\\right)')),'-s',{'s':'1|-1','n':'2..9'},DEC,NU,
+  ["Pour $x$ entre $1$ et ${{n}}$, $\\ln x\\geqslant0$"+si('s','',", donc $-\\ln x\\leqslant0$")+".","${{n}}>1$ : les bornes sont dans l'ordre décroissant, donc $I$ est "+si('s','négatif','positif')+"."],H4,{'s':1,'n':3})])
+M(D,'O4c-courbe',T4%3,"Courbe d'une fonction qui change de signe.",NPI,'TSPE-481',2,60,[
+ sgn("Voici la courbe d'une fonction $f$ continue sur $\\left[0\\,;{{b}}\\right]$.\n\n"+cou('-1 ; 5','-6 ; 6',['f(x) = {{s}}*(x^2-{{eval:c^2}})/2 sur [0 ; {{b}}]   bleu   nom=C_f'],"Courbe qui coupe l'axe des abscisses en x = {{c}}, {{if:s>0|en dessous puis au-dessus|au-dessus puis en dessous}} de l'axe ; le domaine le plus grand est {{if:s*(b-2*c)>0|au-dessus|en dessous}}.",['f ; 0 ; {{b}}'])+"\n\n",it('0','{{b}}'),'s*(b-2*c)',{'s':'1|-1','c':'1|3','b':'eval:(c+5)/2'},"Compare les deux aires : la plus grande est "+si('s*(b-2*c)','au-dessus','en dessous')+" de l'axe des abscisses.","Les deux aires ne sont pas égales : elles ne se compensent pas.",
+  ["L'aire au-dessus de l'axe compte positivement, l'aire en dessous négativement.","La plus grande des deux aires est "+si('s*(b-2*c)','au-dessus','en dessous')+" de l'axe, donc $I"+si('s*(b-2*c)','>','<')+"0$."],"Compare l'aire au-dessus de l'axe des abscisses et l'aire en dessous.",{'s':1,'c':1}),
+ V("Voici la courbe d'une fonction $f$ continue sur $\\left[-{{a}}\\,;{{a}}\\right]$. Elle est symétrique par rapport à l'origine du repère.\n\n"+cou('{{eval:-a-1}} ; {{eval:a+1}}','-5 ; 5',['f(x) = {{s}}*4*sin(3.14159265*x/{{a}}) sur [{{eval:-a}} ; {{a}}]   bleu   nom=C_f'],"Courbe en forme de vague, symétrique par rapport à l'origine, {{if:s>0|en dessous puis au-dessus|au-dessus puis en dessous}} de l'axe des abscisses.",['f ; {{eval:-a}} ; {{a}}'])+"\n\n"+Q4%(it('-{{a}}','{{a}}'),choix(['$I=0$','$I>0$','$I<0$'])),{'s':'1|-1','a':'2..4'},[B('0',('1','Positive',"L'aire au-dessus de l'axe compte positivement, mais l'aire en dessous se retranche. Compare-les."),('2','Négative',"L'aire en dessous de l'axe compte négativement, mais l'aire au-dessus s'ajoute. Compare-les."))],
+  ["La symétrie par rapport à l'origine échange les deux domaines : ils ont la même aire.","L'un compte positivement, l'autre négativement : ils se compensent, donc $I=0$."],"Que dit la symétrie de la courbe sur les aires des deux domaines ?",{'s':1,'a':3})])

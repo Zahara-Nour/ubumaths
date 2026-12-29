@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Calculer l'intégrale d'un produit comme xeˣ ou x cos x : cas 2",
+	"description": "Fonction affine fois cos x ou sin x.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(a,2)==0|{{if:a/2==1||{{if:a/2==-1|-|{{eval:a/2}}}}}}\\pi|\\dfrac{ {{a}}\\pi }{2}}}{{eval:b-a;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:mod(a,2)==0|{{if:a/2==1||{{if:a/2==-1|-|{{eval:a/2}}}}}}\\pi|\\dfrac{ {{a}}\\pi }{2}}}{{eval:b+a;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+						},
+						{
+							"answer": "{{if:mod(a,2)==0|{{if:a/2==1||{{if:a/2==-1|-|{{eval:a/2}}}}}}\\pi|\\dfrac{ {{a}}\\pi }{2}}}{{b;+}}",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}\\pi^2 }{ 8 }+\\dfrac{ {{b}}\\pi }{ 2 }",
+							"label": "Produit des primitives",
+							"message": "Une primitive d'un produit n'est pas le produit des primitives."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\cos x$, donc $u'(x)={{a}}$ et $v(x)=\\sin x$.",
+					"L'intégrale cherchée est égale à $\\left[\\left({{eval:a}}x{{b;+}}\\right)\\sin x\\right]_{ 0 }^{ \\frac{\\pi}{2} }-\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }{{a}}\\sin x\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{if:mod(a,2)==0|{{if:a/2==1||{{if:a/2==-1|-|{{eval:a/2}}}}}}\\pi|\\dfrac{ {{a}}\\pi }{2}}}{{eval:b-a;+}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ \\pi }\\left({{eval:a}}x{{b;+}}\\right)\\sin x\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 2*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\pi{{eval:2*b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}\\pi{{eval:-2*b;+}}",
+							"label": "Signe de v",
+							"message": "Une primitive de $\\sin$ est $-\\cos$ : vérifie le signe de $v$."
+						},
+						{
+							"answer": "{{a}}\\pi{{b;+}}",
+							"label": "Valeur en 0 oubliée",
+							"message": "Le crochet n'est pas nul en $0$ : $\\cos 0=1$."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}\\pi^2 }{ 2 }{{if:b>0|+|-}}{{eval:abs(b)}}\\pi",
+							"label": "Produit des primitives",
+							"message": "Une primitive d'un produit n'est pas le produit des primitives."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\sin x$, donc $u'(x)={{a}}$ et $v(x)=-\\cos x$.",
+					"L'intégrale cherchée est égale à $\\left[-\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\right]_{ 0 }^{ \\pi }+\\displaystyle\\int_{ 0 }^{ \\pi }{{a}}\\cos x\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{a}}\\pi{{eval:2*b;+}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }\\left({{eval:a}}x{{b;+}}\\right)\\sin x\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != -b", "b != 2*a", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : $v(x)=-\\cos x$, et la seconde intégrale se retranche."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur en 0 oubliée",
+							"message": "Le crochet n'est pas nul en $0$ : $\\cos 0=1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\sin x$, donc $u'(x)={{a}}$ et $v(x)=-\\cos x$.",
+					"L'intégrale cherchée est égale à $\\left[-\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{2} }+\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }{{a}}\\cos x\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{eval:a+b}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\pi+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\pi+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\pi+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Produit des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 2\\pi^2 }{ 8 }+\\dfrac{ 5\\pi }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive d'un produit n'est pas le produit des primitives."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["3\\pi+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de v",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["-3\\pi-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $\\sin$ est $-\\cos$ : vérifie le signe de $v$."
+			}
+		},
+		{
+			"description": "Valeur en 0 oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["3\\pi+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le crochet n'est pas nul en $0$ : $\\cos 0=1$."
+			}
+		},
+		{
+			"description": "Produit des primitives",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\dfrac{ 3\\pi^2 }{ 2 }+1\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive d'un produit n'est pas le produit des primitives."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : $v(x)=-\\cos x$, et la seconde intégrale se retranche."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Valeur en 0 oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le crochet n'est pas nul en $0$ : $\\cos 0=1$."
+			}
+		}
+	]
+}

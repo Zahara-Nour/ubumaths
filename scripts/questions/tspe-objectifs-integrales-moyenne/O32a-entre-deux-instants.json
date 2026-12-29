@@ -1,0 +1,349 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TSPE-493"
+	},
+	"title": "Calculer une grandeur moyenne : cas 1",
+	"description": "Moyenne entre deux instants, le premier non nul.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On injecte un médicament. À l'instant $t$, en heures, sa concentration dans le sang est $C(t)=\\dfrac{ {{k}} }{t^2}$, en milligrammes par litre.\n\nConcentration moyenne entre $t={{p}}$ et $t={{q}}$ : $?$ mg/L",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m*p*q"
+				}
+			],
+			"conditions": ["q-p >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*(q-p)}}",
+							"label": "Intégrale",
+							"message": "C'est l'intégrale : il reste à diviser par la durée."
+						},
+						{
+							"answer": "{{eval:(m*(q-p))/q}}",
+							"label": "Divisé par la fin",
+							"message": "La durée est l'écart entre les deux instants, pas le dernier instant."
+						},
+						{
+							"answer": "{{eval:(k/p^2+k/q^2)/2}}",
+							"label": "Moyenne des bornes",
+							"message": "Ce n'est pas la moyenne des valeurs au début et à la fin : toutes les valeurs prises entre-temps comptent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\dfrac{ {{k}} }{t^2}\\,\\mathrm{d}t=\\left[-\\dfrac{ {{k}} }{t}\\right]_{ {{p}} }^{ {{q}} }={{eval:m*(q-p)}}$.",
+					"On divise par la durée, ${{q}}-{{p}}={{eval:q-p}}$ : ${{m}}$ mg/L."
+				]
+			},
+			"hint": "Une moyenne sur une durée se calcule avec une intégrale. Par quelle durée faut-il diviser ?"
+		},
+		{
+			"statement": "Un train démarre. À l'instant $t$, en secondes, sa vitesse est $v(t)={{eval:3*k}}t^2+{{eval:2*c}}t$, en centimètres par seconde.\n\nVitesse moyenne entre $t={{p}}$ et $t={{q}}$ : $?$ cm/s",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["q-p >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(p^2+p*q+q^2)+c*(p+q)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q-p)*(k*(p^2+p*q+q^2)+c*(p+q))}}",
+							"label": "Intégrale",
+							"message": "C'est l'intégrale : il reste à diviser par la durée."
+						},
+						{
+							"answer": "{{eval:((q-p)*(k*(p^2+p*q+q^2)+c*(p+q)))/q}}",
+							"label": "Divisé par la fin",
+							"message": "La durée est l'écart entre les deux instants, pas le dernier instant."
+						},
+						{
+							"answer": "{{eval:(3*k*(p^2+q^2)+2*c*(p+q))/2}}",
+							"label": "Moyenne des bornes",
+							"message": "Ce n'est pas la moyenne des valeurs au début et à la fin : toutes les valeurs prises entre-temps comptent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\left({{eval:3*k}}t^2+{{eval:2*c}}t\\right)\\,\\mathrm{d}t=\\left[{{if:k==1||{{if:k==-1|-|{{k}}}}}}t^3+{{c}}t^2\\right]_{ {{p}} }^{ {{q}} }={{eval:(q-p)*(k*(p^2+p*q+q^2)+c*(p+q))}}$.",
+					"On divise par la durée, ${{q}}-{{p}}={{eval:q-p}}$ : ${{eval:k*(p^2+p*q+q^2)+c*(p+q)}}$ cm/s."
+				]
+			},
+			"hint": "Une moyenne sur une durée se calcule avec une intégrale. Par quelle durée faut-il diviser ?"
+		},
+		{
+			"statement": "On sort un plat du four. À l'instant $t$, en heures, sa température est $\\theta(t)=20+\\dfrac{ {{k}} }{t^2}$, en degrés Celsius, pour $t\\geqslant1$.\n\nTempérature moyenne entre $t={{p}}$ et $t={{q}}$ : $?$ °C",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m*p*q"
+				}
+			],
+			"conditions": ["q-p >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:20+m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q-p)*(20+m)}}",
+							"label": "Intégrale",
+							"message": "C'est l'intégrale : il reste à diviser par la durée."
+						},
+						{
+							"answer": "{{eval:((q-p)*(20+m))/q}}",
+							"label": "Divisé par la fin",
+							"message": "La durée est l'écart entre les deux instants, pas le dernier instant."
+						},
+						{
+							"answer": "{{eval:20+(k/p^2+k/q^2)/2}}",
+							"label": "Moyenne des bornes",
+							"message": "Ce n'est pas la moyenne des valeurs au début et à la fin : toutes les valeurs prises entre-temps comptent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\left(20+\\dfrac{ {{k}} }{t^2}\\right)\\,\\mathrm{d}t=\\left[20t-\\dfrac{ {{k}} }{t}\\right]_{ {{p}} }^{ {{q}} }={{eval:(q-p)*(20+m)}}$.",
+					"On divise par la durée, ${{q}}-{{p}}={{eval:q-p}}$ : ${{eval:20+m}}$ °C."
+				]
+			},
+			"hint": "Une moyenne sur une durée se calcule avec une intégrale. Par quelle durée faut-il diviser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "1",
+				"q": "3",
+				"k": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "1",
+				"q": "3",
+				"k": "6"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale : il reste à diviser par la durée."
+			}
+		},
+		{
+			"description": "Divisé par la fin",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "1",
+				"q": "3",
+				"k": "6"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée est l'écart entre les deux instants, pas le dernier instant."
+			}
+		},
+		{
+			"description": "Moyenne des bornes",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "1",
+				"q": "3",
+				"k": "6"
+			},
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas la moyenne des valeurs au début et à la fin : toutes les valeurs prises entre-temps comptent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "3",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "3",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale : il reste à diviser par la durée."
+			}
+		},
+		{
+			"description": "Divisé par la fin",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "3",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["\\frac{50}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée est l'écart entre les deux instants, pas le dernier instant."
+			}
+		},
+		{
+			"description": "Moyenne des bornes",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "3",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas la moyenne des valeurs au début et à la fin : toutes les valeurs prises entre-temps comptent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "1",
+				"q": "4",
+				"k": "24"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "1",
+				"q": "4",
+				"k": "24"
+			},
+			"answers": ["78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale : il reste à diviser par la durée."
+			}
+		},
+		{
+			"description": "Divisé par la fin",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "1",
+				"q": "4",
+				"k": "24"
+			},
+			"answers": ["\\frac{39}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée est l'écart entre les deux instants, pas le dernier instant."
+			}
+		},
+		{
+			"description": "Moyenne des bornes",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "1",
+				"q": "4",
+				"k": "24"
+			},
+			"answers": ["\\frac{131}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas la moyenne des valeurs au début et à la fin : toutes les valeurs prises entre-temps comptent."
+			}
+		}
+	]
+}

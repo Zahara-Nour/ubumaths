@@ -1,0 +1,13 @@
+{
+	"$f(x)-f(a)$ mélange deux idées : la borne $1$ est fixe, elle ne change que la constante de $F$, pas sa dérivée.": "$f\\left( x \\right) - f\\left( a \\right)$ mélange deux idées : la borne $1$ est fixe, elle ne change que la constante de $F$, pas sa dérivée.",
+	"$f(x)-f(a)$ mélange deux idées : la borne $0$ est fixe, elle ne change que la constante de $F$, pas sa dérivée.": "$f\\left( x \\right) - f\\left( a \\right)$ mélange deux idées : la borne $0$ est fixe, elle ne change que la constante de $F$, pas sa dérivée.",
+	"$0$ est la borne de l'intégrale : $F(0)=0$, mais cela ne dit rien des variations de $F$.": "$0$ est la borne de l'intégrale : $F\\left( 0 \\right) = 0$, mais cela ne dit rien des variations de $F$.",
+	"Tu as lu les variations de $f$. Ce sont les signes de $f(x)$ qui donnent les variations de $F$.": "Tu as lu les variations de $f$. Ce sont les signes de $f\\left( x \\right)$ qui donnent les variations de $F$.",
+	"La courbe de $f$ est toujours au-dessus de l'axe des abscisses : $F'(x)$ est positif.": "La courbe de $f$ est toujours au-dessus de l'axe des abscisses : $F'\\left( x \\right)$ est positif.",
+	"$F$ ne change jamais de sens : $f(x)$ garde le même signe. Tu as sans doute lu les variations de $f$.": "$F$ ne change jamais de sens : $f\\left( x \\right)$ garde le même signe. Tu as sans doute lu les variations de $f$.",
+	"L'intégrale de $3f$ est $3$ fois celle de $f$.": "L'intégrale de $3 f$ est $3$ fois celle de $f$.",
+	"L'intégrale de $3f+g$ est la somme des deux : pour trouver celle de $g$, on retranche.": "L'intégrale de $3 f + g$ est la somme des deux : pour trouver celle de $g$, on retranche.",
+	"Retranche l'intégrale de $3f$, pas celle de $f$.": "Retranche l'intégrale de $3 f$, pas celle de $f$.",
+	"C'est l'intégrale de $3f$ qui se retranche de celle de $3f+g$.": "C'est l'intégrale de $3 f$ qui se retranche de celle de $3 f + g$.",
+	"L'intégrale de $2f$ est $2$ fois celle de $f$.": "L'intégrale de $2 f$ est $2$ fois celle de $f$."
+}
