@@ -8,14 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3, les 71 modèles sont en prod en brouillon (ids dans les fichiers) ; migration de rangement
-  `20261228212620` écrite, test d'intégration vert.
-- **Prochaine action** : PR mergée → `pnpm exec supabase migration list --linked` (rien d'une autre session en attente),
-  `pnpm db:migrate`, vérifier en base 71 modèles rangés et tagués, donner les adresses de `/dev/modeles`. Ensuite étape 4.
-- **En attente de David** : rien avant le rangement ; puis la relecture des 71 modèles, puis leur publication.
+- **État** : étape 4, les 71 modèles sont publiés (2026-12-29). Fichier des 28 objectifs simulé sans refus, 7 séries
+  ôtées du JSON des séries.
+- **Prochaine action** : PR du fichier mergée → David lance `creer-objectifs-chapitre … --publier` depuis le dépôt
+  principal ; vérifier en base (28 objectifs, 6 groupes) ; puis `retirer-series-remplacees … --publier` (étape 5).
+- **En attente de David** : ces deux commandes, l'une après l'autre.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-suite`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [vecteurs de l'espace](../archive/wip/objectifs-tspe-vecteurs-de-l-espace-progress.md).
@@ -232,3 +232,8 @@ calculer (17), repere (11), orthogonalite (15), normal (10), distances (9), gran
 - Vu à l'écran seulement, specs vertes : `\timesm` (espace oubliée devant une lettre), `centre BDG` (le bloc solide ne
   prend que le centre d'une face), un projeté nommé H dans un cube qui a déjà un sommet H, une étape à ranger qui
   pouvait se placer à plusieurs endroits.
+
+## Étape 5 : les séries en double (accord de David, 2026-12-28)
+
+À retirer du modèle de chapitre après l'écriture des objectifs : les 7 séries « Applications ». Leurs 5 questions hors
+objectifs (`f727b567`, `dcabc409`, `f81bbacb`, `8767110f`, `4f056eb3`) restent dans les Bilans. Les 18 autres séries restent.
