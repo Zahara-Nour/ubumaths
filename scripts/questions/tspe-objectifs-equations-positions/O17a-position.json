@@ -1,0 +1,430 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-567"
+	},
+	"title": "Trouver la position relative d'une droite et d'un plan",
+	"description": "Sécants, strictement parallèles, ou droite contenue dans le plan.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=1+2t\\\\y=-t\\\\z=2+t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\net le plan $\\mathcal{P}$ d'équation $x+3y+z+1=0$.\n\n$d$ et $\\mathcal{P}$ sont :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- tels que $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}$ dirige $d$ et $\\vec{n}\\begin{pmatrix}1\\\\3\\\\1\\end{pmatrix}$ est normal à $\\mathcal{P}$ : $\\vec{u}\\cdot\\vec{n}=2\\times1+(-1)\\times3+1\\times1=0$.",
+					"Il est nul : $d$ est parallèle à $\\mathcal{P}$.",
+					"Le point $A(1\\,;\\,0\\,;\\,2)$ de $d$ donne $4$ dans le membre de gauche de l'équation : il n'est pas dans $\\mathcal{P}$. $d$ et $\\mathcal{P}$ sont **strictement parallèles**."
+				]
+			},
+			"hint": "Compare un vecteur directeur de $d$ et un vecteur normal à $\\mathcal{P}$. Si leur produit scalaire est nul, teste un point de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=2+t\\\\y=1+2t\\\\z=-1+3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\net le plan $\\mathcal{P}$ d'équation $2x-y+z-1=0$.\n\n$d$ et $\\mathcal{P}$ sont :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- tels que $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$ dirige $d$ et $\\vec{n}\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}$ est normal à $\\mathcal{P}$ : $\\vec{u}\\cdot\\vec{n}=1\\times2+2\\times(-1)+3\\times1=3$.",
+					"Ce produit scalaire n'est pas nul : $d$ et $\\mathcal{P}$ sont **sécants**."
+				]
+			},
+			"hint": "Compare un vecteur directeur de $d$ et un vecteur normal à $\\mathcal{P}$. Si leur produit scalaire est nul, teste un point de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=t\\\\y=3+t\\\\z=1-2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\net le plan $\\mathcal{P}$ d'équation $3x-y+z+2=0$.\n\n$d$ et $\\mathcal{P}$ sont :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- tels que $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}1\\\\1\\\\-2\\end{pmatrix}$ dirige $d$ et $\\vec{n}\\begin{pmatrix}3\\\\-1\\\\1\\end{pmatrix}$ est normal à $\\mathcal{P}$ : $\\vec{u}\\cdot\\vec{n}=1\\times3+1\\times(-1)+(-2)\\times1=0$.",
+					"Il est nul : $d$ est parallèle à $\\mathcal{P}$.",
+					"Le point $A(0\\,;\\,3\\,;\\,1)$ de $d$ donne $0$ dans le membre de gauche de l'équation : il est dans $\\mathcal{P}$. $d$ est **contenue** dans $\\mathcal{P}$."
+				]
+			},
+			"hint": "Compare un vecteur directeur de $d$ et un vecteur normal à $\\mathcal{P}$. Si leur produit scalaire est nul, teste un point de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=-1+3t\\\\y=2+t\\\\z=0\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\net le plan $\\mathcal{P}$ d'équation $x-3y+2z+4=0$.\n\n$d$ et $\\mathcal{P}$ sont :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- tels que $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}3\\\\1\\\\0\\end{pmatrix}$ dirige $d$ et $\\vec{n}\\begin{pmatrix}1\\\\-3\\\\2\\end{pmatrix}$ est normal à $\\mathcal{P}$ : $\\vec{u}\\cdot\\vec{n}=3\\times1+1\\times(-3)+0\\times2=0$.",
+					"Il est nul : $d$ est parallèle à $\\mathcal{P}$.",
+					"Le point $A(-1\\,;\\,2\\,;\\,0)$ de $d$ donne $-3$ dans le membre de gauche de l'équation : il n'est pas dans $\\mathcal{P}$. $d$ et $\\mathcal{P}$ sont **strictement parallèles**."
+				]
+			},
+			"hint": "Compare un vecteur directeur de $d$ et un vecteur normal à $\\mathcal{P}$. Si leur produit scalaire est nul, teste un point de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=4+2t\\\\y=-1\\\\z=2-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\net le plan $\\mathcal{P}$ d'équation $x+5y+2z-3=0$.\n\n$d$ et $\\mathcal{P}$ sont :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- tels que $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}2\\\\0\\\\-1\\end{pmatrix}$ dirige $d$ et $\\vec{n}\\begin{pmatrix}1\\\\5\\\\2\\end{pmatrix}$ est normal à $\\mathcal{P}$ : $\\vec{u}\\cdot\\vec{n}=2\\times1+0\\times5+(-1)\\times2=0$.",
+					"Il est nul : $d$ est parallèle à $\\mathcal{P}$.",
+					"Le point $A(4\\,;\\,-1\\,;\\,2)$ de $d$ donne $0$ dans le membre de gauche de l'équation : il est dans $\\mathcal{P}$. $d$ est **contenue** dans $\\mathcal{P}$."
+				]
+			},
+			"hint": "Compare un vecteur directeur de $d$ et un vecteur normal à $\\mathcal{P}$. Si leur produit scalaire est nul, teste un point de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=1+4t\\\\y=1-2t\\\\z=1+6t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\net le plan $\\mathcal{P}$ d'équation $2x-y+3z-4=0$.\n\n$d$ et $\\mathcal{P}$ sont :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- tels que $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}4\\\\-2\\\\6\\end{pmatrix}$ dirige $d$ et $\\vec{n}\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ est normal à $\\mathcal{P}$ : $\\vec{u}\\cdot\\vec{n}=4\\times2+(-2)\\times(-1)+6\\times3=28$.",
+					"Ce produit scalaire n'est pas nul : $d$ et $\\mathcal{P}$ sont **sécants**."
+				]
+			},
+			"hint": "Compare un vecteur directeur de $d$ et un vecteur normal à $\\mathcal{P}$. Si leur produit scalaire est nul, teste un point de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=3\\\\y=2+t\\\\z=-2+4t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\net le plan $\\mathcal{P}$ d'équation $5x-4y+z-5=0$.\n\n$d$ et $\\mathcal{P}$ sont :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- tels que $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}0\\\\1\\\\4\\end{pmatrix}$ dirige $d$ et $\\vec{n}\\begin{pmatrix}5\\\\-4\\\\1\\end{pmatrix}$ est normal à $\\mathcal{P}$ : $\\vec{u}\\cdot\\vec{n}=0\\times5+1\\times(-4)+4\\times1=0$.",
+					"Il est nul : $d$ est parallèle à $\\mathcal{P}$.",
+					"Le point $A(3\\,;\\,2\\,;\\,-2)$ de $d$ donne $0$ dans le membre de gauche de l'équation : il est dans $\\mathcal{P}$. $d$ est **contenue** dans $\\mathcal{P}$."
+				]
+			},
+			"hint": "Compare un vecteur directeur de $d$ et un vecteur normal à $\\mathcal{P}$. Si leur produit scalaire est nul, teste un point de $d$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait qu'un point de $d$ vérifie l'équation du plan, et que la droite soit parallèle au plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal : il est nul."
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire du vecteur directeur et du vecteur normal, puis teste un point de $d$ dans l'équation du plan."
+			}
+		}
+	]
+}

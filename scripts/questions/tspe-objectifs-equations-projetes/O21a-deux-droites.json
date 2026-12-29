@@ -1,0 +1,377 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-559"
+	},
+	"title": "Dire si deux droites données par des représentations sont orthogonales",
+	"description": "Perpendiculaires, orthogonales non sécantes, ou non orthogonales.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=1+t\\\\y=-1+2t\\\\z=4-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=-1+3s\\\\y=2-s\\\\z=2+s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- orthogonales, mais non sécantes\n- non orthogonales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Orthogonales non sécantes",
+							"message": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+						},
+						{
+							"answer": "2",
+							"label": "Non orthogonales",
+							"message": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}3\\\\-1\\\\1\\end{pmatrix}$. $\\vec{u}\\cdot\\vec{v}=1\\times3+2\\times(-1)+(-1)\\times1=0$.",
+					"Les droites sont orthogonales.",
+					"On cherche un point commun : $t=1$ et $s=1$ donnent le même point $I(2\\,;\\,1\\,;\\,3)$.",
+					"Les droites sont **perpendiculaires**."
+				]
+			},
+			"hint": "Calcule le produit scalaire des vecteurs directeurs. S'il est nul, cherche si les droites ont un point commun."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=-1+2t\\\\y=-1+t\\\\z=2\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=2+s\\\\y=-2-2s\\\\z=7+3s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- orthogonales, mais non sécantes\n- non orthogonales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+						},
+						{
+							"answer": "2",
+							"label": "Non orthogonales",
+							"message": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}$. $\\vec{u}\\cdot\\vec{v}=2\\times1+1\\times(-2)+0\\times3=0$.",
+					"Les droites sont orthogonales.",
+					"On cherche un point commun : les lignes de $x$ et de $y$ donnent $t=1$ et $s=-1$, mais la ligne de $z$ n'est pas vérifiée. Il n'y a pas de point commun.",
+					"Les droites sont **orthogonales, mais non sécantes**."
+				]
+			},
+			"hint": "Calcule le produit scalaire des vecteurs directeurs. S'il est nul, cherche si les droites ont un point commun."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=1+t\\\\y=t\\\\z=-3+2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=1+2s\\\\y=3-s\\\\z=s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- orthogonales, mais non sécantes\n- non orthogonales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+						},
+						{
+							"answer": "1",
+							"label": "Orthogonales non sécantes",
+							"message": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}$. $\\vec{u}\\cdot\\vec{v}=1\\times2+1\\times(-1)+2\\times1=3$.",
+					"Ce produit scalaire n'est pas nul.",
+					"Les droites sont **non orthogonales**."
+				]
+			},
+			"hint": "Calcule le produit scalaire des vecteurs directeurs. S'il est nul, cherche si les droites ont un point commun."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=1+t\\\\y=3-t\\\\z=2+3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=-2+2s\\\\y=-1+5s\\\\z=-2+s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- orthogonales, mais non sécantes\n- non orthogonales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Orthogonales non sécantes",
+							"message": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+						},
+						{
+							"answer": "2",
+							"label": "Non orthogonales",
+							"message": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}1\\\\-1\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}2\\\\5\\\\1\\end{pmatrix}$. $\\vec{u}\\cdot\\vec{v}=1\\times2+(-1)\\times5+3\\times1=0$.",
+					"Les droites sont orthogonales.",
+					"On cherche un point commun : $t=-1$ et $s=1$ donnent le même point $I(0\\,;\\,4\\,;\\,-1)$.",
+					"Les droites sont **perpendiculaires**."
+				]
+			},
+			"hint": "Calcule le produit scalaire des vecteurs directeurs. S'il est nul, cherche si les droites ont un point commun."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=-4+3t\\\\y=2\\\\z=-1+t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=-3+s\\\\y=-1+2s\\\\z=6-3s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- orthogonales, mais non sécantes\n- non orthogonales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+						},
+						{
+							"answer": "2",
+							"label": "Non orthogonales",
+							"message": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}3\\\\0\\\\1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\2\\\\-3\\end{pmatrix}$. $\\vec{u}\\cdot\\vec{v}=3\\times1+0\\times2+1\\times(-3)=0$.",
+					"Les droites sont orthogonales.",
+					"On cherche un point commun : les lignes de $x$ et de $y$ donnent $t=\\dfrac{5}{6}$ et $s=\\dfrac{3}{2}$, mais la ligne de $z$ n'est pas vérifiée. Il n'y a pas de point commun.",
+					"Les droites sont **orthogonales, mais non sécantes**."
+				]
+			},
+			"hint": "Calcule le produit scalaire des vecteurs directeurs. S'il est nul, cherche si les droites ont un point commun."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=3+2t\\\\y=4+3t\\\\z=6+t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=s\\\\y=3-s\\\\z=-3+4s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- orthogonales, mais non sécantes\n- non orthogonales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+						},
+						{
+							"answer": "1",
+							"label": "Orthogonales non sécantes",
+							"message": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}2\\\\3\\\\1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\-1\\\\4\\end{pmatrix}$. $\\vec{u}\\cdot\\vec{v}=2\\times1+3\\times(-1)+1\\times4=3$.",
+					"Ce produit scalaire n'est pas nul.",
+					"Les droites sont **non orthogonales**."
+				]
+			},
+			"hint": "Calcule le produit scalaire des vecteurs directeurs. S'il est nul, cherche si les droites ont un point commun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonales non sécantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+			}
+		},
+		{
+			"description": "Non orthogonales",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+			}
+		},
+		{
+			"description": "Non orthogonales",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+			}
+		},
+		{
+			"description": "Orthogonales non sécantes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonales non sécantes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+			}
+		},
+		{
+			"description": "Non orthogonales",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+			}
+		},
+		{
+			"description": "Non orthogonales",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire des vecteurs directeurs : il est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites perpendiculaires sont orthogonales et ont un point commun : vérifie les deux."
+			}
+		},
+		{
+			"description": "Orthogonales non sécantes",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire des vecteurs directeurs, puis cherche un point commun."
+			}
+		}
+	]
+}

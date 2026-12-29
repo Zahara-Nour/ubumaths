@@ -1,0 +1,1042 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-567"
+	},
+	"title": "Calculer le point d'intersection d'une droite et d'un plan : cas 3",
+	"description": "Dans un cube ou un pavé droit muni d'un repère.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AG)\nplans: (BDE)\n```\n\nDans le repère $(A\\,;\\,\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AE})$, le plan $(BDE)$ a pour équation $x+y+z-1=0$.\n\nLa droite $(AG)$ coupe ce plan en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $G$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $G$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $G$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ce repère, $A(0\\,;\\,0\\,;\\,0)$ et $G(1\\,;\\,1\\,;\\,1)$, donc $\\overrightarrow{AG}\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$.",
+					"$(AG)$ a pour représentation paramétrique $\\begin{cases}x=t\\\\y=t\\\\z=t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $-1+3t=0$, donc $t=\\dfrac{1}{3}$.",
+					"Le point cherché est $\\textcolor{{{color:primary.0}}}{ I(\\dfrac{1}{3}\\,;\\,\\dfrac{1}{3}\\,;\\,\\dfrac{1}{3}) }$."
+				]
+			},
+			"hint": "Lis les coordonnées de $A$ et de $G$ dans le repère, puis écris une représentation paramétrique de la droite."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 3\nsommets: A B C D E F G H\ndroites: (BH)\nplans: (ACF)\n```\n\nDans le repère $(A\\,;\\,\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AE})$, le plan $(ACF)$ a pour équation $x-y-z=0$.\n\nLa droite $(BH)$ coupe ce plan en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2/3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $B$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $H$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $B$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $H$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $B$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $H$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ce repère, $B(1\\,;\\,0\\,;\\,0)$ et $H(0\\,;\\,1\\,;\\,1)$, donc $\\overrightarrow{BH}\\begin{pmatrix}-1\\\\1\\\\1\\end{pmatrix}$.",
+					"$(BH)$ a pour représentation paramétrique $\\begin{cases}x=1-t\\\\y=t\\\\z=t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $1-3t=0$, donc $t=\\dfrac{1}{3}$.",
+					"Le point cherché est $\\textcolor{{{color:primary.0}}}{ I(\\dfrac{2}{3}\\,;\\,\\dfrac{1}{3}\\,;\\,\\dfrac{1}{3}) }$."
+				]
+			},
+			"hint": "Lis les coordonnées de $B$ et de $H$ dans le repère, puis écris une représentation paramétrique de la droite."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $J$ est le milieu de $[GH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: J milieu GH\ndroites: (AJ)\nplans: (BDE)\n```\n\nDans le repère $(A\\,;\\,\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AE})$, le plan $(BDE)$ a pour équation $x+y+z-1=0$.\n\nLa droite $(AJ)$ coupe ce plan en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ce repère, $A(0\\,;\\,0\\,;\\,0)$ et $J(\\dfrac{1}{2}\\,;\\,1\\,;\\,1)$, donc $\\overrightarrow{AJ}\\begin{pmatrix}\\dfrac{1}{2}\\\\1\\\\1\\end{pmatrix}$.",
+					"$(AJ)$ a pour représentation paramétrique $\\begin{cases}x=\\dfrac{1}{2}t\\\\y=t\\\\z=t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $-1+\\dfrac{5}{2}t=0$, donc $t=\\dfrac{2}{5}$.",
+					"Le point cherché est $\\textcolor{{{color:primary.0}}}{ I(\\dfrac{1}{5}\\,;\\,\\dfrac{2}{5}\\,;\\,\\dfrac{2}{5}) }$."
+				]
+			},
+			"hint": "Lis les coordonnées de $A$ et de $J$ dans le repère, puis écris une représentation paramétrique de la droite."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (DF)\nplans: (ACH)\n```\n\nDans le repère $(A\\,;\\,\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AE})$, le plan $(ACH)$ a pour équation $x-y+z=0$.\n\nLa droite $(DF)$ coupe ce plan en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $D$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $F$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2/3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $D$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $F$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $D$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $F$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ce repère, $D(0\\,;\\,1\\,;\\,0)$ et $F(1\\,;\\,0\\,;\\,1)$, donc $\\overrightarrow{DF}\\begin{pmatrix}1\\\\-1\\\\1\\end{pmatrix}$.",
+					"$(DF)$ a pour représentation paramétrique $\\begin{cases}x=t\\\\y=1-t\\\\z=t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $-1+3t=0$, donc $t=\\dfrac{1}{3}$.",
+					"Le point cherché est $\\textcolor{{{color:primary.0}}}{ I(\\dfrac{1}{3}\\,;\\,\\dfrac{2}{3}\\,;\\,\\dfrac{1}{3}) }$."
+				]
+			},
+			"hint": "Lis les coordonnées de $D$ et de $F$ dans le repère, puis écris une représentation paramétrique de la droite."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $J$ est le milieu de $[CG]$.\n\n```solide\nforme: pave 5 3 3\nsommets: A B C D E F G H\npoints: J milieu CG\ndroites: (AJ)\nplans: (BDE)\n```\n\nDans le repère $(A\\,;\\,\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AE})$, le plan $(BDE)$ a pour équation $x+y+z-1=0$.\n\nLa droite $(AJ)$ coupe ce plan en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ce repère, $A(0\\,;\\,0\\,;\\,0)$ et $J(1\\,;\\,1\\,;\\,\\dfrac{1}{2})$, donc $\\overrightarrow{AJ}\\begin{pmatrix}1\\\\1\\\\\\dfrac{1}{2}\\end{pmatrix}$.",
+					"$(AJ)$ a pour représentation paramétrique $\\begin{cases}x=t\\\\y=t\\\\z=\\dfrac{1}{2}t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $-1+\\dfrac{5}{2}t=0$, donc $t=\\dfrac{2}{5}$.",
+					"Le point cherché est $\\textcolor{{{color:primary.0}}}{ I(\\dfrac{2}{5}\\,;\\,\\dfrac{2}{5}\\,;\\,\\dfrac{1}{5}) }$."
+				]
+			},
+			"hint": "Lis les coordonnées de $A$ et de $J$ dans le repère, puis écris une représentation paramétrique de la droite."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $J$ est le milieu de $[AE]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: J milieu AE\ndroites: (JC)\nplans: (BDG)\n```\n\nDans le repère $(A\\,;\\,\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AE})$, le plan $(BDG)$ a pour équation $x+y-z-1=0$.\n\nLa droite $(JC)$ coupe ce plan en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $C$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3/5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $C$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "1/2",
+							"label": "Centre du solide",
+							"message": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/5",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+						},
+						{
+							"answer": "0",
+							"label": "Point de la droite",
+							"message": "Ce sont les coordonnées de $C$, qui n'est pas dans le plan."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans ce repère, $J(0\\,;\\,0\\,;\\,\\dfrac{1}{2})$ et $C(1\\,;\\,1\\,;\\,0)$, donc $\\overrightarrow{JC}\\begin{pmatrix}1\\\\1\\\\-\\dfrac{1}{2}\\end{pmatrix}$.",
+					"$(JC)$ a pour représentation paramétrique $\\begin{cases}x=t\\\\y=t\\\\z=\\dfrac{1}{2}-\\dfrac{1}{2}t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $-\\dfrac{3}{2}+\\dfrac{5}{2}t=0$, donc $t=\\dfrac{3}{5}$.",
+					"Le point cherché est $\\textcolor{{{color:primary.0}}}{ I(\\dfrac{3}{5}\\,;\\,\\dfrac{3}{5}\\,;\\,\\dfrac{1}{5}) }$."
+				]
+			},
+			"hint": "Lis les coordonnées de $J$ et de $C$ dans le repère, puis écris une représentation paramétrique de la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/3", "1/3", "1/3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $G$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "1/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/3", "0", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/3", "1", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $G$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/3", "1/2", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/3", "1/3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/3", "1/3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $G$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/3", "1/3", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2/3", "1/3", "1/3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $B$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $H$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "1/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2/3", "0", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $B$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2/3", "1", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $H$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2/3", "1/2", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2/3", "1/3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $B$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2/3", "1/3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $H$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2/3", "1/3", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/5", "2/5", "2/5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "2/5", "2/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/2", "2/5", "2/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/5", "0", "2/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/5", "1", "2/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/5", "1/2", "2/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/5", "2/5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/5", "2/5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/5", "2/5", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "2/3", "1/3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "2/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $D$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "2/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $F$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/2", "2/3", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "1", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $D$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "0", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $F$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "1/2", "1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "2/3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $D$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "2/3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $F$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "2/3", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2/5", "2/5", "1/5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "2/5", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "2/5", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1/2", "2/5", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2/5", "0", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2/5", "1", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2/5", "1/2", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2/5", "2/5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $A$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2/5", "2/5", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3/5", "3/5", "1/5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "3/5", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "3/5", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $C$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1/2", "3/5", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3/5", "0", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3/5", "1", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $C$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Centre du solide",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3/5", "1/2", "1/5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point cherché n'est pas le centre du solide : calcule la valeur de $t$."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3/5", "3/5", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $J$, qui n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "Point de la droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3/5", "3/5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $C$, qui n'est pas dans le plan."
+			}
+		}
+	]
+}

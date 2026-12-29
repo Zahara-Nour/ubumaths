@@ -1,0 +1,816 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > représentation paramétrique",
+		"point": "TSPE-366"
+	},
+	"title": "Dire si deux représentations décrivent la même droite : pas à pas",
+	"description": "Guidé : vecteurs directeurs colinéaires, puis un point testé.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=1+t\\\\y=2t\\\\z=2-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=3+2s\\\\y=4+4s\\\\z=-2s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nOn note $\\vec{u}$ et $\\vec{v}$ les vecteurs directeurs lus sur $d$ et $d'$. Ils sont colinéaires : $\\vec{v}=k\\,\\vec{u}$ avec $k=?$.\n\nLe point $B(3\\,;\\,4\\,;\\,0)$ est sur $d'$. On cherche s'il est sur $d$ : la ligne de $x$ donne $t=?$.\n\nPour cette valeur de $t$, sur $d$ : $y=?$ et $z=?$.\n\nLes deux représentations décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Vérifie le signe avec une coordonnée."
+						},
+						{
+							"answer": "1/2",
+							"label": "Rapport inversé",
+							"message": "On cherche par quel nombre multiplier le vecteur de $d$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Résous à nouveau l'équation de la ligne de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Abscisse recopiée",
+							"message": "C'est la valeur de $x$ : il faut trouver $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "0",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "2",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}2\\\\4\\\\-2\\end{pmatrix}$ : $k=\\textcolor{{{color:primary.0}}}{ 2 }$.",
+					"$1+t=3$ donne $t=\\textcolor{{{color:primary.0}}}{ 2 }$, puis $y=\\textcolor{{{color:primary.0}}}{ 4 }$ et $z=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"On retrouve $B$ : les deux droites ont la même direction et un point commun. Les représentations décrivent **la même droite**."
+				]
+			},
+			"hint": "Même direction et un point commun : c'est la même droite. Même direction sans point commun : elles sont strictement parallèles."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=2+t\\\\y=1-t\\\\z=-1+3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=4-s\\\\y=-1+s\\\\z=4-3s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nOn note $\\vec{u}$ et $\\vec{v}$ les vecteurs directeurs lus sur $d$ et $d'$. Ils sont colinéaires : $\\vec{v}=k\\,\\vec{u}$ avec $k=?$.\n\nLe point $B(4\\,;\\,-1\\,;\\,4)$ est sur $d'$. On cherche s'il est sur $d$ : la ligne de $x$ donne $t=?$.\n\nPour cette valeur de $t$, sur $d$ : $y=?$ et $z=?$.\n\nLes deux représentations décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le signe avec une coordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Résous à nouveau l'équation de la ligne de $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Abscisse recopiée",
+							"message": "C'est la valeur de $x$ : il faut trouver $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "1",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "-7",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "-1",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même droite",
+							"message": "Vérifie les deux conditions : même direction, et un point commun."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}1\\\\-1\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-1\\\\1\\\\-3\\end{pmatrix}$ : $k=\\textcolor{{{color:primary.0}}}{ -1 }$.",
+					"$2+t=4$ donne $t=\\textcolor{{{color:primary.0}}}{ 2 }$, puis $y=\\textcolor{{{color:primary.0}}}{ -1 }$ et $z=\\textcolor{{{color:primary.0}}}{ 5 }$.",
+					"On ne retrouve pas $B$ : il n'est pas sur $d$. Les représentations décrivent **deux droites strictement parallèles**."
+				]
+			},
+			"hint": "Même direction et un point commun : c'est la même droite. Même direction sans point commun : elles sont strictement parallèles."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=2t\\\\y=3+t\\\\z=1-2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=-2-4s\\\\y=2-2s\\\\z=3+4s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nOn note $\\vec{u}$ et $\\vec{v}$ les vecteurs directeurs lus sur $d$ et $d'$. Ils sont colinéaires : $\\vec{v}=k\\,\\vec{u}$ avec $k=?$.\n\nLe point $B(-2\\,;\\,2\\,;\\,3)$ est sur $d'$. On cherche s'il est sur $d$ : la ligne de $x$ donne $t=?$.\n\nPour cette valeur de $t$, sur $d$ : $y=?$ et $z=?$.\n\nLes deux représentations décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie le signe avec une coordonnée."
+						},
+						{
+							"answer": "-1/2",
+							"label": "Rapport inversé",
+							"message": "On cherche par quel nombre multiplier le vecteur de $d$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Résous à nouveau l'équation de la ligne de $x$."
+						},
+						{
+							"answer": "-2",
+							"label": "Abscisse recopiée",
+							"message": "C'est la valeur de $x$ : il faut trouver $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "3",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "1",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-4\\\\-2\\\\4\\end{pmatrix}$ : $k=\\textcolor{{{color:primary.0}}}{ -2 }$.",
+					"$2t=-2$ donne $t=\\textcolor{{{color:primary.0}}}{ -1 }$, puis $y=\\textcolor{{{color:primary.0}}}{ 2 }$ et $z=\\textcolor{{{color:primary.0}}}{ 3 }$.",
+					"On retrouve $B$ : les deux droites ont la même direction et un point commun. Les représentations décrivent **la même droite**."
+				]
+			},
+			"hint": "Même direction et un point commun : c'est la même droite. Même direction sans point commun : elles sont strictement parallèles."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=5-t\\\\y=-2+3t\\\\z=t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=2-3s\\\\y=7+9s\\\\z=4+3s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nOn note $\\vec{u}$ et $\\vec{v}$ les vecteurs directeurs lus sur $d$ et $d'$. Ils sont colinéaires : $\\vec{v}=k\\,\\vec{u}$ avec $k=?$.\n\nLe point $B(2\\,;\\,7\\,;\\,4)$ est sur $d'$. On cherche s'il est sur $d$ : la ligne de $x$ donne $t=?$.\n\nPour cette valeur de $t$, sur $d$ : $y=?$ et $z=?$.\n\nLes deux représentations décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe avec une coordonnée."
+						},
+						{
+							"answer": "1/3",
+							"label": "Rapport inversé",
+							"message": "On cherche par quel nombre multiplier le vecteur de $d$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Résous à nouveau l'équation de la ligne de $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Abscisse recopiée",
+							"message": "C'est la valeur de $x$ : il faut trouver $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "7",
+					"expectedErrors": [
+						{
+							"answer": "-11",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "-2",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						},
+						{
+							"answer": "0",
+							"label": "Terme constant seul",
+							"message": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même droite",
+							"message": "Vérifie les deux conditions : même direction, et un point commun."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\begin{pmatrix}-1\\\\3\\\\1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-3\\\\9\\\\3\\end{pmatrix}$ : $k=\\textcolor{{{color:primary.0}}}{ 3 }$.",
+					"$5-t=2$ donne $t=\\textcolor{{{color:primary.0}}}{ 3 }$, puis $y=\\textcolor{{{color:primary.0}}}{ 7 }$ et $z=\\textcolor{{{color:primary.0}}}{ 3 }$.",
+					"On ne retrouve pas $B$ : il n'est pas sur $d$. Les représentations décrivent **deux droites strictement parallèles**."
+				]
+			},
+			"hint": "Même direction et un point commun : c'est la même droite. Même direction sans point commun : elles sont strictement parallèles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "4", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2", "2", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe avec une coordonnée."
+			}
+		},
+		{
+			"description": "Rapport inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "2", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche par quel nombre multiplier le vecteur de $d$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "-2", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation de la ligne de $x$."
+			}
+		},
+		{
+			"description": "Abscisse recopiée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : il faut trouver $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "-4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "4", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "4", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "4", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "4", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "2", "-1", "5", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "2", "-1", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe avec une coordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "-2", "-1", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation de la ligne de $x$."
+			}
+		},
+		{
+			"description": "Abscisse recopiée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "4", "-1", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : il faut trouver $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "2", "3", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "2", "1", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "2", "-1", "-7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "2", "-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Même droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "2", "-1", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : même direction, et un point commun."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "2", "-1", "5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-1", "2", "3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "-1", "2", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe avec une coordonnée."
+			}
+		},
+		{
+			"description": "Rapport inversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1/2", "-1", "2", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche par quel nombre multiplier le vecteur de $d$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "1", "2", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation de la ligne de $x$."
+			}
+		},
+		{
+			"description": "Abscisse recopiée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-2", "2", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : il faut trouver $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-1", "4", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-1", "3", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-1", "2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-1", "2", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-1", "2", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "-1", "2", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3", "7", "3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-3", "3", "7", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe avec une coordonnée."
+			}
+		},
+		{
+			"description": "Rapport inversé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/3", "3", "7", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche par quel nombre multiplier le vecteur de $d$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "-3", "7", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation de la ligne de $x$."
+			}
+		},
+		{
+			"description": "Abscisse recopiée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "2", "7", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : il faut trouver $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3", "-11", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3", "-2", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3", "7", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Terme constant seul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3", "7", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée, en gardant les signes."
+			}
+		},
+		{
+			"description": "Même droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3", "7", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : même direction, et un point commun."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3", "7", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		}
+	]
+}

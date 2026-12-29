@@ -1,0 +1,668 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-367"
+	},
+	"title": "Écrire une équation d'un plan sans vecteur normal donné : pas à pas",
+	"description": "Guidé : un vecteur normal, un point du plan, puis l'équation.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,0\\,;\\,3)$ et $B(3\\,;\\,4\\,;\\,1)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUn vecteur normal à $\\mathcal{P}$ est $\\vec{n}$ $?$.\n\nUn point de $\\mathcal{P}$ est $I(?\\,;\\,?\\,;\\,?)$, le milieu de $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(2;4;-2)",
+					"expectedErrors": [
+						{
+							"answer": "(4;4;4)",
+							"label": "Somme au lieu de la différence",
+							"message": "Les coordonnées de $\\overrightarrow{AB}$ sont des différences."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Moitié oubliée",
+							"message": "La coordonnée du milieu est la moitié de la somme."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Moitié oubliée",
+							"message": "La coordonnée du milieu est la moitié de la somme."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Moitié oubliée",
+							"message": "La coordonnée du milieu est la moitié de la somme."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2x+4y-2z-8=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+4y-2z+8=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x+4y-2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2x+2y+2z-8=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est normal à $\\mathcal{P}$ : $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}2\\\\4\\\\-2\\end{pmatrix} }$. Le milieu est $\\textcolor{{{color:primary.0}}}{ I(2\\,;\\,2\\,;\\,2) }$.",
+					"$\\mathcal{P}$ a une équation de la forme $2x+4y-2z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $2\\times2+4\\times2-2\\times2+d=0$, donc $d=-8$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x+4y-2z-8=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Il faut un vecteur normal et un point du plan. Le point donne la constante."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(2\\,;\\,-1\\,;\\,1)$ et le plan $\\mathcal{Q}$ d'équation $x+3y-2z+4=0$.\n\n$\\mathcal{P}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$.\n\nUn vecteur normal à $\\mathcal{P}$ est $\\vec{n}$ $?$.\n\nUn point de $\\mathcal{P}$ est $A(?\\,;\\,?\\,;\\,?)$, donné par l'énoncé.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(1;3;-2)",
+					"expectedErrors": [
+						{
+							"answer": "(2;-1;1)",
+							"label": "Point pris pour le vecteur",
+							"message": "Le vecteur normal se lit sur l'équation de l'autre plan."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Coordonnée à revoir",
+							"message": "Vérifie cette coordonnée dans l'énoncé."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnée à revoir",
+							"message": "Vérifie cette coordonnée dans l'énoncé."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Coordonnée à revoir",
+							"message": "Vérifie cette coordonnée dans l'énoncé."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "x+3y-2z+3=0",
+					"expectedErrors": [
+						{
+							"answer": "x+3y-2z-3=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "x+3y-2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2x-y+z+3=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ et $\\mathcal{Q}$ ont les mêmes vecteurs normaux : $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}1\\\\3\\\\-2\\end{pmatrix} }$.",
+					"$\\mathcal{P}$ a une équation de la forme $x+3y-2z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2+3\\times(-1)-2\\times1+d=0$, donc $d=3$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ x+3y-2z+3=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Il faut un vecteur normal et un point du plan. Le point donne la constante."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,2\\,;\\,-1)$ et la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=3+2t\\\\y=-t\\\\z=4+3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$\\mathcal{P}$ est le plan passant par $A$ et orthogonal à $d$.\n\nUn vecteur normal à $\\mathcal{P}$ est $\\vec{n}$ $?$.\n\nUn point de $\\mathcal{P}$ est $A(?\\,;\\,?\\,;\\,?)$, donné par l'énoncé.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(2;-1;3)",
+					"expectedErrors": [
+						{
+							"answer": "(3;0;4)",
+							"label": "Point lu au lieu du vecteur",
+							"message": "Le vecteur directeur de $d$ se lit sur les coefficients de $t$."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Coordonnée à revoir",
+							"message": "Vérifie cette coordonnée dans l'énoncé."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Coordonnée à revoir",
+							"message": "Vérifie cette coordonnée dans l'énoncé."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnée à revoir",
+							"message": "Vérifie cette coordonnée dans l'énoncé."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2x-y+3z+3=0",
+					"expectedErrors": [
+						{
+							"answer": "2x-y+3z-3=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x-y+3z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x+2y-z+3=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur directeur de $d$ est normal à $\\mathcal{P}$ : $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix} }$.",
+					"$\\mathcal{P}$ a une équation de la forme $2x-y+3z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2\\times1-2+3\\times(-1)+d=0$, donc $d=3$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x-y+3z+3=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Il faut un vecteur normal et un point du plan. Le point donne la constante."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-1\\,;\\,2\\,;\\,0)$ et $B(3\\,;\\,0\\,;\\,2)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUn vecteur normal à $\\mathcal{P}$ est $\\vec{n}$ $?$.\n\nUn point de $\\mathcal{P}$ est $I(?\\,;\\,?\\,;\\,?)$, le milieu de $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(4;-2;2)",
+					"expectedErrors": [
+						{
+							"answer": "(2;2;2)",
+							"label": "Somme au lieu de la différence",
+							"message": "Les coordonnées de $\\overrightarrow{AB}$ sont des différences."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Moitié oubliée",
+							"message": "La coordonnée du milieu est la moitié de la somme."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Moitié oubliée",
+							"message": "La coordonnée du milieu est la moitié de la somme."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Moitié oubliée",
+							"message": "La coordonnée du milieu est la moitié de la somme."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4x-2y+2z-4=0",
+					"expectedErrors": [
+						{
+							"answer": "4x-2y+2z+4=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x-2y+2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x+y+z-4=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est normal à $\\mathcal{P}$ : $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}4\\\\-2\\\\2\\end{pmatrix} }$. Le milieu est $\\textcolor{{{color:primary.0}}}{ I(1\\,;\\,1\\,;\\,1) }$.",
+					"$\\mathcal{P}$ a une équation de la forme $4x-2y+2z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $4\\times1-2\\times1+2\\times1+d=0$, donc $d=-4$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 4x-2y+2z-4=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Il faut un vecteur normal et un point du plan. Le point donne la constante."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;4;-2)", "2", "2", "2", "2x+4y-2z-8=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu de la différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(4;4;4)", "2", "2", "2", "2x+4y-2z-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées de $\\overrightarrow{AB}$ sont des différences."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;4;-2)", "4", "2", "2", "2x+4y-2z-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coordonnée du milieu est la moitié de la somme."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;4;-2)", "2", "4", "2", "2x+4y-2z-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coordonnée du milieu est la moitié de la somme."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;4;-2)", "2", "2", "4", "2x+4y-2z-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coordonnée du milieu est la moitié de la somme."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;4;-2)", "2", "2", "2", "2x+4y-2z+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;4;-2)", "2", "2", "2", "2x+4y-2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;4;-2)", "2", "2", "2", "2x+2y+2z-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1;3;-2)", "2", "-1", "1", "x+3y-2z+3=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point pris pour le vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(2;-1;1)", "2", "-1", "1", "x+3y-2z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur normal se lit sur l'équation de l'autre plan."
+			}
+		},
+		{
+			"description": "Coordonnée à revoir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1;3;-2)", "-2", "-1", "1", "x+3y-2z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie cette coordonnée dans l'énoncé."
+			}
+		},
+		{
+			"description": "Coordonnée à revoir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1;3;-2)", "2", "1", "1", "x+3y-2z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie cette coordonnée dans l'énoncé."
+			}
+		},
+		{
+			"description": "Coordonnée à revoir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1;3;-2)", "2", "-1", "-1", "x+3y-2z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie cette coordonnée dans l'énoncé."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1;3;-2)", "2", "-1", "1", "x+3y-2z-3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1;3;-2)", "2", "-1", "1", "x+3y-2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(1;3;-2)", "2", "-1", "1", "2x-y+z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(2;-1;3)", "1", "2", "-1", "2x-y+3z+3=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point lu au lieu du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(3;0;4)", "1", "2", "-1", "2x-y+3z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur de $d$ se lit sur les coefficients de $t$."
+			}
+		},
+		{
+			"description": "Coordonnée à revoir",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(2;-1;3)", "-1", "2", "-1", "2x-y+3z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie cette coordonnée dans l'énoncé."
+			}
+		},
+		{
+			"description": "Coordonnée à revoir",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(2;-1;3)", "1", "-2", "-1", "2x-y+3z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie cette coordonnée dans l'énoncé."
+			}
+		},
+		{
+			"description": "Coordonnée à revoir",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(2;-1;3)", "1", "2", "1", "2x-y+3z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie cette coordonnée dans l'énoncé."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(2;-1;3)", "1", "2", "-1", "2x-y+3z-3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(2;-1;3)", "1", "2", "-1", "2x-y+3z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(2;-1;3)", "1", "2", "-1", "x+2y-z+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(4;-2;2)", "1", "1", "1", "4x-2y+2z-4=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu de la différence",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(2;2;2)", "1", "1", "1", "4x-2y+2z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées de $\\overrightarrow{AB}$ sont des différences."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(4;-2;2)", "2", "1", "1", "4x-2y+2z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coordonnée du milieu est la moitié de la somme."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(4;-2;2)", "1", "2", "1", "4x-2y+2z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coordonnée du milieu est la moitié de la somme."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(4;-2;2)", "1", "1", "2", "4x-2y+2z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La coordonnée du milieu est la moitié de la somme."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(4;-2;2)", "1", "1", "1", "4x-2y+2z+4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(4;-2;2)", "1", "1", "1", "4x-2y+2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(4;-2;2)", "1", "1", "1", "x+y+z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		}
+	]
+}

@@ -1,0 +1,437 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > représentation paramétrique",
+		"point": "TSPE-366"
+	},
+	"title": "Dire si deux représentations décrivent la même droite",
+	"description": "La même droite, deux droites strictement parallèles, ou deux directions différentes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=1+t\\\\y=2-t\\\\z=-1+2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=3-2s\\\\y=2s\\\\z=3-4s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nElles décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $d$, on lit $\\vec{u}\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}$ ; sur $d'$, on lit $\\vec{v}\\begin{pmatrix}-2\\\\2\\\\-4\\end{pmatrix}$.",
+					"$\\vec{v}=-2\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(3\\,;\\,0\\,;\\,3)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=2$. Pour cette valeur, le point de $d$ est $(3\\,;\\,0\\,;\\,3)$ : c'est $B$.",
+					"Elles décrivent **la même droite**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=2t\\\\y=1+t\\\\z=3-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=2+4s\\\\y=2+2s\\\\z=4-2s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nElles décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même droite",
+							"message": "Vérifie les deux conditions : même direction, et un point commun."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $d$, on lit $\\vec{u}\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$ ; sur $d'$, on lit $\\vec{v}\\begin{pmatrix}4\\\\2\\\\-2\\end{pmatrix}$.",
+					"$\\vec{v}=2\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(2\\,;\\,2\\,;\\,4)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=1$. Pour cette valeur, le point de $d$ est $(2\\,;\\,2\\,;\\,2)$ : ce n'est pas $B$.",
+					"Elles décrivent **deux droites strictement parallèles**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=2+t\\\\y=-1+3t\\\\z=t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=2+3s\\\\y=-1+s\\\\z=s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nElles décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même droite",
+							"message": "Vérifie les deux conditions : même direction, et un point commun."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $d$, on lit $\\vec{u}\\begin{pmatrix}1\\\\3\\\\1\\end{pmatrix}$ ; sur $d'$, on lit $\\vec{v}\\begin{pmatrix}3\\\\1\\\\1\\end{pmatrix}$.",
+					"Ces vecteurs ne sont pas colinéaires. Un point commun ne suffit pas.",
+					"Elles décrivent **deux droites de directions différentes**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=4-3t\\\\y=t\\\\z=1+2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=1+3s\\\\y=1-s\\\\z=3-2s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nElles décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $d$, on lit $\\vec{u}\\begin{pmatrix}-3\\\\1\\\\2\\end{pmatrix}$ ; sur $d'$, on lit $\\vec{v}\\begin{pmatrix}3\\\\-1\\\\-2\\end{pmatrix}$.",
+					"$\\vec{v}=-\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(1\\,;\\,1\\,;\\,3)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=1$. Pour cette valeur, le point de $d$ est $(1\\,;\\,1\\,;\\,3)$ : c'est $B$.",
+					"Elles décrivent **la même droite**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=1+2t\\\\y=1\\\\z=1-3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=5-2s\\\\y=1\\\\z=-4+3s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nElles décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même droite",
+							"message": "Vérifie les deux conditions : même direction, et un point commun."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $d$, on lit $\\vec{u}\\begin{pmatrix}2\\\\0\\\\-3\\end{pmatrix}$ ; sur $d'$, on lit $\\vec{v}\\begin{pmatrix}-2\\\\0\\\\3\\end{pmatrix}$.",
+					"$\\vec{v}=-\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(5\\,;\\,1\\,;\\,-4)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=2$. Pour cette valeur, le point de $d$ est $(5\\,;\\,1\\,;\\,-5)$ : ce n'est pas $B$.",
+					"Elles décrivent **deux droites strictement parallèles**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=3+t\\\\y=2-2t\\\\z=-2+t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=4+2s\\\\y=-4s\\\\z=-1+3s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nElles décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même droite",
+							"message": "Vérifie les deux conditions : même direction, et un point commun."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $d$, on lit $\\vec{u}\\begin{pmatrix}1\\\\-2\\\\1\\end{pmatrix}$ ; sur $d'$, on lit $\\vec{v}\\begin{pmatrix}2\\\\-4\\\\3\\end{pmatrix}$.",
+					"Ces vecteurs ne sont pas colinéaires. Un point commun ne suffit pas.",
+					"Elles décrivent **deux droites de directions différentes**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les deux représentations paramétriques :\n\n$$d : \\begin{cases}x=-1+2t\\\\y=3-2t\\\\z=t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=3+s\\\\y=-1-s\\\\z=2+\\dfrac{1}{2}s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nElles décrivent :\n\n```choix\nmelanger: non\n- la même droite\n- deux droites strictement parallèles\n- deux droites de directions différentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+						},
+						{
+							"answer": "2",
+							"label": "Directions différentes",
+							"message": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $d$, on lit $\\vec{u}\\begin{pmatrix}2\\\\-2\\\\1\\end{pmatrix}$ ; sur $d'$, on lit $\\vec{v}\\begin{pmatrix}1\\\\-1\\\\\\dfrac{1}{2}\\end{pmatrix}$.",
+					"$\\vec{v}=\\dfrac{1}{2}\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(3\\,;\\,-1\\,;\\,2)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=2$. Pour cette valeur, le point de $d$ est $(3\\,;\\,-1\\,;\\,2)$ : c'est $B$.",
+					"Elles décrivent **la même droite**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : même direction, et un point commun."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : même direction, et un point commun."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : même direction, et un point commun."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : même direction, et un point commun."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs, puis teste un point de $d'$ dans la représentation de $d$."
+			}
+		},
+		{
+			"description": "Directions différentes",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs directeurs : ils sont colinéaires."
+			}
+		}
+	]
+}

@@ -1,0 +1,619 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-566"
+	},
+	"title": "Calculer les coordonnées d'un vecteur dans une base : cas 1",
+	"description": "Le système se résout ligne par ligne.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}1\\\\2\\\\1\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}0\\\\1\\\\3\\end{pmatrix}$, $\\vec{w}\\begin{pmatrix}0\\\\0\\\\2\\end{pmatrix}$ et $\\vec{t}\\begin{pmatrix}3\\\\5\\\\4\\end{pmatrix}$.\n\n$(\\vec{u},\\vec{v},\\vec{w})$ est une base de l'espace. Dans cette base, les coordonnées de $\\vec{t}$ sont $(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$ donne $\\begin{cases}a=3\\\\2a+b=5\\\\a+3b+2c=4\\end{cases}$.",
+					"La première ligne donne $a=3$. La deuxième donne alors $b=-1$, puis la troisième $c=2$.",
+					"Les coordonnées cherchées sont $\\textcolor{{{color:primary.0}}}{ (3\\,;\\,-1\\,;\\,2) }$."
+				]
+			},
+			"hint": "Écris le système donné par $a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$, $\\vec{w}\\begin{pmatrix}0\\\\3\\\\1\\end{pmatrix}$ et $\\vec{t}\\begin{pmatrix}6\\\\-5\\\\-2\\end{pmatrix}$.\n\n$(\\vec{u},\\vec{v},\\vec{w})$ est une base de l'espace. Dans cette base, les coordonnées de $\\vec{t}$ sont $(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$ donne $\\begin{cases}2a+b=6\\\\a+3c=-5\\\\c=-2\\end{cases}$.",
+					"La troisième ligne donne $c=-2$. La deuxième donne alors $a=1$, puis la première $b=4$.",
+					"Les coordonnées cherchées sont $\\textcolor{{{color:primary.0}}}{ (1\\,;\\,4\\,;\\,-2) }$."
+				]
+			},
+			"hint": "Écris le système donné par $a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}0\\\\1\\\\4\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$, $\\vec{w}\\begin{pmatrix}3\\\\2\\\\1\\end{pmatrix}$ et $\\vec{t}\\begin{pmatrix}6\\\\3\\\\3\\end{pmatrix}$.\n\n$(\\vec{u},\\vec{v},\\vec{w})$ est une base de l'espace. Dans cette base, les coordonnées de $\\vec{t}$ sont $(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-5",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$ donne $\\begin{cases}3c=6\\\\a+2c=3\\\\4a+b+c=3\\end{cases}$.",
+					"La première ligne donne $c=2$. La deuxième donne alors $a=-1$, puis la troisième $b=5$.",
+					"Les coordonnées cherchées sont $\\textcolor{{{color:primary.0}}}{ (-1\\,;\\,5\\,;\\,2) }$."
+				]
+			},
+			"hint": "Écris le système donné par $a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}1\\\\3\\\\0\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$, $\\vec{w}\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ et $\\vec{t}\\begin{pmatrix}-3\\\\3\\\\-3\\end{pmatrix}$.\n\n$(\\vec{u},\\vec{v},\\vec{w})$ est une base de l'espace. Dans cette base, les coordonnées de $\\vec{t}$ sont $(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$ donne $\\begin{cases}a+2b+c=-3\\\\3a+b=3\\\\b=-3\\end{cases}$.",
+					"La troisième ligne donne $b=-3$. La deuxième donne alors $a=2$, puis la première $c=1$.",
+					"Les coordonnées cherchées sont $\\textcolor{{{color:primary.0}}}{ (2\\,;\\,-3\\,;\\,1) }$."
+				]
+			},
+			"hint": "Écris le système donné par $a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}0\\\\2\\\\0\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$, $\\vec{w}\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}$ et $\\vec{t}\\begin{pmatrix}-5\\\\12\\\\-3\\end{pmatrix}$.\n\n$(\\vec{u},\\vec{v},\\vec{w})$ est une base de l'espace. Dans cette base, les coordonnées de $\\vec{t}$ sont $(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Coordonnées du repère",
+							"message": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+						},
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "Vérifie ce nombre dans les trois lignes du système."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$ donne $\\begin{cases}b+2c=-5\\\\2a+b-c=12\\\\c=-3\\end{cases}$.",
+					"La troisième ligne donne $c=-3$. La première donne alors $b=1$, puis la deuxième $a=4$.",
+					"Les coordonnées cherchées sont $\\textcolor{{{color:primary.0}}}{ (4\\,;\\,1\\,;\\,-3) }$."
+				]
+			},
+			"hint": "Écris le système donné par $a\\vec{u}+b\\vec{v}+c\\vec{w}=\\vec{t}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "-1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-3", "-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "-1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "4", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6", "4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-5", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "5", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6", "5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "-5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "5", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "-3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-3", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "-3", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "1", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-5", "1", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4", "1", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Coordonnées du repère",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "12", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\vec{t}$ dans le repère de départ, pas dans la base demandée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "-1", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ce nombre dans les trois lignes du système."
+			}
+		}
+	]
+}

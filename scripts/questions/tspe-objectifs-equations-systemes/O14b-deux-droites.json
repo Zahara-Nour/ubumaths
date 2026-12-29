@@ -1,0 +1,381 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-568"
+	},
+	"title": "Interpréter géométriquement les solutions d'un système : cas 2",
+	"description": "Deux droites.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs ne sont pas colinéaires. Le système d'inconnues $t$ et $s$ a un seul couple solution, $(2\\,;\\,-1)$.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Il faudrait une infinité de solutions."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Il y a un seul point commun.", "Conclusion : **les droites sont sécantes**."]
+			},
+			"hint": "Compte les points communs, puis regarde les vecteurs directeurs."
+		},
+		{
+			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs ne sont pas colinéaires. Le système d'inconnues $t$ et $s$ a aucune solution.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Il faudrait un seul couple solution."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Il faudrait une infinité de solutions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a aucun point commun et les directions sont différentes.",
+					"Conclusion : **les droites ne sont pas coplanaires**."
+				]
+			},
+			"hint": "Compte les points communs, puis regarde les vecteurs directeurs."
+		},
+		{
+			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs sont colinéaires. Le système d'inconnues $t$ et $s$ a aucune solution.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Il faudrait un seul couple solution."
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Il faudrait une infinité de solutions."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a aucun point commun et les droites ont la même direction.",
+					"Conclusion : **les droites sont strictement parallèles**."
+				]
+			},
+			"hint": "Compte les points communs, puis regarde les vecteurs directeurs."
+		},
+		{
+			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs sont colinéaires. Le système d'inconnues $t$ et $s$ a une infinité de solutions.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Il faudrait un seul couple solution."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a une infinité de points communs.",
+					"Conclusion : **les droites sont confondues**."
+				]
+			},
+			"hint": "Compte les points communs, puis regarde les vecteurs directeurs."
+		},
+		{
+			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs ne sont pas colinéaires. Le système d'inconnues $t$ et $s$ a un seul couple solution, $(0\\,;\\,0)$.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Il faudrait une infinité de solutions."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le couple $(0\\,;\\,0)$ est bien une solution : il donne un seul point commun.",
+					"Conclusion : **les droites sont sécantes**."
+				]
+			},
+			"hint": "Compte les points communs, puis regarde les vecteurs directeurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une infinité de solutions."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait un seul couple solution."
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une infinité de solutions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait un seul couple solution."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une infinité de solutions."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait un seul couple solution."
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs colinéaires."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une infinité de solutions."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait aucune solution et des vecteurs directeurs non colinéaires."
+			}
+		}
+	]
+}

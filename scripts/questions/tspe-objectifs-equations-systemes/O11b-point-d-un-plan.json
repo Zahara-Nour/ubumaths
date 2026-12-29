@@ -1,0 +1,389 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-567"
+	},
+	"title": "Écrire le système qui traduit un problème de géométrie dans l'espace : cas 2",
+	"description": "Point d'un plan défini par trois points.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A(1\\,;\\,0\\,;\\,2)$, $B(3\\,;\\,1\\,;\\,1)$, $C(0\\,;\\,2\\,;\\,5)$ et $D(4\\,;\\,-1\\,;\\,3)$.\n\n$A$, $B$ et $C$ ne sont pas alignés. On cherche si $D$ est dans le plan $(ABC)$ : on cherche des réels $a$ et $b$.\n\nLe système qui traduit ce problème est :\n\n```choix\n- $\\begin{cases}2a-b=3\\\\a+2b=-1\\\\-a+3b=1\\end{cases}$\n- $\\begin{cases}3a=4\\\\a+2b=-1\\\\a+5b=3\\end{cases}$\n- $\\begin{cases}2a-b=4\\\\a+2b=-1\\\\-a+3b=3\\end{cases}$\n- $\\begin{cases}2a-b=0\\\\a+2b=0\\\\-a+3b=0\\end{cases}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnées des points",
+							"message": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+						},
+						{
+							"answer": "2",
+							"label": "Point D au lieu du vecteur",
+							"message": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+						},
+						{
+							"answer": "3",
+							"label": "Second membre nul",
+							"message": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ est dans le plan $(ABC)$ quand il existe $a$ et $b$ tels que $\\overrightarrow{AD}=a\\overrightarrow{AB}+b\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$, $\\overrightarrow{AC}\\begin{pmatrix}-1\\\\2\\\\3\\end{pmatrix}$ et $\\overrightarrow{AD}\\begin{pmatrix}3\\\\-1\\\\1\\end{pmatrix}$.",
+					"Le système est $\\textcolor{{{color:primary.0}}}{ \\begin{cases}2a-b=3\\\\a+2b=-1\\\\-a+3b=1\\end{cases} }$."
+				]
+			},
+			"hint": "Deux vecteurs non colinéaires dirigent le plan : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A(2\\,;\\,-1\\,;\\,1)$, $B(1\\,;\\,3\\,;\\,2)$, $C(4\\,;\\,0\\,;\\,-1)$ et $D(0\\,;\\,5\\,;\\,2)$.\n\n$A$, $B$ et $C$ ne sont pas alignés. On cherche si $D$ est dans le plan $(ABC)$ : on cherche des réels $a$ et $b$.\n\nLe système qui traduit ce problème est :\n\n```choix\n- $\\begin{cases}-a+2b=-2\\\\4a+b=6\\\\a-2b=1\\end{cases}$\n- $\\begin{cases}a+4b=0\\\\3a=5\\\\2a-b=2\\end{cases}$\n- $\\begin{cases}-a+2b=0\\\\4a+b=5\\\\a-2b=2\\end{cases}$\n- $\\begin{cases}-a+2b=0\\\\4a+b=0\\\\a-2b=0\\end{cases}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnées des points",
+							"message": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+						},
+						{
+							"answer": "2",
+							"label": "Point D au lieu du vecteur",
+							"message": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+						},
+						{
+							"answer": "3",
+							"label": "Second membre nul",
+							"message": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ est dans le plan $(ABC)$ quand il existe $a$ et $b$ tels que $\\overrightarrow{AD}=a\\overrightarrow{AB}+b\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}-1\\\\4\\\\1\\end{pmatrix}$, $\\overrightarrow{AC}\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$ et $\\overrightarrow{AD}\\begin{pmatrix}-2\\\\6\\\\1\\end{pmatrix}$.",
+					"Le système est $\\textcolor{{{color:primary.0}}}{ \\begin{cases}-a+2b=-2\\\\4a+b=6\\\\a-2b=1\\end{cases} }$."
+				]
+			},
+			"hint": "Deux vecteurs non colinéaires dirigent le plan : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A(-1\\,;\\,2\\,;\\,0)$, $B(2\\,;\\,3\\,;\\,1)$, $C(1\\,;\\,-1\\,;\\,4)$ et $D(3\\,;\\,0\\,;\\,2)$.\n\n$A$, $B$ et $C$ ne sont pas alignés. On cherche si $D$ est dans le plan $(ABC)$ : on cherche des réels $a$ et $b$.\n\nLe système qui traduit ce problème est :\n\n```choix\n- $\\begin{cases}3a+2b=4\\\\a-3b=-2\\\\a+4b=2\\end{cases}$\n- $\\begin{cases}2a+b=3\\\\3a-b=0\\\\a+4b=2\\end{cases}$\n- $\\begin{cases}3a+2b=3\\\\a-3b=0\\\\a+4b=2\\end{cases}$\n- $\\begin{cases}3a+2b=0\\\\a-3b=0\\\\a+4b=0\\end{cases}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnées des points",
+							"message": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+						},
+						{
+							"answer": "2",
+							"label": "Point D au lieu du vecteur",
+							"message": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+						},
+						{
+							"answer": "3",
+							"label": "Second membre nul",
+							"message": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ est dans le plan $(ABC)$ quand il existe $a$ et $b$ tels que $\\overrightarrow{AD}=a\\overrightarrow{AB}+b\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\1\\\\1\\end{pmatrix}$, $\\overrightarrow{AC}\\begin{pmatrix}2\\\\-3\\\\4\\end{pmatrix}$ et $\\overrightarrow{AD}\\begin{pmatrix}4\\\\-2\\\\2\\end{pmatrix}$.",
+					"Le système est $\\textcolor{{{color:primary.0}}}{ \\begin{cases}3a+2b=4\\\\a-3b=-2\\\\a+4b=2\\end{cases} }$."
+				]
+			},
+			"hint": "Deux vecteurs non colinéaires dirigent le plan : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A(1\\,;\\,1\\,;\\,-2)$, $B(0\\,;\\,4\\,;\\,1)$, $C(3\\,;\\,2\\,;\\,0)$ et $D(2\\,;\\,-3\\,;\\,5)$.\n\n$A$, $B$ et $C$ ne sont pas alignés. On cherche si $D$ est dans le plan $(ABC)$ : on cherche des réels $a$ et $b$.\n\nLe système qui traduit ce problème est :\n\n```choix\n- $\\begin{cases}-a+2b=1\\\\3a+b=-4\\\\3a+2b=7\\end{cases}$\n- $\\begin{cases}3b=2\\\\4a+2b=-3\\\\a=5\\end{cases}$\n- $\\begin{cases}-a+2b=2\\\\3a+b=-3\\\\3a+2b=5\\end{cases}$\n- $\\begin{cases}-a+2b=0\\\\3a+b=0\\\\3a+2b=0\\end{cases}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnées des points",
+							"message": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+						},
+						{
+							"answer": "2",
+							"label": "Point D au lieu du vecteur",
+							"message": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+						},
+						{
+							"answer": "3",
+							"label": "Second membre nul",
+							"message": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ est dans le plan $(ABC)$ quand il existe $a$ et $b$ tels que $\\overrightarrow{AD}=a\\overrightarrow{AB}+b\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}-1\\\\3\\\\3\\end{pmatrix}$, $\\overrightarrow{AC}\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix}$ et $\\overrightarrow{AD}\\begin{pmatrix}1\\\\-4\\\\7\\end{pmatrix}$.",
+					"Le système est $\\textcolor{{{color:primary.0}}}{ \\begin{cases}-a+2b=1\\\\3a+b=-4\\\\3a+2b=7\\end{cases} }$."
+				]
+			},
+			"hint": "Deux vecteurs non colinéaires dirigent le plan : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A(3\\,;\\,0\\,;\\,1)$, $B(5\\,;\\,2\\,;\\,0)$, $C(1\\,;\\,1\\,;\\,4)$ et $D(2\\,;\\,3\\,;\\,-1)$.\n\n$A$, $B$ et $C$ ne sont pas alignés. On cherche si $D$ est dans le plan $(ABC)$ : on cherche des réels $a$ et $b$.\n\nLe système qui traduit ce problème est :\n\n```choix\n- $\\begin{cases}2a-2b=-1\\\\2a+b=3\\\\-a+3b=-2\\end{cases}$\n- $\\begin{cases}5a+b=2\\\\2a+b=3\\\\4b=-1\\end{cases}$\n- $\\begin{cases}2a-2b=2\\\\2a+b=3\\\\-a+3b=-1\\end{cases}$\n- $\\begin{cases}2a-2b=0\\\\2a+b=0\\\\-a+3b=0\\end{cases}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnées des points",
+							"message": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+						},
+						{
+							"answer": "2",
+							"label": "Point D au lieu du vecteur",
+							"message": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+						},
+						{
+							"answer": "3",
+							"label": "Second membre nul",
+							"message": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ est dans le plan $(ABC)$ quand il existe $a$ et $b$ tels que $\\overrightarrow{AD}=a\\overrightarrow{AB}+b\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\2\\\\-1\\end{pmatrix}$, $\\overrightarrow{AC}\\begin{pmatrix}-2\\\\1\\\\3\\end{pmatrix}$ et $\\overrightarrow{AD}\\begin{pmatrix}-1\\\\3\\\\-2\\end{pmatrix}$.",
+					"Le système est $\\textcolor{{{color:primary.0}}}{ \\begin{cases}2a-2b=-1\\\\2a+b=3\\\\-a+3b=-2\\end{cases} }$."
+				]
+			},
+			"hint": "Deux vecteurs non colinéaires dirigent le plan : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+			}
+		},
+		{
+			"description": "Point D au lieu du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+			}
+		},
+		{
+			"description": "Second membre nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+			}
+		},
+		{
+			"description": "Point D au lieu du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+			}
+		},
+		{
+			"description": "Second membre nul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+			}
+		},
+		{
+			"description": "Point D au lieu du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+			}
+		},
+		{
+			"description": "Second membre nul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+			}
+		},
+		{
+			"description": "Point D au lieu du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+			}
+		},
+		{
+			"description": "Second membre nul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut les coordonnées des vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$, pas celles des points."
+			}
+		},
+		{
+			"description": "Point D au lieu du vecteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au second membre, il faut les coordonnées de $\\overrightarrow{AD}$, pas celles de $D$."
+			}
+		},
+		{
+			"description": "Second membre nul",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La combinaison doit donner $\\overrightarrow{AD}$, pas le vecteur nul."
+			}
+		}
+	]
+}

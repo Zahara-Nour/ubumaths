@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste (28 objectifs) et paquets validés, 56 modèles à écrire.
-- **Prochaine action** : étape 3, générateurs `docs/wip/questions/objectifs-tspe-equations-<groupe>.py`.
+- **État** : 56 modèles écrits, specs vertes, aucun créé en base.
+- **Prochaine action** : photos des planches, essai réel en base locale, puis PR des fichiers.
 - **En attente de David** : rien.
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
@@ -218,3 +218,9 @@ Problèmes.
 droite et les aires.
 
 **Total : 56 modèles à créer** (9, 15, 9, 12, 11).
+
+## Étape 3 : les 56 modèles (2026-12-29)
+
+Générateurs `docs/wip/questions/objectifs-tspe-equations-<groupe>.py`, briques dans `objectifs_equations_commun.py`,
+contrôles par `controler-equations.sh <groupe>`. Dossiers `scripts/questions/tspe-objectifs-equations-<groupe>/` : droites
+(9), plans (15), systemes (9), positions (12), projetes (11).

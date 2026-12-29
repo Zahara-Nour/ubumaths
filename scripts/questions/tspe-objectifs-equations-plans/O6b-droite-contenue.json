@@ -1,0 +1,570 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-367"
+	},
+	"title": "Écrire une équation d'un plan avec un vecteur normal : cas 2",
+	"description": "Un vecteur normal et une droite contenue dans le plan.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=1+t\\\\y=2t\\\\z=2-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLe plan $\\mathcal{P}$ contient $d$ et a pour vecteur normal $\\vec{n}\\begin{pmatrix}2\\\\-1\\\\0\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x-y-2=0",
+					"expectedErrors": [
+						{
+							"answer": "x+2y-z+1=0",
+							"label": "Vecteur directeur pris pour normal",
+							"message": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+						},
+						{
+							"answer": "2x-y+2=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x-y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x+2z-2=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est dans $\\mathcal{P}$ : le point de $d$ de paramètre $t=0$, $A(1\\,;\\,0\\,;\\,2)$, est aussi dans $\\mathcal{P}$.",
+					"$\\mathcal{P}$ a une équation de la forme $2x-y+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2\\times1-0+d=0$, donc $d=-2$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x-y-2=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Trouve un point de $d$ : il est aussi dans $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=3+2t\\\\y=-1+t\\\\z=1+t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLe plan $\\mathcal{P}$ contient $d$ et a pour vecteur normal $\\vec{n}\\begin{pmatrix}1\\\\-3\\\\1\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x-3y+z-7=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+y+z-6=0",
+							"label": "Vecteur directeur pris pour normal",
+							"message": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+						},
+						{
+							"answer": "x-3y+z+7=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "x-3y+z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "3x-y+z-7=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est dans $\\mathcal{P}$ : le point de $d$ de paramètre $t=0$, $A(3\\,;\\,-1\\,;\\,1)$, est aussi dans $\\mathcal{P}$.",
+					"$\\mathcal{P}$ a une équation de la forme $x-3y+z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $3-3\\times(-1)+1+d=0$, donc $d=-7$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ x-3y+z-7=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Trouve un point de $d$ : il est aussi dans $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=-2\\\\y=4+t\\\\z=1+3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLe plan $\\mathcal{P}$ contient $d$ et a pour vecteur normal $\\vec{n}\\begin{pmatrix}2\\\\-3\\\\1\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x-3y+z+15=0",
+					"expectedErrors": [
+						{
+							"answer": "y+3z-7=0",
+							"label": "Vecteur directeur pris pour normal",
+							"message": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+						},
+						{
+							"answer": "2x-3y+z-15=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x-3y+z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-2x+4y+z+15=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est dans $\\mathcal{P}$ : le point de $d$ de paramètre $t=0$, $A(-2\\,;\\,4\\,;\\,1)$, est aussi dans $\\mathcal{P}$.",
+					"$\\mathcal{P}$ a une équation de la forme $2x-3y+z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2\\times(-2)-3\\times4+1+d=0$, donc $d=15$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x-3y+z+15=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Trouve un point de $d$ : il est aussi dans $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=-t\\\\y=5+t\\\\z=-1+2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLe plan $\\mathcal{P}$ contient $d$ et a pour vecteur normal $\\vec{n}\\begin{pmatrix}3\\\\1\\\\1\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3x+y+z-4=0",
+					"expectedErrors": [
+						{
+							"answer": "-x+y+2z-3=0",
+							"label": "Vecteur directeur pris pour normal",
+							"message": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+						},
+						{
+							"answer": "3x+y+z+4=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3x+y+z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "5y-z-4=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est dans $\\mathcal{P}$ : le point de $d$ de paramètre $t=0$, $A(0\\,;\\,5\\,;\\,-1)$, est aussi dans $\\mathcal{P}$.",
+					"$\\mathcal{P}$ a une équation de la forme $3x+y+z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $3\\times0+5+(-1)+d=0$, donc $d=-4$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 3x+y+z-4=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Trouve un point de $d$ : il est aussi dans $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=2+3t\\\\y=1\\\\z=-3-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLe plan $\\mathcal{P}$ contient $d$ et a pour vecteur normal $\\vec{n}\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x+2y+3z+5=0",
+					"expectedErrors": [
+						{
+							"answer": "3x-z-9=0",
+							"label": "Vecteur directeur pris pour normal",
+							"message": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+						},
+						{
+							"answer": "x+2y+3z-5=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "x+2y+3z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2x+y-3z+5=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est dans $\\mathcal{P}$ : le point de $d$ de paramètre $t=0$, $A(2\\,;\\,1\\,;\\,-3)$, est aussi dans $\\mathcal{P}$.",
+					"$\\mathcal{P}$ a une équation de la forme $x+2y+3z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2+2\\times1+3\\times(-3)+d=0$, donc $d=5$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ x+2y+3z+5=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Trouve un point de $d$ : il est aussi dans $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=4+t\\\\y=-2-t\\\\z=4t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLe plan $\\mathcal{P}$ contient $d$ et a pour vecteur normal $\\vec{n}\\begin{pmatrix}4\\\\4\\\\0\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+4y-8=0",
+					"expectedErrors": [
+						{
+							"answer": "x-y+4z-6=0",
+							"label": "Vecteur directeur pris pour normal",
+							"message": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+						},
+						{
+							"answer": "4x+4y+8=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x+4y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "4x-2y-8=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est dans $\\mathcal{P}$ : le point de $d$ de paramètre $t=0$, $A(4\\,;\\,-2\\,;\\,0)$, est aussi dans $\\mathcal{P}$.",
+					"$\\mathcal{P}$ a une équation de la forme $4x+4y+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $4\\times4+4\\times(-2)+d=0$, donc $d=-8$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 4x+4y-8=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Trouve un point de $d$ : il est aussi dans $\\mathcal{P}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-y-2=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur pris pour normal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x+2y-z+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-y+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x+2z-2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x-3y+z-7=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur pris pour normal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+y+z-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x-3y+z+7=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x-3y+z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3x-y+z-7=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2x-3y+z+15=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur pris pour normal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["y+3z-7=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2x-3y+z-15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2x-3y+z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2x+4y+z+15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3x+y+z-4=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur pris pour normal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-x+y+2z-3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3x+y+z+4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3x+y+z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["5y-z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["x+2y+3z+5=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur pris pour normal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3x-z-9=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["x+2y+3z-5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["x+2y+3z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x+y-3z+5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+4y-8=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur pris pour normal",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["x-y+4z-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur de $d$ dirige le plan : il n'est pas normal au plan."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+4y+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+4y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x-2y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		}
+	]
+}
