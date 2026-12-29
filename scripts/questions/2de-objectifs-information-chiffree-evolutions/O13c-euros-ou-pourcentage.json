@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le prix de l'article A passe de ${{a}}~\\unit{€}$ à ${{eval:a*(100+s)/100}}~\\unit{€}$, celui de l'article B de ${{b}}~\\unit{€}$ à ${{eval:b*(100+t)/100}}~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```\n\nLa plus forte hausse en pourcentage est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```",
+			"statement": "L'article A passe de ${{a}}~\\unit{€}$ à ${{eval:a*(100+s)/100}}~\\unit{€}$.\n\nL'article B passe de ${{b}}~\\unit{€}$ à ${{eval:b*(100+t)/100}}~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```\n\nLa plus forte hausse en pourcentage est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -65,7 +65,7 @@
 			"hint": "Pour chacun, calcule la hausse en euros, puis divise-la par le prix de départ."
 		},
 		{
-			"statement": "Le prix de l'article A passe de ${{b}}~\\unit{€}$ à ${{eval:b*(100+t)/100}}~\\unit{€}$, celui de l'article B de ${{a}}~\\unit{€}$ à ${{eval:a*(100+s)/100}}~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```\n\nLa plus forte hausse en pourcentage est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```",
+			"statement": "L'article A passe de ${{b}}~\\unit{€}$ à ${{eval:b*(100+t)/100}}~\\unit{€}$.\n\nL'article B passe de ${{a}}~\\unit{€}$ à ${{eval:a*(100+s)/100}}~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```\n\nLa plus forte hausse en pourcentage est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```",
 			"variables": [
 				{
 					"name": "a",

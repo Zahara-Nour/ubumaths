@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une évolution** ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- « Le loyer a pris ${{p}}\\,\\%$ en trois ans. »\n- « La fréquentation du musée recule de ${{p}}\\,\\%$. »\n- « ${{p}}\\,\\%$ des élèves sont internes. »\n- « La forêt couvre ${{p}}\\,\\%$ du pays. »\n```",
+			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une évolution** ?\n\n```choix\nplusieurs: oui\n- « Le loyer a pris ${{p}}\\,\\%$ en trois ans. »\n- « La fréquentation du musée recule de ${{p}}\\,\\%$. »\n- « ${{p}}\\,\\%$ des élèves sont internes. »\n- « La forêt couvre ${{p}}\\,\\%$ du pays. »\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -48,7 +48,7 @@
 			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à sa valeur d'avant ?"
 		},
 		{
-			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une proportion** ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- « Les moins de $20$ ans forment ${{p}}\\,\\%$ de la population. »\n- « Ce fromage contient ${{p}}\\,\\%$ de matières grasses. »\n- « Tout le magasin est à moins ${{p}}\\,\\%$. »\n- « Le nombre d'abonnés a gagné ${{p}}\\,\\%$ ce mois-ci. »\n```",
+			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une proportion** ?\n\n```choix\nplusieurs: oui\n- « Les moins de $20$ ans forment ${{p}}\\,\\%$ de la population. »\n- « Ce fromage contient ${{p}}\\,\\%$ de matières grasses. »\n- « Tout le magasin est à moins ${{p}}\\,\\%$. »\n- « Le nombre d'abonnés a gagné ${{p}}\\,\\%$ ce mois-ci. »\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -82,7 +82,7 @@
 			"hint": "Le pourcentage compare-t-il une partie à un tout, ou une valeur à sa valeur d'avant ?"
 		},
 		{
-			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une évolution** ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- « Ce téléphone a perdu ${{p}}\\,\\%$ de sa valeur en un an. »\n- « Les ventes de vélos ont bondi de ${{p}}\\,\\%$. »\n- « Le candidat a obtenu ${{p}}\\,\\%$ des voix. »\n- « Un salarié sur quatre, soit $25\\,\\%$, vient à vélo. »\n```",
+			"statement": "Dans quelles phrases le pourcentage exprime-t-il **une évolution** ?\n\n```choix\nplusieurs: oui\n- « Ce téléphone a perdu ${{p}}\\,\\%$ de sa valeur en un an. »\n- « Les ventes de vélos ont bondi de ${{p}}\\,\\%$. »\n- « Le candidat a obtenu ${{p}}\\,\\%$ des voix. »\n- « Un salarié sur quatre, soit $25\\,\\%$, vient à vélo. »\n```",
 			"variables": [
 				{
 					"name": "p",

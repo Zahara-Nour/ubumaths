@@ -105,7 +105,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$A-B=x^2+{{eval:2*k}}x-(x^2+{{eval:2*k}}x+{{eval:k*k}})=-{{eval:k*k}}$.",
+					"$A=x^2+{{eval:2*k}}x$ et $B=x^2+{{eval:2*k}}x+{{eval:k*k}}$.",
+					"Donc $A-B=-{{eval:k*k}}$.",
 					"La différence est négative, donc $A<B$ pour tout réel $x$."
 				]
 			},

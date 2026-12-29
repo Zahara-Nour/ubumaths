@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Associe chaque question au calcul qui permet d'y répondre.\n\n```associer\ngeste: étiquettes\n- Un forfait coûte ${{a}}$ € et un autre ${{b}}$ €. Combien d'euros de plus coûte le second ? -> la différence\n- Une ville a $9\\,000$ habitants et un village $600$. Combien de fois plus d'habitants a la ville ? -> le rapport\n- Léa a ${{a}}$ € et Tom ${{b}}$ €. Combien ont-ils à eux deux ? -> ni l'une ni l'autre\n- Il fait $-4$ °C à Lille et $7$ °C à Nice. Combien de degrés de plus fait-il à Nice ? -> la différence\n```",
+			"statement": "Associe chaque question au calcul qui permet d'y répondre.\n\n```associer\ngeste: étiquettes\n- A coûte ${{a}}~\\unit{€}$, B ${{b}}~\\unit{€}$. Combien de plus pour B ? -> la différence\n- A a $9\\,000$ habitants, B $600$. Combien de fois plus pour A ? -> le rapport\n- Léa a ${{a}}~\\unit{€}$, Tom ${{b}}~\\unit{€}$. Combien à eux deux ? -> ni l'une ni l'autre\n- $-4$ °C à Lille, $7$ °C à Nice. Combien de degrés de plus à Nice ? -> la différence\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -28,15 +28,15 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"« Combien de plus » : on soustrait, c'est la différence.",
-					"« Combien de fois plus » : on divise, c'est le rapport.",
+					"« De plus » : on soustrait, c'est la différence.",
+					"« Fois plus » : on divise, c'est le rapport.",
 					"« À eux deux » : on additionne, donc ni l'une ni l'autre."
 				]
 			},
 			"hint": "« De plus » et « fois plus » ne demandent pas la même opération."
 		},
 		{
-			"statement": "Associe chaque question au calcul qui permet d'y répondre.\n\n```associer\ngeste: étiquettes\n- Une fourmi pèse $5$ mg et porte $250$ mg. Combien de fois son poids porte-t-elle ? -> le rapport\n- Un sommet est à ${{eval:100*b}}$ m et un col à ${{eval:100*a}}$ m. Combien de mètres les séparent ? -> la différence\n- Un prix est passé de ${{a}}$ € à ${{b}}$ €. Par quel nombre a-t-il été multiplié ? -> le rapport\n- Un rectangle mesure ${{a}}$ cm sur ${{b}}$ cm. Quelle est son aire ? -> ni l'une ni l'autre\n```",
+			"statement": "Associe chaque question au calcul qui permet d'y répondre.\n\n```associer\ngeste: étiquettes\n- Une fourmi de $5~\\unit{mg}$ porte $250~\\unit{mg}$. Combien de fois son poids ? -> le rapport\n- Sommet : ${{eval:100*b}}~\\unit{m}$. Col : ${{eval:100*a}}~\\unit{m}$. Combien de mètres entre les deux ? -> la différence\n- Un prix passe de ${{a}}~\\unit{€}$ à ${{b}}~\\unit{€}$. Par combien est-il multiplié ? -> le rapport\n- Un rectangle : ${{a}}~\\unit{cm}$ sur ${{b}}~\\unit{cm}$. Quelle est son aire ? -> ni l'une ni l'autre\n```",
 			"variables": [
 				{
 					"name": "a",

@@ -43,7 +43,7 @@ modele('O7b-difference-expressions', 'Comparer deux nombres par leur différence
         variation('Pour tout réel $x$, on pose $A=x(x+{{eval:2*k}})$ et $B=(x+{{k}})^2$.\n\n$$A-B=?$$\n\nOn en déduit que, pour tout réel $x$ :\n\n' + choix(['$A<B$', '$A>B$', 'cela dépend de $x$'], melanger=False), [var('k', '2..9')],
                   [case('-{{eval:k*k}}', [err('{{eval:k*k}}', 'Signe oublié', 'Mets le second carré développé entre parenthèses : chaque terme change de signe.'), err('-{{k}}', 'Carré oublié', 'Développe le carré : son terme constant est lui aussi au carré.')]),
                    case('0', [err('1', 'Sens inversé', 'La différence est négative : lequel des deux est le plus petit ?'), err('2', 'Dépend de x', DEP)])],
-                  ['$A-B=x^2+{{eval:2*k}}x-(x^2+{{eval:2*k}}x+{{eval:k*k}})=-{{eval:k*k}}$.', 'La différence est négative, donc $A<B$ pour tout réel $x$.'], 'Développe les deux expressions, puis soustrais.')],
+                  ['$A=x^2+{{eval:2*k}}x$ et $B=x^2+{{eval:2*k}}x+{{eval:k*k}}$.', 'Donc $A-B=-{{eval:k*k}}$.', 'La différence est négative, donc $A<B$ pour tout réel $x$.'], 'Développe les deux expressions, puis soustrais.')],
        [{'k': 3}, {'k': 4}], delay=90)
 
 # --- Objectif 8 : par le rapport ------------------------------------------------------------------------------------
@@ -69,14 +69,14 @@ def associer(situations, variables, etapes):
                      '« De plus » et « fois plus » ne demandent pas la même opération.')
 
 
-S1 = [('Un forfait coûte ${{a}}$ € et un autre ${{b}}$ €. Combien d\'euros de plus coûte le second ?', DI), ('Une ville a $9\\,000$ habitants et un village $600$. Combien de fois plus d\'habitants a la ville ?', RA),
-      ('Léa a ${{a}}$ € et Tom ${{b}}$ €. Combien ont-ils à eux deux ?', NI), ('Il fait $-4$ °C à Lille et $7$ °C à Nice. Combien de degrés de plus fait-il à Nice ?', DI)]
-S2 = [('Une fourmi pèse $5$ mg et porte $250$ mg. Combien de fois son poids porte-t-elle ?', RA), ('Un sommet est à ${{eval:100*b}}$ m et un col à ${{eval:100*a}}$ m. Combien de mètres les séparent ?', DI),
-      ('Un prix est passé de ${{a}}$ € à ${{b}}$ €. Par quel nombre a-t-il été multiplié ?', RA), ('Un rectangle mesure ${{a}}$ cm sur ${{b}}$ cm. Quelle est son aire ?', NI)]
+S1 = [('A coûte ${{a}}~\\unit{€}$, B ${{b}}~\\unit{€}$. Combien de plus pour B ?', DI), ('A a $9\\,000$ habitants, B $600$. Combien de fois plus pour A ?', RA),
+      ('Léa a ${{a}}~\\unit{€}$, Tom ${{b}}~\\unit{€}$. Combien à eux deux ?', NI), ('$-4$ °C à Lille, $7$ °C à Nice. Combien de degrés de plus à Nice ?', DI)]
+S2 = [('Une fourmi de $5~\\unit{mg}$ porte $250~\\unit{mg}$. Combien de fois son poids ?', RA), ('Sommet : ${{eval:100*b}}~\\unit{m}$. Col : ${{eval:100*a}}~\\unit{m}$. Combien de mètres entre les deux ?', DI),
+      ('Un prix passe de ${{a}}~\\unit{€}$ à ${{b}}~\\unit{€}$. Par combien est-il multiplié ?', RA), ('Un rectangle : ${{a}}~\\unit{cm}$ sur ${{b}}~\\unit{cm}$. Quelle est son aire ?', NI)]
 V9 = [var('a', '12..19'), var('b', '22..45')]
 J9 = [{'a': 15, 'b': 24}, {'a': 15, 'b': 24}]
 modele('O9a-difference-ou-rapport', 'Choisir entre la différence et le rapport', 'Quatre questions à associer au bon calcul.', '2-427',
-       [associer(S1, V9, ['« Combien de plus » : on soustrait, c\'est la différence.', '« Combien de fois plus » : on divise, c\'est le rapport.', '« À eux deux » : on additionne, donc ni l\'une ni l\'autre.']),
+       [associer(S1, V9, ['« De plus » : on soustrait, c\'est la différence.', '« Fois plus » : on divise, c\'est le rapport.', '« À eux deux » : on additionne, donc ni l\'une ni l\'autre.']),
         associer(S2, V9, ['« Combien de fois » et « multiplié par » : on divise, c\'est le rapport.', 'Un écart en mètres : on soustrait, c\'est la différence.', 'Une aire : on multiplie, donc ni l\'une ni l\'autre.'])],
        J9, [spec('juste', i, [PLACE[i][t] for _, t in s], 'correct', J9[i]) for i, s in enumerate((S1, S2))]
        + [spec('fois plus pris pour une différence', 0, [PLACE[0][t] for t in (DI, DI, NI, DI)], 'incorrect', J9[0]),

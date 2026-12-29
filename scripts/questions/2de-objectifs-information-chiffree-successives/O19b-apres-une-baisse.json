@@ -46,8 +46,9 @@
 			],
 			"correction": {
 				"steps": [
-					"Coefficient : ${{eval:(100-t)/100;d}}$. Coefficient réciproque : $\\dfrac{1}{ {{eval:(100-t)/100;d}} }={{eval:100/(100-t);d}}$.",
-					"On retire $1$ et on passe en pourcentage : le taux réciproque est ${{eval:10000/(100-t)-100;d}}\\,\\%$."
+					"L'évolution multiplie par ${{eval:(100-t)/100;d}}$.",
+					"Au retour, on multiplie par $\\dfrac{1}{ {{eval:(100-t)/100;d}} }={{eval:100/(100-t);d}}$.",
+					"On retire $1$, puis on passe en pourcentage. Le taux réciproque est ${{eval:10000/(100-t)-100;d}}\\,\\%$."
 				]
 			},
 			"hint": "L'évolution réciproque ramène au départ : par quel nombre faut-il multiplier pour annuler le premier coefficient ?"
@@ -89,8 +90,9 @@
 			],
 			"correction": {
 				"steps": [
-					"Coefficient : ${{eval:(100-t)/100;d}}$. Coefficient réciproque : $\\dfrac{1}{ {{eval:(100-t)/100;d}} }\\approx{{eval:round(100000/(100-t))/1000;d}}$.",
-					"On retire $1$ et on passe en pourcentage : le taux réciproque est environ ${{eval:round(10*(10000/(100-t)-100))/10;d}}\\,\\%$."
+					"L'évolution multiplie par ${{eval:(100-t)/100;d}}$.",
+					"Au retour, on multiplie par $\\dfrac{1}{ {{eval:(100-t)/100;d}} }\\approx{{eval:round(100000/(100-t))/1000;d}}$.",
+					"On retire $1$, puis on passe en pourcentage. Le taux réciproque est environ ${{eval:round(10*(10000/(100-t)-100))/10;d}}\\,\\%$."
 				]
 			},
 			"hint": "L'évolution réciproque ramène au départ : par quel nombre faut-il multiplier pour annuler le premier coefficient ?"

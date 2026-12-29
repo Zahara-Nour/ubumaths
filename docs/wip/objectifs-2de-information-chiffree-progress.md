@@ -1,17 +1,22 @@
 ---
 title: Objectifs de « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 date: 2026-12-29
-status: étape 3, modèles à écrire
+status: étape 3, modèles écrits, brouillons à créer
 ---
 
 # Objectifs du chapitre « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs validée par David le 2026-12-29 (étape 1).
-- **Prochaine action** : étape 3, écrire les 44 modèles neufs (tous les paquets sont validés), un dossier par groupe.
-- **En attente de David** : rien pour l'instant.
-- **Pièges** : aucun pour l'instant.
+- **État** : liste (23 objectifs) et paquets validés. Les 44 modèles neufs sont écrits dans
+  `scripts/questions/2de-objectifs-information-chiffree-{proportions,comparer,evolutions,successives,python}/`
+  (générateurs : `docs/wip/questions/objectifs-2de-information-chiffree/`). Specs vertes, 96 variations vues au format
+  iPhone. PR des fichiers ouverte.
+- **Prochaine action** : PR mergée, faire créer les brouillons par David, commiter les ids, migration de rangement,
+  coup de pouce des quatre modèles du n° 12 (`migration-contenu.ts`).
+- **En attente de David** : rien avant le merge.
+- **Pièges** : relancer un générateur efface les `id` des fichiers ; bloc `associer` de l'O9a : la réponse attendue est
+  la place affichée de l'étiquette.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
 
 Démarche : skill `/objectifs-chapitre`.

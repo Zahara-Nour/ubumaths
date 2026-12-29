@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"« Pour cent » veut dire « divisé par $100$ ».",
+					"Un pourcentage se lit « sur cent » : on divise par $100$.",
 					"$$ {{m}}\\,\\%=\\dfrac{ {{m}} }{100}={{eval:m/100;d}} $$"
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"« Pour cent » veut dire « divisé par $100$ ».",
+					"Un pourcentage se lit « sur cent » : on divise par $100$.",
 					"$$ {{eval:m/10;d}}\\,\\%=\\dfrac{ {{eval:m/10;d}} }{100}={{eval:m/1000;d}} $$"
 				]
 			},
@@ -110,7 +110,7 @@
 			],
 			"correction": {
 				"steps": [
-					"« Pour cent » veut dire « divisé par $100$ ».",
+					"Un pourcentage se lit « sur cent » : on divise par $100$.",
 					"$$ {{eval:m/10;d}}\\,\\%=\\dfrac{ {{eval:m/10;d}} }{100}={{eval:m/1000;d}} $$"
 				]
 			},

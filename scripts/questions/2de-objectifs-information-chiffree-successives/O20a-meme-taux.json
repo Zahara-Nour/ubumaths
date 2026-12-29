@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un prix augmente de ${{t}}\\,\\%$, puis baisse de ${{t}}\\,\\%$.\n\nAprès ces deux évolutions, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
+			"statement": "Un prix augmente de ${{t}}\\,\\%$, puis baisse de ${{t}}\\,\\%$.\n\nÀ la fin, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
 			"variables": [
 				{
 					"name": "t",
@@ -48,7 +48,7 @@
 			"hint": "Pars d'une valeur de $100$ et applique les deux évolutions, l'une après l'autre."
 		},
 		{
-			"statement": "Une population baisse de ${{t}}\\,\\%$, puis augmente de ${{t}}\\,\\%$.\n\nAprès ces deux évolutions, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
+			"statement": "Une population baisse de ${{t}}\\,\\%$, puis augmente de ${{t}}\\,\\%$.\n\nÀ la fin, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
 			"variables": [
 				{
 					"name": "t",

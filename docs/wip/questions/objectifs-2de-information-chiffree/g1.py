@@ -32,7 +32,7 @@ H1B = '« Pour cent » veut dire « divisé par cent » : de combien de rangs la
 def vers_decimal(ecrit, juste, faux, variables, conditions=None):
     return variation(f'$$ {ecrit}\\,\\%=? $$', variables,
                      [case(juste, [err(faux, 'Virgule mal décalée', 'La virgule n\'a pas reculé du bon nombre de rangs : on divise par cent, donc de deux rangs.'), err(ecrit, 'Nombre recopié', RECOPIE)])],
-                     ['« Pour cent » veut dire « divisé par $100$ ».', f'$$ {ecrit}\\,\\%=\\dfrac{{ {ecrit} }}{{100}}={juste} $$'], H1B, conditions)
+                     ['Un pourcentage se lit « sur cent » : on divise par $100$.', f'$$ {ecrit}\\,\\%=\\dfrac{{ {ecrit} }}{{100}}={juste} $$'], H1B, conditions)
 
 
 modele('O1b-pourcentage-decimal', 'Écrire un pourcentage sous une autre forme : cas 1', 'D\'un pourcentage à un nombre décimal, petits pourcentages compris.', '2-501',

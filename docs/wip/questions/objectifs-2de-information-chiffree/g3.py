@@ -17,7 +17,7 @@ MOTS = {'une évolution': (P, 'Proportion'), 'une proportion': (E, 'Évolution')
 
 def trier(quoi, justes, fausses):
     message, nom = MOTS[quoi]
-    return cocher(f'Dans quelles phrases le pourcentage exprime-t-il **{quoi}** ? Coche toutes les bonnes réponses.', [f'« {x} »' for x in justes + fausses], [(nom, message)] * len(fausses), [var('p', '12|15|18|24|32|35')],
+    return cocher(f'Dans quelles phrases le pourcentage exprime-t-il **{quoi}** ?', [f'« {x} »' for x in justes + fausses], [(nom, message)] * len(fausses), [var('p', '12|15|18|24|32|35')],
                   [f'Pour les phrases à cocher : {(E if quoi == "une évolution" else P)[0].lower()}{(E if quoi == "une évolution" else P)[1:]}', f'Pour les autres : {message[0].lower()}{message[1:]}'], H11)
 
 
@@ -64,7 +64,7 @@ def plus_forte(petit):
     noms = 'AB'
     prix = {petit: ('{{a}}', '{{eval:a*(100+s)/100}}'), grand: ('{{b}}', '{{eval:b*(100+t)/100}}')}
     hausse = {petit: ('{{eval:a*s/100}}', '{{s}}'), grand: ('{{eval:b*t/100}}', '{{t}}')}
-    return variation('Le prix de l\'article A passe de $%s~\\unit{€}$ à $%s~\\unit{€}$, celui de l\'article B de $%s~\\unit{€}$ à $%s~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n%s\n\nLa plus forte hausse en pourcentage est celle de :\n\n%s' % (*prix[0], *prix[1], ART, ART),
+    return variation('L\'article A passe de $%s~\\unit{€}$ à $%s~\\unit{€}$.\n\nL\'article B passe de $%s~\\unit{€}$ à $%s~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n%s\n\nLa plus forte hausse en pourcentage est celle de :\n\n%s' % (*prix[0], *prix[1], ART, ART),
                      [var('a', '20|40|60|80'), var('s', '25|30|40|50'), var('b', '200|300|400|500'), var('t', '10|12|15|20')],
                      [deux(grand, 'Compare les deux différences de prix, en euros.', 'Mauvais article'), deux(petit, 'La plus forte hausse en euros n\'est pas forcément la plus forte en pourcentage : divise chaque hausse par le prix de départ.', 'Hausse en euros')],
                      [f'Article {noms[i]} : ${hausse[i][0]}~\\unit{{€}}$ de plus, soit $\\dfrac{{ {hausse[i][0]} }}{{ {prix[i][0]} }}$, donc ${hausse[i][1]}\\,\\%$.' for i in (0, 1)], H13C, ['a*s < b*t'])

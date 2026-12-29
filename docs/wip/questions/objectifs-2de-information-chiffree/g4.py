@@ -71,7 +71,7 @@ def reciproque(texte, s, variables, chiffres=None):
     erreurs = [err(inverse + '{{t}}', 'Même taux', MEME), err(reste, 'Coefficient lu comme un taux', 'C\'est le coefficient réciproque, en pourcentage : il reste à lui retirer cent.'),
                err(oppose, 'Signe inversé', 'Pour revenir au départ, il faut une évolution dans l\'autre sens.')]
     return variation(texte + f'\n\nTaux d\'évolution réciproque{fin} : $?\\,\\%$', variables, [arrondi(r, 1, erreurs) if chiffres else case(r, erreurs)],
-                     ['Coefficient : ${{eval:%s/100;d}}$. Coefficient réciproque : $\\dfrac{1}{ {{eval:%s/100;d}} }%s%s$.' % (c, c, signe, k), f'On retire $1$ et on passe en pourcentage : le taux réciproque est {"environ " if chiffres else ""}${r}\\,\\%$.'], H19)
+                     ['L\'évolution multiplie par ${{eval:%s/100;d}}$.' % c, 'Au retour, on multiplie par $\\dfrac{1}{ {{eval:%s/100;d}} }%s%s$.' % (c, signe, k), f'On retire $1$, puis on passe en pourcentage. Le taux réciproque est {"environ " if chiffres else ""}${r}\\,\\%$.'], H19)
 
 
 modele('O19a-apres-une-hausse', 'Calculer un taux d\'évolution réciproque : cas 1', 'Revenir au départ après une hausse.', '2-379',
@@ -93,7 +93,7 @@ CALCUL = 'Calcule le coefficient global, puis compare-le à un.'
 def sens(texte, taux, variables, juste, erreurs, conditions=None):
     c = '*'.join(f'(100{s}{t})' for s, t in taux) + '/10000'
     fin = ['plus grand que $1$ : la valeur est plus grande qu\'au départ.', 'plus petit que $1$ : la valeur est plus petite qu\'au départ.', 'égal à $1$ : on retrouve la valeur de départ.'][juste]
-    return qcm(texte + '\n\nAprès ces deux évolutions, la valeur est :', OPT, juste, erreurs, variables,
+    return qcm(texte + '\n\nÀ la fin, la valeur est :', OPT, juste, erreurs, variables,
                ['Coefficient global : $%s={{eval:%s;d}}$.' % ('\\times'.join('{{eval:1%s%s/100;d}}' % x for x in taux), c), 'Il est ' + fin], H20, conditions)
 
 
