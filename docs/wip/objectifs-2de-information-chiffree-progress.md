@@ -9,7 +9,7 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : liste de 23 objectifs validée par David le 2026-12-29 (étape 1).
-- **Prochaine action** : paquets validés pour les groupes 1 et 2 ; proposer ceux de « Évolutions ».
+- **Prochaine action** : paquets validés pour les groupes 1 à 3 ; proposer « Évolutions successives et réciproque », puis Python.
 - **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
@@ -139,3 +139,32 @@ Sans `2` dans leurs niveaux : `ade95ae4`, `46ee9412`, `dfc918af` (5e), `c8d4c7e8
 
 Écarté : `3326ea25` (une seule variation sur six sert ici). `b752e9ac` : pour 7/9 et 5/6, seule « la différence » est comptée
 juste, alors que le rapport marche aussi.
+
+**Évolutions : validé par David le 2026-12-29.** 10 modèles à créer, et un coup de pouce à ajouter à quatre modèles publiés.
+
+11. Proportion ou évolution
+    - M'entraîner : `698b2684`, et le modèle neuf.
+    - Me tester, à créer : trier quatre phrases tirées au sort.
+12. Pourcentage et coefficient multiplicateur
+    - M'entraîner : `d727be44`, `e12e58cb`, `d98aa53a`, `2562438e`, `e05bb79b`.
+    - Me tester : `e12e58cb`, `d98aa53a`, `2562438e`, `e05bb79b`. Leur ajouter un coup de pouce, sans toucher aux questions
+      (validé par David) ; ils ne servent que dans ce chapitre.
+13. Variation absolue et taux
+    - M'entraîner : `de146ac1`, `60fbf773`, et les trois modèles neufs.
+    - Me tester, à créer : une baisse (signe, division par la valeur d'arrivée) ; une hausse de plus de 100 % ; deux
+      articles, le plus augmenté en euros, puis en pourcentage.
+14. Valeur après une évolution
+    - M'entraîner : `c4372fd8`, `290dcf6f`, `1cc70556`, et les deux modèles neufs.
+    - Me tester, à créer : après une hausse, petits taux compris (1,3 pour 3 %) ; après une baisse.
+15. Valeur de départ
+    - M'entraîner : `1c443c35`, et les deux modèles neufs.
+    - Me tester, à créer : avant une hausse ; avant une baisse (erreur : appliquer le taux inverse).
+16. Graphique de taux
+    - M'entraîner : `45c55dcc`, et les deux modèles neufs.
+    - Me tester, à créer : le sens et le pourcentage d'une année ; ce que fait la grandeur sur trois ans, quand le taux
+      baisse mais reste positif.
+
+Sans `2` dans leurs niveaux : `d727be44`, `1cc70556` (4e), `290dcf6f` (3e).
+
+Écartés : `ccb51039`, `76f5f143` (mêlent 12, 13 et 14) ; `8dbdf966`, `2132870c` (mêlent 14 et 15 ; restent dans la série
+Méthodes).
