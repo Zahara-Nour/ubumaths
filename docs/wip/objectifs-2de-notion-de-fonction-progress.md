@@ -9,8 +9,8 @@ status: étape 2, les paquets, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 26 objectifs en 5 groupes validée par David le 2026-12-29.
-- **Prochaine action** : après validation du groupe 2, proposer le groupe 3 (paquets déjà en brouillon plus bas).
-- **En attente de David** : la validation des paquets du groupe 2, « Ensemble de définition et courbe ».
+- **Prochaine action** : après validation du groupe 3, proposer le groupe 4 (paquets déjà en brouillon plus bas).
+- **En attente de David** : la validation des paquets du groupe 3, « Équations et inéquations ».
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
@@ -120,7 +120,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
   chapitre des fonctions de référence.
 - `af6aa5ef` seulement pour s'entraîner : sa variation 2 développe (n + 1)², or le calcul algébrique vient après.
 
-**Ensemble de définition et courbe : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+**Ensemble de définition et courbe : validé par David le 2026-12-29.** 12 modèles à créer.
 
 6. Lire l'ensemble de définition sur une courbe
    - M'entraîner : `345beb60`, O6a à O6c.
@@ -145,15 +145,31 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 Pas pris : `7c07749c` (3e), oui / non sans calcul demandé ; `2f7df238` et `0f524b2e` (T_SPE), notation A² et accolades.
 
-### Brouillon des groupes 3 à 5 (pas encore proposé à David)
+**Équations et inéquations : proposé le 2026-12-29, à valider.** 12 modèles à créer.
 
-12. f(x) = g(x) : `406fd9a8` ; O12a, deux ou trois solutions ; O12b, une seule ou aucune.
-13. f(x) < k : `2e6abac2`, `95ee57c8` ; O13a, un intervalle ; O13b, une réunion ; O13c, aucune solution ou toutes.
-14. f(x) < g(x) : `2e6abac2`, `7efd2e76` ; O14a, un intervalle ; O14b, une réunion.
-15. Encadrer une solution : `9f46a440` dans les deux ; O15a, f(x) = k au tableur.
-16. Inéquation au tableau : `6f84bbd9` dans les deux ; O16a, f(x) < k.
-17. Choisir la méthode : `02977291` ; mêmes choix partout : O17a, courbe seule ; O17b, valeur exacte ; O17c, valeur
-    approchée d'une équation qu'on ne sait pas résoudre.
+12. Résoudre graphiquement f(x) = g(x)
+    - M'entraîner : `406fd9a8`, O12a, O12b.
+    - Me tester, à créer, même énoncé : O12a, deux ou trois solutions ; O12b, une seule ou aucune.
+13. Résoudre graphiquement f(x) < k
+    - M'entraîner : `2e6abac2`, `95ee57c8`, O13a à O13c.
+    - Me tester, à créer, même énoncé, les quatre signes : O13a, un intervalle ; O13b, une réunion d'intervalles ;
+      O13c, aucune solution ou tout l'ensemble de définition.
+14. Résoudre graphiquement f(x) < g(x)
+    - M'entraîner : `2e6abac2`, `7efd2e76`, O14a, O14b.
+    - Me tester, à créer, même énoncé, les quatre signes : O14a, un intervalle ; O14b, une réunion.
+15. Encadrer une solution avec un tableau de valeurs
+    - M'entraîner : `9f46a440`, O15a.
+    - Me tester : `9f46a440` (f(x) = g(x)) ; à créer, O15a : f(x) = k.
+16. Résoudre une inéquation avec un tableau de valeurs
+    - M'entraîner : `6f84bbd9`, O16a.
+    - Me tester : `6f84bbd9` (f(x) < g(x)) ; à créer, O16a : f(x) < k.
+17. Choisir la méthode adaptée
+    - M'entraîner : `02977291`, O17a à O17c.
+    - Me tester, à créer, mêmes choix partout : O17a, on n'a que la courbe ; O17b, on veut la valeur exacte et
+      l'équation se résout ; O17c, on veut une valeur approchée et on ne sait pas résoudre.
+
+### Brouillon des groupes 4 et 5 (pas encore proposé à David)
+
 18. Exprimer une grandeur : `cb545bd7` et `2c7c2bc1` (4e) ; O18a, affine ; O18b, aire à périmètre fixé ; O18c, aire
     par soustraction.
 19. Valeurs possibles de la variable : O19a, une longueur dans une figure ; O19b, une autre grandeur (temps, nombre).
