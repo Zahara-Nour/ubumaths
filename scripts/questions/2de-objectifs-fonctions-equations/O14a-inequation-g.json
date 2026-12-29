@@ -1,0 +1,951 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-453"
+	},
+	"title": "Inéquation f(x) < g(x), lue sur les courbes : cas 1",
+	"description": "Les quatre signes, un intervalle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)<g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:q+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{q}}[",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};{{q}}]",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "[{{lo}};{{p}}]\\cup[{{q}};{{hi}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement en dessous de $\\mathcal{C}_g$.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{q}}[   vert\nt(x) = 0 sur ]{{p}} ; {{q}}[   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left]{{p}}\\,;{{q}}\\right[$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:q+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "[{{lo}};{{p}}[\\cup]{{q}};{{hi}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés en dessous de $\\mathcal{C}_g$, points communs compris.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{p}} ; {{q}}]   vert\nt(x) = 0 sur [{{p}} ; {{q}}]   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left[{{p}}\\,;{{q}}\\right]$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)>g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "-1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:q+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{q}}[",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};{{q}}]",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "[{{lo}};{{p}}]\\cup[{{q}};{{hi}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement au-dessus de $\\mathcal{C}_g$.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{q}}[   vert\nt(x) = 0 sur ]{{p}} ; {{q}}[   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left]{{p}}\\,;{{q}}\\right[$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "-1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:q+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};{{q}}[",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "[{{lo}};{{p}}[\\cup]{{q}};{{hi}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés au-dessus de $\\mathcal{C}_g$, points communs compris.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{p}} ; {{q}}]   vert\nt(x) = 0 sur [{{p}} ; {{q}}]   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left[{{p}}\\,;{{q}}\\right]$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)<g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-3..1"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+3"
+				},
+				{
+					"name": "c",
+					"expression": "1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:p+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{hi}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};{{hi}}]",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "[{{lo}};{{p}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement en dessous de $\\mathcal{C}_g$.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{hi}}]   vert\nt(x) = 0 sur ]{{p}} ; {{hi}}]   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left]{{p}}\\,;{{hi}}\\right]$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-3..1"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+3"
+				},
+				{
+					"name": "c",
+					"expression": "-1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:p+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{lo}};{{p}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{lo}};{{p}}[",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "]{{p}};{{hi}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés en dessous de $\\mathcal{C}_g$, points communs compris.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{p}}]   vert\nt(x) = 0 sur [{{lo}} ; {{p}}]   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left[{{lo}}\\,;{{p}}\\right]$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)>g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-3..1"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+3"
+				},
+				{
+					"name": "c",
+					"expression": "-1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:p+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{hi}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};{{hi}}]",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "[{{lo}};{{p}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement au-dessus de $\\mathcal{C}_g$.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{hi}}]   vert\nt(x) = 0 sur ]{{p}} ; {{hi}}]   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left]{{p}}\\,;{{hi}}\\right]$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-3..1"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+3"
+				},
+				{
+					"name": "c",
+					"expression": "1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:p+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{lo}};{{p}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{lo}};{{p}}[",
+							"label": "Crochets",
+							"message": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+						},
+						{
+							"answer": "]{{p}};{{hi}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les abscisses des points de $\\mathcal{C}_f$ situés au-dessus de $\\mathcal{C}_g$, points communs compris.",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\nh(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{p}}]   vert\nt(x) = 0 sur [{{lo}} ; {{p}}]   vert\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"$S=\\left[{{lo}}\\,;{{p}}\\right]$"
+				]
+			},
+			"hint": "Quelle courbe doit être au-dessus de l'autre ? Repère d'abord les points communs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["]-2;1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-3;-2]\\cup[1;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["]-2;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-3;-2[\\cup]1;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "-1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["]-2;1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "-1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "-1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-3;-2]\\cup[1;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "-1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "-1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["]-2;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-2",
+				"d": "3",
+				"c": "-1",
+				"q": "1",
+				"lo": "-3",
+				"hi": "2"
+			},
+			"answers": ["[-3;-2[\\cup]1;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["]-1;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 4,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-1;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 4,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-2;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "-1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-2;-1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 5,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "-1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-2;-1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "-1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["]-1;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "-1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["]-1;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 6,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "-1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-1;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 6,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "-1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-2;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-2;-1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 7,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["[-2;-1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe : aux points communs, y a-t-il égalité ? Sont-ils acceptés ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 7,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["]-1;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les abscisses où l'inégalité est fausse : regarde quelle courbe est au-dessus."
+			}
+		}
+	]
+}

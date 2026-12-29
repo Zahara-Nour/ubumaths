@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-447"
+	},
+	"title": "Trouver une coordonnée d'un point de la courbe : cas 2",
+	"description": "L'abscisse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$ ; on note $\\mathcal{C}_f$ sa courbe. Le point $A$ de $\\mathcal{C}_f$ a pour ordonnée ${{k}}$.\n\n$x_A=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"((k-b)/a) - (a*k+b) != 0",
+				"((k-b)/a) - ((k+b)/a) != 0",
+				"(a*k+b) - ((k+b)/a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(k-b)/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k+b}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ${{k}}$ : ici, ${{k}}$ est l'ordonnée."
+						},
+						{
+							"answer": "{{eval:(k+b)/a}}",
+							"label": "Signe",
+							"message": "Pour isoler le terme en $x$, fais la même opération des deux côtés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $f(x)={{k}}$ : ${{a}}x{{b;+}}={{k}}$.",
+					"${{a}}x={{eval:k-b}}$, donc $x_A={{eval:(k-b)/a}}$."
+				]
+			},
+			"hint": "Un point de la courbe vérifie : ordonnée $=f($abscisse$)$."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=x^2{{c;+}}$ ; on note $\\mathcal{C}_f$ sa courbe. Le point $A$ de $\\mathcal{C}_f$ a pour ordonnée ${{k}}$ et son abscisse est négative.\n\n$x_A=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "eval:r^2+c"
+				}
+			],
+			"conditions": ["(-r) - (r) != 0", "(-r) - (k^2+c) != 0", "(r) - (k^2+c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Signe de l'abscisse",
+							"message": "L'abscisse cherchée est négative."
+						},
+						{
+							"answer": "{{eval:k^2+c}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ${{k}}$ : ici, ${{k}}$ est l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $f(x)={{k}}$ : $x^2{{c;+}}={{k}}$, donc $x^2={{eval:r^2}}$.",
+					"L'abscisse est négative : $x_A=-{{r}}$."
+				]
+			},
+			"hint": "Un point de la courbe vérifie : ordonnée $=f($abscisse$)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $1$ : ici, $1$ est l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler le terme en $x$, fais la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"c": "2",
+				"k": "11"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"c": "2",
+				"k": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse cherchée est négative."
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"c": "2",
+				"k": "11"
+			},
+			"answers": ["123"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $11$ : ici, $11$ est l'ordonnée."
+			}
+		}
+	]
+}

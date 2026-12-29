@@ -1,0 +1,439 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > ensemble de définition",
+		"point": "2-325"
+	},
+	"title": "Ensemble de définition lu sur la courbe : cas 3",
+	"description": "Courbe qui continue sans fin.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$. Elle continue sans fin vers la droite.\n\n```courbe\nx: {{eval:a-2}} ; {{eval:a+7}}\ny: {{eval:m-4}} ; {{eval:m+4}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*sqrt(x-({{a}})) sur [{{a}} ; 50]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui continue vers la droite au-delà du bord du repère.\n```\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\nL'ensemble de définition de $f$ est $\\mathcal{D}_f=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{a}};+\\infty[",
+							"label": "Crochet inversé",
+							"message": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+						},
+						{
+							"answer": "[{{a}};{{eval:a+7}}]",
+							"label": "Bord du repère pris pour une borne",
+							"message": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
+					"La courbe continue sans fin vers la droite : $\\mathcal{D}_f=\\left[{{a}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$. Elle continue sans fin vers la droite.\n\n```courbe\nx: {{eval:a-2}} ; {{eval:a+7}}\ny: {{eval:m-4}} ; {{eval:m+4}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*sqrt(x-({{a}})) sur ]{{a}} ; 50]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui continue vers la droite au-delà du bord du repère.\n```\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\nL'ensemble de définition de $f$ est $\\mathcal{D}_f=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};+\\infty[",
+							"label": "Crochet inversé",
+							"message": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+						},
+						{
+							"answer": "]{{a}};{{eval:a+7}}]",
+							"label": "Bord du repère pris pour une borne",
+							"message": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
+					"La courbe continue sans fin vers la droite : $\\mathcal{D}_f=\\left]{{a}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$. Elle continue sans fin vers la gauche.\n\n```courbe\nx: {{eval:a-7}} ; {{eval:a+2}}\ny: {{eval:m-4}} ; {{eval:m+4}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*sqrt(({{a}})-x) sur [-50 ; {{a}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui continue vers la gauche au-delà du bord du repère.\n```\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\nL'ensemble de définition de $f$ est $\\mathcal{D}_f=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{a}}[",
+							"label": "Crochet inversé",
+							"message": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+						},
+						{
+							"answer": "[{{eval:a-7}};{{a}}]",
+							"label": "Bord du repère pris pour une borne",
+							"message": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
+					"La courbe continue sans fin vers la gauche : $\\mathcal{D}_f=\\left]-\\infty\\,;{{a}}\\right]$."
+				]
+			},
+			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$. Elle continue sans fin vers la gauche.\n\n```courbe\nx: {{eval:a-7}} ; {{eval:a+2}}\ny: {{eval:m-4}} ; {{eval:m+4}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*sqrt(({{a}})-x) sur [-50 ; {{a}}[   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui continue vers la gauche au-delà du bord du repère.\n```\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\nL'ensemble de définition de $f$ est $\\mathcal{D}_f=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{a}}]",
+							"label": "Crochet inversé",
+							"message": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+						},
+						{
+							"answer": "[{{eval:a-7}};{{a}}[",
+							"label": "Bord du repère pris pour une borne",
+							"message": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
+					"La courbe continue sans fin vers la gauche : $\\mathcal{D}_f=\\left]-\\infty\\,;{{a}}\\right[$."
+				]
+			},
+			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$. Elle ne coupe jamais la droite en pointillés, et ses deux branches continuent sans fin.\n\n```courbe\nx: {{eval:a-5}} ; {{eval:a+5}}\ny: {{eval:m-5}} ; {{eval:m+5}}\ngrille: 1 ; 1\nf(x) = ({{c}})/(x-({{a}}))+({{m}})   bleu   nom=C_f\nasymptotes: x={{a}}\ntaille: moyenne\ndescription: Courbe d'une fonction f en deux branches, de part et d'autre d'une droite verticale en pointillés.\n```\n\nL'ensemble de définition de $f$ est $\\mathcal{D}_f=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3!0"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "1|2|-1|-2"
+				}
+			],
+			"conditions": ["a != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}[\\cup]{{a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Valeur exclue oubliée",
+							"message": "La courbe a-t-elle un point sur la droite en pointillés ?"
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{m}} \\}",
+							"label": "Ordonnées au lieu des abscisses",
+							"message": "Tu as lu les ordonnées : l'ensemble de définition se lit sur l'axe des abscisses."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les nombres sont des abscisses de points de la courbe, sauf ${{a}}$.",
+					"$\\mathcal{D}_f=\\left]-\\infty\\,;{{a}}\\right[\\cup\\left]{{a}}\\,;+\\infty\\right[$, c'est-à-dire $\\mathbb{R}\\setminus\\{ {{a}} \\}$."
+				]
+			},
+			"hint": "Quelle est la seule abscisse sans point de la courbe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["[-1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+			}
+		},
+		{
+			"description": "Bord du repère pris pour une borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["[-1;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["[-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+			}
+		},
+		{
+			"description": "Bord du repère pris pour une borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-1;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-\\infty;-1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+			}
+		},
+		{
+			"description": "Bord du repère pris pour une borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["[-8;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-\\infty;-1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochet inversé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les disques aux extrémités : plein, la borne est comprise ; vide, elle est exclue."
+			}
+		},
+		{
+			"description": "Bord du repère pris pour une borne",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["[-8;-1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["]-\\infty;-1[\\cup]-1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur exclue oubliée",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe a-t-elle un point sur la droite en pointillés ?"
+			}
+		},
+		{
+			"description": "Ordonnées au lieu des abscisses",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-1",
+				"m": "1",
+				"c": "1"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les ordonnées : l'ensemble de définition se lit sur l'axe des abscisses."
+			}
+		}
+	]
+}

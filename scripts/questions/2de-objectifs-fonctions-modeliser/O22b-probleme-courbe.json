@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Résoudre un problème avec une fonction : cas 2",
+	"description": "Sur une courbe donnée, une aire.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On forme des rectangles de périmètre ${{eval:2*s}}~\\unit{cm}$. La courbe donne leur aire selon leur largeur $x$, qui varie dans $]0;{{s}}[$.\n\n```courbe\nx: -1 ; {{eval:s+1}}\ny: -1 ; {{eval:s*s/4+3}}\ngrille: 1 ; 4\naxes: x = Largeur (cm) ; y = Aire (cm²)\nf(x) = x*({{s}}-x) sur ]0 ; {{s}}[   bleu\ntaille: grande\ndescription: Courbe en cloche de l'aire selon la largeur.\n```\n\nL'ensemble des largeurs pour lesquelles l'aire est d'au moins ${{v}}~\\unit{cm^2}$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "8|10|12"
+				},
+				{
+					"name": "p",
+					"expression": "2|4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:p*(s-p)"
+				}
+			],
+			"conditions": ["p < s-p", "mod(v,4) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{eval:s-p}}]",
+					"expectedErrors": [
+						{
+							"answer": "]0;{{p}}]\\cup[{{eval:s-p}};{{s}}[",
+							"label": "Mauvais côté",
+							"message": "L'aire doit être d'au moins ${{v}}$ : regarde l'autre partie de la courbe."
+						},
+						{
+							"answer": "\\{ {{p}} ; {{eval:s-p}} \\}",
+							"label": "Égalité seulement",
+							"message": "Tu as les largeurs où l'aire vaut exactement ${{v}}$ : lesquelles conviennent encore ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire vaut ${{v}}$ pour $x={{p}}$ et $x={{eval:s-p}}$.",
+					"Elle est d'au moins ${{v}}$ quand la courbe est au-dessus de cette hauteur, bornes comprises : $\\left[{{p}}\\,;{{eval:s-p}}\\right]$."
+				]
+			},
+			"hint": "Repère la hauteur ${{v}}$ sur l'axe vertical, puis les abscisses des points de la courbe."
+		},
+		{
+			"statement": "On forme des rectangles de périmètre ${{eval:2*s}}~\\unit{cm}$. La courbe donne leur aire selon leur largeur $x$, qui varie dans $]0;{{s}}[$.\n\n```courbe\nx: -1 ; {{eval:s+1}}\ny: -1 ; {{eval:s*s/4+3}}\ngrille: 1 ; 4\naxes: x = Largeur (cm) ; y = Aire (cm²)\nf(x) = x*({{s}}-x) sur ]0 ; {{s}}[   bleu\ntaille: grande\ndescription: Courbe en cloche de l'aire selon la largeur.\n```\n\nL'ensemble des largeurs pour lesquelles l'aire est d'au plus ${{v}}~\\unit{cm^2}$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "8|10|12"
+				},
+				{
+					"name": "p",
+					"expression": "2|4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:p*(s-p)"
+				}
+			],
+			"conditions": ["p < s-p", "mod(v,4) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{p}}]\\cup[{{eval:s-p}};{{s}}[",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};{{eval:s-p}}]",
+							"label": "Mauvais côté",
+							"message": "L'aire doit être d'au plus ${{v}}$ : regarde l'autre partie de la courbe."
+						},
+						{
+							"answer": "\\{ {{p}} ; {{eval:s-p}} \\}",
+							"label": "Égalité seulement",
+							"message": "Tu as les largeurs où l'aire vaut exactement ${{v}}$ : lesquelles conviennent encore ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire vaut ${{v}}$ pour $x={{p}}$ et $x={{eval:s-p}}$.",
+					"Elle est d'au plus ${{v}}$ quand la courbe est en dessous de cette hauteur, bornes comprises : $\\left]0\\,;{{p}}\\right]\\cup\\left[{{eval:s-p}}\\,;{{s}}\\right[$."
+				]
+			},
+			"hint": "Repère la hauteur ${{v}}$ sur l'axe vertical, puis les abscisses des points de la courbe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["[2;8]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["]0;2]\\cup[8;10["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire doit être d'au moins $16$ : regarde l'autre partie de la courbe."
+			}
+		},
+		{
+			"description": "Égalité seulement",
+			"variationIndex": 0,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["\\{ 2 ; 8 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as les largeurs où l'aire vaut exactement $16$ : lesquelles conviennent encore ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["]0;2]\\cup[8;10["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["[2;8]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire doit être d'au plus $16$ : regarde l'autre partie de la courbe."
+			}
+		},
+		{
+			"description": "Égalité seulement",
+			"variationIndex": 1,
+			"variables": {
+				"s": "10",
+				"p": "2",
+				"v": "16"
+			},
+			"answers": ["\\{ 2 ; 8 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as les largeurs où l'aire vaut exactement $16$ : lesquelles conviennent encore ?"
+			}
+		}
+	]
+}

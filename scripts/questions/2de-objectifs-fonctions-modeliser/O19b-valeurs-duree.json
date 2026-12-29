@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Trouver les valeurs possibles de la variable : cas 2",
+	"description": "Une durée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un réservoir contient ${{V}}~\\unit{L}$ d'eau. On le vide à raison de ${{r}}~\\unit{L}$ par minute. On note $f(t)$ le volume qui reste, en litres, au bout de $t$ minutes. On étudie $f$ du début de la vidange jusqu'au moment où le réservoir est vide.\n\nL'ensemble des valeurs possibles de $t$ est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..12"
+				},
+				{
+					"name": "T",
+					"expression": "15..40"
+				},
+				{
+					"name": "V",
+					"expression": "eval:r*T"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{T}}]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{V}}]",
+							"label": "Volume au lieu de la durée",
+							"message": "${{V}}$ est un volume : combien de temps faut-il pour tout vider ?"
+						},
+						{
+							"answer": "[0;+\\infty[",
+							"label": "Pas de maximum",
+							"message": "Que se passe-t-il quand le réservoir est vide ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La vidange dure $\\dfrac{ {{V}} }{ {{r}} }={{T}}$ minutes.",
+					"Donc $t$ prend toutes les valeurs de $\\left[0\\,;{{T}}\\right]$."
+				]
+			},
+			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
+		},
+		{
+			"statement": "Un bassin de ${{C}}~\\unit{L}$ contient déjà ${{d}}~\\unit{L}$ d'eau. On le remplit à raison de ${{r}}~\\unit{L}$ par minute. On note $f(t)$ le volume d'eau, en litres, au bout de $t$ minutes. On étudie $f$ du début du remplissage jusqu'au moment où le bassin est plein.\n\nL'ensemble des valeurs possibles de $t$ est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..12"
+				},
+				{
+					"name": "T",
+					"expression": "15..40"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:r*m"
+				},
+				{
+					"name": "C",
+					"expression": "eval:r*T+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{T}}]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{eval:T+m}}]",
+							"label": "Eau déjà présente oubliée",
+							"message": "Le bassin n'est pas vide au départ : combien de litres reste-t-il à verser ?"
+						},
+						{
+							"answer": "[0;{{C}}]",
+							"label": "Volume au lieu de la durée",
+							"message": "${{C}}$ est un volume : combien de temps faut-il pour finir de remplir ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste ${{C}}-{{d}}={{eval:r*T}}$ litres à verser, en $\\dfrac{ {{eval:r*T}} }{ {{r}} }={{T}}$ minutes.",
+					"Donc $t$ prend toutes les valeurs de $\\left[0\\,;{{T}}\\right]$."
+				]
+			},
+			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"T": "20",
+				"V": "120"
+			},
+			"answers": ["[0;20]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Volume au lieu de la durée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"T": "20",
+				"V": "120"
+			},
+			"answers": ["[0;120]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$120$ est un volume : combien de temps faut-il pour tout vider ?"
+			}
+		},
+		{
+			"description": "Pas de maximum",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"T": "20",
+				"V": "120"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Que se passe-t-il quand le réservoir est vide ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"T": "20",
+				"m": "5",
+				"d": "30",
+				"C": "150"
+			},
+			"answers": ["[0;20]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Eau déjà présente oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"T": "20",
+				"m": "5",
+				"d": "30",
+				"C": "150"
+			},
+			"answers": ["[0;25]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bassin n'est pas vide au départ : combien de litres reste-t-il à verser ?"
+			}
+		},
+		{
+			"description": "Volume au lieu de la durée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"T": "20",
+				"m": "5",
+				"d": "30",
+				"C": "150"
+			},
+			"answers": ["[0;150]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$150$ est un volume : combien de temps faut-il pour finir de remplir ?"
+			}
+		}
+	]
+}

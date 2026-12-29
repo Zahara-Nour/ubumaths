@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-331"
+	},
+	"title": "Repérer les points de la courbe d'une fonction : cas 2",
+	"description": "Quotient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{k}} }{x{{c;+}}}$ ; on note $\\mathcal{C}_f$ sa courbe. Coche les points de $\\mathcal{C}_f$.\n\n```choix\nplusieurs: oui\n- $({{eval:u-c}}\\,;{{eval:k/u}})$\n- $({{eval:-v-c}}\\,;{{eval:-k/v}})$\n- $({{eval:k/v}}\\,;{{eval:v-c}})$\n- $({{w}}\\,;{{eval:k/w}})$\n- $({{eval:-c}}\\,;0)$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12|24|36"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1|2|3|4|6"
+				},
+				{
+					"name": "v",
+					"expression": "1|2|3|4|6"
+				},
+				{
+					"name": "w",
+					"expression": "1|2|3|4|6"
+				}
+			],
+			"conditions": ["w+c != 0", "(k/v+c)*(v-c) != k", "u != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée est l'abscisse : c'est elle qui remplace $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Terme oublié",
+							"message": "Au dénominateur, il y a $x{{c;+}}$ et pas seulement $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Valeur interdite",
+							"message": "Pour cette abscisse, le dénominateur vaut $0$ : il n'y a pas de point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{eval:u-c}})=\\dfrac{ {{k}} }{ {{u}} }={{eval:k/u}}$",
+					"$f({{eval:-v-c}})=\\dfrac{ {{k}} }{ {{eval:-v}} }={{eval:-k/v}}$",
+					"Ces deux points sont sur la courbe. Pour les autres, l'image de l'abscisse n'est pas l'ordonnée, ou n'existe pas."
+				]
+			},
+			"hint": "Pour chaque point, calcule l'image de l'abscisse et compare-la à l'ordonnée."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{k}} }{x}{{c;+}}$ ; on note $\\mathcal{C}_f$ sa courbe. Coche les points de $\\mathcal{C}_f$.\n\n```choix\nplusieurs: oui\n- $({{u}}\\,;{{eval:k/u+c}})$\n- $({{eval:-v}}\\,;{{eval:c-k/v}})$\n- $({{eval:k/v+c}}\\,;{{v}})$\n- $({{w}}\\,;{{eval:k/w}})$\n- $(0\\,;{{c}})$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12|24|36"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1|2|3|4|6"
+				},
+				{
+					"name": "v",
+					"expression": "1|2|3|4|6"
+				},
+				{
+					"name": "w",
+					"expression": "1|2|3|4|6"
+				}
+			],
+			"conditions": ["k+c*(k/v+c) != v*(k/v+c)", "u != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée est l'abscisse : c'est elle qui remplace $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Terme oublié",
+							"message": "Après la division, il reste à ajouter ${{c}}$."
+						},
+						{
+							"answer": "4",
+							"label": "Valeur interdite",
+							"message": "Pour cette abscisse, le dénominateur vaut $0$ : il n'y a pas de point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{u}})=\\dfrac{ {{k}} }{ {{u}} }{{c;+}}={{eval:k/u+c}}$",
+					"$f({{eval:-v}})=\\dfrac{ {{k}} }{ {{eval:-v}} }{{c;+}}={{eval:c-k/v}}$",
+					"Ces deux points sont sur la courbe. Pour les autres, l'image de l'abscisse n'est pas l'ordonnée, ou n'existe pas."
+				]
+			},
+			"hint": "Pour chaque point, calcule l'image de l'abscisse et compare-la à l'ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est l'abscisse : c'est elle qui remplace $x$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au dénominateur, il y a $x + 1$ et pas seulement $x$."
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette abscisse, le dénominateur vaut $0$ : il n'y a pas de point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est l'abscisse : c'est elle qui remplace $x$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après la division, il reste à ajouter $1$."
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12",
+				"c": "1",
+				"u": "2",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette abscisse, le dénominateur vaut $0$ : il n'y a pas de point."
+			}
+		}
+	]
+}

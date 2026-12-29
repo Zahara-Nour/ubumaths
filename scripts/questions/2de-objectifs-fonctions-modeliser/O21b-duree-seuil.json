@@ -1,0 +1,379 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Interpréter la courbe d'une situation : cas 2",
+	"description": "Durée au-dessus ou en dessous d'un seuil.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la température $T(t)$, en degrés Celsius, d'une serre $t$ heures après minuit.\n\n```courbe\nx: -1 ; 11\ny: -1 ; {{eval:m+20}}\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Température (°C)\nf(x) = {{m}}+0.5*(x-({{h}}))^2 sur [0 ; 10]   bleu\ntaille: grande\ndescription: Courbe de la température : elle baisse, puis remonte.\n```\n\nEntre $t=0$ et $t=10$, la température est supérieure ou égale à ${{v}}~\\unit{°C}$ pendant $?~\\unit{h}$ en tout.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6|8|10"
+				},
+				{
+					"name": "h",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "w",
+					"expression": "2|4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+w*w/2"
+				}
+			],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10-2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*w}}",
+							"label": "Moments où c'est faux",
+							"message": "La température doit être supérieure ou égale à ${{v}}$ : regarde l'autre partie de la courbe."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil recopié",
+							"message": "On cherche une durée, sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La température vaut ${{v}}$ aux instants ${{eval:h-w}}$ et ${{eval:h+w}}$ ; elle est supérieure ou égale à ${{v}}$ avant le premier et après le second.",
+					"La durée est de ${{eval:h-w}}+(10-{{eval:h+w}})={{eval:10-2*w}}$ heures."
+				]
+			},
+			"hint": "Repère les instants où la courbe est à la hauteur ${{v}}$."
+		},
+		{
+			"statement": "Voici la température $T(t)$, en degrés Celsius, d'une serre $t$ heures après minuit.\n\n```courbe\nx: -1 ; 11\ny: -1 ; {{eval:m+20}}\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Température (°C)\nf(x) = {{m}}+0.5*(x-({{h}}))^2 sur [0 ; 10]   bleu\ntaille: grande\ndescription: Courbe de la température : elle baisse, puis remonte.\n```\n\nEntre $t=0$ et $t=10$, la température est inférieure ou égale à ${{v}}~\\unit{°C}$ pendant $?~\\unit{h}$ en tout.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6|8|10"
+				},
+				{
+					"name": "h",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "w",
+					"expression": "2|4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+w*w/2"
+				}
+			],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10-2*w}}",
+							"label": "Moments où c'est faux",
+							"message": "La température doit être inférieure ou égale à ${{v}}$ : regarde l'autre partie de la courbe."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil recopié",
+							"message": "On cherche une durée, sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La température vaut ${{v}}$ aux instants ${{eval:h-w}}$ et ${{eval:h+w}}$ ; elle est inférieure ou égale à ${{v}}$ entre ces deux instants.",
+					"L'écart est de ${{eval:h+w}}-{{eval:h-w}}={{eval:2*w}}$ heures."
+				]
+			},
+			"hint": "Repère les instants où la courbe est à la hauteur ${{v}}$."
+		},
+		{
+			"statement": "Voici la hauteur d'eau $H(t)$, en centimètres, dans un bassin, $t$ heures après l'ouverture d'une vanne.\n\n```courbe\nx: -1 ; 11\ny: -1 ; {{eval:m+3}}\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Hauteur (cm)\nf(x) = {{m}}-0.5*(x-({{h}}))^2 sur [0 ; 10]   bleu\ntaille: grande\ndescription: Courbe de la hauteur d'eau : elle monte, puis redescend.\n```\n\nEntre $t=0$ et $t=10$, la hauteur est supérieure ou égale à ${{v}}~\\unit{cm}$ pendant $?~\\unit{h}$ en tout.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20|22|24"
+				},
+				{
+					"name": "h",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "w",
+					"expression": "2|4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m-w*w/2"
+				}
+			],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10-2*w}}",
+							"label": "Moments où c'est faux",
+							"message": "La hauteur doit être supérieure ou égale à ${{v}}$ : regarde l'autre partie de la courbe."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil recopié",
+							"message": "On cherche une durée, sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur vaut ${{v}}$ aux instants ${{eval:h-w}}$ et ${{eval:h+w}}$ ; elle est supérieure ou égale à ${{v}}$ entre ces deux instants.",
+					"L'écart est de ${{eval:h+w}}-{{eval:h-w}}={{eval:2*w}}$ heures."
+				]
+			},
+			"hint": "Repère les instants où la courbe est à la hauteur ${{v}}$."
+		},
+		{
+			"statement": "Voici la hauteur d'eau $H(t)$, en centimètres, dans un bassin, $t$ heures après l'ouverture d'une vanne.\n\n```courbe\nx: -1 ; 11\ny: -1 ; {{eval:m+3}}\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Hauteur (cm)\nf(x) = {{m}}-0.5*(x-({{h}}))^2 sur [0 ; 10]   bleu\ntaille: grande\ndescription: Courbe de la hauteur d'eau : elle monte, puis redescend.\n```\n\nEntre $t=0$ et $t=10$, la hauteur est inférieure ou égale à ${{v}}~\\unit{cm}$ pendant $?~\\unit{h}$ en tout.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20|22|24"
+				},
+				{
+					"name": "h",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "w",
+					"expression": "2|4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m-w*w/2"
+				}
+			],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10-2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*w}}",
+							"label": "Moments où c'est faux",
+							"message": "La hauteur doit être inférieure ou égale à ${{v}}$ : regarde l'autre partie de la courbe."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Seuil recopié",
+							"message": "On cherche une durée, sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur vaut ${{v}}$ aux instants ${{eval:h-w}}$ et ${{eval:h+w}}$ ; elle est inférieure ou égale à ${{v}}$ avant le premier et après le second.",
+					"La durée est de ${{eval:h-w}}+(10-{{eval:h+w}})={{eval:10-2*w}}$ heures."
+				]
+			},
+			"hint": "Repère les instants où la courbe est à la hauteur ${{v}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"h": "5",
+				"w": "4",
+				"v": "16"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moments où c'est faux",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"h": "5",
+				"w": "4",
+				"v": "16"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température doit être supérieure ou égale à $16$ : regarde l'autre partie de la courbe."
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"h": "5",
+				"w": "4",
+				"v": "16"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche une durée, sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"h": "5",
+				"w": "4",
+				"v": "16"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moments où c'est faux",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"h": "5",
+				"w": "4",
+				"v": "16"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température doit être inférieure ou égale à $16$ : regarde l'autre partie de la courbe."
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"h": "5",
+				"w": "4",
+				"v": "16"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche une durée, sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"h": "5",
+				"w": "4",
+				"v": "12"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moments où c'est faux",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"h": "5",
+				"w": "4",
+				"v": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur doit être supérieure ou égale à $12$ : regarde l'autre partie de la courbe."
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"h": "5",
+				"w": "4",
+				"v": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche une durée, sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "20",
+				"h": "5",
+				"w": "4",
+				"v": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moments où c'est faux",
+			"variationIndex": 3,
+			"variables": {
+				"m": "20",
+				"h": "5",
+				"w": "4",
+				"v": "12"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur doit être inférieure ou égale à $12$ : regarde l'autre partie de la courbe."
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "20",
+				"h": "5",
+				"w": "4",
+				"v": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche une durée, sur l'axe horizontal."
+			}
+		}
+	]
+}

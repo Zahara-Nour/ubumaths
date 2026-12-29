@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > ensemble de définition",
+		"point": "2-326"
+	},
+	"title": "Valeurs interdites d'un quotient : cas 2",
+	"description": "Dénominateur produit de deux facteurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{k}} }{ (x{{p;+}})(x{{q;+}}) }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != q", "p != -q"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:min(-p,-q)}} ; {{eval:max(-p,-q)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{p}} ; {{q}} \\}",
+							"label": "Signes",
+							"message": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-p}} \\}",
+							"label": "Une seule valeur",
+							"message": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
+						},
+						{
+							"answer": "\\{ {{eval:min(-p,-q)}} ; {{eval:max(-p,-q)}} \\}",
+							"label": "Valeurs interdites données",
+							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
+					"$x{{p;+}}=0$ pour $x={{eval:-p}}$ ; $x{{q;+}}=0$ pour $x={{eval:-q}}$.",
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{eval:min(-p,-q)}} ; {{eval:max(-p,-q)}} \\}$"
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ x{{k;+}} }{ x(x{{q;+}}) }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["k != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ 0 ; {{eval:-q}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-q}} \\}",
+							"label": "Facteur x oublié",
+							"message": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-k}} \\}",
+							"label": "Numérateur annulé",
+							"message": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-q}} \\}",
+							"label": "Valeurs interdites données",
+							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
+					"$x=0$, ou bien $x{{q;+}}=0$, c'est-à-dire $x={{eval:-q}}$.",
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ 0 ; {{eval:-q}} \\}$"
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{k}} }{ ({{a}}x{{b;+}})(x{{q;+}}) }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*r"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["r != -q", "r != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:min(r,-q)}} ; {{eval:max(r,-q)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-r}} ; {{q}} \\}",
+							"label": "Signes",
+							"message": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-q}} \\}",
+							"label": "Une seule valeur",
+							"message": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
+						},
+						{
+							"answer": "\\{ {{eval:min(r,-q)}} ; {{eval:max(r,-q)}} \\}",
+							"label": "Valeurs interdites données",
+							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
+					"${{a}}x{{b;+}}=0$ pour $x={{r}}$ ; $x{{q;+}}=0$ pour $x={{eval:-q}}$.",
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{eval:min(r,-q)}} ; {{eval:max(r,-q)}} \\}$"
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -2 ; 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ 2 ; -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+			}
+		},
+		{
+			"description": "Une seule valeur",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
+			}
+		},
+		{
+			"description": "Valeurs interdites données",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["\\{ -2 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"q": "-5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ 0 ; 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"q": "-5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
+			}
+		},
+		{
+			"description": "Numérateur annulé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"q": "-5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+			}
+		},
+		{
+			"description": "Valeurs interdites données",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"q": "-5"
+			},
+			"answers": ["\\{ 0 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"r": "3",
+				"q": "4",
+				"b": "-6"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -4 ; 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"r": "3",
+				"q": "4",
+				"b": "-6"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -3 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+			}
+		},
+		{
+			"description": "Une seule valeur",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"r": "3",
+				"q": "4",
+				"b": "-6"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
+			}
+		},
+		{
+			"description": "Valeurs interdites données",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"r": "3",
+				"q": "4",
+				"b": "-6"
+			},
+			"answers": ["\\{ -4 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+			}
+		}
+	]
+}

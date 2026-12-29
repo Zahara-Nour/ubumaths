@@ -1,0 +1,329 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Exprimer une grandeur en fonction d'une autre : cas 1",
+	"description": "Une part fixe et une part variable.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un taxi demande ${{p}}~\\unit{€}$ de prise en charge, plus ${{r}}~\\unit{€}$ par kilomètre. On note $f(x)$ le prix, en euros, d'une course de $x$ kilomètres.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..9"
+				},
+				{
+					"name": "r",
+					"expression": "2|3"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}+{{r}}x",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}+{{p}}x",
+							"label": "Nombres inversés",
+							"message": "Tu as inversé les deux nombres : lequel est répété $x$ fois ?"
+						},
+						{
+							"answer": "{{r}}x",
+							"label": "Part fixe oubliée",
+							"message": "Tu as oublié la part fixe, celle de $x=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La prise en charge se paie une fois : ${{p}}$. Les $x$ kilomètres coûtent ${{r}}\\times x$.",
+					"$f(x)={{p}}+{{r}}x$"
+				]
+			},
+			"hint": "Écris le calcul pour $x=1$, puis pour $x=2$ : que devient-il pour $x$ ?"
+		},
+		{
+			"statement": "Un bassin contient ${{p}}~\\unit{L}$ d'eau. On ouvre un robinet qui verse ${{r}}~\\unit{L}$ par minute. On note $f(x)$ le volume d'eau, en litres, au bout de $x$ minutes.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "40..90"
+				},
+				{
+					"name": "r",
+					"expression": "6..15"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}+{{r}}x",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}+{{p}}x",
+							"label": "Nombres inversés",
+							"message": "Tu as inversé les deux nombres : lequel est répété $x$ fois ?"
+						},
+						{
+							"answer": "{{r}}x",
+							"label": "Part fixe oubliée",
+							"message": "Tu as oublié la part fixe, celle de $x=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, il y a ${{p}}~\\unit{L}$. En $x$ minutes, on ajoute ${{r}}\\times x$.",
+					"$f(x)={{p}}+{{r}}x$"
+				]
+			},
+			"hint": "Écris le calcul pour $x=1$, puis pour $x=2$ : que devient-il pour $x$ ?"
+		},
+		{
+			"statement": "Une bougie mesure ${{p}}~\\unit{cm}$. Allumée, elle raccourcit de ${{r}}~\\unit{cm}$ par heure. On note $f(x)$ sa hauteur, en centimètres, au bout de $x$ heures.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "18..30"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}-{{r}}x",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}+{{r}}x",
+							"label": "Sens de variation",
+							"message": "La grandeur augmente-t-elle ou diminue-t-elle ?"
+						},
+						{
+							"answer": "{{r}}x-{{p}}",
+							"label": "Soustraction à l'envers",
+							"message": "On part de ${{p}}$ et on retire : dans quel ordre s'écrit la soustraction ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, elle mesure ${{p}}~\\unit{cm}$. En $x$ heures, elle perd ${{r}}\\times x$.",
+					"$f(x)={{p}}-{{r}}x$"
+				]
+			},
+			"hint": "Écris le calcul pour $x=1$, puis pour $x=2$ : que devient-il pour $x$ ?"
+		},
+		{
+			"statement": "Une carte de cantine est chargée de ${{p}}~\\unit{€}$. Chaque repas coûte ${{r}}~\\unit{€}$. On note $f(x)$ la somme, en euros, qui reste sur la carte après $x$ repas.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "60..100"
+				},
+				{
+					"name": "r",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}-{{r}}x",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}+{{r}}x",
+							"label": "Sens de variation",
+							"message": "La grandeur augmente-t-elle ou diminue-t-elle ?"
+						},
+						{
+							"answer": "{{r}}x-{{p}}",
+							"label": "Soustraction à l'envers",
+							"message": "On part de ${{p}}$ et on retire : dans quel ordre s'écrit la soustraction ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, il y a ${{p}}~\\unit{€}$. Les $x$ repas coûtent ${{r}}\\times x$.",
+					"$f(x)={{p}}-{{r}}x$"
+				]
+			},
+			"hint": "Écris le calcul pour $x=1$, puis pour $x=2$ : que devient-il pour $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"r": "2"
+			},
+			"answers": ["7+2x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres inversés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"r": "2"
+			},
+			"answers": ["2+7x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux nombres : lequel est répété $x$ fois ?"
+			}
+		},
+		{
+			"description": "Part fixe oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"r": "2"
+			},
+			"answers": ["2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la part fixe, celle de $x = 0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"r": "8"
+			},
+			"answers": ["50+8x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres inversés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"r": "8"
+			},
+			"answers": ["8+50x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux nombres : lequel est répété $x$ fois ?"
+			}
+		},
+		{
+			"description": "Part fixe oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"r": "8"
+			},
+			"answers": ["8x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la part fixe, celle de $x = 0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20",
+				"r": "3"
+			},
+			"answers": ["20-3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20",
+				"r": "3"
+			},
+			"answers": ["20+3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grandeur augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "Soustraction à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20",
+				"r": "3"
+			},
+			"answers": ["3x-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de $20$ et on retire : dans quel ordre s'écrit la soustraction ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "80",
+				"r": "4"
+			},
+			"answers": ["80-4x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 3,
+			"variables": {
+				"p": "80",
+				"r": "4"
+			},
+			"answers": ["80+4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grandeur augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "Soustraction à l'envers",
+			"variationIndex": 3,
+			"variables": {
+				"p": "80",
+				"r": "4"
+			},
+			"answers": ["4x-80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de $80$ et on retire : dans quel ordre s'écrit la soustraction ?"
+			}
+		}
+	]
+}

@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > ensemble de définition",
+		"point": "2-326"
+	},
+	"title": "Valeurs interdites d'un quotient : cas 3",
+	"description": "Dénominateur x² − a² ou x² + c.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ x{{k;+}} }{ x^2-{{eval:r^2}} }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(k) != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:-r}} ; {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{r}} \\}",
+							"label": "Valeur négative oubliée",
+							"message": "Un nombre et son opposé ont le même carré : il manque une valeur interdite."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Aucune valeur interdite",
+							"message": "Cherche les nombres dont le carré vaut ${{eval:r^2}}$."
+						},
+						{
+							"answer": "\\{ {{eval:-r}} ; {{r}} \\}",
+							"label": "Valeurs interdites données",
+							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
+					"$x^2-{{eval:r^2}}=0$ pour $x^2={{eval:r^2}}$, donc $x=-{{r}}$ ou $x={{r}}$.",
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{eval:-r}} ; {{r}} \\}$"
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ x{{k;+}} }{ x^2+{{eval:r^2}} }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(k) != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-r}} ; {{r}} \\}",
+							"label": "Deux valeurs exclues",
+							"message": "Un carré n'est jamais négatif : le dénominateur peut-il être nul ?"
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-k}} \\}",
+							"label": "Numérateur annulé",
+							"message": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
+					"$x^2$ est positif ou nul, donc $x^2+{{eval:r^2}}$ n'est jamais nul : aucune valeur interdite.",
+					"$\\mathcal{D}_f=\\mathbb{R}$"
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont le même carré : il manque une valeur interdite."
+			}
+		},
+		{
+			"description": "Aucune valeur interdite",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche les nombres dont le carré vaut $9$."
+			}
+		},
+		{
+			"description": "Valeurs interdites données",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"k": "5"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux valeurs exclues",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : le dénominateur peut-il être nul ?"
+			}
+		},
+		{
+			"description": "Numérateur annulé",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+			}
+		}
+	]
+}

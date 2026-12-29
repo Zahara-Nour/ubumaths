@@ -1,0 +1,113 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": null
+	},
+	"title": "Calculer une image avec la formule d'une fonction : cas 1",
+	"description": "Second degré, nombre négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x^2{{b;+}}x{{c;+}}$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				}
+			],
+			"conditions": [
+				"(a*n^2+b*n) - (-a*n^2+b*n) != 0",
+				"(a*n^2+b*n) - (a*n^2-b*n) != 0",
+				"(-a*n^2+b*n) - (a*n^2-b*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n^2+b*n+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n^2+b*n+c}}",
+							"label": "Carré négatif",
+							"message": "Le carré d'un nombre négatif est positif."
+						},
+						{
+							"answer": "{{eval:a*n^2-b*n+c}}",
+							"label": "Signe du deuxième produit",
+							"message": "Vérifie le signe du produit ${{b}}\\times({{n}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{n}})={{a}}\\times({{n}})^2{{b;+}}\\times({{n}}){{c;+}}$",
+					"$f({{n}})={{eval:a*n^2}}{{eval:b*n;+}}{{c;+}}={{eval:a*n^2+b*n+c}}$"
+				]
+			},
+			"hint": "Remplace $x$ par ${{n}}$ entre parenthèses, puis calcule le carré en premier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "-2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "-2"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "Signe du deuxième produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit $-3\\times(-2)$."
+			}
+		}
+	]
+}

@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": null
+	},
+	"title": "Calculer une image avec la formule d'une fonction : cas 2",
+	"description": "Avec −x².",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-x^2{{c;+}}$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-5..-1"
+				}
+			],
+			"conditions": ["(-n^2) - (n^2) != 0", "(-n^2) - (-2*n) != 0", "(n^2) - (-2*n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c-n^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2+c}}",
+							"label": "−x² pris pour (−x)²",
+							"message": "Le signe moins n'est pas élevé au carré : calcule le carré, puis prends son opposé."
+						},
+						{
+							"answer": "{{eval:-2*n+c}}",
+							"label": "Carré pris pour le double",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f({{n}})=-({{n}})^2{{c;+}}$", "$f({{n}})=-{{eval:n^2}}{{c;+}}={{eval:c-n^2}}$"]
+			},
+			"hint": "Dans $-x^2$, seul $x$ est au carré."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{c}}-x^2$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-5..-1"
+				}
+			],
+			"conditions": ["(-n^2) - (n^2) != 0", "(-n^2) - (-2*n) != 0", "(n^2) - (-2*n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c-n^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2+c}}",
+							"label": "−x² pris pour (−x)²",
+							"message": "Le signe moins n'est pas élevé au carré : calcule le carré, puis prends son opposé."
+						},
+						{
+							"answer": "{{eval:-2*n+c}}",
+							"label": "Carré pris pour le double",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f({{n}})={{c}}-({{n}})^2$", "$f({{n}})={{c}}-{{eval:n^2}}={{eval:c-n^2}}$"]
+			},
+			"hint": "Dans $-x^2$, seul $x$ est au carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"n": "-3"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "−x² pris pour (−x)²",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"n": "-3"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins n'est pas élevé au carré : calcule le carré, puis prends son opposé."
+			}
+		},
+		{
+			"description": "Carré pris pour le double",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"n": "-3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"n": "-3"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "−x² pris pour (−x)²",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"n": "-3"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins n'est pas élevé au carré : calcule le carré, puis prends son opposé."
+			}
+		},
+		{
+			"description": "Carré pris pour le double",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"n": "-3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		}
+	]
+}

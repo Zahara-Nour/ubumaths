@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > appeler une fonction",
+		"point": "2-416"
+	},
+	"title": "Prévoir ce que renvoie un appel de fonction : cas 2",
+	"description": "Appels combinés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(x):\n    return {{k}} * x + {{p}}\n```\n\nL'appel `f(f({{u}}))` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [
+				"(k*(k*u+p)+p) - (k*u+p) != 0",
+				"(k*(k*u+p)+p) - (2*(k*u+p)) != 0",
+				"(k*u+p) - (2*(k*u+p)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(k*u+p)+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*u+p}}",
+							"label": "Un seul appel",
+							"message": "Tu t'es arrêté au premier appel : il reste à appliquer la fonction au résultat."
+						},
+						{
+							"answer": "{{eval:2*(k*u+p)}}",
+							"label": "Résultat doublé",
+							"message": "La fonction s'applique au résultat : elle ne le double pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`f({{u}})` renvoie ${{k}}\\times{{u}}+{{p}}={{eval:k*u+p}}$.",
+					"`f({{eval:k*u+p}})` renvoie ${{k}}\\times{{eval:k*u+p}}+{{p}}={{eval:k*(k*u+p)+p}}$."
+				]
+			},
+			"hint": "Commence par l'appel le plus à l'intérieur des parenthèses."
+		},
+		{
+			"statement": "On considère les fonctions Python suivantes.\n\n```python\ndef f(x):\n    return {{k}} * x + {{p}}\n\ndef g(x):\n    return x - {{q}}\n```\n\nL'appel `f(g({{u}}))` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [
+				"(k*(u-q)+p) - (u-q) != 0",
+				"(k*(u-q)+p) - (k*u+p-q) != 0",
+				"(u-q) - (k*u+p-q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(u-q)+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u-q}}",
+							"label": "Un seul appel",
+							"message": "Tu t'es arrêté au premier appel : il reste à appliquer la fonction au résultat."
+						},
+						{
+							"answer": "{{eval:k*u+p-q}}",
+							"label": "Ordre des appels",
+							"message": "Le premier calcul est celui de la fonction `g`, à l'intérieur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`g({{u}})` renvoie ${{u}}-{{q}}={{eval:u-q}}$.",
+					"`f({{eval:u-q}})` renvoie ${{k}}\\times{{eval:u-q;()}}+{{p}}={{eval:k*(u-q)+p}}$."
+				]
+			},
+			"hint": "Commence par l'appel le plus à l'intérieur des parenthèses."
+		},
+		{
+			"statement": "On considère les fonctions Python suivantes.\n\n```python\ndef f(x):\n    return {{k}} * x + {{p}}\n\ndef g(x):\n    return x - {{q}}\n```\n\nL'appel `g(f({{u}}))` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [
+				"(k*(u-q)+p) - (k*u+p) != 0",
+				"(k*(u-q)+p) - (k*u+p-q) != 0",
+				"(k*u+p) - (k*u+p-q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*u+p-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*u+p}}",
+							"label": "Un seul appel",
+							"message": "Tu t'es arrêté au premier appel : il reste à appliquer la fonction au résultat."
+						},
+						{
+							"answer": "{{eval:k*(u-q)+p}}",
+							"label": "Ordre des appels",
+							"message": "Le premier calcul est celui de la fonction `f`, à l'intérieur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`f({{u}})` renvoie ${{k}}\\times{{u}}+{{p}}={{eval:k*u+p}}$.",
+					"`g({{eval:k*u+p}})` renvoie ${{eval:k*u+p}}-{{q}}={{eval:k*u+p-q}}$."
+				]
+			},
+			"hint": "Commence par l'appel le plus à l'intérieur des parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul appel",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au premier appel : il reste à appliquer la fonction au résultat."
+			}
+		},
+		{
+			"description": "Résultat doublé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction s'applique au résultat : elle ne le double pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul appel",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au premier appel : il reste à appliquer la fonction au résultat."
+			}
+		},
+		{
+			"description": "Ordre des appels",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier calcul est celui de la fonction `g`, à l'intérieur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul appel",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au premier appel : il reste à appliquer la fonction au résultat."
+			}
+		},
+		{
+			"description": "Ordre des appels",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "2",
+				"q": "4",
+				"u": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier calcul est celui de la fonction `f`, à l'intérieur."
+			}
+		}
+	]
+}

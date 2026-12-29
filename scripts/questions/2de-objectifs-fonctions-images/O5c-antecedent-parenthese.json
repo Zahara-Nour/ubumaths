@@ -1,0 +1,116 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Calculer l'antécédent d'un nombre : formule avec parenthèses",
+	"description": "f(x) = a(x + b) + c.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}(x{{b;+}}){{c;+}}$.\n\nL'antécédent de ${{k}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*(n+b)+c"
+				}
+			],
+			"conditions": ["(n) - (n+2*b) != 0", "(n) - (a*(k+b)+c) != 0", "(n+2*b) - (a*(k+b)+c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+2*b}}",
+							"label": "Signe dans la parenthèse",
+							"message": "Vérifie la dernière étape : pour isoler $x$, fais l'opération inverse."
+						},
+						{
+							"answer": "{{eval:a*(k+b)+c}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ${{k}}$ : ici, ${{k}}$ est le résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout ${{a}}(x{{b;+}}){{c;+}}={{k}}$.",
+					"${{a}}(x{{b;+}})={{eval:k-c}}$, puis $x{{b;+}}={{eval:n+b}}$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Un antécédent de ${{k}}$ est une solution de l'équation $f(x)={{k}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5",
+				"n": "4",
+				"k": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5",
+				"n": "4",
+				"k": "7"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la dernière étape : pour isoler $x$, fais l'opération inverse."
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5",
+				"n": "4",
+				"k": "7"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $7$ : ici, $7$ est le résultat."
+			}
+		}
+	]
+}

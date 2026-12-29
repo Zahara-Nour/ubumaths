@@ -1,0 +1,60 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > définir une fonction",
+		"point": "2-231"
+	},
+	"title": "Écrire une fonction Python avec une condition",
+	"description": "Avec if et else.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "L'entrée d'un musée coûte $5~\\unit{€}$ avant $18$ ans et $12~\\unit{€}$ à partir de $18$ ans.\n\nÉcris la fonction `tarif(age)` qui renvoie le prix de l'entrée.\n\n```python-a-ecrire\nfonction: tarif\ndepart: |\n  def tarif(age):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def tarif(age):\n      if age < 18:\n          return 5\n      else:\n          return 12\nessais: tarif(10) ; tarif(17) ; tarif(18) ; tarif(40)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"À $18$ ans, on paie déjà $12~\\unit{€}$ : la condition du premier cas est `age < 18`, avec une inégalité stricte."
+				]
+			},
+			"hint": "Écris la condition du premier cas ; `else` s'occupe de tous les autres."
+		},
+		{
+			"statement": "Un magasin en ligne ajoute $6~\\unit{€}$ de livraison aux commandes de moins de $50~\\unit{€}$. À partir de $50~\\unit{€}$, la livraison est gratuite.\n\nÉcris la fonction `total(prix)` qui renvoie la somme à payer pour une commande de `prix` euros.\n\n```python-a-ecrire\nfonction: total\ndepart: |\n  def total(prix):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def total(prix):\n      if prix < 50:\n          return prix + 6\n      else:\n          return prix\nessais: total(20) ; total(49) ; total(50) ; total(80)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La condition `prix < 50` donne le cas où l'on ajoute $6$. Sinon, on renvoie `prix`."
+				]
+			},
+			"hint": "Écris la condition du premier cas ; `else` s'occupe de tous les autres."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=x^2$ si $x$ est strictement négatif, et $f(x)=3x$ si $x$ est positif ou nul.\n\nÉcris la fonction Python `f(x)` qui renvoie $f(x)$.\n\n```python-a-ecrire\nfonction: f\ndepart: |\n  def f(x):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def f(x):\n      if x < 0:\n          return x ** 2\n      else:\n          return 3 * x\nessais: f(-4) ; f(-1) ; f(0) ; f(5)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["La condition `x < 0` donne la première formule ; `else` donne la seconde."]
+			},
+			"hint": "Écris la condition du premier cas ; `else` s'occupe de tous les autres."
+		},
+		{
+			"statement": "Écris la fonction `distance(a, b)` qui renvoie la distance entre les nombres `a` et `b` sur une droite graduée, sans utiliser `abs`.\n\n```python-a-ecrire\nfonction: distance\ndepart: |\n  def distance(a, b):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def distance(a, b):\n      if a > b:\n          return a - b\n      else:\n          return b - a\nessais: distance(8, 3) ; distance(2, 9) ; distance(-4, 1) ; distance(5, 5)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["On soustrait toujours le plus petit du plus grand : le résultat est positif."]
+			},
+			"hint": "Écris la condition du premier cas ; `else` s'occupe de tous les autres."
+		}
+	]
+}

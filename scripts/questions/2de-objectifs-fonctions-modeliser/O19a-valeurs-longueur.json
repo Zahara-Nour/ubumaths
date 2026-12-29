@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Trouver les valeurs possibles de la variable : cas 1",
+	"description": "Une longueur dans une figure.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un segment $[AB]$ mesure ${{l}}~\\unit{cm}$. Un point $M$ se déplace sur ce segment, de $A$ à $B$, extrémités comprises. On note $x$ la longueur $AM$, en centimètres.\n\nL'ensemble des valeurs possibles de $x$ est $?$.",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{l}}]",
+					"expectedErrors": [
+						{
+							"answer": "]0;{{l}}[",
+							"label": "Extrémités exclues",
+							"message": "Le point $M$ peut-il être en $A$ ? En $B$ ?"
+						},
+						{
+							"answer": "[0;+\\infty[",
+							"label": "Pas de maximum",
+							"message": "La variable peut-elle devenir aussi grande qu'on veut ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $M$ est en $A$, $x=0$. Si $M$ est en $B$, $x={{l}}$.",
+					"Donc $x$ prend toutes les valeurs de $\\left[0\\,;{{l}}\\right]$."
+				]
+			},
+			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
+		},
+		{
+			"statement": "Un rectangle a un périmètre de ${{P}}~\\unit{cm}$. On note $x$ l'une de ses dimensions, en centimètres. Les deux dimensions sont strictement positives.\n\nL'ensemble des valeurs possibles de $x$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "P",
+					"expression": "eval:2*s"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{s}}[",
+					"expectedErrors": [
+						{
+							"answer": "]0;{{P}}[",
+							"label": "Périmètre entier",
+							"message": "Les deux dimensions font ensemble la moitié du périmètre."
+						},
+						{
+							"answer": "[0;{{s}}]",
+							"label": "Bornes comprises",
+							"message": "Avec cette valeur, l'une des dimensions serait nulle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux dimensions font ensemble ${{s}}~\\unit{cm}$ : l'autre mesure ${{s}}-x$.",
+					"Il faut $x>0$ et ${{s}}-x>0$ : $x$ est dans $\\left]0\\,;{{s}}\\right[$."
+				]
+			},
+			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
+		},
+		{
+			"statement": "Dans chaque coin d'une feuille carrée de côté ${{c}}~\\unit{cm}$, on découpe un carré de côté $x~\\unit{cm}$, puis on relève les bords pour faire une boîte. La hauteur et le fond de la boîte ne sont pas nuls.\n\nL'ensemble des valeurs possibles de $x$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..12"
+				},
+				{
+					"name": "c",
+					"expression": "eval:2*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{m}}[",
+					"expectedErrors": [
+						{
+							"answer": "]0;{{c}}[",
+							"label": "Un seul carré compté",
+							"message": "Sur chaque côté de la feuille, on enlève deux carrés."
+						},
+						{
+							"answer": "[0;{{m}}]",
+							"label": "Bornes comprises",
+							"message": "Avec cette valeur, la boîte n'aurait pas de hauteur ou pas de fond."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur chaque côté, on enlève deux fois $x$ : il reste ${{c}}-2x$.",
+					"Il faut $x>0$ et ${{c}}-2x>0$, donc $x<{{m}}$ : $x$ est dans $\\left]0\\,;{{m}}\\right[$."
+				]
+			},
+			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "8"
+			},
+			"answers": ["[0;8]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémités exclues",
+			"variationIndex": 0,
+			"variables": {
+				"l": "8"
+			},
+			"answers": ["]0;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $M$ peut-il être en $A$ ? En $B$ ?"
+			}
+		},
+		{
+			"description": "Pas de maximum",
+			"variationIndex": 0,
+			"variables": {
+				"l": "8"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable peut-elle devenir aussi grande qu'on veut ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["]0;9["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périmètre entier",
+			"variationIndex": 1,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["]0;18["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux dimensions font ensemble la moitié du périmètre."
+			}
+		},
+		{
+			"description": "Bornes comprises",
+			"variationIndex": 1,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["[0;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, l'une des dimensions serait nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"c": "12"
+			},
+			"answers": ["]0;6["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul carré compté",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"c": "12"
+			},
+			"answers": ["]0;12["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur chaque côté de la feuille, on enlève deux carrés."
+			}
+		},
+		{
+			"description": "Bornes comprises",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"c": "12"
+			},
+			"answers": ["[0;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la boîte n'aurait pas de hauteur ou pas de fond."
+			}
+		}
+	]
+}

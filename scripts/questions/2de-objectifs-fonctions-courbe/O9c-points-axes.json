@@ -1,0 +1,258 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-447"
+	},
+	"title": "Trouver où la courbe coupe les axes",
+	"description": "Avec la formule de la fonction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$ ; on note $\\mathcal{C}_f$ sa courbe.\n\n$\\mathcal{C}_f$ coupe l'axe des ordonnées au point $A(0\\,;?)$ et l'axe des abscisses au point $B(?\\,;0)$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Mauvais coefficient",
+							"message": "Calcule $f(0)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-b/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Vérifie : à cette abscisse, l'image doit valoir $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{b}}$ : $A(0\\,;{{b}})$.",
+					"${{a}}x{{b;+}}=0$ pour $x={{eval:-b/a}}$ : $B({{eval:-b/a}}\\,;0)$."
+				]
+			},
+			"hint": "Sur l'axe des ordonnées, $x=0$. Sur l'axe des abscisses, $y=0$."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=(x{{p;+}})(x{{q;+}})$ ; on note $\\mathcal{C}_f$ sa courbe.\n\n$\\mathcal{C}_f$ coupe l'axe des ordonnées au point $A(0\\,;?)$ et l'axe des abscisses aux points dont les abscisses forment l'ensemble $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != q", "p != -q", "p*q != p+q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Somme au lieu du produit",
+							"message": "Calcule $f(0)$ : les deux parenthèses se multiplient."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{eval:-p}} ; {{eval:-q}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{p}} ; {{q}} \\}",
+							"label": "Signes",
+							"message": "Vérifie : à cette abscisse, l'image doit valoir $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{p;()}}\\times{{q;()}}={{eval:p*q}}$ : $A(0\\,;{{eval:p*q}})$.",
+					"$(x{{p;+}})(x{{q;+}})=0$ pour $x={{eval:-p}}$ ou $x={{eval:-q}}$."
+				]
+			},
+			"hint": "Sur l'axe des ordonnées, $x=0$. Sur l'axe des abscisses, $y=0$."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=x^2-{{eval:r^2}}$ ; on note $\\mathcal{C}_f$ sa courbe.\n\n$\\mathcal{C}_f$ coupe l'axe des ordonnées au point $A(0\\,;?)$ et l'axe des abscisses aux points dont les abscisses forment l'ensemble $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-r^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Signe",
+							"message": "Calcule $f(0)$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{eval:-r}} ; {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Valeur négative oubliée",
+							"message": "Un nombre et son opposé ont le même carré : il en manque une."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=-{{eval:r^2}}$ : $A(0\\,;-{{eval:r^2}})$.",
+					"$x^2-{{eval:r^2}}=0$ pour $x^2={{eval:r^2}}$, donc $x=-{{r}}$ ou $x={{r}}$."
+				]
+			},
+			"hint": "Sur l'axe des ordonnées, $x=0$. Sur l'axe des abscisses, $y=0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3", "-\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["4", "-\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f\\left( 0 \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3", "\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : à cette abscisse, l'image doit valoir $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["-10", "\\{ -2 ; 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["-3", "\\{ -2 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f\\left( 0 \\right)$ : les deux parenthèses se multiplient."
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["-10", "\\{ 2 ; -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : à cette abscisse, l'image doit valoir $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["-9", "\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["9", "\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f\\left( 0 \\right)$ : attention au signe."
+			}
+		},
+		{
+			"description": "Valeur négative oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["-9", "\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont le même carré : il en manque une."
+			}
+		}
+	]
+}
