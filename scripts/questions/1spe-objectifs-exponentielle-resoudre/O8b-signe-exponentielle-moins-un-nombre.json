@@ -1,0 +1,305 @@
+{
+	"id": "45cb8c2f-22da-4a25-81e7-517283b1dd7a",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-292"
+	},
+	"title": "Étudier le signe d'une expression avec une exponentielle : cas 2",
+	"description": "Différence entre une exponentielle et 1 ou e.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)=\\mathrm{e}^{ {{a}}x{{b;+}} }-1$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-b/a}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-b)/a}}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+						},
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)>0$ quand $\\mathrm{e}^{ {{a}}x{{b;+}} }>\\mathrm{e}^{0}$, soit ${{a}}x{{b;+}}>0$.",
+					"$f(x)$ est {{if:a>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b/a}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: {{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Cherche d'abord pour quels $x$ l'expression est positive : écris $1=\\mathrm{e}^{0}$ ou $\\mathrm{e}=\\mathrm{e}^{1}$."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=\\mathrm{e}^{ {{a}}x{{b;+}} }-\\mathrm{e}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:(1-b)/a}}, +inf\n\nsign: f(x)\n  -inf,{{eval:(1-b)/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:(1-b)/a}}: z\n  {{eval:(1-b)/a}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b/a}}",
+							"label": "Exposant nul",
+							"message": "$\\mathrm{e}=\\mathrm{e}^{1}$ : l'exposant vaut $1$, pas $0$."
+						},
+						{
+							"answer": "{{eval:(1+b)/a}}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=1$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)>0$ quand $\\mathrm{e}^{ {{a}}x{{b;+}} }>\\mathrm{e}^{1}$, soit ${{a}}x{{b;+}}>1$.",
+					"$f(x)$ est {{if:a>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:(1-b)/a}}, +inf\n\nsign: f(x)\n  -inf,{{eval:(1-b)/a}}: {{if:-(a)>0|+|-}}\n  {{eval:(1-b)/a}}: z\n  {{eval:(1-b)/a}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Cherche d'abord pour quels $x$ l'expression est positive : écris $1=\\mathrm{e}^{0}$ ou $\\mathrm{e}=\\mathrm{e}^{1}$."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=1-\\mathrm{e}^{ {{a}}x{{b;+}} }$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-b/a}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: ?{{if:-(-a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:-a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-b)/a}}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+						},
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)>0$ quand $\\mathrm{e}^{ {{a}}x{{b;+}} }<\\mathrm{e}^{0}$, soit ${{a}}x{{b;+}}<0$.",
+					"$f(x)$ est {{if:-a>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b/a}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: {{if:-(-a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:-a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Cherche d'abord pour quels $x$ l'expression est positive : écris $1=\\mathrm{e}^{0}$ ou $\\mathrm{e}=\\mathrm{e}^{1}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["\\frac{3}{2}", "+", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant égal à 1 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["1", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["-\\frac{3}{2}", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $-2 x + 3 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["\\frac{3}{2}", "-", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["-\\frac{5}{2}", "-", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant nul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["-3", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}=\\mathrm{e}^{1}$ : l'exposant vaut $1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["\\frac{7}{2}", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x + 6 = 1$ : attention au signe."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["-\\frac{5}{2}", "+", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["\\frac{4}{3}", "+", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant égal à 1 (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["\\frac{5}{3}", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["-\\frac{4}{3}", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $3 x - 4 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["\\frac{4}{3}", "-", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

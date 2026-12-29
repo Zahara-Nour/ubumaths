@@ -1,0 +1,351 @@
+{
+	"id": "7173d4eb-f362-4490-b1b9-bc7fdff0ccc1",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Développer avec des exponentielles : cas 1",
+	"description": "Une exponentielle devant une parenthèse.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{k}}x }\\left(\\mathrm{e}^{ {{m}}x }{{a;+}}\\right)=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["k*m != k+m"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{eval:k+m}}x }{{a;+}}\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{eval:k*m}}x }{{a;+}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Exposants multipliés",
+							"message": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:k+m}}x }{{a;+}}",
+							"label": "Second terme non multiplié",
+							"message": "Multiplie aussi ${{a}}$ par $\\mathrm{e}^{ {{k}}x }$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:k+m}}x }{{eval:a*k;+}}x",
+							"label": "Exponentielle perdue",
+							"message": "${{a}}\\times\\mathrm{e}^{ {{k}}x }$ reste un produit : l'exposant ne descend pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }\\times \\mathrm{e}^{ {{m}}x }=\\mathrm{e}^{ {{eval:k+m}}x }$.",
+					"On obtient $\\mathrm{e}^{ {{eval:k+m}}x }{{a;+}}\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "Multiplie l'exponentielle par chaque terme de la parenthèse : les exposants s'ajoutent."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{k}}x }\\left({{a}}-\\mathrm{e}^{ -{{k}}x }\\right)=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ {{k}}x }-1",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Produit pris pour 0",
+							"message": "$\\mathrm{e}^{ {{k}}x }\\times \\mathrm{e}^{ -{{k}}x }=\\mathrm{e}^{0}=1$, pas $0$."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{k}}x }+1",
+							"label": "Signe",
+							"message": "Il y a un signe moins devant $\\mathrm{e}^{ -{{k}}x }$."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{k}}x }-\\mathrm{e}^{ -{{k}}x }",
+							"label": "Second terme non multiplié",
+							"message": "Multiplie aussi $\\mathrm{e}^{ -{{k}}x }$ par $\\mathrm{e}^{ {{k}}x }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }\\times \\mathrm{e}^{ -{{k}}x }=\\mathrm{e}^{0}=1$.",
+					"On obtient ${{a}}\\mathrm{e}^{ {{k}}x }-1$."
+				]
+			},
+			"hint": "Multiplie l'exponentielle par chaque terme de la parenthèse : les exposants s'ajoutent."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ -x }\\left(\\mathrm{e}^{ {{m}}x }{{a;+}}\\right)=?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..7"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{eval:m-1}}x }{{a;+}}\\mathrm{e}^{ -x }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ -{{m}}x }{{a;+}}\\mathrm{e}^{ -x }",
+							"label": "Exposants multipliés",
+							"message": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:m+1}}x }{{a;+}}\\mathrm{e}^{ -x }",
+							"label": "Signe de l'exposant",
+							"message": "On ajoute $-x$ et ${{m}}x$ : l'exposant diminue."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:m-1}}x }{{a;+}}",
+							"label": "Second terme non multiplié",
+							"message": "Multiplie aussi ${{a}}$ par $\\mathrm{e}^{ -x }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ -x }\\times \\mathrm{e}^{ {{m}}x }=\\mathrm{e}^{ {{eval:m-1}}x }$.",
+					"On obtient $\\mathrm{e}^{ {{eval:m-1}}x }{{a;+}}\\mathrm{e}^{ -x }$."
+				]
+			},
+			"hint": "Multiplie l'exponentielle par chaque terme de la parenthèse : les exposants s'ajoutent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "-4"
+			},
+			"answers": ["\\mathrm{e}^{ 5x }-4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "-4"
+			},
+			"answers": ["\\mathrm{e}^{ 6x }-4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "Second terme non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "-4"
+			},
+			"answers": ["\\mathrm{e}^{ 5x }-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi $-4$ par $\\mathrm{e}^{ 2x }$."
+			}
+		},
+		{
+			"description": "Exponentielle perdue",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "-4"
+			},
+			"answers": ["\\mathrm{e}^{ 5x }-8x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-4\\times\\mathrm{e}^{ 2x }$ reste un produit : l'exposant ne descend pas."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "-4"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }(\\mathrm{e}^{ 3x }-4)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "5"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x }-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit pris pour 0",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "5"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 2x }\\times \\mathrm{e}^{ -2x }=\\mathrm{e}^{0}=1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "5"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x }+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un signe moins devant $\\mathrm{e}^{ -2x }$."
+			}
+		},
+		{
+			"description": "Second terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "5"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x }-\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi $\\mathrm{e}^{ -2x }$ par $\\mathrm{e}^{ 2x }$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }(5-\\mathrm{e}^{ -2x })"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+4\\mathrm{e}^{ -x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -3x }+4\\mathrm{e}^{ -x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 4x }+4\\mathrm{e}^{ -x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute $-x$ et $3 x$ : l'exposant diminue."
+			}
+		},
+		{
+			"description": "Second terme non multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi $4$ par $\\mathrm{e}^{ -x }$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -x }(\\mathrm{e}^{ 3x }+4)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	],
+	"exerciseInstruction": "Développe et réduis."
+}

@@ -1,0 +1,286 @@
+{
+	"id": "031bab02-93fa-44eb-87b1-d99f0f9928b9",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Cocher les expressions égales : cas 2",
+	"description": "Plusieurs bonnes réponses.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les expressions égales à $\\mathrm{e}^{ -x }$ pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ x } }$\n- $\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ 2x } }$\n- $\\mathrm{e}^{ {{m}}x }\\times \\mathrm{e}^{ -{{eval:m+1}}x }$\n- $-\\mathrm{e}^{ x }$\n- $\\mathrm{e}^{ 1/x }$\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ -x } }$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Opposé",
+							"message": "Une exponentielle est toujours positive : le signe moins de l'exposant ne passe pas devant."
+						},
+						{
+							"answer": "4",
+							"label": "Inverse de l'exposant",
+							"message": "L'exposant de $\\dfrac{1}{\\mathrm{e}^{ x }}$ est $-x$, l'opposé de $x$, pas son inverse."
+						},
+						{
+							"answer": "5",
+							"label": "Inverse de trop",
+							"message": "L'inverse de $\\mathrm{e}^{ -x }$ est $\\mathrm{e}^{ x }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{\\mathrm{e}^{ x }}=\\mathrm{e}^{ -x }$, $\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ 2x } }=\\mathrm{e}^{ x-2x }=\\mathrm{e}^{ -x }$ et ${{m}}x-{{eval:m+1}}x=-x$.",
+					"Les trois autres ne donnent pas $\\mathrm{e}^{ -x }$ pour tout $x$."
+				]
+			},
+			"hint": "Écris chaque expression sous la forme d'une seule exponentielle, quand c'est possible."
+		},
+		{
+			"statement": "Coche toutes les expressions égales à $\\mathrm{e}^{ -{{k}}x }$ pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ {{k}}x } }$\n- $\\left(\\mathrm{e}^{ -x }\\right)^{ {{k}} }$\n- $-\\mathrm{e}^{ {{k}}x }$\n- $\\mathrm{e}^{ 1/({{k}}x) }$\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ -{{k}}x } }$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Opposé",
+							"message": "Une exponentielle est toujours positive : le signe moins de l'exposant ne passe pas devant."
+						},
+						{
+							"answer": "3",
+							"label": "Inverse de l'exposant",
+							"message": "On prend l'opposé de l'exposant, pas son inverse."
+						},
+						{
+							"answer": "4",
+							"label": "Inverse de trop",
+							"message": "L'inverse de $\\mathrm{e}^{ -{{k}}x }$ est $\\mathrm{e}^{ {{k}}x }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{\\mathrm{e}^{ {{k}}x }}=\\mathrm{e}^{ -{{k}}x }$ et $\\left(\\mathrm{e}^{ -x }\\right)^{ {{k}} }=\\mathrm{e}^{ -{{k}}x }$.",
+					"Les trois autres ne donnent pas $\\mathrm{e}^{ -{{k}}x }$ pour tout $x$."
+				]
+			},
+			"hint": "Écris chaque expression sous la forme d'une seule exponentielle, quand c'est possible."
+		},
+		{
+			"statement": "Coche toutes les expressions égales à $\\mathrm{e}^{ {{a}}-{{k}}x }$ pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ \\mathrm{e}^{ {{a}} } }{ \\mathrm{e}^{ {{k}}x } }$\n- $\\mathrm{e}^{ {{a}} }\\times \\mathrm{e}^{ -{{k}}x }$\n- $\\mathrm{e}^{ {{a}} }-\\mathrm{e}^{ {{k}}x }$\n- $\\dfrac{ \\mathrm{e}^{ {{k}}x } }{ \\mathrm{e}^{ {{a}} } }$\n- $\\dfrac{ \\mathrm{e}^{ {{a}} } }{ \\mathrm{e}^{ -{{k}}x } }$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence",
+							"message": "L'exponentielle d'une différence est un quotient."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient inversé",
+							"message": "L'exposant soustrait va au dénominateur."
+						},
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Diviser par $\\mathrm{e}^{ -{{k}}x }$ ajoute ${{k}}x$ à l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{a}}-{{k}}x }=\\dfrac{ \\mathrm{e}^{ {{a}} } }{ \\mathrm{e}^{ {{k}}x } }=\\mathrm{e}^{ {{a}} }\\times \\mathrm{e}^{ -{{k}}x }$.",
+					"Les trois autres ne donnent pas $\\mathrm{e}^{ {{a}}-{{k}}x }$ pour tout $x$."
+				]
+			},
+			"hint": "Écris chaque expression sous la forme d'une seule exponentielle, quand c'est possible."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours positive : le signe moins de l'exposant ne passe pas devant."
+			}
+		},
+		{
+			"description": "Inverse de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant de $\\dfrac{1}{\\mathrm{e}^{ x }}$ est $-x$, l'opposé de $x$, pas son inverse."
+			}
+		},
+		{
+			"description": "Inverse de trop",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0;1;2;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de $\\mathrm{e}^{ -x }$ est $\\mathrm{e}^{ x }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours positive : le signe moins de l'exposant ne passe pas devant."
+			}
+		},
+		{
+			"description": "Inverse de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On prend l'opposé de l'exposant, pas son inverse."
+			}
+		},
+		{
+			"description": "Inverse de trop",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de $\\mathrm{e}^{ -2x }$ est $\\mathrm{e}^{ 2x }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle d'une différence est un quotient."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant soustrait va au dénominateur."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par $\\mathrm{e}^{ -2x }$ ajoute $2 x$ à l'exposant."
+			}
+		}
+	]
+}

@@ -1,0 +1,449 @@
+{
+	"id": "4b6db4c8-01ca-4a6c-8a1f-d081bbf426f1",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-292"
+	},
+	"title": "Dresser un tableau de variations avec une exponentielle : cas 1",
+	"description": "Produit d'une expression affine et d'une exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{if:k*m==1||{{if:k*m==-1|-|{{eval:k*m}}}}}}x{{eval:-m*(k*z+1);+}})\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: ?{{if:-(m)>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: ?{{if:m>0|+|-}}\n\nvariation: f(x)\n  {{z}}: ?{{if:k*z==0|{{eval:-m}}|{{if:-m==1||{{if:-m==-1|-|{{eval:-m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}, {{if:m>0|bottom|top}}\n  -inf,{{z}}: ?flèche\n  {{z}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "1|1"
+				},
+				{
+					"name": "z",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["k*z != -1", "k*z != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-z}}",
+							"label": "Signe",
+							"message": "Résous $f'(x)=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:(k*z+1)/k}}",
+							"label": "Zéro de f",
+							"message": "C'est $f(x)$ qui s'annule là : calcule d'abord $f'(x)$, puis résous $f'(x)=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Exponentielle oubliée",
+							"message": "N'oublie pas le facteur $\\mathrm{e}^{ {{eval:k*z}} }$ dans $f({{z}})$."
+						},
+						{
+							"answer": "{{if:k*z==0|{{eval:m}}|{{if:m==1||{{if:m==-1|-|{{eval:m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ${{z}}$ dans $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=({{if:k^2*m==1||{{if:k^2*m==-1|-|{{eval:k^2*m}}}}}}x{{eval:-k^2*m*z;+}})\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$, et $\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }>0$.",
+					"$f'(x)$ s'annule en ${{z}}$ ; il est {{if:m>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: {{if:-(m)>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: {{if:m>0|+|-}}\n\nvariation: f(x)\n  {{z}}: {{if:k*z==0|{{eval:-m}}|{{if:-m==1||{{if:-m==-1|-|{{eval:-m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}, {{if:m>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Dérive le produit, puis factorise par l'exponentielle : $f'(x)$ a le signe de l'autre facteur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{if:k*m==1||{{if:k*m==-1|-|{{eval:k*m}}}}}}x{{eval:-m*(k*z+1);+}})\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: ?{{if:-(m)>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: ?{{if:m>0|+|-}}\n\nvariation: f(x)\n  {{z}}: ?{{if:k*z==0|{{eval:-m}}|{{if:-m==1||{{if:-m==-1|-|{{eval:-m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}, {{if:m>0|bottom|top}}\n  -inf,{{z}}: ?flèche\n  {{z}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "-1|-1"
+				},
+				{
+					"name": "z",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["k*z != -1", "k*z != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-z}}",
+							"label": "Signe",
+							"message": "Résous $f'(x)=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:(k*z+1)/k}}",
+							"label": "Zéro de f",
+							"message": "C'est $f(x)$ qui s'annule là : calcule d'abord $f'(x)$, puis résous $f'(x)=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Exponentielle oubliée",
+							"message": "N'oublie pas le facteur $\\mathrm{e}^{ {{eval:k*z}} }$ dans $f({{z}})$."
+						},
+						{
+							"answer": "{{if:k*z==0|{{eval:m}}|{{if:m==1||{{if:m==-1|-|{{eval:m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ${{z}}$ dans $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=({{if:k^2*m==1||{{if:k^2*m==-1|-|{{eval:k^2*m}}}}}}x{{eval:-k^2*m*z;+}})\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$, et $\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }>0$.",
+					"$f'(x)$ s'annule en ${{z}}$ ; il est {{if:m>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: {{if:-(m)>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: {{if:m>0|+|-}}\n\nvariation: f(x)\n  {{z}}: {{if:k*z==0|{{eval:-m}}|{{if:-m==1||{{if:-m==-1|-|{{eval:-m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}, {{if:m>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Dérive le produit, puis factorise par l'exponentielle : $f'(x)$ a le signe de l'autre facteur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{if:k*m==1||{{if:k*m==-1|-|{{eval:k*m}}}}}}x{{eval:-m*(k*z+1);+}})\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: ?{{if:-(m)>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: ?{{if:m>0|+|-}}\n\nvariation: f(x)\n  {{z}}: ?{{if:k*z==0|{{eval:-m}}|{{if:-m==1||{{if:-m==-1|-|{{eval:-m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}, {{if:m>0|bottom|top}}\n  -inf,{{z}}: ?flèche\n  {{z}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "z",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["k*z != -1", "k*z != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-z}}",
+							"label": "Signe",
+							"message": "Résous $f'(x)=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:(k*z+1)/k}}",
+							"label": "Zéro de f",
+							"message": "C'est $f(x)$ qui s'annule là : calcule d'abord $f'(x)$, puis résous $f'(x)=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Exponentielle oubliée",
+							"message": "N'oublie pas le facteur $\\mathrm{e}^{ {{eval:k*z}} }$ dans $f({{z}})$."
+						},
+						{
+							"answer": "{{if:k*z==0|{{eval:m}}|{{if:m==1||{{if:m==-1|-|{{eval:m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ${{z}}$ dans $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=({{if:k^2*m==1||{{if:k^2*m==-1|-|{{eval:k^2*m}}}}}}x{{eval:-k^2*m*z;+}})\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$, et $\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }>0$.",
+					"$f'(x)$ s'annule en ${{z}}$ ; il est {{if:m>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: {{if:-(m)>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: {{if:m>0|+|-}}\n\nvariation: f(x)\n  {{z}}: {{if:k*z==0|{{eval:-m}}|{{if:-m==1||{{if:-m==-1|-|{{eval:-m}}}}}}{{if:k*z==1|\\mathrm{e}|\\mathrm{e}^{ {{eval:k*z}} }}}}}, {{if:m>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Dérive le produit, puis factorise par l'exponentielle : $f'(x)$ a le signe de l'autre facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"z": "2",
+				"m": "1"
+			},
+			"answers": ["2", "-", "+", "↘", "-\\mathrm{e}^{ 2 }", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"z": "2",
+				"m": "1"
+			},
+			"answers": ["-2", "-", "+", "↘", "-\\mathrm{e}^{ 2 }", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Zéro de f (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"z": "2",
+				"m": "1"
+			},
+			"answers": ["3", "-", "+", "↘", "-\\mathrm{e}^{ 2 }", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( x \\right)$ qui s'annule là : calcule d'abord $f'\\left( x \\right)$, puis résous $f'\\left( x \\right) = 0$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"z": "2",
+				"m": "1"
+			},
+			"answers": ["2", "-", "+", "↘", "-1", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $\\mathrm{e}^{ 2 }$ dans $f\\left( 2 \\right)$."
+			}
+		},
+		{
+			"description": "Signe (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"z": "2",
+				"m": "1"
+			},
+			"answers": ["2", "-", "+", "↘", "\\mathrm{e}^{ 2 }", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par $2$ dans $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-1",
+				"z": "3",
+				"m": "-1"
+			},
+			"answers": ["3", "+", "-", "↗", "\\mathrm{e}^{ -3 }", "↘"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-1",
+				"z": "3",
+				"m": "-1"
+			},
+			"answers": ["-3", "+", "-", "↗", "\\mathrm{e}^{ -3 }", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Zéro de f (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-1",
+				"z": "3",
+				"m": "-1"
+			},
+			"answers": ["2", "+", "-", "↗", "\\mathrm{e}^{ -3 }", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( x \\right)$ qui s'annule là : calcule d'abord $f'\\left( x \\right)$, puis résous $f'\\left( x \\right) = 0$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 5)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-1",
+				"z": "3",
+				"m": "-1"
+			},
+			"answers": ["3", "+", "-", "↗", "1", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $\\mathrm{e}^{ -3 }$ dans $f\\left( 3 \\right)$."
+			}
+		},
+		{
+			"description": "Signe (case 5)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-1",
+				"z": "3",
+				"m": "-1"
+			},
+			"answers": ["3", "+", "-", "↗", "-\\mathrm{e}^{ -3 }", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par $3$ dans $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"z": "-1",
+				"m": "2"
+			},
+			"answers": ["-1", "-", "+", "↘", "-2\\mathrm{e}^{ -2 }", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"z": "-1",
+				"m": "2"
+			},
+			"answers": ["1", "-", "+", "↘", "-2\\mathrm{e}^{ -2 }", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Zéro de f (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"z": "-1",
+				"m": "2"
+			},
+			"answers": ["-\\frac{1}{2}", "-", "+", "↘", "-2\\mathrm{e}^{ -2 }", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( x \\right)$ qui s'annule là : calcule d'abord $f'\\left( x \\right)$, puis résous $f'\\left( x \\right) = 0$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 5)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"z": "-1",
+				"m": "2"
+			},
+			"answers": ["-1", "-", "+", "↘", "-2", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $\\mathrm{e}^{ -2 }$ dans $f\\left( -1 \\right)$."
+			}
+		},
+		{
+			"description": "Signe (case 5)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"z": "-1",
+				"m": "2"
+			},
+			"answers": ["-1", "-", "+", "↘", "2\\mathrm{e}^{ -2 }", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par $-1$ dans $f\\left( x \\right)$."
+			}
+		}
+	]
+}

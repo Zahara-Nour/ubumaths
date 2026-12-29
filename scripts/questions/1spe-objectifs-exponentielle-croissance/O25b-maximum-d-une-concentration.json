@@ -1,0 +1,325 @@
+{
+	"id": "5dc2bfdd-369b-4249-bbeb-885f1eef2f23",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Résoudre un problème avec une exponentielle : cas 1",
+	"description": "Instant et valeur du maximum.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$t$ heures après la prise d'un médicament, sa concentration dans le sang, en mg/L, est $C(t)={{a}}t\\mathrm{e}^{ -{{eval:1/d;d}}t }$.\n\nLa concentration est maximale pour $t=?$ et vaut alors environ $?$ mg/L (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/d;d}}",
+							"label": "Inverse",
+							"message": "$1-{{eval:1/d;d}}t=0$ donne $t=\\dfrac{1}{ {{eval:1/d;d}} }={{d}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Coefficient oublié",
+							"message": "La dérivée de l'exponentielle contient aussi le facteur $-{{eval:1/d;d}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*d*exp(-1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*d;a1}}",
+							"label": "Exponentielle oubliée",
+							"message": "Pour $t={{d}}$, l'exposant vaut $-1$ : garde le facteur $\\mathrm{e}^{ -1 }$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée est ${{a}}\\left(1-{{eval:1/d;d}}t\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }$, du signe de $1-{{eval:1/d;d}}t$ : positive avant ${{d}}$, négative après.",
+					"Pour $t={{d}}$, la valeur est ${{a}}\\times {{d}}\\mathrm{e}^{ -1 }\\approx {{eval:a*d*exp(-1);a1}}$."
+				]
+			},
+			"hint": "Dérive la fonction, cherche où la dérivée change de signe, puis calcule l'image."
+		},
+		{
+			"statement": "$t$ jours après le début d'une épidémie, le nombre de malades, en centaines, est $M(t)={{a}}t\\mathrm{e}^{ -{{eval:1/d;d}}t }$.\n\nLe nombre de malades est maximal pour $t=?$ et vaut alors environ $?$ centaines (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "4|5|8|10|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/d;d}}",
+							"label": "Inverse",
+							"message": "$1-{{eval:1/d;d}}t=0$ donne $t=\\dfrac{1}{ {{eval:1/d;d}} }={{d}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Coefficient oublié",
+							"message": "La dérivée de l'exponentielle contient aussi le facteur $-{{eval:1/d;d}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*d*exp(-1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*d;a1}}",
+							"label": "Exponentielle oubliée",
+							"message": "Pour $t={{d}}$, l'exposant vaut $-1$ : garde le facteur $\\mathrm{e}^{ -1 }$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée est ${{a}}\\left(1-{{eval:1/d;d}}t\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }$, du signe de $1-{{eval:1/d;d}}t$ : positive avant ${{d}}$, négative après.",
+					"Pour $t={{d}}$, la valeur est ${{a}}\\times {{d}}\\mathrm{e}^{ -1 }\\approx {{eval:a*d*exp(-1);a1}}$."
+				]
+			},
+			"hint": "Dérive la fonction, cherche où la dérivée change de signe, puis calcule l'image."
+		},
+		{
+			"statement": "$t$ minutes après le départ d'un feu, la température d'une pièce a augmenté, en degrés, de $f(t)={{a}}t\\mathrm{e}^{ 1-{{eval:1/d;d}}t }$.\n\nCette augmentation est maximale pour $t=?$ et vaut alors $?$ degrés.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "d",
+					"expression": "4|5|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/d;d}}",
+							"label": "Inverse",
+							"message": "$1-{{eval:1/d;d}}t=0$ donne $t=\\dfrac{1}{ {{eval:1/d;d}} }={{d}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Coefficient oublié",
+							"message": "La dérivée de l'exponentielle contient aussi le facteur $-{{eval:1/d;d}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*d*exp(1);a1}}",
+							"label": "Exposant mal calculé",
+							"message": "Pour $t={{d}}$, l'exposant vaut $0$ : l'exponentielle vaut $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée est ${{a}}\\left(1-{{eval:1/d;d}}t\\right)\\mathrm{e}^{ 1-{{eval:1/d;d}}t }$, du signe de $1-{{eval:1/d;d}}t$ : positive avant ${{d}}$, négative après.",
+					"Pour $t={{d}}$, la valeur est ${{a}}\\times {{d}}\\times \\mathrm{e}^{0}={{eval:a*d}}$."
+				]
+			},
+			"hint": "Dérive la fonction, cherche où la dérivée change de signe, puis calcule l'image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"d": "4"
+			},
+			"answers": ["4", "7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"d": "4"
+			},
+			"answers": ["0.25", "7.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1 - 0.25 t = 0$ donne $t = \\dfrac{1}{0.25} = 4$."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"d": "4"
+			},
+			"answers": ["1", "7.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de l'exponentielle contient aussi le facteur $-0.25$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"d": "4"
+			},
+			"answers": ["4", "20.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 4$, l'exposant vaut $-1$ : garde le facteur $\\mathrm{e}^{ -1 }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "10"
+			},
+			"answers": ["10", "11.0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "10"
+			},
+			"answers": ["0.1", "11.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1 - 0.1 t = 0$ donne $t = \\dfrac{1}{0.1} = 10$."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "10"
+			},
+			"answers": ["1", "11.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de l'exponentielle contient aussi le facteur $-0.1$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "10"
+			},
+			"answers": ["10", "30.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 10$, l'exposant vaut $-1$ : garde le facteur $\\mathrm{e}^{ -1 }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"d": "5"
+			},
+			"answers": ["5", "100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"d": "5"
+			},
+			"answers": ["0.2", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1 - 0.2 t = 0$ donne $t = \\dfrac{1}{0.2} = 5$."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"d": "5"
+			},
+			"answers": ["1", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de l'exponentielle contient aussi le facteur $-0.2$."
+			}
+		},
+		{
+			"description": "Exposant mal calculé (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"d": "5"
+			},
+			"answers": ["5", "271.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 5$, l'exposant vaut $0$ : l'exponentielle vaut $1$."
+			}
+		}
+	]
+}

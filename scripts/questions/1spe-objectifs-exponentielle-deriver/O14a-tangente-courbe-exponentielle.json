@@ -1,0 +1,289 @@
+{
+	"id": "8c3cdf0d-054b-492f-914a-6d8e5728b0bd",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Trouver l'équation d'une tangente avec une exponentielle : cas 1",
+	"description": "Courbe de la fonction exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La tangente à la courbe de la fonction exponentielle au point d'abscisse ${{a}}$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4|-3|-2|2|3|4|5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:1-a"
+				}
+			],
+			"conditions": ["a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{a}} }x{{if:c==1|+|{{if:c==-1|-|{{c;+}}}}}}\\mathrm{e}^{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{a}} }x+\\mathrm{e}^{ {{a}} }",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{a}} }x{{eval:1+a;+}}\\mathrm{e}^{ {{a}} }",
+							"label": "Signe de a",
+							"message": "C'est $x-a$, avec $a={{a}}$ : développe $\\mathrm{e}^{ {{a}} }\\left(x-{{a;()}}\\right)$."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{a}} }x{{if:c==1|+|{{if:c==-1|-|{{c;+}}}}}}\\mathrm{e}^{ {{a}} }",
+							"label": "Dérivée de l'exponentielle",
+							"message": "La fonction exponentielle est égale à sa dérivée : $f'({{a}})=\\mathrm{e}^{ {{a}} }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=f(x)=\\mathrm{e}^{ x }$, donc $f({{a}})=f'({{a}})=\\mathrm{e}^{ {{a}} }$.",
+					"$y=\\mathrm{e}^{ {{a}} }\\left(x-{{a;()}}\\right)+\\mathrm{e}^{ {{a}} }$, soit $y=\\mathrm{e}^{ {{a}} }x{{if:c==1|+|{{if:c==-1|-|{{c;+}}}}}}\\mathrm{e}^{ {{a}} }$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "La tangente à la courbe de la fonction exponentielle au point d'abscisse $0$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x+1",
+					"expectedErrors": [
+						{
+							"answer": "x",
+							"label": "f(0) oublié",
+							"message": "$f(0)=\\mathrm{e}^{0}=1$ : ajoute $f(0)$."
+						},
+						{
+							"answer": "\\mathrm{e}x+1",
+							"label": "Valeur en 0",
+							"message": "$f'(0)=\\mathrm{e}^{0}=1$, pas $\\mathrm{e}$."
+						},
+						{
+							"answer": "1",
+							"label": "Coefficient directeur nul",
+							"message": "$f'(0)=\\mathrm{e}^{0}=1$, pas $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f(0)=f'(0)=\\mathrm{e}^{0}=1$.", "$y=1\\times(x-0)+1$, soit $y=x+1$."]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "La tangente à la courbe de la fonction exponentielle au point d'abscisse $1$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}x",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}x+\\mathrm{e}",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "x+\\mathrm{e}",
+							"label": "Coefficient directeur",
+							"message": "$f'(1)=\\mathrm{e}^{1}=\\mathrm{e}$, pas $1$."
+						},
+						{
+							"answer": "\\mathrm{e}x+1",
+							"label": "Valeur en 0",
+							"message": "$f(1)=\\mathrm{e}$, et il faut développer $\\mathrm{e}(x-1)+\\mathrm{e}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(1)=f'(1)=\\mathrm{e}$.",
+					"$y=\\mathrm{e}(x-1)+\\mathrm{e}$, soit $y=\\mathrm{e}x$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }x-2\\mathrm{e}^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }x+\\mathrm{e}^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }x+4\\mathrm{e}^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $x - a$, avec $a = 3$ : développe $\\mathrm{e}^{ 3 }\\left(x-3\\right)$."
+			}
+		},
+		{
+			"description": "Dérivée de l'exponentielle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "-2"
+			},
+			"answers": ["3\\mathrm{e}^{ 3 }x-2\\mathrm{e}^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction exponentielle est égale à sa dérivée : $f'(3)=\\mathrm{e}^{ 3 }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "f(0) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\mathrm{e}^{0}=1$ : ajoute $f\\left( 0 \\right)$."
+			}
+		},
+		{
+			"description": "Valeur en 0",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\mathrm{e}x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'(0)=\\mathrm{e}^{0}=1$, pas $\\mathrm{e}$."
+			}
+		},
+		{
+			"description": "Coefficient directeur nul",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'(0)=\\mathrm{e}^{0}=1$, pas $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\mathrm{e}x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\mathrm{e}x+\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Coefficient directeur",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["x+\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'(1)=\\mathrm{e}^{1}=\\mathrm{e}$, pas $1$."
+			}
+		},
+		{
+			"description": "Valeur en 0",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\mathrm{e}x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(1)=\\mathrm{e}$, et il faut développer $\\mathrm{e}(x-1)+\\mathrm{e}$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

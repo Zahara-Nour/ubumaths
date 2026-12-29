@@ -1,0 +1,191 @@
+{
+	"id": "bd8e6693-7d00-43a2-a566-6168edfd6aa0",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Associer une situation à son modèle d'évolution",
+	"description": "Quatre situations, quatre modèles.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque situation au modèle qui convient.\n\n```associer\ngeste: étiquettes\n- Un club compte ses membres chaque $1^{\\text{er}}$ janvier : il en gagne ${{m}}$ par an. -> suite arithmétique\n- Un loyer est révisé chaque $1^{\\text{er}}$ janvier : il augmente de ${{t}}\\,\\%$. -> suite géométrique\n- Une cuve se vide à débit constant : on suit le volume d'eau à chaque instant. -> fonction affine\n- Un médicament s'élimine à chaque instant, à une vitesse proportionnelle à la quantité restante. -> fonction exponentielle\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..40"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On relève la grandeur à des dates séparées : une suite. On la suit à chaque instant : une fonction.",
+					"On ajoute toujours le même nombre : suite arithmétique ou fonction affine. Même pourcentage, ou vitesse proportionnelle à la quantité : suite géométrique ou fonction exponentielle."
+				]
+			},
+			"hint": "Compte-t-on à des dates séparées (suite) ou à chaque instant (fonction) ? Ajoute-t-on toujours le même nombre, ou multiplie-t-on ?"
+		},
+		{
+			"statement": "Associe chaque situation au modèle qui convient.\n\n```associer\ngeste: étiquettes\n- Chaque lundi, on range ${{m}}$ livres de plus dans une bibliothèque. -> suite arithmétique\n- Chaque année, une voiture perd ${{t}}\\,\\%$ de sa valeur. -> suite géométrique\n- Une bougie brûle régulièrement : on suit sa hauteur à chaque instant. -> fonction affine\n- Des bactéries se multiplient à chaque instant, à une vitesse proportionnelle à leur nombre. -> fonction exponentielle\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..30"
+				},
+				{
+					"name": "t",
+					"expression": "8..20"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On relève la grandeur à des dates séparées : une suite. On la suit à chaque instant : une fonction.",
+					"On ajoute toujours le même nombre : suite arithmétique ou fonction affine. Même pourcentage, ou vitesse proportionnelle à la quantité : suite géométrique ou fonction exponentielle."
+				]
+			},
+			"hint": "Compte-t-on à des dates séparées (suite) ou à chaque instant (fonction) ? Ajoute-t-on toujours le même nombre, ou multiplie-t-on ?"
+		},
+		{
+			"statement": "Associe chaque situation au modèle qui convient.\n\n```associer\ngeste: étiquettes\n- Chaque mois, on met ${{m}}$ euros de plus dans une tirelire. -> suite arithmétique\n- Chaque année, un capital placé augmente de ${{t}}\\,\\%$. -> suite géométrique\n- Un train roule à vitesse constante : on suit la distance parcourue à chaque instant. -> fonction affine\n- La masse d'un corps radioactif diminue à chaque instant, à une vitesse proportionnelle à cette masse. -> fonction exponentielle\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..50"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On relève la grandeur à des dates séparées : une suite. On la suit à chaque instant : une fonction.",
+					"On ajoute toujours le même nombre : suite arithmétique ou fonction affine. Même pourcentage, ou vitesse proportionnelle à la quantité : suite géométrique ou fonction exponentielle."
+				]
+			},
+			"hint": "Compte-t-on à des dates séparées (suite) ou à chaque instant (fonction) ? Ajoute-t-on toujours le même nombre, ou multiplie-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "suites échangées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "3"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "suite prise pour une fonction",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "3"
+			},
+			"answers": ["3", "2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "15"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "suites échangées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "15"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "suite prise pour une fonction",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "15"
+			},
+			"answers": ["3", "2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"t": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "suites échangées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"t": "3"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "suite prise pour une fonction",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"t": "3"
+			},
+			"answers": ["3", "2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

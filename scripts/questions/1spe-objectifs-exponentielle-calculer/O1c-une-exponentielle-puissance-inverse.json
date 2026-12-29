@@ -1,0 +1,310 @@
+{
+	"id": "9c7f5c0c-88fe-409b-89e6-0156ca127247",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Écrire une seule exponentielle : cas 3",
+	"description": "Puissance ou inverse d'une exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ {{a}}x{{b;+}} }\\right)^{ {{n}} }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["b+n != 0", "b+n != n*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a}}x{{eval:n*b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a}}x{{eval:b;+}}",
+							"label": "Un seul terme multiplié",
+							"message": "La puissance ${{n}}$ multiplie tout l'exposant, ${{b}}$ compris."
+						},
+						{
+							"answer": "{{eval:a}}x{{eval:b+n;+}}",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance d'exponentielle, les exposants se multiplient."
+						},
+						{
+							"answer": "{{eval:a}}x{{eval:b;+}}",
+							"label": "Puissance oubliée",
+							"message": "Pour une puissance d'exponentielle, les exposants se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie l'exposant par ${{n}}$ : ${{n}}\\left({{a}}x{{b;+}}\\right)$.",
+					"L'exposant est ${{eval:n*a}}x{{eval:n*b;+}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		},
+		{
+			"statement": "$$\\dfrac{ 1 }{ \\mathrm{e}^{ {{a}}x{{b;+}} } }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a}}x{{eval:-b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}x{{eval:b;+}}",
+							"label": "Un seul signe changé",
+							"message": "L'opposé de l'exposant change les deux signes, celui de ${{b}}$ compris."
+						},
+						{
+							"answer": "{{eval:a}}x{{eval:b;+}}",
+							"label": "Signe oublié",
+							"message": "Un inverse donne l'exposant opposé."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{a}}x{{b;+}} }",
+							"label": "Inverse de l'exposant",
+							"message": "On prend l'opposé de l'exposant, pas son inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de $\\mathrm{e}^{A}$ est $\\mathrm{e}^{-A}$ : l'exposant est $-\\left({{a}}x{{b;+}}\\right)$.",
+					"L'exposant est ${{eval:-a}}x{{eval:-b;+}}$."
+				]
+			},
+			"hint": "$\\dfrac{1}{\\mathrm{e}^{A}}=\\mathrm{e}^{-A}$."
+		},
+		{
+			"statement": "$$\\dfrac{ 1 }{ \\left(\\mathrm{e}^{ {{a}}x }\\right)^{ {{n}} } }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["n*a != a+n", "a+n != 0", "abs(a+n) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-n*a}}x",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a}}x",
+							"label": "Signe oublié",
+							"message": "Un inverse donne l'exposant opposé."
+						},
+						{
+							"answer": "{{eval:-a-n}}x",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance d'exponentielle, les exposants se multiplient."
+						},
+						{
+							"answer": "{{eval:-a}}x",
+							"label": "Puissance oubliée",
+							"message": "Pour une puissance d'exponentielle, les exposants se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{ {{a}}x }\\right)^{ {{n}} }=\\mathrm{e}^{ {{eval:n*a}}x }$.",
+					"L'inverse a pour exposant l'opposé : ${{eval:-n*a}}x$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"n": "3"
+			},
+			"answers": ["6x-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul terme multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"n": "3"
+			},
+			"answers": ["6x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance $3$ multiplie tout l'exposant, $-5$ compris."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"n": "3"
+			},
+			"answers": ["2x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance d'exponentielle, les exposants se multiplient."
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"n": "3"
+			},
+			"answers": ["2x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance d'exponentielle, les exposants se multiplient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-1"
+			},
+			"answers": ["-4x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-1"
+			},
+			"answers": ["-4x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'opposé de l'exposant change les deux signes, celui de $-1$ compris."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-1"
+			},
+			"answers": ["4x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un inverse donne l'exposant opposé."
+			}
+		},
+		{
+			"description": "Inverse de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-1"
+			},
+			"answers": ["\\dfrac{ 1 }{ 4x-1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On prend l'opposé de l'exposant, pas son inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["-6x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["6x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un inverse donne l'exposant opposé."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["-5x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance d'exponentielle, les exposants se multiplient."
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["-3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance d'exponentielle, les exposants se multiplient."
+			}
+		}
+	]
+}

@@ -1,0 +1,405 @@
+{
+	"id": "446314a5-74be-4406-b5ab-83884250a7ed",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Résoudre une inéquation avec des exponentielles : cas 2",
+	"description": "Second membre égal à 1, à e ou à 1/e.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }\\geqslant 1$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|[{{eval:(0-b)/a}};+\\infty[|]-\\infty;{{eval:(0-b)/a}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(0-b)/a}}]|[{{eval:(0-b)/a}};+\\infty[}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a>0|]{{eval:(0-b)/a}};+\\infty[|]-\\infty;{{eval:(0-b)/a}}[}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : la borne est comprise."
+						},
+						{
+							"answer": "{{if:a>0|[{{eval:(1-b)/a}};+\\infty[|]-\\infty;{{eval:(1-b)/a}}]}}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : on compare l'exposant à $0$, pas à $1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1=\\mathrm{e}^{0}$, donc ${{a}}x{{b;+}}\\geqslant 0$.",
+					"${{a}}x\\geqslant {{eval:0-b}}$.",
+					"On divise par ${{eval:a}}$, qui est {{if:a>0|positif|négatif}} : $x{{if:a>0|\\geqslant|\\leqslant }}{{eval:(0-b)/a}}$."
+				]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }< \\dfrac{1}{\\mathrm{e}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|]-\\infty;{{eval:(-1-b)/a}}[|]{{eval:(-1-b)/a}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]{{eval:(-1-b)/a}};+\\infty[|]-\\infty;{{eval:(-1-b)/a}}[}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(-1-b)/a}}]|[{{eval:(-1-b)/a}};+\\infty[}}",
+							"label": "Borne",
+							"message": "L'inégalité est stricte : la borne est exclue."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(1-b)/a}}[|]{{eval:(1-b)/a}};+\\infty[}}",
+							"label": "Signe de l'exposant",
+							"message": "$\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$ : on compare l'exposant à $-1$, pas à $1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$, donc ${{a}}x{{b;+}}< -1$.",
+					"${{a}}x< {{eval:-1-b}}$.",
+					"On divise par ${{eval:a}}$, qui est {{if:a>0|positif|négatif}} : $x{{if:a>0|<|>}}{{eval:(-1-b)/a}}$."
+				]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }\\leqslant \\mathrm{e}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|]-\\infty;{{eval:(1-b)/a}}]|[{{eval:(1-b)/a}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|[{{eval:(1-b)/a}};+\\infty[|]-\\infty;{{eval:(1-b)/a}}]}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(1-b)/a}}[|]{{eval:(1-b)/a}};+\\infty[}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : la borne est comprise."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:-b/a}}]|[{{eval:-b/a}};+\\infty[}}",
+							"label": "Exposant nul",
+							"message": "$\\mathrm{e}=\\mathrm{e}^{1}$ : on compare l'exposant à $1$, pas à $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}=\\mathrm{e}^{1}$, donc ${{a}}x{{b;+}}\\leqslant 1$.",
+					"${{a}}x\\leqslant {{eval:1-b}}$.",
+					"On divise par ${{eval:a}}$, qui est {{if:a>0|positif|négatif}} : $x{{if:a>0|\\leqslant|\\geqslant }}{{eval:(1-b)/a}}$."
+				]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }> 1$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|]{{eval:(0-b)/a}};+\\infty[|]-\\infty;{{eval:(0-b)/a}}[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(0-b)/a}}[|]{{eval:(0-b)/a}};+\\infty[}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a>0|[{{eval:(0-b)/a}};+\\infty[|]-\\infty;{{eval:(0-b)/a}}]}}",
+							"label": "Borne",
+							"message": "L'inégalité est stricte : la borne est exclue."
+						},
+						{
+							"answer": "{{if:a>0|]{{eval:(1-b)/a}};+\\infty[|]-\\infty;{{eval:(1-b)/a}}[}}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : on compare l'exposant à $0$, pas à $1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1=\\mathrm{e}^{0}$, donc ${{a}}x{{b;+}}> 0$.",
+					"${{a}}x> {{eval:0-b}}$.",
+					"On divise par ${{eval:a}}$, qui est {{if:a>0|positif|négatif}} : $x{{if:a>0|>|<}}{{eval:(0-b)/a}}$."
+				]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;\\frac{5}{2}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["[\\frac{5}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;\\frac{5}{2}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : la borne est comprise."
+			}
+		},
+		{
+			"description": "Exposant égal à 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : on compare l'exposant à $0$, pas à $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["]-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : la borne est exclue."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;-\\frac{4}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$ : on compare l'exposant à $-1$, pas à $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "4"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "4"
+			},
+			"answers": ["]-\\infty;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "4"
+			},
+			"answers": ["]1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : la borne est comprise."
+			}
+		},
+		{
+			"description": "Exposant nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "4"
+			},
+			"answers": ["[\\frac{4}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}=\\mathrm{e}^{1}$ : on compare l'exposant à $1$, pas à $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["]\\frac{3}{2};+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["]-\\infty;\\frac{3}{2}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["[\\frac{3}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : la borne est exclue."
+			}
+		},
+		{
+			"description": "Exposant égal à 1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : on compare l'exposant à $0$, pas à $1$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

@@ -1,0 +1,327 @@
+{
+	"id": "9dfb7859-b370-41b1-a07e-95782d678413",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Factoriser avec des exponentielles : cas 3",
+	"description": "Une identité remarquable.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ 2x }-{{eval:a^2}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(\\mathrm{e}^{ x }-{{a}})(\\mathrm{e}^{ x }+{{a}})",
+					"expectedErrors": [
+						{
+							"answer": "(\\mathrm{e}^{ x }-{{a}})^2",
+							"label": "Carré",
+							"message": "$A^2-B^2=(A-B)(A+B)$ : les deux facteurs n'ont pas le même signe."
+						},
+						{
+							"answer": "(\\mathrm{e}^{ x }-{{eval:a^2}})(\\mathrm{e}^{ x }+{{eval:a^2}})",
+							"label": "Racine oubliée",
+							"message": "${{eval:a^2}}={{a}}^2$ : c'est ${{a}}$ qui va dans les parenthèses."
+						},
+						{
+							"answer": "(\\mathrm{e}^{ 2x }-{{a}})(\\mathrm{e}^{ 2x }+{{a}})",
+							"label": "Exposant non divisé",
+							"message": "$\\mathrm{e}^{ 2x }$ est le carré de $\\mathrm{e}^{ x }$."
+						}
+					],
+					"requiredForm": "product"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ 2x }=\\left(\\mathrm{e}^{ x }\\right)^2$ et ${{eval:a^2}}={{a}}^2$.",
+					"Avec $A^2-B^2=(A-B)(A+B)$ : $\\left(\\mathrm{e}^{ x }-{{a}}\\right)\\left(\\mathrm{e}^{ x }+{{a}}\\right)$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{ 2x }$ est le carré de $\\mathrm{e}^{ x }$ : pense à une identité remarquable."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{eval:2*k}}x }-{{eval:a^2}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(\\mathrm{e}^{ {{k}}x }-{{a}})(\\mathrm{e}^{ {{k}}x }+{{a}})",
+					"expectedErrors": [
+						{
+							"answer": "(\\mathrm{e}^{ {{k}}x }-{{a}})^2",
+							"label": "Carré",
+							"message": "$A^2-B^2=(A-B)(A+B)$ : les deux facteurs n'ont pas le même signe."
+						},
+						{
+							"answer": "(\\mathrm{e}^{ {{k}}x }-{{eval:a^2}})(\\mathrm{e}^{ {{k}}x }+{{eval:a^2}})",
+							"label": "Racine oubliée",
+							"message": "${{eval:a^2}}={{a}}^2$ : c'est ${{a}}$ qui va dans les parenthèses."
+						},
+						{
+							"answer": "(\\mathrm{e}^{ {{eval:2*k}}x }-{{a}})(\\mathrm{e}^{ {{eval:2*k}}x }+{{a}})",
+							"label": "Exposant non divisé",
+							"message": "$\\mathrm{e}^{ {{eval:2*k}}x }$ est le carré de $\\mathrm{e}^{ {{k}}x }$."
+						}
+					],
+					"requiredForm": "product"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{eval:2*k}}x }=\\left(\\mathrm{e}^{ {{k}}x }\\right)^2$ et ${{eval:a^2}}={{a}}^2$.",
+					"Avec $A^2-B^2=(A-B)(A+B)$ : $\\left(\\mathrm{e}^{ {{k}}x }-{{a}}\\right)\\left(\\mathrm{e}^{ {{k}}x }+{{a}}\\right)$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{ 2x }$ est le carré de $\\mathrm{e}^{ x }$ : pense à une identité remarquable."
+		},
+		{
+			"statement": "$${{eval:a^2}}-\\mathrm{e}^{ 2x }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}-\\mathrm{e}^{ x })({{a}}+\\mathrm{e}^{ x })",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}-\\mathrm{e}^{ x })^2",
+							"label": "Carré",
+							"message": "$A^2-B^2=(A-B)(A+B)$ : les deux facteurs n'ont pas le même signe."
+						},
+						{
+							"answer": "({{eval:a^2}}-\\mathrm{e}^{ x })({{eval:a^2}}+\\mathrm{e}^{ x })",
+							"label": "Racine oubliée",
+							"message": "${{eval:a^2}}={{a}}^2$ : c'est ${{a}}$ qui va dans les parenthèses."
+						},
+						{
+							"answer": "(\\mathrm{e}^{ x }-{{a}})(\\mathrm{e}^{ x }+{{a}})",
+							"label": "Ordre inversé",
+							"message": "C'est ${{a}}^2$ moins le carré de $\\mathrm{e}^{ x }$ : ${{a}}$ vient en premier."
+						}
+					],
+					"requiredForm": "product"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^2}}={{a}}^2$ et $\\mathrm{e}^{ 2x }=\\left(\\mathrm{e}^{ x }\\right)^2$.",
+					"Avec $A^2-B^2=(A-B)(A+B)$ : $\\left({{a}}-\\mathrm{e}^{ x }\\right)\\left({{a}}+\\mathrm{e}^{ x }\\right)$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{ 2x }$ est le carré de $\\mathrm{e}^{ x }$ : pense à une identité remarquable."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(\\mathrm{e}^{ x }-3)(\\mathrm{e}^{ x }+3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(\\mathrm{e}^{ x }-3)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ : les deux facteurs n'ont pas le même signe."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(\\mathrm{e}^{ x }-9)(\\mathrm{e}^{ x }+9)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$9 = 3^2$ : c'est $3$ qui va dans les parenthèses."
+			}
+		},
+		{
+			"description": "Exposant non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(\\mathrm{e}^{ 2x }-3)(\\mathrm{e}^{ 2x }+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 2x }$ est le carré de $\\mathrm{e}^{ x }$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }-9"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2"
+			},
+			"answers": ["(\\mathrm{e}^{ 2x }-5)(\\mathrm{e}^{ 2x }+5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2"
+			},
+			"answers": ["(\\mathrm{e}^{ 2x }-5)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ : les deux facteurs n'ont pas le même signe."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2"
+			},
+			"answers": ["(\\mathrm{e}^{ 2x }-25)(\\mathrm{e}^{ 2x }+25)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$25 = 5^2$ : c'est $5$ qui va dans les parenthèses."
+			}
+		},
+		{
+			"description": "Exposant non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2"
+			},
+			"answers": ["(\\mathrm{e}^{ 4x }-5)(\\mathrm{e}^{ 4x }+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 4x }$ est le carré de $\\mathrm{e}^{ 2x }$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"k": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 4x }-25"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["(4-\\mathrm{e}^{ x })(4+\\mathrm{e}^{ x })"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["(4-\\mathrm{e}^{ x })^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ : les deux facteurs n'ont pas le même signe."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["(16-\\mathrm{e}^{ x })(16+\\mathrm{e}^{ x })"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$16 = 4^2$ : c'est $4$ qui va dans les parenthèses."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["(\\mathrm{e}^{ x }-4)(\\mathrm{e}^{ x }+4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $4^2$ moins le carré de $\\mathrm{e}^{ x }$ : $4$ vient en premier."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["16-\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	],
+	"exerciseInstruction": "Factorise."
+}

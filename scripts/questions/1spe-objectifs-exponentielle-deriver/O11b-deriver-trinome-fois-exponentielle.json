@@ -1,0 +1,303 @@
+{
+	"id": "a4037296-54da-4ba5-9e0f-6c4fc5c299b3",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Dériver un produit avec une exponentielle : cas 2",
+	"description": "Trinôme et exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{a}}x^2{{b;+}}x{{c;+}})\\mathrm{e}^{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(2*a+b) > 1", "b+c != 0", "abs(a+b) > 1", "abs(2*a-b) > 1", "b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}x^2{{eval:2*a+b;+}}x{{eval:b+c;+}})\\mathrm{e}^{ x }",
+					"expectedErrors": [
+						{
+							"answer": "({{eval:2*a}}x{{b;+}})\\mathrm{e}^{ x }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "({{a}}x^2{{eval:a+b;+}}x{{eval:b+c;+}})\\mathrm{e}^{ x }",
+							"label": "Dérivée du carré",
+							"message": "La dérivée de ${{a}}x^2$ est ${{eval:2*a}}x$ : n'oublie pas le $2$."
+						},
+						{
+							"answer": "(-{{a}}x^2{{eval:2*a-b;+}}x{{eval:b-c;+}})\\mathrm{e}^{ x }",
+							"label": "Différence des termes",
+							"message": "Dans $(uv)'=u'v+uv'$, les deux termes s'ajoutent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x^2{{b;+}}x{{c;+}}$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)={{eval:2*a}}x{{b;+}}$ et $v'(x)=\\mathrm{e}^{ x }$.",
+					"$f'(x)=({{eval:2*a}}x{{b;+}})\\mathrm{e}^{ x }+({{a}}x^2{{b;+}}x{{c;+}})\\mathrm{e}^{ x }$.",
+					"$f'(x)=({{a}}x^2{{eval:2*a+b;+}}x{{eval:b+c;+}})\\mathrm{e}^{ x }$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\mathrm{e}^{ x }$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(x^2{{c;+}})\\mathrm{e}^{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x^2+2x{{c;+}})\\mathrm{e}^{ x }",
+					"expectedErrors": [
+						{
+							"answer": "2x\\mathrm{e}^{ x }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "(-x^2+2x{{eval:-c;+}})\\mathrm{e}^{ x }",
+							"label": "Différence des termes",
+							"message": "Dans $(uv)'=u'v+uv'$, les deux termes s'ajoutent."
+						},
+						{
+							"answer": "(x^2+x{{c;+}})\\mathrm{e}^{ x }",
+							"label": "Dérivée du carré",
+							"message": "La dérivée de $x^2$ est $2x$ : n'oublie pas le $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x^2{{c;+}}$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)=2x$ et $v'(x)=\\mathrm{e}^{ x }$.",
+					"$f'(x)=2x\\mathrm{e}^{ x }+(x^2{{c;+}})\\mathrm{e}^{ x }$.",
+					"$f'(x)=(x^2+2x{{c;+}})\\mathrm{e}^{ x }$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\mathrm{e}^{ x }$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(x^2{{b;+}}x)\\mathrm{e}^{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x^2{{eval:b+2;+}}x{{b;+}})\\mathrm{e}^{ x }",
+					"expectedErrors": [
+						{
+							"answer": "(2x{{b;+}})\\mathrm{e}^{ x }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "(-x^2{{eval:2-b;+}}x{{b;+}})\\mathrm{e}^{ x }",
+							"label": "Différence des termes",
+							"message": "Dans $(uv)'=u'v+uv'$, les deux termes s'ajoutent."
+						},
+						{
+							"answer": "(x^2{{b;+}}x{{b;+}})\\mathrm{e}^{ x }",
+							"label": "Terme en x oublié",
+							"message": "Regroupe $2x$ et ${{b}}x$ : cela donne ${{eval:b+2}}x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x^2{{b;+}}x$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)=2x{{b;+}}$ et $v'(x)=\\mathrm{e}^{ x }$.",
+					"$f'(x)=(2x{{b;+}})\\mathrm{e}^{ x }+(x^2{{b;+}}x)\\mathrm{e}^{ x }$.",
+					"$f'(x)=(x^2{{eval:b+2;+}}x{{b;+}})\\mathrm{e}^{ x }$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\mathrm{e}^{ x }$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "-1"
+			},
+			"answers": ["(2x^2+11x+6)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "-1"
+			},
+			"answers": ["(4x+7)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée du carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "-1"
+			},
+			"answers": ["(2x^2+9x+6)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $2 x^2$ est $4 x$ : n'oublie pas le $2$."
+			}
+		},
+		{
+			"description": "Différence des termes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "-1"
+			},
+			"answers": ["(-2x^2-3x+8)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $(uv)'=u'v+uv'$, les deux termes s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3"
+			},
+			"answers": ["(x^2+2x-3)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3"
+			},
+			"answers": ["2x\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Différence des termes",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3"
+			},
+			"answers": ["(-x^2+2x+3)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $(uv)'=u'v+uv'$, les deux termes s'ajoutent."
+			}
+		},
+		{
+			"description": "Dérivée du carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3"
+			},
+			"answers": ["(x^2+x-3)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $x^2$ est $2 x$ : n'oublie pas le $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-5"
+			},
+			"answers": ["(x^2-3x-5)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-5"
+			},
+			"answers": ["(2x-5)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Différence des termes",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-5"
+			},
+			"answers": ["(-x^2+7x-5)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $(uv)'=u'v+uv'$, les deux termes s'ajoutent."
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-5"
+			},
+			"answers": ["(x^2-5x-5)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regroupe $2 x$ et $-5 x$ : cela donne $-3 x$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

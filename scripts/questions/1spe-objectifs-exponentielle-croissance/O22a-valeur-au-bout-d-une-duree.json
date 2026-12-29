@@ -1,0 +1,232 @@
+{
+	"id": "b7657b8b-cc8a-4c00-be02-5ea97ae074f9",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Calculer une valeur dans une évolution exponentielle : cas 1",
+	"description": "Durée donnée dans la bonne unité.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au bout de $t$ heures, une culture contient $N(t)={{c}}\\mathrm{e}^{ {{eval:r/100;d}}t }$ bactéries.\n\nAu bout de ${{t}}$ heures, elle en contient environ $?$ (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "200|300|500|800"
+				},
+				{
+					"name": "r",
+					"expression": "10|15|20|25|30"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["r*t != 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*exp(r*t/100);a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*exp(-r*t/100);a0}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de l'exposant."
+						},
+						{
+							"answer": "{{eval:c*exp(r/100);a0}}",
+							"label": "Une seule heure",
+							"message": "Tu as calculé la valeur pour $t=1$ : remplace $t$ par ${{t}}$."
+						},
+						{
+							"answer": "{{eval:c*(1+r*t/100);a0}}",
+							"label": "Exponentielle oubliée",
+							"message": "L'exposant ne se multiplie pas avec ${{c}}$ : calcule d'abord l'exponentielle."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N({{t}})={{c}}\\mathrm{e}^{ {{eval:r/100;d}}\\times {{t}} }={{c}}\\mathrm{e}^{ {{eval:r*t/100;d}} }$.",
+					"$N({{t}})\\approx {{eval:c*exp(r*t/100);a0}}$."
+				]
+			},
+			"hint": "Remplace $t$ par sa valeur, dans la bonne unité, puis utilise la touche $\\mathrm{e}^{x}$ de ta calculatrice."
+		},
+		{
+			"statement": "Au bout de $t$ jours, il reste $m(t)={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ grammes d'un corps radioactif.\n\nAu bout de ${{t}}$ jours, il en reste environ $?$ grammes (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "50|80|120|200"
+				},
+				{
+					"name": "r",
+					"expression": "3|4|6|8|12"
+				},
+				{
+					"name": "t",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["r*t != 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*exp(-r*t/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*exp(r*t/100);a1}}",
+							"label": "Signe",
+							"message": "L'exposant est négatif : la masse diminue."
+						},
+						{
+							"answer": "{{eval:c*exp(-r/100);a1}}",
+							"label": "Un seul jour",
+							"message": "Tu as calculé la valeur pour $t=1$ : remplace $t$ par ${{t}}$."
+						},
+						{
+							"answer": "{{eval:c*(1-r*t/100);a1}}",
+							"label": "Exponentielle oubliée",
+							"message": "L'exposant ne se multiplie pas avec ${{c}}$ : calcule d'abord l'exponentielle."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m({{t}})={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}\\times {{t}} }={{c}}\\mathrm{e}^{ -{{eval:r*t/100;d}} }$.",
+					"$m({{t}})\\approx {{eval:c*exp(-r*t/100);a1}}$."
+				]
+			},
+			"hint": "Remplace $t$ par sa valeur, dans la bonne unité, puis utilise la touche $\\mathrm{e}^{x}$ de ta calculatrice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "300",
+				"r": "20",
+				"t": "6"
+			},
+			"answers": ["996"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"c": "300",
+				"r": "20",
+				"t": "6"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'exposant."
+			}
+		},
+		{
+			"description": "Une seule heure",
+			"variationIndex": 0,
+			"variables": {
+				"c": "300",
+				"r": "20",
+				"t": "6"
+			},
+			"answers": ["366"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur pour $t = 1$ : remplace $t$ par $6$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "300",
+				"r": "20",
+				"t": "6"
+			},
+			"answers": ["660"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne se multiplie pas avec $300$ : calcule d'abord l'exponentielle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "6",
+				"t": "10"
+			},
+			"answers": ["43.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "6",
+				"t": "10"
+			},
+			"answers": ["145.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : la masse diminue."
+			}
+		},
+		{
+			"description": "Un seul jour",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "6",
+				"t": "10"
+			},
+			"answers": ["75.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur pour $t = 1$ : remplace $t$ par $10$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "6",
+				"t": "10"
+			},
+			"answers": ["32.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne se multiplie pas avec $80$ : calcule d'abord l'exponentielle."
+			}
+		}
+	]
+}

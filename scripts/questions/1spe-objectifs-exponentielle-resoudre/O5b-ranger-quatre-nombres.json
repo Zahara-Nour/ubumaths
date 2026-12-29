@@ -1,0 +1,212 @@
+{
+	"id": "5f2bf5ea-0553-4444-ba65-b536b4edbb5f",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Comparer des exponentielles : cas 1",
+	"description": "Quatre nombres à ranger.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Range ces nombres du plus petit au plus grand.\n\n```ranger\nsigne: <\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ {{b}} } }$\n- $\\mathrm{e}^{ -{{a}} }$\n- $1$\n- $\\left(\\mathrm{e}^{ {{c}} }\\right)^{ {{d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["a > 1", "a < b"],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{\\mathrm{e}^{ {{b}} }}=\\mathrm{e}^{ -{{b}} }$, $1=\\mathrm{e}^{0}$ et $\\left(\\mathrm{e}^{ {{c}} }\\right)^{ {{d}} }=\\mathrm{e}^{ {{eval:c*d}} }$.",
+					"La fonction exponentielle est strictement croissante et $-{{b}}<-{{a}}<0<{{eval:c*d}}$."
+				]
+			},
+			"hint": "Écris chaque nombre sous la forme $\\mathrm{e}^{\\cdots}$, puis range les exposants."
+		},
+		{
+			"statement": "Range ces nombres du plus petit au plus grand.\n\n```ranger\nsigne: <\n- $\\mathrm{e}^{ -{{b}} }$\n- $\\dfrac{ \\mathrm{e}^{ {{a}} } }{ \\mathrm{e}^{ {{eval:a+1}} } }$\n- $\\mathrm{e}$\n- $\\mathrm{e}^{ {{a}} }\\times \\mathrm{e}^{ {{c}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a != c"],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ \\mathrm{e}^{ {{a}} } }{ \\mathrm{e}^{ {{eval:a+1}} } }=\\mathrm{e}^{ -1 }$, $\\mathrm{e}=\\mathrm{e}^{1}$ et $\\mathrm{e}^{ {{a}} }\\times \\mathrm{e}^{ {{c}} }=\\mathrm{e}^{ {{eval:a+c}} }$.",
+					"La fonction exponentielle est strictement croissante et $-{{b}}<-1<1<{{eval:a+c}}$."
+				]
+			},
+			"hint": "Écris chaque nombre sous la forme $\\mathrm{e}^{\\cdots}$, puis range les exposants."
+		},
+		{
+			"statement": "Range ces nombres du plus petit au plus grand.\n\n```ranger\nsigne: <\n- $\\mathrm{e}^{ -{{b}} }$\n- $1$\n- $\\mathrm{e}^{ 0.5 }$\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ -{{a}} } }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a != b"],
+			"correction": {
+				"steps": [
+					"$1=\\mathrm{e}^{0}$ et $\\dfrac{1}{\\mathrm{e}^{ -{{a}} }}=\\mathrm{e}^{ {{a}} }$.",
+					"La fonction exponentielle est strictement croissante et $-{{b}}<0<0.5<{{a}}$."
+				]
+			},
+			"hint": "Écris chaque nombre sous la forme $\\mathrm{e}^{\\cdots}$, puis range les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "exposants négatifs inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 placé en premier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["1", "3", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "exposants négatifs inversés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ordre décroissant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "inverse mal placé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["2", "3", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 placé après la racine",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
