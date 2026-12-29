@@ -10,15 +10,22 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étapes 1 et 2 finies : 35 objectifs et leurs paquets, six groupes, tous validés par David le 2026-12-29.
-  Aucun modèle écrit.
-- **Prochaine action** : étape 3, écrire les 96 modèles neufs, un dossier par groupe
-  (`scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`), Puissances (21)
-  d'abord ; lire avant `docs/pratiques/couvrir-un-niveau.md` § 5 à 8 et `enonces-redaction.md`.
+- **État** : étapes 1 et 2 validées par David le 2026-12-29. Étape 3 : les 96 modèles neufs sont écrits, six dossiers
+  `scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/` (puissances 21, racines 16, fractions 16, developper 16,
+  formules 17, python 10), créés par les scripts `docs/wip/questions/objectifs-2de-calcul-algebrique/g1.py` à `g6.py`.
+- **Essai à l'écran** : lancé, pas encore lu. Résultats dans
+  `/private/tmp/claude-501/s/040594559168/scratchpad/` : `photos/<groupe>/planche-*.png`, `photos-<groupe>.log`,
+  `essai-<groupe>.log`. S'ils manquent : `photos-du-lot.ts` et `essai-du-lot.ts` (`docs/wip/questions/`), serveur de dev
+  sur 5190 (le mien, à arrêter à la fin) ; `essai-du-lot` lit les copies à ids locaux, `scratchpad/local/<groupe>`.
+- **Prochaine action** : lire ces planches et journaux, corriger, ouvrir la PR, merger ; puis David crée les brouillons en
+  prod (`create-questions --publier`, chemin absolu du worktree), migration de rangement, relecture dans `/dev/modeles`.
 - **En attente de David** : rien.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
+  Un modèle se corrige dans son script `gN.py`, puis se régénère (jamais dans le JSON seul, tant qu'il n'a pas d'id).
+  `exactReduced` accepte l'énoncé recopié. `√A/√6` pour `√(A/6)` est refusé par le moteur (V442) : consigne « avec une
+  seule racine carrée » dans `O28d`.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
