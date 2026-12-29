@@ -1,0 +1,385 @@
+{
+	"migration": "supabase/migrations/20261229121925_questions_1spe_objectifs_repere_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "12163d17-01a2-4cf2-a87c-aefc94c30491",
+			"title": "Donner un vecteur normal à une droite : cas 1",
+			"fichier": "1spe-objectifs-repere-normal/O1a-cartesienne.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-417"]
+		},
+		{
+			"id": "5bf9cae7-c652-43b9-b662-a480d24b68b3",
+			"title": "Donner un vecteur normal à une droite : cas 2",
+			"fichier": "1spe-objectifs-repere-normal/O1b-reduite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-417"]
+		},
+		{
+			"id": "2f27c074-e2de-4b56-a091-eaaa8aeec951",
+			"title": "Donner un vecteur normal à une droite : cas 3",
+			"fichier": "1spe-objectifs-repere-normal/O1c-cocher.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-417"]
+		},
+		{
+			"id": "b83b82dc-5347-49ed-b7a1-e593e4b31187",
+			"title": "Dire si deux droites données par leurs équations sont perpendiculaires : cas 1",
+			"fichier": "1spe-objectifs-repere-normal/O2a-cartesiennes.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-327"]
+		},
+		{
+			"id": "82a344c4-9db9-44aa-a389-7595d9e8d991",
+			"title": "Dire si deux droites données par leurs équations sont perpendiculaires : cas 2",
+			"fichier": "1spe-objectifs-repere-normal/O2b-reduites.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-327"]
+		},
+		{
+			"id": "12e0afd8-f58d-4ba7-9ced-05e52f40cc72",
+			"title": "Dire si deux droites données par leurs équations sont perpendiculaires : pas à pas",
+			"fichier": "1spe-objectifs-repere-normal/O2e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-327"]
+		},
+		{
+			"id": "f2ab10b5-4ec3-4184-bbf6-94da70fb1176",
+			"title": "Écrire une équation d'une droite avec un point et un vecteur normal",
+			"fichier": "1spe-objectifs-repere-normal/O3a-point-et-normal.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "6cdab396-40a6-4495-8afd-0faed37f0a6b",
+			"title": "Écrire une équation de la perpendiculaire à une droite passant par un point : cas 1",
+			"fichier": "1spe-objectifs-repere-normal/O4a-cartesienne.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "1a5fcc99-39e3-468d-b45e-3c0fe7fe7647",
+			"title": "Écrire une équation de la perpendiculaire à une droite passant par un point : cas 2",
+			"fichier": "1spe-objectifs-repere-normal/O4b-reduite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "a0d31a04-3adf-4dc7-8c74-fff4fc158d35",
+			"title": "Écrire une équation de la perpendiculaire à une droite passant par un point : cas 3",
+			"fichier": "1spe-objectifs-repere-normal/O4c-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "a93a9b97-3be7-4028-be35-10aefe5ef5d7",
+			"title": "Écrire une équation d'une médiatrice ou d'une hauteur : cas 1",
+			"fichier": "1spe-objectifs-repere-normal/O5a-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "51c5a5d9-34e6-4f15-bce4-4a0ecce2b8d0",
+			"title": "Écrire une équation d'une médiatrice ou d'une hauteur : cas 2",
+			"fichier": "1spe-objectifs-repere-normal/O5b-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "9bed5739-3c45-455d-9323-2a7d55167a1e",
+			"title": "Choisir un point et un vecteur normal pour écrire une équation de droite",
+			"fichier": "1spe-objectifs-repere-normal/O6a-choisir.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur normal et équation de droite",
+			"points": ["1SPE-330"]
+		},
+		{
+			"id": "05590cd4-ba45-4608-8057-dff308776cd7",
+			"title": "Calculer les coordonnées du symétrique d'un point par rapport à une droite",
+			"fichier": "1spe-objectifs-repere-projete/O10a-symetrique.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "65741481-1ab7-4e55-b855-e57d5200f9f3",
+			"title": "Calculer les coordonnées du symétrique d'un point par rapport à une droite : pas à pas",
+			"fichier": "1spe-objectifs-repere-projete/O10e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "ac7d909d-ec15-4c89-b840-e20686c96612",
+			"title": "Dire si un point est le projeté orthogonal d'un autre sur une droite",
+			"fichier": "1spe-objectifs-repere-projete/O7a-oui-non.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-328"]
+		},
+		{
+			"id": "bf0f0ab7-e0ed-4317-b50f-868b5c51882c",
+			"title": "Dire si un point est le projeté orthogonal d'un autre sur une droite : pas à pas",
+			"fichier": "1spe-objectifs-repere-projete/O7e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-328"]
+		},
+		{
+			"id": "9ee6270b-0aa8-4abb-9304-0d223e5c7005",
+			"title": "Dans le plan, calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 1",
+			"fichier": "1spe-objectifs-repere-projete/O8a-equation.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "acbe4e72-6ccf-4dbd-ad93-5935dabfe255",
+			"title": "Dans le plan, calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 2",
+			"fichier": "1spe-objectifs-repere-projete/O8b-points.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "8e26b917-4adf-4e14-94fa-283bec9780a9",
+			"title": "Calculer la distance d'un point à une droite : cas 1",
+			"fichier": "1spe-objectifs-repere-projete/O9a-equation.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "919ca820-8d91-40d6-bc9b-7893f0211028",
+			"title": "Calculer la distance d'un point à une droite : cas 2",
+			"fichier": "1spe-objectifs-repere-projete/O9b-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "projeté orthogonal",
+			"points": ["1SPE-331"]
+		},
+		{
+			"id": "d07c1cfc-c7a7-4ebc-af02-428758e48c65",
+			"title": "Écrire une équation d'un cercle avec son centre et son rayon : cas 1",
+			"fichier": "1spe-objectifs-repere-cercle/O11a-rayon-entier.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-332"]
+		},
+		{
+			"id": "cdb09fe4-0c18-41b8-8e2e-3943cb535e89",
+			"title": "Écrire une équation d'un cercle avec son centre et son rayon : cas 2",
+			"fichier": "1spe-objectifs-repere-cercle/O11b-rayon-racine.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-332"]
+		},
+		{
+			"id": "9af00d38-8fcd-47e0-8516-ecb1d0431ce5",
+			"title": "Écrire une équation d'un cercle avec son centre et un de ses points, ou avec un de ses diamètres : cas 1",
+			"fichier": "1spe-objectifs-repere-cercle/O12a-centre-et-point.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-332"]
+		},
+		{
+			"id": "931b0dbf-7f29-4d3c-9d05-3cafb12e996f",
+			"title": "Écrire une équation d'un cercle avec son centre et un de ses points, ou avec un de ses diamètres : cas 2",
+			"fichier": "1spe-objectifs-repere-cercle/O12b-diametre.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-332"]
+		},
+		{
+			"id": "a5bbc370-ef6f-4434-996f-0b2e7bd2e86c",
+			"title": "Lire le centre et le rayon d'un cercle sur son équation",
+			"fichier": "1spe-objectifs-repere-cercle/O13a-lire.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-419"]
+		},
+		{
+			"id": "5178807c-df13-4764-aed4-31548312e71d",
+			"title": "Trouver le centre et le rayon d'un cercle à partir de son équation développée : cas 1",
+			"fichier": "1spe-objectifs-repere-cercle/O14a-complete.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-419"]
+		},
+		{
+			"id": "64c69f95-51b5-4284-8a24-70c33717fd58",
+			"title": "Trouver le centre et le rayon d'un cercle à partir de son équation développée : cas 2",
+			"fichier": "1spe-objectifs-repere-cercle/O14b-terme-absent.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-419"]
+		},
+		{
+			"id": "c3fb5565-aa10-43cd-84c6-65ee3925fa65",
+			"title": "Dire si une équation est celle d'un cercle, d'un point ou de l'ensemble vide : cas 1",
+			"fichier": "1spe-objectifs-repere-cercle/O15a-trois-cas.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-333"]
+		},
+		{
+			"id": "6732ae35-d621-4cb8-996b-228b5cf599ec",
+			"title": "Dire si une équation est celle d'un cercle, d'un point ou de l'ensemble vide : cas 2",
+			"fichier": "1spe-objectifs-repere-cercle/O15b-cocher.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-333"]
+		},
+		{
+			"id": "8df0d71b-519f-4e9b-b76a-4865c02470b1",
+			"title": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur",
+			"fichier": "1spe-objectifs-repere-cercle/O16a-position.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-418"]
+		},
+		{
+			"id": "c4ad9a17-86aa-4084-9d48-eb49f4d4757f",
+			"title": "Écrire une équation de la tangente à un cercle en un point : cas 1",
+			"fichier": "1spe-objectifs-repere-cercle/O17a-centre.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-418"]
+		},
+		{
+			"id": "e9a9653c-dbab-47bb-8d8e-c9456252ebda",
+			"title": "Écrire une équation de la tangente à un cercle en un point : cas 2",
+			"fichier": "1spe-objectifs-repere-cercle/O17b-equation.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-418"]
+		},
+		{
+			"id": "269916ff-49c9-4d79-b1ed-7193ce61e3e6",
+			"title": "Écrire une équation de la tangente à un cercle en un point : pas à pas",
+			"fichier": "1spe-objectifs-repere-cercle/O17e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équation de cercle",
+			"points": ["1SPE-418"]
+		},
+		{
+			"id": "eae35363-063b-4ad0-8797-6cd39ce3ac99",
+			"title": "Choisir un repère adapté à une figure",
+			"fichier": "1spe-objectifs-repere-figure/O18a-cocher.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "7d46a635-977b-4ee2-8615-7a469ea44f6a",
+			"title": "Donner les coordonnées des points d'une figure dans un repère choisi : cas 1",
+			"fichier": "1spe-objectifs-repere-figure/O19a-carre.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "b30552f5-1f86-4e58-95a2-4e9fc6622504",
+			"title": "Donner les coordonnées des points d'une figure dans un repère choisi : cas 2",
+			"fichier": "1spe-objectifs-repere-figure/O19b-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "17a90ed3-6c1e-4d55-84f5-381e2b950b2f",
+			"title": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées : cas 1",
+			"fichier": "1spe-objectifs-repere-figure/O20a-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "52115bf9-98a8-460a-9415-456b5455403e",
+			"title": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées : cas 2",
+			"fichier": "1spe-objectifs-repere-figure/O20b-quadrilatere.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "9052c01b-7e74-4d33-9a23-f9a8def56551",
+			"title": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées : pas à pas",
+			"fichier": "1spe-objectifs-repere-figure/O20e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "58185b8e-6391-4094-84a9-4cc995d0940d",
+			"title": "Résoudre un problème qui enchaîne droites, projeté orthogonal et cercle : cas 1",
+			"fichier": "1spe-objectifs-repere-figure/O22a-tangent.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		},
+		{
+			"id": "d351bbfa-e0ca-4b14-b994-29a5999c2bfc",
+			"title": "Résoudre un problème qui enchaîne droites, projeté orthogonal et cercle : cas 2",
+			"fichier": "1spe-objectifs-repere-figure/O22b-trois-points.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": null,
+			"points": ["1SPE-437"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

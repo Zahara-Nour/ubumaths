@@ -1,18 +1,18 @@
 ---
 title: Objectifs de « Calculer pour démontrer : la géométrie repérée » (1re spé)
 date: 2026-12-29
-status: étapes 1 et 2 validées, étape 3 en cours (42 modèles écrits, brouillons à créer)
+status: étapes 1 et 2 validées, étape 3 en cours (42 brouillons en prod, relecture à faire)
 ---
 
 # Objectifs du chapitre « Calculer pour démontrer : la géométrie repérée » (1re spé)
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés par David le 2026-12-29 ; les 42 modèles neufs sont écrits (13, 8, 13 et 8) dans
-  `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}/`, simulation verte, pas encore en prod.
-- **Prochaine action** : une fois les brouillons créés, commiter les ids, générer la migration de rangement (un seul
-  lancement avec les quatre `--dir`), PR, puis relecture de David dans `/dev/modeles`.
-- **En attente de David** : lancer `create-questions --publier` sur les quatre dossiers (chemin absolu du worktree).
+- **État** : liste et paquets validés par David le 2026-12-29 ; les 42 modèles neufs sont en brouillon en prod, ids dans
+  `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}/`, migration de rangement `20261229121925`.
+- **Prochaine action** : après la relecture, corriger ce que David signale, simuler `publier-lot.ts` sur chaque dossier, puis
+  étape 4 (`scripts/objectifs/chapitres/1_SPE-geometrie-reperee.json`).
+- **En attente de David** : relire les 42 brouillons dans `/dev/modeles`, puis les publier.
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
