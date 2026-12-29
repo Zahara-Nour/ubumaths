@@ -1,0 +1,487 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée",
+		"point": "1SPE-437"
+	},
+	"title": "Résoudre un problème qui enchaîne droites, projeté orthogonal et cercle : cas 2",
+	"description": "Cercle passant par trois points.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 360,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;\\,6)$, $B(-2\\,;\\,6)$ et $C(6\\,;\\,2)$.\n\nUne équation du cercle qui passe par $A$, $B$ et $C$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-1)^2+(y-2)^2=25",
+					"expectedErrors": [
+						{
+							"answer": "(x-1)^2+(y-2)^2=5",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x+1)^2+(y+2)^2=25",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre dans l'équation."
+						},
+						{
+							"answer": "(x-1)^2+(y-6)^2=9",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $\\Omega$ est à égale distance de $A$, $B$ et $C$ : c'est le point d'intersection des médiatrices de $[AB]$ et de $[AC]$.",
+					"La médiatrice de $[AB]$ a pour équation $-6x+6=0$ et celle de $[AC]$ a pour équation $2x-4y+6=0$.",
+					"En résolvant le système, on obtient $\\Omega(1\\,;\\,2)$.",
+					"$r^2=\\Omega A^2=3^2+4^2=25$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-1)^2+(y-2)^2=25 }$."
+				]
+			},
+			"hint": "Le centre est à la même distance des trois points. Sur quelles droites se trouve-t-il ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;\\,2)$, $B(-2\\,;\\,3)$ et $C(-3\\,;\\,2)$.\n\nUne équation du cercle qui passe par $A$, $B$ et $C$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+1)^2+(y-1)^2=5",
+					"expectedErrors": [
+						{
+							"answer": "(x+1)^2+(y-1)^2=\\sqrt{5}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-1)^2+(y+1)^2=5",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre dans l'équation."
+						},
+						{
+							"answer": "(x+\\dfrac{1}{2})^2+(y-\\dfrac{5}{2})^2=\\dfrac{5}{2}",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $\\Omega$ est à égale distance de $A$, $B$ et $C$ : c'est le point d'intersection des médiatrices de $[AB]$ et de $[AC]$.",
+					"La médiatrice de $[AB]$ a pour équation $-3x+y-4=0$ et celle de $[AC]$ a pour équation $-4x-4=0$.",
+					"En résolvant le système, on obtient $\\Omega(-1\\,;\\,1)$.",
+					"$r^2=\\Omega A^2=2^2+1^2=5$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x+1)^2+(y-1)^2=5 }$."
+				]
+			},
+			"hint": "Le centre est à la même distance des trois points. Sur quelles droites se trouve-t-il ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(3\\,;\\,2)$, $B(5\\,;\\,0)$ et $C(-1\\,;\\,0)$.\n\nUne équation du cercle qui passe par $A$, $B$ et $C$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-2)^2+(y+1)^2=10",
+					"expectedErrors": [
+						{
+							"answer": "(x-2)^2+(y+1)^2=\\sqrt{10}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x+2)^2+(y-1)^2=10",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre dans l'équation."
+						},
+						{
+							"answer": "(x-4)^2+(y-1)^2=2",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $\\Omega$ est à égale distance de $A$, $B$ et $C$ : c'est le point d'intersection des médiatrices de $[AB]$ et de $[AC]$.",
+					"La médiatrice de $[AB]$ a pour équation $2x-2y-6=0$ et celle de $[AC]$ a pour équation $-4x-2y+6=0$.",
+					"En résolvant le système, on obtient $\\Omega(2\\,;\\,-1)$.",
+					"$r^2=\\Omega A^2=1^2+3^2=10$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-2)^2+(y+1)^2=10 }$."
+				]
+			},
+			"hint": "Le centre est à la même distance des trois points. Sur quelles droites se trouve-t-il ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;\\,0)$, $B(0\\,;\\,8)$ et $C(-4\\,;\\,0)$.\n\nUne équation du cercle qui passe par $A$, $B$ et $C$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+(y-3)^2=25",
+					"expectedErrors": [
+						{
+							"answer": "x^2+(y-3)^2=5",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "x^2+(y+3)^2=25",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre dans l'équation."
+						},
+						{
+							"answer": "(x-2)^2+(y-4)^2=20",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $\\Omega$ est à égale distance de $A$, $B$ et $C$ : c'est le point d'intersection des médiatrices de $[AB]$ et de $[AC]$.",
+					"La médiatrice de $[AB]$ a pour équation $-4x+8y-24=0$ et celle de $[AC]$ a pour équation $-8x=0$.",
+					"En résolvant le système, on obtient $\\Omega(0\\,;\\,3)$.",
+					"$r^2=\\Omega A^2=4^2+(-3)^2=25$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ x^2+(y-3)^2=25 }$."
+				]
+			},
+			"hint": "Le centre est à la même distance des trois points. Sur quelles droites se trouve-t-il ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;\\,1)$, $B(-5\\,;\\,1)$ et $C(0\\,;\\,2)$.\n\nUne équation du cercle qui passe par $A$, $B$ et $C$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+2)^2+(y+1)^2=13",
+					"expectedErrors": [
+						{
+							"answer": "(x+2)^2+(y+1)^2=\\sqrt{13}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-2)^2+(y-1)^2=13",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre dans l'équation."
+						},
+						{
+							"answer": "(x+2)^2+(y-1)^2=9",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $\\Omega$ est à égale distance de $A$, $B$ et $C$ : c'est le point d'intersection des médiatrices de $[AB]$ et de $[AC]$.",
+					"La médiatrice de $[AB]$ a pour équation $-6x-12=0$ et celle de $[AC]$ a pour équation $-x+y-1=0$.",
+					"En résolvant le système, on obtient $\\Omega(-2\\,;\\,-1)$.",
+					"$r^2=\\Omega A^2=3^2+2^2=13$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x+2)^2+(y+1)^2=13 }$."
+				]
+			},
+			"hint": "Le centre est à la même distance des trois points. Sur quelles droites se trouve-t-il ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;\\,2)$, $B(5\\,;\\,-1)$ et $C(4\\,;\\,-2)$.\n\nUne équation du cercle qui passe par $A$, $B$ et $C$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-3)^2+y^2=5",
+					"expectedErrors": [
+						{
+							"answer": "(x-3)^2+y^2=\\sqrt{5}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x+3)^2+y^2=5",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre dans l'équation."
+						},
+						{
+							"answer": "(x-\\dfrac{9}{2})^2+(y-\\dfrac{1}{2})^2=\\dfrac{5}{2}",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $\\Omega$ est à égale distance de $A$, $B$ et $C$ : c'est le point d'intersection des médiatrices de $[AB]$ et de $[AC]$.",
+					"La médiatrice de $[AB]$ a pour équation $x-3y-3=0$ et celle de $[AC]$ a pour équation $-4y=0$.",
+					"En résolvant le système, on obtient $\\Omega(3\\,;\\,0)$.",
+					"$r^2=\\Omega A^2=1^2+2^2=5$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-3)^2+y^2=5 }$."
+				]
+			},
+			"hint": "Le centre est à la même distance des trois points. Sur quelles droites se trouve-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-2)^2=25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-2)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x+1)^2+(y+2)^2=25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre dans l'équation."
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-6)^2=9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+1)^2+(y-1)^2=5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+1)^2+(y-1)^2=\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x-1)^2+(y+1)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre dans l'équation."
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+\\dfrac{1}{2})^2+(y-\\dfrac{5}{2})^2=\\dfrac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-2)^2+(y+1)^2=10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-2)^2+(y+1)^2=\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x+2)^2+(y-1)^2=10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre dans l'équation."
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-1)^2=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["x^2+(y-3)^2=25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["x^2+(y-3)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["x^2+(y+3)^2=25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre dans l'équation."
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-4)^2=20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-1)^2=13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre dans l'équation."
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+2)^2+(y-1)^2=9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-3)^2+y^2=5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-3)^2+y^2=\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+3)^2+y^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre dans l'équation."
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-\\dfrac{9}{2})^2+(y-\\dfrac{1}{2})^2=\\dfrac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton cercle ne passe pas par $C$ : vérifie avec ses coordonnées."
+			}
+		}
+	]
+}

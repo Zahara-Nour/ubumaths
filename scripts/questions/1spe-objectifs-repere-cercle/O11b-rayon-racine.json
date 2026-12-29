@@ -1,0 +1,565 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-332"
+	},
+	"title": "Écrire une équation d'un cercle avec son centre et son rayon : cas 2",
+	"description": "Rayon écrit avec une racine carrée.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(1\\,;\\,2)$ et de rayon $\\sqrt{5}$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-1)^2+(y-2)^2=5",
+					"expectedErrors": [
+						{
+							"answer": "(x-1)^2+(y-2)^2=\\sqrt{5}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+						},
+						{
+							"answer": "(x-1)^2+(y-2)^2=25",
+							"label": "Carré de trop",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+						},
+						{
+							"answer": "(x+1)^2+(y+2)^2=5",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=\\left(\\sqrt{5}\\right)^2=5$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x-1)^2+(y-2)^2=5 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(-3\\,;\\,4)$ et de rayon $2\\sqrt{3}$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+3)^2+(y-4)^2=12",
+					"expectedErrors": [
+						{
+							"answer": "(x+3)^2+(y-4)^2=2\\sqrt{3}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+						},
+						{
+							"answer": "(x+3)^2+(y-4)^2=9",
+							"label": "Carré de trop",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+						},
+						{
+							"answer": "(x+3)^2+(y-4)^2=6",
+							"label": "Facteur pas au carré",
+							"message": "Élève aussi au carré le nombre écrit devant la racine."
+						},
+						{
+							"answer": "(x+3)^2+(y-4)^2=3",
+							"label": "Facteur oublié",
+							"message": "Élève aussi au carré le nombre écrit devant la racine."
+						},
+						{
+							"answer": "(x-3)^2+(y+4)^2=12",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=\\left(2\\sqrt{3}\\right)^2=2^2\\times3=12$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x+3)^2+(y-4)^2=12 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(0\\,;\\,-1)$ et de rayon $\\sqrt{7}$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+(y+1)^2=7",
+					"expectedErrors": [
+						{
+							"answer": "x^2+(y+1)^2=\\sqrt{7}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+						},
+						{
+							"answer": "x^2+(y+1)^2=49",
+							"label": "Carré de trop",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+						},
+						{
+							"answer": "x^2+(y-1)^2=7",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=\\left(\\sqrt{7}\\right)^2=7$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ x^2+(y+1)^2=7 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(5\\,;\\,-2)$ et de rayon $3\\sqrt{2}$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-5)^2+(y+2)^2=18",
+					"expectedErrors": [
+						{
+							"answer": "(x-5)^2+(y+2)^2=3\\sqrt{2}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+						},
+						{
+							"answer": "(x-5)^2+(y+2)^2=4",
+							"label": "Carré de trop",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+						},
+						{
+							"answer": "(x-5)^2+(y+2)^2=6",
+							"label": "Facteur pas au carré",
+							"message": "Élève aussi au carré le nombre écrit devant la racine."
+						},
+						{
+							"answer": "(x-5)^2+(y+2)^2=2",
+							"label": "Facteur oublié",
+							"message": "Élève aussi au carré le nombre écrit devant la racine."
+						},
+						{
+							"answer": "(x+5)^2+(y-2)^2=18",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=\\left(3\\sqrt{2}\\right)^2=3^2\\times2=18$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x-5)^2+(y+2)^2=18 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(-4\\,;\\,0)$ et de rayon $\\sqrt{10}$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+4)^2+y^2=10",
+					"expectedErrors": [
+						{
+							"answer": "(x+4)^2+y^2=\\sqrt{10}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+						},
+						{
+							"answer": "(x+4)^2+y^2=100",
+							"label": "Carré de trop",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+						},
+						{
+							"answer": "(x-4)^2+y^2=10",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=\\left(\\sqrt{10}\\right)^2=10$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x+4)^2+y^2=10 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(-2\\,;\\,-5)$ et de rayon $2\\sqrt{5}$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+2)^2+(y+5)^2=20",
+					"expectedErrors": [
+						{
+							"answer": "(x+2)^2+(y+5)^2=2\\sqrt{5}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+						},
+						{
+							"answer": "(x+2)^2+(y+5)^2=25",
+							"label": "Carré de trop",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+						},
+						{
+							"answer": "(x+2)^2+(y+5)^2=10",
+							"label": "Facteur pas au carré",
+							"message": "Élève aussi au carré le nombre écrit devant la racine."
+						},
+						{
+							"answer": "(x+2)^2+(y+5)^2=5",
+							"label": "Facteur oublié",
+							"message": "Élève aussi au carré le nombre écrit devant la racine."
+						},
+						{
+							"answer": "(x-2)^2+(y-5)^2=20",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=\\left(2\\sqrt{5}\\right)^2=2^2\\times5=20$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x+2)^2+(y+5)^2=20 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-2)^2=5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-2)^2=\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+			}
+		},
+		{
+			"description": "Carré de trop",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-2)^2=25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x+1)^2+(y+2)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+3)^2+(y-4)^2=12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+3)^2+(y-4)^2=2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+			}
+		},
+		{
+			"description": "Carré de trop",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+3)^2+(y-4)^2=9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+			}
+		},
+		{
+			"description": "Facteur pas au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+3)^2+(y-4)^2=6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève aussi au carré le nombre écrit devant la racine."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+3)^2+(y-4)^2=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève aussi au carré le nombre écrit devant la racine."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x-3)^2+(y+4)^2=12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y+1)^2=7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y+1)^2=\\sqrt{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+			}
+		},
+		{
+			"description": "Carré de trop",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y+1)^2=49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y-1)^2=7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-5)^2+(y+2)^2=18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-5)^2+(y+2)^2=3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+			}
+		},
+		{
+			"description": "Carré de trop",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-5)^2+(y+2)^2=4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+			}
+		},
+		{
+			"description": "Facteur pas au carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-5)^2+(y+2)^2=6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève aussi au carré le nombre écrit devant la racine."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-5)^2+(y+2)^2=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève aussi au carré le nombre écrit devant la racine."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+5)^2+(y-2)^2=18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+4)^2+y^2=10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+4)^2+y^2=\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+			}
+		},
+		{
+			"description": "Carré de trop",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+4)^2+y^2=100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-4)^2+y^2=10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+5)^2=20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+5)^2=2\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon : élève la racine carrée au carré."
+			}
+		},
+		{
+			"description": "Carré de trop",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+5)^2=25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre, pas son carré."
+			}
+		},
+		{
+			"description": "Facteur pas au carré",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+5)^2=10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève aussi au carré le nombre écrit devant la racine."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+5)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève aussi au carré le nombre écrit devant la racine."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-5)^2=20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		}
+	]
+}

@@ -1,0 +1,469 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-333"
+	},
+	"title": "Dire si une équation est celle d'un cercle, d'un point ou de l'ensemble vide : cas 2",
+	"description": "Cocher toutes les équations de cercles.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, les équations de cercles sont :\n\n```choix\nplusieurs: oui\n- $(x-1)^2+(y+2)^2=5$\n- $x^2+y^2-6x=0$\n- $x^2-y^2=4$\n- $x^2+2y^2=9$\n- $x^2+y^2-2x-2y+5=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence de carrés",
+							"message": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients différents",
+							"message": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble vide",
+							"message": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x-1)^2+(y+2)^2=5$ : cercle de centre $\\Omega(1\\,;\\,-2)$ et de rayon $\\sqrt{5}$.",
+					"$x^2+y^2-6x=0$ s'écrit $(x-3)^2+y^2=9$ : cercle de centre $\\Omega(3\\,;\\,0)$ et de rayon $3$.",
+					"$x^2+y^2-2x-2y+5=0$ s'écrit $(x-1)^2+(y-1)^2=-3$ : aucun point.",
+					"Dans les deux autres équations, les termes en $x^2$ et en $y^2$ n'ont pas le même coefficient."
+				]
+			},
+			"hint": "Peux-tu écrire chaque équation sous la forme d'une somme de deux carrés égale à un nombre strictement positif ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, les équations de cercles sont :\n\n```choix\nplusieurs: oui\n- $3x^2+3y^2=12$\n- $x^2+y^2+2x-4y+2=0$\n- $x^2-y^2=9$\n- $4x^2+y^2=16$\n- $x^2+y^2-4x+5=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence de carrés",
+							"message": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients différents",
+							"message": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble vide",
+							"message": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3x^2+3y^2=12$ : en divisant par $3$, on obtient $x^2+y^2=4$ : cercle de centre $\\Omega(0\\,;\\,0)$ et de rayon $2$.",
+					"$x^2+y^2+2x-4y+2=0$ s'écrit $(x+1)^2+(y-2)^2=3$ : cercle de centre $\\Omega(-1\\,;\\,2)$ et de rayon $\\sqrt{3}$.",
+					"$x^2+y^2-4x+5=0$ s'écrit $(x-2)^2+y^2=-1$ : aucun point.",
+					"Dans les deux autres équations, les termes en $x^2$ et en $y^2$ n'ont pas le même coefficient."
+				]
+			},
+			"hint": "Peux-tu écrire chaque équation sous la forme d'une somme de deux carrés égale à un nombre strictement positif ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, les équations de cercles sont :\n\n```choix\nplusieurs: oui\n- $(x+3)^2+y^2=2$\n- $x^2+y^2-4x+2y+1=0$\n- $(x-1)^2-(y+2)^2=9$\n- $x^2+3y^2=12$\n- $x^2+y^2-6y+13=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence de carrés",
+							"message": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients différents",
+							"message": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble vide",
+							"message": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+3)^2+y^2=2$ : cercle de centre $\\Omega(-3\\,;\\,0)$ et de rayon $\\sqrt{2}$.",
+					"$x^2+y^2-4x+2y+1=0$ s'écrit $(x-2)^2+(y+1)^2=4$ : cercle de centre $\\Omega(2\\,;\\,-1)$ et de rayon $2$.",
+					"$x^2+y^2-6y+13=0$ s'écrit $x^2+(y-3)^2=-4$ : aucun point.",
+					"Dans les deux autres équations, les termes en $x^2$ et en $y^2$ n'ont pas le même coefficient."
+				]
+			},
+			"hint": "Peux-tu écrire chaque équation sous la forme d'une somme de deux carrés égale à un nombre strictement positif ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, les équations de cercles sont :\n\n```choix\nplusieurs: oui\n- $2x^2+2y^2=10$\n- $x^2+y^2+8y=0$\n- $y^2-x^2=1$\n- $2x^2+y^2=8$\n- $x^2+y^2+2x-2y+4=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence de carrés",
+							"message": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients différents",
+							"message": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble vide",
+							"message": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2x^2+2y^2=10$ : en divisant par $2$, on obtient $x^2+y^2=5$ : cercle de centre $\\Omega(0\\,;\\,0)$ et de rayon $\\sqrt{5}$.",
+					"$x^2+y^2+8y=0$ s'écrit $x^2+(y+4)^2=16$ : cercle de centre $\\Omega(0\\,;\\,-4)$ et de rayon $4$.",
+					"$x^2+y^2+2x-2y+4=0$ s'écrit $(x+1)^2+(y-1)^2=-2$ : aucun point.",
+					"Dans les deux autres équations, les termes en $x^2$ et en $y^2$ n'ont pas le même coefficient."
+				]
+			},
+			"hint": "Peux-tu écrire chaque équation sous la forme d'une somme de deux carrés égale à un nombre strictement positif ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, les équations de cercles sont :\n\n```choix\nplusieurs: oui\n- $(x-4)^2+(y-1)^2=7$\n- $x^2+y^2+4x+4y=0$\n- $x^2-y^2=16$\n- $9x^2+4y^2=36$\n- $x^2+y^2-6x-2y+15=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence de carrés",
+							"message": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients différents",
+							"message": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble vide",
+							"message": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x-4)^2+(y-1)^2=7$ : cercle de centre $\\Omega(4\\,;\\,1)$ et de rayon $\\sqrt{7}$.",
+					"$x^2+y^2+4x+4y=0$ s'écrit $(x+2)^2+(y+2)^2=8$ : cercle de centre $\\Omega(-2\\,;\\,-2)$ et de rayon $2\\sqrt{2}$.",
+					"$x^2+y^2-6x-2y+15=0$ s'écrit $(x-3)^2+(y-1)^2=-5$ : aucun point.",
+					"Dans les deux autres équations, les termes en $x^2$ et en $y^2$ n'ont pas le même coefficient."
+				]
+			},
+			"hint": "Peux-tu écrire chaque équation sous la forme d'une somme de deux carrés égale à un nombre strictement positif ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, les équations de cercles sont :\n\n```choix\nplusieurs: oui\n- $4x^2+4y^2=36$\n- $x^2+y^2-10x-2y+20=0$\n- $(x+3)^2-y^2=4$\n- $x^2+5y^2=25$\n- $x^2+y^2+4x-6y+20=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Différence de carrés",
+							"message": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients différents",
+							"message": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble vide",
+							"message": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$4x^2+4y^2=36$ : en divisant par $4$, on obtient $x^2+y^2=9$ : cercle de centre $\\Omega(0\\,;\\,0)$ et de rayon $3$.",
+					"$x^2+y^2-10x-2y+20=0$ s'écrit $(x-5)^2+(y-1)^2=6$ : cercle de centre $\\Omega(5\\,;\\,1)$ et de rayon $\\sqrt{6}$.",
+					"$x^2+y^2+4x-6y+20=0$ s'écrit $(x+2)^2+(y-3)^2=-7$ : aucun point.",
+					"Dans les deux autres équations, les termes en $x^2$ et en $y^2$ n'ont pas le même coefficient."
+				]
+			},
+			"hint": "Peux-tu écrire chaque équation sous la forme d'une somme de deux carrés égale à un nombre strictement positif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence de carrés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+			}
+		},
+		{
+			"description": "Coefficients différents",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence de carrés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+			}
+		},
+		{
+			"description": "Coefficients différents",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence de carrés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+			}
+		},
+		{
+			"description": "Coefficients différents",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence de carrés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+			}
+		},
+		{
+			"description": "Coefficients différents",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence de carrés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+			}
+		},
+		{
+			"description": "Coefficients différents",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence de carrés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les deux carrés sont ajoutés, pas soustraits."
+			}
+		},
+		{
+			"description": "Coefficients différents",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une équation de cercle, les termes en $x^2$ et en $y^2$ ont le même coefficient."
+			}
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Forme les carrés dans chaque équation : l'une d'elles donne un membre de droite négatif, donc aucun point."
+			}
+		}
+	]
+}

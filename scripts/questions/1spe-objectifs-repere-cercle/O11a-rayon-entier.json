@@ -1,0 +1,475 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-332"
+	},
+	"title": "Écrire une équation d'un cercle avec son centre et son rayon : cas 1",
+	"description": "Rayon entier ou décimal.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(3\\,;\\,-2)$ et de rayon $4$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-3)^2+(y+2)^2=16",
+					"expectedErrors": [
+						{
+							"answer": "(x-3)^2+(y+2)^2=4",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-3)^2+(y+2)^2=8",
+							"label": "Double du rayon",
+							"message": "Le carré du rayon, ce n'est pas son double."
+						},
+						{
+							"answer": "(x+3)^2+(y-2)^2=16",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=4^2=16$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x-3)^2+(y+2)^2=16 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(0\\,;\\,5)$ et de rayon $3$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+(y-5)^2=9",
+					"expectedErrors": [
+						{
+							"answer": "x^2+(y-5)^2=3",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "x^2+(y-5)^2=6",
+							"label": "Double du rayon",
+							"message": "Le carré du rayon, ce n'est pas son double."
+						},
+						{
+							"answer": "x^2+(y+5)^2=9",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=3^2=9$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ x^2+(y-5)^2=9 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(-1\\,;\\,-4)$ et de rayon $1{,}5$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+1)^2+(y+4)^2=2.25",
+					"expectedErrors": [
+						{
+							"answer": "(x+1)^2+(y+4)^2=1.5",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x+1)^2+(y+4)^2=3",
+							"label": "Double du rayon",
+							"message": "Le carré du rayon, ce n'est pas son double."
+						},
+						{
+							"answer": "(x-1)^2+(y-4)^2=2.25",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=1{,}5^2=2{,}25$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x+1)^2+(y+4)^2=2{,}25 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(-6\\,;\\,1)$ et de rayon $7$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+6)^2+(y-1)^2=49",
+					"expectedErrors": [
+						{
+							"answer": "(x+6)^2+(y-1)^2=7",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x+6)^2+(y-1)^2=14",
+							"label": "Double du rayon",
+							"message": "Le carré du rayon, ce n'est pas son double."
+						},
+						{
+							"answer": "(x-6)^2+(y+1)^2=49",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=7^2=49$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x+6)^2+(y-1)^2=49 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(2\\,;\\,0)$ et de rayon $0{,}5$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-2)^2+y^2=0.25",
+					"expectedErrors": [
+						{
+							"answer": "(x-2)^2+y^2=0.5",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-2)^2+y^2=1",
+							"label": "Double du rayon",
+							"message": "Le carré du rayon, ce n'est pas son double."
+						},
+						{
+							"answer": "(x+2)^2+y^2=0.25",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=0{,}5^2=0{,}25$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x-2)^2+y^2=0{,}25 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(4\\,;\\,3)$ et de rayon $10$.\n\nUne équation de $\\mathcal{C}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-4)^2+(y-3)^2=100",
+					"expectedErrors": [
+						{
+							"answer": "(x-4)^2+(y-3)^2=10",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-4)^2+(y-3)^2=20",
+							"label": "Double du rayon",
+							"message": "Le carré du rayon, ce n'est pas son double."
+						},
+						{
+							"answer": "(x+4)^2+(y+3)^2=100",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $\\Omega(a\\,;\\,b)$ et de rayon $r$ a pour équation $(x-a)^2+(y-b)^2=r^2$.",
+					"Ici, $r^2=10^2=100$.",
+					"Une équation de $\\mathcal{C}$ est $\\textcolor{{{color:primary.0}}}{ (x-4)^2+(y-3)^2=100 }$."
+				]
+			},
+			"hint": "Que devient le rayon dans l'équation ? Et les signes des coordonnées du centre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-3)^2+(y+2)^2=16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-3)^2+(y+2)^2=4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Double du rayon",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-3)^2+(y+2)^2=8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon, ce n'est pas son double."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x+3)^2+(y-2)^2=16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y-5)^2=9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y-5)^2=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Double du rayon",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y-5)^2=6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon, ce n'est pas son double."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y+5)^2=9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x+1)^2+(y+4)^2=2.25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x+1)^2+(y+4)^2=1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Double du rayon",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x+1)^2+(y+4)^2=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon, ce n'est pas son double."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-4)^2=2.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+6)^2+(y-1)^2=49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+6)^2+(y-1)^2=7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Double du rayon",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+6)^2+(y-1)^2=14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon, ce n'est pas son double."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-6)^2+(y+1)^2=49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-2)^2+y^2=0.25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-2)^2+y^2=0.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Double du rayon",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-2)^2+y^2=1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon, ce n'est pas son double."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+2)^2+y^2=0.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-3)^2=100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-3)^2=10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Double du rayon",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-3)^2=20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon, ce n'est pas son double."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+4)^2+(y+3)^2=100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		}
+	]
+}

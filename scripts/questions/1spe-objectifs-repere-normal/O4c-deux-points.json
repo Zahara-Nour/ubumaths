@@ -1,0 +1,586 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-330"
+	},
+	"title": "Écrire une équation de la perpendiculaire à une droite passant par un point : cas 3",
+	"description": "Droite donnée par deux points.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;\\,2)$, $B(4\\,;\\,1)$ et $C(2\\,;\\,5)$.\n\n$\\Delta$ est la droite perpendiculaire à $(AB)$ passant par $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3x-y-1=0",
+					"expectedErrors": [
+						{
+							"answer": "x+3y-17=0",
+							"label": "Parallèle",
+							"message": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+						},
+						{
+							"answer": "3x+y-11=0",
+							"label": "Un signe oublié",
+							"message": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+						},
+						{
+							"answer": "3x-y+1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3x-y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta$ est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}3\\\\-1\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $3x-y+c=0$.",
+					"$C$ est sur $\\Delta$ : $3\\times2-5+c=0$, donc $c=-1$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 3x-y-1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel vecteur, formé avec deux des points, est normal à la droite cherchée ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;\\,3)$, $B(1\\,;\\,6)$ et $C(4\\,;\\,0)$.\n\n$\\Delta$ est la droite perpendiculaire à $(AB)$ passant par $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x+3y-8=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+3y-7=0",
+							"label": "Mauvais point",
+							"message": "Ta droite passe par $A$ : elle doit passer par $C$."
+						},
+						{
+							"answer": "-3x+2y+12=0",
+							"label": "Parallèle",
+							"message": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+						},
+						{
+							"answer": "2x-3y-8=0",
+							"label": "Un signe oublié",
+							"message": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+						},
+						{
+							"answer": "2x+3y+8=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x+3y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta$ est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}2\\\\3\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $2x+3y+c=0$.",
+					"$C$ est sur $\\Delta$ : $2\\times4+3\\times0+c=0$, donc $c=-8$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 2x+3y-8=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel vecteur, formé avec deux des points, est normal à la droite cherchée ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;\\,-2)$, $B(5\\,;\\,1)$ et $C(-1\\,;\\,2)$.\n\n$\\Delta$ est la droite perpendiculaire à $(AB)$ passant par $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5x+3y-1=0",
+					"expectedErrors": [
+						{
+							"answer": "5x+3y+6=0",
+							"label": "Mauvais point",
+							"message": "Ta droite passe par $A$ : elle doit passer par $C$."
+						},
+						{
+							"answer": "-3x+5y-13=0",
+							"label": "Parallèle",
+							"message": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+						},
+						{
+							"answer": "5x-3y+11=0",
+							"label": "Un signe oublié",
+							"message": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+						},
+						{
+							"answer": "5x+3y+1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "5x+3y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta$ est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}5\\\\3\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $5x+3y+c=0$.",
+					"$C$ est sur $\\Delta$ : $5\\times(-1)+3\\times2+c=0$, donc $c=-1$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 5x+3y-1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel vecteur, formé avec deux des points, est normal à la droite cherchée ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(3\\,;\\,1)$, $B(1\\,;\\,5)$ et $C(-2\\,;\\,-1)$.\n\n$\\Delta$ est la droite perpendiculaire à $(AB)$ passant par $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2x+4y=0",
+					"expectedErrors": [
+						{
+							"answer": "-2x+4y+2=0",
+							"label": "Mauvais point",
+							"message": "Ta droite passe par $A$ : elle doit passer par $C$."
+						},
+						{
+							"answer": "-4x-2y-10=0",
+							"label": "Parallèle",
+							"message": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+						},
+						{
+							"answer": "-2x-4y-8=0",
+							"label": "Un signe oublié",
+							"message": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta$ est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}-2\\\\4\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $-2x+4y+c=0$.",
+					"$C$ est sur $\\Delta$ : $-2\\times(-2)+4\\times(-1)+c=0$, donc $c=0$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ -2x+4y=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel vecteur, formé avec deux des points, est normal à la droite cherchée ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;\\,-3)$, $B(2\\,;\\,1)$ et $C(4\\,;\\,3)$.\n\n$\\Delta$ est la droite perpendiculaire à $(AB)$ passant par $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4y-12=0",
+					"expectedErrors": [
+						{
+							"answer": "4y+12=0",
+							"label": "Mauvais point",
+							"message": "Ta droite passe par $A$ : elle doit passer par $C$."
+						},
+						{
+							"answer": "-4x+16=0",
+							"label": "Parallèle",
+							"message": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+						},
+						{
+							"answer": "4y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta$ est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}0\\\\4\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $4y+c=0$.",
+					"$C$ est sur $\\Delta$ : $4\\times3+c=0$, donc $c=-12$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 4y-12=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel vecteur, formé avec deux des points, est normal à la droite cherchée ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-4\\,;\\,0)$, $B(-1\\,;\\,-2)$ et $C(1\\,;\\,4)$.\n\n$\\Delta$ est la droite perpendiculaire à $(AB)$ passant par $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3x-2y+5=0",
+					"expectedErrors": [
+						{
+							"answer": "3x-2y+12=0",
+							"label": "Mauvais point",
+							"message": "Ta droite passe par $A$ : elle doit passer par $C$."
+						},
+						{
+							"answer": "2x+3y-14=0",
+							"label": "Parallèle",
+							"message": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+						},
+						{
+							"answer": "3x+2y-11=0",
+							"label": "Un signe oublié",
+							"message": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+						},
+						{
+							"answer": "3x-2y-5=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3x-2y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta$ est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $3x-2y+c=0$.",
+					"$C$ est sur $\\Delta$ : $3\\times1-2\\times4+c=0$, donc $c=5$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 3x-2y+5=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel vecteur, formé avec deux des points, est normal à la droite cherchée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-y-1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x+3y-17=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+			}
+		},
+		{
+			"description": "Un signe oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x+y-11=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-y+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+3y-8=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+3y-7=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par $A$ : elle doit passer par $C$."
+			}
+		},
+		{
+			"description": "Parallèle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-3x+2y+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+			}
+		},
+		{
+			"description": "Un signe oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x-3y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+3y+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+3y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5x+3y-1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5x+3y+6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par $A$ : elle doit passer par $C$."
+			}
+		},
+		{
+			"description": "Parallèle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3x+5y-13=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+			}
+		},
+		{
+			"description": "Un signe oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5x-3y+11=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5x+3y+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5x+3y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2x+4y=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2x+4y+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par $A$ : elle doit passer par $C$."
+			}
+		},
+		{
+			"description": "Parallèle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4x-2y-10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+			}
+		},
+		{
+			"description": "Un signe oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2x-4y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4y-12=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4y+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par $A$ : elle doit passer par $C$."
+			}
+		},
+		{
+			"description": "Parallèle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4x+16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3x-2y+5=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3x-2y+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par $A$ : elle doit passer par $C$."
+			}
+		},
+		{
+			"description": "Parallèle",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2x+3y-14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit une droite parallèle à la droite donnée, pas une perpendiculaire."
+			}
+		},
+		{
+			"description": "Un signe oublié",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3x+2y-11=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les deux vecteurs normaux sont orthogonaux : leur produit scalaire doit être nul."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3x-2y-5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3x-2y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		}
+	]
+}

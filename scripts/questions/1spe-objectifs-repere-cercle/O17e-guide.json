@@ -1,0 +1,632 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-418"
+	},
+	"title": "Écrire une équation de la tangente à un cercle en un point : pas à pas",
+	"description": "Le rayon donne un vecteur normal, puis l'équation.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On se place dans un repère orthonormé. $\\mathcal{C}$ est le cercle de centre $\\Omega(1\\,;\\,2)$ passant par $A(4\\,;\\,3)$.\n\n$\\overrightarrow{\\Omega A}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\nCe vecteur est normal à la tangente à $\\mathcal{C}$ en $A$.\n\nUne équation de cette tangente est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						},
+						{
+							"answer": "5",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						},
+						{
+							"answer": "5",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3x+y-15=0",
+					"expectedErrors": [
+						{
+							"answer": "3x+y-5=0",
+							"label": "Passe par le centre",
+							"message": "Ta droite passe par le centre : la tangente passe par $A$."
+						},
+						{
+							"answer": "-x+3y-5=0",
+							"label": "Droite du rayon",
+							"message": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+						},
+						{
+							"answer": "3x+y+15=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3x+y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ est perpendiculaire au rayon $[\\Omega A]$ : $\\overrightarrow{\\Omega A}\\begin{pmatrix}3\\\\1\\end{pmatrix}$ est normal à cette tangente.",
+					"Elle a une équation de la forme $3x+y+c=0$.",
+					"Elle passe par $A$ : $3\\times4+3+c=0$, donc $c=-15$.",
+					"Une équation de la tangente est $\\textcolor{{{color:primary.0}}}{ 3x+y-15=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "La tangente est perpendiculaire au rayon : le premier résultat donne deux coefficients de l'équation."
+		},
+		{
+			"statement": "On se place dans un repère orthonormé. $\\mathcal{C}$ est le cercle de centre $\\Omega(-2\\,;\\,1)$ passant par $A(0\\,;\\,5)$.\n\n$\\overrightarrow{\\Omega A}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\nCe vecteur est normal à la tangente à $\\mathcal{C}$ en $A$.\n\nUne équation de cette tangente est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						},
+						{
+							"answer": "6",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2x+4y-20=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+4y=0",
+							"label": "Passe par le centre",
+							"message": "Ta droite passe par le centre : la tangente passe par $A$."
+						},
+						{
+							"answer": "-4x+2y-10=0",
+							"label": "Droite du rayon",
+							"message": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+						},
+						{
+							"answer": "2x+4y+20=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ est perpendiculaire au rayon $[\\Omega A]$ : $\\overrightarrow{\\Omega A}\\begin{pmatrix}2\\\\4\\end{pmatrix}$ est normal à cette tangente.",
+					"Elle a une équation de la forme $2x+4y+c=0$.",
+					"Elle passe par $A$ : $2\\times0+4\\times5+c=0$, donc $c=-20$.",
+					"Une équation de la tangente est $\\textcolor{{{color:primary.0}}}{ 2x+4y-20=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "La tangente est perpendiculaire au rayon : le premier résultat donne deux coefficients de l'équation."
+		},
+		{
+			"statement": "On se place dans un repère orthonormé. $\\mathcal{C}$ est le cercle de centre $\\Omega(3\\,;\\,-1)$ passant par $A(2\\,;\\,2)$.\n\n$\\overrightarrow{\\Omega A}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\nCe vecteur est normal à la tangente à $\\mathcal{C}$ en $A$.\n\nUne équation de cette tangente est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						},
+						{
+							"answer": "5",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-x+3y-4=0",
+					"expectedErrors": [
+						{
+							"answer": "-x+3y+6=0",
+							"label": "Passe par le centre",
+							"message": "Ta droite passe par le centre : la tangente passe par $A$."
+						},
+						{
+							"answer": "-3x-y+8=0",
+							"label": "Droite du rayon",
+							"message": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+						},
+						{
+							"answer": "-x+3y+4=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "-x+3y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ est perpendiculaire au rayon $[\\Omega A]$ : $\\overrightarrow{\\Omega A}\\begin{pmatrix}-1\\\\3\\end{pmatrix}$ est normal à cette tangente.",
+					"Elle a une équation de la forme $-x+3y+c=0$.",
+					"Elle passe par $A$ : $-2+3\\times2+c=0$, donc $c=-4$.",
+					"Une équation de la tangente est $\\textcolor{{{color:primary.0}}}{ -x+3y-4=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "La tangente est perpendiculaire au rayon : le premier résultat donne deux coefficients de l'équation."
+		},
+		{
+			"statement": "On se place dans un repère orthonormé. $\\mathcal{C}$ est le cercle de centre $\\Omega(0\\,;\\,-3)$ passant par $A(4\\,;\\,-1)$.\n\n$\\overrightarrow{\\Omega A}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\nCe vecteur est normal à la tangente à $\\mathcal{C}$ en $A$.\n\nUne équation de cette tangente est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+						},
+						{
+							"answer": "-4",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4x+2y-14=0",
+					"expectedErrors": [
+						{
+							"answer": "4x+2y+6=0",
+							"label": "Passe par le centre",
+							"message": "Ta droite passe par le centre : la tangente passe par $A$."
+						},
+						{
+							"answer": "-2x+4y+12=0",
+							"label": "Droite du rayon",
+							"message": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+						},
+						{
+							"answer": "4x+2y+14=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x+2y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ est perpendiculaire au rayon $[\\Omega A]$ : $\\overrightarrow{\\Omega A}\\begin{pmatrix}4\\\\2\\end{pmatrix}$ est normal à cette tangente.",
+					"Elle a une équation de la forme $4x+2y+c=0$.",
+					"Elle passe par $A$ : $4\\times4+2\\times(-1)+c=0$, donc $c=-14$.",
+					"Une équation de la tangente est $\\textcolor{{{color:primary.0}}}{ 4x+2y-14=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "La tangente est perpendiculaire au rayon : le premier résultat donne deux coefficients de l'équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "3x+y-15=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-3", "1", "3x+y-15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "1", "3x+y-15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "-1", "3x+y-15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "5", "3x+y-15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Passe par le centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "3x+y-5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par le centre : la tangente passe par $A$."
+			}
+		},
+		{
+			"description": "Droite du rayon",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "-x+3y-5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "3x+y+15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "3x+y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "4", "2x+4y-20=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-2", "4", "2x+4y-20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-4", "2x+4y-20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "6", "2x+4y-20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Passe par le centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "4", "2x+4y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par le centre : la tangente passe par $A$."
+			}
+		},
+		{
+			"description": "Droite du rayon",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "4", "-4x+2y-10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "4", "2x+4y+20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "3", "-x+3y-4=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "3", "-x+3y-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5", "3", "-x+3y-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "-3", "-x+3y-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1", "-x+3y-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Passe par le centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "3", "-x+3y+6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par le centre : la tangente passe par $A$."
+			}
+		},
+		{
+			"description": "Droite du rayon",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "3", "-3x-y+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "3", "-x+3y+4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "3", "-x+3y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "2", "4x+2y-14=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4", "2", "4x+2y-14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "-2", "4x+2y-14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées du centre à celles de $A$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "-4", "4x+2y-14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Passe par le centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "2", "4x+2y+6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite passe par le centre : la tangente passe par $A$."
+			}
+		},
+		{
+			"description": "Droite du rayon",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "2", "-2x+4y+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le rayon : la tangente lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "2", "4x+2y+14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "2", "4x+2y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		}
+	]
+}

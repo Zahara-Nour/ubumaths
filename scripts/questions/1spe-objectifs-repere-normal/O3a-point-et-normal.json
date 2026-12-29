@@ -1,0 +1,571 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-330"
+	},
+	"title": "Écrire une équation d'une droite avec un point et un vecteur normal",
+	"description": "Point et vecteur normal donnés, parfois une coordonnée nulle.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ passant par $A(2\\,;\\,1)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}3\\\\-4\\end{pmatrix}$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3x-4y-2=0",
+					"expectedErrors": [
+						{
+							"answer": "3x-4y+2=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3x-4y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "4x+3y-11=0",
+							"label": "Vecteur directeur",
+							"message": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+						},
+						{
+							"answer": "2x+y-2=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}$ est normal à $d$ : ses coordonnées sont les coefficients de $x$ et de $y$.",
+					"$d$ a donc une équation de la forme $3x-4y+c=0$.",
+					"$A$ est sur $d$ : $3\\times2-4\\times1+c=0$, donc $c=-2$.",
+					"Une équation de $d$ est $\\textcolor{{{color:primary.0}}}{ 3x-4y-2=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quelles sont les coordonnées du vecteur normal dans une équation $ax+by+c=0$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ passant par $A(-1\\,;\\,3)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}2\\\\5\\end{pmatrix}$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x+5y-13=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+5y+13=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x+5y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-5x+2y-11=0",
+							"label": "Vecteur directeur",
+							"message": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+						},
+						{
+							"answer": "-x+3y-13=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}$ est normal à $d$ : ses coordonnées sont les coefficients de $x$ et de $y$.",
+					"$d$ a donc une équation de la forme $2x+5y+c=0$.",
+					"$A$ est sur $d$ : $2\\times(-1)+5\\times3+c=0$, donc $c=-13$.",
+					"Une équation de $d$ est $\\textcolor{{{color:primary.0}}}{ 2x+5y-13=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quelles sont les coordonnées du vecteur normal dans une équation $ax+by+c=0$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ passant par $A(4\\,;\\,-2)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}0\\\\3\\end{pmatrix}$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3y+6=0",
+					"expectedErrors": [
+						{
+							"answer": "3y-6=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-3x+12=0",
+							"label": "Vecteur directeur",
+							"message": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+						},
+						{
+							"answer": "4x-2y+6=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}$ est normal à $d$ : ses coordonnées sont les coefficients de $x$ et de $y$.",
+					"$d$ a donc une équation de la forme $3y+c=0$.",
+					"$A$ est sur $d$ : $3\\times(-2)+c=0$, donc $c=6$.",
+					"Une équation de $d$ est $\\textcolor{{{color:primary.0}}}{ 3y+6=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quelles sont les coordonnées du vecteur normal dans une équation $ax+by+c=0$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ passant par $A(-3\\,;\\,-2)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}1\\\\-2\\end{pmatrix}$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x-2y-1=0",
+					"expectedErrors": [
+						{
+							"answer": "x-2y+1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "x-2y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2x+y+8=0",
+							"label": "Vecteur directeur",
+							"message": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+						},
+						{
+							"answer": "-3x-2y-1=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}$ est normal à $d$ : ses coordonnées sont les coefficients de $x$ et de $y$.",
+					"$d$ a donc une équation de la forme $x-2y+c=0$.",
+					"$A$ est sur $d$ : $-3-2\\times(-2)+c=0$, donc $c=-1$.",
+					"Une équation de $d$ est $\\textcolor{{{color:primary.0}}}{ x-2y-1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quelles sont les coordonnées du vecteur normal dans une équation $ax+by+c=0$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ passant par $A(5\\,;\\,2)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}4\\\\0\\end{pmatrix}$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x-20=0",
+					"expectedErrors": [
+						{
+							"answer": "4x+20=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "4y-8=0",
+							"label": "Vecteur directeur",
+							"message": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+						},
+						{
+							"answer": "5x+2y-20=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}$ est normal à $d$ : ses coordonnées sont les coefficients de $x$ et de $y$.",
+					"$d$ a donc une équation de la forme $4x+c=0$.",
+					"$A$ est sur $d$ : $4\\times5+c=0$, donc $c=-20$.",
+					"Une équation de $d$ est $\\textcolor{{{color:primary.0}}}{ 4x-20=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quelles sont les coordonnées du vecteur normal dans une équation $ax+by+c=0$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ passant par $A(3\\,;\\,-4)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}-2\\\\3\\end{pmatrix}$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2x+3y+18=0",
+					"expectedErrors": [
+						{
+							"answer": "-2x+3y-18=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "-2x+3y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-3x-2y+1=0",
+							"label": "Vecteur directeur",
+							"message": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+						},
+						{
+							"answer": "3x-4y+18=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}$ est normal à $d$ : ses coordonnées sont les coefficients de $x$ et de $y$.",
+					"$d$ a donc une équation de la forme $-2x+3y+c=0$.",
+					"$A$ est sur $d$ : $-2\\times3+3\\times(-4)+c=0$, donc $c=18$.",
+					"Une équation de $d$ est $\\textcolor{{{color:primary.0}}}{ -2x+3y+18=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quelles sont les coordonnées du vecteur normal dans une équation $ax+by+c=0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-4y-2=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-4y+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-4y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4x+3y-11=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x+y-2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+5y-13=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+5y+13=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+5y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-5x+2y-11=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-x+3y-13=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3y+6=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3y-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3x+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4x-2y+6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["x-2y-1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["x-2y+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["x-2y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2x+y+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-3x-2y-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x-20=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x+20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5x+2y-20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2x+3y+18=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2x+3y-18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2x+3y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-3x-2y+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le vecteur donné pour un vecteur directeur : il est normal à la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3x-4y+18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$ et de $y$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		}
+	]
+}

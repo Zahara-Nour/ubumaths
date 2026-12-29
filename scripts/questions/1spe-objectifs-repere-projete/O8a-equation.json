@@ -1,0 +1,845 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-331"
+	},
+	"title": "Dans le plan, calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 1",
+	"description": "Équation cartésienne ; parfois une droite parallèle à un axe.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $2x+y-4=0$ et le point $M(5\\,;\\,4)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-3",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "0",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}2\\\\1\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(5+2k\\,;\\,4+k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $10+5k=0$, donc $k=-2$.",
+					"En remplaçant $k$ par $-2$ : $H(\\textcolor{{{color:primary.0}}}{ 1 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 2 })$."
+				]
+			},
+			"hint": "$H$ est sur $d$, et $\\overrightarrow{MH}$ est colinéaire à un vecteur normal à $d$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $x-3y-6=0$ et le point $M(2\\,;\\,2)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "4",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "-1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-4",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}1\\\\-3\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(2+k\\,;\\,2-3k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $-10+10k=0$, donc $k=1$.",
+					"En remplaçant $k$ par $1$ : $H(\\textcolor{{{color:primary.0}}}{ 3 }\\,;\\,\\textcolor{{{color:primary.0}}}{ -1 })$."
+				]
+			},
+			"hint": "$H$ est sur $d$, et $\\overrightarrow{MH}$ est colinéaire à un vecteur normal à $d$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $x-3=0$ et le point $M(7\\,;\\,2)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "7",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-1",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est parallèle à l'axe des ordonnées, donc $(MH)$ est parallèle à l'axe des abscisses : $H$ a la même ordonnée que $M$.",
+					"$H$ est sur $d$, donc son abscisse est $3$ : $H(\\textcolor{{{color:primary.0}}}{ 3 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 2 })$."
+				]
+			},
+			"hint": "$H$ est sur $d$, et $\\overrightarrow{MH}$ est colinéaire à un vecteur normal à $d$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+2y+4=0$ et le point $M(1\\,;\\,3)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-5",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-1",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "-2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}3\\\\2\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(1+3k\\,;\\,3+2k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $13+13k=0$, donc $k=-1$.",
+					"En remplaçant $k$ par $-1$ : $H(\\textcolor{{{color:primary.0}}}{ -2 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 1 })$."
+				]
+			},
+			"hint": "$H$ est sur $d$, et $\\overrightarrow{MH}$ est colinéaire à un vecteur normal à $d$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $2x-y+4=0$ et le point $M(-4\\,;\\,6)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "4",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(-4+2k\\,;\\,6-k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $-10+5k=0$, donc $k=2$.",
+					"En remplaçant $k$ par $2$ : $H(\\textcolor{{{color:primary.0}}}{ 0 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 4 })$."
+				]
+			},
+			"hint": "$H$ est sur $d$, et $\\overrightarrow{MH}$ est colinéaire à un vecteur normal à $d$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $y+2=0$ et le point $M(5\\,;\\,-5)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "1",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "5",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est parallèle à l'axe des abscisses, donc $(MH)$ est parallèle à l'axe des ordonnées : $H$ a la même abscisse que $M$.",
+					"$H$ est sur $d$, donc son ordonnée est $-2$ : $H(\\textcolor{{{color:primary.0}}}{ 5 }\\,;\\,\\textcolor{{{color:primary.0}}}{ -2 })$."
+				]
+			},
+			"hint": "$H$ est sur $d$, et $\\overrightarrow{MH}$ est colinéaire à un vecteur normal à $d$."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $x+4y+13=0$ et le point $M(0\\,;\\,1)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-2",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "-3",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-7",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "-1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}1\\\\4\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(k\\,;\\,1+4k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $17+17k=0$, donc $k=-1$.",
+					"En remplaçant $k$ par $-1$ : $H(\\textcolor{{{color:primary.0}}}{ -1 }\\,;\\,\\textcolor{{{color:primary.0}}}{ -3 })$."
+				]
+			},
+			"hint": "$H$ est sur $d$, et $\\overrightarrow{MH}$ est colinéaire à un vecteur normal à $d$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["7", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-1", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-2", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-1", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		}
+	]
+}

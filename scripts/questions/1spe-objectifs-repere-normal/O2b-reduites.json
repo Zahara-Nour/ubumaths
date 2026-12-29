@@ -1,0 +1,432 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-327"
+	},
+	"title": "Dire si deux droites données par leurs équations sont perpendiculaires : cas 2",
+	"description": "Deux équations réduites, ou une réduite et une cartésienne.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère deux droites distinctes $d_1$ et $d_2$ d'équations :\n\n$$d_1 : y=2x+1$$\n\n$$d_2 : y=-\\dfrac{1}{2}x+3$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécantes, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécantes seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs normaux : $\\vec{n}_1\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ et $\\vec{n}_2\\begin{pmatrix}-\\dfrac{1}{2}\\\\-1\\end{pmatrix}$.",
+					"$\\vec{n}_1\\cdot\\vec{n}_2=2\\times\\left(-\\dfrac{1}{2}\\right)+(-1)\\times(-1)=0$. Ils sont orthogonaux.",
+					"Les droites sont **perpendiculaires**."
+				]
+			},
+			"hint": "Compare un vecteur normal à chaque droite : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère deux droites distinctes $d_1$ et $d_2$ d'équations :\n\n$$d_1 : y=3x-2$$\n\n$$d_2 : y=-3x+1$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécantes, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs normaux : $\\vec{n}_1\\begin{pmatrix}3\\\\-1\\end{pmatrix}$ et $\\vec{n}_2\\begin{pmatrix}-3\\\\-1\\end{pmatrix}$.",
+					"$\\vec{n}_1\\cdot\\vec{n}_2=3\\times(-3)+(-1)\\times(-1)=-8$. Ils ne sont ni orthogonaux, ni colinéaires.",
+					"Les droites sont **sécantes, mais pas perpendiculaires**."
+				]
+			},
+			"hint": "Compare un vecteur normal à chaque droite : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère deux droites distinctes $d_1$ et $d_2$ d'équations :\n\n$$d_1 : y=-2x+5$$\n\n$$d_2 : 2x+y+3=0$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécantes, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Sécantes seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs normaux : $\\vec{n}_1\\begin{pmatrix}-2\\\\-1\\end{pmatrix}$ et $\\vec{n}_2\\begin{pmatrix}2\\\\1\\end{pmatrix}$.",
+					"$\\vec{n}_2=-\\vec{n}_1$ : ils sont colinéaires.",
+					"Les droites sont **parallèles**."
+				]
+			},
+			"hint": "Compare un vecteur normal à chaque droite : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère deux droites distinctes $d_1$ et $d_2$ d'équations :\n\n$$d_1 : y=4x$$\n\n$$d_2 : y=\\dfrac{1}{4}x+2$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécantes, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs normaux : $\\vec{n}_1\\begin{pmatrix}4\\\\-1\\end{pmatrix}$ et $\\vec{n}_2\\begin{pmatrix}\\dfrac{1}{4}\\\\-1\\end{pmatrix}$.",
+					"$\\vec{n}_1\\cdot\\vec{n}_2=4\\times\\dfrac{1}{4}+(-1)\\times(-1)=2$. Ils ne sont ni orthogonaux, ni colinéaires.",
+					"Les droites sont **sécantes, mais pas perpendiculaires**."
+				]
+			},
+			"hint": "Compare un vecteur normal à chaque droite : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère deux droites distinctes $d_1$ et $d_2$ d'équations :\n\n$$d_1 : y=\\dfrac{2}{3}x+1$$\n\n$$d_2 : 3x+2y-5=0$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécantes, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécantes seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs normaux : $\\vec{n}_1\\begin{pmatrix}\\dfrac{2}{3}\\\\-1\\end{pmatrix}$ et $\\vec{n}_2\\begin{pmatrix}3\\\\2\\end{pmatrix}$.",
+					"$\\vec{n}_1\\cdot\\vec{n}_2=\\dfrac{2}{3}\\times3+(-1)\\times2=0$. Ils sont orthogonaux.",
+					"Les droites sont **perpendiculaires**."
+				]
+			},
+			"hint": "Compare un vecteur normal à chaque droite : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère deux droites distinctes $d_1$ et $d_2$ d'équations :\n\n$$d_1 : y=x+4$$\n\n$$d_2 : y=-x+2$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécantes, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécantes seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs normaux : $\\vec{n}_1\\begin{pmatrix}1\\\\-1\\end{pmatrix}$ et $\\vec{n}_2\\begin{pmatrix}-1\\\\-1\\end{pmatrix}$.",
+					"$\\vec{n}_1\\cdot\\vec{n}_2=1\\times(-1)+(-1)\\times(-1)=0$. Ils sont orthogonaux.",
+					"Les droites sont **perpendiculaires**."
+				]
+			},
+			"hint": "Compare un vecteur normal à chaque droite : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère deux droites distinctes $d_1$ et $d_2$ d'équations :\n\n$$d_1 : y=5x+3$$\n\n$$d_2 : y=5x-1$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécantes, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Sécantes seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs normaux : $\\vec{n}_1\\begin{pmatrix}5\\\\-1\\end{pmatrix}$ et $\\vec{n}_2\\begin{pmatrix}5\\\\-1\\end{pmatrix}$.",
+					"$\\vec{n}_2=\\vec{n}_1$ : ils sont colinéaires.",
+					"Les droites sont **parallèles**."
+				]
+			},
+			"hint": "Compare un vecteur normal à chaque droite : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécantes seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Sécantes seulement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécantes seulement",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécantes seulement",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Sécantes seulement",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		}
+	]
+}

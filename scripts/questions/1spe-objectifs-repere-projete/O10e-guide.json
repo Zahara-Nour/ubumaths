@@ -1,0 +1,1035 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-331"
+	},
+	"title": "Calculer les coordonnées du symétrique d'un point par rapport à une droite : pas à pas",
+	"description": "Le projeté orthogonal, puis le symétrique.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $x+y-3=0$ et le point $M(3\\,;\\,4)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.\n\n$H$ est le milieu du segment formé par $M$ et son symétrique $M'$ par rapport à $d$.\n\nDonc le symétrique est $M'(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-1",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "0",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "3",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "-3",
+							"label": "Symétrie par rapport à l'origine",
+							"message": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+						},
+						{
+							"answer": "5",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "4",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "-4",
+							"label": "Symétrie par rapport à l'origine",
+							"message": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+						},
+						{
+							"answer": "6",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}1\\\\1\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(3+k\\,;\\,4+k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $4+2k=0$, donc $k=-2$.",
+					"En remplaçant $k$ par $-2$ : $H(1\\,;\\,2)$.",
+					"$H$ est le milieu de $[MM']$ : chaque coordonnée de $M'$ est le double de celle de $H$, moins celle de $M$.",
+					"$x_{M'}=2\\times1-3=\\textcolor{{{color:primary.0}}}{ -1 }$ et $y_{M'}=2\\times2-4=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Calcule d'abord le projeté. Ensuite, va de $M$ à $H$, puis avance encore d'autant."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $2x+y-3=0$ et le point $M(0\\,;\\,-2)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.\n\n$H$ est le milieu du segment formé par $M$ et son symétrique $M'$ par rapport à $d$.\n\nDonc le symétrique est $M'(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "4",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "-1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "0",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "0",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "-2",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "-2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Symétrie par rapport à l'origine",
+							"message": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+						},
+						{
+							"answer": "-3",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}2\\\\1\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(2k\\,;\\,-2+k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $-5+5k=0$, donc $k=1$.",
+					"En remplaçant $k$ par $1$ : $H(2\\,;\\,-1)$.",
+					"$H$ est le milieu de $[MM']$ : chaque coordonnée de $M'$ est le double de celle de $H$, moins celle de $M$.",
+					"$x_{M'}=2\\times2-0=\\textcolor{{{color:primary.0}}}{ 4 }$ et $y_{M'}=2\\times(-1)-(-2)=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Calcule d'abord le projeté. Ensuite, va de $M$ à $H$, puis avance encore d'autant."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $x-2y+6=0$ et le point $M(-1\\,;\\,5)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.\n\n$H$ est le milieu du segment formé par $M$ et son symétrique $M'$ par rapport à $d$.\n\nDonc le symétrique est $M'(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "1",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "1",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "-1",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "-2",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "5",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "-5",
+							"label": "Symétrie par rapport à l'origine",
+							"message": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+						},
+						{
+							"answer": "7",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}1\\\\-2\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(-1+k\\,;\\,5-2k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $-5+5k=0$, donc $k=1$.",
+					"En remplaçant $k$ par $1$ : $H(0\\,;\\,3)$.",
+					"$H$ est le milieu de $[MM']$ : chaque coordonnée de $M'$ est le double de celle de $H$, moins celle de $M$.",
+					"$x_{M'}=2\\times0-(-1)=\\textcolor{{{color:primary.0}}}{ 1 }$ et $y_{M'}=2\\times3-5=\\textcolor{{{color:primary.0}}}{ 1 }$."
+				]
+			},
+			"hint": "Calcule d'abord le projeté. Ensuite, va de $M$ à $H$, puis avance encore d'autant."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+y+2=0$ et le point $M(2\\,;\\,2)$.\n\nLe projeté orthogonal de $M$ sur $d$ est $H(?\\,;\\,?)$.\n\n$H$ est le milieu du segment formé par $M$ et son symétrique $M'$ par rapport à $d$.\n\nDonc le symétrique est $M'(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "-4",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+						},
+						{
+							"answer": "0",
+							"label": "Point symétrique",
+							"message": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+						},
+						{
+							"answer": "-1",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé l'abscisse et l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "-2",
+							"label": "Symétrie par rapport à l'origine",
+							"message": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+						},
+						{
+							"answer": "5",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Projeté orthogonal",
+							"message": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+						},
+						{
+							"answer": "2",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : traverse la droite."
+						},
+						{
+							"answer": "-2",
+							"label": "Symétrie par rapport à l'origine",
+							"message": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais sens",
+							"message": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n}\\begin{pmatrix}3\\\\1\\end{pmatrix}$ est normal à $d$, donc $\\overrightarrow{MH}=k\\vec{n}$ : $H\\left(2+3k\\,;\\,2+k\\right)$.",
+					"$H$ est sur $d$ : on remplace dans l'équation, et on obtient $10+10k=0$, donc $k=-1$.",
+					"En remplaçant $k$ par $-1$ : $H(-1\\,;\\,1)$.",
+					"$H$ est le milieu de $[MM']$ : chaque coordonnée de $M'$ est le double de celle de $H$, moins celle de $M$.",
+					"$x_{M'}=2\\times(-1)-2=\\textcolor{{{color:primary.0}}}{ -4 }$ et $y_{M'}=2\\times1-2=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Calcule d'abord le projeté. Ensuite, va de $M$ à $H$, puis avance encore d'autant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1", "2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "4", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Symétrie par rapport à l'origine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "-3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "-1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Symétrie par rapport à l'origine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "-1", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "2", "-1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-1", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "-1", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "-1", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-2", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "2", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "4", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Symétrie par rapport à l'origine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-1", "4", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "3", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "3", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "3", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "5", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Symétrie par rapport à l'origine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "1", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4", "1", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "2", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "Point symétrique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "0", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé deux fois trop loin : arrête-toi sur la droite."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "-1", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Symétrie par rapport à l'origine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée du projeté : continue de l'autre côté de la droite, à la même distance."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : traverse la droite."
+			}
+		},
+		{
+			"description": "Symétrie par rapport à l'origine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : la symétrie se fait par rapport à la droite."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du mauvais côté : le projeté est entre les deux points."
+			}
+		}
+	]
+}

@@ -1,0 +1,736 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-330"
+	},
+	"title": "Écrire une équation d'une médiatrice ou d'une hauteur : cas 2",
+	"description": "Hauteur d'un triangle, sans figure.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(1\\,;\\,5)$, $B(-2\\,;\\,1)$ et $C(4\\,;\\,3)$.\n\n$\\Delta$ est la hauteur issue de $A$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6x+2y-16=0",
+					"expectedErrors": [
+						{
+							"answer": "6x+2y-10=0",
+							"label": "Médiatrice",
+							"message": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+						},
+						{
+							"answer": "-2x+6y-10=0",
+							"label": "Le côté",
+							"message": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "-3x-4y+23=0",
+							"label": "Mauvais côté",
+							"message": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+						},
+						{
+							"answer": "-2x+6y-28=0",
+							"label": "Parallèle au côté",
+							"message": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "6x+2y+16=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "6x+2y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur issue de $A$ passe par $A$ et elle est perpendiculaire à $(BC)$ : $\\overrightarrow{BC}\\begin{pmatrix}6\\\\2\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $6x+2y+c=0$.",
+					"$A$ est sur $\\Delta$ : $6\\times1+2\\times5+c=0$, donc $c=-16$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 6x+2y-16=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel côté du triangle est perpendiculaire à la hauteur issue de $A$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(0\\,;\\,1)$, $B(5\\,;\\,2)$ et $C(2\\,;\\,6)$.\n\n$\\Delta$ est la hauteur issue de $B$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x+5y-20=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+5y-\\dfrac{39}{2}=0",
+							"label": "Médiatrice",
+							"message": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+						},
+						{
+							"answer": "-5x+2y-2=0",
+							"label": "Le côté",
+							"message": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "-5x-y+27=0",
+							"label": "Mauvais côté",
+							"message": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+						},
+						{
+							"answer": "-5x+2y+21=0",
+							"label": "Parallèle au côté",
+							"message": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "2x+5y+20=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x+5y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur issue de $B$ passe par $B$ et elle est perpendiculaire à $(AC)$ : $\\overrightarrow{AC}\\begin{pmatrix}2\\\\5\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $2x+5y+c=0$.",
+					"$B$ est sur $\\Delta$ : $2\\times5+5\\times2+c=0$, donc $c=-20$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 2x+5y-20=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel côté du triangle est perpendiculaire à la hauteur issue de $B$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(-3\\,;\\,2)$, $B(3\\,;\\,-1)$ et $C(1\\,;\\,4)$.\n\n$\\Delta$ est la hauteur issue de $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6x-3y+6=0",
+					"expectedErrors": [
+						{
+							"answer": "6x-3y+\\dfrac{3}{2}=0",
+							"label": "Médiatrice",
+							"message": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+						},
+						{
+							"answer": "3x+6y-3=0",
+							"label": "Le côté",
+							"message": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "-4x-2y+12=0",
+							"label": "Mauvais côté",
+							"message": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+						},
+						{
+							"answer": "3x+6y-27=0",
+							"label": "Parallèle au côté",
+							"message": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "6x-3y-6=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "6x-3y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur issue de $C$ passe par $C$ et elle est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}6\\\\-3\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $6x-3y+c=0$.",
+					"$C$ est sur $\\Delta$ : $6\\times1-3\\times4+c=0$, donc $c=6$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 6x-3y+6=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel côté du triangle est perpendiculaire à la hauteur issue de $C$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(2\\,;\\,-4)$, $B(-1\\,;\\,3)$ et $C(5\\,;\\,1)$.\n\n$\\Delta$ est la hauteur issue de $A$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6x-2y-20=0",
+					"expectedErrors": [
+						{
+							"answer": "6x-2y-8=0",
+							"label": "Médiatrice",
+							"message": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+						},
+						{
+							"answer": "2x+6y-16=0",
+							"label": "Le côté",
+							"message": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "-3x+7y+34=0",
+							"label": "Mauvais côté",
+							"message": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+						},
+						{
+							"answer": "2x+6y+20=0",
+							"label": "Parallèle au côté",
+							"message": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "6x-2y+20=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "6x-2y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur issue de $A$ passe par $A$ et elle est perpendiculaire à $(BC)$ : $\\overrightarrow{BC}\\begin{pmatrix}6\\\\-2\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $6x-2y+c=0$.",
+					"$A$ est sur $\\Delta$ : $6\\times2-2\\times(-4)+c=0$, donc $c=-20$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 6x-2y-20=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel côté du triangle est perpendiculaire à la hauteur issue de $A$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(-2\\,;\\,-1)$, $B(1\\,;\\,4)$ et $C(4\\,;\\,0)$.\n\n$\\Delta$ est la hauteur issue de $B$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6x+y-10=0",
+					"expectedErrors": [
+						{
+							"answer": "6x+y-\\dfrac{11}{2}=0",
+							"label": "Médiatrice",
+							"message": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+						},
+						{
+							"answer": "-x+6y+4=0",
+							"label": "Le côté",
+							"message": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "-3x-5y+23=0",
+							"label": "Mauvais côté",
+							"message": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+						},
+						{
+							"answer": "-x+6y-23=0",
+							"label": "Parallèle au côté",
+							"message": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "6x+y+10=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "6x+y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur issue de $B$ passe par $B$ et elle est perpendiculaire à $(AC)$ : $\\overrightarrow{AC}\\begin{pmatrix}6\\\\1\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $6x+y+c=0$.",
+					"$B$ est sur $\\Delta$ : $6\\times1+4+c=0$, donc $c=-10$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 6x+y-10=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel côté du triangle est perpendiculaire à la hauteur issue de $B$ ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(3\\,;\\,3)$, $B(-1\\,;\\,5)$ et $C(0\\,;\\,-2)$.\n\n$\\Delta$ est la hauteur issue de $C$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-4x+2y+4=0",
+					"expectedErrors": [
+						{
+							"answer": "-4x+2y-4=0",
+							"label": "Médiatrice",
+							"message": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+						},
+						{
+							"answer": "-2x-4y+18=0",
+							"label": "Le côté",
+							"message": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "3x+5y+10=0",
+							"label": "Mauvais côté",
+							"message": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+						},
+						{
+							"answer": "-2x-4y-8=0",
+							"label": "Parallèle au côté",
+							"message": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+						},
+						{
+							"answer": "-4x+2y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur issue de $C$ passe par $C$ et elle est perpendiculaire à $(AB)$ : $\\overrightarrow{AB}\\begin{pmatrix}-4\\\\2\\end{pmatrix}$ est normal à $\\Delta$.",
+					"$\\Delta$ a donc une équation de la forme $-4x+2y+c=0$.",
+					"$C$ est sur $\\Delta$ : $-4\\times0+2\\times(-2)+c=0$, donc $c=4$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ -4x+2y+4=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quel côté du triangle est perpendiculaire à la hauteur issue de $C$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6x+2y-16=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6x+2y-10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+			}
+		},
+		{
+			"description": "Le côté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2x+6y-10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-3x-4y+23=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+			}
+		},
+		{
+			"description": "Parallèle au côté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2x+6y-28=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6x+2y+16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6x+2y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+5y-20=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+5y-\\dfrac{39}{2}=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+			}
+		},
+		{
+			"description": "Le côté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-5x+2y-2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-5x-y+27=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+			}
+		},
+		{
+			"description": "Parallèle au côté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-5x+2y+21=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+5y+20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+5y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6x-3y+6=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6x-3y+\\dfrac{3}{2}=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+			}
+		},
+		{
+			"description": "Le côté",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3x+6y-3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4x-2y+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+			}
+		},
+		{
+			"description": "Parallèle au côté",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3x+6y-27=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6x-3y-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6x-3y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6x-2y-20=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6x-2y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+			}
+		},
+		{
+			"description": "Le côté",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2x+6y-16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-3x+7y+34=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+			}
+		},
+		{
+			"description": "Parallèle au côté",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2x+6y+20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6x-2y+20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6x-2y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["6x+y-10=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["6x+y-\\dfrac{11}{2}=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+			}
+		},
+		{
+			"description": "Le côté",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-x+6y+4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-3x-5y+23=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+			}
+		},
+		{
+			"description": "Parallèle au côté",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-x+6y-23=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["6x+y+10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["6x+y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-4x+2y+4=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-4x+2y-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiatrice du côté : la hauteur passe par le sommet opposé."
+			}
+		},
+		{
+			"description": "Le côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2x-4y+18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le côté : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3x+5y+10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est perpendiculaire au côté opposé au sommet, pas à un côté qui part de ce sommet."
+			}
+		},
+		{
+			"description": "Parallèle au côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2x-4y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta droite est parallèle au côté opposé : la hauteur lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-4x+2y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		}
+	]
+}

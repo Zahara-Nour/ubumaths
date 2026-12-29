@@ -1,0 +1,559 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée",
+		"point": "1SPE-437"
+	},
+	"title": "Donner les coordonnées des points d'une figure dans un repère choisi : cas 1",
+	"description": "Repère formé par deux côtés d'un carré.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un carré. $I$ est le milieu de $[BC]$.\n\nDans le repère $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$, les coordonnées de $I$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un côté oublié",
+							"message": "Pour aller de l'origine à ce point, il faut aussi parcourir un côté entier."
+						},
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\frac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AI}=\\overrightarrow{AB}+\\overrightarrow{BI}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$.",
+					"Les coefficients de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$ sont les coordonnées : $I\\left(\\textcolor{{{color:primary.0}}}{ 1 }\\,;\\,\\textcolor{{{color:primary.0}}}{ \\dfrac{1}{2} }\\right)$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{AI}$ à l'aide des deux vecteurs du repère. Un dessin aide."
+		},
+		{
+			"statement": "$ABCD$ est un carré. $J$ est le point de $[CD]$ tel que $\\overrightarrow{DJ}=\\dfrac{1}{3}\\overrightarrow{DC}$.\n\nDans le repère $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$, les coordonnées de $J$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{2}{3}",
+							"label": "Mauvais point de départ",
+							"message": "Le tiers se compte à partir de $D$, et le point est sur le côté opposé à $(AB)$."
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais point de départ",
+							"message": "Le tiers se compte à partir de $D$, et le point est sur le côté opposé à $(AB)$."
+						},
+						{
+							"answer": "\\frac{1}{3}",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AJ}=\\overrightarrow{AD}+\\overrightarrow{DJ}=\\overrightarrow{AD}+\\dfrac{1}{3}\\overrightarrow{AB}$.",
+					"Les coefficients de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$ sont les coordonnées : $J\\left(\\textcolor{{{color:primary.0}}}{ \\dfrac{1}{3} }\\,;\\,\\textcolor{{{color:primary.0}}}{ 1 }\\right)$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{AJ}$ à l'aide des deux vecteurs du repère. Un dessin aide."
+		},
+		{
+			"statement": "$ABCD$ est un carré. $K$ est le milieu de $[AD]$.\n\nDans le repère $\\left(B\\,;\\,\\overrightarrow{BC}\\,,\\,\\overrightarrow{BA}\\right)$, les coordonnées de $K$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise origine",
+							"message": "Pars bien de l'origine du repère, puis suis les deux vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Mauvaise origine",
+							"message": "Pars bien de l'origine du repère, puis suis les deux vecteurs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BK}=\\overrightarrow{BA}+\\overrightarrow{AK}=\\overrightarrow{BA}+\\dfrac{1}{2}\\overrightarrow{BC}$.",
+					"Les coefficients de $\\overrightarrow{BC}$ et de $\\overrightarrow{BA}$ sont les coordonnées : $K\\left(\\textcolor{{{color:primary.0}}}{ \\dfrac{1}{2} }\\,;\\,\\textcolor{{{color:primary.0}}}{ 1 }\\right)$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{BK}$ à l'aide des deux vecteurs du repère. Un dessin aide."
+		},
+		{
+			"statement": "$ABCD$ est un carré. $E$ est le symétrique de $A$ par rapport à $B$.\n\nDans le repère $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$, les coordonnées de $E$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Mauvais symétrique",
+							"message": "C'est $B$ qui est au milieu de $A$ et $E$."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais symétrique",
+							"message": "C'est $B$ qui est au milieu de $A$ et $E$."
+						},
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AE}=2\\overrightarrow{AB}$.",
+					"Les coefficients de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$ sont les coordonnées : $E\\left(\\textcolor{{{color:primary.0}}}{ 2 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 0 }\\right)$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{AE}$ à l'aide des deux vecteurs du repère. Un dessin aide."
+		},
+		{
+			"statement": "$ABCD$ est un carré. $L$ est le point de $[BC]$ tel que $\\overrightarrow{BL}=\\dfrac{1}{4}\\overrightarrow{BC}$.\n\nDans le repère $\\left(D\\,;\\,\\overrightarrow{DC}\\,,\\,\\overrightarrow{DA}\\right)$, les coordonnées de $L$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais point de départ",
+							"message": "Le quart se compte à partir de $B$ : quelle fraction reste-t-il à partir de $C$ ?"
+						},
+						{
+							"answer": "\\frac{3}{4}",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\frac{3}{4}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{4}",
+							"label": "Mauvais point de départ",
+							"message": "Le quart se compte à partir de $B$ : quelle fraction reste-t-il à partir de $C$ ?"
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DL}=\\overrightarrow{DC}+\\overrightarrow{CL}=\\overrightarrow{DC}+\\dfrac{3}{4}\\overrightarrow{DA}$.",
+					"Les coefficients de $\\overrightarrow{DC}$ et de $\\overrightarrow{DA}$ sont les coordonnées : $L\\left(\\textcolor{{{color:primary.0}}}{ 1 }\\,;\\,\\textcolor{{{color:primary.0}}}{ \\dfrac{3}{4} }\\right)$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{DL}$ à l'aide des deux vecteurs du repère. Un dessin aide."
+		},
+		{
+			"statement": "$ABCD$ est un carré. $F$ est le point tel que $\\overrightarrow{CF}=\\dfrac{1}{2}\\overrightarrow{BC}$.\n\nDans le repère $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$, les coordonnées de $F$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Point sur le côté",
+							"message": "Ce point est à l'extérieur du carré, au-delà de $C$."
+						},
+						{
+							"answer": "\\frac{3}{2}",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\frac{3}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Point sur le côté",
+							"message": "Ce point est à l'extérieur du carré, au-delà de $C$."
+						},
+						{
+							"answer": "1",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CF}=\\overrightarrow{AB}+\\dfrac{3}{2}\\overrightarrow{AD}$.",
+					"Les coefficients de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$ sont les coordonnées : $F\\left(\\textcolor{{{color:primary.0}}}{ 1 }\\,;\\,\\textcolor{{{color:primary.0}}}{ \\dfrac{3}{2} }\\right)$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{AF}$ à l'aide des deux vecteurs du repère. Un dessin aide."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un côté oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour aller de l'origine à ce point, il faut aussi parcourir un côté entier."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{3}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2}{3}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tiers se compte à partir de $D$, et le point est sur le côté opposé à $\\left( AB \\right)$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Mauvais point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{3}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tiers se compte à partir de $D$, et le point est sur le côté opposé à $\\left( AB \\right)$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise origine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pars bien de l'origine du repère, puis suis les deux vecteurs."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Mauvaise origine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pars bien de l'origine du repère, puis suis les deux vecteurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais symétrique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $B$ qui est au milieu de $A$ et $E$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Mauvais symétrique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $B$ qui est au milieu de $A$ et $E$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais point de départ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quart se compte à partir de $B$ : quelle fraction reste-t-il à partir de $C$ ?"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\frac{3}{4}", "\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Mauvais point de départ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quart se compte à partir de $B$ : quelle fraction reste-t-il à partir de $C$ ?"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point sur le côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est à l'extérieur du carré, au-delà de $C$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\frac{3}{2}", "\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Point sur le côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est à l'extérieur du carré, au-delà de $C$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		}
+	]
+}
