@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2 (paquets) commencée.
-- **Prochaine action** : après validation des paquets de « La parabole », proposer ceux de « Variations, maximum et minimum ».
-- **En attente de David** : valider les paquets de « La parabole » (13 modèles à créer).
+- **Prochaine action** : paquets de « La parabole » validés ; proposer ceux de « Variations, maximum et minimum ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
@@ -78,7 +78,7 @@ N° 9 et 13 vont un peu plus loin que la lettre du programme, mais les séries d
 (v0 = première variation.) Les modèles rangés en 1re spé ne se prennent que si leur correction n'utilise ni −b/2a, ni
 discriminant, ni forme canonique. Écartés pour cela : `d11efc55` (−b/2a), `56b1803f` (−b/2a et forme canonique).
 
-**La parabole : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+**La parabole : validé par David le 2026-12-29**, emploi des quatre modèles de 1re spé compris. 13 modèles à créer.
 
 1. Sens de la parabole
    - M'entraîner : `129067e4`.
