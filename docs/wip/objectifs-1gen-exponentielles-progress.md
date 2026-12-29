@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; liste et paquets validés, les 33 modèles neufs sont écrits et vérifiés. Rien d'écrit en prod.
-- **Prochaine action** : brouillons créés → commiter les ids, migration de rangement, PR, relecture dans `/dev/modeles`.
-- **En attente de David** : créer les 33 brouillons en prod (`create-questions --publier` sur les quatre dossiers
-  `scripts/questions/1gen-objectifs-exponentielles-*`, chemin absolu de ce worktree).
+- **État** : étape 3 ; les 33 modèles neufs sont créés en prod, en brouillon (2026-12-29) ; migration de rangement
+  `20261229190835` écrite, PR de contenu et de rangement.
+- **Prochaine action** : PR mergée → `db:migrate`, vérifier en prod, puis relecture par David dans `/dev/modeles`.
+- **En attente de David** : la relecture des 33 brouillons, une fois rangés (d'abord O7a, O9a, O15a, non joués au doigt).
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
