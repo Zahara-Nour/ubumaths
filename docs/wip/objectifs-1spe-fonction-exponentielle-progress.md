@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Fonction exponentielle » (1re spé)
 date: 2026-12-29
-status: en cours, étapes 3 et 4 (62 modèles à publier, fichier des objectifs prêt)
+status: en cours, étapes 4 et 5 (objectifs à écrire, séries à retirer)
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé)
@@ -10,13 +10,13 @@ status: en cours, étapes 3 et 4 (62 modèles à publier, fichier des objectifs 
 
 _Mis à jour le 2026-12-29._
 
-- **État** : 62 modèles créés, rangés (#4819) et **relus, validés par David le 2026-12-29**. Fichier des objectifs généré
-  (`scripts/objectifs/chapitres/1_SPE-fonction-exponentielle.json`, section « Les exercices ») : 25 objectifs, les 62 modèles
-  neufs tous utilisés, seuls refus à la simulation = modèles encore en brouillon.
-- **Prochaine action** : après la publication, resimuler `creer-objectifs-chapitre.ts` (0 refus attendu), faire trancher le
-  retrait des 6 séries de `seriesRemplacees` (5 Applications, 1 Problèmes), les ôter de `scripts/series/chapitres/`, PR, merge ;
-  David lance l'écriture des objectifs, puis le retrait.
-- **En attente de David** : publier les 62 modèles (`publier-lot.ts --publier`, simulation verte sur les 5 dossiers).
+- **État** : 62 modèles créés, rangés (#4819), relus et **publiés le 2026-12-29**. Fichier des 25 objectifs prêt, simulation
+  sans refus. **Retrait des 6 séries en double accepté par David le 2026-12-29** (5 Applications, « Croissance et décroissance
+  exponentielles · Problèmes ») ; ôtées aussi de `scripts/series/chapitres/1_SPE-fonction-exponentielle.json` (17 restent).
+- **Prochaine action** : vérifier en base après les deux écritures (25 objectifs, 5 groupes, une section, 0 modèle non publié,
+  17 séries), puis étape 6 : `objectifs-lots.md`, archivage de ce journal, message final.
+- **En attente de David** : après le merge, lancer `creer-objectifs-chapitre.ts --publier`, puis
+  `retirer-series-remplacees.ts --publier`.
 - **Rangement** : équations, inéquations et extremums sous « Fonction exponentielle > variations », tangentes sous « dérivée »
   (le point du programme n'est pas sur les nœuds de « Dérivation » ni sur « équations et inéquations »).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
