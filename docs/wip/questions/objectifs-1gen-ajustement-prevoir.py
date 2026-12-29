@@ -34,7 +34,7 @@ def estimer(intro, sens, plage, b, phrase):
 modele('O25a-valeur-de-x-donnee', T25 % 1, 'La valeur de x est donnée.', P, [
     estimer("On étudie la recette $y$ d'un glacier (en centaines d'euros) en fonction de la température $x$ (en °C).", 1, '18..34', '10..30',
             'Pour une température de ${{x0}}$ °C, on estime la recette à $?$ centaines d\'euros.'),
-    estimer("On étudie l'autonomie $y$ d'un téléphone (en heures) en fonction de son âge $x$ (en années).", -1, '3..9', '45..70', 'Pour un téléphone de ${{x0}}$ ans, on estime l\'autonomie à $?$ heures.'),
+    estimer("On étudie l'autonomie $y$ d'un téléphone (en heures) en fonction de son âge $x$ (en années).", -1, '2..6', '30..45', 'Pour un téléphone de ${{x0}}$ ans, on estime l\'autonomie à $?$ heures.'),
     estimer("On étudie la hauteur $y$ d'un plant (en cm) en fonction du nombre $x$ de semaines.", 1, '4..15', '5..20', 'Au bout de ${{x0}}$ semaines, on estime la hauteur du plant à $?$ cm.'),
 ], delay=60)
 
@@ -147,7 +147,7 @@ def ajuster_prevoir(intro, colonne, unite, sens, gy, phrase):
                       (f'{ys[0]}{moins}u/10', 'Premier point du tableau', 'La droite passe par le point moyen, pas par le premier point du tableau.'), fmt='d'),
                   rep(y, (f'{b}{plus}u*(g-1)/10', 'Rang décalé', "Rang décalé : la première année a le rang 1, pas le rang 0."), (f'{b}{plus}u*w/10', 'Année au lieu du rang', "Remplace x par le rang de l'année, pas par l'année elle-même."),
                       (f'{s}u*g/10', 'Terme constant oublié', "Tu as oublié d'ajouter b."), fmt='d')],
-                 [f'Point moyen : $x_G=\\dfrac{{1+2+3+4+5}}{{5}}=3$ et $y_G=\\dfrac{{ {"+".join(ev(v) for v in ys)} }}{{5}}={{{{gy}}}}$.', f'Il est sur la droite : ${{{{gy}}}}={a}\\times3+b$, donc $b={gras(b, "d")}$.',
+                 [f'Point moyen : $x_G=\\dfrac{{1+2+3+4+5}}{{5}}=3$.', f'$y_G=\\dfrac{{ {"+".join(ev(v) for v in ys)} }}{{5}}={{{{gy}}}}$.', f'Il est sur la droite : ${{{{gy}}}}={a}\\times3+b$, donc $b={gras(b, "d")}$.',
                   f"Rang de l'année ${{{{w}}}}$ : ${{{{w}}}}-{{{{d0}}}}+1={{{{g}}}}$. Estimation : ${a}\\times{{{{g}}}}+{ev(b, 'd')}={gras(y, 'd')}$ ({unite})."],
                  "Le point moyen est sur la droite : remplace x et y par ses coordonnées pour trouver b. Ensuite, quel est le rang de l'année demandée ?", ['mod(u,10) != 0'])
 

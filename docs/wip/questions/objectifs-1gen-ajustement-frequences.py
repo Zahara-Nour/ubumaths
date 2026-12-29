@@ -74,8 +74,8 @@ def comparer(intro, li, co, coin, phrases, question, options):
 modele('O9b-groupes-en-colonnes', T9, 'Les deux groupes à comparer sont les colonnes ; les effectifs trompent.', '1GEN-001', [
     comparer("Le tableau donne la façon de venir au lycée des élèves de Seconde et de Première.", ['Vélo', 'Autre moyen'], ['Seconde', 'Première'], 'Transport \\ Classe',
              ['Part des élèves à vélo en Seconde', 'Part des élèves à vélo en Première'], 'En proportion, où vient-on le plus à vélo ?', ['En Seconde', 'En Première']),
-    comparer("On a testé deux traitements sur des plants de tomates. Le tableau donne le nombre de plants guéris.", ['Guéri', 'Non guéri'], ['Traitement A', 'Traitement B'], 'Résultat \\ Traitement',
+    comparer("On a testé deux traitements sur des plants de tomates. Le tableau donne le nombre de plants guéris.", ['Guéri', 'Non guéri'], ['A', 'B'], 'Résultat \\ Traitement',
              ['Part des plants guéris avec le traitement A', 'Part des plants guéris avec le traitement B'], 'Quel traitement guérit la plus grande part des plants ?', ['Le traitement A', 'Le traitement B']),
-    comparer("Deux magasins ont compté leurs clients satisfaits.", ['Satisfait', 'Non satisfait'], ['Magasin 1', 'Magasin 2'], 'Avis \\ Magasin',
+    comparer("Deux magasins ont compté leurs clients satisfaits.", ['Satisfait', 'Non satisfait'], ['1', '2'], 'Avis \\ Magasin',
              ['Part des clients satisfaits dans le magasin 1', 'Part des clients satisfaits dans le magasin 2'], 'Quel magasin a la plus grande part de clients satisfaits ?', ['Le magasin 1', 'Le magasin 2']),
 ], level=2, delay=120)

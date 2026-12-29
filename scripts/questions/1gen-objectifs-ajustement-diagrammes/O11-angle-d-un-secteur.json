@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Des élèves ont répondu à une enquête sur leur façon de venir au lycée.\n\n| Transport | À pied | Vélo | Bus | Voiture |\n| --- | --- | --- | --- | --- |\n| Effectif | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ | ${{x4}}$ |\n\nOn représente ces données par un diagramme circulaire. L'angle du secteur « Vélo » mesure $?^\\circ$.",
+			"statement": "Des élèves ont répondu à une enquête sur leur façon de venir au lycée.\n\n| Transport | Effectif |\n|---|---|\n| À pied | ${{x1}}$ |\n| Vélo | ${{x2}}$ |\n| Bus | ${{x3}}$ |\n| Voiture | ${{x4}}$ |\n\nOn représente ces données par un diagramme circulaire. L'angle du secteur « Vélo » mesure $?^\\circ$.",
 			"variables": [
 				{
 					"name": "t",
@@ -81,7 +81,7 @@
 			"hint": "L'effectif total correspond au disque entier. Combien de degrés mesure un tour complet ?"
 		},
 		{
-			"statement": "On a relevé le sport de chaque adhérent d'un club.\n\n| Sport | Judo | Natation | Tennis | Danse |\n| --- | --- | --- | --- | --- |\n| Effectif | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ | ${{x4}}$ |\n\nOn représente ces données par un diagramme circulaire. L'angle du secteur « Tennis » mesure $?^\\circ$.",
+			"statement": "On a relevé le sport de chaque adhérent d'un club.\n\n| Sport | Effectif |\n|---|---|\n| Judo | ${{x1}}$ |\n| Natation | ${{x2}}$ |\n| Tennis | ${{x3}}$ |\n| Danse | ${{x4}}$ |\n\nOn représente ces données par un diagramme circulaire. L'angle du secteur « Tennis » mesure $?^\\circ$.",
 			"variables": [
 				{
 					"name": "t",
@@ -148,7 +148,7 @@
 			"hint": "L'effectif total correspond au disque entier. Combien de degrés mesure un tour complet ?"
 		},
 		{
-			"statement": "Des lycéens ont dit où ils déjeunent le mardi.\n\n| Lieu | Cantine | Maison | Snack | Autre |\n| --- | --- | --- | --- | --- |\n| Effectif | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ | ${{x4}}$ |\n\nOn représente ces données par un diagramme circulaire. L'angle du secteur « Cantine » mesure $?^\\circ$.",
+			"statement": "Des lycéens ont dit où ils déjeunent le mardi.\n\n| Lieu | Effectif |\n|---|---|\n| Cantine | ${{x1}}$ |\n| Maison | ${{x2}}$ |\n| Snack | ${{x3}}$ |\n| Autre | ${{x4}}$ |\n\nOn représente ces données par un diagramme circulaire. L'angle du secteur « Cantine » mesure $?^\\circ$.",
 			"variables": [
 				{
 					"name": "t",

@@ -10,12 +10,12 @@ from objectifs_ajustement_commun import DONNEES, EFFECTIFS, bon, choix, croise, 
 
 modele = ouvrir(sys.argv[1], EFFECTIFS)
 
-LYCEE = dict(intro="Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.", lignes=['Filles', 'Garçons'],
-             colonnes=['Externe', 'Demi-pensionnaire', 'Interne'], coin='Sexe \\ Régime')
-CLUB = dict(intro="Le tableau donne la répartition des adhérents d'un club selon leur niveau et leur sport.", lignes=['Débutants', 'Confirmés'],
-            colonnes=['Judo', 'Natation', 'Tennis'], coin='Niveau \\ Sport')
+LYCEE = dict(intro="Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir.", lignes=['Filles', 'Garçons'],
+             colonnes=['À pied', 'Vélo', 'Bus'], coin='Sexe \\ Trajet')
+CLUB = dict(intro="Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport.", lignes=['Juniors', 'Adultes'],
+            colonnes=['Judo', 'Danse', 'Golf'], coin='Âge \\ Sport')
 PRETS = dict(intro="Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document.", lignes=['Adultes', 'Jeunes'],
-             colonnes=['Romans', 'BD', 'Revues'], coin='Âge \\ Document')
+             colonnes=['Romans', 'BD', 'CD'], coin='Âge')
 SIX = [(n, '8..60') for n in ('a1', 'a2', 'a3', 'b1', 'b2', 'b3')]
 CASES = [['{{a1}}', '{{a2}}', '{{a3}}'], ['{{b1}}', '{{b2}}', '{{b3}}']]
 
@@ -41,8 +41,8 @@ def une_case(c, ligne, colonne, phrase):
 
 
 modele('O1a-une-case', T1 % 1, "Lire l'effectif d'une case, totaux affichés.", '1GEN-001', [
-    une_case(LYCEE, 'b', 3, 'Le nombre de garçons internes'),
-    une_case(CLUB, 'a', 2, 'Le nombre de débutants qui font de la natation'),
+    une_case(LYCEE, 'b', 3, 'Le nombre de garçons qui viennent en bus'),
+    une_case(CLUB, 'a', 2, 'Le nombre de juniors qui font de la danse'),
     une_case(PRETS, 'b', 1, 'Le nombre de romans empruntés par des jeunes'),
 ], delay=45)
 
@@ -68,8 +68,8 @@ def total_ligne(c, m, phrase):
 
 
 modele('O1b-un-total', T1 % 2, "Total d'une catégorie, tableau donné sans ses totaux.", '1GEN-001', [
-    total_colonne(LYCEE, 1, "Le nombre d'élèves externes", 'les filles', 'les garçons'),
-    total_ligne(CLUB, 'b', 'Le nombre de confirmés'),
+    total_colonne(LYCEE, 1, "Le nombre d'élèves qui viennent à pied", 'les filles', 'les garçons'),
+    total_ligne(CLUB, 'b', "Le nombre d'adultes"),
     total_colonne(PRETS, 2, 'Le nombre de BD empruntées', 'les prêts des adultes', 'ceux des jeunes'),
     total_ligne(LYCEE, 'a', 'Le nombre de filles'),
 ], delay=45)
@@ -100,9 +100,9 @@ def direct(c, noms):
 
 
 modele('O2a-une-case-par-ligne', T2 % 1, 'Une seule valeur manque dans chaque ligne.', '1GEN-001', [
-    direct(LYCEE, ['Filles internes', 'Garçons externes', 'Total des demi-pensionnaires']),
-    direct(CLUB, ['Débutants en tennis', 'Confirmés en judo', 'Total de la natation']),
-    direct(PRETS, ['Revues, adultes', 'Romans, jeunes', 'Total des BD']),
+    direct(LYCEE, ['Filles en bus', 'Garçons à pied', 'Total à vélo']),
+    direct(CLUB, ['Juniors au golf', 'Adultes au judo', 'Total de la danse']),
+    direct(PRETS, ['CD, adultes', 'Romans, jeunes', 'Total des BD']),
 ], level=2, delay=90)
 
 
@@ -124,9 +124,9 @@ def par_colonne(c, noms):
 
 
 modele('O2b-commencer-par-une-colonne', T2 % 2, 'Deux valeurs manquent dans une ligne : il faut commencer par une colonne.', '1GEN-001', [
-    par_colonne(LYCEE, ['Filles externes', 'Filles internes', 'Garçons internes', 'Total des garçons']),
-    par_colonne(CLUB, ['Débutants en judo', 'Débutants en tennis', 'Confirmés en tennis', 'Total des confirmés']),
-    par_colonne(PRETS, ['Romans, adultes', 'Revues, adultes', 'Revues, jeunes', 'Total des jeunes']),
+    par_colonne(LYCEE, ['Filles à pied', 'Filles en bus', 'Garçons en bus', 'Total des garçons']),
+    par_colonne(CLUB, ['Juniors au judo', 'Juniors au golf', 'Adultes au golf', 'Total des adultes']),
+    par_colonne(PRETS, ['Romans, adultes', 'CD, adultes', 'CD, jeunes', 'Total des jeunes']),
 ], level=2, delay=120)
 
 # --- Objectif 3 : compléter à l'aide d'un pourcentage ------------------------------------------------------------------

@@ -83,7 +83,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$ et $y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+t}}+{{eval:gy+(q+r+s-t)}} }{5}={{gy}}$.",
+					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+t}}+{{eval:gy+(q+r+s-t)}} }{5}={{gy}}$.",
 					"Le point moyen est sur la droite : ${{gy}}={{eval:h/2;d}}\\times{{gx}}+b$.",
 					"Donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-(h/2)*gx;d}} }$."
 				]
@@ -160,7 +161,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$ et $y_G=\\dfrac{ {{eval:gy+q}}+{{eval:gy+r}}+{{eval:gy+s}}+{{eval:gy-t}}+{{eval:gy-(q+r+s-t)}} }{5}={{gy}}$.",
+					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$",
+					"$y_G=\\dfrac{ {{eval:gy+q}}+{{eval:gy+r}}+{{eval:gy+s}}+{{eval:gy-t}}+{{eval:gy-(q+r+s-t)}} }{5}={{gy}}$.",
 					"Le point moyen est sur la droite : ${{gy}}={{eval:-h/2;d}}\\times{{gx}}+b$.",
 					"Donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-(-h/2)*gx;d}} }$."
 				]
@@ -237,7 +239,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$ et $y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+t}}+{{eval:gy+(q+r+s-t)}} }{5}={{gy}}$.",
+					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+t}}+{{eval:gy+(q+r+s-t)}} }{5}={{gy}}$.",
 					"Le point moyen est sur la droite : ${{gy}}={{eval:h/2;d}}\\times{{gx}}+b$.",
 					"Donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-(h/2)*gx;d}} }$."
 				]

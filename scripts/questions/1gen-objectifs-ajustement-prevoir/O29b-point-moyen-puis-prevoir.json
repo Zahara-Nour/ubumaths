@@ -110,7 +110,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$ et $y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+r}}+{{eval:gy+(q+s)}} }{5}={{gy}}$.",
+					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$.",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+r}}+{{eval:gy+(q+s)}} }{5}={{gy}}$.",
 					"Il est sur la droite : ${{gy}}={{eval:u/10;d}}\\times3+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10;d}} }$.",
 					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$. Estimation : ${{eval:u/10;d}}\\times{{g}}+{{eval:gy-3*u/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10+u*g/10;d}} }$ (centaines)."
 				]
@@ -214,7 +215,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$ et $y_G=\\dfrac{ {{eval:gy+q}}+{{eval:gy+r}}+{{eval:gy+s}}+{{eval:gy-r}}+{{eval:gy-(q+s)}} }{5}={{gy}}$.",
+					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$.",
+					"$y_G=\\dfrac{ {{eval:gy+q}}+{{eval:gy+r}}+{{eval:gy+s}}+{{eval:gy-r}}+{{eval:gy-(q+s)}} }{5}={{gy}}$.",
 					"Il est sur la droite : ${{gy}}={{eval:-u/10;d}}\\times3+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy+3*u/10;d}} }$.",
 					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$. Estimation : ${{eval:-u/10;d}}\\times{{g}}+{{eval:gy+3*u/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:gy+3*u/10-u*g/10;d}} }$ (milliers de m³)."
 				]
@@ -318,7 +320,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$ et $y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+r}}+{{eval:gy+(q+s)}} }{5}={{gy}}$.",
+					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$.",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+r}}+{{eval:gy+(q+s)}} }{5}={{gy}}$.",
 					"Il est sur la droite : ${{gy}}={{eval:u/10;d}}\\times3+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10;d}} }$.",
 					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$. Estimation : ${{eval:u/10;d}}\\times{{g}}+{{eval:gy-3*u/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10+u*g/10;d}} }$ (milliers)."
 				]

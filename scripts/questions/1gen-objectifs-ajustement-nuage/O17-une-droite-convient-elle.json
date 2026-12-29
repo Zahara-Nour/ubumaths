@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut savoir si on peut ajuster ce nuage par une droite.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*1+n1}} ; {{eval:b+a*2+n2}} ; {{eval:b+a*3+n3}} ; {{eval:b+a*4+n4}} ; {{eval:b+a*5+n5}} ; {{eval:b+a*6+n6}} ; {{eval:b+a*7+n7}} ; {{eval:b+a*8+n8}}\nnom x: x\nnom y: y\n```\n\nRéponse :\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
+			"statement": "```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*1+n1}} ; {{eval:b+a*2+n2}} ; {{eval:b+a*3+n3}} ; {{eval:b+a*4+n4}} ; {{eval:b+a*5+n5}} ; {{eval:b+a*6+n6}} ; {{eval:b+a*7+n7}} ; {{eval:b+a*8+n8}}\nnom x: x\nnom y: y\n```\n\nPeut-on ajuster ce nuage par une droite ?\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -84,7 +84,7 @@
 			"hint": "Imagine une règle posée sur le nuage : tous les points peuvent-ils rester près du bord ?"
 		},
 		{
-			"statement": "On veut savoir si on peut ajuster ce nuage par une droite.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-a*1+n1}} ; {{eval:b-a*2+n2}} ; {{eval:b-a*3+n3}} ; {{eval:b-a*4+n4}} ; {{eval:b-a*5+n5}} ; {{eval:b-a*6+n6}} ; {{eval:b-a*7+n7}} ; {{eval:b-a*8+n8}}\nnom x: x\nnom y: y\n```\n\nRéponse :\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
+			"statement": "```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-a*1+n1}} ; {{eval:b-a*2+n2}} ; {{eval:b-a*3+n3}} ; {{eval:b-a*4+n4}} ; {{eval:b-a*5+n5}} ; {{eval:b-a*6+n6}} ; {{eval:b-a*7+n7}} ; {{eval:b-a*8+n8}}\nnom x: x\nnom y: y\n```\n\nPeut-on ajuster ce nuage par une droite ?\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -154,7 +154,7 @@
 			"hint": "Imagine une règle posée sur le nuage : tous les points peuvent-ils rester près du bord ?"
 		},
 		{
-			"statement": "On veut savoir si on peut ajuster ce nuage par une droite.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*(1-m)^2}} ; {{eval:b+a*(2-m)^2}} ; {{eval:b+a*(3-m)^2}} ; {{eval:b+a*(4-m)^2}} ; {{eval:b+a*(5-m)^2}} ; {{eval:b+a*(6-m)^2}} ; {{eval:b+a*(7-m)^2}} ; {{eval:b+a*(8-m)^2}}\nnom x: x\nnom y: y\n```\n\nRéponse :\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
+			"statement": "```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+a*(1-m)^2}} ; {{eval:b+a*(2-m)^2}} ; {{eval:b+a*(3-m)^2}} ; {{eval:b+a*(4-m)^2}} ; {{eval:b+a*(5-m)^2}} ; {{eval:b+a*(6-m)^2}} ; {{eval:b+a*(7-m)^2}} ; {{eval:b+a*(8-m)^2}}\nnom x: x\nnom y: y\n```\n\nPeut-on ajuster ce nuage par une droite ?\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -196,7 +196,7 @@
 			"hint": "Imagine une règle posée sur le nuage : tous les points peuvent-ils rester près du bord ?"
 		},
 		{
-			"statement": "On veut savoir si on peut ajuster ce nuage par une droite.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-a*(1-m)^2}} ; {{eval:b-a*(2-m)^2}} ; {{eval:b-a*(3-m)^2}} ; {{eval:b-a*(4-m)^2}} ; {{eval:b-a*(5-m)^2}} ; {{eval:b-a*(6-m)^2}} ; {{eval:b-a*(7-m)^2}} ; {{eval:b-a*(8-m)^2}}\nnom x: x\nnom y: y\n```\n\nRéponse :\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
+			"statement": "```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-a*(1-m)^2}} ; {{eval:b-a*(2-m)^2}} ; {{eval:b-a*(3-m)^2}} ; {{eval:b-a*(4-m)^2}} ; {{eval:b-a*(5-m)^2}} ; {{eval:b-a*(6-m)^2}} ; {{eval:b-a*(7-m)^2}} ; {{eval:b-a*(8-m)^2}}\nnom x: x\nnom y: y\n```\n\nPeut-on ajuster ce nuage par une droite ?\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -238,7 +238,7 @@
 			"hint": "Imagine une règle posée sur le nuage : tous les points peuvent-ils rester près du bord ?"
 		},
 		{
-			"statement": "On veut savoir si on peut ajuster ce nuage par une droite.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+9+n1}} ; {{eval:b-9+n2}} ; {{eval:b+6+n3}} ; {{eval:b-4+n4}} ; {{eval:b-7+n5}} ; {{eval:b+8+n6}} ; {{eval:b-8+n7}} ; {{eval:b+6+n8}}\nnom x: x\nnom y: y\n```\n\nRéponse :\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
+			"statement": "```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+9+n1}} ; {{eval:b-9+n2}} ; {{eval:b+6+n3}} ; {{eval:b-4+n4}} ; {{eval:b-7+n5}} ; {{eval:b+8+n6}} ; {{eval:b-8+n7}} ; {{eval:b+6+n8}}\nnom x: x\nnom y: y\n```\n\nPeut-on ajuster ce nuage par une droite ?\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -304,7 +304,7 @@
 			"hint": "Imagine une règle posée sur le nuage : tous les points peuvent-ils rester près du bord ?"
 		},
 		{
-			"statement": "On veut savoir si on peut ajuster ce nuage par une droite.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-7+n1}} ; {{eval:b+8+n2}} ; {{eval:b-9+n3}} ; {{eval:b+9+n4}} ; {{eval:b+5+n5}} ; {{eval:b-8+n6}} ; {{eval:b+9+n7}} ; {{eval:b-6+n8}}\nnom x: x\nnom y: y\n```\n\nRéponse :\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
+			"statement": "```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-7+n1}} ; {{eval:b+8+n2}} ; {{eval:b-9+n3}} ; {{eval:b+9+n4}} ; {{eval:b+5+n5}} ; {{eval:b-8+n6}} ; {{eval:b+9+n7}} ; {{eval:b-6+n8}}\nnom x: x\nnom y: y\n```\n\nPeut-on ajuster ce nuage par une droite ?\n\n```choix\nmelanger: non\n- oui, les points sont proches d'une droite\n- non, les points dessinent une courbe\n- non, les points sont trop dispersés\n```",
 			"variables": [
 				{
 					"name": "b",

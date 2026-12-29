@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Interne ; Garçons/Externe ; Total/Demi-pensionnaire\n```\n\nComplète.\n\nFilles internes : $?$\n\nGarçons externes : $?$\n\nTotal des demi-pensionnaires : $?$",
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\nmasquer: Filles/Bus ; Garçons/À pied ; Total/Vélo\n```\n\nComplète.\n\nFilles en bus : $?$\n\nGarçons à pied : $?$\n\nTotal à vélo : $?$",
 			"variables": [
 				{
 					"name": "a1",
@@ -102,16 +102,16 @@
 			"correction": {
 				"steps": [
 					"Dans chaque ligne et dans chaque colonne, le total est la somme des cases.",
-					"Filles internes : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
-					"Garçons externes : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
-					"Total des demi-pensionnaires : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
-					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Régime\n```"
+					"Filles en bus : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"Garçons à pied : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
+					"Total à vélo : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\n```"
 				]
 			},
 			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
 		},
 		{
-			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur niveau et leur sport. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Débutants ; Confirmés\ncolonnes: Judo ; Natation ; Tennis\nDébutants = {{a1}} ; {{a2}} ; {{a3}}\nConfirmés = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Niveau \\ Sport\nmasquer: Débutants/Tennis ; Confirmés/Judo ; Total/Natation\n```\n\nComplète.\n\nDébutants en tennis : $?$\n\nConfirmés en judo : $?$\n\nTotal de la natation : $?$",
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\nmasquer: Juniors/Golf ; Adultes/Judo ; Total/Danse\n```\n\nComplète.\n\nJuniors au golf : $?$\n\nAdultes au judo : $?$\n\nTotal de la danse : $?$",
 			"variables": [
 				{
 					"name": "a1",
@@ -199,16 +199,16 @@
 			"correction": {
 				"steps": [
 					"Dans chaque ligne et dans chaque colonne, le total est la somme des cases.",
-					"Débutants en tennis : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
-					"Confirmés en judo : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
-					"Total de la natation : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
-					"```tableau-croise\nlignes: Débutants ; Confirmés\ncolonnes: Judo ; Natation ; Tennis\nDébutants = {{a1}} ; {{a2}} ; {{a3}}\nConfirmés = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Niveau \\ Sport\n```"
+					"Juniors au golf : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"Adultes au judo : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
+					"Total de la danse : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
+					"```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\n```"
 				]
 			},
 			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
 		},
 		{
-			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; Revues\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Document\nmasquer: Adultes/Revues ; Jeunes/Romans ; Total/BD\n```\n\nComplète.\n\nRevues, adultes : $?$\n\nRomans, jeunes : $?$\n\nTotal des BD : $?$",
+			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document. Trois valeurs sont cachées.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\nmasquer: Adultes/CD ; Jeunes/Romans ; Total/BD\n```\n\nComplète.\n\nCD, adultes : $?$\n\nRomans, jeunes : $?$\n\nTotal des BD : $?$",
 			"variables": [
 				{
 					"name": "a1",
@@ -296,10 +296,10 @@
 			"correction": {
 				"steps": [
 					"Dans chaque ligne et dans chaque colonne, le total est la somme des cases.",
-					"Revues, adultes : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"CD, adultes : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
 					"Romans, jeunes : ${{eval:b1+b2+b3}}-{{b2}}-{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$.",
 					"Total des BD : ${{a2}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a2+b2}} }$.",
-					"```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; Revues\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Document\n```"
+					"```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\n```"
 				]
 			},
 			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."

@@ -97,7 +97,7 @@
 			"hint": "Les deux groupes n'ont pas le même effectif : calcule la part dans chaque groupe avant de comparer."
 		},
 		{
-			"statement": "On a testé deux traitements sur des plants de tomates. Le tableau donne le nombre de plants guéris.\n\n```tableau-croise\nlignes: Guéri ; Non guéri\ncolonnes: Traitement A ; Traitement B\nGuéri = {{a1}} ; {{a2}}\nNon guéri = {{b1}} ; {{b2}}\ncoin: Résultat \\ Traitement\n```\n\nDonne les pourcentages arrondis à $0{,}1\\,\\%$ près.\n\nPart des plants guéris avec le traitement A : $?\\,\\%$\n\nPart des plants guéris avec le traitement B : $?\\,\\%$\n\nQuel traitement guérit la plus grande part des plants ?\n\n```choix\nmelanger: non\n- Le traitement A\n- Le traitement B\n```",
+			"statement": "On a testé deux traitements sur des plants de tomates. Le tableau donne le nombre de plants guéris.\n\n```tableau-croise\nlignes: Guéri ; Non guéri\ncolonnes: A ; B\nGuéri = {{a1}} ; {{a2}}\nNon guéri = {{b1}} ; {{b2}}\ncoin: Résultat \\ Traitement\n```\n\nDonne les pourcentages arrondis à $0{,}1\\,\\%$ près.\n\nPart des plants guéris avec le traitement A : $?\\,\\%$\n\nPart des plants guéris avec le traitement B : $?\\,\\%$\n\nQuel traitement guérit la plus grande part des plants ?\n\n```choix\nmelanger: non\n- Le traitement A\n- Le traitement B\n```",
 			"variables": [
 				{
 					"name": "a1",
@@ -180,7 +180,7 @@
 			"hint": "Les deux groupes n'ont pas le même effectif : calcule la part dans chaque groupe avant de comparer."
 		},
 		{
-			"statement": "Deux magasins ont compté leurs clients satisfaits.\n\n```tableau-croise\nlignes: Satisfait ; Non satisfait\ncolonnes: Magasin 1 ; Magasin 2\nSatisfait = {{a1}} ; {{a2}}\nNon satisfait = {{b1}} ; {{b2}}\ncoin: Avis \\ Magasin\n```\n\nDonne les pourcentages arrondis à $0{,}1\\,\\%$ près.\n\nPart des clients satisfaits dans le magasin 1 : $?\\,\\%$\n\nPart des clients satisfaits dans le magasin 2 : $?\\,\\%$\n\nQuel magasin a la plus grande part de clients satisfaits ?\n\n```choix\nmelanger: non\n- Le magasin 1\n- Le magasin 2\n```",
+			"statement": "Deux magasins ont compté leurs clients satisfaits.\n\n```tableau-croise\nlignes: Satisfait ; Non satisfait\ncolonnes: 1 ; 2\nSatisfait = {{a1}} ; {{a2}}\nNon satisfait = {{b1}} ; {{b2}}\ncoin: Avis \\ Magasin\n```\n\nDonne les pourcentages arrondis à $0{,}1\\,\\%$ près.\n\nPart des clients satisfaits dans le magasin 1 : $?\\,\\%$\n\nPart des clients satisfaits dans le magasin 2 : $?\\,\\%$\n\nQuel magasin a la plus grande part de clients satisfaits ?\n\n```choix\nmelanger: non\n- Le magasin 1\n- Le magasin 2\n```",
 			"variables": [
 				{
 					"name": "a1",

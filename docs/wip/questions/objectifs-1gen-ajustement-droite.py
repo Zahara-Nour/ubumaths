@@ -30,7 +30,7 @@ def au_juge(place, sens):
     fig = '\n'.join(['```courbe', 'x: 0 ; 9', 'y: 0 ; 26', 'grille: 1 ; 2', 'points: ' + ', '.join(f'{n}({i} ; {y})' for i, (n, y) in enumerate(zip('ABCDEFGH', ys), 1)), *lignes,
                      'taille: grande', 'description: Nuage de huit points et quatre droites : d₁ (bleue), d₂ (rouge), d₃ (verte), d₄ (orange).', '```'])
     vs = [('a', '1..2'), ('b', '4..6' if sens > 0 else '19..21'), *((f'n{i}', '-1..1') for i in (3, 4, 5, 6))]
-    return poser(f'Quatre droites sont tracées sur ce nuage de points.\n\n{fig}\n\nLa droite qui ajuste le mieux ce nuage est :\n\n{choix([f"$d_{i}$" for i in range(1, 5)], melanger=False)}', vs,
+    return poser(f'Quatre droites sont tracées sur ce nuage de points.\n\n{fig}\n\nLa droite qui ajuste le mieux ce nuage est :\n\n{choix([f"$d_{i}$ ({c[1]})" for i, c in enumerate(COULEURS, 1)], melanger=False)}', vs,
                  [bon(place, {i: m for i, (_, m) in enumerate(ordre) if m}, 'Mauvaise droite')],
                  ["Une bonne droite d'ajustement suit la direction du nuage et passe près du plus grand nombre de points, avec des points de chaque côté.",
                   f'La droite $d_{place + 1}$ passe tout près de sept points sur huit ; un seul point est loin d\'elle.'],
@@ -102,14 +102,13 @@ def mayer(intro, tete, ordre, sens):
     xs = ['m-p', 'm', 'm+p', 'm+d-r', 'm+d', 'm+d+r']
     ys = ['g-q', 'g+q-1', 'g+1', 'k+s', 'k-s+2', 'k-2']
     a = 'a' if sens > 0 else '-a'
-    ligne = lambda nom, v: f'| {nom} | ' + ' | '.join(f'${ev(v[j])}$' for j in ordre) + ' |'
-    tab = f'{ligne(tete[0], xs)}\n' + '|---' * 7 + f'|\n{ligne(tete[1], ys)}'
+    tab = '\n'.join([f'| {tete[0]} | {tete[1]} |', '|---|---|', *(f'| ${ev(xs[j])}$ | ${ev(ys[j])}$ |' for j in ordre)])
     premiers, derniers = ordre[:3], ordre[3:]
     som = lambda v, js: '+'.join(f'({v[j]})' for j in js)
     faux = []
     if ordre != [0, 1, 2, 3, 4, 5]:
         den = f'({som(xs, derniers)}-({som(xs, premiers)}))'
-        faux = [(f'round(100*({som(ys, derniers)}-({som(ys, premiers)}))/{den})/100', 'Colonnes non triées', "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites.")]
+        faux = [(f'round(100*({som(ys, derniers)}-({som(ys, premiers)}))/{den})/100', 'Lignes non triées', "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites.")]
     return poser(f"{intro}\n\n{tab}\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.", vs,
                  [rep(a, (f'k-g', 'Écart non divisé', "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."), (f'-({a})', 'Signe', "Vérifie le signe : calcule les deux écarts dans le même ordre."), *faux, fmt='d'),
                   rep('b', ('g', 'Ordonnée du premier point moyen', "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."),
@@ -166,7 +165,7 @@ def par_g(intro, sens, tableau):
         ligne = lambda nom, v: f'| {nom} | ' + ' | '.join(f'${ev(x)}$' for x in v) + ' |'
         donnee = f'{ligne("$x$", xs)}\n' + '|---' * 6 + f'|\n{ligne("$y$", ys)}'
         somme = lambda v: '+'.join(ev(x) for x in v)
-        etapes = [f'$x_G=\\dfrac{{ {somme(xs)} }}{{5}}={{{{gx}}}}$ et $y_G=\\dfrac{{ {somme(ys)} }}{{5}}={{{{gy}}}}$.']
+        etapes = [f'$x_G=\\dfrac{{ {somme(xs)} }}{{5}}={{{{gx}}}}$', f'$y_G=\\dfrac{{ {somme(ys)} }}{{5}}={{{{gy}}}}$.']
         erreurs[2] = (f'{ys[0]}-({a})*({xs[0]})', 'Premier point du tableau', 'La droite passe par le point moyen, pas par le premier point du tableau.')
     else:
         donnee = 'Le point moyen du nuage est $G({{gx}}\\,;{{gy}})$.'

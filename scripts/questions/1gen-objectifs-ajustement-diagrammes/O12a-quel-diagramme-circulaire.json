@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On a relevé le sport de chaque adhérent d'un club.\n\n| Sport | Football | Natation | Tennis |\n| --- | --- | --- | --- |\n| Effectif | ${{eval:m*u}}$ | ${{eval:m*v}}$ | ${{eval:m*w}}$ |\n\nQuel diagramme représente ces données ?\n\n```choix\n- ```circulaire\n  étiquettes: aucune\n  Football = {{u}}\n  Natation = {{v}}\n  Tennis = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{v}}\n  Natation = {{u}}\n  Tennis = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{u}}\n  Natation = {{w}}\n  Tennis = {{v}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{w}}\n  Natation = {{v}}\n  Tennis = {{u}}\n  ```\n```",
+			"statement": "On a relevé le sport de chaque adhérent d'un club.\n\n| Sport | Effectif |\n|---|---|\n| Football | ${{eval:m*u}}$ |\n| Natation | ${{eval:m*v}}$ |\n| Tennis | ${{eval:m*w}}$ |\n\nQuel diagramme représente ces données ?\n\n```choix\n- ```circulaire\n  étiquettes: aucune\n  Football = {{u}}\n  Natation = {{v}}\n  Tennis = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{v}}\n  Natation = {{u}}\n  Tennis = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{u}}\n  Natation = {{w}}\n  Tennis = {{v}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{w}}\n  Natation = {{v}}\n  Tennis = {{u}}\n  ```\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -59,7 +59,9 @@
 			"correction": {
 				"steps": [
 					"L'effectif total est ${{eval:12*m}}$. La part de chaque catégorie est son effectif divisé par ce total.",
-					"Football : $\\dfrac{ {{eval:m*u}} }{ {{eval:12*m}} }\\approx{{eval:round(100*u/12)}}\\,\\%$ ; Natation : $\\dfrac{ {{eval:m*v}} }{ {{eval:12*m}} }\\approx{{eval:round(100*v/12)}}\\,\\%$ ; Tennis : $\\dfrac{ {{eval:m*w}} }{ {{eval:12*m}} }\\approx{{eval:round(100*w/12)}}\\,\\%$.",
+					"Football : $\\dfrac{ {{eval:m*u}} }{ {{eval:12*m}} }\\approx{{eval:round(100*u/12)}}\\,\\%$.",
+					"Natation : $\\dfrac{ {{eval:m*v}} }{ {{eval:12*m}} }\\approx{{eval:round(100*v/12)}}\\,\\%$.",
+					"Tennis : $\\dfrac{ {{eval:m*w}} }{ {{eval:12*m}} }\\approx{{eval:round(100*w/12)}}\\,\\%$.",
 					"Le bon diagramme est :",
 					"```circulaire\nétiquettes: pourcentages\nFootball = {{u}}\nNatation = {{v}}\nTennis = {{w}}\n```"
 				]
@@ -67,7 +69,7 @@
 			"hint": "Range les effectifs du plus petit au plus grand, puis fais de même avec les secteurs. Y en a-t-il un qui dépasse la moitié du disque ?"
 		},
 		{
-			"statement": "Une médiathèque a compté ses prêts de la semaine.\n\n| Document | Romans | BD | Revues |\n| --- | --- | --- | --- |\n| Effectif | ${{eval:m*u}}$ | ${{eval:m*v}}$ | ${{eval:m*w}}$ |\n\nQuel diagramme représente ces données ?\n\n```choix\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{u}}\n  BD = {{v}}\n  Revues = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{v}}\n  BD = {{u}}\n  Revues = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{u}}\n  BD = {{w}}\n  Revues = {{v}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{w}}\n  BD = {{v}}\n  Revues = {{u}}\n  ```\n```",
+			"statement": "Une médiathèque a compté ses prêts de la semaine.\n\n| Document | Effectif |\n|---|---|\n| Romans | ${{eval:m*u}}$ |\n| BD | ${{eval:m*v}}$ |\n| Revues | ${{eval:m*w}}$ |\n\nQuel diagramme représente ces données ?\n\n```choix\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{u}}\n  BD = {{v}}\n  Revues = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{v}}\n  BD = {{u}}\n  Revues = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{u}}\n  BD = {{w}}\n  Revues = {{v}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Romans = {{w}}\n  BD = {{v}}\n  Revues = {{u}}\n  ```\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -112,7 +114,9 @@
 			"correction": {
 				"steps": [
 					"L'effectif total est ${{eval:12*m}}$. La part de chaque catégorie est son effectif divisé par ce total.",
-					"Romans : $\\dfrac{ {{eval:m*u}} }{ {{eval:12*m}} }\\approx{{eval:round(100*u/12)}}\\,\\%$ ; BD : $\\dfrac{ {{eval:m*v}} }{ {{eval:12*m}} }\\approx{{eval:round(100*v/12)}}\\,\\%$ ; Revues : $\\dfrac{ {{eval:m*w}} }{ {{eval:12*m}} }\\approx{{eval:round(100*w/12)}}\\,\\%$.",
+					"Romans : $\\dfrac{ {{eval:m*u}} }{ {{eval:12*m}} }\\approx{{eval:round(100*u/12)}}\\,\\%$.",
+					"BD : $\\dfrac{ {{eval:m*v}} }{ {{eval:12*m}} }\\approx{{eval:round(100*v/12)}}\\,\\%$.",
+					"Revues : $\\dfrac{ {{eval:m*w}} }{ {{eval:12*m}} }\\approx{{eval:round(100*w/12)}}\\,\\%$.",
 					"Le bon diagramme est :",
 					"```circulaire\nétiquettes: pourcentages\nRomans = {{u}}\nBD = {{v}}\nRevues = {{w}}\n```"
 				]
@@ -120,7 +124,7 @@
 			"hint": "Range les effectifs du plus petit au plus grand, puis fais de même avec les secteurs. Y en a-t-il un qui dépasse la moitié du disque ?"
 		},
 		{
-			"statement": "Des élèves ont dit comment ils viennent au lycée.\n\n| Transport | Vélo | Bus | Marche |\n| --- | --- | --- | --- |\n| Effectif | ${{eval:m*u}}$ | ${{eval:m*v}}$ | ${{eval:m*w}}$ |\n\nQuel diagramme représente ces données ?\n\n```choix\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{u}}\n  Bus = {{v}}\n  Marche = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{v}}\n  Bus = {{u}}\n  Marche = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{u}}\n  Bus = {{w}}\n  Marche = {{v}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{w}}\n  Bus = {{v}}\n  Marche = {{u}}\n  ```\n```",
+			"statement": "Des élèves ont dit comment ils viennent au lycée.\n\n| Transport | Effectif |\n|---|---|\n| Vélo | ${{eval:m*u}}$ |\n| Bus | ${{eval:m*v}}$ |\n| Marche | ${{eval:m*w}}$ |\n\nQuel diagramme représente ces données ?\n\n```choix\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{u}}\n  Bus = {{v}}\n  Marche = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{v}}\n  Bus = {{u}}\n  Marche = {{w}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{u}}\n  Bus = {{w}}\n  Marche = {{v}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Vélo = {{w}}\n  Bus = {{v}}\n  Marche = {{u}}\n  ```\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -165,7 +169,9 @@
 			"correction": {
 				"steps": [
 					"L'effectif total est ${{eval:12*m}}$. La part de chaque catégorie est son effectif divisé par ce total.",
-					"Vélo : $\\dfrac{ {{eval:m*u}} }{ {{eval:12*m}} }\\approx{{eval:round(100*u/12)}}\\,\\%$ ; Bus : $\\dfrac{ {{eval:m*v}} }{ {{eval:12*m}} }\\approx{{eval:round(100*v/12)}}\\,\\%$ ; Marche : $\\dfrac{ {{eval:m*w}} }{ {{eval:12*m}} }\\approx{{eval:round(100*w/12)}}\\,\\%$.",
+					"Vélo : $\\dfrac{ {{eval:m*u}} }{ {{eval:12*m}} }\\approx{{eval:round(100*u/12)}}\\,\\%$.",
+					"Bus : $\\dfrac{ {{eval:m*v}} }{ {{eval:12*m}} }\\approx{{eval:round(100*v/12)}}\\,\\%$.",
+					"Marche : $\\dfrac{ {{eval:m*w}} }{ {{eval:12*m}} }\\approx{{eval:round(100*w/12)}}\\,\\%$.",
 					"Le bon diagramme est :",
 					"```circulaire\nétiquettes: pourcentages\nVélo = {{u}}\nBus = {{v}}\nMarche = {{w}}\n```"
 				]

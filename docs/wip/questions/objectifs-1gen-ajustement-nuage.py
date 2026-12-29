@@ -124,7 +124,7 @@ OUI = ['oui, les points sont proches d\'une droite', 'non, les points dessinent 
 
 def convient(ys, variables, juste, dit):
     messages = {0: "Essaie de placer une droite : beaucoup de points en restent loin.", 1: 'Les points ne suivent pas une ligne courbe.', 2: 'Les points ne sont pas dispersés : ils suivent une ligne.'}
-    return poser(f'On veut savoir si on peut ajuster ce nuage par une droite.\n\n{bloc_nuage(ys, ("x", "y"))}\n\nRéponse :\n\n{choix(OUI, melanger=False)}', variables,
+    return poser(f'{bloc_nuage(ys, ("x", "y"))}\n\nPeut-on ajuster ce nuage par une droite ?\n\n{choix(OUI, melanger=False)}', variables,
                  [bon(juste, {i: m for i, m in messages.items() if i != juste}, 'Mauvaise conclusion')], [dit, f'Réponse : **{OUI[juste]}**.'],
                  'Imagine une règle posée sur le nuage : tous les points peuvent-ils rester près du bord ?')
 

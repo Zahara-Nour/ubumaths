@@ -77,11 +77,11 @@
 				},
 				{
 					"name": "b",
-					"expression": "45..70"
+					"expression": "30..45"
 				},
 				{
 					"name": "x0",
-					"expression": "3..9"
+					"expression": "2..6"
 				}
 			],
 			"conditions": [
@@ -295,10 +295,10 @@
 			"variationIndex": 1,
 			"variables": {
 				"u": "35",
-				"b": "63",
-				"x0": "3"
+				"b": "31",
+				"x0": "6"
 			},
-			"answers": ["52.5"],
+			"answers": ["10"],
 			"expected": {
 				"status": "correct"
 			}
@@ -308,10 +308,10 @@
 			"variationIndex": 1,
 			"variables": {
 				"u": "35",
-				"b": "63",
-				"x0": "3"
+				"b": "31",
+				"x0": "6"
 			},
-			"answers": ["185.5"],
+			"answers": ["182.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
@@ -322,10 +322,10 @@
 			"variationIndex": 1,
 			"variables": {
 				"u": "35",
-				"b": "63",
-				"x0": "3"
+				"b": "31",
+				"x0": "6"
 			},
-			"answers": ["-10.5"],
+			"answers": ["-21"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as oublié d'ajouter b."
@@ -336,10 +336,10 @@
 			"variationIndex": 1,
 			"variables": {
 				"u": "35",
-				"b": "63",
-				"x0": "3"
+				"b": "31",
+				"x0": "6"
 			},
-			"answers": ["62.5"],
+			"answers": ["33.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
@@ -349,11 +349,11 @@
 			"description": "juste",
 			"variationIndex": 1,
 			"variables": {
-				"u": "44",
-				"b": "51",
-				"x0": "3"
+				"u": "25",
+				"b": "31",
+				"x0": "2"
 			},
-			"answers": ["37.8"],
+			"answers": ["26"],
 			"expected": {
 				"status": "correct"
 			}
@@ -362,11 +362,11 @@
 			"description": "Coefficients échangés",
 			"variationIndex": 1,
 			"variables": {
-				"u": "44",
-				"b": "51",
-				"x0": "3"
+				"u": "25",
+				"b": "31",
+				"x0": "2"
 			},
-			"answers": ["148.6"],
+			"answers": ["59.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
@@ -376,11 +376,11 @@
 			"description": "Terme constant oublié",
 			"variationIndex": 1,
 			"variables": {
-				"u": "44",
-				"b": "51",
-				"x0": "3"
+				"u": "25",
+				"b": "31",
+				"x0": "2"
 			},
-			"answers": ["-13.2"],
+			"answers": ["-5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as oublié d'ajouter b."
@@ -390,11 +390,11 @@
 			"description": "Addition au lieu du produit",
 			"variationIndex": 1,
 			"variables": {
-				"u": "44",
-				"b": "51",
-				"x0": "3"
+				"u": "25",
+				"b": "31",
+				"x0": "2"
 			},
-			"answers": ["49.6"],
+			"answers": ["30.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
@@ -404,11 +404,11 @@
 			"description": "juste",
 			"variationIndex": 2,
 			"variables": {
-				"u": "17",
+				"u": "39",
 				"b": "18",
-				"x0": "10"
+				"x0": "5"
 			},
-			"answers": ["35"],
+			"answers": ["37.5"],
 			"expected": {
 				"status": "correct"
 			}
@@ -417,11 +417,11 @@
 			"description": "Coefficients échangés",
 			"variationIndex": 2,
 			"variables": {
-				"u": "17",
+				"u": "39",
 				"b": "18",
-				"x0": "10"
+				"x0": "5"
 			},
-			"answers": ["181.7"],
+			"answers": ["93.9"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
@@ -431,11 +431,11 @@
 			"description": "Terme constant oublié",
 			"variationIndex": 2,
 			"variables": {
-				"u": "17",
+				"u": "39",
 				"b": "18",
-				"x0": "10"
+				"x0": "5"
 			},
-			"answers": ["17"],
+			"answers": ["19.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as oublié d'ajouter b."
@@ -445,11 +445,11 @@
 			"description": "Addition au lieu du produit",
 			"variationIndex": 2,
 			"variables": {
-				"u": "17",
+				"u": "39",
 				"b": "18",
-				"x0": "10"
+				"x0": "5"
 			},
-			"answers": ["29.7"],
+			"answers": ["26.9"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
@@ -459,11 +459,11 @@
 			"description": "juste",
 			"variationIndex": 2,
 			"variables": {
-				"u": "16",
-				"b": "12",
-				"x0": "5"
+				"u": "27",
+				"b": "7",
+				"x0": "12"
 			},
-			"answers": ["20"],
+			"answers": ["39.4"],
 			"expected": {
 				"status": "correct"
 			}
@@ -472,11 +472,11 @@
 			"description": "Coefficients échangés",
 			"variationIndex": 2,
 			"variables": {
-				"u": "16",
-				"b": "12",
-				"x0": "5"
+				"u": "27",
+				"b": "7",
+				"x0": "12"
 			},
-			"answers": ["61.6"],
+			"answers": ["86.7"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
@@ -486,11 +486,11 @@
 			"description": "Terme constant oublié",
 			"variationIndex": 2,
 			"variables": {
-				"u": "16",
-				"b": "12",
-				"x0": "5"
+				"u": "27",
+				"b": "7",
+				"x0": "12"
 			},
-			"answers": ["8"],
+			"answers": ["32.4"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as oublié d'ajouter b."
@@ -500,11 +500,11 @@
 			"description": "Addition au lieu du produit",
 			"variationIndex": 2,
 			"variables": {
-				"u": "16",
-				"b": "12",
-				"x0": "5"
+				"u": "27",
+				"b": "7",
+				"x0": "12"
 			},
-			"answers": ["18.6"],
+			"answers": ["21.7"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."

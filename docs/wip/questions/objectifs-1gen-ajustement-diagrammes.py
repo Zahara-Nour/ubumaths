@@ -19,6 +19,11 @@ def diagramme(genre, titre, noms, valeurs, unite=''):
     return '\n'.join([*tete, *(f'{n} = {v}{unite}' for n, v in zip(noms, valeurs)), '```'])
 
 
+def colonne(tete, noms, valeurs):
+    """Tableau d'effectifs en colonne : en ligne, il est coupé à droite sur téléphone."""
+    return '\n'.join([f'| {tete} | Effectif |', '|---|---|', *(f'| {n} | {v} |' for n, v in zip(noms, valeurs))])
+
+
 # --- Objectif 10 : effectif ou pourcentage à partir d'un diagramme ------------------------------------------------------
 T10 = "Calculer à partir d'un diagramme : cas %d"
 
@@ -70,7 +75,7 @@ modele('O10b-trouver-un-effectif', T10 % 2, 'Pourcentages donnés, on cherche un
 def angle(intro, tete, noms, k, titre):
     x = f'x{k}'
     vs = [('t', '20|24|30|36|40|60|72'), *((f'x{j}', '2..30') for j in (1, 2, 3)), ('x4', 'eval:t-x1-x2-x3')]
-    tab = f'| {tete} | ' + ' | '.join(noms) + ' |\n' + '| --- ' * 5 + '|\n| Effectif | ' + ' | '.join('${{x%d}}$' % j for j in (1, 2, 3, 4)) + ' |'
+    tab = colonne(tete, noms, ['${{x%d}}$' % j for j in (1, 2, 3, 4)])
     corrige = '\n'.join(['```circulaire', 'titre: ' + titre, *(f'{n} = {{{{x{j}}}}}' for j, n in enumerate(noms, 1)), 'étiquettes: angles', '```'])
     return poser(f"{intro}\n\n{tab}\n\nOn représente ces données par un diagramme circulaire. L'angle du secteur « {noms[k - 1]} » mesure $?^\\circ$.", vs,
                  [rep(f'360*{x}/t', (f'round(1000*{x}/t)/10', 'Pourcentage', 'Tu as calculé un pourcentage : le disque entier mesure 360 degrés.'),
@@ -97,13 +102,13 @@ def circulaire_muet(noms, parts):
 
 
 def quel_circulaire(intro, tete, noms):
-    tab = f'| {tete} | ' + ' | '.join(noms) + ' |\n' + '| --- ' * 4 + '|\n| Effectif | ' + ' | '.join('${{eval:m*%s}}$' % x for x in 'uvw') + ' |'
+    tab = colonne(tete, noms, ['${{eval:m*%s}}$' % x for x in 'uvw'])
     options = [circulaire_muet(noms, o) for o in ('uvw', 'vuw', 'uwv', 'wvu')]
     faux = [(1, noms[0], noms[1]), (2, noms[1], noms[2]), (3, noms[0], noms[2])]
     return poser(f'{intro}\n\n{tab}\n\nQuel diagramme représente ces données ?\n\n{choix(options)}', [('m', '4..15'), ('u', '1..8'), ('v', '1..8'), ('w', 'eval:12-u-v')],
                  [bon(0, {i: ('Secteurs échangés', f'Compare les secteurs « {a} » et « {b} » : le plus grand effectif a le plus grand secteur.') for i, a, b in faux})],
                  ["L'effectif total est ${{eval:12*m}}$. La part de chaque catégorie est son effectif divisé par ce total.",
-                  ' ; '.join(f'{n} : $\\dfrac{{ {{{{eval:m*{x}}}}} }}{{ {{{{eval:12*m}}}} }}\\approx{{{{eval:round(100*{x}/12)}}}}{PC}$' for n, x in zip(noms, 'uvw')) + '.',
+                  *(f'{n} : $\\dfrac{{ {{{{eval:m*{x}}}}} }}{{ {{{{eval:12*m}}}} }}\\approx{{{{eval:round(100*{x}/12)}}}}{PC}$.' for n, x in zip(noms, 'uvw')),
                   'Le bon diagramme est :', circulaire_muet(noms, 'uvw').replace('\n  ', '\n').replace('étiquettes: aucune', 'étiquettes: pourcentages')],
                  "Range les effectifs du plus petit au plus grand, puis fais de même avec les secteurs. Y en a-t-il un qui dépasse la moitié du disque ?",
                  ['w >= 1', 'abs(u-v) >= 2', 'abs(v-w) >= 2', 'abs(u-w) >= 2'])

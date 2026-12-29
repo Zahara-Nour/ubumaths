@@ -2126,6 +2126,8 @@
 
 	.stat-disque {
 		width: auto;
+		/* Pas de texte à graduer, seulement des repères : il peut rétrécir (disque dans un choix, sur téléphone) */
+		min-width: 0;
 		flex: 0 1 auto;
 		margin: 0;
 	}

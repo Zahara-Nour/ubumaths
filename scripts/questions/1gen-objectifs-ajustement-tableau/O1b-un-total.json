@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Régime\ntotaux: non\n```\n\nLe nombre d'élèves externes est $?$.",
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\ntotaux: non\n```\n\nLe nombre d'élèves qui viennent à pied est $?$.",
 			"variables": [
 				{
 					"name": "a1",
@@ -73,14 +73,14 @@
 			],
 			"correction": {
 				"steps": [
-					"On additionne les deux cases de la colonne « Externe ».",
+					"On additionne les deux cases de la colonne « À pied ».",
 					"${{a1}}+{{b1}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+b1}} }$."
 				]
 			},
 			"hint": "Quelles cases du tableau comptent ? Entoure-les, puis additionne-les."
 		},
 		{
-			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur niveau et leur sport.\n\n```tableau-croise\nlignes: Débutants ; Confirmés\ncolonnes: Judo ; Natation ; Tennis\nDébutants = {{a1}} ; {{a2}} ; {{a3}}\nConfirmés = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Niveau \\ Sport\ntotaux: non\n```\n\nLe nombre de confirmés est $?$.",
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\ntotaux: non\n```\n\nLe nombre d'adultes est $?$.",
 			"variables": [
 				{
 					"name": "a1",
@@ -139,14 +139,14 @@
 			],
 			"correction": {
 				"steps": [
-					"On additionne les trois cases de la ligne « Confirmés ».",
+					"On additionne les trois cases de la ligne « Adultes ».",
 					"${{b1}}+{{b2}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2+b3}} }$."
 				]
 			},
 			"hint": "Quelles cases du tableau comptent ? Entoure-les, puis additionne-les."
 		},
 		{
-			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; Revues\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Document\ntotaux: non\n```\n\nLe nombre de BD empruntées est $?$.",
+			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\ntotaux: non\n```\n\nLe nombre de BD empruntées est $?$.",
 			"variables": [
 				{
 					"name": "a1",
@@ -212,7 +212,7 @@
 			"hint": "Quelles cases du tableau comptent ? Entoure-les, puis additionne-les."
 		},
 		{
-			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Régime\ntotaux: non\n```\n\nLe nombre de filles est $?$.",
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\ntotaux: non\n```\n\nLe nombre de filles est $?$.",
 			"variables": [
 				{
 					"name": "a1",

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le tableau donne, pour six magasins, le nombre $x$ de vendeurs et le nombre $y$ de clients par heure.\n\n| $x$ | ${{eval:m+d-r}}$ | ${{eval:m-p}}$ | ${{eval:m+d+r}}$ | ${{eval:m}}$ | ${{eval:m+d}}$ | ${{eval:m+p}}$ |\n|---|---|---|---|---|---|---|\n| $y$ | ${{eval:k+s}}$ | ${{eval:g-q}}$ | ${{eval:k-2}}$ | ${{eval:g+q-1}}$ | ${{eval:k-s+2}}$ | ${{eval:g+1}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"statement": "Le tableau donne, pour six magasins, le nombre $x$ de vendeurs et le nombre $y$ de clients par heure.\n\n| $x$ | $y$ |\n|---|---|\n| ${{eval:m+d-r}}$ | ${{eval:k+s}}$ |\n| ${{eval:m-p}}$ | ${{eval:g-q}}$ |\n| ${{eval:m+d+r}}$ | ${{eval:k-2}}$ |\n| ${{eval:m}}$ | ${{eval:g+q-1}}$ |\n| ${{eval:m+d}}$ | ${{eval:k-s+2}}$ |\n| ${{eval:m+p}}$ | ${{eval:g+1}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
 			"variables": [
 				{
 					"name": "m",
@@ -84,8 +84,8 @@
 						},
 						{
 							"answer": "{{eval:round(100*((g+q-1)+(k-s+2)+(g+1)-((k+s)+(g-q)+(k-2)))/((m)+(m+d)+(m+p)-((m+d-r)+(m-p)+(m+d+r))))/100;d}}",
-							"label": "Colonnes non triées",
-							"message": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+							"label": "Lignes non triées",
+							"message": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 						}
 					],
 					"acceptDecimal": true
@@ -118,7 +118,7 @@
 			"hint": "Calcule le point moyen de chaque groupe. La droite de Mayer est celle qui passe par ces deux points."
 		},
 		{
-			"statement": "Le tableau donne, pour six voitures d'occasion, l'âge $x$ (en années) et le prix $y$ (en centaines d'euros).\n\n| $x$ | ${{eval:m}}$ | ${{eval:m+d+r}}$ | ${{eval:m-p}}$ | ${{eval:m+d}}$ | ${{eval:m+p}}$ | ${{eval:m+d-r}}$ |\n|---|---|---|---|---|---|---|\n| $y$ | ${{eval:g+q-1}}$ | ${{eval:k-2}}$ | ${{eval:g-q}}$ | ${{eval:k-s+2}}$ | ${{eval:g+1}}$ | ${{eval:k+s}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"statement": "Le tableau donne, pour six voitures d'occasion, l'âge $x$ (en années) et le prix $y$ (en centaines d'euros).\n\n| $x$ | $y$ |\n|---|---|\n| ${{eval:m}}$ | ${{eval:g+q-1}}$ |\n| ${{eval:m+d+r}}$ | ${{eval:k-2}}$ |\n| ${{eval:m-p}}$ | ${{eval:g-q}}$ |\n| ${{eval:m+d}}$ | ${{eval:k-s+2}}$ |\n| ${{eval:m+p}}$ | ${{eval:g+1}}$ |\n| ${{eval:m+d-r}}$ | ${{eval:k+s}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
 			"variables": [
 				{
 					"name": "m",
@@ -188,8 +188,8 @@
 						},
 						{
 							"answer": "{{eval:round(100*((k-s+2)+(g+1)+(k+s)-((g+q-1)+(k-2)+(g-q)))/((m+d)+(m+p)+(m+d-r)-((m)+(m+d+r)+(m-p))))/100;d}}",
-							"label": "Colonnes non triées",
-							"message": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+							"label": "Lignes non triées",
+							"message": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 						}
 					],
 					"acceptDecimal": true
@@ -222,7 +222,7 @@
 			"hint": "Calcule le point moyen de chaque groupe. La droite de Mayer est celle qui passe par ces deux points."
 		},
 		{
-			"statement": "Le tableau donne, pour six plants, la durée $x$ d'éclairage par jour (en heures) et la hauteur $y$ (en cm).\n\n| $x$ | ${{eval:m+d}}$ | ${{eval:m}}$ | ${{eval:m+d-r}}$ | ${{eval:m-p}}$ | ${{eval:m+p}}$ | ${{eval:m+d+r}}$ |\n|---|---|---|---|---|---|---|\n| $y$ | ${{eval:k-s+2}}$ | ${{eval:g+q-1}}$ | ${{eval:k+s}}$ | ${{eval:g-q}}$ | ${{eval:g+1}}$ | ${{eval:k-2}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"statement": "Le tableau donne, pour six plants, la durée $x$ d'éclairage par jour (en heures) et la hauteur $y$ (en cm).\n\n| $x$ | $y$ |\n|---|---|\n| ${{eval:m+d}}$ | ${{eval:k-s+2}}$ |\n| ${{eval:m}}$ | ${{eval:g+q-1}}$ |\n| ${{eval:m+d-r}}$ | ${{eval:k+s}}$ |\n| ${{eval:m-p}}$ | ${{eval:g-q}}$ |\n| ${{eval:m+p}}$ | ${{eval:g+1}}$ |\n| ${{eval:m+d+r}}$ | ${{eval:k-2}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
 			"variables": [
 				{
 					"name": "m",
@@ -292,8 +292,8 @@
 						},
 						{
 							"answer": "{{eval:round(100*((g-q)+(g+1)+(k-2)-((k-s+2)+(g+q-1)+(k+s)))/((m-p)+(m+p)+(m+d+r)-((m+d)+(m)+(m+d-r))))/100;d}}",
-							"label": "Colonnes non triées",
-							"message": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+							"label": "Lignes non triées",
+							"message": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 						}
 					],
 					"acceptDecimal": true
@@ -390,7 +390,7 @@
 			}
 		},
 		{
-			"description": "Colonnes non triées",
+			"description": "Lignes non triées",
 			"variationIndex": 0,
 			"variables": {
 				"m": "4",
@@ -407,7 +407,7 @@
 			"answers": ["3", "58"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+				"expectedErrorMessage": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 			}
 		},
 		{
@@ -515,7 +515,7 @@
 			}
 		},
 		{
-			"description": "Colonnes non triées",
+			"description": "Lignes non triées",
 			"variationIndex": 0,
 			"variables": {
 				"m": "5",
@@ -532,7 +532,7 @@
 			"answers": ["0", "43"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+				"expectedErrorMessage": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 			}
 		},
 		{
@@ -640,7 +640,7 @@
 			}
 		},
 		{
-			"description": "Colonnes non triées",
+			"description": "Lignes non triées",
 			"variationIndex": 1,
 			"variables": {
 				"m": "3",
@@ -657,7 +657,7 @@
 			"answers": ["-1", "76"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+				"expectedErrorMessage": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 			}
 		},
 		{
@@ -765,7 +765,7 @@
 			}
 		},
 		{
-			"description": "Colonnes non triées",
+			"description": "Lignes non triées",
 			"variationIndex": 1,
 			"variables": {
 				"m": "5",
@@ -782,7 +782,7 @@
 			"answers": ["-0.57", "67"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+				"expectedErrorMessage": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 			}
 		},
 		{
@@ -890,7 +890,7 @@
 			}
 		},
 		{
-			"description": "Colonnes non triées",
+			"description": "Lignes non triées",
 			"variationIndex": 2,
 			"variables": {
 				"m": "4",
@@ -907,7 +907,7 @@
 			"answers": ["21", "31"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+				"expectedErrorMessage": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 			}
 		},
 		{
@@ -1015,7 +1015,7 @@
 			}
 		},
 		{
-			"description": "Colonnes non triées",
+			"description": "Lignes non triées",
 			"variationIndex": 2,
 			"variables": {
 				"m": "3",
@@ -1032,7 +1032,7 @@
 			"answers": ["11.67", "46"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+				"expectedErrorMessage": "Range d'abord les lignes selon les valeurs de x : le premier groupe contient les trois plus petites."
 			}
 		},
 		{
