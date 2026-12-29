@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
 - **Prochaine action** : paquets du groupe « Calculer avec l’exponentielle », à proposer à David.
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe « Calculer avec l’exponentielle » (étape 2).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
@@ -88,3 +88,27 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   (17). L'outil de tracé pose les points sur les nœuds du quadrillage, et la courbe n'y passe qu'en (0 ; 1).
 - Approfondissements, donc jamais objectifs : 298 (Euler), 299 (valeur approchée de e), 300 à 302 (démonstrations).
 - Ajouts au-delà des points : 18 (comme l'objectif 28 de « dérivation ») et 24 (sans ln, vu en Terminale).
+
+## Étape 2 : les deux paquets de chaque objectif
+
+vN = variation N, à partir de v0. « Tiré de » = modèle neuf à côté ; l'original reste, d'autres séries s'en servent.
+
+**Calculer avec l'exponentielle : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+
+1. Une seule exponentielle
+   - M'entraîner : `a2b4c1dc`, `e6b429b4`, `6137a555`, `bd45ed7f`, `05b7d9fe`, `a4272b10`.
+   - Me tester, à créer : produit (tiré de v1 de `e6b429b4`) ; quotient, dénominateur d'exposant ax + b (tiré de v1, v2 de
+     `6137a555`) ; puissance ou inverse (tiré de v0, v1 de `bd45ed7f`).
+2. Développer
+   - M'entraîner : `1bad8cdb`, `a540eb67`.
+   - Me tester, à créer : exponentielle devant une parenthèse (tiré de v0 de `a540eb67`) ; carré (eˣ + a)² (tiré de v2) ;
+     deux parenthèses, avec eˣ et e⁻ˣ dont le produit vaut 1.
+3. Factoriser (aucun modèle de 1re spé)
+   - M'entraîner, à créer : facteur commun donné, parenthèse à compléter ; et les trois modèles de « Me tester ».
+   - Me tester, à créer, même énoncé « Factorise A » : facteur commun eˣ, comme xeˣ − 3eˣ ; deux exposants différents, comme
+     e³ˣ − 2eˣ ; identité remarquable, comme e²ˣ − 9.
+   - `560effd0` et `0ea4c3dd` complètent aussi une factorisation, mais n'ont pas le niveau 1re spé : non pris.
+4. Dire si deux expressions sont égales
+   - M'entraîner : `60bd15bb`, et un modèle à créer, avec coup de pouce : une seule égalité, vraie ou fausse, à juger.
+   - Me tester, à créer, « Coche toutes les expressions égales à A » : A = e^(kx), pièges e^(x²) et eˣ + eˣ ; A = e^(−kx),
+     pièges −e^(kx) et e^(1/x).
