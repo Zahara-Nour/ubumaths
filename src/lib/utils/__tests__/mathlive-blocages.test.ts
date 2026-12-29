@@ -91,6 +91,7 @@ describe.concurrent('formules qui bloquaient MathLive', () => {
 			expect(code).toMatch(/this\.index ?< ?this\.tokens\.length ?&& ?\w+\.test\(/);
 			expect(code).toMatch(/this\.index ?<= ?chiphreStart/);
 			expect(code).toMatch(/\.type ?===? ?"subsup" ?&& ?\w+\.scalingFactor ?===? ?1/);
+			expect(code).toMatch(/\.getScriptMetrics\(\w+\)/);
 			expect(code).toContain('!/\\bML__left-right\\b/.test(');
 		}
 	);
