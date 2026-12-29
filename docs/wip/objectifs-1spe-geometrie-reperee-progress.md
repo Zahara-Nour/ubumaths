@@ -1,20 +1,19 @@
 ---
 title: Objectifs de « Calculer pour démontrer : la géométrie repérée » (1re spé)
 date: 2026-12-29
-status: étapes 1 et 2 validées, étape 3 en cours (42 brouillons en prod, relecture à faire)
+status: étapes 1 et 2 validées, étape 3 en cours (modèles relus, publication et écriture des objectifs à lancer)
 ---
 
 # Objectifs du chapitre « Calculer pour démontrer : la géométrie repérée » (1re spé)
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés par David le 2026-12-29 ; les 42 modèles neufs sont en brouillon en prod, rangés et
-  tagués (PR #4825, migration `20261229121925` appliquée et vérifiée : 13, 8, 13 et 8).
-- **Prochaine action** : corriger ce que David signale, simuler `publier-lot.ts` sur chaque dossier
-  `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}/`, puis étape 4
-  (`scripts/objectifs/chapitres/1_SPE-geometrie-reperee.json`).
-- **En attente de David** : relire les 42 brouillons, puis les publier. Adresse (aucun autre brouillon mêlé) :
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~41a2f42a-5052-4826-bc3b-b67fab9c83a3`.
+- **État** : 42 modèles relus et validés par David le 2026-12-29 ; fichier des 22 objectifs écrit
+  (`scripts/objectifs/chapitres/1_SPE-geometrie-reperee.json`, section « Les exercices »). Retrait de quatre séries
+  accordé par David le 2026-12-29 : les trois « Applications » et « Configurations dans un repère · Problèmes ».
+- **Prochaine action** : une fois les modèles publiés, simuler `creer-objectifs-chapitre.ts` puis donner à David la commande
+  `--publier` ; vérifier en base ; puis `retirer-series-remplacees.ts` ; puis étape 6 (`objectifs-lots.md`, archivage).
+- **En attente de David** : lancer `publier-lot.ts --publier` sur `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}`.
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee-suite`.
