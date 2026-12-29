@@ -1,0 +1,367 @@
+{
+	"migration": "supabase/migrations/20261229171153_questions_1gen_objectifs_ajustement_tableau_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9790fed2-8f51-495b-84a8-e48898d3b6a7",
+			"title": "Lire un effectif dans un tableau croisé : cas 1",
+			"fichier": "1gen-objectifs-ajustement-tableau/O1a-une-case.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "7119b414-d100-452c-813b-338d6f47034d",
+			"title": "Lire un effectif dans un tableau croisé : cas 2",
+			"fichier": "1gen-objectifs-ajustement-tableau/O1b-un-total.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "db0a9e2b-b6fb-4a6f-90e5-adbe3fdbf5f1",
+			"title": "Compléter un tableau croisé à l'aide des totaux : cas 1",
+			"fichier": "1gen-objectifs-ajustement-tableau/O2a-une-case-par-ligne.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "18b53636-6d63-45ea-8ad2-7780cc642b9d",
+			"title": "Compléter un tableau croisé à l'aide des totaux : cas 2",
+			"fichier": "1gen-objectifs-ajustement-tableau/O2b-commencer-par-une-colonne.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "bb4cde4e-bcb7-486d-90e1-f0c3a455105f",
+			"title": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 1",
+			"fichier": "1gen-objectifs-ajustement-tableau/O3a-pourcentage-d-un-groupe.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "4b6917bf-0075-4e0c-8bbc-20a50529a3d8",
+			"title": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 2",
+			"fichier": "1gen-objectifs-ajustement-tableau/O3b-pourcentage-de-l-ensemble.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "b83ebf8f-7e28-4cc1-8987-12c6476150bf",
+			"title": "Choisir la formule de tableur : cas 1",
+			"fichier": "1gen-objectifs-ajustement-tableau/O5a-un-total.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["1GEN-006"]
+		},
+		{
+			"id": "4622f216-c87f-4d1b-b8ff-59fe133790e1",
+			"title": "Choisir la formule de tableur : cas 2",
+			"fichier": "1gen-objectifs-ajustement-tableau/O5b-une-frequence-a-recopier.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["1GEN-006"]
+		},
+		{
+			"id": "da6cc44d-2d95-44c5-9a1f-b55752a20005",
+			"title": "Calculer une fréquence conditionnelle : cas 1",
+			"fichier": "1gen-objectifs-ajustement-frequences/O7a-groupe-en-ligne.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "51fb2b84-a73b-40f3-9a16-34c31665953f",
+			"title": "Calculer une fréquence conditionnelle : cas 2",
+			"fichier": "1gen-objectifs-ajustement-frequences/O7b-groupe-en-colonne.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "3aa81edd-bb2e-45ee-a1db-048d74356695",
+			"title": "Comparer deux groupes avec un tableau croisé",
+			"fichier": "1gen-objectifs-ajustement-frequences/O9b-groupes-en-colonnes.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "de7539d5-ff97-4508-9e12-3bd460a46e06",
+			"title": "Calculer à partir d'un diagramme : cas 1",
+			"fichier": "1gen-objectifs-ajustement-diagrammes/O10a-trouver-un-pourcentage.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "7ee894fd-a04f-45b7-9347-43648c1448e0",
+			"title": "Calculer à partir d'un diagramme : cas 2",
+			"fichier": "1gen-objectifs-ajustement-diagrammes/O10b-trouver-un-effectif.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "549baff5-465b-4ed3-b3e7-41a9e5bea369",
+			"title": "Calculer l'angle d'un secteur",
+			"fichier": "1gen-objectifs-ajustement-diagrammes/O11-angle-d-un-secteur.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "41fe4fef-261d-4b14-a7c4-d98545fa6e75",
+			"title": "Choisir un diagramme : cas 1",
+			"fichier": "1gen-objectifs-ajustement-diagrammes/O12a-quel-diagramme-circulaire.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "03251372-8290-4304-b6f1-71e9ba6d1522",
+			"title": "Choisir un diagramme : cas 2",
+			"fichier": "1gen-objectifs-ajustement-diagrammes/O12b-quel-type-de-diagramme.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["1GEN-006"]
+		},
+		{
+			"id": "500601d5-48f6-4234-85bb-3b7b2f8f92ea",
+			"title": "Comparer deux groupes avec des diagrammes : cas 1",
+			"fichier": "1gen-objectifs-ajustement-diagrammes/O13a-comparer-des-proportions.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "4c4cc24c-c1fe-4ad7-b505-41fafe159887",
+			"title": "Comparer deux groupes avec des diagrammes : cas 2",
+			"fichier": "1gen-objectifs-ajustement-diagrammes/O13b-comparer-des-nombres.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "efd73064-88c8-4669-87e8-94ce3313f151",
+			"title": "Lire une information sur un nuage de points : cas 1",
+			"fichier": "1gen-objectifs-ajustement-nuage/O15a-lire-une-valeur.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "nuage de points",
+			"points": ["1GEN-002"]
+		},
+		{
+			"id": "a14338e2-fb5f-463e-a39f-1f0ac125d5e2",
+			"title": "Lire une information sur un nuage de points : cas 2",
+			"fichier": "1gen-objectifs-ajustement-nuage/O15b-compter-des-points.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "nuage de points",
+			"points": ["1GEN-002"]
+		},
+		{
+			"id": "fc82d93e-0436-4005-816c-a36edc5623c5",
+			"title": "Dire si une quantité a tendance à augmenter ou à diminuer",
+			"fichier": "1gen-objectifs-ajustement-nuage/O16-la-tendance.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "nuage de points",
+			"points": ["1GEN-002"]
+		},
+		{
+			"id": "749d623c-ef36-4d5f-a7d3-f0602704b029",
+			"title": "Décider si on peut ajuster un nuage par une droite",
+			"fichier": "1gen-objectifs-ajustement-nuage/O17-une-droite-convient-elle.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-003"]
+		},
+		{
+			"id": "811c984b-22fb-4bf6-af64-8fa8ce85a53c",
+			"title": "Déterminer le point moyen d'un nuage",
+			"fichier": "1gen-objectifs-ajustement-nuage/O18b-lire-puis-calculer.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "point moyen",
+			"points": ["1GEN-008"]
+		},
+		{
+			"id": "fe669b28-ba3b-4488-aad3-c04c2067bec9",
+			"title": "Choisir au jugé la droite qui ajuste le mieux un nuage",
+			"fichier": "1gen-objectifs-ajustement-droite/O19-choisir-au-juge.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-003"]
+		},
+		{
+			"id": "7259e479-8937-46b3-8c0f-5291d230dc9d",
+			"title": "Trouver l'équation d'une droite d'ajustement tracée au jugé : cas 1",
+			"fichier": "1gen-objectifs-ajustement-droite/O20a-l-ordonnee-a-l-origine-se-lit.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "09c35f1a-5f91-4fb7-a47f-70a285e5f1d8",
+			"title": "Trouver l'équation d'une droite d'ajustement tracée au jugé : cas 2",
+			"fichier": "1gen-objectifs-ajustement-droite/O20b-l-ordonnee-a-l-origine-se-calcule.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "56fdad90-00c4-46fa-b45b-ec2c08f22d06",
+			"title": "Déterminer l'équation de la droite de Mayer : cas 1",
+			"fichier": "1gen-objectifs-ajustement-droite/O21a-tableau-range.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "9d1a5a8e-122a-4971-922c-a8c6841ecbf0",
+			"title": "Déterminer l'équation de la droite de Mayer : cas 2",
+			"fichier": "1gen-objectifs-ajustement-droite/O21b-tableau-a-ranger.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "385dbd83-d31f-4dff-a592-e0c3cd28e736",
+			"title": "Écrire l'équation de la droite d'ajustement donnée par la calculatrice",
+			"fichier": "1gen-objectifs-ajustement-droite/O22-equation-de-la-calculatrice.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "b77b1738-d22b-41b6-8519-4c3053f664bc",
+			"title": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 1",
+			"fichier": "1gen-objectifs-ajustement-droite/O23a-point-moyen-donne.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "4d16a1fa-7caa-4bb3-b378-9de386b5b2d3",
+			"title": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 2",
+			"fichier": "1gen-objectifs-ajustement-droite/O23b-point-moyen-a-calculer.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "6c84d34c-424e-41b4-8fe1-80030344d5d9",
+			"title": "Interpréter un coefficient d'une droite d'ajustement : cas 1",
+			"fichier": "1gen-objectifs-ajustement-droite/O24a-que-signifie-a.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-003"]
+		},
+		{
+			"id": "3f955032-33d3-4d52-99b9-f5f0f9ae97fa",
+			"title": "Interpréter un coefficient d'une droite d'ajustement : cas 2",
+			"fichier": "1gen-objectifs-ajustement-droite/O24b-que-signifie-b.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-003"]
+		},
+		{
+			"id": "aacc47ec-0d50-458a-bb04-e45b08891e9f",
+			"title": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 1",
+			"fichier": "1gen-objectifs-ajustement-prevoir/O25a-valeur-de-x-donnee.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-045"]
+		},
+		{
+			"id": "5bf714b2-1e20-4985-a8e1-681a06fdacb2",
+			"title": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 2",
+			"fichier": "1gen-objectifs-ajustement-prevoir/O25b-annee-donnee.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-045"]
+		},
+		{
+			"id": "38e54400-4090-4157-9d42-b20c926d43b9",
+			"title": "Déterminer quand une valeur sera dépassée : cas 1",
+			"fichier": "1gen-objectifs-ajustement-prevoir/O26a-quantite-qui-augmente.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-045"]
+		},
+		{
+			"id": "f074d648-73d9-4edb-9b35-f4572806d5f0",
+			"title": "Déterminer quand une valeur sera dépassée : cas 2",
+			"fichier": "1gen-objectifs-ajustement-prevoir/O26b-quantite-qui-diminue.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-045"]
+		},
+		{
+			"id": "d75c5a72-6db0-4953-be54-724bb0840725",
+			"title": "Reconnaître les extrapolations",
+			"fichier": "1gen-objectifs-ajustement-prevoir/O27-reconnaitre-les-extrapolations.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-005"]
+		},
+		{
+			"id": "6eda9168-16c5-43eb-a946-1a6b9ce5c4bc",
+			"title": "Dire si une estimation est fiable",
+			"fichier": "1gen-objectifs-ajustement-prevoir/O28-estimation-fiable.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-005"]
+		},
+		{
+			"id": "a7b9e4c7-30ff-4f44-a743-d8c676f5da86",
+			"title": "Ajuster par une droite qui passe par le point moyen, puis prévoir",
+			"fichier": "1gen-objectifs-ajustement-prevoir/O29b-point-moyen-puis-prevoir.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-045"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
