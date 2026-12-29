@@ -9,7 +9,7 @@ status: liste validée, paquets en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-29.
-- **Prochaine action** : après validation des paquets du groupe B, proposer ceux du groupe C.
+- **Prochaine action** : après validation des paquets du groupe C, proposer ceux du groupe D.
 - **En attente de David** : validation 2, groupe par groupe.
 - **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
   séries de ce chapitre : ne pas les découper sur place.
@@ -114,7 +114,7 @@ Dans aucun paquet : `2e898e54` (sa v4, choisir un diagramme, relève du n° 12),
 
 À ajouter : un coup de pouce à `eb0dcd85`, `89e928a4`, `b6ab5599`, `2405ca31`, qui n'en ont pas.
 
-**B. Fréquences et comparaison de deux groupes : proposé le 2026-12-29, en attente de David.** Les six modèles
+**B. Fréquences et comparaison de deux groupes : validé par David le 2026-12-29**, coups de pouce compris. Les six modèles
 existants servent aussi en 2de : aucun ne se découpe, les 3 nouveaux se créent à côté.
 
 6. Calculer une fréquence marginale
@@ -132,5 +132,22 @@ existants servent aussi en 2de : aucun ne se découpe, les 3 nouveaux se créent
 Un coup de pouce à ajouter : `d64946e4`, `62105594`, `ba16b4f4`, `ed96107e`. `grades` sans `1_GEN` : ces quatre et
 `89c00d7b` (2de). Dans aucun paquet : `bb9b2cc5` (Cours).
 
-Relevé pour C : `9bedbaf4` (4 variations, 3 types de question, sans indice), `9852d62c` (3 types, 1re spé et techno),
-`593cb70b` et `86e43598` (5e).
+**C. Les diagrammes : proposé le 2026-12-29, en attente de David.** 7 à créer. `9bedbaf4` et `9852d62c` mélangent
+plusieurs types de questions et servent aussi en 2de ou en 1re spé : ils ne se découpent pas.
+
+10. Calculer un effectif ou un pourcentage à partir d'un diagramme
+    - M'entraîner : `86e43598` et les deux modèles neufs ci-dessous, avec indice.
+    - Me tester, **2 à créer** : effectifs donnés, trouver un pourcentage ; pourcentages donnés, trouver un effectif.
+11. Calculer l'angle d'un secteur d'un diagramme circulaire
+    - M'entraîner : `9852d62c`.
+    - Me tester, **1 à créer** : tableau d'effectifs sans le total, trouver un angle.
+12. Choisir le diagramme qui représente des données
+    - M'entraîner et me tester, **2 à créer** : quel diagramme circulaire correspond au tableau ; quel type de diagramme
+      demander au tableur selon ce qu'on veut montrer.
+13. Comparer deux groupes à l'aide de diagrammes
+    - M'entraîner : `9bedbaf4`.
+    - Me tester, **2 à créer** : effectifs donnés, comparer des proportions ; pourcentages et effectif de chaque groupe
+      donnés, comparer des nombres. L'élève écrit les deux valeurs, puis conclut (sinon une chance sur deux).
+
+Un coup de pouce à ajouter : `9bedbaf4`, `86e43598` (v1, v2), `9852d62c` (v1, v2). `grades` sans `1_GEN` : `86e43598`
+(5e), `9852d62c` (1re spé, 1re techno). Dans aucun paquet : `593cb70b` (5e, lire une fraction sur un disque).
