@@ -1,17 +1,18 @@
 ---
 title: Objectifs de « Calculer pour démontrer : la géométrie repérée » (1re spé)
 date: 2026-12-29
-status: étape 1 validée, étape 2 en cours
+status: étapes 1 et 2 validées, étape 3 en cours (42 modèles à écrire)
 ---
 
 # Objectifs du chapitre « Calculer pour démontrer : la géométrie repérée » (1re spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 22 objectifs et paquets des groupes 1, 2 et 3 (13, 8 et 13 modèles) validés par David le 2026-12-29 ;
-  paquets du groupe 4 proposés.
-- **Prochaine action** : les deux paquets de chaque objectif, groupe par groupe (étape 2).
-- **En attente de David** : valider les paquets du groupe 4 (étudier une figure dans un repère).
+- **État** : liste de 22 objectifs et paquets des quatre groupes validés par David le 2026-12-29 ; 42 modèles neufs à
+  écrire (13, 8, 13 et 8), aucun écrit.
+- **Prochaine action** : écrire les modèles, groupe par groupe, dans `scripts/questions/1spe-objectifs-geometrie-reperee-<groupe>/`,
+  fichiers `O<n><lettre>-<sujet>.json` (couvrir-un-niveau.md § 5 à 8).
+- **En attente de David** : rien.
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
@@ -152,7 +153,7 @@ chapitre.
 `47d451b4` et `8162b904` ne sont dans aucun paquet : questions de cours. `c244ebc1` (la route tangente au rond-point)
 attend l'objectif 21.
 
-**Étudier une figure dans un repère : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+**Étudier une figure dans un repère : validé par David le 2026-12-29.** 8 modèles à créer.
 
 18. Choisir un repère
     - M'entraîner : `75d7d754`.
