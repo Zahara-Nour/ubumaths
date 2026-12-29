@@ -1,0 +1,635 @@
+{
+	"id": "a93a9b97-3be7-4028-be35-10aefe5ef5d7",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-330"
+	},
+	"title": "Écrire une équation d'une médiatrice ou d'une hauteur : cas 1",
+	"description": "Médiatrice d'un segment, ou ensemble des points à égale distance de deux points.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;\\,2)$ et $B(5\\,;\\,4)$.\n\n$\\Delta$ est la médiatrice du segment $[AB]$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+2y-18=0",
+					"expectedErrors": [
+						{
+							"answer": "4x+2y-8=0",
+							"label": "Droite passant par A",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "4x+2y-28=0",
+							"label": "Droite passant par B",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "-2x+4y-6=0",
+							"label": "La droite (AB)",
+							"message": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+						},
+						{
+							"answer": "4x+2y+18=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x+2y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiatrice de $[AB]$ passe par le milieu $I(3\\,;\\,3)$ et elle a pour vecteur normal $\\overrightarrow{AB}\\begin{pmatrix}4\\\\2\\end{pmatrix}$.",
+					"$\\Delta$ a donc une équation de la forme $4x+2y+c=0$.",
+					"$I$ est sur $\\Delta$ : $4\\times3+2\\times3+c=0$, donc $c=-18$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 4x+2y-18=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe cette droite ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;\\,3)$ et $B(3\\,;\\,-1)$.\n\n$\\mathcal{E}$ est l'ensemble des points $M$ tels que $MA=MB$. Une équation de $\\mathcal{E}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x-4y=0",
+					"expectedErrors": [
+						{
+							"answer": "4x-4y+16=0",
+							"label": "Droite passant par A",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "4x-4y-16=0",
+							"label": "Droite passant par B",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "4x+4y-8=0",
+							"label": "La droite (AB)",
+							"message": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{E}$ est la médiatrice du segment $[AB]$.",
+					"La médiatrice de $[AB]$ passe par le milieu $I(1\\,;\\,1)$ et elle a pour vecteur normal $\\overrightarrow{AB}\\begin{pmatrix}4\\\\-4\\end{pmatrix}$.",
+					"$\\mathcal{E}$ a donc une équation de la forme $4x-4y+c=0$.",
+					"$I$ est sur $\\mathcal{E}$ : $4\\times1-4\\times1+c=0$, donc $c=0$.",
+					"Une équation de $\\mathcal{E}$ est $\\textcolor{{{color:primary.0}}}{ 4x-4y=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe cette droite ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;\\,-2)$ et $B(4\\,;\\,6)$.\n\n$\\Delta$ est la médiatrice du segment $[AB]$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+8y-24=0",
+					"expectedErrors": [
+						{
+							"answer": "4x+8y+16=0",
+							"label": "Droite passant par A",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "4x+8y-64=0",
+							"label": "Droite passant par B",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "-8x+4y+8=0",
+							"label": "La droite (AB)",
+							"message": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+						},
+						{
+							"answer": "4x+8y+24=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x+8y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiatrice de $[AB]$ passe par le milieu $I(2\\,;\\,2)$ et elle a pour vecteur normal $\\overrightarrow{AB}\\begin{pmatrix}4\\\\8\\end{pmatrix}$.",
+					"$\\Delta$ a donc une équation de la forme $4x+8y+c=0$.",
+					"$I$ est sur $\\Delta$ : $4\\times2+8\\times2+c=0$, donc $c=-24$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 4x+8y-24=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe cette droite ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;\\,5)$ et $B(-4\\,;\\,1)$.\n\n$\\mathcal{E}$ est l'ensemble des points $M$ tels que $MA=MB$. Une équation de $\\mathcal{E}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-6x-4y+6=0",
+					"expectedErrors": [
+						{
+							"answer": "-6x-4y+32=0",
+							"label": "Droite passant par A",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "-6x-4y-20=0",
+							"label": "Droite passant par B",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "4x-6y+22=0",
+							"label": "La droite (AB)",
+							"message": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+						},
+						{
+							"answer": "-6x-4y-6=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "-6x-4y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{E}$ est la médiatrice du segment $[AB]$.",
+					"La médiatrice de $[AB]$ passe par le milieu $I(-1\\,;\\,3)$ et elle a pour vecteur normal $\\overrightarrow{AB}\\begin{pmatrix}-6\\\\-4\\end{pmatrix}$.",
+					"$\\mathcal{E}$ a donc une équation de la forme $-6x-4y+c=0$.",
+					"$I$ est sur $\\mathcal{E}$ : $-6\\times(-1)-4\\times3+c=0$, donc $c=6$.",
+					"Une équation de $\\mathcal{E}$ est $\\textcolor{{{color:primary.0}}}{ -6x-4y+6=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe cette droite ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-3\\,;\\,-1)$ et $B(1\\,;\\,5)$.\n\n$\\Delta$ est la médiatrice du segment $[AB]$. Une équation de $\\Delta$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+6y-8=0",
+					"expectedErrors": [
+						{
+							"answer": "4x+6y+18=0",
+							"label": "Droite passant par A",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "4x+6y-34=0",
+							"label": "Droite passant par B",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "-6x+4y-14=0",
+							"label": "La droite (AB)",
+							"message": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+						},
+						{
+							"answer": "4x+6y+8=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x+6y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiatrice de $[AB]$ passe par le milieu $I(-1\\,;\\,2)$ et elle a pour vecteur normal $\\overrightarrow{AB}\\begin{pmatrix}4\\\\6\\end{pmatrix}$.",
+					"$\\Delta$ a donc une équation de la forme $4x+6y+c=0$.",
+					"$I$ est sur $\\Delta$ : $4\\times(-1)+6\\times2+c=0$, donc $c=-8$.",
+					"Une équation de $\\Delta$ est $\\textcolor{{{color:primary.0}}}{ 4x+6y-8=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe cette droite ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(3\\,;\\,0)$ et $B(5\\,;\\,-6)$.\n\n$\\mathcal{E}$ est l'ensemble des points $M$ tels que $MA=MB$. Une équation de $\\mathcal{E}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x-6y-26=0",
+					"expectedErrors": [
+						{
+							"answer": "2x-6y-6=0",
+							"label": "Droite passant par A",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "2x-6y-46=0",
+							"label": "Droite passant par B",
+							"message": "La droite cherchée passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "6x+2y-18=0",
+							"label": "La droite (AB)",
+							"message": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+						},
+						{
+							"answer": "2x-6y+26=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x-6y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{E}$ est la médiatrice du segment $[AB]$.",
+					"La médiatrice de $[AB]$ passe par le milieu $I(4\\,;\\,-3)$ et elle a pour vecteur normal $\\overrightarrow{AB}\\begin{pmatrix}2\\\\-6\\end{pmatrix}$.",
+					"$\\mathcal{E}$ a donc une équation de la forme $2x-6y+c=0$.",
+					"$I$ est sur $\\mathcal{E}$ : $2\\times4-6\\times(-3)+c=0$, donc $c=-26$.",
+					"Une équation de $\\mathcal{E}$ est $\\textcolor{{{color:primary.0}}}{ 2x-6y-26=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe cette droite ? Quel vecteur lui est normal ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4x+2y-18=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite passant par A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4x+2y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Droite passant par B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4x+2y-28=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "La droite (AB)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2x+4y-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4x+2y+18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4x+2y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-4y=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite passant par A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-4y+16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Droite passant par B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-4y-16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "La droite (AB)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x+4y-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4x+8y-24=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite passant par A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4x+8y+16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Droite passant par B",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4x+8y-64=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "La droite (AB)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-8x+4y+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4x+8y+24=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4x+8y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-6x-4y+6=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite passant par A",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-6x-4y+32=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Droite passant par B",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-6x-4y-20=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "La droite (AB)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4x-6y+22=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-6x-4y-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-6x-4y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x+6y-8=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite passant par A",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x+6y+18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Droite passant par B",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x+6y-34=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "La droite (AB)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-6x+4y-14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x+6y+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4x+6y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2x-6y-26=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite passant par A",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2x-6y-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Droite passant par B",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2x-6y-46=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite cherchée passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "La droite (AB)",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["6x+2y-18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la droite qui porte le segment : la médiatrice lui est perpendiculaire."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2x-6y+26=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2x-6y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		}
+	]
+}

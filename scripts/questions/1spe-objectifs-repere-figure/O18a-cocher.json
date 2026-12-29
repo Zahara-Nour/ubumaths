@@ -1,0 +1,462 @@
+{
+	"id": "eae35363-063b-4ad0-8797-6cd39ce3ac99",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée",
+		"point": "1SPE-437"
+	},
+	"title": "Choisir un repère adapté à une figure",
+	"description": "Cocher tous les repères orthonormés : carré, rectangle, triangle rectangle, triangle isocèle, losange.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un carré de côté $1$.\n\nLes repères orthonormés sont :\n\n```choix\nplusieurs: oui\n- $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$\n- $\\left(C\\,;\\,\\overrightarrow{CB}\\,,\\,\\overrightarrow{CD}\\right)$\n- $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AC}\\right)$\n- $\\left(A\\,;\\,\\overrightarrow{AC}\\,,\\,\\overrightarrow{BD}\\right)$\n- $\\left(B\\,;\\,\\overrightarrow{BA}\\,,\\,\\overrightarrow{BD}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+						},
+						{
+							"answer": "3",
+							"label": "Diagonales",
+							"message": "Les diagonales d'un carré sont perpendiculaires, mais elles ne mesurent pas $1$."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal",
+							"message": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, les deux vecteurs sont orthogonaux et de longueur $1$.",
+					"Côtés du carré : $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ sont orthogonaux, de longueur $1$.",
+					"Les diagonales mesurent $\\sqrt{2}$, et un côté et une diagonale ne sont pas perpendiculaires."
+				]
+			},
+			"hint": "Deux conditions : des vecteurs orthogonaux, et tous les deux de longueur $1$."
+		},
+		{
+			"statement": "$ABCD$ est un rectangle avec $AB=4$ et $AD=3$.\n\nLes repères orthonormés sont :\n\n```choix\nplusieurs: oui\n- $\\left(A\\,;\\,\\dfrac{1}{4}\\overrightarrow{AB}\\,,\\,\\dfrac{1}{3}\\overrightarrow{AD}\\right)$\n- $\\left(B\\,;\\,\\dfrac{1}{4}\\overrightarrow{BA}\\,,\\,\\dfrac{1}{3}\\overrightarrow{BC}\\right)$\n- $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$\n- $\\left(A\\,;\\,\\dfrac{1}{3}\\overrightarrow{AB}\\,,\\,\\dfrac{1}{4}\\overrightarrow{AD}\\right)$\n- $\\left(A\\,;\\,\\dfrac{1}{4}\\overrightarrow{AB}\\,,\\,\\dfrac{1}{5}\\overrightarrow{AC}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pas normé",
+							"message": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients mal placés",
+							"message": "Dans un des repères cochés, chaque côté est divisé par la longueur de l'autre."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal",
+							"message": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, les deux vecteurs sont orthogonaux et de longueur $1$.",
+					"Côtés du rectangle : $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ sont orthogonaux, de longueurs $4$ et $3$. On divise chaque vecteur par sa longueur."
+				]
+			},
+			"hint": "Deux conditions : des vecteurs orthogonaux, et tous les deux de longueur $1$."
+		},
+		{
+			"statement": "$ABC$ est un triangle rectangle en $A$ avec $AB=2$ et $AC=5$.\n\nLes repères orthonormés sont :\n\n```choix\nplusieurs: oui\n- $\\left(A\\,;\\,\\dfrac{1}{2}\\overrightarrow{AB}\\,,\\,\\dfrac{1}{5}\\overrightarrow{AC}\\right)$\n- $\\left(A\\,;\\,\\dfrac{1}{5}\\overrightarrow{AC}\\,,\\,\\dfrac{1}{2}\\overrightarrow{AB}\\right)$\n- $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AC}\\right)$\n- $\\left(A\\,;\\,\\dfrac{1}{5}\\overrightarrow{AB}\\,,\\,\\dfrac{1}{2}\\overrightarrow{AC}\\right)$\n- $\\left(B\\,;\\,\\dfrac{1}{2}\\overrightarrow{BA}\\,,\\,\\overrightarrow{BC}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pas normé",
+							"message": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients mal placés",
+							"message": "Dans un des repères cochés, chaque côté est divisé par la longueur de l'autre."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal",
+							"message": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, les deux vecteurs sont orthogonaux et de longueur $1$.",
+					"Côtés de l'angle droit : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont orthogonaux, de longueurs $2$ et $5$. On divise chaque vecteur par sa longueur.",
+					"On peut échanger les deux vecteurs."
+				]
+			},
+			"hint": "Deux conditions : des vecteurs orthogonaux, et tous les deux de longueur $1$."
+		},
+		{
+			"statement": "$ABC$ est un triangle isocèle en $A$, et $H$ est le milieu de $[BC]$. On sait que $BC=6$ et $AH=4$.\n\nLes repères orthonormés sont :\n\n```choix\nplusieurs: oui\n- $\\left(H\\,;\\,\\dfrac{1}{3}\\overrightarrow{HC}\\,,\\,\\dfrac{1}{4}\\overrightarrow{HA}\\right)$\n- $\\left(H\\,;\\,\\dfrac{1}{3}\\overrightarrow{HB}\\,,\\,\\dfrac{1}{4}\\overrightarrow{HA}\\right)$\n- $\\left(H\\,;\\,\\overrightarrow{HC}\\,,\\,\\overrightarrow{HA}\\right)$\n- $\\left(H\\,;\\,\\dfrac{1}{6}\\overrightarrow{HC}\\,,\\,\\dfrac{1}{4}\\overrightarrow{HA}\\right)$\n- $\\left(B\\,;\\,\\dfrac{1}{6}\\overrightarrow{BC}\\,,\\,\\dfrac{1}{5}\\overrightarrow{BA}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pas normé",
+							"message": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Moitié oubliée",
+							"message": "Dans un des repères cochés, un vecteur est divisé par la longueur du côté entier, au lieu de sa moitié."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal",
+							"message": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, les deux vecteurs sont orthogonaux et de longueur $1$.",
+					"Le triangle est isocèle en $A$ : la médiane $(AH)$ est aussi une hauteur.",
+					"Au point $H$ : $\\overrightarrow{HC}$ et $\\overrightarrow{HA}$ sont orthogonaux, de longueurs $3$ et $4$. On divise chaque vecteur par sa longueur."
+				]
+			},
+			"hint": "Deux conditions : des vecteurs orthogonaux, et tous les deux de longueur $1$."
+		},
+		{
+			"statement": "$ABCD$ est un carré de côté $5$.\n\nLes repères orthonormés sont :\n\n```choix\nplusieurs: oui\n- $\\left(D\\,;\\,\\dfrac{1}{5}\\overrightarrow{DA}\\,,\\,\\dfrac{1}{5}\\overrightarrow{DC}\\right)$\n- $\\left(B\\,;\\,\\dfrac{1}{5}\\overrightarrow{BC}\\,,\\,\\dfrac{1}{5}\\overrightarrow{BA}\\right)$\n- $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$\n- $\\left(A\\,;\\,\\dfrac{1}{5}\\overrightarrow{AB}\\,,\\,\\dfrac{1}{5}\\overrightarrow{AC}\\right)$\n- $\\left(A\\,;\\,\\dfrac{1}{5}\\overrightarrow{AB}\\,,\\,\\dfrac{1}{5}\\overrightarrow{DC}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pas normé",
+							"message": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal",
+							"message": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteurs colinéaires",
+							"message": "Deux vecteurs portés par des côtés parallèles ne forment pas un repère."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, les deux vecteurs sont orthogonaux et de longueur $1$.",
+					"Côtés du carré : $\\overrightarrow{DA}$ et $\\overrightarrow{DC}$ sont orthogonaux, de longueurs $5$ et $5$. On divise chaque vecteur par sa longueur."
+				]
+			},
+			"hint": "Deux conditions : des vecteurs orthogonaux, et tous les deux de longueur $1$."
+		},
+		{
+			"statement": "$ABCD$ est un losange de centre $O$ avec $OA=2$ et $OB=3$.\n\nLes repères orthonormés sont :\n\n```choix\nplusieurs: oui\n- $\\left(O\\,;\\,\\dfrac{1}{2}\\overrightarrow{OA}\\,,\\,\\dfrac{1}{3}\\overrightarrow{OB}\\right)$\n- $\\left(O\\,;\\,\\dfrac{1}{3}\\overrightarrow{OD}\\,,\\,\\dfrac{1}{2}\\overrightarrow{OC}\\right)$\n- $\\left(O\\,;\\,\\overrightarrow{OA}\\,,\\,\\overrightarrow{OB}\\right)$\n- $\\left(O\\,;\\,\\dfrac{1}{3}\\overrightarrow{OA}\\,,\\,\\dfrac{1}{2}\\overrightarrow{OB}\\right)$\n- $\\left(A\\,;\\,\\overrightarrow{AB}\\,,\\,\\overrightarrow{AD}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pas normé",
+							"message": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficients mal placés",
+							"message": "Dans un des repères cochés, chaque côté est divisé par la longueur de l'autre."
+						},
+						{
+							"answer": "4",
+							"label": "Côtés du losange",
+							"message": "Les côtés d'un losange ne sont pas forcément perpendiculaires, et ceux-ci ne mesurent pas $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, les deux vecteurs sont orthogonaux et de longueur $1$.",
+					"Les diagonales d'un losange sont perpendiculaires et se coupent en leur milieu.",
+					"Au centre $O$ : $\\overrightarrow{OA}$ et $\\overrightarrow{OB}$ sont orthogonaux, de longueurs $2$ et $3$. On divise chaque vecteur par sa longueur."
+				]
+			},
+			"hint": "Deux conditions : des vecteurs orthogonaux, et tous les deux de longueur $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "Diagonales",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les diagonales d'un carré sont perpendiculaires, mais elles ne mesurent pas $1$."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas normé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+			}
+		},
+		{
+			"description": "Coefficients mal placés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un des repères cochés, chaque côté est divisé par la longueur de l'autre."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas normé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+			}
+		},
+		{
+			"description": "Coefficients mal placés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un des repères cochés, chaque côté est divisé par la longueur de l'autre."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas normé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un des repères cochés, un vecteur est divisé par la longueur du côté entier, au lieu de sa moitié."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas normé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs d'un des repères cochés ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs portés par des côtés parallèles ne forment pas un repère."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas normé",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des repères cochés a des axes perpendiculaires, mais ses vecteurs ne sont pas de longueur $1$."
+			}
+		},
+		{
+			"description": "Coefficients mal placés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un des repères cochés, chaque côté est divisé par la longueur de l'autre."
+			}
+		},
+		{
+			"description": "Côtés du losange",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés d'un losange ne sont pas forcément perpendiculaires, et ceux-ci ne mesurent pas $1$."
+			}
+		}
+	]
+}

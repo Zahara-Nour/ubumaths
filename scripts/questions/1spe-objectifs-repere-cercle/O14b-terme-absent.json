@@ -1,0 +1,848 @@
+{
+	"id": "64c69f95-51b5-4284-8a24-70c33717fd58",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-419"
+	},
+	"title": "Trouver le centre et le rayon d'un cercle à partir de son équation développée : cas 2",
+	"description": "Équation développée sans terme en x, sans terme en y ou sans constante.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation :\n\n$$x^2+y^2-8x-9=0$$\n\nLe centre de $\\mathcal{C}$ est $\\Omega(?\\,;\\,?)$ et son rayon est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "-8",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "8",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Terme absent",
+							"message": "Il n'y a pas de terme en $y$ : le carré de $y$ est déjà seul."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Carré du rayon",
+							"message": "C'est le carré du rayon : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "3",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2-8x=(x-4)^2-16$.",
+					"L'équation s'écrit $(x-4)^2-16+y^2-9=0$, c'est-à-dire $(x-4)^2+y^2=25$.",
+					"Le centre est $\\Omega(\\textcolor{{{color:primary.0}}}{ 4 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 0 })$ et le rayon est $r=\\sqrt{25}=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "Écris les termes en $x$, puis les termes en $y$, sous la forme d'un carré moins un nombre."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation :\n\n$$x^2+y^2+6y-7=0$$\n\nLe centre de $\\mathcal{C}$ est $\\Omega(?\\,;\\,?)$ et son rayon est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Terme absent",
+							"message": "Il n'y a pas de terme en $x$ : le carré de $x$ est déjà seul."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "6",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "-6",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Carré du rayon",
+							"message": "C'est le carré du rayon : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{7}",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y^2+6y=(y+3)^2-9$.",
+					"L'équation s'écrit $x^2+(y+3)^2-9-7=0$, c'est-à-dire $x^2+(y+3)^2=16$.",
+					"Le centre est $\\Omega(\\textcolor{{{color:primary.0}}}{ 0 }\\,;\\,\\textcolor{{{color:primary.0}}}{ -3 })$ et le rayon est $r=\\sqrt{16}=\\textcolor{{{color:primary.0}}}{ 4 }$."
+				]
+			},
+			"hint": "Écris les termes en $x$, puis les termes en $y$, sous la forme d'un carré moins un nombre."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation :\n\n$$x^2+y^2-6x-8y=0$$\n\nLe centre de $\\mathcal{C}$ est $\\Omega(?\\,;\\,?)$ et son rayon est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "-6",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "6",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "-8",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "8",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Carré du rayon",
+							"message": "C'est le carré du rayon : il reste à prendre la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2-6x=(x-3)^2-9$ et $y^2-8y=(y-4)^2-16$.",
+					"L'équation s'écrit $(x-3)^2-9+(y-4)^2-16=0$, c'est-à-dire $(x-3)^2+(y-4)^2=25$.",
+					"Le centre est $\\Omega(\\textcolor{{{color:primary.0}}}{ 3 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 4 })$ et le rayon est $r=\\sqrt{25}=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "Écris les termes en $x$, puis les termes en $y$, sous la forme d'un carré moins un nombre."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation :\n\n$$x^2+y^2-10y+18=0$$\n\nLe centre de $\\mathcal{C}$ est $\\Omega(?\\,;\\,?)$ et son rayon est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Terme absent",
+							"message": "Il n'y a pas de terme en $x$ : le carré de $x$ est déjà seul."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "-10",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "10",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\sqrt{7}",
+					"expectedErrors": [
+						{
+							"answer": "7",
+							"label": "Carré du rayon",
+							"message": "C'est le carré du rayon : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "3\\sqrt{2}",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y^2-10y=(y-5)^2-25$.",
+					"L'équation s'écrit $x^2+(y-5)^2-25+18=0$, c'est-à-dire $x^2+(y-5)^2=7$.",
+					"Le centre est $\\Omega(\\textcolor{{{color:primary.0}}}{ 0 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 5 })$ et le rayon est $r=\\textcolor{{{color:primary.0}}}{ \\sqrt{7} }$."
+				]
+			},
+			"hint": "Écris les termes en $x$, puis les termes en $y$, sous la forme d'un carré moins un nombre."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation :\n\n$$x^2+y^2+4x-8=0$$\n\nLe centre de $\\mathcal{C}$ est $\\Omega(?\\,;\\,?)$ et son rayon est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "4",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "-4",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Terme absent",
+							"message": "Il n'y a pas de terme en $y$ : le carré de $y$ est déjà seul."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Carré du rayon",
+							"message": "C'est le carré du rayon : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "2\\sqrt{2}",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2+4x=(x+2)^2-4$.",
+					"L'équation s'écrit $(x+2)^2-4+y^2-8=0$, c'est-à-dire $(x+2)^2+y^2=12$.",
+					"Le centre est $\\Omega(\\textcolor{{{color:primary.0}}}{ -2 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 0 })$ et le rayon est $r=\\sqrt{12}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{3} }$."
+				]
+			},
+			"hint": "Écris les termes en $x$, puis les termes en $y$, sous la forme d'un carré moins un nombre."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation :\n\n$$x^2+y^2+2x-6y=0$$\n\nLe centre de $\\mathcal{C}$ est $\\Omega(?\\,;\\,?)$ et son rayon est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "2",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "-2",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+						},
+						{
+							"answer": "-6",
+							"label": "Coefficient",
+							"message": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+						},
+						{
+							"answer": "6",
+							"label": "Moitié oubliée",
+							"message": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\sqrt{10}",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Carré du rayon",
+							"message": "C'est le carré du rayon : il reste à prendre la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2+2x=(x+1)^2-1$ et $y^2-6y=(y-3)^2-9$.",
+					"L'équation s'écrit $(x+1)^2-1+(y-3)^2-9=0$, c'est-à-dire $(x+1)^2+(y-3)^2=10$.",
+					"Le centre est $\\Omega(\\textcolor{{{color:primary.0}}}{ -1 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 3 })$ et le rayon est $r=\\textcolor{{{color:primary.0}}}{ \\sqrt{10} }$."
+				]
+			},
+			"hint": "Écris les termes en $x$, puis les termes en $y$, sous la forme d'un carré moins un nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-4", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-8", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["8", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Terme absent",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de terme en $y$ : le carré de $y$ est déjà seul."
+			}
+		},
+		{
+			"description": "Carré du rayon",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-3", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme absent",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de terme en $x$ : le carré de $x$ est déjà seul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Carré du rayon",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-3", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-3", "\\sqrt{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "4", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-6", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "-4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "-8", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "8", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Carré du rayon",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "4", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "5", "\\sqrt{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme absent",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "5", "\\sqrt{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de terme en $x$ : le carré de $x$ est déjà seul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "-5", "\\sqrt{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "-10", "\\sqrt{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "10", "\\sqrt{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Carré du rayon",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "5", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "5", "3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-2", "0", "2\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2", "0", "2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "0", "2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4", "0", "2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Terme absent",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-2", "1", "2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de terme en $y$ : le carré de $y$ est déjà seul."
+			}
+		},
+		{
+			"description": "Carré du rayon",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-2", "0", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-2", "0", "2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation développée n'est pas le carré du rayon : forme d'abord les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "3", "\\sqrt{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "3", "\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2", "3", "\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2", "3", "\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "-3", "\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le carré doit s'annuler en cette valeur."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "-6", "\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de l'équation : le double produit fait intervenir le double de la coordonnée du centre."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "6", "\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre la moitié : le coefficient vient d'un double produit."
+			}
+		},
+		{
+			"description": "Carré du rayon",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "3", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré du rayon : il reste à prendre la racine carrée."
+			}
+		}
+	]
+}

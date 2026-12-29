@@ -1,0 +1,401 @@
+{
+	"id": "12163d17-01a2-4cf2-a87c-aefc94c30491",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-417"
+	},
+	"title": "Donner un vecteur normal à une droite : cas 1",
+	"description": "Équation cartésienne : une variable absente, des termes des deux côtés ou dans le désordre.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$2x-5=0$$\n\nUn vecteur normal à $d$ est $\\vec{n}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(2;0)",
+					"expectedErrors": [
+						{
+							"answer": "(2;-5)",
+							"label": "Variable absente",
+							"message": "Une variable absente a pour coefficient $0$ ; la constante n'est pas une coordonnée du vecteur normal."
+						},
+						{
+							"answer": "(0;2)",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y$ est absent : son coefficient est $0$.",
+					"Les coefficients de $x$ et de $y$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}2\\\\0\\end{pmatrix} }$. Tout vecteur colinéaire non nul convient aussi."
+				]
+			},
+			"hint": "Dans une équation $ax+by+c=0$, les coefficients de $x$ et de $y$ sont les coordonnées d'un vecteur normal."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$3x=2y-1$$\n\nUn vecteur normal à $d$ est $\\vec{n}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(3;-2)",
+					"expectedErrors": [
+						{
+							"answer": "(3;2)",
+							"label": "Termes des deux côtés",
+							"message": "Rassemble d'abord tous les termes du même côté : un terme qui change de côté change de signe."
+						},
+						{
+							"answer": "(2;3)",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit l'équation sous la forme $ax+by+c=0$ : $3x-2y+1=0$.",
+					"Les coefficients de $x$ et de $y$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}3\\\\-2\\end{pmatrix} }$. Tout vecteur colinéaire non nul convient aussi."
+				]
+			},
+			"hint": "Dans une équation $ax+by+c=0$, les coefficients de $x$ et de $y$ sont les coordonnées d'un vecteur normal."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$3y+6=0$$\n\nUn vecteur normal à $d$ est $\\vec{n}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(0;3)",
+					"expectedErrors": [
+						{
+							"answer": "(3;6)",
+							"label": "Variable absente",
+							"message": "Une variable absente a pour coefficient $0$ ; la constante n'est pas une coordonnée du vecteur normal."
+						},
+						{
+							"answer": "(-3;0)",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est absent : son coefficient est $0$.",
+					"Les coefficients de $x$ et de $y$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}0\\\\3\\end{pmatrix} }$. Tout vecteur colinéaire non nul convient aussi."
+				]
+			},
+			"hint": "Dans une équation $ax+by+c=0$, les coefficients de $x$ et de $y$ sont les coordonnées d'un vecteur normal."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$y-4x+2=0$$\n\nUn vecteur normal à $d$ est $\\vec{n}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(-4;1)",
+					"expectedErrors": [
+						{
+							"answer": "(1;-4)",
+							"label": "Ordre des termes",
+							"message": "La première coordonnée est le coefficient de $x$, même s'il est écrit en second."
+						},
+						{
+							"answer": "(-1;-4)",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit l'équation sous la forme $ax+by+c=0$ : $-4x+y+2=0$.",
+					"Les coefficients de $x$ et de $y$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}-4\\\\1\\end{pmatrix} }$. Tout vecteur colinéaire non nul convient aussi."
+				]
+			},
+			"hint": "Dans une équation $ax+by+c=0$, les coefficients de $x$ et de $y$ sont les coordonnées d'un vecteur normal."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$x=3y+4$$\n\nUn vecteur normal à $d$ est $\\vec{n}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(1;-3)",
+					"expectedErrors": [
+						{
+							"answer": "(1;3)",
+							"label": "Termes des deux côtés",
+							"message": "Rassemble d'abord tous les termes du même côté : un terme qui change de côté change de signe."
+						},
+						{
+							"answer": "(3;1)",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit l'équation sous la forme $ax+by+c=0$ : $x-3y-4=0$.",
+					"Les coefficients de $x$ et de $y$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}1\\\\-3\\end{pmatrix} }$. Tout vecteur colinéaire non nul convient aussi."
+				]
+			},
+			"hint": "Dans une équation $ax+by+c=0$, les coefficients de $x$ et de $y$ sont les coordonnées d'un vecteur normal."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$5+2y=7x$$\n\nUn vecteur normal à $d$ est $\\vec{n}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(-7;2)",
+					"expectedErrors": [
+						{
+							"answer": "(7;2)",
+							"label": "Termes des deux côtés",
+							"message": "Rassemble d'abord tous les termes du même côté : un terme qui change de côté change de signe."
+						},
+						{
+							"answer": "(5;2)",
+							"label": "Constante",
+							"message": "La constante n'est pas une coordonnée du vecteur normal."
+						},
+						{
+							"answer": "(-2;-7)",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit l'équation sous la forme $ax+by+c=0$ : $-7x+2y+5=0$.",
+					"Les coefficients de $x$ et de $y$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{n}\\begin{pmatrix}-7\\\\2\\end{pmatrix} }$. Tout vecteur colinéaire non nul convient aussi."
+				]
+			},
+			"hint": "Dans une équation $ax+by+c=0$, les coefficients de $x$ et de $y$ sont les coordonnées d'un vecteur normal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;0)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variable absente",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(2;-5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une variable absente a pour coefficient $0$ ; la constante n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(0;2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(3;-2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes des deux côtés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(3;2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rassemble d'abord tous les termes du même côté : un terme qui change de côté change de signe."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(2;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(0;3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variable absente",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(3;6)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une variable absente a pour coefficient $0$ ; la constante n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(-3;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(-4;1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(1;-4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est le coefficient de $x$, même s'il est écrit en second."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(-1;-4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(1;-3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes des deux côtés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(1;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rassemble d'abord tous les termes du même côté : un terme qui change de côté change de signe."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(3;1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(-7;2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes des deux côtés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(7;2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rassemble d'abord tous les termes du même côté : un terme qui change de côté change de signe."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(5;2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(-2;-7)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		}
+	]
+}

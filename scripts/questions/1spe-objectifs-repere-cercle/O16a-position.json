@@ -1,0 +1,430 @@
+{
+	"id": "8df0d71b-519f-4e9b-b76a-4865c02470b1",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-418"
+	},
+	"title": "Dire si un point est sur un cercle, à l'intérieur ou à l'extérieur",
+	"description": "Cercle donné par une équation, ou par son centre et son rayon.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation $(x-2)^2+(y+1)^2=25$, et le point $A(5\\,;\\,3)$.\n\nLe point $A$ est :\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "À l'intérieur",
+							"message": "À l'intérieur, la distance au centre est plus petite que le rayon."
+						},
+						{
+							"answer": "2",
+							"label": "À l'extérieur",
+							"message": "À l'extérieur, la distance au centre est plus grande que le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est $\\Omega(2\\,;\\,-1)$ et $r^2=25$.",
+					"$\\Omega A^2=3^2+4^2=25$.",
+					"$25=25$ : $A$ est **sur le cercle**."
+				]
+			},
+			"hint": "Compare la distance de $A$ au centre et le rayon, ou leurs carrés."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation $(x+1)^2+(y-3)^2=10$, et le point $A(1\\,;\\,5)$.\n\nLe point $A$ est :\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sur le cercle",
+							"message": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+						},
+						{
+							"answer": "2",
+							"label": "À l'extérieur",
+							"message": "À l'extérieur, la distance au centre est plus grande que le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est $\\Omega(-1\\,;\\,3)$ et $r^2=10$.",
+					"$\\Omega A^2=2^2+2^2=8$.",
+					"$8<10$ : $A$ est **à l'intérieur du cercle**."
+				]
+			},
+			"hint": "Compare la distance de $A$ au centre et le rayon, ou leurs carrés."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(0\\,;\\,2)$ et de rayon $\\sqrt{13}$, et le point $A(3\\,;\\,5)$.\n\nLe point $A$ est :\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sur le cercle",
+							"message": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+						},
+						{
+							"answer": "1",
+							"label": "À l'intérieur",
+							"message": "À l'intérieur, la distance au centre est plus petite que le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Omega A^2=3^2+3^2=18$ et $r^2=13$.",
+					"$18>13$ : $A$ est **à l'extérieur du cercle**."
+				]
+			},
+			"hint": "Compare la distance de $A$ au centre et le rayon, ou leurs carrés."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation $(x-4)^2+y^2=9$, et le point $A(2\\,;\\,2)$.\n\nLe point $A$ est :\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sur le cercle",
+							"message": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+						},
+						{
+							"answer": "2",
+							"label": "À l'extérieur",
+							"message": "À l'extérieur, la distance au centre est plus grande que le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est $\\Omega(4\\,;\\,0)$ et $r^2=9$.",
+					"$\\Omega A^2=(-2)^2+2^2=8$.",
+					"$8<9$ : $A$ est **à l'intérieur du cercle**."
+				]
+			},
+			"hint": "Compare la distance de $A$ au centre et le rayon, ou leurs carrés."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(-3\\,;\\,-2)$ et de rayon $4$, et le point $A(1\\,;\\,-1)$.\n\nLe point $A$ est :\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sur le cercle",
+							"message": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+						},
+						{
+							"answer": "1",
+							"label": "À l'intérieur",
+							"message": "À l'intérieur, la distance au centre est plus petite que le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Omega A^2=4^2+1^2=17$ et $r^2=16$.",
+					"$17>16$ : $A$ est **à l'extérieur du cercle**."
+				]
+			},
+			"hint": "Compare la distance de $A$ au centre et le rayon, ou leurs carrés."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation $(x-1)^2+(y-4)^2=20$, et le point $A(-3\\,;\\,2)$.\n\nLe point $A$ est :\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "À l'intérieur",
+							"message": "À l'intérieur, la distance au centre est plus petite que le rayon."
+						},
+						{
+							"answer": "2",
+							"label": "À l'extérieur",
+							"message": "À l'extérieur, la distance au centre est plus grande que le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est $\\Omega(1\\,;\\,4)$ et $r^2=20$.",
+					"$\\Omega A^2=(-4)^2+(-2)^2=20$.",
+					"$20=20$ : $A$ est **sur le cercle**."
+				]
+			},
+			"hint": "Compare la distance de $A$ au centre et le rayon, ou leurs carrés."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ de centre $\\Omega(-2\\,;\\,1)$ et de rayon $2\\sqrt{3}$, et le point $A(1\\,;\\,2)$.\n\nLe point $A$ est :\n\n```choix\nmelanger: non\n- sur le cercle\n- à l'intérieur du cercle\n- à l'extérieur du cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sur le cercle",
+							"message": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+						},
+						{
+							"answer": "2",
+							"label": "À l'extérieur",
+							"message": "À l'extérieur, la distance au centre est plus grande que le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Omega A^2=3^2+1^2=10$ et $r^2=12$.",
+					"$10<12$ : $A$ est **à l'intérieur du cercle**."
+				]
+			},
+			"hint": "Compare la distance de $A$ au centre et le rayon, ou leurs carrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "À l'intérieur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'intérieur, la distance au centre est plus petite que le rayon."
+			}
+		},
+		{
+			"description": "À l'extérieur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'extérieur, la distance au centre est plus grande que le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur le cercle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "À l'extérieur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'extérieur, la distance au centre est plus grande que le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur le cercle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "À l'intérieur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'intérieur, la distance au centre est plus petite que le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur le cercle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "À l'extérieur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'extérieur, la distance au centre est plus grande que le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur le cercle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "À l'intérieur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'intérieur, la distance au centre est plus petite que le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "À l'intérieur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'intérieur, la distance au centre est plus petite que le rayon."
+			}
+		},
+		{
+			"description": "À l'extérieur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'extérieur, la distance au centre est plus grande que le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur le cercle",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la distance du point au centre et le rayon : elles ne sont pas égales."
+			}
+		},
+		{
+			"description": "À l'extérieur",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'extérieur, la distance au centre est plus grande que le rayon."
+			}
+		}
+	]
+}

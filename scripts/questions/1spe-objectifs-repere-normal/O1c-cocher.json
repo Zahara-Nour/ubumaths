@@ -1,0 +1,464 @@
+{
+	"id": "2f27c074-e2de-4b56-a091-eaaa8aeec951",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-417"
+	},
+	"title": "Donner un vecteur normal à une droite : cas 3",
+	"description": "Cocher tous les vecteurs normaux, vecteurs directeurs parmi les choix.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$2x-3y+5=0$$\n\nLes vecteurs normaux à $d$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}2\\\\-3\\end{pmatrix}$\n- $\\begin{pmatrix}-2\\\\3\\end{pmatrix}$\n- $\\begin{pmatrix}3\\\\2\\end{pmatrix}$\n- $\\begin{pmatrix}2\\\\3\\end{pmatrix}$\n- $\\begin{pmatrix}2\\\\5\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						},
+						{
+							"answer": "3",
+							"label": "Un signe changé",
+							"message": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+						},
+						{
+							"answer": "4",
+							"label": "Constante",
+							"message": "La constante n'est pas une coordonnée d'un vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $x$ et de $y$ donnent le vecteur normal $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}2\\\\-3\\end{pmatrix} }$.",
+					"Tout vecteur colinéaire non nul convient aussi : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}-2\\\\3\\end{pmatrix} }=-\\begin{pmatrix}2\\\\-3\\end{pmatrix}$.",
+					"$\\begin{pmatrix}3\\\\2\\end{pmatrix}$ est un vecteur directeur de $d$."
+				]
+			},
+			"hint": "Une droite a une infinité de vecteurs normaux : ils sont tous colinéaires."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$4x+y+2=0$$\n\nLes vecteurs normaux à $d$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}4\\\\1\\end{pmatrix}$\n- $\\begin{pmatrix}8\\\\2\\end{pmatrix}$\n- $\\begin{pmatrix}-1\\\\4\\end{pmatrix}$\n- $\\begin{pmatrix}4\\\\-1\\end{pmatrix}$\n- $\\begin{pmatrix}4\\\\2\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						},
+						{
+							"answer": "3",
+							"label": "Un signe changé",
+							"message": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+						},
+						{
+							"answer": "4",
+							"label": "Constante",
+							"message": "La constante n'est pas une coordonnée d'un vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $x$ et de $y$ donnent le vecteur normal $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}4\\\\1\\end{pmatrix} }$.",
+					"Tout vecteur colinéaire non nul convient aussi : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}8\\\\2\\end{pmatrix} }=2\\begin{pmatrix}4\\\\1\\end{pmatrix}$.",
+					"$\\begin{pmatrix}-1\\\\4\\end{pmatrix}$ est un vecteur directeur de $d$."
+				]
+			},
+			"hint": "Une droite a une infinité de vecteurs normaux : ils sont tous colinéaires."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$-x+2y+3=0$$\n\nLes vecteurs normaux à $d$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}-1\\\\2\\end{pmatrix}$\n- $\\begin{pmatrix}-3\\\\6\\end{pmatrix}$\n- $\\begin{pmatrix}-2\\\\-1\\end{pmatrix}$\n- $\\begin{pmatrix}-1\\\\-2\\end{pmatrix}$\n- $\\begin{pmatrix}-1\\\\3\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						},
+						{
+							"answer": "3",
+							"label": "Un signe changé",
+							"message": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+						},
+						{
+							"answer": "4",
+							"label": "Constante",
+							"message": "La constante n'est pas une coordonnée d'un vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $x$ et de $y$ donnent le vecteur normal $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}-1\\\\2\\end{pmatrix} }$.",
+					"Tout vecteur colinéaire non nul convient aussi : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}-3\\\\6\\end{pmatrix} }=3\\begin{pmatrix}-1\\\\2\\end{pmatrix}$.",
+					"$\\begin{pmatrix}-2\\\\-1\\end{pmatrix}$ est un vecteur directeur de $d$."
+				]
+			},
+			"hint": "Une droite a une infinité de vecteurs normaux : ils sont tous colinéaires."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$3x+5y-1=0$$\n\nLes vecteurs normaux à $d$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}3\\\\5\\end{pmatrix}$\n- $\\begin{pmatrix}-6\\\\-10\\end{pmatrix}$\n- $\\begin{pmatrix}-5\\\\3\\end{pmatrix}$\n- $\\begin{pmatrix}3\\\\-5\\end{pmatrix}$\n- $\\begin{pmatrix}3\\\\-1\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						},
+						{
+							"answer": "3",
+							"label": "Un signe changé",
+							"message": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+						},
+						{
+							"answer": "4",
+							"label": "Constante",
+							"message": "La constante n'est pas une coordonnée d'un vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $x$ et de $y$ donnent le vecteur normal $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}3\\\\5\\end{pmatrix} }$.",
+					"Tout vecteur colinéaire non nul convient aussi : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}-6\\\\-10\\end{pmatrix} }=-2\\begin{pmatrix}3\\\\5\\end{pmatrix}$.",
+					"$\\begin{pmatrix}-5\\\\3\\end{pmatrix}$ est un vecteur directeur de $d$."
+				]
+			},
+			"hint": "Une droite a une infinité de vecteurs normaux : ils sont tous colinéaires."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$x-4y+2=0$$\n\nLes vecteurs normaux à $d$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}1\\\\-4\\end{pmatrix}$\n- $\\begin{pmatrix}-1\\\\4\\end{pmatrix}$\n- $\\begin{pmatrix}4\\\\1\\end{pmatrix}$\n- $\\begin{pmatrix}1\\\\4\\end{pmatrix}$\n- $\\begin{pmatrix}1\\\\2\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						},
+						{
+							"answer": "3",
+							"label": "Un signe changé",
+							"message": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+						},
+						{
+							"answer": "4",
+							"label": "Constante",
+							"message": "La constante n'est pas une coordonnée d'un vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $x$ et de $y$ donnent le vecteur normal $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}1\\\\-4\\end{pmatrix} }$.",
+					"Tout vecteur colinéaire non nul convient aussi : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}-1\\\\4\\end{pmatrix} }=-\\begin{pmatrix}1\\\\-4\\end{pmatrix}$.",
+					"$\\begin{pmatrix}4\\\\1\\end{pmatrix}$ est un vecteur directeur de $d$."
+				]
+			},
+			"hint": "Une droite a une infinité de vecteurs normaux : ils sont tous colinéaires."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation :\n\n$$5x+2y-3=0$$\n\nLes vecteurs normaux à $d$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}5\\\\2\\end{pmatrix}$\n- $\\begin{pmatrix}-10\\\\-4\\end{pmatrix}$\n- $\\begin{pmatrix}-2\\\\5\\end{pmatrix}$\n- $\\begin{pmatrix}5\\\\-2\\end{pmatrix}$\n- $\\begin{pmatrix}5\\\\-3\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur directeur",
+							"message": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+						},
+						{
+							"answer": "3",
+							"label": "Un signe changé",
+							"message": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+						},
+						{
+							"answer": "4",
+							"label": "Constante",
+							"message": "La constante n'est pas une coordonnée d'un vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $x$ et de $y$ donnent le vecteur normal $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}5\\\\2\\end{pmatrix} }$.",
+					"Tout vecteur colinéaire non nul convient aussi : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}-10\\\\-4\\end{pmatrix} }=-2\\begin{pmatrix}5\\\\2\\end{pmatrix}$.",
+					"$\\begin{pmatrix}-2\\\\5\\end{pmatrix}$ est un vecteur directeur de $d$."
+				]
+			},
+			"hint": "Une droite a une infinité de vecteurs normaux : ils sont tous colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "Un signe changé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas une coordonnée d'un vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "Un signe changé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas une coordonnée d'un vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "Un signe changé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas une coordonnée d'un vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "Un signe changé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas une coordonnée d'un vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "Un signe changé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas une coordonnée d'un vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur directeur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur dirige la droite : un vecteur normal lui est orthogonal."
+			}
+		},
+		{
+			"description": "Un signe changé",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare avec les coefficients : une seule coordonnée a changé de signe."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas une coordonnée d'un vecteur normal."
+			}
+		}
+	]
+}

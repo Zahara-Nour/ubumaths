@@ -1,0 +1,656 @@
+{
+	"id": "931b0dbf-7f29-4d3c-9d05-3cafb12e996f",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-332"
+	},
+	"title": "Écrire une équation d'un cercle avec son centre et un de ses points, ou avec un de ses diamètres : cas 2",
+	"description": "Extrémités d'un diamètre.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;\\,2)$ et $B(5\\,;\\,4)$.\n\nUne équation du cercle de diamètre $[AB]$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-3)^2+(y-3)^2=5",
+					"expectedErrors": [
+						{
+							"answer": "(x-3)^2+(y-3)^2=20",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+						},
+						{
+							"answer": "(x-3)^2+(y-3)^2=10",
+							"label": "Moitié du carré",
+							"message": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+						},
+						{
+							"answer": "(x-1)^2+(y-2)^2=20",
+							"label": "Mauvais centre",
+							"message": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+						},
+						{
+							"answer": "(x+3)^2+(y+3)^2=5",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x-3)^2+(y-3)^2=\\sqrt{5}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est le milieu de $[AB]$ : $I(3\\,;\\,3)$.",
+					"Le rayon est $IA$, avec $\\overrightarrow{IA}\\begin{pmatrix}-2\\\\-1\\end{pmatrix}$, donc $r^2=(-2)^2+(-1)^2=5$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-3)^2+(y-3)^2=5 }$."
+				]
+			},
+			"hint": "Où est le centre, si $[AB]$ est un diamètre ? Et combien mesure le rayon ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-3\\,;\\,1)$ et $B(3\\,;\\,5)$.\n\nUne équation du cercle de diamètre $[AB]$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+(y-3)^2=13",
+					"expectedErrors": [
+						{
+							"answer": "x^2+(y-3)^2=52",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+						},
+						{
+							"answer": "x^2+(y-3)^2=26",
+							"label": "Moitié du carré",
+							"message": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+						},
+						{
+							"answer": "(x+3)^2+(y-1)^2=52",
+							"label": "Mauvais centre",
+							"message": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+						},
+						{
+							"answer": "x^2+(y+3)^2=13",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "x^2+(y-3)^2=\\sqrt{13}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est le milieu de $[AB]$ : $I(0\\,;\\,3)$.",
+					"Le rayon est $IA$, avec $\\overrightarrow{IA}\\begin{pmatrix}-3\\\\-2\\end{pmatrix}$, donc $r^2=(-3)^2+(-2)^2=13$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ x^2+(y-3)^2=13 }$."
+				]
+			},
+			"hint": "Où est le centre, si $[AB]$ est un diamètre ? Et combien mesure le rayon ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;\\,-1)$ et $B(4\\,;\\,-7)$.\n\nUne équation du cercle de diamètre $[AB]$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-1)^2+(y+4)^2=18",
+					"expectedErrors": [
+						{
+							"answer": "(x-1)^2+(y+4)^2=72",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+						},
+						{
+							"answer": "(x-1)^2+(y+4)^2=36",
+							"label": "Moitié du carré",
+							"message": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+						},
+						{
+							"answer": "(x+2)^2+(y+1)^2=72",
+							"label": "Mauvais centre",
+							"message": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+						},
+						{
+							"answer": "(x+1)^2+(y-4)^2=18",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x-1)^2+(y+4)^2=3\\sqrt{2}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est le milieu de $[AB]$ : $I(1\\,;\\,-4)$.",
+					"Le rayon est $IA$, avec $\\overrightarrow{IA}\\begin{pmatrix}-3\\\\3\\end{pmatrix}$, donc $r^2=(-3)^2+3^2=18$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-1)^2+(y+4)^2=18 }$."
+				]
+			},
+			"hint": "Où est le centre, si $[AB]$ est un diamètre ? Et combien mesure le rayon ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;\\,6)$ et $B(-4\\,;\\,0)$.\n\nUne équation du cercle de diamètre $[AB]$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+2)^2+(y-3)^2=13",
+					"expectedErrors": [
+						{
+							"answer": "(x+2)^2+(y-3)^2=52",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+						},
+						{
+							"answer": "(x+2)^2+(y-3)^2=26",
+							"label": "Moitié du carré",
+							"message": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+						},
+						{
+							"answer": "x^2+(y-6)^2=52",
+							"label": "Mauvais centre",
+							"message": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+						},
+						{
+							"answer": "(x-2)^2+(y+3)^2=13",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x+2)^2+(y-3)^2=\\sqrt{13}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est le milieu de $[AB]$ : $I(-2\\,;\\,3)$.",
+					"Le rayon est $IA$, avec $\\overrightarrow{IA}\\begin{pmatrix}2\\\\3\\end{pmatrix}$, donc $r^2=2^2+3^2=13$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x+2)^2+(y-3)^2=13 }$."
+				]
+			},
+			"hint": "Où est le centre, si $[AB]$ est un diamètre ? Et combien mesure le rayon ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;\\,-3)$ et $B(6\\,;\\,5)$.\n\nUne équation du cercle de diamètre $[AB]$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-4)^2+(y-1)^2=20",
+					"expectedErrors": [
+						{
+							"answer": "(x-4)^2+(y-1)^2=80",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+						},
+						{
+							"answer": "(x-4)^2+(y-1)^2=40",
+							"label": "Moitié du carré",
+							"message": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+						},
+						{
+							"answer": "(x-2)^2+(y+3)^2=80",
+							"label": "Mauvais centre",
+							"message": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+						},
+						{
+							"answer": "(x+4)^2+(y+1)^2=20",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x-4)^2+(y-1)^2=2\\sqrt{5}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est le milieu de $[AB]$ : $I(4\\,;\\,1)$.",
+					"Le rayon est $IA$, avec $\\overrightarrow{IA}\\begin{pmatrix}-2\\\\-4\\end{pmatrix}$, donc $r^2=(-2)^2+(-4)^2=20$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-4)^2+(y-1)^2=20 }$."
+				]
+			},
+			"hint": "Où est le centre, si $[AB]$ est un diamètre ? Et combien mesure le rayon ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-5\\,;\\,-2)$ et $B(1\\,;\\,0)$.\n\nUne équation du cercle de diamètre $[AB]$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+2)^2+(y+1)^2=10",
+					"expectedErrors": [
+						{
+							"answer": "(x+2)^2+(y+1)^2=40",
+							"label": "Diamètre au lieu du rayon",
+							"message": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+						},
+						{
+							"answer": "(x+2)^2+(y+1)^2=20",
+							"label": "Moitié du carré",
+							"message": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+						},
+						{
+							"answer": "(x+5)^2+(y+2)^2=40",
+							"label": "Mauvais centre",
+							"message": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+						},
+						{
+							"answer": "(x-2)^2+(y-1)^2=10",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x+2)^2+(y+1)^2=\\sqrt{10}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est le milieu de $[AB]$ : $I(-2\\,;\\,-1)$.",
+					"Le rayon est $IA$, avec $\\overrightarrow{IA}\\begin{pmatrix}-3\\\\-1\\end{pmatrix}$, donc $r^2=(-3)^2+(-1)^2=10$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x+2)^2+(y+1)^2=10 }$."
+				]
+			},
+			"hint": "Où est le centre, si $[AB]$ est un diamètre ? Et combien mesure le rayon ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-3)^2+(y-3)^2=5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-3)^2+(y-3)^2=20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "Moitié du carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-3)^2+(y-3)^2=10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-2)^2=20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x+3)^2+(y+3)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-3)^2+(y-3)^2=\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y-3)^2=13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y-3)^2=52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "Moitié du carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y-3)^2=26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+3)^2+(y-1)^2=52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y+3)^2=13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^2+(y-3)^2=\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-1)^2+(y+4)^2=18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-1)^2+(y+4)^2=72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "Moitié du carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-1)^2+(y+4)^2=36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x+1)^2+(y-4)^2=18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-1)^2+(y+4)^2=3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+2)^2+(y-3)^2=13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+2)^2+(y-3)^2=52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "Moitié du carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+2)^2+(y-3)^2=26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["x^2+(y-6)^2=52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-2)^2+(y+3)^2=13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+2)^2+(y-3)^2=\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-1)^2=20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-1)^2=80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "Moitié du carré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-1)^2=40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-2)^2+(y+3)^2=80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+4)^2+(y+1)^2=20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-4)^2+(y-1)^2=2\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur du diamètre : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "Moitié du carré",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du rayon est le quart du carré du diamètre, pas sa moitié."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+5)^2+(y+2)^2=40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est le milieu du diamètre, pas une de ses extrémités."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-1)^2=10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		}
+	]
+}

@@ -1,0 +1,701 @@
+{
+	"id": "b30552f5-1f86-4e58-95a2-4e9fc6622504",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée",
+		"point": "1SPE-437"
+	},
+	"title": "Donner les coordonnées des points d'une figure dans un repère choisi : cas 2",
+	"description": "Repère d'unité 1, longueurs données.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un rectangle avec $AB=6$ et $AD=4$. $I$ est le milieu de $[CD]$.\n\nOn choisit le repère orthonormé d'origine $A$, d'unité $1$, tel que $B$ est sur l'axe des abscisses et $D$ sur l'axe des ordonnées, avec des coordonnées positives.\n\nDans ce repère, les coordonnées de $I$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "6",
+							"label": "Milieu d'un autre côté",
+							"message": "C'est le milieu d'un autre côté : relis l'énoncé."
+						},
+						{
+							"answer": "4",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "2",
+							"label": "Milieu d'un autre côté",
+							"message": "C'est le milieu d'un autre côté : relis l'énoncé."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C(6\\,;\\,4)$ et $D(0\\,;\\,4)$.",
+					"$I$ est le milieu de $[CD]$ : on fait la moyenne des coordonnées.",
+					"Donc $I\\left(\\textcolor{{{color:primary.0}}}{ 3 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 4 }\\right)$."
+				]
+			},
+			"hint": "Fais un dessin, avec les longueurs sur les axes."
+		},
+		{
+			"statement": "$ABC$ est un triangle rectangle en $A$ avec $AB=5$ et $AC=8$. $I$ est le milieu de $[BC]$.\n\nOn choisit le repère orthonormé d'origine $A$, d'unité $1$, tel que $B$ est sur l'axe des abscisses et $C$ sur l'axe des ordonnées, avec des coordonnées positives.\n\nDans ce repère, les coordonnées de $I$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{5}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "5",
+							"label": "Moitié oubliée",
+							"message": "Pour un milieu, on divise la somme des coordonnées par $2$."
+						},
+						{
+							"answer": "4",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "8",
+							"label": "Moitié oubliée",
+							"message": "Pour un milieu, on divise la somme des coordonnées par $2$."
+						},
+						{
+							"answer": "\\frac{5}{2}",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B(5\\,;\\,0)$ et $C(0\\,;\\,8)$.",
+					"$I$ est le milieu de $[BC]$ : on fait la moyenne des coordonnées.",
+					"Donc $I\\left(\\textcolor{{{color:primary.0}}}{ \\dfrac{5}{2} }\\,;\\,\\textcolor{{{color:primary.0}}}{ 4 }\\right)$."
+				]
+			},
+			"hint": "Fais un dessin, avec les longueurs sur les axes."
+		},
+		{
+			"statement": "$ABC$ est un triangle isocèle en $A$ avec $AB=5$ et $BC=6$. $H$ est le milieu de $[BC]$.\n\nOn choisit le repère orthonormé d'origine $H$, d'unité $1$, tel que $C$ est sur l'axe des abscisses et $A$ sur l'axe des ordonnées, avec des coordonnées positives.\n\nDans ce repère, les coordonnées de $A$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Côté pris pour hauteur",
+							"message": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+						},
+						{
+							"answer": "4",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Côté pris pour hauteur",
+							"message": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(AH)$ est la hauteur issue de $A$, et $HC=3$.",
+					"Dans le triangle $AHC$ rectangle en $H$ : $AH^2=5^2-3^2=16$, donc $AH=4$.",
+					"Donc $A\\left(\\textcolor{{{color:primary.0}}}{ 0 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 4 }\\right)$."
+				]
+			},
+			"hint": "Fais un dessin, avec les longueurs sur les axes."
+		},
+		{
+			"statement": "$ABCD$ est un rectangle avec $AB=9$ et $AD=2$. $E$ est le point de $[AB]$ tel que $\\overrightarrow{AE}=\\dfrac{1}{3}\\overrightarrow{AB}$.\n\nOn choisit le repère orthonormé d'origine $A$, d'unité $1$, tel que $B$ est sur l'axe des abscisses et $D$ sur l'axe des ordonnées, avec des coordonnées positives.\n\nDans ce repère, les coordonnées de $E$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{3}",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "6",
+							"label": "Mauvais point",
+							"message": "Le tiers se compte à partir de $A$, et le point est sur l'axe des abscisses."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais point",
+							"message": "Le tiers se compte à partir de $A$, et le point est sur l'axe des abscisses."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B(9\\,;\\,0)$.",
+					"$\\overrightarrow{AE}=\\dfrac{1}{3}\\overrightarrow{AB}$ : l'abscisse de $E$ est $\\dfrac{1}{3}\\times9=3$.",
+					"Donc $E\\left(\\textcolor{{{color:primary.0}}}{ 3 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 0 }\\right)$."
+				]
+			},
+			"hint": "Fais un dessin, avec les longueurs sur les axes."
+		},
+		{
+			"statement": "$ABC$ est un triangle équilatéral de côté $4$. $H$ est le milieu de $[BC]$.\n\nOn choisit le repère orthonormé d'origine $H$, d'unité $1$, tel que $C$ est sur l'axe des abscisses et $A$ sur l'axe des ordonnées, avec des coordonnées positives.\n\nDans ce repère, les coordonnées de $A$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Côté pris pour hauteur",
+							"message": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+						},
+						{
+							"answer": "2\\sqrt{3}",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Côté pris pour hauteur",
+							"message": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+						},
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(AH)$ est la hauteur issue de $A$, et $HC=2$.",
+					"Dans le triangle $AHC$ rectangle en $H$ : $AH^2=4^2-2^2=12$, donc $AH=\\sqrt{12}=2\\sqrt{3}$.",
+					"Donc $A\\left(\\textcolor{{{color:primary.0}}}{ 0 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 2\\sqrt{3} }\\right)$."
+				]
+			},
+			"hint": "Fais un dessin, avec les longueurs sur les axes."
+		},
+		{
+			"statement": "$ABCD$ est un carré de côté $6$. $K$ est le milieu de $[BC]$.\n\nOn choisit le repère orthonormé d'origine $D$, d'unité $1$, tel que $C$ est sur l'axe des abscisses et $A$ sur l'axe des ordonnées, avec des coordonnées positives.\n\nDans ce repère, les coordonnées de $K$ sont $(?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "0",
+							"label": "Mauvais côté",
+							"message": "Place les quatre sommets : $K$ est sur le côté opposé à l'axe des ordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Côté pris pour unité",
+							"message": "L'unité est $1$, pas la longueur du côté."
+						},
+						{
+							"answer": "6",
+							"label": "Mauvais côté",
+							"message": "Place les quatre sommets : $K$ est sur le côté opposé à l'axe des ordonnées."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C(6\\,;\\,0)$ et $B(6\\,;\\,6)$.",
+					"$K$ est le milieu de $[BC]$ : on fait la moyenne des coordonnées.",
+					"Donc $K\\left(\\textcolor{{{color:primary.0}}}{ 6 }\\,;\\,\\textcolor{{{color:primary.0}}}{ 3 }\\right)$."
+				]
+			},
+			"hint": "Fais un dessin, avec les longueurs sur les axes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Milieu d'un autre côté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un autre côté : relis l'énoncé."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Milieu d'un autre côté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le milieu d'un autre côté : relis l'énoncé."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{5}{2}", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un milieu, on divise la somme des coordonnées par $2$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{5}{2}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{5}{2}", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un milieu, on divise la somme des coordonnées par $2$."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{5}{2}", "\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté pris pour hauteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Côté pris pour hauteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{1}{3}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tiers se compte à partir de $A$, et le point est sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tiers se compte à partir de $A$, et le point est sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "2\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté pris pour hauteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2", "2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2\\sqrt{3}", "2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Côté pris pour hauteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est plus courte que le côté : utilise le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["6", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place les quatre sommets : $K$ est sur le côté opposé à l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se lit avec le premier vecteur du repère, l'ordonnée avec le second."
+			}
+		},
+		{
+			"description": "Côté pris pour unité",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["6", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'unité est $1$, pas la longueur du côté."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place les quatre sommets : $K$ est sur le côté opposé à l'axe des ordonnées."
+			}
+		}
+	]
+}

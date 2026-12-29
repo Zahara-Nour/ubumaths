@@ -1,0 +1,566 @@
+{
+	"id": "9af00d38-8fcd-47e0-8516-ecb1d0431ce5",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-332"
+	},
+	"title": "Écrire une équation d'un cercle avec son centre et un de ses points, ou avec un de ses diamètres : cas 1",
+	"description": "Centre et un point du cercle.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $\\Omega(2\\,;\\,1)$ et $A(5\\,;\\,5)$.\n\nUne équation du cercle de centre $\\Omega$ passant par $A$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-2)^2+(y-1)^2=25",
+					"expectedErrors": [
+						{
+							"answer": "(x-2)^2+(y-1)^2=5",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-5)^2+(y-5)^2=25",
+							"label": "Mauvais centre",
+							"message": "Tu as pris $A$ pour centre : c'est un point du cercle."
+						},
+						{
+							"answer": "(x+2)^2+(y+1)^2=25",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x-2)^2+(y-1)^2=7",
+							"label": "Carrés oubliés",
+							"message": "Pour la distance entre deux points, élève les deux différences au carré."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est $\\Omega A$, avec $\\overrightarrow{\\Omega A}\\begin{pmatrix}3\\\\4\\end{pmatrix}$.",
+					"$r^2=\\Omega A^2=3^2+4^2=25$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-2)^2+(y-1)^2=25 }$."
+				]
+			},
+			"hint": "Quel segment est un rayon de ce cercle ? Calcule le carré de sa longueur."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $\\Omega(-1\\,;\\,3)$ et $A(1\\,;\\,2)$.\n\nUne équation du cercle de centre $\\Omega$ passant par $A$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+1)^2+(y-3)^2=5",
+					"expectedErrors": [
+						{
+							"answer": "(x+1)^2+(y-3)^2=\\sqrt{5}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-1)^2+(y-2)^2=5",
+							"label": "Mauvais centre",
+							"message": "Tu as pris $A$ pour centre : c'est un point du cercle."
+						},
+						{
+							"answer": "(x-1)^2+(y+3)^2=5",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x+1)^2+(y-3)^2=3",
+							"label": "Carrés oubliés",
+							"message": "Pour la distance entre deux points, élève les deux différences au carré."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est $\\Omega A$, avec $\\overrightarrow{\\Omega A}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$.",
+					"$r^2=\\Omega A^2=2^2+(-1)^2=5$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x+1)^2+(y-3)^2=5 }$."
+				]
+			},
+			"hint": "Quel segment est un rayon de ce cercle ? Calcule le carré de sa longueur."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $\\Omega(0\\,;\\,-2)$ et $A(3\\,;\\,1)$.\n\nUne équation du cercle de centre $\\Omega$ passant par $A$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+(y+2)^2=18",
+					"expectedErrors": [
+						{
+							"answer": "x^2+(y+2)^2=3\\sqrt{2}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-3)^2+(y-1)^2=18",
+							"label": "Mauvais centre",
+							"message": "Tu as pris $A$ pour centre : c'est un point du cercle."
+						},
+						{
+							"answer": "x^2+(y-2)^2=18",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "x^2+(y+2)^2=6",
+							"label": "Carrés oubliés",
+							"message": "Pour la distance entre deux points, élève les deux différences au carré."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est $\\Omega A$, avec $\\overrightarrow{\\Omega A}\\begin{pmatrix}3\\\\3\\end{pmatrix}$.",
+					"$r^2=\\Omega A^2=3^2+3^2=18$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ x^2+(y+2)^2=18 }$."
+				]
+			},
+			"hint": "Quel segment est un rayon de ce cercle ? Calcule le carré de sa longueur."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $\\Omega(4\\,;\\,-3)$ et $A(-1\\,;\\,-1)$.\n\nUne équation du cercle de centre $\\Omega$ passant par $A$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-4)^2+(y+3)^2=29",
+					"expectedErrors": [
+						{
+							"answer": "(x-4)^2+(y+3)^2=\\sqrt{29}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x+1)^2+(y+1)^2=29",
+							"label": "Mauvais centre",
+							"message": "Tu as pris $A$ pour centre : c'est un point du cercle."
+						},
+						{
+							"answer": "(x+4)^2+(y-3)^2=29",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x-4)^2+(y+3)^2=7",
+							"label": "Carrés oubliés",
+							"message": "Pour la distance entre deux points, élève les deux différences au carré."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est $\\Omega A$, avec $\\overrightarrow{\\Omega A}\\begin{pmatrix}-5\\\\2\\end{pmatrix}$.",
+					"$r^2=\\Omega A^2=(-5)^2+2^2=29$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-4)^2+(y+3)^2=29 }$."
+				]
+			},
+			"hint": "Quel segment est un rayon de ce cercle ? Calcule le carré de sa longueur."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $\\Omega(-2\\,;\\,-4)$ et $A(-6\\,;\\,-3)$.\n\nUne équation du cercle de centre $\\Omega$ passant par $A$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+2)^2+(y+4)^2=17",
+					"expectedErrors": [
+						{
+							"answer": "(x+2)^2+(y+4)^2=\\sqrt{17}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x+6)^2+(y+3)^2=17",
+							"label": "Mauvais centre",
+							"message": "Tu as pris $A$ pour centre : c'est un point du cercle."
+						},
+						{
+							"answer": "(x-2)^2+(y-4)^2=17",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x+2)^2+(y+4)^2=5",
+							"label": "Carrés oubliés",
+							"message": "Pour la distance entre deux points, élève les deux différences au carré."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est $\\Omega A$, avec $\\overrightarrow{\\Omega A}\\begin{pmatrix}-4\\\\1\\end{pmatrix}$.",
+					"$r^2=\\Omega A^2=(-4)^2+1^2=17$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x+2)^2+(y+4)^2=17 }$."
+				]
+			},
+			"hint": "Quel segment est un rayon de ce cercle ? Calcule le carré de sa longueur."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $\\Omega(3\\,;\\,0)$ et $A(1\\,;\\,6)$.\n\nUne équation du cercle de centre $\\Omega$ passant par $A$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-3)^2+y^2=40",
+					"expectedErrors": [
+						{
+							"answer": "(x-3)^2+y^2=2\\sqrt{10}",
+							"label": "Rayon pas au carré",
+							"message": "Le membre de droite est le carré du rayon, pas le rayon."
+						},
+						{
+							"answer": "(x-1)^2+(y-6)^2=40",
+							"label": "Mauvais centre",
+							"message": "Tu as pris $A$ pour centre : c'est un point du cercle."
+						},
+						{
+							"answer": "(x+3)^2+y^2=40",
+							"label": "Signes du centre",
+							"message": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+						},
+						{
+							"answer": "(x-3)^2+y^2=8",
+							"label": "Carrés oubliés",
+							"message": "Pour la distance entre deux points, élève les deux différences au carré."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est $\\Omega A$, avec $\\overrightarrow{\\Omega A}\\begin{pmatrix}-2\\\\6\\end{pmatrix}$.",
+					"$r^2=\\Omega A^2=(-2)^2+6^2=40$.",
+					"Une équation du cercle est $\\textcolor{{{color:primary.0}}}{ (x-3)^2+y^2=40 }$."
+				]
+			},
+			"hint": "Quel segment est un rayon de ce cercle ? Calcule le carré de sa longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-1)^2=25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-1)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-5)^2+(y-5)^2=25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $A$ pour centre : c'est un point du cercle."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+1)^2=25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-1)^2=7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la distance entre deux points, élève les deux différences au carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+1)^2+(y-3)^2=5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+1)^2+(y-3)^2=\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-2)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $A$ pour centre : c'est un point du cercle."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x-1)^2+(y+3)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(x+1)^2+(y-3)^2=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la distance entre deux points, élève les deux différences au carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y+2)^2=18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y+2)^2=3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(x-3)^2+(y-1)^2=18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $A$ pour centre : c'est un point du cercle."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y-2)^2=18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x^2+(y+2)^2=6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la distance entre deux points, élève les deux différences au carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-4)^2+(y+3)^2=29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-4)^2+(y+3)^2=\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+1)^2+(y+1)^2=29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $A$ pour centre : c'est un point du cercle."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x+4)^2+(y-3)^2=29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["(x-4)^2+(y+3)^2=7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la distance entre deux points, élève les deux différences au carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+4)^2=17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+4)^2=\\sqrt{17}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+6)^2+(y+3)^2=17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $A$ pour centre : c'est un point du cercle."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x-2)^2+(y-4)^2=17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["(x+2)^2+(y+4)^2=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la distance entre deux points, élève les deux différences au carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-3)^2+y^2=40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pas au carré",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-3)^2+y^2=2\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est le carré du rayon, pas le rayon."
+			}
+		},
+		{
+			"description": "Mauvais centre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-1)^2+(y-6)^2=40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $A$ pour centre : c'est un point du cercle."
+			}
+		},
+		{
+			"description": "Signes du centre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x+3)^2+y^2=40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées du centre : remplace $x$ et $y$ par ces coordonnées, les deux carrés doivent être nuls."
+			}
+		},
+		{
+			"description": "Carrés oubliés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["(x-3)^2+y^2=8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la distance entre deux points, élève les deux différences au carré."
+			}
+		}
+	]
+}

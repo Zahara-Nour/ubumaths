@@ -1,0 +1,808 @@
+{
+	"id": "bf0f0ab7-e0ed-4317-b50f-868b5c51882c",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-328"
+	},
+	"title": "Dire si un point est le projeté orthogonal d'un autre sur une droite : pas à pas",
+	"description": "Le point est-il sur la droite, puis l'angle est-il droit ?",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $x+2y-5=0$, de vecteur directeur $\\vec{u}\\begin{pmatrix}-2\\\\1\\end{pmatrix}$, et les points $M(3\\,;\\,6)$ et $H(1\\,;\\,2)$.\n\nAvec les coordonnées de $H$, le membre de gauche de l'équation vaut $?$.\n\n$\\overrightarrow{MH}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\n$\\overrightarrow{MH}\\cdot\\vec{u}=?$\n\n$H$ est-il le projeté orthogonal de $M$ sur $d$ ?\n\n```choix\nmelanger: non\n- oui\n- non, car $H$ n'est pas sur $d$\n- non, car $(MH)$ n'est pas perpendiculaire à $d$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Constante oubliée",
+							"message": "Ajoute aussi la constante de l'équation."
+						},
+						{
+							"answer": "10",
+							"label": "Mauvais point",
+							"message": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						},
+						{
+							"answer": "4",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						},
+						{
+							"answer": "8",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Signe",
+							"message": "On ajoute le produit des abscisses et celui des ordonnées."
+						},
+						{
+							"answer": "-10",
+							"label": "Vecteur normal",
+							"message": "Prends le vecteur directeur donné, pas le vecteur normal."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas sur la droite",
+							"message": "Remplace $x$ et $y$ par les coordonnées de $H$ : l'équation est vérifiée."
+						},
+						{
+							"answer": "2",
+							"label": "Pas perpendiculaire",
+							"message": "Compare le vecteur formé par les deux points et un vecteur normal : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1+2\\times2-5=0$ : $H$ est sur $d$.",
+					"$\\overrightarrow{MH}\\begin{pmatrix}-2\\\\-4\\end{pmatrix}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=-2\\times(-2)+(-4)\\times1=0$.",
+					"$H$ **est** le projeté orthogonal de $M$ sur $d$."
+				]
+			},
+			"hint": "Premier test : $H$ est-il sur $d$ ? Second test : les vecteurs sont-ils orthogonaux ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $2x-y+3=0$, de vecteur directeur $\\vec{u}\\begin{pmatrix}1\\\\2\\end{pmatrix}$, et les points $M(4\\,;\\,1)$ et $H(0\\,;\\,3)$.\n\nAvec les coordonnées de $H$, le membre de gauche de l'équation vaut $?$.\n\n$\\overrightarrow{MH}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\n$\\overrightarrow{MH}\\cdot\\vec{u}=?$\n\n$H$ est-il le projeté orthogonal de $M$ sur $d$ ?\n\n```choix\nmelanger: non\n- oui\n- non, car $H$ n'est pas sur $d$\n- non, car $(MH)$ n'est pas perpendiculaire à $d$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Constante oubliée",
+							"message": "Ajoute aussi la constante de l'équation."
+						},
+						{
+							"answer": "10",
+							"label": "Mauvais point",
+							"message": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						},
+						{
+							"answer": "4",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-8",
+							"label": "Signe",
+							"message": "On ajoute le produit des abscisses et celui des ordonnées."
+						},
+						{
+							"answer": "-10",
+							"label": "Vecteur normal",
+							"message": "Prends le vecteur directeur donné, pas le vecteur normal."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas sur la droite",
+							"message": "Remplace $x$ et $y$ par les coordonnées de $H$ : l'équation est vérifiée."
+						},
+						{
+							"answer": "2",
+							"label": "Pas perpendiculaire",
+							"message": "Compare le vecteur formé par les deux points et un vecteur normal : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2\\times0-3+3=0$ : $H$ est sur $d$.",
+					"$\\overrightarrow{MH}\\begin{pmatrix}-4\\\\2\\end{pmatrix}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=-4\\times1+2\\times2=0$.",
+					"$H$ **est** le projeté orthogonal de $M$ sur $d$."
+				]
+			},
+			"hint": "Premier test : $H$ est-il sur $d$ ? Second test : les vecteurs sont-ils orthogonaux ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+y-4=0$, de vecteur directeur $\\vec{u}\\begin{pmatrix}-1\\\\3\\end{pmatrix}$, et les points $M(5\\,;\\,2)$ et $H(1\\,;\\,1)$.\n\nAvec les coordonnées de $H$, le membre de gauche de l'équation vaut $?$.\n\n$\\overrightarrow{MH}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\n$\\overrightarrow{MH}\\cdot\\vec{u}=?$\n\n$H$ est-il le projeté orthogonal de $M$ sur $d$ ?\n\n```choix\nmelanger: non\n- oui\n- non, car $H$ n'est pas sur $d$\n- non, car $(MH)$ n'est pas perpendiculaire à $d$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Constante oubliée",
+							"message": "Ajoute aussi la constante de l'équation."
+						},
+						{
+							"answer": "13",
+							"label": "Mauvais point",
+							"message": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						},
+						{
+							"answer": "6",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "7",
+							"label": "Signe",
+							"message": "On ajoute le produit des abscisses et celui des ordonnées."
+						},
+						{
+							"answer": "-13",
+							"label": "Vecteur normal",
+							"message": "Prends le vecteur directeur donné, pas le vecteur normal."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui",
+							"message": "Vérifie les deux conditions : le point est sur la droite, et l'angle est droit."
+						},
+						{
+							"answer": "1",
+							"label": "Pas sur la droite",
+							"message": "Remplace $x$ et $y$ par les coordonnées de $H$ : l'équation est vérifiée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3\\times1+1-4=0$ : $H$ est sur $d$.",
+					"$\\overrightarrow{MH}\\begin{pmatrix}-4\\\\-1\\end{pmatrix}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=-4\\times(-1)+(-1)\\times3=1$.",
+					"$H$ **n'est pas** le projeté orthogonal de $M$ sur $d$."
+				]
+			},
+			"hint": "Premier test : $H$ est-il sur $d$ ? Second test : les vecteurs sont-ils orthogonaux ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère la droite $d$ d'équation $x-3y+2=0$, de vecteur directeur $\\vec{u}\\begin{pmatrix}3\\\\1\\end{pmatrix}$, et les points $M(0\\,;\\,4)$ et $H(2\\,;\\,-2)$.\n\nAvec les coordonnées de $H$, le membre de gauche de l'équation vaut $?$.\n\n$\\overrightarrow{MH}\\begin{pmatrix}?\\\\?\\end{pmatrix}$\n\n$\\overrightarrow{MH}\\cdot\\vec{u}=?$\n\n$H$ est-il le projeté orthogonal de $M$ sur $d$ ?\n\n```choix\nmelanger: non\n- oui\n- non, car $H$ n'est pas sur $d$\n- non, car $(MH)$ n'est pas perpendiculaire à $d$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Constante oubliée",
+							"message": "Ajoute aussi la constante de l'équation."
+						},
+						{
+							"answer": "-10",
+							"label": "Mauvais point",
+							"message": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-6",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Sens du vecteur",
+							"message": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Somme",
+							"message": "On soustrait les coordonnées, on ne les ajoute pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Signe",
+							"message": "On ajoute le produit des abscisses et celui des ordonnées."
+						},
+						{
+							"answer": "20",
+							"label": "Vecteur normal",
+							"message": "Prends le vecteur directeur donné, pas le vecteur normal."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Oui",
+							"message": "Vérifie les deux conditions : le point est sur la droite, et l'angle est droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas perpendiculaire",
+							"message": "Compare le vecteur formé par les deux points et un vecteur normal : ils sont colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2-3\\times(-2)+2=10$ : $H$ n'est pas sur $d$.",
+					"$\\overrightarrow{MH}\\begin{pmatrix}2\\\\-6\\end{pmatrix}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=2\\times3+(-6)\\times1=0$.",
+					"$H$ **n'est pas** le projeté orthogonal de $M$ sur $d$."
+				]
+			},
+			"hint": "Premier test : $H$ est-il sur $d$ ? Second test : les vecteurs sont-ils orthogonaux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-2", "-4", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "-2", "-4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute aussi la constante de l'équation."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10", "-2", "-4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "2", "-4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "4", "-4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-2", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-2", "8", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-2", "-4", "8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute le produit des abscisses et celui des ordonnées."
+			}
+		},
+		{
+			"description": "Vecteur normal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-2", "-4", "-10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends le vecteur directeur donné, pas le vecteur normal."
+			}
+		},
+		{
+			"description": "Pas sur la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-2", "-4", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées de $H$ : l'équation est vérifiée."
+			}
+		},
+		{
+			"description": "Pas perpendiculaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-2", "-4", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le vecteur formé par les deux points et un vecteur normal : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-4", "2", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-3", "-4", "2", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute aussi la constante de l'équation."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "-4", "2", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "4", "2", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-4", "-2", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-4", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-4", "2", "-8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute le produit des abscisses et celui des ordonnées."
+			}
+		},
+		{
+			"description": "Vecteur normal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-4", "2", "-10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends le vecteur directeur donné, pas le vecteur normal."
+			}
+		},
+		{
+			"description": "Pas sur la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-4", "2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées de $H$ : l'équation est vérifiée."
+			}
+		},
+		{
+			"description": "Pas perpendiculaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-4", "2", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le vecteur formé par les deux points et un vecteur normal : ils sont colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "-1", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "-4", "-1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute aussi la constante de l'équation."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["13", "-4", "-1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "6", "-1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "-1", "7", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute le produit des abscisses et celui des ordonnées."
+			}
+		},
+		{
+			"description": "Vecteur normal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "-1", "-13", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends le vecteur directeur donné, pas le vecteur normal."
+			}
+		},
+		{
+			"description": "Oui",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "-1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : le point est sur la droite, et l'angle est droit."
+			}
+		},
+		{
+			"description": "Pas sur la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ et $y$ par les coordonnées de $H$ : l'équation est vérifiée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "2", "-6", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["8", "2", "-6", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute aussi la constante de l'équation."
+			}
+		},
+		{
+			"description": "Mauvais point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-10", "2", "-6", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées de $M$ : prends celles de $H$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "-2", "-6", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "2", "6", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées de $M$ à celles de $H$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "2", "2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait les coordonnées, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "2", "-6", "12", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute le produit des abscisses et celui des ordonnées."
+			}
+		},
+		{
+			"description": "Vecteur normal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "2", "-6", "20", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends le vecteur directeur donné, pas le vecteur normal."
+			}
+		},
+		{
+			"description": "Oui",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "2", "-6", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : le point est sur la droite, et l'angle est droit."
+			}
+		},
+		{
+			"description": "Pas perpendiculaire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "2", "-6", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le vecteur formé par les deux points et un vecteur normal : ils sont colinéaires."
+			}
+		}
+	]
+}

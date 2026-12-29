@@ -1,0 +1,473 @@
+{
+	"id": "919ca820-8d91-40d6-bc9b-7893f0211028",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-331"
+	},
+	"title": "Calculer la distance d'un point à une droite : cas 2",
+	"description": "Droite donnée par deux points.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 270,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;\\,-3)$, $B(1\\,;\\,-1)$ et $M(0\\,;\\,2)$.\n\nLa distance de $M$ à $(AB)$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{5}",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{10}",
+							"label": "Distance à B",
+							"message": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\2\\end{pmatrix}$ dirige $(AB)$.",
+					"$H$ est sur la droite, donc $\\overrightarrow{AH}=k\\overrightarrow{AB}$ : $H\\left(k\\,;\\,-3+2k\\right)$ et $\\overrightarrow{MH}\\begin{pmatrix}k\\\\-5+2k\\end{pmatrix}$.",
+					"$\\overrightarrow{MH}\\cdot\\overrightarrow{AB}=0$ donne $-10+5k=0$, donc $k=2$.",
+					"Le projeté orthogonal de $M$ est $H(2\\,;\\,1)$, donc $\\overrightarrow{MH}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$.",
+					"La distance est $MH=\\sqrt{2^2+(-1)^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{5} }$."
+				]
+			},
+			"hint": "Cette distance est la plus courte longueur entre $M$ et un point de la droite. Quel est ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;\\,4)$, $B(7\\,;\\,5)$ et $M(-1\\,;\\,9)$.\n\nLa distance de $M$ à $(AB)$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{10}",
+					"expectedErrors": [
+						{
+							"answer": "40",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "5\\sqrt{2}",
+							"label": "Distance à A",
+							"message": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+						},
+						{
+							"answer": "4\\sqrt{5}",
+							"label": "Distance à B",
+							"message": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\1\\end{pmatrix}$ dirige $(AB)$.",
+					"$H$ est sur la droite, donc $\\overrightarrow{AH}=k\\overrightarrow{AB}$ : $H\\left(4+3k\\,;\\,4+k\\right)$ et $\\overrightarrow{MH}\\begin{pmatrix}5+3k\\\\-5+k\\end{pmatrix}$.",
+					"$\\overrightarrow{MH}\\cdot\\overrightarrow{AB}=0$ donne $10+10k=0$, donc $k=-1$.",
+					"Le projeté orthogonal de $M$ est $H(1\\,;\\,3)$, donc $\\overrightarrow{MH}\\begin{pmatrix}2\\\\-6\\end{pmatrix}$.",
+					"La distance est $MH=\\sqrt{2^2+(-6)^2}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{10} }$."
+				]
+			},
+			"hint": "Cette distance est la plus courte longueur entre $M$ et un point de la droite. Quel est ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-4\\,;\\,3)$, $B(-3\\,;\\,2)$ et $M(-3\\,;\\,-2)$.\n\nLa distance de $M$ à $(AB)$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{26}",
+							"label": "Distance à A",
+							"message": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+						},
+						{
+							"answer": "4",
+							"label": "Distance à B",
+							"message": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\-1\\end{pmatrix}$ dirige $(AB)$.",
+					"$H$ est sur la droite, donc $\\overrightarrow{AH}=k\\overrightarrow{AB}$ : $H\\left(-4+k\\,;\\,3-k\\right)$ et $\\overrightarrow{MH}\\begin{pmatrix}-1+k\\\\5-k\\end{pmatrix}$.",
+					"$\\overrightarrow{MH}\\cdot\\overrightarrow{AB}=0$ donne $-6+2k=0$, donc $k=3$.",
+					"Le projeté orthogonal de $M$ est $H(-1\\,;\\,0)$, donc $\\overrightarrow{MH}\\begin{pmatrix}2\\\\2\\end{pmatrix}$.",
+					"La distance est $MH=\\sqrt{2^2+2^2}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{2} }$."
+				]
+			},
+			"hint": "Cette distance est la plus courte longueur entre $M$ et un point de la droite. Quel est ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;\\,-4)$, $B(2\\,;\\,-1)$ et $M(1\\,;\\,4)$.\n\nLa distance de $M$ à $(AB)$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{13}",
+					"expectedErrors": [
+						{
+							"answer": "13",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{65}",
+							"label": "Distance à A",
+							"message": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+						},
+						{
+							"answer": "\\sqrt{26}",
+							"label": "Distance à B",
+							"message": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\3\\end{pmatrix}$ dirige $(AB)$.",
+					"$H$ est sur la droite, donc $\\overrightarrow{AH}=k\\overrightarrow{AB}$ : $H\\left(2k\\,;\\,-4+3k\\right)$ et $\\overrightarrow{MH}\\begin{pmatrix}-1+2k\\\\-8+3k\\end{pmatrix}$.",
+					"$\\overrightarrow{MH}\\cdot\\overrightarrow{AB}=0$ donne $-26+13k=0$, donc $k=2$.",
+					"Le projeté orthogonal de $M$ est $H(4\\,;\\,2)$, donc $\\overrightarrow{MH}\\begin{pmatrix}3\\\\-2\\end{pmatrix}$.",
+					"La distance est $MH=\\sqrt{3^2+(-2)^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{13} }$."
+				]
+			},
+			"hint": "Cette distance est la plus courte longueur entre $M$ et un point de la droite. Quel est ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;\\,-4)$, $B(6\\,;\\,-5)$ et $M(2\\,;\\,2)$.\n\nLa distance de $M$ à $(AB)$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{5}",
+					"expectedErrors": [
+						{
+							"answer": "20",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "2\\sqrt{10}",
+							"label": "Distance à A",
+							"message": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+						},
+						{
+							"answer": "\\sqrt{65}",
+							"label": "Distance à B",
+							"message": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\-1\\end{pmatrix}$ dirige $(AB)$.",
+					"$H$ est sur la droite, donc $\\overrightarrow{AH}=k\\overrightarrow{AB}$ : $H\\left(4+2k\\,;\\,-4-k\\right)$ et $\\overrightarrow{MH}\\begin{pmatrix}2+2k\\\\-6-k\\end{pmatrix}$.",
+					"$\\overrightarrow{MH}\\cdot\\overrightarrow{AB}=0$ donne $10+5k=0$, donc $k=-2$.",
+					"Le projeté orthogonal de $M$ est $H(0\\,;\\,-2)$, donc $\\overrightarrow{MH}\\begin{pmatrix}-2\\\\-4\\end{pmatrix}$.",
+					"La distance est $MH=\\sqrt{(-2)^2+(-4)^2}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{5} }$."
+				]
+			},
+			"hint": "Cette distance est la plus courte longueur entre $M$ et un point de la droite. Quel est ce point ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-3\\,;\\,9)$, $B(0\\,;\\,5)$ et $M(7\\,;\\,4)$.\n\nLa distance de $M$ à $(AB)$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "5\\sqrt{5}",
+							"label": "Distance à A",
+							"message": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+						},
+						{
+							"answer": "5\\sqrt{2}",
+							"label": "Distance à B",
+							"message": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\-4\\end{pmatrix}$ dirige $(AB)$.",
+					"$H$ est sur la droite, donc $\\overrightarrow{AH}=k\\overrightarrow{AB}$ : $H\\left(-3+3k\\,;\\,9-4k\\right)$ et $\\overrightarrow{MH}\\begin{pmatrix}-10+3k\\\\5-4k\\end{pmatrix}$.",
+					"$\\overrightarrow{MH}\\cdot\\overrightarrow{AB}=0$ donne $-50+25k=0$, donc $k=2$.",
+					"Le projeté orthogonal de $M$ est $H(3\\,;\\,1)$, donc $\\overrightarrow{MH}\\begin{pmatrix}-4\\\\-3\\end{pmatrix}$.",
+					"La distance est $MH=\\sqrt{(-4)^2+(-3)^2}=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "Cette distance est la plus courte longueur entre $M$ et un point de la droite. Quel est ce point ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Distance à B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2\\sqrt{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Distance à A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "Distance à B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Distance à A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{26}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "Distance à B",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{13}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Distance à A",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{65}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "Distance à B",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{26}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Distance à A",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "Distance à B",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{65}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Distance à A",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $A$ : il y a un point de la droite plus proche."
+			}
+		},
+		{
+			"description": "Distance à B",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["5\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de $M$ à $B$ : il y a un point de la droite plus proche."
+			}
+		}
+	]
+}

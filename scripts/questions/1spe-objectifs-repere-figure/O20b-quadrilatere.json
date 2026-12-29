@@ -1,0 +1,545 @@
+{
+	"id": "52115bf9-98a8-460a-9415-456b5455403e",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée",
+		"point": "1SPE-437"
+	},
+	"title": "Trouver la nature d'un triangle ou d'un quadrilatère avec des coordonnées : cas 2",
+	"description": "Quadrilatère : parallélogramme, losange, rectangle ou carré.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;\\,2)$, $B(3\\,;\\,5)$, $C(6\\,;\\,9)$ et $D(2\\,;\\,6)$.\n\nLe quadrilatère $ABCD$ est :\n\n```choix\nmelanger: non\n- un parallélogramme, mais ni un losange, ni un rectangle\n- un losange, mais pas un carré\n- un rectangle, mais pas un carré\n- un carré\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Parallélogramme seulement",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "2",
+							"label": "Rectangle",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "3",
+							"label": "Carré",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}4\\\\3\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}4\\\\3\\end{pmatrix}$ : $\\overrightarrow{AB}=\\overrightarrow{DC}$, donc $ABCD$ est un parallélogramme.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=4\\times3+3\\times4=24$ : $ABCD$ n'est pas un rectangle.",
+					"$AB^2=25$ et $AD^2=25$ : $ABCD$ est un losange.",
+					"$ABCD$ est **un losange, mais pas un carré**."
+				]
+			},
+			"hint": "Commence par comparer deux vecteurs portés par des côtés opposés. Regarde ensuite deux côtés consécutifs."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;\\,1)$, $B(6\\,;\\,3)$, $C(5\\,;\\,6)$ et $D(-1\\,;\\,4)$.\n\nLe quadrilatère $ABCD$ est :\n\n```choix\nmelanger: non\n- un parallélogramme, mais ni un losange, ni un rectangle\n- un losange, mais pas un carré\n- un rectangle, mais pas un carré\n- un carré\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Parallélogramme seulement",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "1",
+							"label": "Losange",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "3",
+							"label": "Carré",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}6\\\\2\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}6\\\\2\\end{pmatrix}$ : $\\overrightarrow{AB}=\\overrightarrow{DC}$, donc $ABCD$ est un parallélogramme.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}-1\\\\3\\end{pmatrix}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=6\\times(-1)+2\\times3=0$ : $ABCD$ est un rectangle.",
+					"$AB^2=40$ et $AD^2=10$ : $ABCD$ n'est pas un losange.",
+					"$ABCD$ est **un rectangle, mais pas un carré**."
+				]
+			},
+			"hint": "Commence par comparer deux vecteurs portés par des côtés opposés. Regarde ensuite deux côtés consécutifs."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;\\,-3)$, $B(4\\,;\\,2)$, $C(-1\\,;\\,4)$ et $D(-3\\,;\\,-1)$.\n\nLe quadrilatère $ABCD$ est :\n\n```choix\nmelanger: non\n- un parallélogramme, mais ni un losange, ni un rectangle\n- un losange, mais pas un carré\n- un rectangle, mais pas un carré\n- un carré\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Parallélogramme seulement",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "1",
+							"label": "Losange",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "2",
+							"label": "Rectangle",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\5\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}2\\\\5\\end{pmatrix}$ : $\\overrightarrow{AB}=\\overrightarrow{DC}$, donc $ABCD$ est un parallélogramme.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}-5\\\\2\\end{pmatrix}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=2\\times(-5)+5\\times2=0$ : $ABCD$ est un rectangle.",
+					"$AB^2=29$ et $AD^2=29$ : $ABCD$ est un losange.",
+					"$ABCD$ est **un carré**."
+				]
+			},
+			"hint": "Commence par comparer deux vecteurs portés par des côtés opposés. Regarde ensuite deux côtés consécutifs."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-3\\,;\\,-2)$, $B(2\\,;\\,-1)$, $C(4\\,;\\,2)$ et $D(-1\\,;\\,1)$.\n\nLe quadrilatère $ABCD$ est :\n\n```choix\nmelanger: non\n- un parallélogramme, mais ni un losange, ni un rectangle\n- un losange, mais pas un carré\n- un rectangle, mais pas un carré\n- un carré\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Losange",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "2",
+							"label": "Rectangle",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "3",
+							"label": "Carré",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}5\\\\1\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}5\\\\1\\end{pmatrix}$ : $\\overrightarrow{AB}=\\overrightarrow{DC}$, donc $ABCD$ est un parallélogramme.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}2\\\\3\\end{pmatrix}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=5\\times2+1\\times3=13$ : $ABCD$ n'est pas un rectangle.",
+					"$AB^2=26$ et $AD^2=13$ : $ABCD$ n'est pas un losange.",
+					"$ABCD$ est **un parallélogramme, mais ni un losange, ni un rectangle**."
+				]
+			},
+			"hint": "Commence par comparer deux vecteurs portés par des côtés opposés. Regarde ensuite deux côtés consécutifs."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;\\,4)$, $B(4\\,;\\,2)$, $C(6\\,;\\,5)$ et $D(3\\,;\\,7)$.\n\nLe quadrilatère $ABCD$ est :\n\n```choix\nmelanger: non\n- un parallélogramme, mais ni un losange, ni un rectangle\n- un losange, mais pas un carré\n- un rectangle, mais pas un carré\n- un carré\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Parallélogramme seulement",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "1",
+							"label": "Losange",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "2",
+							"label": "Rectangle",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ : $\\overrightarrow{AB}=\\overrightarrow{DC}$, donc $ABCD$ est un parallélogramme.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}2\\\\3\\end{pmatrix}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=3\\times2+(-2)\\times3=0$ : $ABCD$ est un rectangle.",
+					"$AB^2=13$ et $AD^2=13$ : $ABCD$ est un losange.",
+					"$ABCD$ est **un carré**."
+				]
+			},
+			"hint": "Commence par comparer deux vecteurs portés par des côtés opposés. Regarde ensuite deux côtés consécutifs."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-4\\,;\\,0)$, $B(-2\\,;\\,-6)$, $C(4\\,;\\,-4)$ et $D(2\\,;\\,2)$.\n\nLe quadrilatère $ABCD$ est :\n\n```choix\nmelanger: non\n- un parallélogramme, mais ni un losange, ni un rectangle\n- un losange, mais pas un carré\n- un rectangle, mais pas un carré\n- un carré\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Parallélogramme seulement",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "1",
+							"label": "Losange",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "2",
+							"label": "Rectangle",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\-6\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}2\\\\-6\\end{pmatrix}$ : $\\overrightarrow{AB}=\\overrightarrow{DC}$, donc $ABCD$ est un parallélogramme.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}6\\\\2\\end{pmatrix}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=2\\times6+(-6)\\times2=0$ : $ABCD$ est un rectangle.",
+					"$AB^2=40$ et $AD^2=40$ : $ABCD$ est un losange.",
+					"$ABCD$ est **un carré**."
+				]
+			},
+			"hint": "Commence par comparer deux vecteurs portés par des côtés opposés. Regarde ensuite deux côtés consécutifs."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(3\\,;\\,1)$, $B(4\\,;\\,3)$, $C(1\\,;\\,4)$ et $D(0\\,;\\,2)$.\n\nLe quadrilatère $ABCD$ est :\n\n```choix\nmelanger: non\n- un parallélogramme, mais ni un losange, ni un rectangle\n- un losange, mais pas un carré\n- un rectangle, mais pas un carré\n- un carré\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Losange",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "2",
+							"label": "Rectangle",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						},
+						{
+							"answer": "3",
+							"label": "Carré",
+							"message": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\2\\end{pmatrix}$ et $\\overrightarrow{DC}\\begin{pmatrix}1\\\\2\\end{pmatrix}$ : $\\overrightarrow{AB}=\\overrightarrow{DC}$, donc $ABCD$ est un parallélogramme.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}-3\\\\1\\end{pmatrix}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=1\\times(-3)+2\\times1=-1$ : $ABCD$ n'est pas un rectangle.",
+					"$AB^2=5$ et $AD^2=10$ : $ABCD$ n'est pas un losange.",
+					"$ABCD$ est **un parallélogramme, mais ni un losange, ni un rectangle**."
+				]
+			},
+			"hint": "Commence par comparer deux vecteurs portés par des côtés opposés. Regarde ensuite deux côtés consécutifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallélogramme seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallélogramme seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Losange",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallélogramme seulement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Losange",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Losange",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallélogramme seulement",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Losange",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallélogramme seulement",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Losange",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Losange",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde deux côtés consécutifs : sont-ils perpendiculaires ? Ont-ils la même longueur ?"
+			}
+		}
+	]
+}
