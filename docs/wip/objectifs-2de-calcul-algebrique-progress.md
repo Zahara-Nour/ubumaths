@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie (35 objectifs, validés par David le 2026-12-29) ; étape 2 en cours.
-- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances, Racines carrées, Fractions et quotients validés ; Développer et factoriser ensuite.
+- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances, Racines carrées, Fractions et quotients, Développer et factoriser validés ; restent Formules et choix de l'écriture, puis Python.
 - **En attente de David** : la validation des paquets, un groupe par message.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs.
@@ -174,7 +174,7 @@ Dans aucun paquet : `9408c663` (carte de cours), `efd6bdb4` (démonstration).
 Dans aucun paquet : `3614ae45` (carte de cours) ; `9882dc64` (entier + fraction plus petite que 1, encadrement : c'est
 l'objet du chapitre « nombres réels »).
 
-**Développer et factoriser : PROPOSÉ, à valider.** 16 modèles à créer.
+**Développer et factoriser : validé par David le 2026-12-29.** 16 modèles à créer.
 
 21. Opposé sans parenthèses
     - M'entraîner : `34e569e7`.
