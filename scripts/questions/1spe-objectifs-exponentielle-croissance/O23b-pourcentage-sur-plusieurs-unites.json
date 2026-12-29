@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-293"
+	},
+	"title": "Trouver le pourcentage d'une évolution exponentielle : cas 2",
+	"description": "Évolution sur une durée de plusieurs unités.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au bout de $t$ années, un capital vaut $C(t)={{c}}\\mathrm{e}^{ {{eval:r/100;d}}t }$ euros.\n\nEn ${{n}}$ ans, il augmente d'environ $?\\,\\%$ (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2000|3000|5000"
+				},
+				{
+					"name": "r",
+					"expression": "4|5|6|8"
+				},
+				{
+					"name": "n",
+					"expression": "4..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(exp(r*n/100)-1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*n;a1}}",
+							"label": "Exposant pris pour le taux",
+							"message": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+						},
+						{
+							"answer": "{{eval:100*(exp(r/100)-1);a1}}",
+							"label": "Une seule année",
+							"message": "C'est l'augmentation d'une seule année : on demande ${{n}}$ ans."
+						},
+						{
+							"answer": "{{eval:n*100*(exp(r/100)-1);a1}}",
+							"label": "Taux ajoutés",
+							"message": "Les pourcentages ne s'ajoutent pas : on multiplie ${{n}}$ fois par le facteur annuel."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{n}}$ ans, le capital est multiplié par $\\mathrm{e}^{ {{eval:r/100;d}}\\times {{n}} }=\\mathrm{e}^{ {{eval:r*n/100;d}} }$.",
+					"Ce facteur vaut environ ${{eval:exp(r*n/100);a4}}$, soit $1+\\dfrac{ {{eval:100*(exp(r*n/100)-1);a1}} }{100}$ : la grandeur augmente d'environ ${{eval:100*(exp(r*n/100)-1);a1}}\\,\\%$."
+				]
+			},
+			"hint": "Trouve par quel nombre la grandeur est multipliée, puis traduis-le en pourcentage : $1.2$ veut dire $+20\\,\\%$, $0.7$ veut dire $-30\\,\\%$."
+		},
+		{
+			"statement": "Au bout de $t$ jours, il reste $m(t)={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ grammes d'un corps radioactif.\n\nEn ${{n}}$ jours, sa masse diminue d'environ $?\\,\\%$ (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "50|80|120"
+				},
+				{
+					"name": "r",
+					"expression": "5|6|8|12"
+				},
+				{
+					"name": "n",
+					"expression": "3..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(1-exp(-r*n/100));a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*n;a1}}",
+							"label": "Exposant pris pour le taux",
+							"message": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+						},
+						{
+							"answer": "{{eval:100*(1-exp(-r/100));a1}}",
+							"label": "Un seul jour",
+							"message": "C'est la baisse d'un seul jour : on demande ${{n}}$ jours."
+						},
+						{
+							"answer": "{{eval:100*exp(-r*n/100);a1}}",
+							"label": "Pourcentage restant",
+							"message": "C'est ce qui reste : on demande la baisse."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{n}}$ jours, la masse est multipliée par $\\mathrm{e}^{ -{{eval:r/100;d}}\\times {{n}} }=\\mathrm{e}^{ -{{eval:r*n/100;d}} }$.",
+					"Ce facteur vaut environ ${{eval:exp(-r*n/100);a4}}$, soit $1-\\dfrac{ {{eval:100*(1-exp(-r*n/100));a1}} }{100}$ : la grandeur diminue d'environ ${{eval:100*(1-exp(-r*n/100));a1}}\\,\\%$."
+				]
+			},
+			"hint": "Trouve par quel nombre la grandeur est multipliée, puis traduis-le en pourcentage : $1.2$ veut dire $+20\\,\\%$, $0.7$ veut dire $-30\\,\\%$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3000",
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["35.0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pris pour le taux",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3000",
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["30.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+			}
+		},
+		{
+			"description": "Une seule année",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3000",
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["5.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'augmentation d'une seule année : on demande $6$ ans."
+			}
+		},
+		{
+			"description": "Taux ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3000",
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["30.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les pourcentages ne s'ajoutent pas : on multiplie $6$ fois par le facteur annuel."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "8",
+				"n": "5"
+			},
+			"answers": ["33.0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pris pour le taux",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "8",
+				"n": "5"
+			},
+			"answers": ["40.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+			}
+		},
+		{
+			"description": "Un seul jour",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "8",
+				"n": "5"
+			},
+			"answers": ["7.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la baisse d'un seul jour : on demande $5$ jours."
+			}
+		},
+		{
+			"description": "Pourcentage restant",
+			"variationIndex": 1,
+			"variables": {
+				"c": "80",
+				"r": "8",
+				"n": "5"
+			},
+			"answers": ["67.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui reste : on demande la baisse."
+			}
+		}
+	]
+}

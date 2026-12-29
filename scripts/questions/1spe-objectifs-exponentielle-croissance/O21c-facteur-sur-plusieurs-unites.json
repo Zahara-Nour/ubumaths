@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Écrire la fonction exponentielle d'une situation : cas 2",
+	"description": "Facteur donné pour plusieurs unités de temps.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une population compte ${{c}}$ insectes. Leur nombre est multiplié par ${{if:a==1|\\mathrm{e}|{{if:a==0|1|\\mathrm{e}^{ {{a}} }}}}}$ tous les ${{d}}$ jours.\n\nAu bout de $t$ jours, le nombre d'insectes est $N(t)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|5|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "100|200|500|800"
+				}
+			],
+			"conditions": ["a != d", "a != 1", "abs(a/d) != 1", "gcd(a,d) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\mathrm{e}^{ {{eval:a/d;d}}t }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{a}}t }",
+							"label": "Durée oubliée",
+							"message": "C'est l'exposant pour ${{d}}$ jours : pour une seule, divise ${{a}}$ par ${{d}}$."
+						},
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{eval:a*d}}t }",
+							"label": "Multiplié au lieu de divisé",
+							"message": "Pour ${{d}}$ jours, l'exposant est ${{d}}k={{a}}$ : divise ${{a}}$ par ${{d}}$."
+						},
+						{
+							"answer": "{{c}}\\mathrm{e}^{ -{{eval:a/d;d}}t }",
+							"label": "Signe",
+							"message": "Le nombre d'insectes augmente : l'exposant est positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N(t)={{c}}\\mathrm{e}^{ kt }$, et pour ${{d}}$ jours : $\\mathrm{e}^{ {{d}}k }=\\mathrm{e}^{ {{a}} }$.",
+					"${{d}}k={{a}}$, donc $k={{eval:a/d;d}}$ et $N(t)={{c}}\\mathrm{e}^{ {{eval:a/d;d}}t }$."
+				]
+			},
+			"hint": "Cherche la fonction sous la forme $C\\mathrm{e}^{ kt }$ : $C$ est la valeur de départ."
+		},
+		{
+			"statement": "Un échantillon contient ${{c}}$ mg d'un corps radioactif. Sa masse est divisée par ${{if:a==1|\\mathrm{e}|{{if:a==0|1|\\mathrm{e}^{ {{a}} }}}}}$ tous les ${{d}}$ ans.\n\nAu bout de $t$ années, la masse, en mg, est $m(t)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|5|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "100|200|500|800"
+				}
+			],
+			"conditions": ["a != 1", "gcd(a,d) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\mathrm{e}^{ -{{eval:a/d;d}}t }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ -{{a}}t }",
+							"label": "Durée oubliée",
+							"message": "C'est l'exposant pour ${{d}}$ ans : pour une seule, divise ${{a}}$ par ${{d}}$."
+						},
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{eval:a/d;d}}t }",
+							"label": "Signe",
+							"message": "La masse diminue : l'exposant est négatif."
+						},
+						{
+							"answer": "{{c}}\\mathrm{e}^{ -{{eval:a*d}}t }",
+							"label": "Multiplié au lieu de divisé",
+							"message": "Pour ${{d}}$ ans, l'exposant est ${{d}}k=-{{a}}$ : divise par ${{d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m(t)={{c}}\\mathrm{e}^{ kt }$, et pour ${{d}}$ ans : $\\mathrm{e}^{ {{d}}k }=\\mathrm{e}^{ -{{a}} }$.",
+					"${{d}}k=-{{a}}$, donc $k=-{{eval:a/d;d}}$ et $m(t)={{c}}\\mathrm{e}^{ -{{eval:a/d;d}}t }$."
+				]
+			},
+			"hint": "Cherche la fonction sous la forme $C\\mathrm{e}^{ kt }$ : $C$ est la valeur de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"c": "200"
+			},
+			"answers": ["200\\mathrm{e}^{ 0.75t }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"c": "200"
+			},
+			"answers": ["200\\mathrm{e}^{ 3t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant pour $4$ jours : pour une seule, divise $3$ par $4$."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"c": "200"
+			},
+			"answers": ["200\\mathrm{e}^{ 12t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $4$ jours, l'exposant est $4 k = 3$ : divise $3$ par $4$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"c": "200"
+			},
+			"answers": ["200\\mathrm{e}^{ -0.75t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre d'insectes augmente : l'exposant est positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "5",
+				"c": "100"
+			},
+			"answers": ["100\\mathrm{e}^{ -0.6t }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "5",
+				"c": "100"
+			},
+			"answers": ["100\\mathrm{e}^{ -3t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant pour $5$ ans : pour une seule, divise $3$ par $5$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "5",
+				"c": "100"
+			},
+			"answers": ["100\\mathrm{e}^{ 0.6t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse diminue : l'exposant est négatif."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "5",
+				"c": "100"
+			},
+			"answers": ["100\\mathrm{e}^{ -15t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $5$ ans, l'exposant est $5 k = -3$ : divise par $5$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

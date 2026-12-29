@@ -6,7 +6,7 @@ def _ev(x,d):
     x=x.replace('^','**').replace('&&',' and ').replace('||',' or ')
     env={k:(F(v) if re.fullmatch(r'-?\d+',str(v)) else v) for k,v in d.items()}
     env.update(abs=abs,min=min,max=max,gcd=lambda a,b:math.gcd(int(a),int(b)),
-      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,ln=lambda a:math.log(a),e=math.e,floor=lambda a:F(math.floor(a)),round=lambda a:F(round(a)))
+      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,ln=lambda a:math.log(a),exp=lambda a:math.exp(a),e=math.e,floor=lambda a:F(math.floor(a)),round=lambda a:F(round(a)))
     x=re.sub(r'(?<![\w.])(\d+)(?![\w.])',r'F(\1)',x); env['F']=F
     return eval(x,env)
 def tex(v):
@@ -35,7 +35,9 @@ def res(t,d):
             f=None
             if ';' in s: s,f=s.split(';')
             r=_ev(s[5:] if s.startswith('eval:') else s,d)
-            if isinstance(r,F) or isinstance(r,int):
+            if f and re.fullmatch(r'a\d',f): r=('%.*f'%(int(f[1]),float(r)+1e-12))
+            elif isinstance(r,float): r=('%.10f'%r).rstrip('0').rstrip('.')
+            elif isinstance(r,F) or isinstance(r,int):
                 q=r; r=tex(r)
                 if f=='+' and q>=0: r='+'+r
                 if f=='d': r=('%.10f'%float(q)).rstrip('0').rstrip('.')

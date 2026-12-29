@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Écrire une fonction exponentielle : trouver C puis k",
+	"description": "Le facteur est donné sous la forme d'une exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une culture contient ${{c}}$ bactéries au départ. Leur nombre est multiplié par $\\mathrm{e}^{ {{a}} }$ chaque heure.\n\nAu bout de $t$ heures, il y a $N(t)=C\\mathrm{e}^{ kt }$ bactéries, avec $C=?$ et $k=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "100|200|500|800"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{a}} }",
+							"label": "Valeur au bout d'une heure",
+							"message": "$C$ est la valeur au départ, pour $t=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{a}} }",
+							"label": "Facteur au lieu de k",
+							"message": "Le facteur est $\\mathrm{e}^{k}$ : $k$ est l'exposant, pas l'exponentielle."
+						},
+						{
+							"answer": "-{{a}}",
+							"label": "Signe",
+							"message": "Le nombre de bactéries augmente : $k$ est positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N(0)=C={{c}}$.",
+					"$N(t+1)=N(t)\\times \\mathrm{e}^{ k }$, donc $\\mathrm{e}^{ k }=\\mathrm{e}^{ {{a}} }$ et $k={{a}}$."
+				]
+			},
+			"hint": "$C$ est la valeur pour $t=0$. Pour trouver $k$, écris la valeur pour $t=1$ : $C\\mathrm{e}^{k}$."
+		},
+		{
+			"statement": "On injecte ${{c}}$ mg d'un médicament. La quantité présente dans le sang est divisée par $\\mathrm{e}^{ {{eval:p/10;d}} }$ chaque heure.\n\nAu bout de $t$ heures, il reste $Q(t)=C\\mathrm{e}^{ kt }$ mg, avec $C=?$ et $k=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "20|50|80|100"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ -{{eval:p/10;d}} }",
+							"label": "Valeur au bout d'une heure",
+							"message": "$C$ est la valeur au départ, pour $t=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-{{eval:p/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/10;d}}",
+							"label": "Signe",
+							"message": "Diviser par $\\mathrm{e}^{ {{eval:p/10;d}} }$, c'est multiplier par $\\mathrm{e}^{ -{{eval:p/10;d}} }$ : $k$ est négatif."
+						},
+						{
+							"answer": "\\mathrm{e}^{ -{{eval:p/10;d}} }",
+							"label": "Facteur au lieu de k",
+							"message": "Le facteur est $\\mathrm{e}^{k}$ : $k$ est l'exposant, pas l'exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Q(0)=C={{c}}$.",
+					"Diviser par $\\mathrm{e}^{ {{eval:p/10;d}} }$, c'est multiplier par $\\mathrm{e}^{ -{{eval:p/10;d}} }$, donc $k=-{{eval:p/10;d}}$."
+				]
+			},
+			"hint": "$C$ est la valeur pour $t=0$. Pour trouver $k$, écris la valeur pour $t=1$ : $C\\mathrm{e}^{k}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"a": "3"
+			},
+			"answers": ["200", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur au bout d'une heure (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"a": "3"
+			},
+			"answers": ["200\\mathrm{e}^{ 3 }", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est la valeur au départ, pour $t = 0$."
+			}
+		},
+		{
+			"description": "Facteur au lieu de k (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"a": "3"
+			},
+			"answers": ["200", "\\mathrm{e}^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur est $\\mathrm{e}^{k}$ : $k$ est l'exposant, pas l'exponentielle."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"a": "3"
+			},
+			"answers": ["200", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de bactéries augmente : $k$ est positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "50",
+				"p": "2"
+			},
+			"answers": ["50", "-0.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur au bout d'une heure (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "50",
+				"p": "2"
+			},
+			"answers": ["50\\mathrm{e}^{ -0.2 }", "-0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est la valeur au départ, pour $t = 0$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "50",
+				"p": "2"
+			},
+			"answers": ["50", "0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par $\\mathrm{e}^{ 0.2 }$, c'est multiplier par $\\mathrm{e}^{ -0.2 }$ : $k$ est négatif."
+			}
+		},
+		{
+			"description": "Facteur au lieu de k (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "50",
+				"p": "2"
+			},
+			"answers": ["50", "\\mathrm{e}^{ -0.2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur est $\\mathrm{e}^{k}$ : $k$ est l'exposant, pas l'exponentielle."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

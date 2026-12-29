@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Étudier une concentration pas à pas",
+	"description": "Dérivée, puis instant et valeur du maximum.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$t$ heures après la prise d'un médicament, sa concentration dans le sang, en mg/L, est $C(t)={{a}}t\\mathrm{e}^{ -{{eval:1/d;d}}t }$.\n\nSa dérivée est $C'(t)=?$.\n\nLa concentration est maximale pour $t=?$ et vaut alors environ $?$ mg/L (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}(1-{{eval:1/d;d}}t)\\mathrm{e}^{ -{{eval:1/d;d}}t }",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:a/d;d}}\\mathrm{e}^{ -{{eval:1/d;d}}t }",
+							"label": "Produit des dérivées",
+							"message": "C'est un produit : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{a}}(1+{{eval:1/d;d}}t)\\mathrm{e}^{ -{{eval:1/d;d}}t }",
+							"label": "Signe",
+							"message": "La dérivée de $\\mathrm{e}^{ -{{eval:1/d;d}}t }$ est $-{{eval:1/d;d}}\\mathrm{e}^{ -{{eval:1/d;d}}t }$."
+						},
+						{
+							"answer": "{{a}}(1-t)\\mathrm{e}^{ -{{eval:1/d;d}}t }",
+							"label": "Coefficient oublié",
+							"message": "La dérivée de $\\mathrm{e}^{ -{{eval:1/d;d}}t }$ est $-{{eval:1/d;d}}\\mathrm{e}^{ -{{eval:1/d;d}}t }$ : n'oublie pas ${{eval:1/d;d}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/d;d}}",
+							"label": "Inverse",
+							"message": "$1-{{eval:1/d;d}}t=0$ donne $t=\\dfrac{1}{ {{eval:1/d;d}} }={{d}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Départ",
+							"message": "Pour $t=0$, la concentration est nulle : c'est sa plus petite valeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*d*exp(-1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*d;a1}}",
+							"label": "Exponentielle oubliée",
+							"message": "N'oublie pas le facteur $\\mathrm{e}^{ -1 }$."
+						},
+						{
+							"answer": "{{eval:a*d*exp(1);a1}}",
+							"label": "Signe",
+							"message": "Pour $t={{d}}$, l'exposant vaut $-1$, pas $1$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'(t)={{a}}\\mathrm{e}^{ -{{eval:1/d;d}}t }+{{a}}t\\times\\left(-{{eval:1/d;d}}\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }={{a}}\\left(1-{{eval:1/d;d}}t\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }$.",
+					"$C'(t)$ a le signe de $1-{{eval:1/d;d}}t$ : positif avant ${{d}}$, négatif après. Le maximum est atteint pour $t={{d}}$.",
+					"$C({{d}})={{a}}\\times {{d}}\\mathrm{e}^{ -1 }\\approx {{eval:a*d*exp(-1);a1}}$."
+				]
+			},
+			"hint": "Dérive le produit et factorise par l'exponentielle, qui est toujours positive : le signe de $C'(t)$ est celui de l'autre facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6(1-0.25t)\\mathrm{e}^{ -0.25t }", "4", "8.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["-1.5\\mathrm{e}^{ -0.25t }", "4", "8.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un produit : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6(1+0.25t)\\mathrm{e}^{ -0.25t }", "4", "8.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{ -0.25t }$ est $-0.25\\mathrm{e}^{ -0.25t }$."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6(1-t)\\mathrm{e}^{ -0.25t }", "4", "8.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{ -0.25t }$ est $-0.25\\mathrm{e}^{ -0.25t }$ : n'oublie pas $0.25$."
+			}
+		},
+		{
+			"description": "Inverse (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6(1-0.25t)\\mathrm{e}^{ -0.25t }", "0.25", "8.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1 - 0.25 t = 0$ donne $t = \\dfrac{1}{0.25} = 4$."
+			}
+		},
+		{
+			"description": "Départ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6(1-0.25t)\\mathrm{e}^{ -0.25t }", "0", "8.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 0$, la concentration est nulle : c'est sa plus petite valeur."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6(1-0.25t)\\mathrm{e}^{ -0.25t }", "4", "24.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $\\mathrm{e}^{ -1 }$."
+			}
+		},
+		{
+			"description": "Signe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6(1-0.25t)\\mathrm{e}^{ -0.25t }", "4", "65.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 4$, l'exposant vaut $-1$, pas $1$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

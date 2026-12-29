@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-293"
+	},
+	"title": "Trouver le pourcentage d'une évolution exponentielle : cas 1",
+	"description": "Évolution pour chaque unité de temps.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au bout de $t$ années, une ville compte $P(t)={{c}}\\mathrm{e}^{ {{eval:r/100;d}}t }$ habitants.\n\nChaque année, sa population augmente d'environ $?\\,\\%$ (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "5000|8000|12000"
+				},
+				{
+					"name": "r",
+					"expression": "8|10|12|15|20|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(exp(r*1/100)-1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*1;a1}}",
+							"label": "Exposant pris pour le taux",
+							"message": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+						},
+						{
+							"answer": "{{eval:100*exp(r/100);a1}}",
+							"label": "Facteur en pourcentage",
+							"message": "C'est le facteur écrit en pourcentage : retire $100\\,\\%$ pour avoir l'augmentation."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque année, la population est multipliée par $\\mathrm{e}^{ {{eval:r/100;d}} }$.",
+					"Ce facteur vaut environ ${{eval:exp(r*1/100);a4}}$, soit $1+\\dfrac{ {{eval:100*(exp(r*1/100)-1);a1}} }{100}$ : la grandeur augmente d'environ ${{eval:100*(exp(r*1/100)-1);a1}}\\,\\%$."
+				]
+			},
+			"hint": "Trouve par quel nombre la grandeur est multipliée, puis traduis-le en pourcentage : $1.2$ veut dire $+20\\,\\%$, $0.7$ veut dire $-30\\,\\%$."
+		},
+		{
+			"statement": "Au bout de $t$ heures, il reste $Q(t)={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ mg d'un médicament dans le sang.\n\nChaque heure, cette quantité diminue d'environ $?\\,\\%$ (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "40|60|80|100"
+				},
+				{
+					"name": "r",
+					"expression": "10|15|20|25|30|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(1-exp(-r*1/100));a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*1;a1}}",
+							"label": "Exposant pris pour le taux",
+							"message": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+						},
+						{
+							"answer": "{{eval:100*exp(-r/100);a1}}",
+							"label": "Pourcentage restant",
+							"message": "C'est ce qui reste : on demande la baisse."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque heure, la quantité est multipliée par $\\mathrm{e}^{ -{{eval:r/100;d}} }$.",
+					"Ce facteur vaut environ ${{eval:exp(-r*1/100);a4}}$, soit $1-\\dfrac{ {{eval:100*(1-exp(-r*1/100));a1}} }{100}$ : la grandeur diminue d'environ ${{eval:100*(1-exp(-r*1/100));a1}}\\,\\%$."
+				]
+			},
+			"hint": "Trouve par quel nombre la grandeur est multipliée, puis traduis-le en pourcentage : $1.2$ veut dire $+20\\,\\%$, $0.7$ veut dire $-30\\,\\%$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "8000",
+				"r": "15"
+			},
+			"answers": ["16.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pris pour le taux",
+			"variationIndex": 0,
+			"variables": {
+				"c": "8000",
+				"r": "15"
+			},
+			"answers": ["15.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+			}
+		},
+		{
+			"description": "Facteur en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"c": "8000",
+				"r": "15"
+			},
+			"answers": ["116.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le facteur écrit en pourcentage : retire $100\\,\\%$ pour avoir l'augmentation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "60",
+				"r": "20"
+			},
+			"answers": ["18.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant pris pour le taux",
+			"variationIndex": 1,
+			"variables": {
+				"c": "60",
+				"r": "20"
+			},
+			"answers": ["20.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas le taux : le facteur est l'exponentielle."
+			}
+		},
+		{
+			"description": "Pourcentage restant",
+			"variationIndex": 1,
+			"variables": {
+				"c": "60",
+				"r": "20"
+			},
+			"answers": ["81.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui reste : on demande la baisse."
+			}
+		}
+	]
+}

@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Trouver une durée à la calculatrice : cas 1",
+	"description": "Première durée entière où le seuil est passé.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au bout de $t$ années, une forêt compte $N(t)={{c}}\\mathrm{e}^{ {{eval:r/100;d}}t }$ arbres.\n\nLe premier nombre entier d'années pour lequel elle compte plus de ${{s}}$ arbres est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "400|500|600"
+				},
+				{
+					"name": "r",
+					"expression": "4|6|8|10|12"
+				},
+				{
+					"name": "s",
+					"expression": "1000|1200|1500"
+				}
+			],
+			"conditions": ["abs(ln(s/c)/(r/100)-round(ln(s/c)/(r/100))) > 0.03", "ln(s/c)/(r/100) > 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(s/c)/(r/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(s/c)/(r/100))}}",
+							"label": "Une unité trop tôt",
+							"message": "À cet instant, le seuil n'est pas encore passé : regarde la valeur suivante."
+						},
+						{
+							"answer": "{{eval:floor(ln(s/c)/(r/100))+1+1}}",
+							"label": "Une unité trop tard",
+							"message": "Le seuil est déjà passé une unité plus tôt."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $t={{eval:floor(ln(s/c)/(r/100))}}$, on trouve environ ${{eval:c*exp(r*(floor(ln(s/c)/(r/100)))/100);a1}}$, et ${{eval:c*exp(r*(floor(ln(s/c)/(r/100)))/100);a1}}\\leqslant {{s}}$.",
+					"Pour $t={{eval:floor(ln(s/c)/(r/100))+1}}$, on trouve environ ${{eval:c*exp(r*(floor(ln(s/c)/(r/100))+1)/100);a1}}$, et ${{eval:c*exp(r*(floor(ln(s/c)/(r/100))+1)/100);a1}}> {{s}}$ : le seuil est passé."
+				]
+			},
+			"hint": "Fais un tableau de valeurs à la calculatrice, et repère où la valeur passe le seuil."
+		},
+		{
+			"statement": "Au bout de $t$ jours, il reste $m(t)={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ grammes d'un corps radioactif.\n\nLe premier nombre entier de jours pour lequel il en reste moins de ${{s}}$ grammes est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "100|120|150"
+				},
+				{
+					"name": "r",
+					"expression": "5|7|9|11|13"
+				},
+				{
+					"name": "s",
+					"expression": "20|30|40"
+				}
+			],
+			"conditions": ["abs(ln(c/s)/(r/100)-round(ln(c/s)/(r/100))) > 0.03", "ln(c/s)/(r/100) > 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(c/s)/(r/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(c/s)/(r/100))}}",
+							"label": "Une unité trop tôt",
+							"message": "À cet instant, le seuil n'est pas encore passé : regarde la valeur suivante."
+						},
+						{
+							"answer": "{{eval:floor(ln(c/s)/(r/100))+1+1}}",
+							"label": "Une unité trop tard",
+							"message": "Le seuil est déjà passé une unité plus tôt."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $t={{eval:floor(ln(c/s)/(r/100))}}$, on trouve environ ${{eval:c*exp(-r*(floor(ln(c/s)/(r/100)))/100);a1}}$, et ${{eval:c*exp(-r*(floor(ln(c/s)/(r/100)))/100);a1}}\\geqslant {{s}}$.",
+					"Pour $t={{eval:floor(ln(c/s)/(r/100))+1}}$, on trouve environ ${{eval:c*exp(-r*(floor(ln(c/s)/(r/100))+1)/100);a1}}$, et ${{eval:c*exp(-r*(floor(ln(c/s)/(r/100))+1)/100);a1}}< {{s}}$ : le seuil est passé."
+				]
+			},
+			"hint": "Fais un tableau de valeurs à la calculatrice, et repère où la valeur passe le seuil."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "500",
+				"r": "8",
+				"s": "1200"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une unité trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"c": "500",
+				"r": "8",
+				"s": "1200"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le seuil n'est pas encore passé : regarde la valeur suivante."
+			}
+		},
+		{
+			"description": "Une unité trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"c": "500",
+				"r": "8",
+				"s": "1200"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà passé une unité plus tôt."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "120",
+				"r": "9",
+				"s": "30"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une unité trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"c": "120",
+				"r": "9",
+				"s": "30"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le seuil n'est pas encore passé : regarde la valeur suivante."
+			}
+		},
+		{
+			"description": "Une unité trop tard",
+			"variationIndex": 1,
+			"variables": {
+				"c": "120",
+				"r": "9",
+				"s": "30"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà passé une unité plus tôt."
+			}
+		}
+	]
+}
