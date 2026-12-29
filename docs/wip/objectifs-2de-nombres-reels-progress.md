@@ -2,9 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
-- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les quatre premiers sont validés, le dernier est « Encadrer, arrondir, estimer ». Puis l'étape 3, les modèles.
-- **En attente de David** : valider les paquets du groupe « Encadrer, arrondir, estimer » (étape 2 ci-dessous).
+- **État** : liste (28 objectifs, 5 groupes) et paquets des 5 groupes **validés** par David le 2026-12-29. Aucun modèle écrit.
+- **Prochaine action** : étape 3, écrire les 74 modèles neufs, un dossier par groupe
+  (`scripts/questions/2de-objectifs-reels-<groupe>/O<n><lettre>-<sujet>.json`), puis ajouter les coups de pouce aux 24 modèles
+  publiés listés à l'étape 2 et corriger la v3 de `22b0a9d6`.
+- **En attente de David** : rien.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -174,7 +176,8 @@ Un coup de pouce à ajouter : `8c31675a`, `98eee50d`, `219c9470`, `1e9a534f`, `6
 Un coup de pouce à ajouter : `d540f96e`, `6ece66a6`, `939153b6`, `62b99aa7`, `f4a12cab`. Dans aucun paquet : `226e5b3b` (trop
 facile), `d6a810f4` (|x + a| selon le signe, hors programme), `37b3a637`.
 
-**Encadrer, arrondir, estimer : proposé le 2026-12-29, à valider.** 15 modèles à créer (74 en tout).
+**Encadrer, arrondir, estimer : validé par David le 2026-12-29**, correction de `22b0a9d6` et coup de pouce compris. 15 modèles
+à créer (74 en tout).
 
 24. Encadrer par deux décimaux
     - M'entraîner : `c99ae1e8`, `7d411132`.
