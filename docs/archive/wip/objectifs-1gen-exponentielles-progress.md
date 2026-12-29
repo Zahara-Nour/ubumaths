@@ -1,20 +1,18 @@
 ---
 title: Objectifs de « Évoluer en continu au même taux : les fonctions exponentielles » (1re générale)
 date: 2026-12-29
-status: en cours
+status: terminé le 2026-12-29 ; 19 objectifs en base, 33 modèles neufs, 8 séries retirées
 ---
 
 # Objectifs du chapitre « Évoluer en continu au même taux : les fonctions exponentielles » (1re générale)
 
 ## Reprendre ici
 
-- **État** : étape 5 ; les 19 objectifs sont **en base** (2026-12-29, #4848), « conformes au fichier ».
-- **Prochaine action** : avec l'accord de David, retrait des 8 séries (simulation verte), puis étape 6 (lots, archive).
-- **En attente de David** : accord sur le retrait de 8 séries (7 Applications, 1 Problèmes), puis
-  `retirer-series-remplacees.ts --fichier … --publier`. Aucun modèle ne sort du chapitre.
-- **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
-  log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
-- **Worktree** : aucun (retiré après #4848).
+- **État** : **terminé** le 2026-12-29 (#4844, #4848). En prod, vérifié en base : 19 objectifs en 4 groupes dans « Les
+  exercices », 52 modèles tous publiés, dont 33 neufs ; 8 séries retirées du modèle de chapitre, 13 restent. Le modèle de
+  chapitre est toujours en brouillon, sans classe.
+- **Non vu à l'écran** : le geste de réponse et la correction de O7a (placer), O9a (relier) et O15a (étiquettes) ; les
+  objectifs sur la page du chapitre.
 
 Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches : les lots `1gen-geometriques` et `1gen-variation-lineaire`.
 
@@ -23,7 +21,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches : les lots `1
 - Un seul modèle de chapitre : `3962d3c0-575d-4db0-af9f-369f490f87f5`, en brouillon, aucune classe liée, aucun objectif,
   ni document, ni exercice, ni fiche. Sections : Préparation, Le cours, Les exercices, Méthodes, Résumé, Bilan.
 - 11 points du programme, tous attendus, aucun approfondissement, aucun partagé avec un autre chapitre.
-- Séries : 21 dans [`1_GEN-exponentielles.json`](../../scripts/series/chapitres/1_GEN-exponentielles.json).
+- Séries : 21 dans [`1_GEN-exponentielles.json`](../../../scripts/series/chapitres/1_GEN-exponentielles.json).
 - Modèles des séries Applications et Problèmes, tous publiés avec `1_GEN` : `e4e65a69`, `60971c9a`, `2a9c316a`,
   `065eea60`, `9ead685c`, `fc27769e`, `3a8ef5f7`, `f84e23a3`, `a439df84`, `6c83bcee`, `4de7638a`, `33098914`, `1a82af47`.
 

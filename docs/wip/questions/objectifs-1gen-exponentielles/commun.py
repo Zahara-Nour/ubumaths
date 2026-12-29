@@ -1,7 +1,7 @@
 """Briques communes aux scripts g1.py à g4.py (objectifs des fonctions exponentielles, 1re générale).
 
 BO de 1re générale : x positif, a strictement positif ; ni exposant négatif, ni logarithme, ni nombre e.
-Paquets : docs/wip/objectifs-1gen-exponentielles-progress.md.
+Paquets : docs/archive/wip/objectifs-1gen-exponentielles-progress.md.
 """
 import math
 import os
