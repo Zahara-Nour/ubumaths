@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-29, avant la PR._
 
-- **État** : phase 0 validée par David le 2026-12-29 ; code en cours, une seule PR.
-- **Prochaine action** : tests verts, revue, PR, merge.
+- **État** : phase 0 validée par David le 2026-12-29 ; code, doc, revue et audit faits, une seule PR.
+- **Prochaine action** : merger la PR si la CI est verte, puis archiver ce journal ; visible en prod au prochain `deploy:prod` de David.
 - **En attente de David** : rien.
 - **Pièges** : publier une fiche la distribue, publier un exercice l'ouvre : passer par `setContentPublication`.
 - **Worktree / branche** : `../ubumaths-wt-publier-par-section`, `feat/publier-par-section`.
