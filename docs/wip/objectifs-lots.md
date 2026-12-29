@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 13 faits
+status: 111 chapitres, 14 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -45,7 +45,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tspe-binomiale`                    | T_SPE  | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | fait (#4801, 2026-12-29)                     | `T_SPE-binomiale` · `9af1f828`                        |
 | `tspe-equations-espace`             | T_SPE  | De la figure aux calculs : représenter les objets de l'espace par des équations                    | objectifs-tspe-equations-espace (2026-12-29) | `T_SPE-equations-espace` · `fa1c9ed9`                 |
 | `tspe-trigo`                        | T_SPE  | Modéliser un phénomène périodique : sinus et cosinus                                               | objectifs-tspe-trigo (2026-12-29)            | `T_SPE-trigo` · `f5d83082`                            |
-| `tspe-equa-diff`                    | T_SPE  | Trouver une fonction à partir de sa vitesse de variation : les équations différentielles           | objectifs-tspe-equa-diff (2026-12-29)        | `T_SPE-equa-diff` · `31099b4b`                        |
+| `tspe-equa-diff`                    | T_SPE  | Trouver une fonction à partir de sa vitesse de variation : les équations différentielles           | fait (#4808, 2026-12-29)                     | `T_SPE-equa-diff` · `31099b4b`                        |
 | `tspe-integrales`                   | T_SPE  | Mesurer une aire, mesurer une variation : le calcul intégral                                       |                                              | `T_SPE-integrales` · `4ecf0a50`                       |
 | `tspe-grands-nombres`               | T_SPE  | Dompter le hasard à grande échelle : la loi des grands nombres                                     |                                              | `T_SPE-grands-nombres` · `ca3db65f`                   |
 | `tcomp-suites`                      | T_COMP | Suivre une évolution jusqu'à l'équilibre : les suites                                              |                                              | `T_COMP-suites` · `86b908f8`                          |

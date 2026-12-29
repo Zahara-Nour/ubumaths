@@ -1,24 +1,21 @@
 ---
 title: Objectifs du chapitre « Équations différentielles » (Tle spé)
 date: 2026-12-29
-status: étape 3, écriture des modèles
+status: terminé le 2026-12-29
 ---
 
 # Objectifs du chapitre « Trouver une fonction à partir de sa vitesse de variation : les équations différentielles » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 61 modèles publiés en prod ; fichier des 27 objectifs (98 modèles) et retrait de 9 séries validés par David le
-  2026-12-29, simulés sans refus.
-- **Prochaine action** : PR mergée → David lance `creer-objectifs-chapitre.ts` puis `retirer-series-remplacees.ts`
-  (`--fichier scripts/objectifs/chapitres/T_SPE-equa-diff.json --publier`) depuis le dépôt principal à jour ; vérifier en base ;
-  étape 6 (aperçu, `objectifs-lots.md`, archivage de ce journal).
-- **En attente de David** : ces deux commandes, une fois la PR mergée.
+- **État** : terminé le 2026-12-29. En prod : 61 modèles neufs publiés, 27 objectifs en cinq groupes dans « Les exercices »,
+  neuf séries en double détachées du modèle de chapitre, 17 restent (vérifié en base). PR #4804, #4805, #4808.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
-  sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff-fichier`.
+  sur place ; `233f68c0`, `25638771`, `91ec014d`, `325e984a` et `2595443d` n'ont que le niveau `T_COMP`.
+- **Worktree** : aucun.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
