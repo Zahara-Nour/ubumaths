@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (14 objectifs). Étape 2 : groupe 1 validé (rien à créer) ; paquets du
-  groupe « Arbres pondérés » proposés, **pas encore validés**.
-- **Prochaine action** : après l'accord de David, les paquets du groupe « Indépendance et répétitions » (le n° 11 est à créer).
-- **En attente de David** : valider ou corriger les paquets des objectifs 5 à 8.
+- **État** : étape 1 validée (14 objectifs). Étape 2 : groupes 1 et 2 validés (rien à créer) ; paquets du groupe
+  « Indépendance et répétitions » proposés, **pas encore validés**.
+- **Prochaine action** : après l'accord de David, étape 3, écrire les 5 modèles neufs (n° 9 et 14).
+- **En attente de David** : valider ou corriger les paquets des objectifs 9 à 14.
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance`.
@@ -82,7 +82,7 @@ créer. Les modèles marqués * ont les niveaux `2` et `1_SPE`, sans `1_GEN` ; p
 
 Dans aucun paquet : `289a085b` (mélange les n° 3 et 4) et `cf548ea1` (P(A) et P(A et B) dans un tableau, programme de 2de).
 
-**Arbres pondérés : PROPOSITION du 2026-12-29, à valider.** Rien à créer. Même convention : * = sans `1_GEN`, pris tel quel.
+**Arbres pondérés : validé par David le 2026-12-29.** Rien à créer. Même convention : * = sans `1_GEN`, pris tel quel.
 
 5. Construire un arbre pondéré à partir d'un énoncé
    - M'entraîner : `1317fe6f`, `9d7c4d98`, `b28f4a68`, `6dd2f133` (corrige P(D) ou P(M), pas l'arbre).
@@ -99,3 +99,28 @@ Dans aucun paquet : `289a085b` (mélange les n° 3 et 4) et `cf548ea1` (P(A) et 
 
 Dans aucun paquet : `57847ca4` (sa v3 parle de « partition de l'univers », hors programme ici) et `d7507e78` (mélange lecture d'une
 branche et branches à retrouver).
+
+**Indépendance et répétitions : PROPOSITION du 2026-12-29, à valider.** 5 à créer. Même convention : * = sans `1_GEN`.
+
+9. Dire si deux évènements sont indépendants
+   - M'entraîner : `3b882e87`, `ebe7e788`, `ab35bb06`*.
+   - Me tester : tableau d'effectifs, `ab35bb06`* ; indépendants, `fcddb1e8`* ; non indépendants, `0df1d9d2`* ; incompatibles,
+     `5d747014`* ; **1 à créer** : énoncé en pourcentages, comparer P(B) et B sachant A (définition donnée par le programme).
+10. Calculer avec deux évènements indépendants
+    - M'entraîner : `f213edb3`, `36010981`.
+    - Me tester : intersection et réunion, `36010981` ; retrouver P(B), `903b9fd5`* ; évènement contraire, `b78c1386`*.
+11. Répétitions indépendantes ou non
+    - M'entraîner et me tester : `9a3a524b`* (niveau `T_SPE` : avec ou sans remise, roue, cartes, délégués).
+12. Arbre d'une épreuve de Bernoulli répétée
+    - M'entraîner : `42bb2d66`, `dd63a30a`*.
+    - Me tester : deux tirages avec remise, `dd63a30a`* ; trois épreuves, `4c79583b`* ; quatre épreuves, nombre de chemins,
+      `9dc2432e`*.
+13. Probabilité d'une répétition, jusqu'à quatre fois
+    - M'entraîner : `55f98836`, `f2ed0ea0`, `d8c9cb60`, `d5780995`.
+    - Me tester : ordre donné, `8e705807`* ; exactement k succès, `b0734588`* ; au moins un succès, `ce25e6b7`*.
+14. Problème concret où une épreuve se répète (la probabilité du succès est à trouver dans la situation)
+    - M'entraîner : `a8ada6c5` ; **1 à créer** : la partie interrompue de Pascal et Fermat (cité par le programme).
+    - Me tester, **3 à créer** : que des succès ou aucun ; au moins un ; exactement k.
+
+Dans aucun paquet : `303aeac2` (univers noté avec un exposant) et `8f21362d` (arbre de trois épreuves différentes), de Tle spé ;
+`b535b8fd` et `4bd92a32` (approfondissements en 1re spé) ; `fe6f5606`, `2f4f4ae0`, `22332630`, `38fe4cd5` (deux épreuves différentes).
