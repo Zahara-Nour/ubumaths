@@ -1,0 +1,579 @@
+{
+	"modeleDeChapitre": {
+		"titre": "De la figure aux calculs : représenter les objets de l'espace par des équations",
+		"id": "fa1c9ed9-0d46-4eea-858d-5b478e9a4296"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "81122c46-e27a-4348-b2e9-f0fc8b0a4d32",
+			"titre": "Term Spé · Représentation paramétrique d'une droite · Applications"
+		},
+		{
+			"id": "a155eff1-dd62-452a-a061-fb0e49545ee0",
+			"titre": "Term Spé · Équation cartésienne d'un plan · Applications"
+		},
+		{
+			"id": "675f9dc7-7c53-4e78-9368-31d808e0b321",
+			"titre": "Term Spé · Bases et coordonnées · Applications"
+		},
+		{
+			"id": "d48462a1-e114-4e45-8dcb-467d56c6409c",
+			"titre": "Term Spé · Positions relatives et intersections · Applications"
+		},
+		{
+			"id": "980086bc-ec8b-458f-a97f-74a8cee67505",
+			"titre": "Term Spé · Orthogonalité en repère · Applications"
+		},
+		{
+			"id": "834dfc53-2933-4993-90ce-7db3493dae42",
+			"titre": "Term Spé · Projeté orthogonal en coordonnées · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Écrire une représentation paramétrique d'une droite",
+			"group_name": "Droites et représentations paramétriques",
+			"entrainer": [
+				{
+					"templateId": "6c2e48c3-7745-4080-8f31-97e4da535ca0",
+					"modele": "Espace : écrire une représentation paramétrique de droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "df38c83c-a309-4782-a91f-af21bf2ebb4a",
+					"modele": "Écrire une représentation paramétrique d'une droite : cas 1"
+				},
+				{
+					"templateId": "d9679e51-2162-4222-9c19-aed326f6d36b",
+					"modele": "Écrire une représentation paramétrique d'une droite : cas 2"
+				},
+				{
+					"templateId": "40556bf1-8896-451d-b405-2c932003313d",
+					"modele": "Écrire une représentation paramétrique d'une droite : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner un point et un vecteur directeur d'une droite donnée par une représentation paramétrique",
+			"group_name": "Droites et représentations paramétriques",
+			"entrainer": [
+				{
+					"templateId": "fcf50504-2bfb-45d0-9516-b48ede98f89f",
+					"modele": "Donner un point et un vecteur directeur d'une droite : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7c1ad47e-3b1c-4ad8-a9f9-278b3ae0ea49",
+					"modele": "Donner un point et un vecteur directeur d'une droite : cas 1"
+				},
+				{
+					"templateId": "3d4840ff-75b4-4f9c-bf3f-0f1989e702f7",
+					"modele": "Donner un point et un vecteur directeur d'une droite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point appartient à une droite donnée par une représentation paramétrique",
+			"group_name": "Droites et représentations paramétriques",
+			"entrainer": [
+				{
+					"templateId": "33be404b-d498-4243-8653-dbb819ea7542",
+					"modele": "Espace : lire une représentation paramétrique de droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b6f507b2-87b9-402b-829e-ee850d7a1d75",
+					"modele": "Dire si un point appartient à une droite donnée par une représentation"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux représentations paramétriques décrivent la même droite",
+			"group_name": "Droites et représentations paramétriques",
+			"entrainer": [
+				{
+					"templateId": "2fda7c9b-6906-4c8a-92ad-cf322466086d",
+					"modele": "Dire si deux représentations décrivent la même droite : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fd544ddd-689a-483e-93e0-77986b7c8165",
+					"modele": "Dire si deux représentations décrivent la même droite"
+				}
+			]
+		},
+		{
+			"content": "Donner un vecteur normal à un plan donné par une équation",
+			"group_name": "Plans et équations cartésiennes",
+			"entrainer": [
+				{
+					"templateId": "91c7b083-8714-4559-9a6e-8e9fe86b59bd",
+					"modele": "Espace : vecteur normal lu sur une équation de plan"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "53e973e9-f299-448e-ab62-bab566664e5a",
+					"modele": "Donner un vecteur normal à un plan donné par une équation : cas 1"
+				},
+				{
+					"templateId": "dfdd0324-e991-42aa-a870-8a2e37e82650",
+					"modele": "Donner un vecteur normal à un plan donné par une équation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation d'un plan avec un point et un vecteur normal",
+			"group_name": "Plans et équations cartésiennes",
+			"entrainer": [
+				{
+					"templateId": "d5048548-a5d3-40ff-8591-7f69848e92d3",
+					"modele": "Écrire une équation d'un plan avec un vecteur normal : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ecd7f1ce-0a6e-4153-82ba-d7426ef5351e",
+					"modele": "Écrire une équation d'un plan avec un vecteur normal : cas 1"
+				},
+				{
+					"templateId": "cf756b25-8d92-4fda-8aab-e547dc683f30",
+					"modele": "Écrire une équation d'un plan avec un vecteur normal : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une équation d'un plan parallèle à un plan, orthogonal à une droite ou médiateur d'un segment",
+			"group_name": "Plans et équations cartésiennes",
+			"entrainer": [
+				{
+					"templateId": "1fb51279-8c20-406d-8be8-9e2fca8fa551",
+					"modele": "Écrire une équation d'un plan sans vecteur normal donné : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db1735ae-173f-4242-af40-346d4478a81c",
+					"modele": "Écrire une équation d'un plan sans vecteur normal donné : cas 1"
+				},
+				{
+					"templateId": "82bbe974-cbd5-46a9-b63c-032f1ebb16df",
+					"modele": "Écrire une équation d'un plan sans vecteur normal donné : cas 2"
+				},
+				{
+					"templateId": "e9aa0298-183a-4dc1-98ac-2748aae8cc5b",
+					"modele": "Écrire une équation d'un plan sans vecteur normal donné : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point appartient à un plan donné par une équation",
+			"group_name": "Plans et équations cartésiennes",
+			"entrainer": [
+				{
+					"templateId": "35697e01-53f5-4a45-9eb5-c7e9882065b2",
+					"modele": "Espace : point d'un plan, coordonnée manquante"
+				},
+				{
+					"templateId": "e2a8a7a9-5fc6-4f0e-90c1-d17f8273a4b2",
+					"modele": "Dire si un point appartient à un plan donné par une équation : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "246c4426-728e-4590-a620-dab33c7495db",
+					"modele": "Dire si un point appartient à un plan donné par une équation"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître l'ensemble des points décrit par une équation",
+			"group_name": "Plans et équations cartésiennes",
+			"entrainer": [
+				{
+					"templateId": "86efd357-5bf1-440d-b42f-447a31e513c5",
+					"modele": "Espace : reconnaître un plan par son équation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f4555446-1d23-4215-928a-34015013af9f",
+					"modele": "Reconnaître l'ensemble des points décrit par une équation : cas 1"
+				},
+				{
+					"templateId": "ac2f3bfd-5d88-47c2-81fa-a89a177ddc89",
+					"modele": "Reconnaître l'ensemble des points décrit par une équation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la démarche pour représenter une droite ou un plan",
+			"group_name": "Plans et équations cartésiennes",
+			"entrainer": [
+				{
+					"templateId": "424177e5-fc72-45ef-a1a7-f33aba1c2f0e",
+					"modele": "Méthode : quelle démarche pour une équation cartésienne de plan ?"
+				},
+				{
+					"templateId": "bc200726-cd79-49c8-9f65-bca1973898d8",
+					"modele": "Méthode : quelle démarche avec une représentation paramétrique ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "774f18d6-3250-4ba3-90a6-864fb9ef05b0",
+					"modele": "Choisir la démarche pour représenter une droite ou un plan : cas 1"
+				},
+				{
+					"templateId": "6dc29fe2-bbea-4279-b279-eec0f30a3742",
+					"modele": "Choisir la démarche pour représenter une droite ou un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire le système qui traduit un problème de géométrie dans l'espace",
+			"group_name": "Systèmes d'équations",
+			"entrainer": [
+				{
+					"templateId": "12effd34-f5f0-4a08-a022-decf8f2f1f9b",
+					"modele": "Méthode : quel système écrire pour une base ou des points coplanaires ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bc83d4dc-c934-4074-993b-ebb10e7234a9",
+					"modele": "Écrire le système qui traduit un problème de géométrie dans l'espace : cas 1"
+				},
+				{
+					"templateId": "94baa243-7bdd-4287-b0d1-2b90fd59dbac",
+					"modele": "Écrire le système qui traduit un problème de géométrie dans l'espace : cas 2"
+				},
+				{
+					"templateId": "fabcb679-5335-42dd-a5a3-e55d3bf5e816",
+					"modele": "Écrire le système qui traduit un problème de géométrie dans l'espace : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si trois vecteurs forment une base, avec leurs coordonnées",
+			"group_name": "Systèmes d'équations",
+			"entrainer": [
+				{
+					"templateId": "68b13d33-57b5-4f5f-a3d0-ffbc80d78587",
+					"modele": "Espace : trois vecteurs forment-ils une base ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0cf95dcb-5829-4060-80b4-a2cc2e91b4cf",
+					"modele": "Dire si trois vecteurs forment une base, avec leurs coordonnées"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées d'un vecteur dans une base",
+			"group_name": "Systèmes d'équations",
+			"entrainer": [
+				{
+					"templateId": "0027cea7-3d39-4958-b524-f09c575b8771",
+					"modele": "Espace : coordonnées d'un vecteur dans une base"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "14aa9679-128a-415e-a307-87c21f475487",
+					"modele": "Calculer les coordonnées d'un vecteur dans une base : cas 1"
+				},
+				{
+					"templateId": "ffd15723-2518-4a6a-b59b-bb480d98bf0b",
+					"modele": "Calculer les coordonnées d'un vecteur dans une base : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Interpréter géométriquement les solutions d'un système",
+			"group_name": "Systèmes d'équations",
+			"entrainer": [
+				{
+					"templateId": "833cf1f1-8a3f-4319-806c-1893e30ef2dd",
+					"modele": "Espace : interpréter les solutions d'un système"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3db3ba1-bc09-44e4-9317-7f14f40103ab",
+					"modele": "Interpréter géométriquement les solutions d'un système : cas 1"
+				},
+				{
+					"templateId": "4d03098f-eafe-40a9-9e4c-3317b48d85f6",
+					"modele": "Interpréter géométriquement les solutions d'un système : cas 2"
+				},
+				{
+					"templateId": "1ded3116-17fc-4028-8260-1bbe8e67720f",
+					"modele": "Interpréter géométriquement les solutions d'un système : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la position relative de deux droites données par des représentations paramétriques",
+			"group_name": "Positions relatives et intersections",
+			"entrainer": [
+				{
+					"templateId": "35c6fad0-c023-4a0e-a927-86d20e736e79",
+					"modele": "Espace : position relative de deux droites en repère"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e45487a6-796c-4b1e-975a-7f7df39091fc",
+					"modele": "Trouver la position relative de deux droites : cas 1"
+				},
+				{
+					"templateId": "7cd26d09-b0e4-4d28-a77c-215d9997db46",
+					"modele": "Trouver la position relative de deux droites : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du point d'intersection de deux droites",
+			"group_name": "Positions relatives et intersections",
+			"entrainer": [
+				{
+					"templateId": "4b94461b-d29b-41f2-9eaf-c1cdf9e90923",
+					"modele": "Calculer le point d'intersection de deux droites : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a43e6960-973d-42ab-abce-8f55669e478f",
+					"modele": "Calculer le point d'intersection de deux droites : cas 1"
+				},
+				{
+					"templateId": "034853a5-f1b4-4dbc-adbb-7df1832c58d2",
+					"modele": "Calculer le point d'intersection de deux droites : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la position relative d'une droite et d'un plan donné par une équation",
+			"group_name": "Positions relatives et intersections",
+			"entrainer": [
+				{
+					"templateId": "3bace561-460f-466d-b834-a605a59500a7",
+					"modele": "Espace : positions relatives d'une droite et d'un plan, de deux plans"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b2edb96e-5dfc-4dda-baf7-20401e844a2b",
+					"modele": "Trouver la position relative d'une droite et d'un plan"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du point d'intersection d'une droite et d'un plan",
+			"group_name": "Positions relatives et intersections",
+			"entrainer": [
+				{
+					"templateId": "0808e518-9aa6-4241-85b0-5132033fe3c8",
+					"modele": "Espace : intersection d'une droite et d'un plan"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "59e74117-990e-4b87-b5a8-992ee3ab62bd",
+					"modele": "Calculer le point d'intersection d'une droite et d'un plan : cas 1"
+				},
+				{
+					"templateId": "dfb28f60-3bac-4dd4-8597-031c07b3738c",
+					"modele": "Calculer le point d'intersection d'une droite et d'un plan : cas 2"
+				},
+				{
+					"templateId": "e8eccb4f-f0b6-4e5f-a1a3-92dce8123653",
+					"modele": "Calculer le point d'intersection d'une droite et d'un plan : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la position relative de deux plans donnés par des équations",
+			"group_name": "Positions relatives et intersections",
+			"entrainer": [
+				{
+					"templateId": "3bace561-460f-466d-b834-a605a59500a7",
+					"modele": "Espace : positions relatives d'une droite et d'un plan, de deux plans"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "da1e7a8c-a037-41d0-8b84-f9785ac234f0",
+					"modele": "Trouver la position relative de deux plans"
+				}
+			]
+		},
+		{
+			"content": "Choisir la démarche pour étudier une position relative ou une intersection",
+			"group_name": "Positions relatives et intersections",
+			"entrainer": [
+				{
+					"templateId": "7744065b-8bd7-483e-b03c-c7beabd9697c",
+					"modele": "Méthode : quelle démarche pour une position relative ou une intersection ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b5e4eb70-41f9-44c6-a599-c676c8f0d212",
+					"modele": "Choisir la démarche pour étudier une position ou une intersection : cas 1"
+				},
+				{
+					"templateId": "72ce5c43-90df-49e0-b316-34df7a88638e",
+					"modele": "Choisir la démarche pour étudier une position ou une intersection : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites données par des représentations paramétriques sont orthogonales",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "dcabc409-b67b-4d21-8fe7-7c104d64c8a3",
+					"modele": "Espace : deux droites orthogonales ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dd3cc408-6aaa-4060-98c3-3bed9615fec9",
+					"modele": "Dire si deux droites données par des représentations sont orthogonales"
+				}
+			]
+		},
+		{
+			"content": "Dire si une droite est orthogonale à un plan donné par une équation",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "23644a9c-6900-4c27-9f9c-5e91379309e1",
+					"modele": "Espace : droite orthogonale à un plan ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "64721124-06ae-4beb-9435-1a2b78e596bb",
+					"modele": "Dire si une droite est orthogonale à un plan donné par une équation"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux plans donnés par des équations sont perpendiculaires",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "536db399-2e04-45fc-9f0b-a37a7678d8e8",
+					"modele": "Espace : plans perpendiculaires ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e39c3662-00c8-441e-871a-060eae4b7eab",
+					"modele": "Dire si deux plans donnés par des équations sont perpendiculaires"
+				}
+			]
+		},
+		{
+			"content": "Écrire une représentation paramétrique d'une droite orthogonale à un plan",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "c22cea08-0d69-41fc-b205-786dd6f2c062",
+					"modele": "Espace : direction d'une droite orthogonale à un plan"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "730dcb94-57a7-4cbb-b6bd-3bcfa2d8825f",
+					"modele": "Écrire une représentation paramétrique d'une droite orthogonale à un plan"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du projeté orthogonal d'un point sur un plan",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "95f04c3e-03e1-4db4-a16e-36b713a2273f",
+					"modele": "Espace : projeté orthogonal sur un plan"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9561351-be16-4da1-9c68-91c43a95e600",
+					"modele": "Calculer les coordonnées du projeté orthogonal d'un point sur un plan : cas 1"
+				},
+				{
+					"templateId": "82bbc30c-1de6-423d-8981-7e44fbc5da47",
+					"modele": "Calculer les coordonnées du projeté orthogonal d'un point sur un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées du projeté orthogonal d'un point sur une droite",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "eae25eba-49aa-4be5-a3ae-eef9ec4e0a31",
+					"modele": "Espace : projeté orthogonal d'un point sur une droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c0d8da59-c9dc-48d1-a61f-d7db1905ed09",
+					"modele": "Calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 1"
+				},
+				{
+					"templateId": "5c8fed4b-6227-4e3c-957d-006488d69a5a",
+					"modele": "Calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance d'un point à un plan donné par une équation",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "31b49cdf-3d54-44e2-a01d-c4597f335758",
+					"modele": "Espace : distance d'un point à un plan"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9d268321-47f9-44eb-b142-ada50a95c446",
+					"modele": "Calculer la distance d'un point à un plan donné par une équation"
+				}
+			]
+		},
+		{
+			"content": "Remettre dans l'ordre les étapes du calcul d'un projeté orthogonal",
+			"group_name": "Orthogonalité, projetés et distances",
+			"entrainer": [
+				{
+					"templateId": "2171a1cb-7783-49fe-956f-67611c95582f",
+					"modele": "Méthode : les étapes du calcul des coordonnées d'un projeté orthogonal"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "48192420-76cc-4f0a-ae8e-a062387ceebb",
+					"modele": "Remettre dans l'ordre le calcul d'un projeté orthogonal : cas 1"
+				},
+				{
+					"templateId": "70cc84e1-1fd6-4058-ba0c-52ad6671a6c0",
+					"modele": "Remettre dans l'ordre le calcul d'un projeté orthogonal : cas 2"
+				}
+			]
+		}
+	]
+}

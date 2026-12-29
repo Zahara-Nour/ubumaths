@@ -8,17 +8,14 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 ## Reprendre ici
 
-- **État** : 25 objectifs et quatre groupes de paquets validés (2026-12-29) ; les 60 modèles neufs sont en prod, en
-  brouillon, rangés et tagués (#4807, migration `20261229100738` appliquée, vérifié en base).
-- **Prochaine action** : après la relecture, corriger ce que David signale (verdicts dans `question_template_reviews`),
-  puis simuler la publication ; ensuite étape 4 (fichier `scripts/objectifs/chapitres/T_SPE-trigo.json`).
-- **En attente de David** : la relecture des 60 brouillons, aucun autre mêlé :
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~26ca7245-f68b-423b-a1e3-ba8f10edb5f4`. Lui rappeler que
-  l'objectif 9 est écrit en phrase à trou, car la garde de rédaction refuse « Résous dans ℝ ». Lui demander ensuite :
-  ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
+- **État** : chapitre fait (2026-12-29) : 25 objectifs, six séries retirées, 13 restent ; vérifié en base (#4807, #4811, #4812).
+- **Prochaine action** : selon la réponse de David ci-dessous, lot de coups de pouce par `migration-contenu.ts`, ou rien ;
+  puis archiver ce journal.
+- **En attente de David** : ajouter ou non un coup de pouce aux 22 modèles publiés de « M'entraîner » qui n'en ont pas (80
+  variations). Les chapitres voisins ne l'ont pas fait. À regarder par lui : l'aperçu du chapitre (Chrome non connecté).
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
-- **Worktree** : aucun (retiré après #4807) ; en ouvrir un pour la suite.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -208,3 +205,17 @@ n-ième, « Pour aller plus loin »), `eeb72d3a` (déjà dans un objectif du cha
 
 Coups de pouce : aucun des modèles publiés des groupes 1 à 3 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
 `139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David avec la relecture.
+
+## Étape 5 : séries retirées (validé par David le 2026-12-29)
+
+Modèles de chaque série déjà dans au moins un objectif :
+
+- Courbes et cercle trigonométrique · Applications (`47479c88`) : 3 sur 4, hors « Lire une image sur une courbe ».
+- Parité et périodicité · Applications (`bebd92f9`) : 5 sur 5.
+- Dérivées et variations · Applications (`92908ac9`) : 3 sur 4, hors « Dérivée d'une composée » (`f52b93c4`).
+- Équations · Applications (`f3577bb5`) : 6 sur 6.
+- Inéquations · Applications (`76d80a0b`) : 4 sur 4.
+- Étudier une fonction trigonométrique · Problèmes (`6b0d0d16`) : 3 sur 3.
+
+Relevé du 2026-12-29 : rattachées à ce seul chapitre ; aucune évaluation, aucun devoir, aucun jeu. Tous leurs modèles sont
+aussi dans un Bilan, y compris les deux qui ne sont dans aucun objectif. Resteraient 13 séries.

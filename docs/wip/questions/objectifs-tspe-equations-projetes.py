@@ -1,6 +1,6 @@
 """Écrit les 11 modèles neufs des objectifs « Orthogonalité, projetés et distances » (21 à 28), équations dans l'espace, Tle spé.
 
-Paquets validés par David le 2026-12-29 : docs/wip/objectifs-tspe-equations-espace-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-29 : docs/archive/wip/objectifs-tspe-equations-espace-progress.md, « Étape 2 ».
 
 Usage : python3 docs/wip/questions/objectifs-tspe-equations-projetes.py scripts/questions/tspe-objectifs-equations-projetes
 """
