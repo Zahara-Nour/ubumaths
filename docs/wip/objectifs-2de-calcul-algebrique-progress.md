@@ -14,11 +14,12 @@ _Mis à jour le 2026-12-29._
   `scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/` (puissances 21, racines 16, fractions 16, developper 16,
   formules 17, python 10), créés par les scripts `docs/wip/questions/objectifs-2de-calcul-algebrique/g1.py` à `g6.py`.
 - **Essai fait en base locale** (2026-12-29) : 96 modèles joués, une réponse juste et une fausse, bien jugés ; 213
-  variations photographiées au format téléphone, débordements mesurés sur toutes ; environ 60 regardées une à une.
-- **Prochaine action** : la PR des 96 modèles mergée, ouvrir un worktree de suite, simuler `create-questions --dir` des six
-  dossiers, puis donner à David la commande `--publier` (chemin absolu du worktree : les ids s'écrivent dans les fichiers).
-  Ensuite : commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication, étape 4.
-- **En attente de David** : rien.
+  variations photographiées au format téléphone, débordements mesurés sur toutes ; une cinquantaine regardées une à une.
+- **PR #4858 mergée** (2026-12-29) : les 96 modèles sont sur `main`, aucun en prod. Simulation en prod : 96 à créer.
+- **Prochaine action** : quand les brouillons sont créés, commiter les ids écrits dans les fichiers de ce worktree, générer
+  la migration de rangement (couvrir-un-niveau.md § 6), PR, puis relecture dans `/dev/modeles`, publication, étape 4.
+- **En attente de David** : lancer la création des brouillons en prod (il tape `!` puis) :
+  `for d in puissances racines fractions developper formules python; do pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-objectifs-2de-calcul-algebrique/scripts/questions/2de-objectifs-calcul-algebrique-$d --publier || break; done`
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
@@ -27,7 +28,7 @@ _Mis à jour le 2026-12-29._
   seule racine carrée » dans `O28d`.
   Contrôles du lot : `verifier.ts` (specs, tirages), `entiers.ts` (réponse entière là où l'on demande une fraction),
   `gestes.ts` (« pas factorisable », programme Python), à côté des `gN.py`.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
