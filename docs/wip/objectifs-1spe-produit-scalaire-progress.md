@@ -8,15 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 presque finies : 61 brouillons créés en prod par David le 2026-12-29 ; migration de rangement
-  (nœud + point) dans la PR de la branche `…-brouillons`.
-- **Prochaine action** : merger cette PR, `pnpm db:migrate`, vérifier en prod, donner les adresses de relecture ; puis étape 4
-  (fichier des objectifs, généré depuis les paquets ci-dessous).
-- **En attente de David** : relire les 61 brouillons dans `/dev/modeles`, puis les publier lot par lot.
+- **État** : 61 modèles neufs relus et publiés en prod par David (2026-12-29). Section « Les exercices » validée. PR du
+  fichier des 27 objectifs (93 modèles) ouverte, simulation sans refus.
+- **Prochaine action** : PR mergée → David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; puis étape 5
+  (`seriesRemplacees` est vide : proposer les 8 séries Applications).
+- **En attente de David** : écrire les objectifs en prod, après le merge.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire-brouillons`, branche
-  `feat/objectifs-1spe-produit-scalaire-brouillons`.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche
+  `feat/objectifs-1spe-produit-scalaire-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [produit scalaire de Tle spé](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
@@ -221,3 +221,12 @@ calculer (16), normes (8), base (7), orthogonalite (11), angles (9), lieux (10).
 - `photos-du-lot.ts` : attend la fin du chargement des figures, et signale une formule coupée au bord de la carte (elle ne
   sortait pas de l'écran, le détecteur ne la voyait pas).
 - Un nombre à 6 chiffres sans espace est jugé mal écrit (`unoptimal_form`) : garder des résultats plus petits.
+
+Adresses de relecture : `https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~<notion>` (aucun autre brouillon mêlé,
+relevé du 2026-12-29) :
+
+- toute la notion, 61 : `13322c55-ec45-43c5-9c84-3fb034df583e` ; les 6 rangés à la racine : ajouter `&point=1SPE-436` ;
+- expressions, 23 : `3779c173-0f56-45f8-9c44-0e4b841c5fb1` ;
+- propriétés, 14 : `b5b42982-2c36-44bf-a658-8a2d4ae6e941` ;
+- angles et longueurs, 12 : `35cfd263-d25e-4680-ae51-471ef852b8ac` ;
+- lieux de points, 6 : `26b15bc5-3885-432e-9cb7-518da9d73fd0`.
