@@ -1,0 +1,349 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-304"
+	},
+	"title": "Ramener un réel dans un intervalle : cas 2",
+	"description": "Dans [0 ; 2π[.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le réel de $\\left[0\\,;2\\pi\\right[$ associé au même point du cercle trigonométrique que ${{eval:n*\\pi/q}}$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|6"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|3|4|5|7|11"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+2*q*k"
+				}
+			],
+			"conditions": ["p<2*q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*\\pi/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:({{if:k>0|p+2*q|p-2*q}})*\\pi/q}}",
+							"label": "Encore un tour",
+							"message": "Ce réel n'est pas encore dans $\\left[0\\,;2\\pi\\right[$ : continue d'un tour."
+						},
+						{
+							"answer": "{{eval:({{if:k>0|p-2*q|p+2*q}})*\\pi/q}}",
+							"label": "Un tour de trop",
+							"message": "Ce réel n'est plus dans $\\left[0\\,;2\\pi\\right[$ : tu as fait un tour de trop."
+						},
+						{
+							"answer": "{{eval:({{if:p<=q|p+q|p-q}})*\\pi/q}}",
+							"label": "Demi-tour",
+							"message": "C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2\\pi$, pas de $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On {{if:k>0|retire|ajoute}} des tours complets, avec $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$ :",
+					"$${{eval:n*\\pi/q}}={{eval:p*\\pi/q}}{{eval:2*k;+}}\\pi$$",
+					"${{eval:p*\\pi/q}}$ est bien dans $\\left[0\\,;2\\pi\\right[$ : c'est $\\textcolor{{{color:primary.0}}}{ {{eval:p*\\pi/q}} }$."
+				]
+			},
+			"hint": "Retire ou ajoute des tours complets : $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$."
+		},
+		{
+			"statement": "Le réel de $\\left[0\\,;2\\pi\\right[$ associé au même point du cercle trigonométrique que ${{eval:n*\\pi/q}}$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|6"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|3|4|5|7|11"
+				},
+				{
+					"name": "k",
+					"expression": "-1|-2|-3"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+2*q*k"
+				}
+			],
+			"conditions": ["p<2*q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*\\pi/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:({{if:k>0|p+2*q|p-2*q}})*\\pi/q}}",
+							"label": "Encore un tour",
+							"message": "Ce réel n'est pas encore dans $\\left[0\\,;2\\pi\\right[$ : continue d'un tour."
+						},
+						{
+							"answer": "{{eval:({{if:k>0|p-2*q|p+2*q}})*\\pi/q}}",
+							"label": "Un tour de trop",
+							"message": "Ce réel n'est plus dans $\\left[0\\,;2\\pi\\right[$ : tu as fait un tour de trop."
+						},
+						{
+							"answer": "{{eval:({{if:p<=q|p+q|p-q}})*\\pi/q}}",
+							"label": "Demi-tour",
+							"message": "C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2\\pi$, pas de $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On {{if:k>0|retire|ajoute}} des tours complets, avec $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$ :",
+					"$${{eval:n*\\pi/q}}={{eval:p*\\pi/q}}{{eval:2*k;+}}\\pi$$",
+					"${{eval:p*\\pi/q}}$ est bien dans $\\left[0\\,;2\\pi\\right[$ : c'est $\\textcolor{{{color:primary.0}}}{ {{eval:p*\\pi/q}} }$."
+				]
+			},
+			"hint": "Retire ou ajoute des tours complets : $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$."
+		},
+		{
+			"statement": "Le réel de $\\left[0\\,;2\\pi\\right[$ associé au même point du cercle trigonométrique que ${{eval:n*\\pi/q}}$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "5|7|8|9"
+				},
+				{
+					"name": "p",
+					"expression": "1..17"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|-1|-2"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+2*q*k"
+				}
+			],
+			"conditions": ["p<2*q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*\\pi/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:({{if:k>0|p+2*q|p-2*q}})*\\pi/q}}",
+							"label": "Encore un tour",
+							"message": "Ce réel n'est pas encore dans $\\left[0\\,;2\\pi\\right[$ : continue d'un tour."
+						},
+						{
+							"answer": "{{eval:({{if:k>0|p-2*q|p+2*q}})*\\pi/q}}",
+							"label": "Un tour de trop",
+							"message": "Ce réel n'est plus dans $\\left[0\\,;2\\pi\\right[$ : tu as fait un tour de trop."
+						},
+						{
+							"answer": "{{eval:({{if:p<=q|p+q|p-q}})*\\pi/q}}",
+							"label": "Demi-tour",
+							"message": "C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2\\pi$, pas de $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On {{if:k>0|retire|ajoute}} des tours complets, avec $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$ :",
+					"$${{eval:n*\\pi/q}}={{eval:p*\\pi/q}}{{eval:2*k;+}}\\pi$$",
+					"${{eval:p*\\pi/q}}$ est bien dans $\\left[0\\,;2\\pi\\right[$ : c'est $\\textcolor{{{color:primary.0}}}{ {{eval:p*\\pi/q}} }$."
+				]
+			},
+			"hint": "Retire ou ajoute des tours complets : $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11",
+				"k": "1",
+				"n": "23"
+			},
+			"answers": ["\\frac{11\\pi}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encore un tour",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11",
+				"k": "1",
+				"n": "23"
+			},
+			"answers": ["\\frac{23\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est pas encore dans $\\left[0\\,;2\\pi\\right[$ : continue d'un tour."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11",
+				"k": "1",
+				"n": "23"
+			},
+			"answers": ["-\\frac{\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est plus dans $\\left[0\\,;2\\pi\\right[$ : tu as fait un tour de trop."
+			}
+		},
+		{
+			"description": "Demi-tour",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11",
+				"k": "1",
+				"n": "23"
+			},
+			"answers": ["\\frac{5\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2 \\pi$, pas de $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5",
+				"k": "-2",
+				"n": "-11"
+			},
+			"answers": ["\\frac{5\\pi}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encore un tour",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5",
+				"k": "-2",
+				"n": "-11"
+			},
+			"answers": ["-\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est pas encore dans $\\left[0\\,;2\\pi\\right[$ : continue d'un tour."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5",
+				"k": "-2",
+				"n": "-11"
+			},
+			"answers": ["\\frac{13\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est plus dans $\\left[0\\,;2\\pi\\right[$ : tu as fait un tour de trop."
+			}
+		},
+		{
+			"description": "Demi-tour",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5",
+				"k": "-2",
+				"n": "-11"
+			},
+			"answers": ["\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2 \\pi$, pas de $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"p": "7",
+				"k": "1",
+				"n": "17"
+			},
+			"answers": ["\\frac{7\\pi}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encore un tour",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"p": "7",
+				"k": "1",
+				"n": "17"
+			},
+			"answers": ["\\frac{17\\pi}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est pas encore dans $\\left[0\\,;2\\pi\\right[$ : continue d'un tour."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"p": "7",
+				"k": "1",
+				"n": "17"
+			},
+			"answers": ["-\\frac{3\\pi}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est plus dans $\\left[0\\,;2\\pi\\right[$ : tu as fait un tour de trop."
+			}
+		},
+		{
+			"description": "Demi-tour",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"p": "7",
+				"k": "1",
+				"n": "17"
+			},
+			"answers": ["\\frac{2\\pi}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2 \\pi$, pas de $\\pi$."
+			}
+		}
+	]
+}

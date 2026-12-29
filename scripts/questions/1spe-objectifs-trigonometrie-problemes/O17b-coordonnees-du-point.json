@@ -1,0 +1,294 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Trouver la hauteur ou la position d'un point qui tourne : cas 2",
+	"description": "Coordonnées sur un cercle de rayon R.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un robot tourne sur un cercle de centre $O$, l'origine du repère, et de rayon ${{R}}$ m. Il part du point $A({{R}}\\,;0)$ et tourne dans le sens direct d'un angle de ${{eval:n*\\pi/12}}$ rad. Il arrive en $M$.\n\nLes coordonnées de $M$ sont $x_M=?$ et $y_M=?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "2|4|6|8|10|12"
+				},
+				{
+					"name": "n",
+					"expression": "2|4|8|10|14|16|20|22"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R*cos(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cos(n*\\pi/12)}}",
+							"label": "Rayon oublié",
+							"message": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+						},
+						{
+							"answer": "{{eval:R*sin(n*\\pi/12)}}",
+							"label": "Abscisse et ordonnée échangées",
+							"message": "L'abscisse se calcule avec le cosinus."
+						},
+						{
+							"answer": "{{eval:-R*cos(n*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:R*sin(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sin(n*\\pi/12)}}",
+							"label": "Rayon oublié",
+							"message": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+						},
+						{
+							"answer": "{{eval:R*cos(n*\\pi/12)}}",
+							"label": "Abscisse et ordonnée échangées",
+							"message": "L'ordonnée se calcule avec le sinus."
+						},
+						{
+							"answer": "{{eval:-R*sin(n*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur le cercle de rayon $1$, le point aurait pour coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$.",
+					"Le rayon est ${{R}}$ : on multiplie par ${{R}}$.",
+					"$x_M={{R}}\\times\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*cos(n*\\pi/12)}} }$.",
+					"$y_M={{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*sin(n*\\pi/12)}} }$."
+				]
+			},
+			"hint": "Commence par le cercle de rayon $1$, puis agrandis."
+		},
+		{
+			"statement": "Dans un repère d'origine $O$, un point $M$ est sur le cercle de centre $O$ et de rayon ${{R}}$. Il part du point $A({{R}}\\,;0)$ et tourne d'un angle de ${{eval:abs(n)*\\pi/12}}$ rad dans le sens {{if:n>0|direct|indirect}}.\n\nLes coordonnées de $M$ sont $x_M=?$ et $y_M=?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "2|4|6|8|10"
+				},
+				{
+					"name": "n",
+					"expression": "3|9|15|-3|-9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R*cos(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cos(n*\\pi/12)}}",
+							"label": "Rayon oublié",
+							"message": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+						},
+						{
+							"answer": "{{eval:-R*cos(n*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:R*sin(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sin(n*\\pi/12)}}",
+							"label": "Rayon oublié",
+							"message": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+						},
+						{
+							"answer": "{{eval:-R*sin(n*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur le cercle de rayon $1$, le point aurait pour coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$.",
+					"Le rayon est ${{R}}$ : on multiplie par ${{R}}$.",
+					"$x_M={{R}}\\times\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*cos(n*\\pi/12)}} }$.",
+					"$y_M={{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*sin(n*\\pi/12)}} }$."
+				]
+			},
+			"hint": "Commence par le cercle de rayon $1$, puis agrandis."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"n": "8"
+			},
+			"answers": ["-3", "3\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"n": "8"
+			},
+			"answers": ["-\\frac{1}{2}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+			}
+		},
+		{
+			"description": "Abscisse et ordonnée échangées (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"n": "8"
+			},
+			"answers": ["3\\sqrt{3}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse se calcule avec le cosinus."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"n": "8"
+			},
+			"answers": ["3", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+			}
+		},
+		{
+			"description": "Rayon oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"n": "8"
+			},
+			"answers": ["-3", "\\frac{\\sqrt{3}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+			}
+		},
+		{
+			"description": "Abscisse et ordonnée échangées (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"n": "8"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée se calcule avec le sinus."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"n": "8"
+			},
+			"answers": ["-3", "-3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"n": "-9"
+			},
+			"answers": ["-2\\sqrt{2}", "-2\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"n": "-9"
+			},
+			"answers": ["-\\frac{\\sqrt{2}}{2}", "-2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"n": "-9"
+			},
+			"answers": ["2\\sqrt{2}", "-2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+			}
+		},
+		{
+			"description": "Rayon oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"n": "-9"
+			},
+			"answers": ["-2\\sqrt{2}", "-\\frac{\\sqrt{2}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point du cercle de rayon $1$ : multiplie par le rayon."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"n": "-9"
+			},
+			"answers": ["-2\\sqrt{2}", "2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+			}
+		}
+	]
+}

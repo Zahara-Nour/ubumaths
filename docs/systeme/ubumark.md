@@ -272,12 +272,15 @@ _Vérifié le 2026-12-08._
   `* { padding: 0 }` de la page l'emporterait), jamais en ligne : le HTML de la page ne porte aucun
   `style`. Recalé au rendu paresseux de MathLive, au changement de taille, à la fin d'une
   transition. Tests : `src/lib/components/markdown/__tests__/cadre-mesure.svelte.test.ts`. À revoir
-  si arnog/mathlive#3108 (`\enclose{roundedbox}` à la taille du contenu) est publiée.
+  à la montée en MathLive 0.112, qui met `\enclose{roundedbox}` à la taille du contenu (arnog/mathlive#3108).
 - **Chapeau des angles** (`\widehat`, `\widetilde`, `\overarc` ; V362) : MathLive, de 0.108.0 à 0.111.4,
   pousse l'accent d'une demi-largeur vers la droite. Notre copie est corrigée par
   `patches/mathlive-0.111.4.patch`, avec la formule d'arnog/mathlive#3184 ; garde :
   `src/lib/utils/__tests__/mathlive-chapeau.test.ts`. Monter ou retirer le patch :
   [environnement-de-dev](../pratiques/environnement-de-dev.md).
+- **Formules mal écrites** : le même patch reprend de MathLive 0.112.0 et 0.112.1 les corrections
+  de blocages de lecture (options de `\bbox`, nombre en fin de formule, option entre crochets) sans lesquelles le
+  rendu pouvait ne pas se terminer ; garde : `src/lib/utils/__tests__/mathlive-blocages.test.ts`.
 - **Instanciation** des modèles : `src/lib/questions/generator/instance-generator.ts`
   (`generateInstance`) et `src/lib/questions/generator/content-resolver.ts` appellent le paramétrage.
 

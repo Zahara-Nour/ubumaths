@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-304"
+	},
+	"title": "Dire si deux réels sont associés au même point : cas 2",
+	"description": "Un réel donné, cocher ceux qui ont le même point.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Coche tous les réels associés au même point du cercle trigonométrique que ${{eval:p*\\pi/q}}$.\n\n```choix\nplusieurs: oui\n- ${{eval:(p+2*q)*\\pi/q}}$\n- ${{eval:(p-4*q)*\\pi/q}}$\n- ${{eval:(p+q)*\\pi/q}}$\n- ${{eval:(-p)*\\pi/q}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5|6|8"
+				},
+				{
+					"name": "p",
+					"expression": "1..7;±"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Demi-tour",
+							"message": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+						},
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "Changer de signe donne le point symétrique par rapport à l'axe des abscisses, pas le même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux réels sont associés au même point si leur différence est un nombre entier de tours, donc un multiple de $2\\pi$.",
+					"Ici, $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$. Conviennent : $\\textcolor{{{color:primary.0}}}{ {{eval:(p+2*q)*\\pi/q}} }$ et $\\textcolor{{{color:primary.0}}}{ {{eval:(p-4*q)*\\pi/q}} }$."
+				]
+			},
+			"hint": "Écris $2\\pi$ avec le dénominateur ${{q}}$, puis regarde les différences des numérateurs."
+		},
+		{
+			"statement": "Coche tous les réels associés au même point du cercle trigonométrique que ${{eval:p*\\pi/q}}$.\n\n```choix\nplusieurs: oui\n- ${{eval:(p-2*q)*\\pi/q}}$\n- ${{eval:(p+4*q)*\\pi/q}}$\n- ${{eval:(p+6*q)*\\pi/q}}$\n- ${{eval:(p+3*q)*\\pi/q}}$\n- ${{eval:(2*q-p)*\\pi/q}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5|6|8"
+				},
+				{
+					"name": "p",
+					"expression": "1..7;±"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Demi-tour",
+							"message": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+						},
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Changer de signe donne le point symétrique par rapport à l'axe des abscisses, pas le même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux réels sont associés au même point si leur différence est un nombre entier de tours, donc un multiple de $2\\pi$.",
+					"Ici, $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$. Conviennent : $\\textcolor{{{color:primary.0}}}{ {{eval:(p-2*q)*\\pi/q}} }$, $\\textcolor{{{color:primary.0}}}{ {{eval:(p+4*q)*\\pi/q}} }$ et $\\textcolor{{{color:primary.0}}}{ {{eval:(p+6*q)*\\pi/q}} }$."
+				]
+			},
+			"hint": "Écris $2\\pi$ avec le dénominateur ${{q}}$, puis regarde les différences des numérateurs."
+		},
+		{
+			"statement": "Coche tous les réels associés au même point du cercle trigonométrique que ${{eval:p*\\pi/q}}$.\n\n```choix\nplusieurs: oui\n- ${{eval:(p-2*q)*\\pi/q}}$\n- ${{eval:(p-q)*\\pi/q}}$\n- ${{eval:(p+5*q)*\\pi/q}}$\n- ${{eval:(-p)*\\pi/q}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5|6|8"
+				},
+				{
+					"name": "p",
+					"expression": "1..7;±"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Demi-tour",
+							"message": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+						},
+						{
+							"answer": "2",
+							"label": "Demi-tour",
+							"message": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+						},
+						{
+							"answer": "3",
+							"label": "Signe",
+							"message": "Changer de signe donne le point symétrique par rapport à l'axe des abscisses, pas le même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux réels sont associés au même point si leur différence est un nombre entier de tours, donc un multiple de $2\\pi$.",
+					"Ici, $2\\pi=\\dfrac{ {{eval:2*q}}\\pi }{ {{q}} }$. Un seul convient : $\\textcolor{{{color:primary.0}}}{ {{eval:(p-2*q)*\\pi/q}} }$."
+				]
+			},
+			"hint": "Écris $2\\pi$ avec le dénominateur ${{q}}$, puis regarde les différences des numérateurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-tour",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Changer de signe donne le point symétrique par rapport à l'axe des abscisses, pas le même point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "-3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-tour",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "-3"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "-3"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Changer de signe donne le point symétrique par rapport à l'axe des abscisses, pas le même point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-tour",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+			}
+		},
+		{
+			"description": "Demi-tour",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter ou retirer un nombre impair de fois $\\pi$ mène au point diamétralement opposé, pas au même point."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Changer de signe donne le point symétrique par rapport à l'axe des abscisses, pas le même point."
+			}
+		}
+	]
+}

@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Trouver de combien un objet a tourné : cas 1",
+	"description": "Trouver l'angle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une nacelle est à ${{R}}$ m de l'axe d'une grande roue. Quand elle a parcouru ${{l}}$ m, la roue a tourné de $?$ rad.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|25|40|50"
+				},
+				{
+					"name": "t",
+					"expression": "2|4|6|8|12|14|16|18|22|24"
+				},
+				{
+					"name": "l",
+					"expression": "eval:R*t/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*l}}",
+							"label": "Multiplication",
+							"message": "La distance est $R\\times\\theta$ : pour trouver l'angle, on divise la distance par le rayon."
+						},
+						{
+							"answer": "{{eval:R/l}}",
+							"label": "Division à l'envers",
+							"message": "Divise la distance par le rayon, et non le rayon par la distance."
+						},
+						{
+							"answer": "{{eval:t/20}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On divise par le rayon, pas par le diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance est $R\\times\\theta$, avec $\\theta$ en radians : ${{R}}\\times\\theta={{l}}$.",
+					"$\\theta=\\dfrac{ {{l}} }{ {{R}} }=\\textcolor{{{color:primary.0}}}{ {{eval:t/10;d}} }$ rad."
+				]
+			},
+			"hint": "La distance parcourue est la longueur d'un arc de cercle : $R\\times\\theta$."
+		},
+		{
+			"statement": "Un portail de ${{R}}$ cm de large s'ouvre ; son bout parcourt ${{l}}$ cm. Le portail a tourné d'environ $?\\,^\\circ$ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "100|120|150|180|200"
+				},
+				{
+					"name": "l",
+					"expression": "150|180|200|220|240|250"
+				}
+			],
+			"conditions": ["l<2*R"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l*180/(R*\\pi);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l/R;a1}}",
+							"label": "Angle en radians",
+							"message": "C'est l'angle en radians : convertis-le en degrés."
+						},
+						{
+							"answer": "{{eval:l*180/R;a1}}",
+							"label": "π oublié",
+							"message": "Pour passer des radians aux degrés, on multiplie par $\\dfrac{180}{\\pi}$ : n'oublie pas de diviser par $\\pi$."
+						},
+						{
+							"answer": "{{eval:l*90/(R*\\pi);a1}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On divise par le rayon, pas par le diamètre."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En radians : $\\theta=\\dfrac{ {{l}} }{ {{R}} }={{eval:l/R}}$ rad.",
+					"En degrés : ${{eval:l/R}}\\times\\dfrac{180}{\\pi}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:l*180/(R*\\pi);a1}} }$ degrés."
+				]
+			},
+			"hint": "Trouve d'abord l'angle en radians, puis convertis-le en degrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"t": "6",
+				"l": "12"
+			},
+			"answers": ["0.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"t": "6",
+				"l": "12"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance est $R\\times\\theta$ : pour trouver l'angle, on divise la distance par le rayon."
+			}
+		},
+		{
+			"description": "Division à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"t": "6",
+				"l": "12"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la distance par le rayon, et non le rayon par la distance."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"t": "6",
+				"l": "12"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le rayon, pas par le diamètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "150",
+				"l": "200"
+			},
+			"answers": ["76.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle en radians",
+			"variationIndex": 1,
+			"variables": {
+				"R": "150",
+				"l": "200"
+			},
+			"answers": ["1.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'angle en radians : convertis-le en degrés."
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 1,
+			"variables": {
+				"R": "150",
+				"l": "200"
+			},
+			"answers": ["240.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer des radians aux degrés, on multiplie par $\\dfrac{180}{\\pi}$ : n'oublie pas de diviser par $\\pi$."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {
+				"R": "150",
+				"l": "200"
+			},
+			"answers": ["38.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le rayon, pas par le diamètre."
+			}
+		}
+	]
+}

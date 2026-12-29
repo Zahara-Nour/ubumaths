@@ -1,0 +1,204 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Convertir entre degrés et radians : cas 2",
+	"description": "Des radians vers les degrés.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "En degrés, un angle de ${{eval:n*\\pi/q}}$ rad mesure $?\\,^\\circ$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "n",
+					"expression": "1..11"
+				}
+			],
+			"conditions": ["n<2*q", "gcd(n,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180*n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180/q}}",
+							"label": "Numérateur oublié",
+							"message": "Tu as divisé $180$ par le dénominateur : multiplie aussi par le numérateur."
+						},
+						{
+							"answer": "{{eval:360*n/q}}",
+							"label": "π lu 360°",
+							"message": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+						},
+						{
+							"answer": "{{eval:90*n/q}}",
+							"label": "π lu 90°",
+							"message": "$\\pi$ radians correspondent à $180^\\circ$ : c'est un demi-tour, pas un quart de tour."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi$ radians correspondent à $180^\\circ$ : on remplace $\\pi$ par $180^\\circ$.",
+					"${{eval:n*\\pi/q}}$ rad correspondent à $\\dfrac{ {{n}}\\times180 }{ {{q}} }=\\textcolor{{{color:primary.0}}}{ {{eval:180*n/q}} }$ degrés."
+				]
+			},
+			"hint": "$\\pi$ rad, c'est un demi-tour : remplace $\\pi$ par $180^\\circ$, puis calcule."
+		},
+		{
+			"statement": "En degrés, un angle de ${{eval:n*\\pi/q}}$ rad mesure $?\\,^\\circ$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "5|9|10|12|15|18|20"
+				},
+				{
+					"name": "n",
+					"expression": "2..19"
+				}
+			],
+			"conditions": ["n<2*q", "gcd(n,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180*n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180/q}}",
+							"label": "Numérateur oublié",
+							"message": "Tu as divisé $180$ par le dénominateur : multiplie aussi par le numérateur."
+						},
+						{
+							"answer": "{{eval:360*n/q}}",
+							"label": "π lu 360°",
+							"message": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+						},
+						{
+							"answer": "{{eval:90*n/q}}",
+							"label": "π lu 90°",
+							"message": "$\\pi$ radians correspondent à $180^\\circ$ : c'est un demi-tour, pas un quart de tour."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi$ radians correspondent à $180^\\circ$ : on remplace $\\pi$ par $180^\\circ$.",
+					"${{eval:n*\\pi/q}}$ rad correspondent à $\\dfrac{ {{n}}\\times180 }{ {{q}} }=\\textcolor{{{color:primary.0}}}{ {{eval:180*n/q}} }$ degrés."
+				]
+			},
+			"hint": "$\\pi$ rad, c'est un demi-tour : remplace $\\pi$ par $180^\\circ$, puis calcule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"n": "5"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"n": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $180$ par le dénominateur : multiplie aussi par le numérateur."
+			}
+		},
+		{
+			"description": "π lu 360°",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"n": "5"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+			}
+		},
+		{
+			"description": "π lu 90°",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"n": "5"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi$ radians correspondent à $180^\\circ$ : c'est un demi-tour, pas un quart de tour."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "9",
+				"n": "4"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "9",
+				"n": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $180$ par le dénominateur : multiplie aussi par le numérateur."
+			}
+		},
+		{
+			"description": "π lu 360°",
+			"variationIndex": 1,
+			"variables": {
+				"q": "9",
+				"n": "4"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+			}
+		},
+		{
+			"description": "π lu 90°",
+			"variationIndex": 1,
+			"variables": {
+				"q": "9",
+				"n": "4"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi$ radians correspondent à $180^\\circ$ : c'est un demi-tour, pas un quart de tour."
+			}
+		}
+	]
+}
