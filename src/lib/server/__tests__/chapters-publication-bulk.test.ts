@@ -27,10 +27,7 @@ const CHAPITRE = '99999999-9999-4999-8999-999999999999';
 function client(reponses: { data: unknown; error: { message: string } | null }[]) {
 	const filtres: unknown[][] = [];
 	const from = () => {
-		const reponse = reponses.shift();
-		const requete: Record<string, unknown> = {
-			then: (ok: (r: unknown) => unknown) => Promise.resolve(reponse).then(ok)
-		};
+		const requete = Promise.resolve(reponses.shift()) as unknown as Record<string, unknown>;
 		for (const methode of ['select', 'update', 'eq', 'in', 'is']) {
 			requete[methode] = (...args: unknown[]) => {
 				filtres.push([methode, ...args]);

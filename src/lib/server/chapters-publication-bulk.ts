@@ -203,11 +203,13 @@ async function publishOneType(
 	const missing = toPublish.filter((id) => !writtenIds.has(id));
 	if (missing.length > 0) {
 		// Publié entre-temps : rien à signaler. Sinon, l'écriture a été refusée.
-		const { data: current } = await supabase
+		const { data: current, error: rereadError } = await supabase
 			.from(table)
 			.select('id, published_at')
 			.eq('chapter_id', chapterId)
 			.in('id', missing);
+		// Relecture en panne : dans le doute, ces éléments sont dits refusés.
+		if (rereadError) logger.error('[publishOneType] Relecture impossible :', rereadError);
 		const publishedMeanwhile = new Set(
 			(current ?? []).filter((row) => row.published_at !== null).map((row) => row.id)
 		);
