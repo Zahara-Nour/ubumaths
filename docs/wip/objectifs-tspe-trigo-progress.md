@@ -10,12 +10,12 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 - **État** : 25 objectifs et quatre groupes de paquets validés (2026-12-29) ; les 60 modèles neufs sont en prod, en
   brouillon, rangés et tagués (#4807, migration `20261229100738` appliquée, vérifié en base).
-- **Prochaine action** : après la relecture, corriger ce que David signale (verdicts dans `question_template_reviews`),
-  puis simuler la publication ; ensuite étape 4 (fichier `scripts/objectifs/chapitres/T_SPE-trigo.json`).
-- **En attente de David** : la relecture des 60 brouillons, aucun autre mêlé :
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~26ca7245-f68b-423b-a1e3-ba8f10edb5f4`. Lui rappeler que
-  l'objectif 9 est écrit en phrase à trou, car la garde de rédaction refuse « Résous dans ℝ ». Lui demander ensuite :
-  ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
+- **Prochaine action** : après la publication (vérifier 60 publiés en base), étape 4 : générer
+  `scripts/objectifs/chapitres/T_SPE-trigo.json` depuis les paquets validés, simuler, PR.
+- **En attente de David** : relecture validée le 2026-12-29 (aucun « À revoir ») ; publication des quatre lots
+  `scripts/questions/tspe-objectifs-trigo-{courbes,resoudre,etudier,problemes}` par `publier-lot.ts --publier`,
+  simulation verte (17 + 18 + 15 + 10). Lui demander ensuite : ajouter ou non un coup de pouce aux modèles publiés
+  qui n'en ont pas.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : aucun (retiré après #4807) ; en ouvrir un pour la suite.
