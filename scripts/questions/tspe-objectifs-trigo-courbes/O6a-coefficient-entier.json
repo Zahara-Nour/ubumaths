@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-598"
+	},
+	"title": "Calculer une période : cas 1",
+	"description": "Coefficient entier.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}\\sin\\left({{a}}x{{b;+}}\\right)$.\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==2|\\pi}}{{if:a==3|\\frac{2\\pi}{3}}}{{if:a==4|\\frac{\\pi}{2}}}{{if:a==5|\\frac{2\\pi}{5}}}{{if:a==6|\\frac{\\pi}{3}}}{{if:a==7|\\frac{2\\pi}{7}}}{{if:a==8|\\frac{\\pi}{4}}}",
+					"expectedErrors": [
+						{
+							"answer": "2\\pi",
+							"label": "2π récité",
+							"message": "Le coefficient de $x$ change la période : divise $2\\pi$ par ce coefficient."
+						},
+						{
+							"answer": "{{eval:2*a}}\\pi",
+							"label": "Multiplié au lieu de divisé",
+							"message": "La période se divise par le coefficient de $x$ : quand il est grand, la vague est serrée."
+						},
+						{
+							"answer": "{{if:a==2|\\frac{\\pi}{2}}}{{if:a==3|\\frac{\\pi}{3}}}{{if:a==4|\\frac{\\pi}{4}}}{{if:a==5|\\frac{\\pi}{5}}}{{if:a==6|\\frac{\\pi}{6}}}{{if:a==7|\\frac{\\pi}{7}}}{{if:a==8|\\frac{\\pi}{8}}}",
+							"label": "π au lieu de 2π",
+							"message": "La période de $\\cos$ et de $\\sin$ est $2\\pi$, pas $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x$ est ${{a}}$ ; ni ${{c}}$ ni ${{b}}$ ne changent la période.",
+					"$T=\\dfrac{2\\pi}{ {{a}} }{{if:a==2|=\\pi}}{{if:a==3|}}{{if:a==4|=\\frac{\\pi}{2}}}{{if:a==5|}}{{if:a==6|=\\frac{\\pi}{3}}}{{if:a==7|}}{{if:a==8|=\\frac{\\pi}{4}}}$."
+				]
+			},
+			"hint": "La fonction $x\\mapsto\\cos(ax+b)$, comme $x\\mapsto\\sin(ax+b)$, a pour période $T=\\dfrac{2\\pi}{ \\lvert a\\rvert }$. Repère le coefficient de $x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\cos\\left({{a}}x\\right){{b;+}}$.\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==2|\\pi}}{{if:a==3|\\frac{2\\pi}{3}}}{{if:a==4|\\frac{\\pi}{2}}}{{if:a==5|\\frac{2\\pi}{5}}}{{if:a==6|\\frac{\\pi}{3}}}{{if:a==7|\\frac{2\\pi}{7}}}{{if:a==8|\\frac{\\pi}{4}}}",
+					"expectedErrors": [
+						{
+							"answer": "2\\pi",
+							"label": "2π récité",
+							"message": "Le coefficient de $x$ change la période : divise $2\\pi$ par ce coefficient."
+						},
+						{
+							"answer": "{{eval:2*a}}\\pi",
+							"label": "Multiplié au lieu de divisé",
+							"message": "La période se divise par le coefficient de $x$ : quand il est grand, la vague est serrée."
+						},
+						{
+							"answer": "{{if:a==2|\\frac{\\pi}{2}}}{{if:a==3|\\frac{\\pi}{3}}}{{if:a==4|\\frac{\\pi}{4}}}{{if:a==5|\\frac{\\pi}{5}}}{{if:a==6|\\frac{\\pi}{6}}}{{if:a==7|\\frac{\\pi}{7}}}{{if:a==8|\\frac{\\pi}{8}}}",
+							"label": "π au lieu de 2π",
+							"message": "La période de $\\cos$ et de $\\sin$ est $2\\pi$, pas $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x$ est ${{a}}$ ; ajouter ${{b}}$ ne change pas la période.",
+					"$T=\\dfrac{2\\pi}{ {{a}} }{{if:a==2|=\\pi}}{{if:a==3|}}{{if:a==4|=\\frac{\\pi}{2}}}{{if:a==5|}}{{if:a==6|=\\frac{\\pi}{3}}}{{if:a==7|}}{{if:a==8|=\\frac{\\pi}{4}}}$."
+				]
+			},
+			"hint": "La fonction $x\\mapsto\\cos(ax+b)$, comme $x\\mapsto\\sin(ax+b)$, a pour période $T=\\dfrac{2\\pi}{ \\lvert a\\rvert }$. Repère le coefficient de $x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\cos\\left({{b}}-{{a}}x\\right)$.\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==2|\\pi}}{{if:a==3|\\frac{2\\pi}{3}}}{{if:a==4|\\frac{\\pi}{2}}}{{if:a==5|\\frac{2\\pi}{5}}}{{if:a==6|\\frac{\\pi}{3}}}{{if:a==7|\\frac{2\\pi}{7}}}{{if:a==8|\\frac{\\pi}{4}}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{if:a==2|\\pi}}{{if:a==3|\\frac{2\\pi}{3}}}{{if:a==4|\\frac{\\pi}{2}}}{{if:a==5|\\frac{2\\pi}{5}}}{{if:a==6|\\frac{\\pi}{3}}}{{if:a==7|\\frac{2\\pi}{7}}}{{if:a==8|\\frac{\\pi}{4}}}",
+							"label": "Période négative",
+							"message": "On demande une période strictement positive : prends la valeur absolue du coefficient de $x$."
+						},
+						{
+							"answer": "2\\pi",
+							"label": "2π récité",
+							"message": "Le coefficient de $x$ change la période : divise $2\\pi$ par ce coefficient."
+						},
+						{
+							"answer": "{{eval:2*a}}\\pi",
+							"label": "Multiplié au lieu de divisé",
+							"message": "La période se divise par le coefficient de $x$ : quand il est grand, la vague est serrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x$ est $-{{a}}$, de valeur absolue ${{a}}$.",
+					"$T=\\dfrac{2\\pi}{ {{a}} }{{if:a==2|=\\pi}}{{if:a==3|}}{{if:a==4|=\\frac{\\pi}{2}}}{{if:a==5|}}{{if:a==6|=\\frac{\\pi}{3}}}{{if:a==7|}}{{if:a==8|=\\frac{\\pi}{4}}}$."
+				]
+			},
+			"hint": "La fonction $x\\mapsto\\cos(ax+b)$, comme $x\\mapsto\\sin(ax+b)$, a pour période $T=\\dfrac{2\\pi}{ \\lvert a\\rvert }$. Repère le coefficient de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2π récité",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $x$ change la période : divise $2 \\pi$ par ce coefficient."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["12\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période se divise par le coefficient de $x$ : quand il est grand, la vague est serrée."
+			}
+		},
+		{
+			"description": "π au lieu de 2π",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $\\cos$ et de $\\sin$ est $2 \\pi$, pas $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "-2"
+			},
+			"answers": ["\\frac{2\\pi}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2π récité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "-2"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $x$ change la période : divise $2 \\pi$ par ce coefficient."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "-2"
+			},
+			"answers": ["10\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période se divise par le coefficient de $x$ : quand il est grand, la vague est serrée."
+			}
+		},
+		{
+			"description": "π au lieu de 2π",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "-2"
+			},
+			"answers": ["\\frac{\\pi}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $\\cos$ et de $\\sin$ est $2 \\pi$, pas $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Période négative",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["-\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande une période strictement positive : prends la valeur absolue du coefficient de $x$."
+			}
+		},
+		{
+			"description": "2π récité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $x$ change la période : divise $2 \\pi$ par ce coefficient."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["8\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période se divise par le coefficient de $x$ : quand il est grand, la vague est serrée."
+			}
+		}
+	]
+}

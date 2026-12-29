@@ -1,0 +1,363 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques",
+		"point": "TSPE-599"
+	},
+	"title": "Reconnaître une courbe avec cos ou sin : cas 2",
+	"description": "De la courbe à l'expression, période changée ou décalage horizontal.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -pi ; 2*pi\ny: -4 ; 4\ngrille: pi/2 ; 1\nf(x) = cos({{m}}*x)   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de vague.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\cos\\left({{m}}x\\right)$\n- $\\cos\\left(\\dfrac{x}{ {{m}} }\\right)$\n- ${{m}}\\cos x$\n- $\\sin\\left({{m}}x\\right)$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Étirée ou serrée",
+							"message": "La vague est plus serrée que celle de $\\cos$ : le coefficient de $x$ est plus grand que $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Hauteur au lieu de période",
+							"message": "Un nombre qui multiplie $\\cos x$ change la hauteur de la vague, pas sa période."
+						},
+						{
+							"answer": "3",
+							"label": "Sinus ou cosinus",
+							"message": "Regarde $f(0)$ : $\\cos 0=1$ et $\\sin 0=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe oscille entre $-1$ et $1$, et $f(0)=1$ : c'est un cosinus.",
+					"Il y a ${{m}}$ vagues entre $0$ et $2\\pi$ : $f(x)=\\cos\\left({{m}}x\\right)$."
+				]
+			},
+			"hint": "Compare avec la courbe de $\\cos$ ou de $\\sin$ : la vague est-elle plus serrée, plus étirée, ou seulement décalée ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -{{m}}*pi ; {{eval:2*m}}*pi\ny: -4 ; 4\ngrille: pi ; 1\nf(x) = sin(x/{{m}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de vague.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\sin\\left(\\dfrac{x}{ {{m}} }\\right)$\n- $\\sin\\left({{m}}x\\right)$\n- $\\dfrac{1}{ {{m}} }\\sin x$\n- $\\cos\\left(\\dfrac{x}{ {{m}} }\\right)$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Étirée ou serrée",
+							"message": "La vague est plus étirée que celle de $\\sin$ : le coefficient de $x$ est plus petit que $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Hauteur au lieu de période",
+							"message": "Un nombre qui multiplie $\\sin x$ change la hauteur de la vague, pas sa période."
+						},
+						{
+							"answer": "3",
+							"label": "Sinus ou cosinus",
+							"message": "Regarde $f(0)$ : $\\cos 0=1$ et $\\sin 0=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe oscille entre $-1$ et $1$, et $f(0)=0$ : c'est un sinus.",
+					"Une vague complète s'étend de $0$ à ${{eval:2*m}}\\pi$ : $f(x)=\\sin\\left(\\dfrac{x}{ {{m}} }\\right)$."
+				]
+			},
+			"hint": "Compare avec la courbe de $\\cos$ ou de $\\sin$ : la vague est-elle plus serrée, plus étirée, ou seulement décalée ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -pi ; 2*pi\ny: -2 ; 2\ngrille: pi/{{n}} ; 0.5\nf(x) = sin(x-pi/{{n}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de vague.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\sin\\left(x-\\dfrac{\\pi}{ {{n}} }\\right)$\n- $\\sin\\left(x+\\dfrac{\\pi}{ {{n}} }\\right)$\n- $\\sin x-\\dfrac{\\pi}{ {{n}} }$\n- $\\cos\\left(x+\\dfrac{\\pi}{ {{n}} }\\right)$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du décalage",
+							"message": "Remplace $x$ par $\\dfrac{\\pi}{ {{n}} }$ : la parenthèse $\\left(x-\\dfrac{\\pi}{ {{n}} }\\right)$ vaut alors $0$. La vague est décalée vers la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Décalage vertical",
+							"message": "La courbe oscille toujours entre $-1$ et $1$ : elle est décalée horizontalement, pas verticalement."
+						},
+						{
+							"answer": "3",
+							"label": "Sinus ou cosinus",
+							"message": "Regarde la valeur en $\\dfrac{\\pi}{ {{n}} }$ : $\\cos 0=1$ et $\\sin 0=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est la vague de $\\sin$, décalée de $\\dfrac{\\pi}{ {{n}} }$ vers la droite.",
+					"En $x=\\dfrac{\\pi}{ {{n}} }$, $f$ vaut $\\sin 0=0$ : $f(x)=\\sin\\left(x-\\dfrac{\\pi}{ {{n}} }\\right)$."
+				]
+			},
+			"hint": "Compare avec la courbe de $\\cos$ ou de $\\sin$ : la vague est-elle plus serrée, plus étirée, ou seulement décalée ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -pi ; 2*pi\ny: -2 ; 2\ngrille: pi/{{n}} ; 0.5\nf(x) = cos(x+pi/{{n}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de vague.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\cos\\left(x+\\dfrac{\\pi}{ {{n}} }\\right)$\n- $\\cos\\left(x-\\dfrac{\\pi}{ {{n}} }\\right)$\n- $\\cos x+\\dfrac{\\pi}{ {{n}} }$\n- $\\sin\\left(x-\\dfrac{\\pi}{ {{n}} }\\right)$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du décalage",
+							"message": "Remplace $x$ par $-\\dfrac{\\pi}{ {{n}} }$ : la parenthèse $\\left(x+\\dfrac{\\pi}{ {{n}} }\\right)$ vaut alors $0$. La vague est décalée vers la gauche."
+						},
+						{
+							"answer": "2",
+							"label": "Décalage vertical",
+							"message": "La courbe oscille toujours entre $-1$ et $1$ : elle est décalée horizontalement, pas verticalement."
+						},
+						{
+							"answer": "3",
+							"label": "Sinus ou cosinus",
+							"message": "Regarde la valeur en $-\\dfrac{\\pi}{ {{n}} }$ : $\\cos 0=1$ et $\\sin 0=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est la vague de $\\cos$, décalée de $\\dfrac{\\pi}{ {{n}} }$ vers la gauche.",
+					"En $x=-\\dfrac{\\pi}{ {{n}} }$, $f$ vaut $\\cos 0=1$ : $f(x)=\\cos\\left(x+\\dfrac{\\pi}{ {{n}} }\\right)$."
+				]
+			},
+			"hint": "Compare avec la courbe de $\\cos$ ou de $\\sin$ : la vague est-elle plus serrée, plus étirée, ou seulement décalée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étirée ou serrée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La vague est plus serrée que celle de $\\cos$ : le coefficient de $x$ est plus grand que $1$."
+			}
+		},
+		{
+			"description": "Hauteur au lieu de période",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui multiplie $\\cos x$ change la hauteur de la vague, pas sa période."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde $f\\left( 0 \\right)$ : $\\cos 0=1$ et $\\sin 0=0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étirée ou serrée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La vague est plus étirée que celle de $\\sin$ : le coefficient de $x$ est plus petit que $1$."
+			}
+		},
+		{
+			"description": "Hauteur au lieu de période",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui multiplie $\\sin x$ change la hauteur de la vague, pas sa période."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde $f\\left( 0 \\right)$ : $\\cos 0=1$ et $\\sin 0=0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du décalage",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $\\dfrac{\\pi}{ 3 }$ : la parenthèse $\\left(x-\\dfrac{\\pi}{ 3 }\\right)$ vaut alors $0$. La vague est décalée vers la droite."
+			}
+		},
+		{
+			"description": "Décalage vertical",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe oscille toujours entre $-1$ et $1$ : elle est décalée horizontalement, pas verticalement."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la valeur en $\\dfrac{\\pi}{ 3 }$ : $\\cos 0=1$ et $\\sin 0=0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du décalage",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $-\\dfrac{\\pi}{ 4 }$ : la parenthèse $\\left(x+\\dfrac{\\pi}{ 4 }\\right)$ vaut alors $0$. La vague est décalée vers la gauche."
+			}
+		},
+		{
+			"description": "Décalage vertical",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe oscille toujours entre $-1$ et $1$ : elle est décalée horizontalement, pas verticalement."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la valeur en $-\\dfrac{\\pi}{ 4 }$ : $\\cos 0=1$ et $\\sin 0=0$."
+			}
+		}
+	]
+}

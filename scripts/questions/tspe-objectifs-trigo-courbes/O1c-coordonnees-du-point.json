@@ -1,0 +1,329 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "TSPE-455"
+	},
+	"title": "Passer du cercle à la courbe : cas 3",
+	"description": "Écrire les coordonnées du point de la courbe.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $M$ du cercle trigonométrique est associé à un réel $x$ de $\\left]-\\pi\\,;\\pi\\right]$. Les points marqués sur le cercle sont ceux des angles remarquables.\n\n```trig\npreset: all\nlabels: false\npoints: M = {{p}}*pi/6\n```\n\nLe point $P$ de la courbe de la fonction sinus qui correspond à $M$ a pour coordonnées $x_P=?$ et $y_P=?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|2|4|5|-1|-2|-4|-5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-p"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(12-p,12)-6"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod(9-p,12)-6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b==1|\\frac{\\pi}{6}}}{{if:b==2|\\frac{\\pi}{3}}}{{if:b==4|\\frac{2\\pi}{3}}}{{if:b==5|\\frac{5\\pi}{6}}}{{if:b==-1|-\\frac{\\pi}{6}}}{{if:b==-2|-\\frac{\\pi}{3}}}{{if:b==-4|-\\frac{2\\pi}{3}}}{{if:b==-5|-\\frac{5\\pi}{6}}}",
+							"label": "Signe du réel",
+							"message": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+						},
+						{
+							"answer": "{{if:c==1|\\frac{\\pi}{6}}}{{if:c==2|\\frac{\\pi}{3}}}{{if:c==4|\\frac{2\\pi}{3}}}{{if:c==5|\\frac{5\\pi}{6}}}{{if:c==-1|-\\frac{\\pi}{6}}}{{if:c==-2|-\\frac{\\pi}{3}}}{{if:c==-4|-\\frac{2\\pi}{3}}}{{if:c==-5|-\\frac{5\\pi}{6}}}",
+							"label": "Point symétrique sur le cercle",
+							"message": "Vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+						},
+						{
+							"answer": "{{if:p==1|\\frac{1}{2}}}{{if:p==2|\\frac{\\sqrt{3}}{2}}}{{if:p==4|\\frac{\\sqrt{3}}{2}}}{{if:p==5|\\frac{1}{2}}}{{if:p==-1|-\\frac{1}{2}}}{{if:p==-2|-\\frac{\\sqrt{3}}{2}}}{{if:p==-4|-\\frac{\\sqrt{3}}{2}}}{{if:p==-5|-\\frac{1}{2}}}",
+							"label": "Ordonnée à la place",
+							"message": "L'abscisse de $P$ est le réel $x$, pas une coordonnée de $M$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:p==1|\\frac{1}{2}}}{{if:p==2|\\frac{\\sqrt{3}}{2}}}{{if:p==4|\\frac{\\sqrt{3}}{2}}}{{if:p==5|\\frac{1}{2}}}{{if:p==-1|-\\frac{1}{2}}}{{if:p==-2|-\\frac{\\sqrt{3}}{2}}}{{if:p==-4|-\\frac{\\sqrt{3}}{2}}}{{if:p==-5|-\\frac{1}{2}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:p==1|\\frac{\\sqrt{3}}{2}}}{{if:p==2|\\frac{1}{2}}}{{if:p==4|-\\frac{1}{2}}}{{if:p==5|-\\frac{\\sqrt{3}}{2}}}{{if:p==-1|\\frac{\\sqrt{3}}{2}}}{{if:p==-2|\\frac{1}{2}}}{{if:p==-4|-\\frac{1}{2}}}{{if:p==-5|-\\frac{\\sqrt{3}}{2}}}",
+							"label": "Sinus et cosinus échangés",
+							"message": "L'ordonnée de $P$ est l'ordonnée de $M$, pas l'abscisse."
+						},
+						{
+							"answer": "{{if:p==1|-\\frac{1}{2}}}{{if:p==2|-\\frac{\\sqrt{3}}{2}}}{{if:p==4|-\\frac{\\sqrt{3}}{2}}}{{if:p==5|-\\frac{1}{2}}}{{if:p==-1|\\frac{1}{2}}}{{if:p==-2|\\frac{\\sqrt{3}}{2}}}{{if:p==-4|\\frac{\\sqrt{3}}{2}}}{{if:p==-5|\\frac{1}{2}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde où se trouve $M$ par rapport aux axes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit sur le cercle $x={{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}$ : c'est l'abscisse de $P$.",
+					"L'ordonnée de $P$ est l'ordonnée de $M$ : $\\sin\\left({{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}\\right)={{if:p==1|\\frac{1}{2}}}{{if:p==2|\\frac{\\sqrt{3}}{2}}}{{if:p==4|\\frac{\\sqrt{3}}{2}}}{{if:p==5|\\frac{1}{2}}}{{if:p==-1|-\\frac{1}{2}}}{{if:p==-2|-\\frac{\\sqrt{3}}{2}}}{{if:p==-4|-\\frac{\\sqrt{3}}{2}}}{{if:p==-5|-\\frac{1}{2}}}$."
+				]
+			},
+			"hint": "Le point $P$ a pour abscisse le réel $x$ lui-même. Son ordonnée se lit sur le cercle : l'ordonnée de $M$ pour le sinus, l'abscisse de $M$ pour le cosinus."
+		},
+		{
+			"statement": "Le point $M$ du cercle trigonométrique est associé à un réel $x$ de $\\left]-\\pi\\,;\\pi\\right]$. Les points marqués sur le cercle sont ceux des angles remarquables.\n\n```trig\npreset: all\nlabels: false\npoints: M = {{p}}*pi/6\n```\n\nLe point $P$ de la courbe de la fonction cosinus qui correspond à $M$ a pour coordonnées $x_P=?$ et $y_P=?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|2|4|5|-1|-2|-4|-5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-p"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(12-p,12)-6"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod(9-p,12)-6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b==1|\\frac{\\pi}{6}}}{{if:b==2|\\frac{\\pi}{3}}}{{if:b==4|\\frac{2\\pi}{3}}}{{if:b==5|\\frac{5\\pi}{6}}}{{if:b==-1|-\\frac{\\pi}{6}}}{{if:b==-2|-\\frac{\\pi}{3}}}{{if:b==-4|-\\frac{2\\pi}{3}}}{{if:b==-5|-\\frac{5\\pi}{6}}}",
+							"label": "Signe du réel",
+							"message": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+						},
+						{
+							"answer": "{{if:c==1|\\frac{\\pi}{6}}}{{if:c==2|\\frac{\\pi}{3}}}{{if:c==4|\\frac{2\\pi}{3}}}{{if:c==5|\\frac{5\\pi}{6}}}{{if:c==-1|-\\frac{\\pi}{6}}}{{if:c==-2|-\\frac{\\pi}{3}}}{{if:c==-4|-\\frac{2\\pi}{3}}}{{if:c==-5|-\\frac{5\\pi}{6}}}",
+							"label": "Point symétrique sur le cercle",
+							"message": "Vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+						},
+						{
+							"answer": "{{if:p==1|\\frac{\\sqrt{3}}{2}}}{{if:p==2|\\frac{1}{2}}}{{if:p==4|-\\frac{1}{2}}}{{if:p==5|-\\frac{\\sqrt{3}}{2}}}{{if:p==-1|\\frac{\\sqrt{3}}{2}}}{{if:p==-2|\\frac{1}{2}}}{{if:p==-4|-\\frac{1}{2}}}{{if:p==-5|-\\frac{\\sqrt{3}}{2}}}",
+							"label": "Ordonnée à la place",
+							"message": "L'abscisse de $P$ est le réel $x$, pas une coordonnée de $M$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:p==1|\\frac{\\sqrt{3}}{2}}}{{if:p==2|\\frac{1}{2}}}{{if:p==4|-\\frac{1}{2}}}{{if:p==5|-\\frac{\\sqrt{3}}{2}}}{{if:p==-1|\\frac{\\sqrt{3}}{2}}}{{if:p==-2|\\frac{1}{2}}}{{if:p==-4|-\\frac{1}{2}}}{{if:p==-5|-\\frac{\\sqrt{3}}{2}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:p==1|\\frac{1}{2}}}{{if:p==2|\\frac{\\sqrt{3}}{2}}}{{if:p==4|\\frac{\\sqrt{3}}{2}}}{{if:p==5|\\frac{1}{2}}}{{if:p==-1|-\\frac{1}{2}}}{{if:p==-2|-\\frac{\\sqrt{3}}{2}}}{{if:p==-4|-\\frac{\\sqrt{3}}{2}}}{{if:p==-5|-\\frac{1}{2}}}",
+							"label": "Sinus et cosinus échangés",
+							"message": "L'ordonnée de $P$ est l'abscisse de $M$, pas l'ordonnée."
+						},
+						{
+							"answer": "{{if:p==1|-\\frac{\\sqrt{3}}{2}}}{{if:p==2|-\\frac{1}{2}}}{{if:p==4|\\frac{1}{2}}}{{if:p==5|\\frac{\\sqrt{3}}{2}}}{{if:p==-1|-\\frac{\\sqrt{3}}{2}}}{{if:p==-2|-\\frac{1}{2}}}{{if:p==-4|\\frac{1}{2}}}{{if:p==-5|\\frac{\\sqrt{3}}{2}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde où se trouve $M$ par rapport aux axes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit sur le cercle $x={{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}$ : c'est l'abscisse de $P$.",
+					"L'ordonnée de $P$ est l'abscisse de $M$ : $\\cos\\left({{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}\\right)={{if:p==1|\\frac{\\sqrt{3}}{2}}}{{if:p==2|\\frac{1}{2}}}{{if:p==4|-\\frac{1}{2}}}{{if:p==5|-\\frac{\\sqrt{3}}{2}}}{{if:p==-1|\\frac{\\sqrt{3}}{2}}}{{if:p==-2|\\frac{1}{2}}}{{if:p==-4|-\\frac{1}{2}}}{{if:p==-5|-\\frac{\\sqrt{3}}{2}}}$."
+				]
+			},
+			"hint": "Le point $P$ a pour abscisse le réel $x$ lui-même. Son ordonnée se lit sur le cercle : l'ordonnée de $M$ pour le sinus, l'abscisse de $M$ pour le cosinus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"b": "5",
+				"c": "-1",
+				"d": "-4"
+			},
+			"answers": ["-\\frac{5\\pi}{6}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du réel (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"b": "5",
+				"c": "-1",
+				"d": "-4"
+			},
+			"answers": ["\\frac{5\\pi}{6}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+			}
+		},
+		{
+			"description": "Point symétrique sur le cercle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"b": "5",
+				"c": "-1",
+				"d": "-4"
+			},
+			"answers": ["-\\frac{\\pi}{6}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+			}
+		},
+		{
+			"description": "Ordonnée à la place (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"b": "5",
+				"c": "-1",
+				"d": "-4"
+			},
+			"answers": ["-\\frac{1}{2}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse de $P$ est le réel $x$, pas une coordonnée de $M$."
+			}
+		},
+		{
+			"description": "Sinus et cosinus échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"b": "5",
+				"c": "-1",
+				"d": "-4"
+			},
+			"answers": ["-\\frac{5\\pi}{6}", "-\\frac{\\sqrt{3}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée de $P$ est l'ordonnée de $M$, pas l'abscisse."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-5",
+				"b": "5",
+				"c": "-1",
+				"d": "-4"
+			},
+			"answers": ["-\\frac{5\\pi}{6}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde où se trouve $M$ par rapport aux axes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du réel (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["-\\frac{2\\pi}{3}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+			}
+		},
+		{
+			"description": "Point symétrique sur le cercle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["\\frac{\\pi}{3}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+			}
+		},
+		{
+			"description": "Ordonnée à la place (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["-\\frac{1}{2}", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse de $P$ est le réel $x$, pas une coordonnée de $M$."
+			}
+		},
+		{
+			"description": "Sinus et cosinus échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "\\frac{\\sqrt{3}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée de $P$ est l'abscisse de $M$, pas l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde où se trouve $M$ par rapport aux axes."
+			}
+		}
+	]
+}

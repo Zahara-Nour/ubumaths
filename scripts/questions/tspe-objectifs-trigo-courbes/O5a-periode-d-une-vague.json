@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-601"
+	},
+	"title": "Lire une période sur une courbe : cas 1",
+	"description": "Vagues régulières, axe gradué en π ou en nombres.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction périodique $f$.\n\n```courbe\nx: -pi ; 2*pi\ny: -3 ; 5\ngrille: pi/4 ; 1\nf(x) = {{a}}*sin({{k}}*x)+1   bleu\ntaille: moyenne\ndescription: Courbe périodique d'une fonction f.\n```\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				},
+				{
+					"name": "k",
+					"expression": "2|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==2|\\pi}}{{if:k==4|\\frac{\\pi}{2}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==2|\\frac{\\pi}{2}}}{{if:k==4|\\frac{\\pi}{4}}}",
+							"label": "Demi-période",
+							"message": "D'un maximum au minimum suivant, il n'y a qu'une demi-période : va jusqu'au maximum suivant."
+						},
+						{
+							"answer": "2\\pi",
+							"label": "2π récité",
+							"message": "Lis la période sur la courbe : elle ne se répète pas tous les $2\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit l'écart entre deux maximums consécutifs.",
+					"L'axe des abscisses est gradué de $\\dfrac{\\pi}{4}$ en $\\dfrac{\\pi}{4}$ : on compte {{if:k==2|$4$}}{{if:k==4|$2$}} graduations, donc $T={{if:k==2|\\pi}}{{if:k==4|\\frac{\\pi}{2}}}$."
+				]
+			},
+			"hint": "Pars d'un point facile à repérer, comme un maximum, et cherche le prochain point à partir duquel toute la courbe se répète."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction périodique $f$.\n\n```courbe\nx: -3*pi ; 3*pi\ny: -4 ; 4\ngrille: pi/2 ; 1\nf(x) = {{a}}*cos(2*x/3)   bleu\ntaille: moyenne\ndescription: Courbe périodique d'une fonction f.\n```\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3\\pi",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{3\\pi}{2}",
+							"label": "Demi-période",
+							"message": "D'un maximum au minimum suivant, il n'y a qu'une demi-période : va jusqu'au maximum suivant."
+						},
+						{
+							"answer": "2\\pi",
+							"label": "2π récité",
+							"message": "Lis la période sur la courbe : elle ne se répète pas tous les $2\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit l'écart entre deux maximums consécutifs.",
+					"L'axe des abscisses est gradué de $\\dfrac{\\pi}{2}$ en $\\dfrac{\\pi}{2}$ : on compte $6$ graduations, donc $T=3\\pi$."
+				]
+			},
+			"hint": "Pars d'un point facile à repérer, comme un maximum, et cherche le prochain point à partir duquel toute la courbe se répète."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction périodique $f$.\n\n```courbe\nx: -6 ; 8\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{a}}*cos(2*pi*x/{{T}})+({{b}})   bleu\ntaille: moyenne\ndescription: Courbe périodique d'une fonction f.\n```\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				},
+				{
+					"name": "T",
+					"expression": "3|4|5|6"
+				},
+				{
+					"name": "b",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/2}}",
+							"label": "Demi-période",
+							"message": "D'un maximum au minimum suivant, il n'y a qu'une demi-période : va jusqu'au maximum suivant."
+						},
+						{
+							"answer": "2\\pi",
+							"label": "2π récité",
+							"message": "Lis la période sur la courbe : elle ne se répète pas tous les $2\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit l'écart entre deux maximums consécutifs.",
+					"L'axe des abscisses est gradué de $1$ en $1$ : $T={{T}}$."
+				]
+			},
+			"hint": "Pars d'un point facile à repérer, comme un maximum, et cherche le prochain point à partir duquel toute la courbe se répète."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "2"
+			},
+			"answers": ["\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-période",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "2"
+			},
+			"answers": ["\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D'un maximum au minimum suivant, il n'y a qu'une demi-période : va jusqu'au maximum suivant."
+			}
+		},
+		{
+			"description": "2π récité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "2"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la période sur la courbe : elle ne se répète pas tous les $2 \\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-période",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{3\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D'un maximum au minimum suivant, il n'y a qu'une demi-période : va jusqu'au maximum suivant."
+			}
+		},
+		{
+			"description": "2π récité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la période sur la courbe : elle ne se répète pas tous les $2 \\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"T": "4",
+				"b": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-période",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"T": "4",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "D'un maximum au minimum suivant, il n'y a qu'une demi-période : va jusqu'au maximum suivant."
+			}
+		},
+		{
+			"description": "2π récité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"T": "4",
+				"b": "1"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la période sur la courbe : elle ne se répète pas tous les $2 \\pi$."
+			}
+		}
+	]
+}

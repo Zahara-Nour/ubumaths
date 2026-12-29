@@ -1,0 +1,171 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-601"
+	},
+	"title": "Lire une période sur une courbe : cas 2",
+	"description": "Motif à plusieurs bosses.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction périodique $f$.\n\n```courbe\nx: {{if:k==1|-2*pi ; 2*pi|-pi ; pi}}\ny: -4 ; 4\ngrille: pi/4 ; 1\nf(x) = {{a}}*cos({{k}}*x)+2*cos({{eval:2*k}}*x)   bleu\ntaille: moyenne\ndescription: Courbe périodique d'une fonction f.\n```\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==1|2\\pi}}{{if:k==2|\\pi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==1|\\pi}}{{if:k==2|\\frac{\\pi}{2}}}",
+							"label": "Deux sommets voisins",
+							"message": "Ces deux sommets n'ont pas la même hauteur : la courbe ne se répète pas encore."
+						},
+						{
+							"answer": "{{if:k==1|4\\pi}}{{if:k==2|2\\pi}}",
+							"label": "Deux motifs",
+							"message": "La courbe se répète déjà avant : on demande la plus petite période."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un motif entier contient deux sommets de hauteurs différentes.",
+					"Entre deux sommets de même hauteur, l'écart le plus petit est $T={{if:k==1|2\\pi}}{{if:k==2|\\pi}}$."
+				]
+			},
+			"hint": "Deux sommets voisins ne suffisent pas : ils n'ont pas la même hauteur. Cherche le motif entier qui se répète."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction périodique $f$.\n\n```courbe\nx: -8 ; 8\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = {{a}}*cos(2*pi*x/{{T}})+2*cos(4*pi*x/{{T}})   bleu\ntaille: moyenne\ndescription: Courbe périodique d'une fonction f.\n```\n\nLa plus petite période strictement positive de $f$ est $T=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "T",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/2}}",
+							"label": "Deux sommets voisins",
+							"message": "Ces deux sommets n'ont pas la même hauteur : la courbe ne se répète pas encore."
+						},
+						{
+							"answer": "{{eval:2*T}}",
+							"label": "Deux motifs",
+							"message": "La courbe se répète déjà avant : on demande la plus petite période."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un motif entier contient deux sommets de hauteurs différentes.",
+					"Entre deux sommets de même hauteur, l'écart le plus petit est $T={{T}}$."
+				]
+			},
+			"hint": "Deux sommets voisins ne suffisent pas : ils n'ont pas la même hauteur. Cherche le motif entier qui se répète."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "1"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux sommets voisins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "1"
+			},
+			"answers": ["\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux sommets n'ont pas la même hauteur : la courbe ne se répète pas encore."
+			}
+		},
+		{
+			"description": "Deux motifs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "1"
+			},
+			"answers": ["4\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe se répète déjà avant : on demande la plus petite période."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"T": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux sommets voisins",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"T": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux sommets n'ont pas la même hauteur : la courbe ne se répète pas encore."
+			}
+		},
+		{
+			"description": "Deux motifs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"T": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe se répète déjà avant : on demande la plus petite période."
+			}
+		}
+	]
+}

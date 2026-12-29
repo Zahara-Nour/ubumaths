@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques",
+		"point": "TSPE-599"
+	},
+	"title": "Reconnaître une courbe avec cos ou sin : cas 1",
+	"description": "De la courbe à l'expression, a cos x + k ou a sin x + k.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -pi ; 2*pi\ny: -6 ; 6\ngrille: pi/2 ; 1\nf(x) = {{a}}*cos(x)+({{k}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de vague.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- ${{a}}\\cos x{{k;+}}$\n- ${{eval:-a}}\\cos x{{k;+}}$\n- ${{a}}\\cos x{{eval:-k;+}}$\n- ${{a}}\\sin x{{k;+}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|-1|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de a",
+							"message": "Remplace $x$ par $0$ : l'expression que tu as choisie donne ${{eval:-a+k}}$, la courbe donne ${{eval:a+k}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de k",
+							"message": "La courbe oscille autour de la droite d'équation $y={{k}}$ : regarde le milieu entre le maximum et le minimum."
+						},
+						{
+							"answer": "3",
+							"label": "Sinus ou cosinus",
+							"message": "Regarde $f(0)$ : $\\cos 0=1$ et $\\sin 0=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe oscille entre ${{eval:k-abs(a)}}$ et ${{eval:k+abs(a)}}$, autour de la droite d'équation $y={{k}}$.",
+					"On lit $f(0)={{eval:a+k}}$ et $f\\left(0\\right)={{eval:a+k}}$ : $f(x)={{a}}\\cos x{{k;+}}$."
+				]
+			},
+			"hint": "Lis $f(0)$, puis un maximum et un minimum, et compare avec ce que donne chaque expression."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -pi ; 2*pi\ny: -6 ; 6\ngrille: pi/2 ; 1\nf(x) = {{a}}*sin(x)+({{k}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de vague.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- ${{a}}\\sin x{{k;+}}$\n- ${{eval:-a}}\\sin x{{k;+}}$\n- ${{a}}\\sin x{{eval:-k;+}}$\n- ${{a}}\\cos x{{k;+}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|-1|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de a",
+							"message": "Remplace $x$ par $\\dfrac{\\pi}{2}$ : l'expression que tu as choisie donne ${{eval:-a+k}}$, la courbe donne ${{eval:a+k}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de k",
+							"message": "La courbe oscille autour de la droite d'équation $y={{k}}$ : regarde le milieu entre le maximum et le minimum."
+						},
+						{
+							"answer": "3",
+							"label": "Sinus ou cosinus",
+							"message": "Regarde $f(0)$ : $\\cos 0=1$ et $\\sin 0=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe oscille entre ${{eval:k-abs(a)}}$ et ${{eval:k+abs(a)}}$, autour de la droite d'équation $y={{k}}$.",
+					"On lit $f(0)={{k}}$ et $f\\left(\\dfrac{\\pi}{2}\\right)={{eval:a+k}}$ : $f(x)={{a}}\\sin x{{k;+}}$."
+				]
+			},
+			"hint": "Lis $f(0)$, puis un maximum et un minimum, et compare avec ce que donne chaque expression."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $0$ : l'expression que tu as choisie donne $-3$, la courbe donne $1$."
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe oscille autour de la droite d'équation $y = -1$ : regarde le milieu entre le maximum et le minimum."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde $f\\left( 0 \\right)$ : $\\cos 0=1$ et $\\sin 0=0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $\\dfrac{\\pi}{2}$ : l'expression que tu as choisie donne $5$, la courbe donne $-1$."
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe oscille autour de la droite d'équation $y = 2$ : regarde le milieu entre le maximum et le minimum."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde $f\\left( 0 \\right)$ : $\\cos 0=1$ et $\\sin 0=0$."
+			}
+		}
+	]
+}

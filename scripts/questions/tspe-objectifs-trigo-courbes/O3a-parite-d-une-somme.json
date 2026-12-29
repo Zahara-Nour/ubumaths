@@ -1,0 +1,556 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-597"
+	},
+	"title": "Trouver la parité d'une fonction avec cos ou sin : cas 1",
+	"description": "Somme.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{b}}x^4-{{a}}\\cos x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "$f(-x)$ n'est pas égal à $-f(x)$ : vérifie le signe de chaque terme."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "$f(-x)$ se simplifie : compare-le terme à terme avec $f(x)$ et avec $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{b}}(-x)^4-{{a}}\\cos(-x)={{b}}x^4-{{a}}\\cos x$.",
+					"$f(-x)=f(x)$ pour tout $x$ : $f$ est paire."
+				]
+			},
+			"hint": "Calcule $f(-x)$ avec $\\cos(-x)=\\cos x$ et $\\sin(-x)=-\\sin x$, puis compare avec $f(x)$ et $-f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\cos\\left({{k}}x\\right){{b;+}}$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "$f(-x)$ n'est pas égal à $-f(x)$ : vérifie le signe de chaque terme."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "$f(-x)$ se simplifie : compare-le terme à terme avec $f(x)$ et avec $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{a}}\\cos\\left(-{{k}}x\\right){{b;+}}={{a}}\\cos\\left({{k}}x\\right){{b;+}}$.",
+					"$f(-x)=f(x)$ pour tout $x$ : $f$ est paire."
+				]
+			},
+			"hint": "Calcule $f(-x)$ avec $\\cos(-x)=\\cos x$ et $\\sin(-x)=-\\sin x$, puis compare avec $f(x)$ et $-f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\sin x{{b;+}}x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "$f(-x)$ n'est pas égal à $f(x)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "$f(-x)$ se simplifie : compare-le terme à terme avec $f(x)$ et avec $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{a}}\\sin(-x){{b;+}}\\times(-x)$",
+					"$f(-x)=-{{a}}\\sin x{{eval:-b;+}}x$.",
+					"$f(-x)=-f(x)$ pour tout $x$ : $f$ est impaire."
+				]
+			},
+			"hint": "Calcule $f(-x)$ avec $\\cos(-x)=\\cos x$ et $\\sin(-x)=-\\sin x$, puis compare avec $f(x)$ et $-f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\sin\\left({{k}}x\\right)-{{a}}x^3$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "$f(-x)$ n'est pas égal à $f(x)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "$f(-x)$ se simplifie : compare-le terme à terme avec $f(x)$ et avec $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)=\\sin\\left(-{{k}}x\\right)-{{a}}(-x)^3$",
+					"$f(-x)=-\\sin\\left({{k}}x\\right)+{{a}}x^3$.",
+					"$f(-x)=-f(x)$ pour tout $x$ : $f$ est impaire."
+				]
+			},
+			"hint": "Calcule $f(-x)$ avec $\\cos(-x)=\\cos x$ et $\\sin(-x)=-\\sin x$, puis compare avec $f(x)$ et $-f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\sin x{{b;+}}$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "$f(-x)$ n'est pas égal à $f(x)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "$f(-x)$ n'est pas égal à $-f(x)$ : vérifie le signe de chaque terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)=-{{a}}\\sin x{{b;+}}$ : le premier terme change de signe, pas le second.",
+					"Par exemple $f\\left(\\dfrac{\\pi}{2}\\right)={{eval:a+b}}$ et $f\\left(-\\dfrac{\\pi}{2}\\right)={{eval:b-a}}$.",
+					"$f$ n'est donc ni paire ni impaire."
+				]
+			},
+			"hint": "Calcule $f(-x)$ avec $\\cos(-x)=\\cos x$ et $\\sin(-x)=-\\sin x$, puis compare avec $f(x)$ et $-f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\cos x{{b;+}}x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "$f(-x)$ n'est pas égal à $f(x)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "$f(-x)$ n'est pas égal à $-f(x)$ : vérifie le signe de chaque terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{a}}\\cos x{{eval:-b;+}}x$ : le second terme change de signe, pas le premier.",
+					"Par exemple $f\\left(\\pi\\right)=-{{a}}{{b;+}}\\pi$ et $f\\left(-\\pi\\right)=-{{a}}{{eval:-b;+}}\\pi$.",
+					"$f$ n'est donc ni paire ni impaire."
+				]
+			},
+			"hint": "Calcule $f(-x)$ avec $\\cos(-x)=\\cos x$ et $\\sin(-x)=-\\sin x$, puis compare avec $f(x)$ et $-f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\cos x+{{a}}\\sin x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "$f(-x)$ n'est pas égal à $f(x)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "$f(-x)$ n'est pas égal à $-f(x)$ : vérifie le signe de chaque terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)=\\cos x-{{a}}\\sin x$ : le second terme change de signe, pas le premier.",
+					"Par exemple $f\\left(\\dfrac{\\pi}{2}\\right)={{a}}$ et $f\\left(-\\dfrac{\\pi}{2}\\right)=-{{a}}$, donc $f$ n'est pas paire ; $f(0)=1$, donc $f$ n'est pas impaire.",
+					"$f$ n'est donc ni paire ni impaire."
+				]
+			},
+			"hint": "Calcule $f(-x)$ avec $\\cos(-x)=\\cos x$ et $\\sin(-x)=-\\sin x$, puis compare avec $f(x)$ et $-f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $-f\\left( x \\right)$ : vérifie le signe de chaque terme."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ se simplifie : compare-le terme à terme avec $f\\left( x \\right)$ et avec $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"b": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"b": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $-f\\left( x \\right)$ : vérifie le signe de chaque terme."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"b": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ se simplifie : compare-le terme à terme avec $f\\left( x \\right)$ et avec $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $f\\left( x \\right)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ se simplifie : compare-le terme à terme avec $f\\left( x \\right)$ et avec $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $f\\left( x \\right)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ se simplifie : compare-le terme à terme avec $f\\left( x \\right)$ et avec $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $f\\left( x \\right)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $-f\\left( x \\right)$ : vérifie le signe de chaque terme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $f\\left( x \\right)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $-f\\left( x \\right)$ : vérifie le signe de chaque terme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 6,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $f\\left( x \\right)$ : vérifie les signes, $\\sin(-x)=-\\sin x$."
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 6,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( -x \\right)$ n'est pas égal à $-f\\left( x \\right)$ : vérifie le signe de chaque terme."
+			}
+		}
+	]
+}

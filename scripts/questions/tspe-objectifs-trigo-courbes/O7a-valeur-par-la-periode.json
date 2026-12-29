@@ -1,0 +1,345 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-598"
+	},
+	"title": "Trouver d'autres valeurs avec la parité et la période : cas 1",
+	"description": "Période seule.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est périodique, de période ${{T}}$. On sait que $f({{a}})={{v}}$ et $f({{eval:a+1}})={{w}}$.\n\n$f({{eval:a+k*T}})=?$",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "4..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "w",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a+1 < T", "v != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{w}}",
+							"label": "Autre valeur",
+							"message": "${{eval:a+k*T}}={{eval:a+1}}+{{eval:k*T-1}}$, et ${{eval:k*T-1}}$ n'est pas un multiple de la période."
+						},
+						{
+							"answer": "{{eval:v*k}}",
+							"label": "Valeur multipliée",
+							"message": "Ajouter la période ne change pas la valeur de $f$, il n'y a rien à multiplier."
+						},
+						{
+							"answer": "{{eval:v+k*T}}",
+							"label": "Période ajoutée à la valeur",
+							"message": "C'est à $x$ qu'on ajoute la période : la valeur de $f$ ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a+k*T}}={{a}}+{{k}}\\times{{T}}$.",
+					"$f$ a pour période ${{T}}$, donc $f({{eval:a+k*T}})=f({{a}})={{v}}$."
+				]
+			},
+			"hint": "Ajouter ou retirer plusieurs fois la période ne change pas la valeur de $f$ : ramène le nombre à une valeur connue."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est périodique, de période ${{T}}$. On sait que $f({{a}})={{v}}$ et $f({{eval:a+1}})={{w}}$.\n\n$f({{eval:a+1-k*T}})=?$",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "4..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "w",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a+1 < T", "v != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Autre valeur",
+							"message": "Cherche combien de fois il faut ajouter ${{T}}$ à ${{eval:a+1-k*T}}$ pour tomber sur une valeur connue."
+						},
+						{
+							"answer": "{{eval:-w}}",
+							"label": "Signe changé",
+							"message": "Rien ne dit que $f$ est impaire : utilise seulement la période."
+						},
+						{
+							"answer": "{{eval:w-k*T}}",
+							"label": "Période retirée à la valeur",
+							"message": "C'est à $x$ qu'on retire la période : la valeur de $f$ ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a+1-k*T}}={{eval:a+1}}-{{k}}\\times{{T}}$.",
+					"$f$ a pour période ${{T}}$, donc $f({{eval:a+1-k*T}})=f({{eval:a+1}})={{w}}$."
+				]
+			},
+			"hint": "Ajouter ou retirer plusieurs fois la période ne change pas la valeur de $f$ : ramène le nombre à une valeur connue."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est périodique, de période $2\\pi$. On sait que $f\\left(\\dfrac{\\pi}{ {{n}} }\\right)={{v}}$ et $f\\left(-\\dfrac{\\pi}{ {{n}} }\\right)={{w}}$.\n\n$f\\left(\\dfrac{ {{eval:2*k*n+1}}\\pi }{ {{n}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "w",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["v != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{w}}",
+							"label": "Autre valeur",
+							"message": "Écris le nombre sous la forme $\\dfrac{\\pi}{ {{n}} }$ plus un multiple de $2\\pi$."
+						},
+						{
+							"answer": "{{eval:v*(2*k*n+1)}}",
+							"label": "Valeur multipliée",
+							"message": "$f$ n'est pas proportionnelle à $x$ : utilise la période."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:2*k*n+1}}\\pi }{ {{n}} }=\\dfrac{\\pi}{ {{n}} }+{{eval:2*k}}\\pi$, et ${{eval:2*k}}\\pi$ est un multiple de $2\\pi$.",
+					"$f$ a pour période $2\\pi$, donc la valeur cherchée est $f\\left(\\dfrac{\\pi}{ {{n}} }\\right)={{v}}$."
+				]
+			},
+			"hint": "Ajouter ou retirer plusieurs fois la période ne change pas la valeur de $f$ : ramène le nombre à une valeur connue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"T": "5",
+				"a": "2",
+				"k": "3",
+				"v": "4",
+				"w": "-3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre valeur",
+			"variationIndex": 0,
+			"variables": {
+				"T": "5",
+				"a": "2",
+				"k": "3",
+				"v": "4",
+				"w": "-3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$17 = 3 + 14$, et $14$ n'est pas un multiple de la période."
+			}
+		},
+		{
+			"description": "Valeur multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"T": "5",
+				"a": "2",
+				"k": "3",
+				"v": "4",
+				"w": "-3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter la période ne change pas la valeur de $f$, il n'y a rien à multiplier."
+			}
+		},
+		{
+			"description": "Période ajoutée à la valeur",
+			"variationIndex": 0,
+			"variables": {
+				"T": "5",
+				"a": "2",
+				"k": "3",
+				"v": "4",
+				"w": "-3"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est à $x$ qu'on ajoute la période : la valeur de $f$ ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"T": "5",
+				"a": "1",
+				"k": "2",
+				"v": "4",
+				"w": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre valeur",
+			"variationIndex": 1,
+			"variables": {
+				"T": "5",
+				"a": "1",
+				"k": "2",
+				"v": "4",
+				"w": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche combien de fois il faut ajouter $5$ à $-8$ pour tomber sur une valeur connue."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"T": "5",
+				"a": "1",
+				"k": "2",
+				"v": "4",
+				"w": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que $f$ est impaire : utilise seulement la période."
+			}
+		},
+		{
+			"description": "Période retirée à la valeur",
+			"variationIndex": 1,
+			"variables": {
+				"T": "5",
+				"a": "1",
+				"k": "2",
+				"v": "4",
+				"w": "3"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est à $x$ qu'on retire la période : la valeur de $f$ ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "2",
+				"v": "4",
+				"w": "-1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre valeur",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "2",
+				"v": "4",
+				"w": "-1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris le nombre sous la forme $\\dfrac{\\pi}{ 5 }$ plus un multiple de $2 \\pi$."
+			}
+		},
+		{
+			"description": "Valeur multipliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "2",
+				"v": "4",
+				"w": "-1"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : utilise la période."
+			}
+		}
+	]
+}

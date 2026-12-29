@@ -8,8 +8,9 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 ## Reprendre ici
 
-- **État** : liste de 25 objectifs validée (2026-12-29) ; les quatre groupes de paquets validés (étape 2), 60 modèles à créer. Aucun modèle écrit.
-- **Prochaine action** : étape 3, écrire les 17 modèles du groupe 1 dans `scripts/questions/tspe-objectifs-trigo-courbes/`.
+- **État** : liste de 25 objectifs validée (2026-12-29) ; les quatre groupes de paquets validés, 60 modèles à créer (étape 3). Groupe 1 : 17 modèles écrits, contrôles verts, vus en photo en base locale. Rien en prod.
+- **Prochaine action** : écrire les groupes 2 (`…-trigo-resoudre`), 3 (`…-trigo-etudier`) et 4 (`…-trigo-problemes`), puis une seule PR.
+  Générateurs : `docs/wip/questions/objectifs-tspe-trigo/gN.py`.
 - **En attente de David** : rien pour l'instant ; à lui demander avec la relecture : ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
