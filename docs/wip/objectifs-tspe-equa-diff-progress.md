@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : relevé fait, liste de 27 objectifs en cinq groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : étape 2, paquets du quatrième groupe, une fois le troisième validé.
-- **En attente de David** : validation des paquets du groupe « Résoudre une équation différentielle ».
+- **Prochaine action** : étape 2, paquets du cinquième groupe, une fois le quatrième validé.
+- **En attente de David** : validation des paquets du groupe « Résoudre une équation y′ = ay + f ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
@@ -155,7 +155,7 @@ juste en Tle complémentaires, faux en Tle spé (c'est u′u²). `e332140f` mêl
 sert à l'entraînement des deux. Partagés avec la Tle complémentaires, repris tels quels : `5439aae4`, `0cbbbe91`, `11eac96b`,
 `194a7c10`, `f01270c2`, `2d480f3d`.
 
-**Résoudre une équation différentielle : proposé le 2026-12-29, à valider.** 13 modèles à créer, 39 en tout.
+**Résoudre une équation différentielle : validé par David le 2026-12-29**, reprise des modèles de Tle complémentaires comprise. 13 modèles à créer, 39 en tout.
 
 13. Vérifier si une fonction est solution
     - M'entraîner : `efb12f4b`, `233f68c0`.
@@ -181,3 +181,25 @@ sert à l'entraînement des deux. Partagés avec la Tle complémentaires, repris
 Niveaux : `233f68c0`, `25638771` et `91ec014d` n'ont que le niveau Tle complémentaires (déjà dans des séries du chapitre).
 `efb12f4b`, `968f4295`, `32bb4b83`, `c79a1c43` et `2a1413ff` ont les deux niveaux. Tous repris tels quels. La condition initiale
 pour y′ = ay est dans l'objectif 15, car le titre de 18 ne parle que de y′ = ay + b.
+
+**Résoudre une équation y′ = ay + f : proposé le 2026-12-29, à valider.** 11 modèles à créer, 50 en tout.
+
+19. Choisir la démarche
+    - M'entraîner : `325e984a`, `7e2d43f5`.
+    - Me tester, **4 à créer**, mêmes quatre choix partout (chercher une primitive ; écrire directement Ceᵃˣ ; chercher la solution
+      constante et ajouter Ceᵃˣ ; partir d'une solution particulière non constante et ajouter Ceᵃˣ), y′ parfois à isoler :
+      équation y′ = f ; y′ = ay ; y′ = ay + b ; y′ = ay + f.
+20. Solution particulière de forme donnée
+    - M'entraîner : `87a4e46a`.
+    - Me tester, à créer : g(x) = px + q (tiré de v0) ; g(x) = Aeᵏˣ (tiré de v1) ; g(x) = αxeᵃˣ (tiré de v2).
+21. Toutes les solutions à partir d'une solution particulière
+    - M'entraîner : `b562ee4f`, `7e2d43f5`.
+    - Me tester, à créer, g donnée : y′ = ay + f (l'erreur : oublier g, ou la multiplier par C) ; y′ à isoler, comme
+      y′ + 2y = 4x.
+22. Solution de y′ = ay + f avec une condition initiale
+    - M'entraîner : `e02fb162`, `7e2d43f5`.
+    - Me tester, à créer, g donnée : condition en 0, avec g(0) non nul (l'erreur : C = h(0)) ; condition ailleurs qu'en 0.
+
+Niveaux : `325e984a` n'a que le niveau Tle complémentaires (déjà dans une série du chapitre) ; il ne parle pas de y′ = ay + f et
+compte « isoler y′ » comme une démarche, ce que « Me tester » ne fait pas. Les autres n'ont que la Tle spé. Tous repris tels quels.
+`7e2d43f5` va des étapes à la conclusion : il sert à l'entraînement de 19, 21 et 22.
