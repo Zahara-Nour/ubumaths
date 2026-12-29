@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
-- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; le 1er est validé, le suivant est « Ensembles de nombres ».
-- **En attente de David** : valider les paquets du groupe « Ensembles de nombres » (étape 2 ci-dessous).
+- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les deux premiers sont validés, le suivant est « Droite graduée et intervalles ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -94,7 +94,7 @@ Rien n'est découpé sur place : les « Me tester » sont des modèles neufs, à
 Un coup de pouce à ajouter : les 7 modèles publiés ci-dessus n'en ont aucun. `9724dc3d`, `0598a535`,
 `e7db99fc` et `e41081cc` servent aussi à « Term Spé · Préparation · Ensembles ».
 
-**Ensembles de nombres : proposé le 2026-12-29, à valider.** 15 modèles à créer.
+**Ensembles de nombres : validé par David le 2026-12-29**, coups de pouce compris. 15 modèles à créer.
 
 5. Tous les ensembles
    - M'entraîner : `5b20321f`.
