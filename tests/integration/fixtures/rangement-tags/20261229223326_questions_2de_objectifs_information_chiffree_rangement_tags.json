@@ -1,0 +1,403 @@
+{
+	"migration": "supabase/migrations/20261229223326_questions_2de_objectifs_information_chiffree_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8b811be1-caae-4979-824d-ae405ca530ca",
+			"title": "Écrire une proportion en pourcentage : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O1a-decimal-pourcentage.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": null,
+			"points": ["2-501"]
+		},
+		{
+			"id": "1c930300-7b7a-4f64-96a8-e8331e45aa26",
+			"title": "Écrire un pourcentage sous une autre forme : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O1b-pourcentage-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": null,
+			"points": ["2-501"]
+		},
+		{
+			"id": "7b25ae21-dab4-413f-94df-5e92748b153d",
+			"title": "Écrire une proportion en pourcentage : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O1c-fraction-pourcentage.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": null,
+			"points": ["2-501"]
+		},
+		{
+			"id": "5099823e-3fa4-4d94-9f4d-ef1d79413da8",
+			"title": "Écrire un pourcentage sous une autre forme : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O1d-pourcentage-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": null,
+			"points": ["2-501"]
+		},
+		{
+			"id": "c8410ef0-146a-4871-b0a6-7a01fc53b763",
+			"title": "Calculer une proportion en pourcentage : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O2a-partie-sur-tout.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "14e450ad-ce97-4cbb-8afa-c6f4ece25ffc",
+			"title": "Calculer une proportion en pourcentage : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O2b-tout-a-calculer.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "2b17023f-7049-461e-8f59-1f70bf18f4f3",
+			"title": "Calculer une proportion en pourcentage : cas 3",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O2c-part-du-reste.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "9148fa70-3a53-4540-962e-40dbd6055ef5",
+			"title": "Calculer une partie d'un tout : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O3a-la-partie.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "89075b21-8972-431c-b0c4-b87f3348cc53",
+			"title": "Calculer une partie d'un tout : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O3b-le-reste.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "96a58d9a-cea1-4b87-abf0-e31c37640d25",
+			"title": "Retrouver le tout : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O4a-partie-connue.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-490"]
+		},
+		{
+			"id": "c30a21a9-8229-485f-bb45-0c33405fead1",
+			"title": "Retrouver le tout : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O4b-les-autres.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-490"]
+		},
+		{
+			"id": "805c0e51-bcd0-4ad2-b3ca-dde5498dc510",
+			"title": "Retrouver le tout : cas 3",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O4c-remise.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-490"]
+		},
+		{
+			"id": "5e3a872b-0b30-4d08-8a75-383e0a1f40a1",
+			"title": "Comparer la proportion dans deux groupes",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O5a-effectif-et-proportion.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "674159cc-e304-43a0-a125-1602b66b7dbd",
+			"title": "Calculer un pourcentage de pourcentage : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O6a-proportion-dans-le-tout.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-376"]
+		},
+		{
+			"id": "5157184d-f310-4a94-82fb-b48f73c4678d",
+			"title": "Calculer un pourcentage de pourcentage : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O6b-proportion-a-retrouver.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-376"]
+		},
+		{
+			"id": "1b9457f0-8108-4eba-ad75-c48e68b0bd25",
+			"title": "Calculer un pourcentage de pourcentage : cas 3",
+			"fichier": "2de-objectifs-information-chiffree-proportions/O6c-effectif.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["2-376"]
+		},
+		{
+			"id": "59e748a4-ec66-4d67-9db2-3883d766e1fe",
+			"title": "Interpréter le rapport de deux quantités",
+			"fichier": "2de-objectifs-information-chiffree-comparer/O10a-rapport-de-deux-quantites.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-428"]
+		},
+		{
+			"id": "c8cc0130-e0fd-4b05-b8a2-cb338fd473d1",
+			"title": "Comparer deux nombres par leur différence : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-comparer/O7a-difference-fractions.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-264"]
+		},
+		{
+			"id": "bdbdd14b-0ffb-490c-954d-4ce52bd1a819",
+			"title": "Comparer deux nombres par leur différence : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-comparer/O7b-difference-expressions.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-264"]
+		},
+		{
+			"id": "41b58e9a-d334-40fc-9106-c0eed54d1907",
+			"title": "Comparer deux nombres par leur rapport",
+			"fichier": "2de-objectifs-information-chiffree-comparer/O8a-rapport-notation-scientifique.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-425"]
+		},
+		{
+			"id": "c6ed47d0-3146-404a-a999-b9b185e902fc",
+			"title": "Choisir entre la différence et le rapport",
+			"fichier": "2de-objectifs-information-chiffree-comparer/O9a-difference-ou-rapport.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["2-427"]
+		},
+		{
+			"id": "9a089671-8d61-41b0-804a-dc1b5886bbdb",
+			"title": "Dire si un pourcentage exprime une proportion ou une évolution",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O11a-proportion-ou-evolution.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		},
+		{
+			"id": "d470d26a-d7f0-4da8-8524-a084fcd22c34",
+			"title": "Calculer une variation absolue et un taux d'évolution : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O13a-variation-et-taux.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		},
+		{
+			"id": "da7b4bef-33e7-45d0-979a-86aaf6e6bca8",
+			"title": "Calculer une variation absolue et un taux d'évolution : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O13b-grande-hausse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		},
+		{
+			"id": "888a7c8e-8410-484a-aeb2-74e38cf80505",
+			"title": "Comparer deux hausses, en euros et en pourcentage",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O13c-euros-ou-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-365"]
+		},
+		{
+			"id": "28c649de-2571-4796-adbd-611079b1f684",
+			"title": "Calculer une valeur après une évolution : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O14a-apres-une-hausse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-377"]
+		},
+		{
+			"id": "a5e85466-5e8a-4c29-bdcb-b82c04e22271",
+			"title": "Calculer une valeur après une évolution : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O14b-apres-une-baisse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-377"]
+		},
+		{
+			"id": "fc798c3d-569a-420c-bb17-6c337c9bee95",
+			"title": "Retrouver une valeur de départ : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O15a-avant-une-hausse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-377"]
+		},
+		{
+			"id": "9681eb85-da40-47f4-874d-55b0cfc5d345",
+			"title": "Retrouver une valeur de départ : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O15b-avant-une-baisse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-377"]
+		},
+		{
+			"id": "3bea33e6-96f4-4eef-9b6b-2d0cf68d8ace",
+			"title": "Lire un graphique de taux d'évolution : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O16a-lire-une-annee.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		},
+		{
+			"id": "8dbe12ac-3325-4776-9e4e-83e692b28512",
+			"title": "Lire un graphique de taux d'évolution : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-evolutions/O16b-sur-trois-ans.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		},
+		{
+			"id": "3a35837c-8ca2-4809-900c-766f2aec4378",
+			"title": "Calculer un taux d'évolution global : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-successives/O17a-hausse-et-baisse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "98b71b57-f7ef-41f4-8606-ea6b204254f3",
+			"title": "Calculer un taux d'évolution global : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-successives/O17b-meme-sens.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "d21ebbff-28be-4452-92b3-9e0be159d56c",
+			"title": "Retrouver une évolution quand on connaît l'évolution globale",
+			"fichier": "2de-objectifs-information-chiffree-successives/O18a-evolution-manquante.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-368"]
+		},
+		{
+			"id": "1b3711bd-7799-4292-b554-43d730eefe4e",
+			"title": "Calculer un taux d'évolution réciproque : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-successives/O19a-apres-une-hausse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-379"]
+		},
+		{
+			"id": "52b70335-9d8f-4808-93e2-e6a4a25cf35d",
+			"title": "Calculer un taux d'évolution réciproque : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-successives/O19b-apres-une-baisse.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-379"]
+		},
+		{
+			"id": "21ded8ef-9efe-4df2-85c1-a0349d03acfc",
+			"title": "Dire si une valeur a augmenté ou baissé : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-successives/O20a-meme-taux.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "58f74f50-9456-4549-aa4e-3a1dee46694c",
+			"title": "Dire si une valeur a augmenté ou baissé : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-successives/O20b-taux-differents.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "e10b4dee-9b5b-4ee7-b132-7388d2e0f3b8",
+			"title": "Calculer l'effet d'une évolution répétée : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-successives/O21a-valeur-finale.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "e041088b-54fe-429f-963b-56b3253eb812",
+			"title": "Calculer l'effet d'une évolution répétée : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-successives/O21b-taux-global.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "bc51ba6e-9359-4364-8b1e-d4b53a1f8a36",
+			"title": "Trouver la valeur calculée par une boucle : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-python/O22a-boucle-avec-compteur.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle bornée",
+			"points": ["2-222"]
+		},
+		{
+			"id": "5d1bbc87-4e5b-421f-a5b5-9167f7b0a5a6",
+			"title": "Trouver la valeur calculée par une boucle : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-python/O22b-boucle-qui-repete-une-evolution.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle bornée",
+			"points": ["2-222"]
+		},
+		{
+			"id": "fa54ca0e-9984-4ae9-ab1a-aa71bf3e5ea9",
+			"title": "Écrire une boucle for : cas 1",
+			"fichier": "2de-objectifs-information-chiffree-python/O23a-evolution-repetee.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle bornée",
+			"points": ["2-226"]
+		},
+		{
+			"id": "73c3d27a-6b0f-4538-9d3c-f881bc863eb8",
+			"title": "Écrire une boucle for : cas 2",
+			"fichier": "2de-objectifs-information-chiffree-python/O23b-montant-ajoute.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle bornée",
+			"points": ["2-226"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
