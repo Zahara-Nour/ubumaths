@@ -8,13 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; les 33 modèles neufs sont créés en prod, en brouillon (2026-12-29) ; migration de rangement
-  `20261229190835` écrite, PR de contenu et de rangement.
-- **Prochaine action** : PR mergée → `db:migrate`, vérifier en prod, puis relecture par David dans `/dev/modeles`.
-- **En attente de David** : la relecture des 33 brouillons, une fois rangés (d'abord O7a, O9a, O15a, non joués au doigt).
+- **État** : étape 3 ; les 33 modèles neufs sont en brouillon en prod et rangés (#4844, migration `20261229190835`
+  appliquée et contrôlée : 20, 5, 6 et 2 modèles sur quatre nœuds, un point chacun).
+- **Prochaine action** : lire les verdicts de David, corriger les « À revoir », simuler `publier-lot.ts` sur les quatre
+  dossiers `scripts/questions/1gen-objectifs-exponentielles-*`, lui donner la commande `--publier` ; puis étape 4.
+- **En attente de David** : la relecture dans `/dev/modeles?statut=draft&noeud=…`, nœuds
+  `c185c955-8e75-4c4b-b261-0e7915696cab` (fonctions x ↦ aˣ), `2872ee83-b40c-429b-bd0e-af50bdfc9ed2` (taux moyen),
+  `9e567f65-f137-4506-b044-d4fff7be5d9d` (croissance), `a751dbea-ec1a-4e53-b0fc-14299cf28f91` (seuil).
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
+- **Worktree** : aucun (retiré après #4844) ; prochaine PR → nouveau worktree.
 
 Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches : les lots `1gen-geometriques` et `1gen-variation-lineaire`.
 
