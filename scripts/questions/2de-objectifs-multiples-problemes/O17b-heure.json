@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-237"
+	},
+	"title": "Deux évènements qui se reproduisent ensemble : cas 2",
+	"description": "À quelle heure.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une navette part de la gare toutes les ${{A}}$ minutes, et un bus toutes les ${{B}}$ minutes. À ${{h}}$ h ${{s}}$, ils partent en même temps.\n\nIls partiront de nouveau en même temps à $?$ h $?$.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "x",
+					"expression": "2..7"
+				},
+				{
+					"name": "y",
+					"expression": "2..7"
+				},
+				{
+					"name": "A",
+					"expression": "eval:g*x"
+				},
+				{
+					"name": "B",
+					"expression": "eval:g*y"
+				},
+				{
+					"name": "L",
+					"expression": "eval:g*x*y"
+				},
+				{
+					"name": "h",
+					"expression": "7..14"
+				},
+				{
+					"name": "s",
+					"expression": "10|15|20|30|40"
+				},
+				{
+					"name": "T",
+					"expression": "eval:h*60+s+L"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mod(T,60)"
+				},
+				{
+					"name": "H",
+					"expression": "eval:(T-m)/60"
+				}
+			],
+			"conditions": [
+				"gcd(x,y) == 1",
+				"x < y",
+				"x > 1",
+				"m >= 10",
+				"L < 150",
+				"A >= 6",
+				"(H) - (h) != 0",
+				"(m) - (mod(L,60)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:H}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h}}",
+							"label": "Heure de départ",
+							"message": "Il s'est écoulé assez de temps pour changer d'heure."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(L,60)}}",
+							"label": "Heure de départ oubliée",
+							"message": "Ajoute ce temps à l'heure de départ, minutes comprises."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le temps cherché est un multiple de ${{A}}$ et de ${{B}}$ : on cherche le plus petit multiple commun, autre que $0$.",
+					"${{L}}={{A}}\\times{{y}}$ et ${{L}}={{B}}\\times{{x}}$ ; aucun nombre plus petit ne convient.",
+					"${{h}}$ h ${{s}}$ plus ${{L}}$ minutes : ils partent de nouveau ensemble à ${{H}}$ h ${{m}}$."
+				]
+			},
+			"hint": "Écris les premiers multiples des deux durées. Quel est le premier nombre commun aux deux listes ?"
+		},
+		{
+			"statement": "Dans un parc, un jet d'eau se déclenche toutes les ${{A}}$ minutes, et une musique toutes les ${{B}}$ minutes. À ${{h}}$ h ${{s}}$, ils se déclenchent en même temps.\n\nIls se déclencheront de nouveau en même temps à $?$ h $?$.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "x",
+					"expression": "2..7"
+				},
+				{
+					"name": "y",
+					"expression": "2..7"
+				},
+				{
+					"name": "A",
+					"expression": "eval:g*x"
+				},
+				{
+					"name": "B",
+					"expression": "eval:g*y"
+				},
+				{
+					"name": "L",
+					"expression": "eval:g*x*y"
+				},
+				{
+					"name": "h",
+					"expression": "7..14"
+				},
+				{
+					"name": "s",
+					"expression": "10|15|20|30|40"
+				},
+				{
+					"name": "T",
+					"expression": "eval:h*60+s+L"
+				},
+				{
+					"name": "m",
+					"expression": "eval:mod(T,60)"
+				},
+				{
+					"name": "H",
+					"expression": "eval:(T-m)/60"
+				}
+			],
+			"conditions": [
+				"gcd(x,y) == 1",
+				"x < y",
+				"x > 1",
+				"m >= 10",
+				"L < 150",
+				"A >= 6",
+				"(H) - (h) != 0",
+				"(m) - (mod(L,60)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:H}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h}}",
+							"label": "Heure de départ",
+							"message": "Il s'est écoulé assez de temps pour changer d'heure."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(L,60)}}",
+							"label": "Heure de départ oubliée",
+							"message": "Ajoute ce temps à l'heure de départ, minutes comprises."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le temps cherché est un multiple de ${{A}}$ et de ${{B}}$ : on cherche le plus petit multiple commun, autre que $0$.",
+					"${{L}}={{A}}\\times{{y}}$ et ${{L}}={{B}}\\times{{x}}$ ; aucun nombre plus petit ne convient.",
+					"${{h}}$ h ${{s}}$ plus ${{L}}$ minutes : ils se déclenchent de nouveau ensemble à ${{H}}$ h ${{m}}$."
+				]
+			},
+			"hint": "Écris les premiers multiples des deux durées. Quel est le premier nombre commun aux deux listes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"x": "3",
+				"y": "5",
+				"A": "12",
+				"B": "20",
+				"L": "60",
+				"h": "7",
+				"s": "10",
+				"T": "490",
+				"m": "10",
+				"H": "8"
+			},
+			"answers": ["8", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Heure de départ",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"x": "3",
+				"y": "5",
+				"A": "12",
+				"B": "20",
+				"L": "60",
+				"h": "7",
+				"s": "10",
+				"T": "490",
+				"m": "10",
+				"H": "8"
+			},
+			"answers": ["7", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'est écoulé assez de temps pour changer d'heure."
+			}
+		},
+		{
+			"description": "Heure de départ oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"x": "3",
+				"y": "5",
+				"A": "12",
+				"B": "20",
+				"L": "60",
+				"h": "7",
+				"s": "10",
+				"T": "490",
+				"m": "10",
+				"H": "8"
+			},
+			"answers": ["8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute ce temps à l'heure de départ, minutes comprises."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "6",
+				"x": "2",
+				"y": "3",
+				"A": "12",
+				"B": "18",
+				"L": "36",
+				"h": "7",
+				"s": "40",
+				"T": "496",
+				"m": "16",
+				"H": "8"
+			},
+			"answers": ["8", "16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Heure de départ",
+			"variationIndex": 0,
+			"variables": {
+				"g": "6",
+				"x": "2",
+				"y": "3",
+				"A": "12",
+				"B": "18",
+				"L": "36",
+				"h": "7",
+				"s": "40",
+				"T": "496",
+				"m": "16",
+				"H": "8"
+			},
+			"answers": ["7", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'est écoulé assez de temps pour changer d'heure."
+			}
+		},
+		{
+			"description": "Heure de départ oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"g": "6",
+				"x": "2",
+				"y": "3",
+				"A": "12",
+				"B": "18",
+				"L": "36",
+				"h": "7",
+				"s": "40",
+				"T": "496",
+				"m": "16",
+				"H": "8"
+			},
+			"answers": ["8", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute ce temps à l'heure de départ, minutes comprises."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"x": "3",
+				"y": "4",
+				"A": "18",
+				"B": "24",
+				"L": "72",
+				"h": "13",
+				"s": "15",
+				"T": "867",
+				"m": "27",
+				"H": "14"
+			},
+			"answers": ["14", "27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Heure de départ",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"x": "3",
+				"y": "4",
+				"A": "18",
+				"B": "24",
+				"L": "72",
+				"h": "13",
+				"s": "15",
+				"T": "867",
+				"m": "27",
+				"H": "14"
+			},
+			"answers": ["13", "27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'est écoulé assez de temps pour changer d'heure."
+			}
+		},
+		{
+			"description": "Heure de départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"x": "3",
+				"y": "4",
+				"A": "18",
+				"B": "24",
+				"L": "72",
+				"h": "13",
+				"s": "15",
+				"T": "867",
+				"m": "27",
+				"H": "14"
+			},
+			"answers": ["14", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute ce temps à l'heure de départ, minutes comprises."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"x": "5",
+				"y": "7",
+				"A": "20",
+				"B": "28",
+				"L": "140",
+				"h": "8",
+				"s": "10",
+				"T": "630",
+				"m": "30",
+				"H": "10"
+			},
+			"answers": ["10", "30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Heure de départ",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"x": "5",
+				"y": "7",
+				"A": "20",
+				"B": "28",
+				"L": "140",
+				"h": "8",
+				"s": "10",
+				"T": "630",
+				"m": "30",
+				"H": "10"
+			},
+			"answers": ["8", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'est écoulé assez de temps pour changer d'heure."
+			}
+		},
+		{
+			"description": "Heure de départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"x": "5",
+				"y": "7",
+				"A": "20",
+				"B": "28",
+				"L": "140",
+				"h": "8",
+				"s": "10",
+				"T": "630",
+				"m": "30",
+				"H": "10"
+			},
+			"answers": ["10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute ce temps à l'heure de départ, minutes comprises."
+			}
+		}
+	]
+}

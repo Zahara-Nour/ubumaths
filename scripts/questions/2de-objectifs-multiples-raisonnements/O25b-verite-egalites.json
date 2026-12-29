@@ -1,0 +1,379 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-214"
+	},
+	"title": "Dire si une implication et sa réciproque sont vraies : cas 2",
+	"description": "Égalités et inégalités.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ un réel. On considère l'implication : « si $x={{a}}$, alors $x^2={{eval:a^2}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est vraie : ${{a}}^2={{eval:a^2}}$.",
+					"La réciproque, « si $x^2={{eval:a^2}}$, alors $x={{a}}$ », est fausse : $(-{{a}})^2={{eval:a^2}}$, mais $-{{a}}$ est différent de ${{a}}$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		},
+		{
+			"statement": "Soit $x$ un réel. On considère l'implication : « si $x > {{a}}$, alors $x > {{b}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "7..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "1",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "3",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est vraie : échange les deux parties et vérifie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est fausse : ${{b}}$ est strictement supérieur à ${{a}}$, mais pas à ${{b}}$.",
+					"La réciproque, « si $x > {{b}}$, alors $x > {{a}}$ », est vraie : un nombre plus grand que ${{b}}$ est aussi plus grand que ${{a}}$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		},
+		{
+			"statement": "Soit $x$ un réel. On considère l'implication : « si ${{c}}x={{eval:a*c}}$, alors $x={{a}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est vraie : échange les deux parties et vérifie."
+						},
+						{
+							"answer": "2",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est vraie : on divise les deux membres par ${{c}}$.",
+					"La réciproque, « si $x={{a}}$, alors ${{c}}x={{eval:a*c}}$ », est vraie : on multiplie les deux membres par ${{c}}$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		},
+		{
+			"statement": "Soit $x$ un réel. On considère l'implication : « si $x > -{{a}}$, alors $x^2 > {{eval:a^2}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "1",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est fausse : elle a un contre-exemple."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est fausse : $0$ est plus grand que $-{{a}}$, mais $0^2$ n'est pas plus grand que ${{eval:a^2}}$.",
+					"La réciproque, « si $x^2 > {{eval:a^2}}$, alors $x > -{{a}}$ », est fausse : $(-{{eval:a+1}})^2={{eval:(a+1)^2}}$ est plus grand que ${{eval:a^2}}$, mais $-{{eval:a+1}}$ est plus petit que $-{{a}}$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est vraie : échange les deux parties et vérifie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est vraie : échange les deux parties et vérifie."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est fausse : elle a un contre-exemple."
+			}
+		}
+	]
+}

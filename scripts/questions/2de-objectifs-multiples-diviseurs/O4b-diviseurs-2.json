@@ -1,0 +1,400 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-418"
+	},
+	"title": "Trouver tous les diviseurs d'un nombre : cas 2",
+	"description": "Carré parfait ; le nombre de diviseurs n'est pas donné.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'ensemble de tous les diviseurs positifs de ${{n}}$ est $?$ (entre accolades, séparés par des points-virgules).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "36"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 1 ; 2 ; 3 ; 4 ; 6 ; 9 ; 12 ; 18 ; 36 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 1 ; 2 ; 3 ; 4 ; 9 ; 12 ; 18 ; 36 \\}",
+							"label": "Racine oubliée",
+							"message": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+						},
+						{
+							"answer": "\\{ 2 ; 3 ; 4 ; 6 ; 9 ; 12 ; 18 \\}",
+							"label": "1 et n oubliés",
+							"message": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+						},
+						{
+							"answer": "\\{ 1 ; 2 ; 3 ; 4 ; 6 \\}",
+							"label": "Quotients oubliés",
+							"message": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche toutes les écritures de ${{n}}$ comme produit de deux entiers :",
+					"${{n}}={{eval:1}}\\times{{eval:36}}$",
+					"${{n}}={{eval:2}}\\times{{eval:18}}$",
+					"${{n}}={{eval:3}}\\times{{eval:12}}$",
+					"${{n}}={{eval:4}}\\times{{eval:9}}$",
+					"${{n}}={{eval:6}}\\times{{eval:6}}$",
+					"Les diviseurs de ${{n}}$ sont ${{eval:1}}$, ${{eval:2}}$, ${{eval:3}}$, ${{eval:4}}$, ${{eval:6}}$, ${{eval:9}}$, ${{eval:12}}$, ${{eval:18}}$ et ${{eval:36}}$."
+				]
+			},
+			"hint": "Essaie $1$, $2$, $3$… dans l'ordre : chaque diviseur trouvé en donne un autre, le quotient."
+		},
+		{
+			"statement": "L'ensemble de tous les diviseurs positifs de ${{n}}$ est $?$ (entre accolades, séparés par des points-virgules).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p^4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 1 ; {{eval:p}} ; {{eval:p^2}} ; {{eval:p^3}} ; {{eval:p^4}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 1 ; {{eval:p}} ; {{eval:p^3}} ; {{eval:p^4}} \\}",
+							"label": "Racine oubliée",
+							"message": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+						},
+						{
+							"answer": "\\{ {{eval:p}} ; {{eval:p^2}} ; {{eval:p^3}} \\}",
+							"label": "1 et n oubliés",
+							"message": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+						},
+						{
+							"answer": "\\{ 1 ; {{eval:p}} ; {{eval:p^2}} \\}",
+							"label": "Quotients oubliés",
+							"message": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche toutes les écritures de ${{n}}$ comme produit de deux entiers :",
+					"${{n}}={{eval:1}}\\times{{eval:p^4}}$",
+					"${{n}}={{eval:p}}\\times{{eval:p^3}}$",
+					"${{n}}={{eval:p^2}}\\times{{eval:p^2}}$",
+					"Les diviseurs de ${{n}}$ sont ${{eval:1}}$, ${{eval:p}}$, ${{eval:p^2}}$, ${{eval:p^3}}$ et ${{eval:p^4}}$."
+				]
+			},
+			"hint": "Essaie $1$, $2$, $3$… dans l'ordre : chaque diviseur trouvé en donne un autre, le quotient."
+		},
+		{
+			"statement": "L'ensemble de tous les diviseurs positifs de ${{n}}$ est $?$ (entre accolades, séparés par des points-virgules).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5|7"
+				},
+				{
+					"name": "n",
+					"expression": "eval:4*p^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 1 ; 2 ; 4 ; {{eval:p}} ; {{eval:2*p}} ; {{eval:4*p}} ; {{eval:p^2}} ; {{eval:2*p^2}} ; {{eval:4*p^2}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 1 ; 2 ; 4 ; {{eval:p}} ; {{eval:4*p}} ; {{eval:p^2}} ; {{eval:2*p^2}} ; {{eval:4*p^2}} \\}",
+							"label": "Racine oubliée",
+							"message": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+						},
+						{
+							"answer": "\\{ 2 ; 4 ; {{eval:p}} ; {{eval:2*p}} ; {{eval:4*p}} ; {{eval:p^2}} ; {{eval:2*p^2}} \\}",
+							"label": "1 et n oubliés",
+							"message": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+						},
+						{
+							"answer": "\\{ 1 ; 2 ; 4 ; {{eval:p}} ; {{eval:2*p}} \\}",
+							"label": "Quotients oubliés",
+							"message": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche toutes les écritures de ${{n}}$ comme produit de deux entiers :",
+					"${{n}}={{eval:1}}\\times{{eval:4*p^2}}$",
+					"${{n}}={{eval:2}}\\times{{eval:2*p^2}}$",
+					"${{n}}={{eval:4}}\\times{{eval:p^2}}$",
+					"${{n}}={{eval:p}}\\times{{eval:4*p}}$",
+					"${{n}}={{eval:2*p}}\\times{{eval:2*p}}$",
+					"Les diviseurs de ${{n}}$ sont ${{eval:1}}$, ${{eval:2}}$, ${{eval:4}}$, ${{eval:p}}$, ${{eval:2*p}}$, ${{eval:4*p}}$, ${{eval:p^2}}$, ${{eval:2*p^2}}$ et ${{eval:4*p^2}}$."
+				]
+			},
+			"hint": "Essaie $1$, $2$, $3$… dans l'ordre : chaque diviseur trouvé en donne un autre, le quotient."
+		},
+		{
+			"statement": "L'ensemble de tous les diviseurs positifs de ${{n}}$ est $?$ (entre accolades, séparés par des points-virgules).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "64"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 1 ; 2 ; 4 ; 8 ; 16 ; 32 ; 64 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 1 ; 2 ; 4 ; 16 ; 32 ; 64 \\}",
+							"label": "Racine oubliée",
+							"message": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+						},
+						{
+							"answer": "\\{ 2 ; 4 ; 8 ; 16 ; 32 \\}",
+							"label": "1 et n oubliés",
+							"message": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+						},
+						{
+							"answer": "\\{ 1 ; 2 ; 4 ; 8 \\}",
+							"label": "Quotients oubliés",
+							"message": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche toutes les écritures de ${{n}}$ comme produit de deux entiers :",
+					"${{n}}={{eval:1}}\\times{{eval:64}}$",
+					"${{n}}={{eval:2}}\\times{{eval:32}}$",
+					"${{n}}={{eval:4}}\\times{{eval:16}}$",
+					"${{n}}={{eval:8}}\\times{{eval:8}}$",
+					"Les diviseurs de ${{n}}$ sont ${{eval:1}}$, ${{eval:2}}$, ${{eval:4}}$, ${{eval:8}}$, ${{eval:16}}$, ${{eval:32}}$ et ${{eval:64}}$."
+				]
+			},
+			"hint": "Essaie $1$, $2$, $3$… dans l'ordre : chaque diviseur trouvé en donne un autre, le quotient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["\\{ 1 ; 2 ; 3 ; 4 ; 6 ; 9 ; 12 ; 18 ; 36 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["\\{ 1 ; 2 ; 3 ; 4 ; 9 ; 12 ; 18 ; 36 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+			}
+		},
+		{
+			"description": "1 et n oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["\\{ 2 ; 3 ; 4 ; 6 ; 9 ; 12 ; 18 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+			}
+		},
+		{
+			"description": "Quotients oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["\\{ 1 ; 2 ; 3 ; 4 ; 6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"n": "16"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 ; 8 ; 16 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"n": "16"
+			},
+			"answers": ["\\{ 1 ; 2 ; 8 ; 16 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+			}
+		},
+		{
+			"description": "1 et n oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"n": "16"
+			},
+			"answers": ["\\{ 2 ; 4 ; 8 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+			}
+		},
+		{
+			"description": "Quotients oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"n": "16"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7",
+				"n": "196"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 ; 7 ; 14 ; 28 ; 49 ; 98 ; 196 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7",
+				"n": "196"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 ; 7 ; 28 ; 49 ; 98 ; 196 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+			}
+		},
+		{
+			"description": "1 et n oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7",
+				"n": "196"
+			},
+			"answers": ["\\{ 2 ; 4 ; 7 ; 14 ; 28 ; 49 ; 98 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+			}
+		},
+		{
+			"description": "Quotients oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7",
+				"n": "196"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 ; 7 ; 14 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "64"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 ; 8 ; 16 ; 32 ; 64 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"n": "64"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 ; 16 ; 32 ; 64 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un diviseur : celui qui, multiplié par lui-même, donne le nombre."
+			}
+		},
+		{
+			"description": "1 et n oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"n": "64"
+			},
+			"answers": ["\\{ 2 ; 4 ; 8 ; 16 ; 32 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié 1 et le nombre lui-même : ce sont toujours des diviseurs."
+			}
+		},
+		{
+			"description": "Quotients oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"n": "64"
+			},
+			"answers": ["\\{ 1 ; 2 ; 4 ; 8 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque diviseur trouvé correspond un autre diviseur : le quotient de la division."
+			}
+		}
+	]
+}

@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "2-238"
+	},
+	"title": "Dire si une fraction est irréductible",
+	"description": "Pièges : 91/65, 51/34, deux nombres impairs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les fractions irréductibles.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{a}} }{ {{b}} }$\n- $\\dfrac{ {{p}} }{ {{c}} }$\n- $\\dfrac{ {{eval:13*x}} }{ {{eval:13*y}} }$\n- $\\dfrac{ {{eval:17*3}} }{ {{eval:17*2}} }$\n- $\\dfrac{ {{eval:3*z}} }{ {{eval:3*w}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "25|35|49|55"
+				},
+				{
+					"name": "b",
+					"expression": "9|27|33|39"
+				},
+				{
+					"name": "p",
+					"expression": "19|23|29"
+				},
+				{
+					"name": "c",
+					"expression": "12..18"
+				},
+				{
+					"name": "x",
+					"expression": "5|7"
+				},
+				{
+					"name": "y",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "z",
+					"expression": "19|29"
+				},
+				{
+					"name": "w",
+					"expression": "17|23"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Diviseur commun non vu",
+							"message": "Le numérateur et le dénominateur sont tous les deux des multiples de 13."
+						},
+						{
+							"answer": "3",
+							"label": "Diviseur commun non vu",
+							"message": "Le numérateur et le dénominateur sont tous les deux des multiples de 17."
+						},
+						{
+							"answer": "4",
+							"label": "Diviseur commun non vu",
+							"message": "Le numérateur et le dénominateur sont tous les deux des multiples de 3."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ et ${{b}}$ n'ont pas de diviseur commun autre que $1$. ${{p}}$ est premier et ne divise pas ${{c}}$ : ces deux fractions sont irréductibles.",
+					"$\\dfrac{ {{eval:13*x}} }{ {{eval:13*y}} }$ se simplifie par $13$.",
+					"$\\dfrac{ {{eval:17*3}} }{ {{eval:17*2}} }$ se simplifie par $17$.",
+					"$\\dfrac{ {{eval:3*z}} }{ {{eval:3*w}} }$ se simplifie par $3$."
+				]
+			},
+			"hint": "Cherche un diviseur commun au numérateur et au dénominateur : essaie $2$, $3$, $5$, $7$, puis $11$, $13$, $17$."
+		},
+		{
+			"statement": "Coche toutes les fractions irréductibles.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{a}} }{ {{eval:a+1}} }$\n- $\\dfrac{ {{c}} }{ {{p}} }$\n- $\\dfrac{ {{eval:11*z}} }{ {{eval:11*v}} }$\n- $\\dfrac{ {{eval:7*x}} }{ {{eval:7*y}} }$\n- $\\dfrac{ {{eval:3*w}} }{ {{eval:3*13}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "14..35"
+				},
+				{
+					"name": "p",
+					"expression": "19|23|29"
+				},
+				{
+					"name": "c",
+					"expression": "12..18"
+				},
+				{
+					"name": "x",
+					"expression": "7|11"
+				},
+				{
+					"name": "y",
+					"expression": "3|5"
+				},
+				{
+					"name": "z",
+					"expression": "3|5"
+				},
+				{
+					"name": "v",
+					"expression": "2|7"
+				},
+				{
+					"name": "w",
+					"expression": "17|23"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Diviseur commun non vu",
+							"message": "Le numérateur et le dénominateur sont tous les deux des multiples de 11."
+						},
+						{
+							"answer": "3",
+							"label": "Diviseur commun non vu",
+							"message": "Le numérateur et le dénominateur sont tous les deux des multiples de 7."
+						},
+						{
+							"answer": "4",
+							"label": "Diviseur commun non vu",
+							"message": "Le numérateur et le dénominateur sont tous les deux des multiples de 3."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ et ${{eval:a+1}}$ se suivent : leur seul diviseur commun est $1$. ${{p}}$ est premier et ne divise pas ${{c}}$ : ces deux fractions sont irréductibles.",
+					"$\\dfrac{ {{eval:11*z}} }{ {{eval:11*v}} }$ se simplifie par $11$.",
+					"$\\dfrac{ {{eval:7*x}} }{ {{eval:7*y}} }$ se simplifie par $7$.",
+					"$\\dfrac{ {{eval:3*w}} }{ {{eval:3*13}} }$ se simplifie par $3$."
+				]
+			},
+			"hint": "Cherche un diviseur commun au numérateur et au dénominateur : essaie $2$, $3$, $5$, $7$, puis $11$, $13$, $17$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "27",
+				"p": "23",
+				"c": "17",
+				"x": "5",
+				"y": "2",
+				"z": "19",
+				"w": "23"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "27",
+				"p": "23",
+				"c": "17",
+				"x": "5",
+				"y": "2",
+				"z": "19",
+				"w": "23"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 13."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "27",
+				"p": "23",
+				"c": "17",
+				"x": "5",
+				"y": "2",
+				"z": "19",
+				"w": "23"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 17."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "49",
+				"b": "27",
+				"p": "23",
+				"c": "17",
+				"x": "5",
+				"y": "2",
+				"z": "19",
+				"w": "23"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 3."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "27",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "6",
+				"z": "19",
+				"w": "17"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "27",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "6",
+				"z": "19",
+				"w": "17"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 13."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "27",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "6",
+				"z": "19",
+				"w": "17"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 17."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "27",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "6",
+				"z": "19",
+				"w": "17"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 3."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"p": "29",
+				"c": "15",
+				"x": "7",
+				"y": "3",
+				"z": "3",
+				"v": "2",
+				"w": "23"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"p": "29",
+				"c": "15",
+				"x": "7",
+				"y": "3",
+				"z": "3",
+				"v": "2",
+				"w": "23"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 11."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"p": "29",
+				"c": "15",
+				"x": "7",
+				"y": "3",
+				"z": "3",
+				"v": "2",
+				"w": "23"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 7."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"p": "29",
+				"c": "15",
+				"x": "7",
+				"y": "3",
+				"z": "3",
+				"v": "2",
+				"w": "23"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 3."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "5",
+				"z": "5",
+				"v": "2",
+				"w": "17"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "5",
+				"z": "5",
+				"v": "2",
+				"w": "17"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 11."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "5",
+				"z": "5",
+				"v": "2",
+				"w": "17"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 7."
+			}
+		},
+		{
+			"description": "Diviseur commun non vu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "15",
+				"p": "19",
+				"c": "12",
+				"x": "7",
+				"y": "5",
+				"z": "5",
+				"v": "2",
+				"w": "17"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont tous les deux des multiples de 3."
+			}
+		}
+	]
+}

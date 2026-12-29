@@ -1,0 +1,421 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "2-221"
+	},
+	"title": "Trouver le résultat d'un programme avec if : cas 2",
+	"description": "if / elif / else.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nage = {{eval:s+d}}\nif age < {{s}}:\n    prix = {{p}}\nelif age < {{t}}:\n    prix = {{q}}\nelse:\n    prix = {{r}}\n```\n\nÀ la fin, $\\mathtt{prix}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "10|11|12"
+				},
+				{
+					"name": "t",
+					"expression": "18|25|26"
+				},
+				{
+					"name": "p",
+					"expression": "3..5"
+				},
+				{
+					"name": "q",
+					"expression": "6..8"
+				},
+				{
+					"name": "r",
+					"expression": "9..14"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["(q) - (p) != 0", "(q) - (r) != 0", "(p) - (r) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p}}",
+							"label": "Première branche",
+							"message": "Ce résultat est celui de la première branche : relis la première condition."
+						},
+						{
+							"answer": "{{eval:r}}",
+							"label": "Branche else",
+							"message": "Ce résultat est celui de else : on n'y arrive que si toutes les conditions sont fausses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:s+d}}$ n'est pas plus petit que ${{s}}$ : la première condition est fausse.",
+					"${{eval:s+d}}$ est plus petit que ${{t}}$ : la deuxième est vraie. `prix` vaut ${{q}}$."
+				]
+			},
+			"hint": "Lis les conditions dans l'ordre, et arrête-toi à la première qui est vraie."
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nage = {{eval:t}}\nif age < {{s}}:\n    prix = {{p}}\nelif age < {{t}}:\n    prix = {{q}}\nelse:\n    prix = {{r}}\n```\n\nÀ la fin, $\\mathtt{prix}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "10|11|12"
+				},
+				{
+					"name": "t",
+					"expression": "18|25|26"
+				},
+				{
+					"name": "p",
+					"expression": "3..5"
+				},
+				{
+					"name": "q",
+					"expression": "6..8"
+				},
+				{
+					"name": "r",
+					"expression": "9..14"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["(r) - (p) != 0", "(r) - (q) != 0", "(p) - (q) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p}}",
+							"label": "Première branche",
+							"message": "Ce résultat est celui de la première branche : relis la première condition."
+						},
+						{
+							"answer": "{{eval:q}}",
+							"label": "Deuxième branche",
+							"message": "Ce résultat est celui de la deuxième branche : relis les conditions dans l'ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}$ n'est plus petit ni que ${{s}}$, ni que ${{t}}$ : les deux conditions sont fausses.",
+					"On exécute la ligne qui suit `else` : `prix` vaut ${{r}}$."
+				]
+			},
+			"hint": "Lis les conditions dans l'ordre, et arrête-toi à la première qui est vraie."
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nn = {{eval:t+d}}\nif n >= {{t}}:\n    remise = {{r}}\nelif n >= {{s}}:\n    remise = {{q}}\nelse:\n    remise = 0\n```\n\nÀ la fin, $\\mathtt{remise}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "t",
+					"expression": "50|60|80"
+				},
+				{
+					"name": "q",
+					"expression": "5|8|10"
+				},
+				{
+					"name": "r",
+					"expression": "15|20|25"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["(r) - (q) != 0", "(r) - (0) != 0", "(q) - (0) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q}}",
+							"label": "Deuxième branche",
+							"message": "Dès qu'une condition est vraie, Python ne regarde plus les suivantes."
+						},
+						{
+							"answer": "{{eval:0}}",
+							"label": "Branche else",
+							"message": "Ce résultat est celui de else : on n'y arrive que si toutes les conditions sont fausses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:t+d}}$ est plus grand que ${{t}}$ : la première condition est vraie, `remise` vaut ${{r}}$.",
+					"Python ne regarde pas la condition suivante, même si elle est vraie aussi."
+				]
+			},
+			"hint": "Lis les conditions dans l'ordre, et arrête-toi à la première qui est vraie."
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nn = {{eval:s}}\nif n >= {{t}}:\n    remise = {{r}}\nelif n >= {{s}}:\n    remise = {{q}}\nelse:\n    remise = 0\n```\n\nÀ la fin, $\\mathtt{remise}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "t",
+					"expression": "50|60|80"
+				},
+				{
+					"name": "q",
+					"expression": "5|8|10"
+				},
+				{
+					"name": "r",
+					"expression": "15|20|25"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["(q) - (r) != 0", "(q) - (0) != 0", "(r) - (0) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r}}",
+							"label": "Première branche",
+							"message": "Ce résultat est celui de la première branche : relis la première condition."
+						},
+						{
+							"answer": "{{eval:0}}",
+							"label": "Branche else",
+							"message": "Ce résultat est celui de else : on n'y arrive que si toutes les conditions sont fausses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{s}}$ est plus petit que ${{t}}$ : la première condition est fausse.",
+					"${{s}}$ est égal à ${{s}}$, donc la condition `n >= {{s}}` est vraie. `remise` vaut ${{q}}$."
+				]
+			},
+			"hint": "Lis les conditions dans l'ordre, et arrête-toi à la première qui est vraie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "11",
+				"t": "18",
+				"p": "4",
+				"q": "8",
+				"r": "9",
+				"d": "1"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première branche",
+			"variationIndex": 0,
+			"variables": {
+				"s": "11",
+				"t": "18",
+				"p": "4",
+				"q": "8",
+				"r": "9",
+				"d": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est celui de la première branche : relis la première condition."
+			}
+		},
+		{
+			"description": "Branche else",
+			"variationIndex": 0,
+			"variables": {
+				"s": "11",
+				"t": "18",
+				"p": "4",
+				"q": "8",
+				"r": "9",
+				"d": "1"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est celui de else : on n'y arrive que si toutes les conditions sont fausses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "12",
+				"t": "18",
+				"p": "4",
+				"q": "8",
+				"r": "9",
+				"d": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première branche",
+			"variationIndex": 1,
+			"variables": {
+				"s": "12",
+				"t": "18",
+				"p": "4",
+				"q": "8",
+				"r": "9",
+				"d": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est celui de la première branche : relis la première condition."
+			}
+		},
+		{
+			"description": "Deuxième branche",
+			"variationIndex": 1,
+			"variables": {
+				"s": "12",
+				"t": "18",
+				"p": "4",
+				"q": "8",
+				"r": "9",
+				"d": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est celui de la deuxième branche : relis les conditions dans l'ordre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "10",
+				"t": "50",
+				"q": "8",
+				"r": "20",
+				"d": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deuxième branche",
+			"variationIndex": 2,
+			"variables": {
+				"s": "10",
+				"t": "50",
+				"q": "8",
+				"r": "20",
+				"d": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dès qu'une condition est vraie, Python ne regarde plus les suivantes."
+			}
+		},
+		{
+			"description": "Branche else",
+			"variationIndex": 2,
+			"variables": {
+				"s": "10",
+				"t": "50",
+				"q": "8",
+				"r": "20",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est celui de else : on n'y arrive que si toutes les conditions sont fausses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"s": "10",
+				"t": "50",
+				"q": "10",
+				"r": "20",
+				"d": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première branche",
+			"variationIndex": 3,
+			"variables": {
+				"s": "10",
+				"t": "50",
+				"q": "10",
+				"r": "20",
+				"d": "1"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est celui de la première branche : relis la première condition."
+			}
+		},
+		{
+			"description": "Branche else",
+			"variationIndex": 3,
+			"variables": {
+				"s": "10",
+				"t": "50",
+				"q": "10",
+				"r": "20",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat est celui de else : on n'y arrive que si toutes les conditions sont fausses."
+			}
+		}
+	]
+}

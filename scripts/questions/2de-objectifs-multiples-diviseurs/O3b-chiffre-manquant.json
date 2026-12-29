@@ -1,0 +1,357 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Utiliser les critères de divisibilité : cas 2",
+	"description": "Cocher les chiffres qui conviennent.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche tous les chiffres que l'on peut écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $3$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $0$\n- $1$\n- $2$\n- $3$\n- $4$\n- $5$\n- $6$\n- $7$\n- $8$\n- $9$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "0..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a+c"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(3-mod(s,3),3)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}};{{eval:r+3}};{{eval:r+6}}{{if:r==0|;9|}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+1}}",
+							"label": "Critère de 3",
+							"message": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+						},
+						{
+							"answer": "{{eval:r+2}}",
+							"label": "Critère de 3",
+							"message": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+						},
+						{
+							"answer": "{{eval:r+4}}",
+							"label": "Critère de 3",
+							"message": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+						},
+						{
+							"answer": "{{eval:r+5}}",
+							"label": "Critère de 3",
+							"message": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme des chiffres connus est ${{a}}+{{c}}={{s}}$.",
+					"La somme de tous les chiffres doit être un multiple de $3$ : on peut ajouter ${{r}}$, ${{eval:r+3}}$, ${{eval:r+6}}${{if:r==0|, $9$|}}."
+				]
+			},
+			"hint": "Additionne les chiffres connus. Que faut-il ajouter pour obtenir un multiple de $3$ ?"
+		},
+		{
+			"statement": "Coche tous les chiffres que l'on peut écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $9$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $0$\n- $1$\n- $2$\n- $3$\n- $4$\n- $5$\n- $6$\n- $7$\n- $8$\n- $9$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "0..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a+c"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(9-mod(s,9),9)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}{{if:r==0|;9|}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(r+3,9)}}",
+							"label": "Multiple de 3 seulement",
+							"message": "Avec ce chiffre, la somme des chiffres est un multiple de 3, mais pas de 9."
+						},
+						{
+							"answer": "{{eval:mod(r+6,9)}}",
+							"label": "Multiple de 3 seulement",
+							"message": "Avec ce chiffre, la somme des chiffres est un multiple de 3, mais pas de 9."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme des chiffres connus est ${{a}}+{{c}}={{s}}$.",
+					"La somme de tous les chiffres doit être un multiple de $9$ : on peut ajouter ${{r}}${{if:r==0| ou $9$|}}."
+				]
+			},
+			"hint": "Additionne les chiffres connus. Que faut-il ajouter pour obtenir un multiple de $9$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "8",
+				"r": "1"
+			},
+			"answers": ["1;4;7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "8",
+				"r": "1"
+			},
+			"answers": ["1;4;7;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "8",
+				"r": "1"
+			},
+			"answers": ["1;4;7;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "8",
+				"r": "1"
+			},
+			"answers": ["1;4;7;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "8",
+				"r": "1"
+			},
+			"answers": ["1;4;7;6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "0",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2;5;8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "0",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2;5;8;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "0",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2;5;8;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "0",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2;5;8;6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "Critère de 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "0",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2;5;8;7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres n'est pas un multiple de 3."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8",
+				"s": "10",
+				"r": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiple de 3 seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8",
+				"s": "10",
+				"r": "8"
+			},
+			"answers": ["8;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres est un multiple de 3, mais pas de 9."
+			}
+		},
+		{
+			"description": "Multiple de 3 seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "8",
+				"s": "10",
+				"r": "8"
+			},
+			"answers": ["8;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres est un multiple de 3, mais pas de 9."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiple de 3 seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2;5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres est un multiple de 3, mais pas de 9."
+			}
+		},
+		{
+			"description": "Multiple de 3 seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"s": "7",
+				"r": "2"
+			},
+			"answers": ["2;8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres est un multiple de 3, mais pas de 9."
+			}
+		}
+	]
+}

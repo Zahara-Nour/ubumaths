@@ -1,0 +1,82 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "2-415"
+	},
+	"title": "Écrire une fonction avec if et else : cas 2",
+	"description": "Deux seuils.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Dans un musée, l'entrée coûte ${{p}}~\\unit{€}$ pour les personnes de **moins de** ${{s}}$ ans, ${{q}}~\\unit{€}$ de ${{s}}$ ans à **moins de** ${{t}}$ ans, et ${{r}}~\\unit{€}$ à partir de ${{t}}$ ans. La fonction renvoie le prix pour une personne de `age` ans.\n\nÉcris la fonction `prix(age)`.\n\n```python-a-ecrire\nfonction: prix\ndepart: |\n  def prix(age):\n      ...\nsolution: |\n  def prix(age):\n      if age < {{s}}:\n          return {{p}}\n      elif age < {{t}}:\n          return {{q}}\n      else:\n          return {{r}}\nessais: prix({{eval:s-4}}) ; prix({{s}}) ; prix({{eval:t-1}}) ; prix({{t}}) ; prix({{eval:t+30}})\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "10|11|12"
+				},
+				{
+					"name": "t",
+					"expression": "18|25|26"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "5..7"
+				},
+				{
+					"name": "r",
+					"expression": "9..13"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On teste d'abord `age < {{s}}`, puis `elif age < {{t}}`.",
+					"Le dernier cas ne demande pas de condition : `else` suffit."
+				]
+			},
+			"hint": "Teste d'abord le plus petit âge, puis utilise `elif`."
+		},
+		{
+			"statement": "Un magasin accorde une remise de ${{r}}~\\unit{€}$ à partir de ${{t}}$ articles achetés, de ${{q}}~\\unit{€}$ de ${{s}}$ à ${{eval:t-1}}$ articles, et aucune remise en dessous de ${{s}}$ articles. La fonction renvoie la remise, en euros, pour `n` articles.\n\nÉcris la fonction `remise(n)`.\n\n```python-a-ecrire\nfonction: remise\ndepart: |\n  def remise(n):\n      ...\nsolution: |\n  def remise(n):\n      if n >= {{t}}:\n          return {{r}}\n      elif n >= {{s}}:\n          return {{q}}\n      else:\n          return 0\nessais: remise({{eval:s-1}}) ; remise({{s}}) ; remise({{eval:t-1}}) ; remise({{t}}) ; remise({{eval:t+9}})\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "5|6|8"
+				},
+				{
+					"name": "t",
+					"expression": "15|20|30"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "r",
+					"expression": "6..10"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On teste d'abord `n >= {{t}}`, puis `elif n >= {{s}}`.",
+					"Dans l'autre ordre, `n >= {{s}}` serait vraie aussi pour ${{t}}$ articles, et la remise serait fausse."
+				]
+			},
+			"hint": "Si tu commences par tester ${{s}}$ articles, que se passe-t-il pour ${{t}}$ articles ?"
+		}
+	]
+}

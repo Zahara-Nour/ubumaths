@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > pair ou impair",
+		"point": "2-419"
+	},
+	"title": "Écrire un nombre sous la forme 2 × (…)",
+	"description": "Produit d'un pair et d'un impair.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$n$ et $m$ désignent des entiers. Complète pour montrer que le produit est pair.\n\n$2n\\times(2m+{{a}})=2\\times\\left(?\\right)$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2nm+{{a}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "4nm+{{eval:2*a}}n",
+							"label": "Facteur 2 laissé",
+							"message": "Le facteur 2 est déjà sorti de la parenthèse : ne le laisse pas dedans."
+						},
+						{
+							"answer": "2m+{{a}}",
+							"label": "Facteur n perdu",
+							"message": "Tu as perdu un facteur : la première lettre reste dans la parenthèse."
+						},
+						{
+							"answer": "2nm+{{a}}",
+							"label": "n distribué une seule fois",
+							"message": "La lettre multiplie chaque terme de la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2n\\times(2m+{{a}})=2\\times n(2m+{{a}})$",
+					"$n(2m+{{a}})=2nm+{{a}}n$ est un entier : le produit est pair."
+				]
+			},
+			"hint": "$2n$ contient déjà le facteur $2$ : sors-le, et regarde ce qui reste."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2nm+7n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 laissé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["4nm+14n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà sorti de la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur n perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2m+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as perdu un facteur : la première lettre reste dans la parenthèse."
+			}
+		},
+		{
+			"description": "n distribué une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2nm+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre multiplie chaque terme de la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2nm+5n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 laissé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["4nm+10n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà sorti de la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur n perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2m+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as perdu un facteur : la première lettre reste dans la parenthèse."
+			}
+		},
+		{
+			"description": "n distribué une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2nm+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre multiplie chaque terme de la parenthèse."
+			}
+		}
+	]
+}

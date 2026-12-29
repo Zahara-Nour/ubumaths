@@ -1,0 +1,330 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Écrire une division euclidienne : cas 2",
+	"description": "À partir d'une égalité juste dont le « reste » est trop grand.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que ${{n}}={{b}}\\times{{eval:q-m}}+{{eval:r+m*b}}$.\n\nDans la division euclidienne de ${{n}}$ par ${{b}}$, le quotient est $?$ et le reste est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..12"
+				},
+				{
+					"name": "q",
+					"expression": "6..40"
+				},
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "r",
+					"expression": "1..11"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": [
+				"r < b",
+				"(q) - (q-m) != 0",
+				"(q) - (q+m) != 0",
+				"(q-m) - (q+m) != 0",
+				"(r) - (r+m*b) != 0",
+				"(r) - (b-r) != 0",
+				"(r+m*b) - (b-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q-m}}",
+							"label": "Quotient recopié",
+							"message": "Tu as recopié le quotient, mais le nombre ajouté est plus grand que le diviseur."
+						},
+						{
+							"answer": "{{eval:q+m}}",
+							"label": "Quotient trop grand",
+							"message": "Avec ce quotient, tu dépasses le nombre à diviser."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+m*b}}",
+							"label": "Reste recopié",
+							"message": "Ce nombre est plus grand que le diviseur : ce n'est pas le reste."
+						},
+						{
+							"answer": "{{eval:b-r}}",
+							"label": "Ce qui manque au lieu du reste",
+							"message": "C'est ce qui manque pour atteindre le multiple suivant, pas le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:r+m*b}}$ est plus grand que ${{b}}$ : ce n'est pas le reste. ${{eval:r+m*b}}={{b}}\\times{{m}}+{{r}}$.",
+					"${{n}}={{b}}\\times{{eval:q-m}}+{{b}}\\times{{m}}+{{r}}={{b}}\\times{{eval:q}}+{{r}}$",
+					"Le quotient est $\\textcolor{{{color:primary.0}}}{ {{eval:q}} }$ et le reste $\\textcolor{{{color:primary.0}}}{ {{eval:r}} }$, plus petit que ${{b}}$."
+				]
+			},
+			"hint": "Le reste doit être plus petit que ${{b}}$. Est-ce le cas de ${{eval:r+m*b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "38",
+				"m": "1",
+				"r": "1",
+				"n": "153"
+			},
+			"answers": ["38", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "38",
+				"m": "1",
+				"r": "1",
+				"n": "153"
+			},
+			"answers": ["37", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le quotient, mais le nombre ajouté est plus grand que le diviseur."
+			}
+		},
+		{
+			"description": "Quotient trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "38",
+				"m": "1",
+				"r": "1",
+				"n": "153"
+			},
+			"answers": ["39", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce quotient, tu dépasses le nombre à diviser."
+			}
+		},
+		{
+			"description": "Reste recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "38",
+				"m": "1",
+				"r": "1",
+				"n": "153"
+			},
+			"answers": ["38", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est plus grand que le diviseur : ce n'est pas le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "38",
+				"m": "1",
+				"r": "1",
+				"n": "153"
+			},
+			"answers": ["38", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui manque pour atteindre le multiple suivant, pas le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "33",
+				"m": "2",
+				"r": "2",
+				"n": "167"
+			},
+			"answers": ["33", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "33",
+				"m": "2",
+				"r": "2",
+				"n": "167"
+			},
+			"answers": ["31", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le quotient, mais le nombre ajouté est plus grand que le diviseur."
+			}
+		},
+		{
+			"description": "Quotient trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "33",
+				"m": "2",
+				"r": "2",
+				"n": "167"
+			},
+			"answers": ["35", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce quotient, tu dépasses le nombre à diviser."
+			}
+		},
+		{
+			"description": "Reste recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "33",
+				"m": "2",
+				"r": "2",
+				"n": "167"
+			},
+			"answers": ["33", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est plus grand que le diviseur : ce n'est pas le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "33",
+				"m": "2",
+				"r": "2",
+				"n": "167"
+			},
+			"answers": ["33", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui manque pour atteindre le multiple suivant, pas le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"q": "11",
+				"m": "2",
+				"r": "1",
+				"n": "78"
+			},
+			"answers": ["11", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"q": "11",
+				"m": "2",
+				"r": "1",
+				"n": "78"
+			},
+			"answers": ["9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le quotient, mais le nombre ajouté est plus grand que le diviseur."
+			}
+		},
+		{
+			"description": "Quotient trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"q": "11",
+				"m": "2",
+				"r": "1",
+				"n": "78"
+			},
+			"answers": ["13", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce quotient, tu dépasses le nombre à diviser."
+			}
+		},
+		{
+			"description": "Reste recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"q": "11",
+				"m": "2",
+				"r": "1",
+				"n": "78"
+			},
+			"answers": ["11", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est plus grand que le diviseur : ce n'est pas le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"q": "11",
+				"m": "2",
+				"r": "1",
+				"n": "78"
+			},
+			"answers": ["11", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui manque pour atteindre le multiple suivant, pas le reste."
+			}
+		}
+	]
+}

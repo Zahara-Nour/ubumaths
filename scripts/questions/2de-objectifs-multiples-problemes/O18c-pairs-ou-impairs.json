@@ -1,0 +1,315 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > pair ou impair",
+		"point": "2-237"
+	},
+	"title": "Retrouver des entiers consécutifs dont on connaît la somme : cas 2",
+	"description": "Deux entiers pairs ou deux entiers impairs consécutifs.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Deux entiers pairs consécutifs ont pour somme ${{eval:4*k+2}}$.\n\nLe plus grand des deux est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..45"
+				}
+			],
+			"conditions": [
+				"(2*k+2) - (2*k) != 0",
+				"(2*k+2) - ((4*k+2)/2) != 0",
+				"(2*k) - ((4*k+2)/2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k+2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k}}",
+							"label": "Plus petit des deux",
+							"message": "C'est le plus petit des deux."
+						},
+						{
+							"answer": "{{eval:(4*k+2)/2}}",
+							"label": "Moitié de la somme",
+							"message": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux entiers pairs consécutifs sont écartés de $2$ : on les appelle $x$ et $x+2$.",
+					"$2x+2={{eval:4*k+2}}$, donc $2x={{eval:4*k+2-2}}$ et $x={{eval:2*k}}$.",
+					"Les deux entiers sont ${{eval:2*k}}$ et ${{eval:2*k+2}}$."
+				]
+			},
+			"hint": "De combien sont écartés deux entiers pairs qui se suivent ?"
+		},
+		{
+			"statement": "Deux entiers pairs consécutifs ont pour somme ${{eval:4*k+2}}$.\n\nLe plus petit des deux est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..45"
+				}
+			],
+			"conditions": [
+				"(2*k) - (2*k+2) != 0",
+				"(2*k) - ((4*k+2)/2) != 0",
+				"(2*k+2) - ((4*k+2)/2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k+2}}",
+							"label": "Plus grand des deux",
+							"message": "C'est le plus grand des deux."
+						},
+						{
+							"answer": "{{eval:(4*k+2)/2}}",
+							"label": "Moitié de la somme",
+							"message": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux entiers pairs consécutifs sont écartés de $2$ : on les appelle $x$ et $x+2$.",
+					"$2x+2={{eval:4*k+2}}$, donc $2x={{eval:4*k+2-2}}$ et $x={{eval:2*k}}$.",
+					"Les deux entiers sont ${{eval:2*k}}$ et ${{eval:2*k+2}}$."
+				]
+			},
+			"hint": "De combien sont écartés deux entiers pairs qui se suivent ?"
+		},
+		{
+			"statement": "Deux entiers impairs consécutifs ont pour somme ${{eval:4*k+4}}$.\n\nLe plus petit des deux est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..45"
+				}
+			],
+			"conditions": [
+				"(2*k+1) - (2*k+3) != 0",
+				"(2*k+1) - ((4*k+4)/2) != 0",
+				"(2*k+3) - ((4*k+4)/2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k+3}}",
+							"label": "Plus grand des deux",
+							"message": "C'est le plus grand des deux."
+						},
+						{
+							"answer": "{{eval:(4*k+4)/2}}",
+							"label": "Moitié de la somme",
+							"message": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux entiers impairs consécutifs sont écartés de $2$ : on les appelle $x$ et $x+2$.",
+					"$2x+2={{eval:4*k+4}}$, donc $2x={{eval:4*k+4-2}}$ et $x={{eval:2*k+1}}$.",
+					"Les deux entiers sont ${{eval:2*k+1}}$ et ${{eval:2*k+3}}$."
+				]
+			},
+			"hint": "De combien sont écartés deux entiers impairs qui se suivent ?"
+		},
+		{
+			"statement": "Deux entiers impairs consécutifs ont pour somme ${{eval:4*k+4}}$.\n\nLe plus grand des deux est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..45"
+				}
+			],
+			"conditions": [
+				"(2*k+3) - (2*k+1) != 0",
+				"(2*k+3) - ((4*k+4)/2) != 0",
+				"(2*k+1) - ((4*k+4)/2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k+3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k+1}}",
+							"label": "Plus petit des deux",
+							"message": "C'est le plus petit des deux."
+						},
+						{
+							"answer": "{{eval:(4*k+4)/2}}",
+							"label": "Moitié de la somme",
+							"message": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux entiers impairs consécutifs sont écartés de $2$ : on les appelle $x$ et $x+2$.",
+					"$2x+2={{eval:4*k+4}}$, donc $2x={{eval:4*k+4-2}}$ et $x={{eval:2*k+1}}$.",
+					"Les deux entiers sont ${{eval:2*k+1}}$ et ${{eval:2*k+3}}$."
+				]
+			},
+			"hint": "De combien sont écartés deux entiers impairs qui se suivent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "28"
+			},
+			"answers": ["58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus petit des deux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "28"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus petit des deux."
+			}
+		},
+		{
+			"description": "Moitié de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "28"
+			},
+			"answers": ["57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "17"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus grand des deux",
+			"variationIndex": 1,
+			"variables": {
+				"k": "17"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus grand des deux."
+			}
+		},
+		{
+			"description": "Moitié de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"k": "17"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "33"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus grand des deux",
+			"variationIndex": 2,
+			"variables": {
+				"k": "33"
+			},
+			"answers": ["69"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus grand des deux."
+			}
+		},
+		{
+			"description": "Moitié de la somme",
+			"variationIndex": 2,
+			"variables": {
+				"k": "33"
+			},
+			"answers": ["68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "11"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus petit des deux",
+			"variationIndex": 3,
+			"variables": {
+				"k": "11"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus petit des deux."
+			}
+		},
+		{
+			"description": "Moitié de la somme",
+			"variationIndex": 3,
+			"variables": {
+				"k": "11"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié de la somme est entre les deux nombres : elle n'a pas la bonne parité."
+			}
+		}
+	]
+}

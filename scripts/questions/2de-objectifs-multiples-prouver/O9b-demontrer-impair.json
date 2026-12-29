@@ -1,0 +1,528 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > pair ou impair",
+		"point": "2-240"
+	},
+	"title": "Compléter une démonstration : cas 2",
+	"description": "Le carré d'un nombre impair est impair.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer que, si $n$ est un entier impair, alors $n^2$ est impair. Complète.\n\nComme $n$ est impair, il existe un entier $k$ tel que $n=2k+1$.\n\nDonc $n^2=(2k+1)^2=4k^2+?+1$.\n\nAinsi, $n^2=2\\times\\left(?\\right)+1$.\n\nCe nombre est impair, car :\n\n```choix\n- la parenthèse contient un entier\n- la parenthèse contient un nombre impair\n- tout carré est impair\n- $n^2$ est plus grand que $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4k",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2k",
+							"label": "Facteur 2 oublié",
+							"message": "Dans le double produit, tu as oublié un facteur 2."
+						},
+						{
+							"answer": "4",
+							"label": "Lettre oubliée",
+							"message": "Le double produit contient aussi la lettre."
+						},
+						{
+							"answer": "k",
+							"label": "Coefficient oublié",
+							"message": "Le double produit est deux fois le premier terme, fois le second."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2k^2+2k",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "4k^2+4k",
+							"label": "Rien divisé par 2",
+							"message": "Tu n'as pas divisé par 2 : le facteur est déjà devant la parenthèse."
+						},
+						{
+							"answer": "2k^2+4k",
+							"label": "Un seul terme divisé",
+							"message": "Tu n'as pas divisé tous les termes par 2."
+						},
+						{
+							"answer": "k^2+k",
+							"label": "Divisé par 4",
+							"message": "Tu as divisé par 4 : on met 2 en facteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parenthèse impaire",
+							"message": "La parenthèse n'a pas besoin d'être impaire : c'est le + 1 qui rend le nombre impair."
+						},
+						{
+							"answer": "2",
+							"label": "Tout carré",
+							"message": "C'est faux : 4 est un carré, et il est pair."
+						},
+						{
+							"answer": "3",
+							"label": "Ordre",
+							"message": "Être plus grand ne dit rien de la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le double produit est $2\\times2k\\times1=4k$ : $n^2=4k^2+4k+1$.",
+					"$n^2=2\\times\\left(2k^2+2k\\right)+1$",
+					"La parenthèse contient un entier : le nombre s'écrit $2K+1$, avec $K$ entier. Il est impair."
+				]
+			},
+			"hint": "$(a+b)^2=a^2+2ab+b^2$. Mets ensuite $2$ en facteur dans tout ce qui précède le $+1$."
+		},
+		{
+			"statement": "On veut démontrer que, si $n$ est un entier impair, alors $n^2+{{eval:2*c}}$ est impair. Complète.\n\nComme $n$ est impair, il existe un entier $k$ tel que $n=2k+1$.\n\nDonc $n^2=(2k+1)^2=4k^2+?+1$.\n\nAinsi, $n^2+{{eval:2*c}}=2\\times\\left(?\\right)+1$.\n\nCe nombre est impair, car :\n\n```choix\n- la parenthèse contient un entier\n- la parenthèse contient un nombre impair\n- tout carré est impair\n- $n^2$ est plus grand que $n$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4k",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2k",
+							"label": "Facteur 2 oublié",
+							"message": "Dans le double produit, tu as oublié un facteur 2."
+						},
+						{
+							"answer": "4",
+							"label": "Lettre oubliée",
+							"message": "Le double produit contient aussi la lettre."
+						},
+						{
+							"answer": "k",
+							"label": "Coefficient oublié",
+							"message": "Le double produit est deux fois le premier terme, fois le second."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2k^2+2k+{{c}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "4k^2+4k+{{eval:2*c}}",
+							"label": "Rien divisé par 2",
+							"message": "Tu n'as pas divisé par 2 : le facteur est déjà devant la parenthèse."
+						},
+						{
+							"answer": "2k^2+4k+{{c}}",
+							"label": "Un seul terme divisé",
+							"message": "Tu n'as pas divisé tous les termes par 2."
+						},
+						{
+							"answer": "k^2+k+{{c}}",
+							"label": "Divisé par 4",
+							"message": "Tu as divisé par 4 : on met 2 en facteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parenthèse impaire",
+							"message": "La parenthèse n'a pas besoin d'être impaire : c'est le + 1 qui rend le nombre impair."
+						},
+						{
+							"answer": "2",
+							"label": "Tout carré",
+							"message": "C'est faux : 4 est un carré, et il est pair."
+						},
+						{
+							"answer": "3",
+							"label": "Ordre",
+							"message": "Être plus grand ne dit rien de la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le double produit est $2\\times2k\\times1=4k$ : $n^2=4k^2+4k+1$.",
+					"$n^2+{{eval:2*c}}=2\\times\\left(2k^2+2k+{{c}}\\right)+1$",
+					"La parenthèse contient un entier : le nombre s'écrit $2K+1$, avec $K$ entier. Il est impair."
+				]
+			},
+			"hint": "$(a+b)^2=a^2+2ab+b^2$. Mets ensuite $2$ en facteur dans tout ce qui précède le $+1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4k", "2k^2+2k", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2k", "2k^2+2k", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit, tu as oublié un facteur 2."
+			}
+		},
+		{
+			"description": "Lettre oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "2k^2+2k", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit contient aussi la lettre."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["k", "2k^2+2k", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit est deux fois le premier terme, fois le second."
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4k", "4k^2+4k", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé par 2 : le facteur est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Un seul terme divisé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4k", "2k^2+4k", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé tous les termes par 2."
+			}
+		},
+		{
+			"description": "Divisé par 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4k", "k^2+k", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4 : on met 2 en facteur."
+			}
+		},
+		{
+			"description": "Parenthèse impaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4k", "2k^2+2k", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse n'a pas besoin d'être impaire : c'est le + 1 qui rend le nombre impair."
+			}
+		},
+		{
+			"description": "Tout carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4k", "2k^2+2k", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est faux : 4 est un carré, et il est pair."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4k", "2k^2+2k", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être plus grand ne dit rien de la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4k", "2k^2+2k+3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["2k", "2k^2+2k+3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit, tu as oublié un facteur 2."
+			}
+		},
+		{
+			"description": "Lettre oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4", "2k^2+2k+3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit contient aussi la lettre."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["k", "2k^2+2k+3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit est deux fois le premier terme, fois le second."
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4k", "4k^2+4k+6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé par 2 : le facteur est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Un seul terme divisé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4k", "2k^2+4k+3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé tous les termes par 2."
+			}
+		},
+		{
+			"description": "Divisé par 4",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4k", "k^2+k+3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4 : on met 2 en facteur."
+			}
+		},
+		{
+			"description": "Parenthèse impaire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4k", "2k^2+2k+3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse n'a pas besoin d'être impaire : c'est le + 1 qui rend le nombre impair."
+			}
+		},
+		{
+			"description": "Tout carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4k", "2k^2+2k+3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est faux : 4 est un carré, et il est pair."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["4k", "2k^2+2k+3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être plus grand ne dit rien de la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4k", "2k^2+2k+2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2k", "2k^2+2k+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit, tu as oublié un facteur 2."
+			}
+		},
+		{
+			"description": "Lettre oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4", "2k^2+2k+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit contient aussi la lettre."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["k", "2k^2+2k+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit est deux fois le premier terme, fois le second."
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4k", "4k^2+4k+4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé par 2 : le facteur est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Un seul terme divisé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4k", "2k^2+4k+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé tous les termes par 2."
+			}
+		},
+		{
+			"description": "Divisé par 4",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4k", "k^2+k+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4 : on met 2 en facteur."
+			}
+		},
+		{
+			"description": "Parenthèse impaire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4k", "2k^2+2k+2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse n'a pas besoin d'être impaire : c'est le + 1 qui rend le nombre impair."
+			}
+		},
+		{
+			"description": "Tout carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4k", "2k^2+2k+2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est faux : 4 est un carré, et il est pair."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4k", "2k^2+2k+2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être plus grand ne dit rien de la parité."
+			}
+		}
+	]
+}

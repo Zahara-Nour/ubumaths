@@ -1,0 +1,322 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > pair ou impair",
+		"point": "2-419"
+	},
+	"title": "Montrer qu'une expression est paire ou impaire : cas 2",
+	"description": "Écrire 2 × (…) + 1.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$n$ désigne un entier. Complète pour montrer que ce nombre est impair.\n\n${{eval:2*c}}n+{{eval:2*d+1}}=2\\times\\left(?\\right)+1$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}n+{{d}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}n+{{eval:2*d+1}}",
+							"label": "Le + 1 compté deux fois",
+							"message": "Le + 1 est déjà en dehors de la parenthèse : ne le compte pas dedans."
+						},
+						{
+							"answer": "{{eval:2*c}}n+{{d}}",
+							"label": "Coefficient de n non divisé",
+							"message": "Tu n'as pas divisé le coefficient de la lettre par 2."
+						},
+						{
+							"answer": "{{c}}n+{{eval:2*d}}",
+							"label": "Nombre non divisé par 2",
+							"message": "Tu n'as pas divisé le nombre seul par 2."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*c}}n+{{eval:2*d+1}}={{eval:2*c}}n+{{eval:2*d}}+1$",
+					"${{eval:2*c}}n+{{eval:2*d+1}}=2\\times\\left(\\textcolor{{{color:primary.0}}}{ {{c}}n+{{d}} }\\right)+1$",
+					"La parenthèse contient un entier : le nombre est impair."
+				]
+			},
+			"hint": "Mets d'abord le $+1$ de côté, puis mets $2$ en facteur dans ce qui reste."
+		},
+		{
+			"statement": "$n$ et $m$ désignent des entiers. On note $S$ la somme $(2n+{{eval:2*a}})+(2m+{{eval:2*b+1}})$. Complète pour montrer que $S$ est impaire.\n\n$S=2\\times\\left(?\\right)+1$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "n+m+{{eval:a+b}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "n+m+{{eval:2*a+2*b+1}}",
+							"label": "Le + 1 compté deux fois",
+							"message": "Le + 1 est déjà en dehors de la parenthèse : ne le compte pas dedans."
+						},
+						{
+							"answer": "n+m+{{eval:2*a+2*b}}",
+							"label": "Nombre non divisé par 2",
+							"message": "Tu n'as pas divisé le nombre seul par 2."
+						},
+						{
+							"answer": "2n+2m+{{eval:a+b}}",
+							"label": "Termes en n et m non divisés",
+							"message": "Les termes avec une lettre aussi sont divisés par 2 dans la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S=2n+2m+{{eval:2*a+2*b}}+1$",
+					"$S=2\\times\\left(\\textcolor{{{color:primary.0}}}{ n+m+{{eval:a+b}} }\\right)+1$",
+					"La parenthèse contient un entier : la somme est impaire."
+				]
+			},
+			"hint": "Mets d'abord le $+1$ de côté, puis mets $2$ en facteur dans ce qui reste."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"d": "2"
+			},
+			"answers": ["4n+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le + 1 compté deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"d": "2"
+			},
+			"answers": ["4n+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le + 1 est déjà en dehors de la parenthèse : ne le compte pas dedans."
+			}
+		},
+		{
+			"description": "Coefficient de n non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"d": "2"
+			},
+			"answers": ["8n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le coefficient de la lettre par 2."
+			}
+		},
+		{
+			"description": "Nombre non divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"d": "2"
+			},
+			"answers": ["4n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le nombre seul par 2."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["5n+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le + 1 compté deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["5n+13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le + 1 est déjà en dehors de la parenthèse : ne le compte pas dedans."
+			}
+		},
+		{
+			"description": "Coefficient de n non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["10n+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le coefficient de la lettre par 2."
+			}
+		},
+		{
+			"description": "Nombre non divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["5n+12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le nombre seul par 2."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["n+m+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le + 1 compté deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["n+m+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le + 1 est déjà en dehors de la parenthèse : ne le compte pas dedans."
+			}
+		},
+		{
+			"description": "Nombre non divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["n+m+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le nombre seul par 2."
+			}
+		},
+		{
+			"description": "Termes en n et m non divisés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["2n+2m+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes avec une lettre aussi sont divisés par 2 dans la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "1"
+			},
+			"answers": ["n+m+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Le + 1 compté deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "1"
+			},
+			"answers": ["n+m+13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le + 1 est déjà en dehors de la parenthèse : ne le compte pas dedans."
+			}
+		},
+		{
+			"description": "Nombre non divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "1"
+			},
+			"answers": ["n+m+12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le nombre seul par 2."
+			}
+		},
+		{
+			"description": "Termes en n et m non divisés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "1"
+			},
+			"answers": ["2n+2m+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes avec une lettre aussi sont divisés par 2 dans la parenthèse."
+			}
+		}
+	]
+}

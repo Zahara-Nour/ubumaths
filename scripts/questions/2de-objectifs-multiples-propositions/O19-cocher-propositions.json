@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Logique > Proposition mathématique",
+		"point": "2-208"
+	},
+	"title": "Reconnaître une proposition mathématique",
+	"description": "Propositions vraies ou fausses, expressions, consignes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les propositions mathématiques, vraies ou fausses.\n\n```choix\nplusieurs: oui\n- ${{a}}\\times{{b}}={{eval:a*b+w}}$\n- Tout rectangle est un carré.\n- ${{a}}x+{{b}}$\n- Développer ${{a}}(x+{{b}})$.\n- Le périmètre du carré $ABCD$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Expression",
+							"message": "C'est une expression : elle n'est ni vraie ni fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Consigne",
+							"message": "C'est une consigne : elle n'est ni vraie ni fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Objet sans affirmation",
+							"message": "Cette écriture désigne un objet, mais elle n'affirme rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times{{b}}={{eval:a*b+w}}$ est une proposition {{if:w==0|vraie|fausse}} ; « Tout rectangle est un carré » est une proposition fausse.",
+					"L'expression, la consigne et le périmètre n'affirment rien : on ne peut pas dire si c'est vrai ou faux."
+				]
+			},
+			"hint": "Pour chaque écriture, demande-toi : peut-on dire « c'est vrai » ou « c'est faux » ?"
+		},
+		{
+			"statement": "Coche toutes les propositions mathématiques, vraies ou fausses.\n\n```choix\nplusieurs: oui\n- ${{n}}$ est un multiple de $7$.\n- Il existe un entier à la fois pair et premier.\n- $\\sqrt{ {{a}} } > {{b}}$\n- $x^2-{{b}}$\n- Résoudre l'équation ${{a}}x={{b}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "30..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Expression",
+							"message": "C'est une expression : elle n'est ni vraie ni fausse."
+						},
+						{
+							"answer": "4",
+							"label": "Consigne",
+							"message": "C'est une consigne : elle n'est ni vraie ni fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« ${{n}}$ est un multiple de $7$ », « il existe un entier à la fois pair et premier » et $\\sqrt{ {{a}} } > {{b}}$ affirment quelque chose : ce sont des propositions, vraies ou fausses.",
+					"$x^2-{{b}}$ est une expression, « Résoudre… » est une consigne."
+				]
+			},
+			"hint": "Pour chaque écriture, demande-toi : peut-on dire « c'est vrai » ou « c'est faux » ?"
+		},
+		{
+			"statement": "Coche toutes les propositions mathématiques, vraies ou fausses.\n\n```choix\nplusieurs: oui\n- Pour tout réel $x$, $x^2\\geqslant0$.\n- ${{a}}+{{b}} < {{a}}$\n- $({{a}}+{{b}})\\times{{c}}$\n- Soit $n$ un entier.\n- La somme de deux entiers pairs.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Expression",
+							"message": "C'est une expression : elle n'est ni vraie ni fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Annonce d'une lettre",
+							"message": "Cette phrase présente une lettre : elle n'affirme rien."
+						},
+						{
+							"answer": "4",
+							"label": "Objet sans affirmation",
+							"message": "Cette écriture désigne un objet, mais elle n'affirme rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Pour tout réel $x$, $x^2\\geqslant0$ » est vraie ; ${{a}}+{{b}} < {{a}}$ est fausse : ce sont deux propositions.",
+					"$({{a}}+{{b}})\\times{{c}}$ est un nombre ; « Soit $n$ un entier » présente une lettre ; « La somme de deux entiers pairs » n'affirme rien."
+				]
+			},
+			"hint": "Pour chaque écriture, demande-toi : peut-on dire « c'est vrai » ou « c'est faux » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"w": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Expression",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"w": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une expression : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Consigne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"w": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une consigne : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Objet sans affirmation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"w": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture désigne un objet, mais elle n'affirme rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"w": "0"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Expression",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"w": "0"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une expression : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Consigne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"w": "0"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une consigne : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Objet sans affirmation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"w": "0"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture désigne un objet, mais elle n'affirme rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9",
+				"b": "7",
+				"n": "42"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Expression",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9",
+				"b": "7",
+				"n": "42"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une expression : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Consigne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9",
+				"b": "7",
+				"n": "42"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une consigne : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"n": "37"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Expression",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"n": "37"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une expression : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Consigne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"n": "37"
+			},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une consigne : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Expression",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une expression : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Annonce d'une lettre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette phrase présente une lettre : elle n'affirme rien."
+			}
+		},
+		{
+			"description": "Objet sans affirmation",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture désigne un objet, mais elle n'affirme rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "8"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Expression",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "8"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une expression : elle n'est ni vraie ni fausse."
+			}
+		},
+		{
+			"description": "Annonce d'une lettre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "8"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette phrase présente une lettre : elle n'affirme rien."
+			}
+		},
+		{
+			"description": "Objet sans affirmation",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "8"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture désigne un objet, mais elle n'affirme rien."
+			}
+		}
+	]
+}

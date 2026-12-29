@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > division euclidienne",
+		"point": "2-237"
+	},
+	"title": "Écrire la somme d'entiers consécutifs",
+	"description": "En fonction de n, sous forme réduite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$n$ désigne un entier. On considère trois entiers consécutifs, dont le plus petit est $n$.\n\nSous forme réduite, leur somme est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3n+3",
+					"requiredForm": {
+						"pattern": "a:integer*n + b:integer",
+						"message": "C'est égal, mais on demande la forme réduite."
+					},
+					"expectedErrors": [
+						{
+							"answer": "3n",
+							"label": "Entiers égaux",
+							"message": "Tu as additionné trois fois le même entier : ils se suivent."
+						},
+						{
+							"answer": "3n+2",
+							"label": "Un terme oublié",
+							"message": "Tu as oublié d'ajouter le 1 du deuxième entier."
+						},
+						{
+							"answer": "n+3",
+							"label": "Lettres oubliées",
+							"message": "Il y a une lettre dans chacun des trois entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Ces entiers sont $n$, $n+1$ et $n+2$.", "$n+(n+1)+(n+2)=3n+3$"]
+			},
+			"hint": "Quel est l'entier qui suit $n$ ? Additionne, puis regroupe les $n$ entre eux."
+		},
+		{
+			"statement": "$n$ désigne un entier. On considère quatre entiers consécutifs, dont le plus petit est $n$.\n\nSous forme réduite, leur somme est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4n+6",
+					"requiredForm": {
+						"pattern": "a:integer*n + b:integer",
+						"message": "C'est égal, mais on demande la forme réduite."
+					},
+					"expectedErrors": [
+						{
+							"answer": "4n",
+							"label": "Entiers égaux",
+							"message": "Tu as additionné quatre fois le même entier : ils se suivent."
+						},
+						{
+							"answer": "4n+4",
+							"label": "Mauvaise somme",
+							"message": "Les écarts avec le plus petit sont 1, 2 et 3 : additionne-les."
+						},
+						{
+							"answer": "n+6",
+							"label": "Lettres oubliées",
+							"message": "Il y a une lettre dans chacun des quatre entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Ces entiers sont $n$, $n+1$, $n+2$ et $n+3$.", "$n+(n+1)+(n+2)+(n+3)=4n+6$"]
+			},
+			"hint": "Quel est l'entier qui suit $n$ ? Additionne, puis regroupe les $n$ entre eux."
+		},
+		{
+			"statement": "$n$ désigne un entier. On considère deux entiers pairs consécutifs, dont le plus petit est $2n$.\n\nSous forme réduite, leur somme est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4n+2",
+					"requiredForm": {
+						"pattern": "a:integer*n + b:integer",
+						"message": "C'est égal, mais on demande la forme réduite."
+					},
+					"expectedErrors": [
+						{
+							"answer": "4n+1",
+							"label": "Écart de 1",
+							"message": "Le nombre qui suit est impair : deux entiers pairs consécutifs sont écartés de 2."
+						},
+						{
+							"answer": "4n",
+							"label": "Entiers égaux",
+							"message": "Tu as additionné deux fois le même entier."
+						},
+						{
+							"answer": "2n+2",
+							"label": "Un seul entier",
+							"message": "C'est le second entier, pas la somme des deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Ces entiers sont $2n$ et $2n+2$.", "$2n+(2n+2)=4n+2$"]
+			},
+			"hint": "De combien sont écartés deux entiers pairs qui se suivent ? Additionne, puis regroupe les $n$ entre eux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3n+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entiers égaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné trois fois le même entier : ils se suivent."
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter le 1 du deuxième entier."
+			}
+		},
+		{
+			"description": "Lettres oubliées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une lettre dans chacun des trois entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4n+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entiers égaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné quatre fois le même entier : ils se suivent."
+			}
+		},
+		{
+			"description": "Mauvaise somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les écarts avec le plus petit sont 1, 2 et 3 : additionne-les."
+			}
+		},
+		{
+			"description": "Lettres oubliées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["n+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une lettre dans chacun des quatre entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4n+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart de 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui suit est impair : deux entiers pairs consécutifs sont écartés de 2."
+			}
+		},
+		{
+			"description": "Entiers égaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné deux fois le même entier."
+			}
+		},
+		{
+			"description": "Un seul entier",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le second entier, pas la somme des deux."
+			}
+		}
+	]
+}

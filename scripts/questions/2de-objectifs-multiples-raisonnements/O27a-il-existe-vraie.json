@@ -1,0 +1,418 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements",
+		"point": "2-212"
+	},
+	"title": "Choisir le raisonnement qui convient : cas 1",
+	"description": "« Il existe », vraie.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la proposition : « Il existe un réel $x$ tel que $x^2 < {{a}}x$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, il faut :\n\n```choix\nmelanger: non\n- donner un exemple\n- donner un contre-exemple\n- démontrer pour un nombre quelconque\n- vérifier sur quelques valeurs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contre-exemple",
+							"message": "La proposition est vraie : elle n'a pas de contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Démonstration générale",
+							"message": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+						},
+						{
+							"answer": "3",
+							"label": "Quelques valeurs",
+							"message": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une proposition « il existe » se prouve avec un exemple.",
+					"$x=1$ convient : $1^2=1$ est plus petit que ${{a}}$."
+				]
+			},
+			"hint": "La proposition parle-t-elle de tous les nombres, ou d'au moins un ? Est-elle vraie ?"
+		},
+		{
+			"statement": "On considère la proposition : « Il existe un entier naturel $n$ tel que $n^2={{a}}n+{{eval:a+1}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, il faut :\n\n```choix\nmelanger: non\n- donner un exemple\n- donner un contre-exemple\n- démontrer pour un nombre quelconque\n- vérifier sur quelques valeurs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contre-exemple",
+							"message": "La proposition est vraie : elle n'a pas de contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Démonstration générale",
+							"message": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+						},
+						{
+							"answer": "3",
+							"label": "Quelques valeurs",
+							"message": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une proposition « il existe » se prouve avec un exemple.",
+					"$n={{eval:a+1}}$ convient : $n^2={{eval:(a+1)^2}}$ et ${{a}}\\times{{eval:a+1}}+{{eval:a+1}}={{eval:(a+1)^2}}$."
+				]
+			},
+			"hint": "La proposition parle-t-elle de tous les nombres, ou d'au moins un ? Est-elle vraie ?"
+		},
+		{
+			"statement": "On considère la proposition : « Il existe un entier multiple de ${{a}}$ et de ${{eval:a+1}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, il faut :\n\n```choix\nmelanger: non\n- donner un exemple\n- donner un contre-exemple\n- démontrer pour un nombre quelconque\n- vérifier sur quelques valeurs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contre-exemple",
+							"message": "La proposition est vraie : elle n'a pas de contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Démonstration générale",
+							"message": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+						},
+						{
+							"answer": "3",
+							"label": "Quelques valeurs",
+							"message": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une proposition « il existe » se prouve avec un exemple.",
+					"${{eval:a*(a+1)}}={{a}}\\times{{eval:a+1}}$ convient."
+				]
+			},
+			"hint": "La proposition parle-t-elle de tous les nombres, ou d'au moins un ? Est-elle vraie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition ne parle pas de tous les nombres : un seul qui convient suffit."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur qui convient suffit : inutile d'en essayer plusieurs."
+			}
+		}
+	]
+}

@@ -1,0 +1,316 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
+		"point": "2-211"
+	},
+	"title": "Écrire la négation d'une proposition simple : cas 2",
+	"description": "Une phrase.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle est la négation de la proposition « l'entier $n$ est impair » ?\n\n```choix\n- L'entier $n$ est pair.\n- L'entier $n$ n'est pas pair.\n- L'entier $n$ est premier.\n- L'entier $n$ est un multiple de $4$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Même proposition",
+							"message": "Un entier qui n'est pas pair est impair : c'est la proposition de départ."
+						},
+						{
+							"answer": "2",
+							"label": "Autre propriété",
+							"message": "Un nombre premier peut être impair."
+						},
+						{
+							"answer": "3",
+							"label": "Trop précis",
+							"message": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Un entier qui n'est pas impair est pair."]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		},
+		{
+			"statement": "Quelle est la négation de la proposition « l'entier $n$ est un multiple de ${{m}}$ » ?\n\n```choix\n- L'entier $n$ n'est pas un multiple de ${{m}}$.\n- L'entier $n$ est un diviseur de ${{m}}$.\n- L'entier $n$ est un multiple de ${{eval:m+1}}$.\n- L'entier $n$ est premier.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Diviseur",
+							"message": "« Diviseur » n'est pas le contraire de « multiple »."
+						},
+						{
+							"answer": "2",
+							"label": "Autre multiple",
+							"message": "Un entier peut être un multiple des deux nombres à la fois."
+						},
+						{
+							"answer": "3",
+							"label": "Trop précis",
+							"message": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La négation dit seulement que $n$ n'a pas cette propriété."]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		},
+		{
+			"statement": "Quelle est la négation de la proposition « le quadrilatère $ABCD$ est un rectangle » ?\n\n```choix\n- Le quadrilatère $ABCD$ n'est pas un rectangle.\n- Le quadrilatère $ABCD$ est un losange.\n- Le quadrilatère $ABCD$ n'a aucun angle droit.\n- Aucun quadrilatère n'est un rectangle.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre propriété",
+							"message": "Un quadrilatère peut être à la fois un losange et un rectangle."
+						},
+						{
+							"answer": "2",
+							"label": "Trop précis",
+							"message": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+						},
+						{
+							"answer": "3",
+							"label": "Tous les quadrilatères",
+							"message": "La proposition ne parle que d'un seul quadrilatère."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La négation dit seulement que $ABCD$ n'est pas un rectangle : il peut avoir un ou deux angles droits."
+				]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		},
+		{
+			"statement": "Quelle est la négation de la proposition « les droites $d$ et $d'$ sont perpendiculaires » ?\n\n```choix\n- Les droites $d$ et $d'$ ne sont pas perpendiculaires.\n- Les droites $d$ et $d'$ sont parallèles.\n- Les droites $d$ et $d'$ sont sécantes.\n- Les droites $d$ et $d'$ ne se coupent pas.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+						},
+						{
+							"answer": "2",
+							"label": "Autre propriété",
+							"message": "Deux droites perpendiculaires sont sécantes elles aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Trop précis",
+							"message": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites qui ne sont pas perpendiculaires peuvent être parallèles, ou se couper sans angle droit."
+				]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même proposition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un entier qui n'est pas pair est impair : c'est la proposition de départ."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre premier peut être impair."
+			}
+		},
+		{
+			"description": "Trop précis",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Diviseur » n'est pas le contraire de « multiple »."
+			}
+		},
+		{
+			"description": "Autre multiple",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un entier peut être un multiple des deux nombres à la fois."
+			}
+		},
+		{
+			"description": "Trop précis",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quadrilatère peut être à la fois un losange et un rectangle."
+			}
+		},
+		{
+			"description": "Trop précis",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+			}
+		},
+		{
+			"description": "Tous les quadrilatères",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition ne parle que d'un seul quadrilatère."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites perpendiculaires sont sécantes elles aussi."
+			}
+		},
+		{
+			"description": "Trop précis",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété est plus précise que « ne pas être » : elle ne couvre pas tous les cas."
+			}
+		}
+	]
+}

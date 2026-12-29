@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-214"
+	},
+	"title": "Trouver la réciproque d'une implication : cas 2",
+	"description": "Géométrie.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $ABCD$ un quadrilatère. On considère l'implication : « si $ABCD$ est un losange, alors ses diagonales sont perpendiculaires ».\n\nQuelle est sa réciproque ?\n\n```choix\n- Si ses diagonales sont perpendiculaires, alors $ABCD$ est un losange.\n- Si ses diagonales ne sont pas perpendiculaires, alors $ABCD$ n'est pas un losange.\n- Si $ABCD$ n'est pas un losange, alors ses diagonales ne sont pas perpendiculaires.\n- $ABCD$ est un losange, et ses diagonales ne sont pas perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée",
+							"message": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réciproque de « si $P$, alors $Q$ » est « si $Q$, alors $P$ » : on échange les deux parties, sans rien nier.",
+					"Ici : « si ses diagonales sont perpendiculaires, alors $ABCD$ est un losange »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		},
+		{
+			"statement": "Soit $ABC$ un triangle. On considère l'implication : « si $ABC$ est équilatéral, alors $ABC$ est isocèle ».\n\nQuelle est sa réciproque ?\n\n```choix\n- Si $ABC$ est isocèle, alors $ABC$ est équilatéral.\n- Si $ABC$ n'est pas isocèle, alors $ABC$ n'est pas équilatéral.\n- Si $ABC$ n'est pas équilatéral, alors $ABC$ n'est pas isocèle.\n- $ABC$ est équilatéral, et $ABC$ n'est pas isocèle.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée",
+							"message": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réciproque de « si $P$, alors $Q$ » est « si $Q$, alors $P$ » : on échange les deux parties, sans rien nier.",
+					"Ici : « si $ABC$ est isocèle, alors $ABC$ est équilatéral »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		},
+		{
+			"statement": "Soit $A$, $B$ et $M$ trois points distincts. On considère l'implication : « si $M$ est le milieu de $[AB]$, alors $MA=MB$ ».\n\nQuelle est sa réciproque ?\n\n```choix\n- Si $MA=MB$, alors $M$ est le milieu de $[AB]$.\n- Si $MA\\neq MB$, alors $M$ n'est pas le milieu de $[AB]$.\n- Si $M$ n'est pas le milieu de $[AB]$, alors $MA\\neq MB$.\n- $M$ est le milieu de $[AB]$, et $MA\\neq MB$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée",
+							"message": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réciproque de « si $P$, alors $Q$ » est « si $Q$, alors $P$ » : on échange les deux parties, sans rien nier.",
+					"Ici : « si $MA=MB$, alors $M$ est le milieu de $[AB]$ »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		}
+	]
+}

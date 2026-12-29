@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "2-238"
+	},
+	"title": "Rendre une fraction irréductible : cas 2",
+	"description": "Facteurs communs cachés : 7, 11 ou 13.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{eval:p*(r*s)}} }{ {{eval:q*(r*s)}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "q",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "r",
+					"expression": "7|11"
+				},
+				{
+					"name": "s",
+					"expression": "11|13"
+				}
+			],
+			"conditions": ["p != q", "r != s"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}} }{ {{q}} }",
+					"requiredForm": {
+						"pattern": "{{p}}/{{q}}",
+						"message": "C'est égal, mais on peut encore simplifier cette fraction."
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{q}} }{ {{p}} }",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : le numérateur reste au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun petit diviseur commun : on essaie $7$, $11$ et $13$. Les deux nombres sont des multiples de ${{r}}$ et de ${{s}}$.",
+					"${{eval:p*(r*s)}}={{p}}\\times{{eval:r*s}}$ et ${{eval:q*(r*s)}}={{q}}\\times{{eval:r*s}}$.",
+					"$\\dfrac{ {{eval:p*(r*s)}} }{ {{eval:q*(r*s)}} }=\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{p}} }{ {{q}} } }$",
+					"${{p}}$ et ${{q}}$ n'ont pas de diviseur commun autre que $1$ : la fraction est irréductible."
+				]
+			},
+			"hint": "Divise le plus petit des deux nombres par $2$, $3$ ou $5$, puis cherche des diviseurs plus grands : $7$, $11$, $13$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "7",
+				"s": "13"
+			},
+			"answers": ["\\frac{ 2 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "7",
+				"s": "13"
+			},
+			"answers": ["\\frac{ 5 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"r": "7",
+				"s": "11"
+			},
+			"answers": ["\\frac{ 5 }{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"r": "7",
+				"s": "11"
+			},
+			"answers": ["\\frac{ 2 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "simplifiée par 7 seulement",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "7",
+				"s": "11"
+			},
+			"answers": ["\\frac{22}{33}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}
