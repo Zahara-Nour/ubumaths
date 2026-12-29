@@ -10,7 +10,7 @@ status: en cours
 
 - **État** : étape 2 ; liste de 21 objectifs validée. Rien d'écrit en prod.
 - **Prochaine action** : les paquets de « Modéliser une évolution linéaire », puis écrire les modèles.
-- **En attente de David** : valider les paquets du groupe « Fonctions affines ».
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
@@ -102,7 +102,7 @@ sans `1_GEN` sont pris tels quels.
 Niveaux : `61e2ac1f`, `f63408c5`, `d2943133`, `86db3cc4`, `2e6b5733` (déjà dans les séries du chapitre), `55bb8507`,
 `0ed78a9f`, `3a0720ae`, `ad77ee99`, `c5b892da`, `eab3089a`, `5844f452`, `1da60cc6`, `306b2644`, `e953e528` n'ont pas `1_GEN`.
 
-**Fonctions affines : proposé le 2026-12-29, à valider.** 9 modèles à créer.
+**Fonctions affines : validé par David le 2026-12-29.** 9 modèles à créer.
 
 8. Coefficient directeur par deux points
    - M'entraîner : `912d267f`, `7d6cf480`, `ddb2bf4e`.
