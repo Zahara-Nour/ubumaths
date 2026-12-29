@@ -673,8 +673,9 @@ _Vérifié le 2026-12-08._
   patch (`pnpm patch mathlive@<version>`, même formule dans les trois fichiers, puis la commande qu'elle affiche).
   Dans les deux cas, `src/lib/utils/__tests__/mathlive-chapeau.test.ts` : ses tests de rendu doivent
   rester verts ; ceux qui lisent la formule dans les fichiers partent avec le patch.
-  Depuis le 2026-12-29, le patch ferme aussi des blocages de lecture corrigés en 0.112.0 et 0.112.1, pas le
-  reste de ces versions (limites de taille abaissées, longues chaînes, exposants imbriqués)
+  Depuis le 2026-12-29, le patch ferme aussi des blocages de lecture corrigés en 0.112.0 et 0.112.1, et le
+  temps de rendu qui doublait à chaque groupe imbriqué portant un exposant ou un indice (arnog/mathlive#3147,
+  écart V438), pas le reste de ces versions (limites de taille abaissées, longues chaînes)
   (`src/lib/utils/__tests__/mathlive-blocages.test.ts`, même règle). ⚠️ La 0.112 contient tout
   cela mais retire `mathlive/ssr`, l'entrée Node, `convertLatexToMarkup`,
   `convertLatexToSpeakableText` et `validateLatex` : y monter est un chantier, pas un changement de version.

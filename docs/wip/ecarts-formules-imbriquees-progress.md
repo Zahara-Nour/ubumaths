@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts formules-imbriquees (V438) — journal
 date: 2026-12-29
-status: en cours — phase 0 posée, réponse de David attendue
+status: en cours — corrigé, PR à merger
 ---
 
 # Lot `formules-imbriquees` : V438
@@ -10,9 +10,9 @@ status: en cours — phase 0 posée, réponse de David attendue
 
 _Mis à jour le 2026-12-29, avant toute PR._
 
-- **État** : défaut reproduit et mesuré, aucun code écrit.
-- **Prochaine action** : au go de David, tests rouges puis correctif amont repris dans le patch.
-- **En attente de David** : la phase 0 ci-dessous.
+- **État** : phase 0 acceptée par David le 2026-12-29 ; correctif amont repris dans le patch, tests verts.
+- **Prochaine action** : merger la PR, puis clore le lot (V438 barré au registre, `fait` dans `ecarts-lots.md`, journal archivé).
+- **En attente de David** : rien.
 - **Pièges en cours** : le patch corrige trois fichiers, dont deux minifiés ; mesurer la bonne forme (`{…{x}^2…}^2`), pas `x^{x^{…}}`, qui est rapide ; ne pas monter en 0.112.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-formules-imbriquees`, `fix/ecarts-formules-imbriquees`.
 
@@ -36,3 +36,11 @@ Contenu du dépôt (`data/`, `src/lib/server`, `supabase/migrations`, `tests/fix
 - **Erreur** : rien de nouveau, aucune formule refusée, aucune borne ajoutée.
 - **Technique** : reprendre le correctif de MathLive 0.112 (arnog/mathlive, commit `4b44a30f`) dans `patches/mathlive-0.111.4.patch`, dans les trois fichiers.
 - **Preuves** : nombre de rendus ou temps borné par niveau (rouge avant) ; rendu comparé avant et après sur les formules de `data/` et du Shtam, plus des formules tirées au hasard ; essai dans le navigateur.
+
+## Résultat (2026-12-29)
+
+- Tests rouges avec l'ancien patch (7 échecs), verts avec le nouveau.
+- Rendu avant et après, `mathlive-ssr.min.mjs` : aucune différence sur 87 138 formules du dépôt et 112 991 formules tirées au hasard, 16 ms au pire.
+- Chromium, `mathlive.mjs` et `mathlive.min.mjs` : 17 formules, rendu statique et champ de saisie (balisage et positions à l'écran), aucune différence, saisie après un premier rendu comprise.
+- 18 niveaux : de 3,6 s à moins de 10 ms en rendu statique, de 4,7 s à moins de 20 ms dans le champ.
+- Les bornes de `src/lib/questions/student-answer-safety.ts` restent : elles limitent la taille du rendu, pas ce temps.
