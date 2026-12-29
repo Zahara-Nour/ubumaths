@@ -10,13 +10,14 @@ status: étape 3, liste et paquets validés, 42 modèles à écrire
 
 - **État** : 18 objectifs et trois groupes de paquets validés (2026-12-29) ; 42 modèles neufs écrits (15 + 18 + 9),
   specs, formules, figures et simulation vertes, tous vus au format iPhone (une image par variation).
-- **Prochaine action** : PR des fichiers seuls, puis David crée les brouillons (`create-questions --dir … --publier`,
-  chemin absolu d'un worktree ouvert), ids commités, migration de rangement, relecture dans `/dev/modeles`.
+- **Prochaine action** : fichiers mergés (#4815, 2026-12-29). Une fois les brouillons créés : commiter les ids, migration de
+  rangement (`migration-rangement.ts`), relecture dans `/dev/modeles`, publication, puis étape 4.
   Générateurs : `docs/wip/questions/objectifs-1spe-trigonometrie/g1.py`, `g2.py`, `g3.py` (puis prettier).
-- **En attente de David** : rien.
+- **En attente de David** : lancer `create-questions --dir <worktree>/scripts/questions/1spe-objectifs-trigonometrie-…
+--publier` pour `cercle`, `cosinus`, `problemes`.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie`, branche `feat/objectifs-1spe-trigonometrie`.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie`, branche `feat/objectifs-1spe-trigonometrie-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
