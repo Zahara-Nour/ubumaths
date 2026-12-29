@@ -93,49 +93,6 @@
 			]
 		},
 		{
-			"id": "f44cdadf-d14a-4e55-a73e-7ba08eb3361e",
-			"title": "1ère G · Probabilité conditionnelle · Applications",
-			"series_type": "applications",
-			"notion": "Probabilités conditionnelles",
-			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
-			"group_name": "Probabilité conditionnelle",
-			"part_name": "Probabilités conditionnelles et indépendance",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Tableau croisé : probabilité de A sachant B",
-					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Tableau croisé : probabilités conditionnelles sachant A",
-					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Tableau croisé : intersection et probabilité d'un événement",
-					"templateId": "cf548ea1-2333-42f8-8d6c-e5af54f2b492",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage",
-					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
-					"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1, 2, 3]
-				}
-			]
-		},
-		{
 			"id": "d9ad753d-b1a8-4df1-b1cc-825593c79e2d",
 			"title": "1ère G · Arbres pondérés · Cours",
 			"series_type": "course",
@@ -220,95 +177,6 @@
 			]
 		},
 		{
-			"id": "082d3e0c-c690-45ad-8e25-bdaa7543484b",
-			"title": "1ère G · Arbres pondérés · Applications",
-			"series_type": "applications",
-			"notion": "arbres pondérés",
-			"notion_node_id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
-			"group_name": "Arbres pondérés",
-			"part_name": "Probabilités conditionnelles et indépendance",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Construire un arbre pondéré",
-					"templateId": "b28f4a68-de95-4437-9e5a-c423fce38ead",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Compléter une branche d'un arbre pondéré",
-					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Probabilité d'un chemin dans un arbre pondéré",
-					"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				},
-				{
-					"modele": "Probabilité conditionnelle sur un arbre",
-					"templateId": "d7507e78-4041-441a-82fc-40de926f92cc",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Formule des probabilités totales",
-					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Probabilité « inverse » à partir d'un arbre",
-					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 3]
-				}
-			]
-		},
-		{
-			"id": "1b7e30dd-7eac-4142-9a59-e5d2962a29cc",
-			"title": "1ère G · Arbres pondérés · Problèmes",
-			"series_type": "problems",
-			"notion": "arbres pondérés",
-			"notion_node_id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
-			"group_name": "Arbres pondérés",
-			"part_name": "Probabilités conditionnelles et indépendance",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Test de dépistage",
-					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Faux positifs : P_M(T) ou P_T(M)",
-					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?",
-					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Construire un arbre pondéré à partir d'un énoncé",
-					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1]
-				}
-			]
-		},
-		{
 			"id": "acbe2153-dde6-4731-b94b-f1156f917bfa",
 			"title": "1ère G · Indépendance · Cours",
 			"series_type": "course",
@@ -387,50 +255,6 @@
 					"templateId": "f213edb3-7b35-4a9e-b1e9-ee6bbf3f26e9",
 					"quantity": 3,
 					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "41a2c900-ec59-49f6-93d7-ec94d1d90408",
-			"title": "1ère G · Indépendance · Applications",
-			"series_type": "applications",
-			"notion": "indépendance",
-			"notion_node_id": "96c1d264-f14d-4d20-b385-bfc5b4fc131b",
-			"group_name": "Indépendance",
-			"part_name": "Probabilités conditionnelles et indépendance",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Tester l'indépendance de deux événements",
-					"templateId": "ebe7e788-3fdc-4d48-8429-ecc959f35349",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Indépendance lue sur un tableau d'effectifs",
-					"templateId": "ab35bb06-4828-4574-969b-25364b1d3c04",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Probabilité d'une réunion d'événements indépendants",
-					"templateId": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Compléter le tableau de deux épreuves",
-					"templateId": "82e6baff-f309-47a6-be10-c43acb9a92e0",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1]
-				},
-				{
-					"modele": "Cours : indépendance et évènements contraires",
-					"templateId": "114abeb8-7b9c-4d46-9d1f-dbffb5e0ffed",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [2]
 				}
 			]
 		},
@@ -652,73 +476,6 @@
 				{
 					"modele": "Méthode : répétition d'une épreuve, quel calcul ?",
 					"templateId": "55f98836-2a12-47d2-be71-7d9d1e1f03f2",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "795eb65d-e672-45bc-857e-79d745a50c05",
-			"title": "1ère G · Répétition d'une épreuve de Bernoulli · Applications",
-			"series_type": "applications",
-			"notion": "épreuves indépendantes successives",
-			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
-			"group_name": "Répétition d'une épreuve de Bernoulli",
-			"part_name": "Répéter une épreuve",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Arbre de trois épreuves de Bernoulli",
-					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Répéter une épreuve de Bernoulli",
-					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Probabilités d'une répétition (n ⩽ 4)",
-					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Succession de plusieurs épreuves indépendantes",
-					"templateId": "b535b8fd-1ae5-414d-b20d-964936a307f2",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1]
-				},
-				{
-					"modele": "Deux épreuves indépendantes : « au moins une fois »",
-					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "45160200-284f-4b2a-9532-ea88f068595a",
-			"title": "1ère G · Répétition d'une épreuve de Bernoulli · Problèmes",
-			"series_type": "problems",
-			"notion": "épreuves indépendantes successives",
-			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
-			"group_name": "Répétition d'une épreuve de Bernoulli",
-			"part_name": "Répéter une épreuve",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Marche aléatoire sur une droite graduée",
-					"templateId": "4bd92a32-9a02-4420-a5e0-3975562135dc",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : jeux de hasard et répétitions",
-					"templateId": "a8ada6c5-093c-4fd3-bc4d-3df4e63e6bcb",
 					"quantity": 3,
 					"delay": 0
 				}

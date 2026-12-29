@@ -1,0 +1,594 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-007"
+	},
+	"title": "Trouver l'équation d'une droite d'ajustement tracée au jugé : cas 2",
+	"description": "L'axe des abscisses commence à 10 : b se calcule avec deux points de la droite.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé la température extérieure et le nombre de clients d'un glacier. On a tracé au jugé une droite d'ajustement, qui passe par des nœuds du quadrillage.\n\n```courbe\nx: 10 ; 19\ny: 0 ; 30\ngrille: 1 ; 2\naxes: x = Température (°C) ; y = Clients\npoints: A(11 ; {{eval:h*11+c-12*h+(1);d}}), B(12 ; {{eval:h*12+c-12*h+(-2);d}}), C(13 ; {{eval:h*13+c-12*h+(1);d}}), D(15 ; {{eval:h*15+c-12*h+(2);d}}), E(16 ; {{eval:h*16+c-12*h+(-1);d}}), F(18 ; {{eval:h*18+c-12*h+(-1);d}})\nf(x) = ({{eval:h;d}})*x+({{eval:c-12*h;d}})   rouge\ntaille: grande\ndescription: Nuage de points et droite d'ajustement tracée en rouge.\n```\n\nL'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "6|8|10"
+				}
+			],
+			"conditions": [
+				"c-12*h != 0",
+				"(h) - (4*(h)) != 0",
+				"(h) - (-(h)) != 0",
+				"(4*(h)) - (-(h)) != 0",
+				"(c-12*h) - (10*(h)+c-12*h) != 0",
+				"(c-12*h) - (24*(h)+c-12*h) != 0",
+				"(10*(h)+c-12*h) - (24*(h)+c-12*h) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*(h);d}}",
+							"label": "Écart non divisé",
+							"message": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+						},
+						{
+							"answer": "{{eval:-(h);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:c-12*h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*(h)+c-12*h;d}}",
+							"label": "Lu au bord du graphique",
+							"message": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:24*(h)+c-12*h;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit deux points de la droite : $(12\\,;{{eval:(h)*12+c-12*h}})$ et $(16\\,;{{eval:(h)*16+c-12*h}})$.",
+					"$a=\\dfrac{ {{eval:(h)*16+c-12*h}}-{{eval:(h)*12+c-12*h}} }{ 16-12 }=\\textcolor{{{color:primary.0}}}{ {{eval:h;d}} }$.",
+					"Le premier point est sur la droite : ${{eval:(h)*12+c-12*h}}={{eval:h;d}}\\times12+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:c-12*h;d}} }$."
+				]
+			},
+			"hint": "Choisis deux points de la droite placés sur des nœuds du quadrillage. Le coefficient $a$ est l'écart vertical divisé par l'écart horizontal."
+		},
+		{
+			"statement": "On a relevé le prix d'un article et le nombre d'articles vendus. On a tracé au jugé une droite d'ajustement, qui passe par des nœuds du quadrillage.\n\n```courbe\nx: 10 ; 19\ny: 0 ; 30\ngrille: 1 ; 2\naxes: x = Prix (€) ; y = Ventes\npoints: A(11 ; {{eval:-h*11+c+12*h+(1);d}}), B(12 ; {{eval:-h*12+c+12*h+(-2);d}}), C(13 ; {{eval:-h*13+c+12*h+(1);d}}), D(15 ; {{eval:-h*15+c+12*h+(2);d}}), E(16 ; {{eval:-h*16+c+12*h+(-1);d}}), F(18 ; {{eval:-h*18+c+12*h+(-1);d}})\nf(x) = ({{eval:-h;d}})*x+({{eval:c+12*h;d}})   rouge\ntaille: grande\ndescription: Nuage de points et droite d'ajustement tracée en rouge.\n```\n\nL'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "20|22|24"
+				}
+			],
+			"conditions": [
+				"(-h) - (4*(-h)) != 0",
+				"(-h) - (-(-h)) != 0",
+				"(4*(-h)) - (-(-h)) != 0",
+				"(c+12*h) - (10*(-h)+(c+12*h)) != 0",
+				"(c+12*h) - (24*(-h)+(c+12*h)) != 0",
+				"(10*(-h)+(c+12*h)) - (24*(-h)+(c+12*h)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*(-h);d}}",
+							"label": "Écart non divisé",
+							"message": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+						},
+						{
+							"answer": "{{eval:-(-h);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:c+12*h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*(-h)+(c+12*h);d}}",
+							"label": "Lu au bord du graphique",
+							"message": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:24*(-h)+(c+12*h);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit deux points de la droite : $(12\\,;{{eval:(-h)*12+c+12*h}})$ et $(16\\,;{{eval:(-h)*16+c+12*h}})$.",
+					"$a=\\dfrac{ {{eval:(-h)*16+c+12*h}}-{{eval:(-h)*12+c+12*h}} }{ 16-12 }=\\textcolor{{{color:primary.0}}}{ {{eval:-h;d}} }$.",
+					"Le premier point est sur la droite : ${{eval:(-h)*12+c+12*h}}={{eval:-h;d}}\\times12+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:c+12*h;d}} }$."
+				]
+			},
+			"hint": "Choisis deux points de la droite placés sur des nœuds du quadrillage. Le coefficient $a$ est l'écart vertical divisé par l'écart horizontal."
+		},
+		{
+			"statement": "On a relevé l'âge d'enfants et la distance de leur saut en longueur. On a tracé au jugé une droite d'ajustement, qui passe par des nœuds du quadrillage.\n\n```courbe\nx: 10 ; 19\ny: 10 ; 40\ngrille: 1 ; 2\naxes: x = Âge (ans) ; y = Distance (dm)\npoints: A(11 ; {{eval:h/2*11+c-6*h+(1);d}}), B(12 ; {{eval:h/2*12+c-6*h+(-2);d}}), C(13 ; {{eval:h/2*13+c-6*h+(1);d}}), D(15 ; {{eval:h/2*15+c-6*h+(2);d}}), E(16 ; {{eval:h/2*16+c-6*h+(-1);d}}), F(18 ; {{eval:h/2*18+c-6*h+(-1);d}})\nf(x) = ({{eval:h/2;d}})*x+({{eval:c-6*h;d}})   rouge\ntaille: grande\ndescription: Nuage de points et droite d'ajustement tracée en rouge.\n```\n\nL'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1|3"
+				},
+				{
+					"name": "c",
+					"expression": "16|18|20"
+				}
+			],
+			"conditions": [
+				"c-6*h != 0",
+				"(h/2) - (4*(h/2)) != 0",
+				"(h/2) - (-(h/2)) != 0",
+				"(4*(h/2)) - (-(h/2)) != 0",
+				"(c-6*h) - (10*(h/2)+c-6*h) != 0",
+				"(c-6*h) - (24*(h/2)+c-6*h) != 0",
+				"(10*(h/2)+c-6*h) - (24*(h/2)+c-6*h) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*(h/2);d}}",
+							"label": "Écart non divisé",
+							"message": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+						},
+						{
+							"answer": "{{eval:-(h/2);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:c-6*h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*(h/2)+c-6*h;d}}",
+							"label": "Lu au bord du graphique",
+							"message": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:24*(h/2)+c-6*h;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit deux points de la droite : $(12\\,;{{eval:(h/2)*12+c-6*h}})$ et $(16\\,;{{eval:(h/2)*16+c-6*h}})$.",
+					"$a=\\dfrac{ {{eval:(h/2)*16+c-6*h}}-{{eval:(h/2)*12+c-6*h}} }{ 16-12 }=\\textcolor{{{color:primary.0}}}{ {{eval:h/2;d}} }$.",
+					"Le premier point est sur la droite : ${{eval:(h/2)*12+c-6*h}}={{eval:h/2;d}}\\times12+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:c-6*h;d}} }$."
+				]
+			},
+			"hint": "Choisis deux points de la droite placés sur des nœuds du quadrillage. Le coefficient $a$ est l'écart vertical divisé par l'écart horizontal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "6"
+			},
+			"answers": ["2", "-18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "6"
+			},
+			"answers": ["8", "-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "6"
+			},
+			"answers": ["-2", "-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Lu au bord du graphique",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "6"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "6"
+			},
+			"answers": ["2", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "10"
+			},
+			"answers": ["2", "-14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "10"
+			},
+			"answers": ["8", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "10"
+			},
+			"answers": ["-2", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Lu au bord du graphique",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "10"
+			},
+			"answers": ["2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"c": "10"
+			},
+			"answers": ["2", "34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["-1", "32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["-4", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["1", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Lu au bord du graphique",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["-1", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["-1", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "22"
+			},
+			"answers": ["-1", "34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "22"
+			},
+			"answers": ["-4", "34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "22"
+			},
+			"answers": ["1", "34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Lu au bord du graphique",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "22"
+			},
+			"answers": ["-1", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"c": "22"
+			},
+			"answers": ["-1", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["0.5", "14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["2", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["-0.5", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Lu au bord du graphique",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["0.5", "19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "20"
+			},
+			"answers": ["0.5", "26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "16"
+			},
+			"answers": ["0.5", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "16"
+			},
+			"answers": ["2", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart vertical : divise-le par l'écart horizontal."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "16"
+			},
+			"answers": ["-0.5", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la droite monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "Lu au bord du graphique",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "16"
+			},
+			"answers": ["0.5", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'axe des abscisses commence à 10 : ce que tu lis au bord n'est pas l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"c": "16"
+			},
+			"answers": ["0.5", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse à l'ordonnée du point."
+			}
+		}
+	]
+}

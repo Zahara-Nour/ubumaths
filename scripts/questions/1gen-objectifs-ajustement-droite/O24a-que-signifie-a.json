@@ -1,0 +1,454 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-003"
+	},
+	"title": "Interpréter un coefficient d'une droite d'ajustement : cas 1",
+	"description": "Interpréter le coefficient directeur, positif ou négatif.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On étudie le nombre $y$ d'abonnés à une chaîne (en milliers) en fonction du nombre $x$ de mois écoulés. Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$.\n\nDans cette équation, le nombre ${{eval:u/10;d}}$ signifie que :\n\n```choix\n- la chaîne gagne environ ${{eval:u/10;d}}$ milliers d'abonnés par mois\n- la chaîne avait ${{eval:u/10;d}}$ milliers d'abonnés au départ\n- le nombre d'abonnés est multiplié par ${{eval:u/10;d}}$ chaque mois\n- la chaîne gagne environ ${{eval:u/10;d}}$ % d'abonnés par mois\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "60..95"
+				}
+			],
+			"conditions": ["mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise interprétation",
+							"message": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise interprétation",
+							"message": "Le coefficient directeur dit ce qui est ajouté à chaque fois, pas ce qui multiplie."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise interprétation",
+							"message": "Le coefficient directeur est exprimé dans l'unité de y, pas en pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur dit de combien $y$ change, environ, quand $x$ augmente de $1$.",
+					"Donc : la chaîne gagne environ ${{eval:u/10;d}}$ milliers d'abonnés par mois."
+				]
+			},
+			"hint": "Dans l'équation, quel nombre donne y quand x vaut 0 ? Et de combien change y quand x augmente de 1 ?"
+		},
+		{
+			"statement": "On étudie l'autonomie $y$ d'une batterie (en heures) en fonction de son âge $x$ (en années). Une droite d'ajustement a pour équation $y=-{{eval:u/10;d}}x+{{b}}$.\n\nDans cette équation, le nombre $-{{eval:u/10;d}}$ signifie que :\n\n```choix\n- la batterie perd environ ${{eval:u/10;d}}$ heures d'autonomie par an\n- la batterie gagne environ ${{eval:u/10;d}}$ heures d'autonomie par an\n- la batterie neuve a ${{eval:u/10;d}}$ heures d'autonomie\n- la batterie perd environ ${{eval:u/10;d}}$ % d'autonomie par an\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "60..95"
+				}
+			],
+			"conditions": ["mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise interprétation",
+							"message": "Le coefficient est négatif : quand x augmente, y diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise interprétation",
+							"message": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise interprétation",
+							"message": "Le coefficient directeur est exprimé dans l'unité de y, pas en pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur dit de combien $y$ change, environ, quand $x$ augmente de $1$.",
+					"Donc : la batterie perd environ ${{eval:u/10;d}}$ heures d'autonomie par an."
+				]
+			},
+			"hint": "Dans l'équation, quel nombre donne y quand x vaut 0 ? Et de combien change y quand x augmente de 1 ?"
+		},
+		{
+			"statement": "On étudie la consommation $y$ de chauffage d'une maison (en kWh par jour) en fonction de la température extérieure $x$ (en °C). Une droite d'ajustement a pour équation $y=-{{eval:u/10;d}}x+{{b}}$.\n\nDans cette équation, le nombre $-{{eval:u/10;d}}$ signifie que :\n\n```choix\n- pour un degré de plus dehors, la maison consomme environ ${{eval:u/10;d}}$ kWh de moins par jour\n- pour un degré de plus dehors, la maison consomme environ ${{eval:u/10;d}}$ kWh de plus par jour\n- quand il fait $0$ °C dehors, la maison consomme environ ${{eval:u/10;d}}$ kWh par jour\n- pour un degré de plus dehors, la consommation est divisée par ${{eval:u/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "60..95"
+				}
+			],
+			"conditions": ["mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise interprétation",
+							"message": "Le coefficient est négatif : quand x augmente, y diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise interprétation",
+							"message": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise interprétation",
+							"message": "Le coefficient directeur dit ce qui est retiré à chaque fois, pas ce qui divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur dit de combien $y$ change, environ, quand $x$ augmente de $1$.",
+					"Donc : pour un degré de plus dehors, la maison consomme environ ${{eval:u/10;d}}$ kWh de moins par jour."
+				]
+			},
+			"hint": "Dans l'équation, quel nombre donne y quand x vaut 0 ? Et de combien change y quand x augmente de 1 ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur dit ce qui est ajouté à chaque fois, pas ce qui multiplie."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est exprimé dans l'unité de y, pas en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur dit ce qui est ajouté à chaque fois, pas ce qui multiplie."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est exprimé dans l'unité de y, pas en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient est négatif : quand x augmente, y diminue."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est exprimé dans l'unité de y, pas en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient est négatif : quand x augmente, y diminue."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est exprimé dans l'unité de y, pas en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient est négatif : quand x augmente, y diminue."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur dit ce qui est retiré à chaque fois, pas ce qui divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient est négatif : quand x augmente, y diminue."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit l'ordonnée à l'origine, la valeur pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur dit ce qui est retiré à chaque fois, pas ce qui divise."
+			}
+		}
+	]
+}

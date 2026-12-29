@@ -8,9 +8,8 @@
  * par le widget du Palotin et par la fin de séance (Entraînement, Course,
  * révision), APRÈS l'enregistrement des réponses.
  *
- * Pourquoi un endpoint et pas le layout élève : le calcul coûte, pour un
- * parcours de Tle spé, environ 39 requêtes en 5 allers-retours (mesure du
- * 2026-10-18, détail dans docs/systeme/mathoux.md), et `dashboard/student/+layout.server.ts` tourne
+ * Pourquoi un endpoint et pas le layout élève : le calcul coûte une
+ * vingtaine de requêtes (détail dans docs/systeme/mathoux.md), et `dashboard/student/+layout.server.ts` tourne
  * à chaque page de l'espace élève. Le widget le demande donc une fois, après
  * l'affichage.
  *

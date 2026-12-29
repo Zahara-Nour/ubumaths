@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques",
+		"point": "1GEN-057"
+	},
+	"title": "Calculer un terme d'une suite géométrique à termes positifs : cas 2",
+	"description": "Rang plus petit que celui du terme donné.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est géométrique de raison ${{q}}$, et $u({{eval:p+d}})={{f}}$.\n\n$u({{p}})=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q^d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*q}}",
+							"label": "Une étape oubliée",
+							"message": "Compte les étapes : c'est la différence des deux rangs."
+						},
+						{
+							"answer": "{{eval:c*q^(d-1)}}",
+							"label": "Une seule étape",
+							"message": "Il y a plusieurs étapes entre les deux rangs."
+						},
+						{
+							"answer": "{{eval:f*q^d}}",
+							"label": "Mauvais sens",
+							"message": "Le rang diminue : on ne multiplie pas par la raison, on divise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u({{p}})$ à $u({{eval:p+d}})$, on multiplie ${{d}}$ fois par ${{q}}$. Dans l'autre sens, on divise.",
+					"$u({{p}})=\\dfrac{ {{f}} }{ {{q}}^{ {{d}} }}={{c}}$."
+				]
+			},
+			"hint": "Le rang diminue : que fait-on à chaque étape ?"
+		},
+		{
+			"statement": "La suite $u$ est géométrique de raison $0{,}5$, et $u({{eval:p+d}})={{f}}$.\n\n$u({{p}})=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..4"
+				},
+				{
+					"name": "f",
+					"expression": "3..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f*2^d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:f/2^d}}",
+							"label": "Mauvais sens",
+							"message": "Le rang diminue : on ne multiplie pas par la raison, on divise."
+						},
+						{
+							"answer": "{{eval:f*2^(d-1)}}",
+							"label": "Une étape oubliée",
+							"message": "Compte les étapes : c'est la différence des deux rangs."
+						},
+						{
+							"answer": "{{eval:2*f}}",
+							"label": "Une seule étape",
+							"message": "Il y a plusieurs étapes entre les deux rangs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u({{p}})$ à $u({{eval:p+d}})$, on multiplie ${{d}}$ fois par $0{,}5$. Dans l'autre sens, on divise par $0{,}5$, c'est-à-dire qu'on multiplie par $2$.",
+					"$u({{p}})={{f}}\\times2^{ {{d}} }={{eval:f*2^d}}$."
+				]
+			},
+			"hint": "Le rang diminue : que fait-on à chaque étape ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"f": "135"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une étape oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"f": "135"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les étapes : c'est la différence des deux rangs."
+			}
+		},
+		{
+			"description": "Une seule étape",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"f": "135"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a plusieurs étapes entre les deux rangs."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"f": "135"
+			},
+			"answers": ["3645"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang diminue : on ne multiplie pas par la raison, on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"d": "3",
+				"f": "7"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"d": "3",
+				"f": "7"
+			},
+			"answers": ["\\frac{7}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rang diminue : on ne multiplie pas par la raison, on divise."
+			}
+		},
+		{
+			"description": "Une étape oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"d": "3",
+				"f": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les étapes : c'est la différence des deux rangs."
+			}
+		},
+		{
+			"description": "Une seule étape",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"d": "3",
+				"f": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a plusieurs étapes entre les deux rangs."
+			}
+		}
+	]
+}

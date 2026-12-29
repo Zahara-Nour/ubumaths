@@ -1,0 +1,1123 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > nuage de points",
+		"point": "1GEN-002"
+	},
+	"title": "Dire si une quantité a tendance à augmenter ou à diminuer",
+	"description": "Trois cas : augmente, diminue, aucune tendance.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé, pendant huit semaines, le prix du billet d'un parc et son nombre de visiteurs.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-14+n1}} ; {{eval:b-10+n2}} ; {{eval:b-6+n3}} ; {{eval:b-2+n4}} ; {{eval:b+2+n5}} ; {{eval:b+6+n6}} ; {{eval:b+10+n7}} ; {{eval:b+14+n8}}\nnom x: Prix du billet (€)\nnom y: Visiteurs (centaines)\n```\n\nCe nuage montre :\n\n```choix\nmelanger: non\n- le nombre de visiteurs a tendance à augmenter quand le prix augmente\n- le nombre de visiteurs a tendance à diminuer quand le prix augmente\n- aucune tendance nette\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..40"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise tendance",
+							"message": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on va de gauche à droite, les points montent dans l'ensemble.",
+					"Réponse : **le nombre de visiteurs a tendance à augmenter quand le prix augmente**."
+				]
+			},
+			"hint": "Parcours le nuage de gauche à droite, sans t'arrêter à deux points voisins : va-t-il dans une direction ?"
+		},
+		{
+			"statement": "On a relevé, pour huit salariés, l'ancienneté et la durée du trajet jusqu'au travail.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b-14+n1}} ; {{eval:b-10+n2}} ; {{eval:b-6+n3}} ; {{eval:b-2+n4}} ; {{eval:b+2+n5}} ; {{eval:b+6+n6}} ; {{eval:b+10+n7}} ; {{eval:b+14+n8}}\nnom x: Ancienneté (années)\nnom y: Trajet (min)\n```\n\nCe nuage montre :\n\n```choix\nmelanger: non\n- la durée du trajet a tendance à augmenter quand l'ancienneté augmente\n- la durée du trajet a tendance à diminuer quand l'ancienneté augmente\n- aucune tendance nette\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..40"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise tendance",
+							"message": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on va de gauche à droite, les points montent dans l'ensemble.",
+					"Réponse : **la durée du trajet a tendance à augmenter quand l'ancienneté augmente**."
+				]
+			},
+			"hint": "Parcours le nuage de gauche à droite, sans t'arrêter à deux points voisins : va-t-il dans une direction ?"
+		},
+		{
+			"statement": "On a relevé, pendant huit semaines, le prix du billet d'un parc et son nombre de visiteurs.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+14+n1}} ; {{eval:b+10+n2}} ; {{eval:b+6+n3}} ; {{eval:b+2+n4}} ; {{eval:b-2+n5}} ; {{eval:b-6+n6}} ; {{eval:b-10+n7}} ; {{eval:b-14+n8}}\nnom x: Prix du billet (€)\nnom y: Visiteurs (centaines)\n```\n\nCe nuage montre :\n\n```choix\nmelanger: non\n- le nombre de visiteurs a tendance à augmenter quand le prix augmente\n- le nombre de visiteurs a tendance à diminuer quand le prix augmente\n- aucune tendance nette\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..40"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise tendance",
+							"message": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on va de gauche à droite, les points descendent dans l'ensemble.",
+					"Réponse : **le nombre de visiteurs a tendance à diminuer quand le prix augmente**."
+				]
+			},
+			"hint": "Parcours le nuage de gauche à droite, sans t'arrêter à deux points voisins : va-t-il dans une direction ?"
+		},
+		{
+			"statement": "On a relevé, pour huit salariés, l'ancienneté et la durée du trajet jusqu'au travail.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+14+n1}} ; {{eval:b+10+n2}} ; {{eval:b+6+n3}} ; {{eval:b+2+n4}} ; {{eval:b-2+n5}} ; {{eval:b-6+n6}} ; {{eval:b-10+n7}} ; {{eval:b-14+n8}}\nnom x: Ancienneté (années)\nnom y: Trajet (min)\n```\n\nCe nuage montre :\n\n```choix\nmelanger: non\n- la durée du trajet a tendance à augmenter quand l'ancienneté augmente\n- la durée du trajet a tendance à diminuer quand l'ancienneté augmente\n- aucune tendance nette\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..40"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise tendance",
+							"message": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on va de gauche à droite, les points descendent dans l'ensemble.",
+					"Réponse : **la durée du trajet a tendance à diminuer quand l'ancienneté augmente**."
+				]
+			},
+			"hint": "Parcours le nuage de gauche à droite, sans t'arrêter à deux points voisins : va-t-il dans une direction ?"
+		},
+		{
+			"statement": "On a relevé, pendant huit semaines, le prix du billet d'un parc et son nombre de visiteurs.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+9+n1}} ; {{eval:b-9+n2}} ; {{eval:b+6+n3}} ; {{eval:b-4+n4}} ; {{eval:b-7+n5}} ; {{eval:b+8+n6}} ; {{eval:b-8+n7}} ; {{eval:b+6+n8}}\nnom x: Prix du billet (€)\nnom y: Visiteurs (centaines)\n```\n\nCe nuage montre :\n\n```choix\nmelanger: non\n- le nombre de visiteurs a tendance à augmenter quand le prix augmente\n- le nombre de visiteurs a tendance à diminuer quand le prix augmente\n- aucune tendance nette\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..40"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on va de gauche à droite, les points montent et descendent sans direction d'ensemble.",
+					"Réponse : **aucune tendance nette**."
+				]
+			},
+			"hint": "Parcours le nuage de gauche à droite, sans t'arrêter à deux points voisins : va-t-il dans une direction ?"
+		},
+		{
+			"statement": "On a relevé, pour huit salariés, l'ancienneté et la durée du trajet jusqu'au travail.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8\ny: {{eval:b+9+n1}} ; {{eval:b-9+n2}} ; {{eval:b+6+n3}} ; {{eval:b-4+n4}} ; {{eval:b-7+n5}} ; {{eval:b+8+n6}} ; {{eval:b-8+n7}} ; {{eval:b+6+n8}}\nnom x: Ancienneté (années)\nnom y: Trajet (min)\n```\n\nCe nuage montre :\n\n```choix\nmelanger: non\n- la durée du trajet a tendance à augmenter quand l'ancienneté augmente\n- la durée du trajet a tendance à diminuer quand l'ancienneté augmente\n- aucune tendance nette\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..40"
+				},
+				{
+					"name": "n1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n4",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n5",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n6",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n7",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n8",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise tendance",
+							"message": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on va de gauche à droite, les points montent et descendent sans direction d'ensemble.",
+					"Réponse : **aucune tendance nette**."
+				]
+			},
+			"hint": "Parcours le nuage de gauche à droite, sans t'arrêter à deux points voisins : va-t-il dans une direction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2",
+				"n6": "-2",
+				"n7": "0",
+				"n8": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2",
+				"n6": "-2",
+				"n7": "0",
+				"n8": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "2",
+				"n6": "-2",
+				"n7": "0",
+				"n8": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "30",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "1",
+				"n6": "1",
+				"n7": "-2",
+				"n8": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 0,
+			"variables": {
+				"b": "30",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "1",
+				"n6": "1",
+				"n7": "-2",
+				"n8": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 0,
+			"variables": {
+				"b": "30",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "-2",
+				"n4": "-2",
+				"n5": "1",
+				"n6": "1",
+				"n7": "-2",
+				"n8": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "31",
+				"n1": "2",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "-2",
+				"n6": "-1",
+				"n7": "2",
+				"n8": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 1,
+			"variables": {
+				"b": "31",
+				"n1": "2",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "-2",
+				"n6": "-1",
+				"n7": "2",
+				"n8": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 1,
+			"variables": {
+				"b": "31",
+				"n1": "2",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "-2",
+				"n6": "-1",
+				"n7": "2",
+				"n8": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "39",
+				"n1": "2",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "-1",
+				"n5": "-2",
+				"n6": "2",
+				"n7": "-1",
+				"n8": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 1,
+			"variables": {
+				"b": "39",
+				"n1": "2",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "-1",
+				"n5": "-2",
+				"n6": "2",
+				"n7": "-1",
+				"n8": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 1,
+			"variables": {
+				"b": "39",
+				"n1": "2",
+				"n2": "1",
+				"n3": "-2",
+				"n4": "-1",
+				"n5": "-2",
+				"n6": "2",
+				"n7": "-1",
+				"n8": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "36",
+				"n1": "-1",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "0",
+				"n6": "2",
+				"n7": "-1",
+				"n8": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 2,
+			"variables": {
+				"b": "36",
+				"n1": "-1",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "0",
+				"n6": "2",
+				"n7": "-1",
+				"n8": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 2,
+			"variables": {
+				"b": "36",
+				"n1": "-1",
+				"n2": "2",
+				"n3": "-2",
+				"n4": "2",
+				"n5": "0",
+				"n6": "2",
+				"n7": "-1",
+				"n8": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "39",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "0",
+				"n4": "-2",
+				"n5": "2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 2,
+			"variables": {
+				"b": "39",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "0",
+				"n4": "-2",
+				"n5": "2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 2,
+			"variables": {
+				"b": "39",
+				"n1": "2",
+				"n2": "-1",
+				"n3": "0",
+				"n4": "-2",
+				"n5": "2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "39",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0",
+				"n6": "1",
+				"n7": "2",
+				"n8": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 3,
+			"variables": {
+				"b": "39",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0",
+				"n6": "1",
+				"n7": "2",
+				"n8": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 3,
+			"variables": {
+				"b": "39",
+				"n1": "-1",
+				"n2": "1",
+				"n3": "2",
+				"n4": "1",
+				"n5": "0",
+				"n6": "1",
+				"n7": "2",
+				"n8": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "35",
+				"n1": "0",
+				"n2": "-1",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "-2",
+				"n6": "2",
+				"n7": "0",
+				"n8": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 3,
+			"variables": {
+				"b": "35",
+				"n1": "0",
+				"n2": "-1",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "-2",
+				"n6": "2",
+				"n7": "0",
+				"n8": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 3,
+			"variables": {
+				"b": "35",
+				"n1": "0",
+				"n2": "-1",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "-2",
+				"n6": "2",
+				"n7": "0",
+				"n8": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux points voisins peuvent varier dans un sens ou dans l'autre : regarde le nuage dans son ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"b": "37",
+				"n1": "0",
+				"n2": "1",
+				"n3": "0",
+				"n4": "2",
+				"n5": "-2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 4,
+			"variables": {
+				"b": "37",
+				"n1": "0",
+				"n2": "1",
+				"n3": "0",
+				"n4": "2",
+				"n5": "-2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 4,
+			"variables": {
+				"b": "37",
+				"n1": "0",
+				"n2": "1",
+				"n3": "0",
+				"n4": "2",
+				"n5": "-2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"b": "32",
+				"n1": "0",
+				"n2": "-1",
+				"n3": "1",
+				"n4": "1",
+				"n5": "-2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 4,
+			"variables": {
+				"b": "32",
+				"n1": "0",
+				"n2": "-1",
+				"n3": "1",
+				"n4": "1",
+				"n5": "-2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 4,
+			"variables": {
+				"b": "32",
+				"n1": "0",
+				"n2": "-1",
+				"n3": "1",
+				"n4": "1",
+				"n5": "-2",
+				"n6": "-2",
+				"n7": "2",
+				"n8": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"b": "35",
+				"n1": "0",
+				"n2": "0",
+				"n3": "2",
+				"n4": "1",
+				"n5": "2",
+				"n6": "1",
+				"n7": "-2",
+				"n8": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 5,
+			"variables": {
+				"b": "35",
+				"n1": "0",
+				"n2": "0",
+				"n3": "2",
+				"n4": "1",
+				"n5": "2",
+				"n6": "1",
+				"n7": "-2",
+				"n8": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 5,
+			"variables": {
+				"b": "35",
+				"n1": "0",
+				"n2": "0",
+				"n3": "2",
+				"n4": "1",
+				"n5": "2",
+				"n6": "1",
+				"n7": "-2",
+				"n8": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"b": "34",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "-2",
+				"n4": "0",
+				"n5": "2",
+				"n6": "1",
+				"n7": "0",
+				"n8": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 5,
+			"variables": {
+				"b": "34",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "-2",
+				"n4": "0",
+				"n5": "2",
+				"n6": "1",
+				"n7": "0",
+				"n8": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne montent pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Mauvaise tendance",
+			"variationIndex": 5,
+			"variables": {
+				"b": "34",
+				"n1": "1",
+				"n2": "-2",
+				"n3": "-2",
+				"n4": "0",
+				"n5": "2",
+				"n6": "1",
+				"n7": "0",
+				"n8": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Parcours le nuage de gauche à droite : les points ne descendent pas dans l'ensemble."
+			}
+		}
+	]
+}

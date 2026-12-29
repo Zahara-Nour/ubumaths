@@ -1,0 +1,1126 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-045"
+	},
+	"title": "Ajuster par une droite qui passe par le point moyen, puis prévoir",
+	"description": "Coefficient directeur donné, point moyen à calculer, puis estimation pour une année future.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une médiathèque a relevé chaque année son nombre $y$ d'inscrits (en centaines).\n\n| Année | Rang $x$ | Inscrits $y$ |\n|---|---|---|\n| ${{eval:d0+0}}$ | $1$ | ${{eval:gy-q}}$ |\n| ${{eval:d0+1}}$ | $2$ | ${{eval:gy-r}}$ |\n| ${{eval:d0+2}}$ | $3$ | ${{eval:gy-s}}$ |\n| ${{eval:d0+3}}$ | $4$ | ${{eval:gy+r}}$ |\n| ${{eval:d0+4}}$ | $5$ | ${{eval:gy+(q+s)}}$ |\n\nOn ajuste ce nuage par la droite de coefficient directeur ${{eval:u/10;d}}$ qui passe par son point moyen. Son équation est $y={{eval:u/10;d}}x+b$, avec $b=?$.\n\nAvec cette droite, on estime le nombre d'inscrits en ${{w}}$ à $?$ centaines.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..38"
+				},
+				{
+					"name": "gy",
+					"expression": "40..70"
+				},
+				{
+					"name": "q",
+					"expression": "eval:round(u/5)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(u+5-mod(u+5,10))/10"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "d0",
+					"expression": "2018|2019|2020"
+				},
+				{
+					"name": "g",
+					"expression": "8..15"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(gy-3*u/10) - (gy) != 0",
+				"(gy-3*u/10) - (gy+3*u/10) != 0",
+				"(gy-3*u/10) - (gy-q-u/10) != 0",
+				"(gy) - (gy+3*u/10) != 0",
+				"(gy) - (gy-q-u/10) != 0",
+				"(gy+3*u/10) - (gy-q-u/10) != 0",
+				"(gy-3*u/10+u*g/10) - (gy-3*u/10+u*(g-1)/10) != 0",
+				"(gy-3*u/10+u*g/10) - (gy-3*u/10+u*w/10) != 0",
+				"(gy-3*u/10+u*g/10) - (u*g/10) != 0",
+				"(gy-3*u/10+u*(g-1)/10) - (gy-3*u/10+u*w/10) != 0",
+				"(gy-3*u/10+u*(g-1)/10) - (u*g/10) != 0",
+				"(gy-3*u/10+u*w/10) - (u*g/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:gy-3*u/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy;d}}",
+							"label": "Ordonnée du point moyen",
+							"message": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:gy+3*u/10;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						},
+						{
+							"answer": "{{eval:gy-q-u/10;d}}",
+							"label": "Premier point du tableau",
+							"message": "La droite passe par le point moyen, pas par le premier point du tableau."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:gy-3*u/10+u*g/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy-3*u/10+u*(g-1)/10;d}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang 1, pas le rang 0."
+						},
+						{
+							"answer": "{{eval:gy-3*u/10+u*w/10;d}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:u*g/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$.",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+r}}+{{eval:gy+(q+s)}} }{5}={{gy}}$.",
+					"Il est sur la droite : ${{gy}}={{eval:u/10;d}}\\times3+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10;d}} }$.",
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$. Estimation : ${{eval:u/10;d}}\\times{{g}}+{{eval:gy-3*u/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10+u*g/10;d}} }$ (centaines)."
+				]
+			},
+			"hint": "Le point moyen est sur la droite : remplace x et y par ses coordonnées pour trouver b. Ensuite, quel est le rang de l'année demandée ?"
+		},
+		{
+			"statement": "Une commune a relevé chaque année sa consommation $y$ d'eau (en milliers de m³).\n\n| Année | Rang $x$ | Eau $y$ |\n|---|---|---|\n| ${{eval:d0+0}}$ | $1$ | ${{eval:gy+q}}$ |\n| ${{eval:d0+1}}$ | $2$ | ${{eval:gy+r}}$ |\n| ${{eval:d0+2}}$ | $3$ | ${{eval:gy+s}}$ |\n| ${{eval:d0+3}}$ | $4$ | ${{eval:gy-r}}$ |\n| ${{eval:d0+4}}$ | $5$ | ${{eval:gy-(q+s)}}$ |\n\nOn ajuste ce nuage par la droite de coefficient directeur ${{eval:-u/10;d}}$ qui passe par son point moyen. Son équation est $y={{eval:-u/10;d}}x+b$, avec $b=?$.\n\nAvec cette droite, on estime la consommation en ${{w}}$ à $?$ milliers de m³.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..38"
+				},
+				{
+					"name": "gy",
+					"expression": "80..120"
+				},
+				{
+					"name": "q",
+					"expression": "eval:round(u/5)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(u+5-mod(u+5,10))/10"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "d0",
+					"expression": "2018|2019|2020"
+				},
+				{
+					"name": "g",
+					"expression": "8..15"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(gy+3*u/10) - (gy) != 0",
+				"(gy+3*u/10) - (gy-3*u/10) != 0",
+				"(gy+3*u/10) - (gy+q+u/10) != 0",
+				"(gy) - (gy-3*u/10) != 0",
+				"(gy) - (gy+q+u/10) != 0",
+				"(gy-3*u/10) - (gy+q+u/10) != 0",
+				"(gy+3*u/10-u*g/10) - (gy+3*u/10-u*(g-1)/10) != 0",
+				"(gy+3*u/10-u*g/10) - (gy+3*u/10-u*w/10) != 0",
+				"(gy+3*u/10-u*g/10) - (-u*g/10) != 0",
+				"(gy+3*u/10-u*(g-1)/10) - (gy+3*u/10-u*w/10) != 0",
+				"(gy+3*u/10-u*(g-1)/10) - (-u*g/10) != 0",
+				"(gy+3*u/10-u*w/10) - (-u*g/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:gy+3*u/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy;d}}",
+							"label": "Ordonnée du point moyen",
+							"message": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:gy-3*u/10;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						},
+						{
+							"answer": "{{eval:gy+q+u/10;d}}",
+							"label": "Premier point du tableau",
+							"message": "La droite passe par le point moyen, pas par le premier point du tableau."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:gy+3*u/10-u*g/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy+3*u/10-u*(g-1)/10;d}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang 1, pas le rang 0."
+						},
+						{
+							"answer": "{{eval:gy+3*u/10-u*w/10;d}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:-u*g/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$.",
+					"$y_G=\\dfrac{ {{eval:gy+q}}+{{eval:gy+r}}+{{eval:gy+s}}+{{eval:gy-r}}+{{eval:gy-(q+s)}} }{5}={{gy}}$.",
+					"Il est sur la droite : ${{gy}}={{eval:-u/10;d}}\\times3+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy+3*u/10;d}} }$.",
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$. Estimation : ${{eval:-u/10;d}}\\times{{g}}+{{eval:gy+3*u/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:gy+3*u/10-u*g/10;d}} }$ (milliers de m³)."
+				]
+			},
+			"hint": "Le point moyen est sur la droite : remplace x et y par ses coordonnées pour trouver b. Ensuite, quel est le rang de l'année demandée ?"
+		},
+		{
+			"statement": "Un festival a relevé chaque année son nombre $y$ de spectateurs (en milliers).\n\n| Année | Rang $x$ | Spectateurs $y$ |\n|---|---|---|\n| ${{eval:d0+0}}$ | $1$ | ${{eval:gy-q}}$ |\n| ${{eval:d0+1}}$ | $2$ | ${{eval:gy-r}}$ |\n| ${{eval:d0+2}}$ | $3$ | ${{eval:gy-s}}$ |\n| ${{eval:d0+3}}$ | $4$ | ${{eval:gy+r}}$ |\n| ${{eval:d0+4}}$ | $5$ | ${{eval:gy+(q+s)}}$ |\n\nOn ajuste ce nuage par la droite de coefficient directeur ${{eval:u/10;d}}$ qui passe par son point moyen. Son équation est $y={{eval:u/10;d}}x+b$, avec $b=?$.\n\nAvec cette droite, on estime le nombre de spectateurs en ${{w}}$ à $?$ milliers.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..38"
+				},
+				{
+					"name": "gy",
+					"expression": "40..70"
+				},
+				{
+					"name": "q",
+					"expression": "eval:round(u/5)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(u+5-mod(u+5,10))/10"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "d0",
+					"expression": "2018|2019|2020"
+				},
+				{
+					"name": "g",
+					"expression": "8..15"
+				},
+				{
+					"name": "w",
+					"expression": "eval:d0+g-1"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(gy-3*u/10) - (gy) != 0",
+				"(gy-3*u/10) - (gy+3*u/10) != 0",
+				"(gy-3*u/10) - (gy-q-u/10) != 0",
+				"(gy) - (gy+3*u/10) != 0",
+				"(gy) - (gy-q-u/10) != 0",
+				"(gy+3*u/10) - (gy-q-u/10) != 0",
+				"(gy-3*u/10+u*g/10) - (gy-3*u/10+u*(g-1)/10) != 0",
+				"(gy-3*u/10+u*g/10) - (gy-3*u/10+u*w/10) != 0",
+				"(gy-3*u/10+u*g/10) - (u*g/10) != 0",
+				"(gy-3*u/10+u*(g-1)/10) - (gy-3*u/10+u*w/10) != 0",
+				"(gy-3*u/10+u*(g-1)/10) - (u*g/10) != 0",
+				"(gy-3*u/10+u*w/10) - (u*g/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:gy-3*u/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy;d}}",
+							"label": "Ordonnée du point moyen",
+							"message": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:gy+3*u/10;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						},
+						{
+							"answer": "{{eval:gy-q-u/10;d}}",
+							"label": "Premier point du tableau",
+							"message": "La droite passe par le point moyen, pas par le premier point du tableau."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:gy-3*u/10+u*g/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy-3*u/10+u*(g-1)/10;d}}",
+							"label": "Rang décalé",
+							"message": "Rang décalé : la première année a le rang 1, pas le rang 0."
+						},
+						{
+							"answer": "{{eval:gy-3*u/10+u*w/10;d}}",
+							"label": "Année au lieu du rang",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même."
+						},
+						{
+							"answer": "{{eval:u*g/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Point moyen : $x_G=\\dfrac{1+2+3+4+5}{5}=3$.",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+r}}+{{eval:gy+(q+s)}} }{5}={{gy}}$.",
+					"Il est sur la droite : ${{gy}}={{eval:u/10;d}}\\times3+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10;d}} }$.",
+					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$. Estimation : ${{eval:u/10;d}}\\times{{g}}+{{eval:gy-3*u/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:gy-3*u/10+u*g/10;d}} }$ (milliers)."
+				]
+			},
+			"hint": "Le point moyen est sur la droite : remplace x et y par ses coordonnées pour trouver b. Ensuite, quel est le rang de l'année demandée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"gy": "70",
+				"q": "4",
+				"r": "2",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["63.4", "81"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"gy": "70",
+				"q": "4",
+				"r": "2",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["70", "81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"gy": "70",
+				"q": "4",
+				"r": "2",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["76.6", "81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"gy": "70",
+				"q": "4",
+				"r": "2",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["63.8", "81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"gy": "70",
+				"q": "4",
+				"r": "2",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["63.4", "78.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"gy": "70",
+				"q": "4",
+				"r": "2",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["63.4", "4520.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "22",
+				"gy": "70",
+				"q": "4",
+				"r": "2",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["63.4", "17.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "14",
+				"gy": "66",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["61.8", "73"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 0,
+			"variables": {
+				"u": "14",
+				"gy": "66",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["66", "73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"u": "14",
+				"gy": "66",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["70.2", "73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 0,
+			"variables": {
+				"u": "14",
+				"gy": "66",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["61.6", "73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "14",
+				"gy": "66",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["61.8", "71.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 0,
+			"variables": {
+				"u": "14",
+				"gy": "66",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["61.8", "2898.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "14",
+				"gy": "66",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "8",
+				"w": "2026"
+			},
+			"answers": ["61.8", "11.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "28",
+				"gy": "93",
+				"q": "6",
+				"r": "3",
+				"s": "0",
+				"d0": "2018",
+				"g": "14",
+				"w": "2031"
+			},
+			"answers": ["101.4", "62.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 1,
+			"variables": {
+				"u": "28",
+				"gy": "93",
+				"q": "6",
+				"r": "3",
+				"s": "0",
+				"d0": "2018",
+				"g": "14",
+				"w": "2031"
+			},
+			"answers": ["93", "62.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"u": "28",
+				"gy": "93",
+				"q": "6",
+				"r": "3",
+				"s": "0",
+				"d0": "2018",
+				"g": "14",
+				"w": "2031"
+			},
+			"answers": ["84.6", "62.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 1,
+			"variables": {
+				"u": "28",
+				"gy": "93",
+				"q": "6",
+				"r": "3",
+				"s": "0",
+				"d0": "2018",
+				"g": "14",
+				"w": "2031"
+			},
+			"answers": ["101.8", "62.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "28",
+				"gy": "93",
+				"q": "6",
+				"r": "3",
+				"s": "0",
+				"d0": "2018",
+				"g": "14",
+				"w": "2031"
+			},
+			"answers": ["101.4", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 1,
+			"variables": {
+				"u": "28",
+				"gy": "93",
+				"q": "6",
+				"r": "3",
+				"s": "0",
+				"d0": "2018",
+				"g": "14",
+				"w": "2031"
+			},
+			"answers": ["101.4", "-5585.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "28",
+				"gy": "93",
+				"q": "6",
+				"r": "3",
+				"s": "0",
+				"d0": "2018",
+				"g": "14",
+				"w": "2031"
+			},
+			"answers": ["101.4", "-39.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"gy": "116",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2018",
+				"g": "8",
+				"w": "2025"
+			},
+			"answers": ["119.9", "109.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"gy": "116",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2018",
+				"g": "8",
+				"w": "2025"
+			},
+			"answers": ["116", "109.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"gy": "116",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2018",
+				"g": "8",
+				"w": "2025"
+			},
+			"answers": ["112.1", "109.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"gy": "116",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2018",
+				"g": "8",
+				"w": "2025"
+			},
+			"answers": ["120.3", "109.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"gy": "116",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2018",
+				"g": "8",
+				"w": "2025"
+			},
+			"answers": ["119.9", "110.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"gy": "116",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2018",
+				"g": "8",
+				"w": "2025"
+			},
+			"answers": ["119.9", "-2512.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "13",
+				"gy": "116",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2018",
+				"g": "8",
+				"w": "2025"
+			},
+			"answers": ["119.9", "-10.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "13",
+				"gy": "57",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "14",
+				"w": "2032"
+			},
+			"answers": ["53.1", "71.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 2,
+			"variables": {
+				"u": "13",
+				"gy": "57",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "14",
+				"w": "2032"
+			},
+			"answers": ["57", "71.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"u": "13",
+				"gy": "57",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "14",
+				"w": "2032"
+			},
+			"answers": ["60.9", "71.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 2,
+			"variables": {
+				"u": "13",
+				"gy": "57",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "14",
+				"w": "2032"
+			},
+			"answers": ["52.7", "71.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 2,
+			"variables": {
+				"u": "13",
+				"gy": "57",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "14",
+				"w": "2032"
+			},
+			"answers": ["53.1", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 2,
+			"variables": {
+				"u": "13",
+				"gy": "57",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "14",
+				"w": "2032"
+			},
+			"answers": ["53.1", "2694.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "13",
+				"gy": "57",
+				"q": "3",
+				"r": "1",
+				"s": "0",
+				"d0": "2019",
+				"g": "14",
+				"w": "2032"
+			},
+			"answers": ["53.1", "18.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "16",
+				"gy": "57",
+				"q": "3",
+				"r": "2",
+				"s": "0",
+				"d0": "2020",
+				"g": "12",
+				"w": "2031"
+			},
+			"answers": ["52.2", "71.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 2,
+			"variables": {
+				"u": "16",
+				"gy": "57",
+				"q": "3",
+				"r": "2",
+				"s": "0",
+				"d0": "2020",
+				"g": "12",
+				"w": "2031"
+			},
+			"answers": ["57", "71.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"u": "16",
+				"gy": "57",
+				"q": "3",
+				"r": "2",
+				"s": "0",
+				"d0": "2020",
+				"g": "12",
+				"w": "2031"
+			},
+			"answers": ["61.8", "71.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 2,
+			"variables": {
+				"u": "16",
+				"gy": "57",
+				"q": "3",
+				"r": "2",
+				"s": "0",
+				"d0": "2020",
+				"g": "12",
+				"w": "2031"
+			},
+			"answers": ["52.4", "71.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 2,
+			"variables": {
+				"u": "16",
+				"gy": "57",
+				"q": "3",
+				"r": "2",
+				"s": "0",
+				"d0": "2020",
+				"g": "12",
+				"w": "2031"
+			},
+			"answers": ["52.2", "69.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : la première année a le rang 1, pas le rang 0."
+			}
+		},
+		{
+			"description": "Année au lieu du rang",
+			"variationIndex": 2,
+			"variables": {
+				"u": "16",
+				"gy": "57",
+				"q": "3",
+				"r": "2",
+				"s": "0",
+				"d0": "2020",
+				"g": "12",
+				"w": "2031"
+			},
+			"answers": ["52.2", "3301.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "16",
+				"gy": "57",
+				"q": "3",
+				"r": "2",
+				"s": "0",
+				"d0": "2020",
+				"g": "12",
+				"w": "2031"
+			},
+			"answers": ["52.2", "19.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		}
+	]
+}

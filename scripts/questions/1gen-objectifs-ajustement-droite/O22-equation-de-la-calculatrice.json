@@ -1,0 +1,397 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-007"
+	},
+	"title": "Écrire l'équation de la droite d'ajustement donnée par la calculatrice",
+	"description": "Coefficients à arrondir au centième, positifs ou négatifs.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a saisi l'âge et la taille de plusieurs enfants. La calculatrice donne, pour la droite d'ajustement $y=ax+b$ :\n\n$a={{eval:u/10000;d}}$ et $b={{eval:v/10000;d}}$.\n\nAvec des coefficients arrondis au centième, l'équation de cette droite est $y=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1111..39999"
+				},
+				{
+					"name": "v",
+					"expression": "11111..89999"
+				}
+			],
+			"conditions": [
+				"mod(u,100) > 50",
+				"mod(v,100) > 50",
+				"mod(u,10) != 0",
+				"mod(v,10) != 0",
+				"abs(u-v) > 200"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(u/100)/100;d}}x{{eval:round(v/100)/100;d;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(v/100)/100;d}}x{{eval:round(u/100)/100;d;+}}",
+							"label": "Coefficients échangés",
+							"message": "Tu as échangé les deux coefficients : a multiplie x."
+						},
+						{
+							"answer": "{{eval:(u-mod(u,100))/10000;d}}x{{eval:(v-mod(v,100))/10000;d;+}}",
+							"label": "Troncature",
+							"message": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au centième : $a\\approx{{eval:round(u/100)/100;d}}$ et $b\\approx{{eval:round(v/100)/100;d}}$.",
+					"On remplace $a$ et $b$ dans $y=ax+b$ : $y=\\textcolor{{{color:primary.0}}}{ {{eval:round(u/100)/100;d}}x{{eval:round(v/100)/100;d;+}} }$."
+				]
+			},
+			"hint": "Arrondis chaque coefficient, puis place-le dans l'équation : lequel multiplie x ?"
+		},
+		{
+			"statement": "On a saisi le prix et les ventes de plusieurs articles. La calculatrice donne, pour la droite d'ajustement $y=ax+b$ :\n\n$a={{eval:-u/10000;d}}$ et $b={{eval:v/10000;d}}$.\n\nAvec des coefficients arrondis au centième, l'équation de cette droite est $y=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1111..39999"
+				},
+				{
+					"name": "v",
+					"expression": "11111..89999"
+				}
+			],
+			"conditions": [
+				"mod(u,100) > 50",
+				"mod(v,100) > 50",
+				"mod(u,10) != 0",
+				"mod(v,10) != 0",
+				"abs(u-v) > 200"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-round(u/100)/100;d}}x{{eval:round(v/100)/100;d;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(v/100)/100;d}}x{{eval:-round(u/100)/100;d;+}}",
+							"label": "Coefficients échangés",
+							"message": "Tu as échangé les deux coefficients : a multiplie x."
+						},
+						{
+							"answer": "{{eval:-(u-mod(u,100))/10000;d}}x{{eval:(v-mod(v,100))/10000;d;+}}",
+							"label": "Troncature",
+							"message": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au centième : $a\\approx{{eval:-round(u/100)/100;d}}$ et $b\\approx{{eval:round(v/100)/100;d}}$.",
+					"On remplace $a$ et $b$ dans $y=ax+b$ : $y=\\textcolor{{{color:primary.0}}}{ {{eval:-round(u/100)/100;d}}x{{eval:round(v/100)/100;d;+}} }$."
+				]
+			},
+			"hint": "Arrondis chaque coefficient, puis place-le dans l'équation : lequel multiplie x ?"
+		},
+		{
+			"statement": "On a saisi la température et la consommation de boissons fraîches de plusieurs journées. La calculatrice donne, pour la droite d'ajustement $y=ax+b$ :\n\n$a={{eval:u/10000;d}}$ et $b={{eval:-v/10000;d}}$.\n\nAvec des coefficients arrondis au centième, l'équation de cette droite est $y=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1111..39999"
+				},
+				{
+					"name": "v",
+					"expression": "11111..89999"
+				}
+			],
+			"conditions": [
+				"mod(u,100) > 50",
+				"mod(v,100) > 50",
+				"mod(u,10) != 0",
+				"mod(v,10) != 0",
+				"abs(u-v) > 200"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(u/100)/100;d}}x{{eval:-round(v/100)/100;d;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-round(v/100)/100;d}}x{{eval:round(u/100)/100;d;+}}",
+							"label": "Coefficients échangés",
+							"message": "Tu as échangé les deux coefficients : a multiplie x."
+						},
+						{
+							"answer": "{{eval:(u-mod(u,100))/10000;d}}x{{eval:-(v-mod(v,100))/10000;d;+}}",
+							"label": "Troncature",
+							"message": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au centième : $a\\approx{{eval:round(u/100)/100;d}}$ et $b\\approx{{eval:-round(v/100)/100;d}}$.",
+					"On remplace $a$ et $b$ dans $y=ax+b$ : $y=\\textcolor{{{color:primary.0}}}{ {{eval:round(u/100)/100;d}}x{{eval:-round(v/100)/100;d;+}} }$."
+				]
+			},
+			"hint": "Arrondis chaque coefficient, puis place-le dans l'équation : lequel multiplie x ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "34366",
+				"v": "39251"
+			},
+			"answers": ["3.44x+3.93"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "34366",
+				"v": "39251"
+			},
+			"answers": ["3.93x+3.44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coefficients : a multiplie x."
+			}
+		},
+		{
+			"description": "Troncature",
+			"variationIndex": 0,
+			"variables": {
+				"u": "34366",
+				"v": "39251"
+			},
+			"answers": ["3.43x+3.92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3568",
+				"v": "22376"
+			},
+			"answers": ["0.36x+2.24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3568",
+				"v": "22376"
+			},
+			"answers": ["2.24x+0.36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coefficients : a multiplie x."
+			}
+		},
+		{
+			"description": "Troncature",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3568",
+				"v": "22376"
+			},
+			"answers": ["0.35x+2.23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5689",
+				"v": "42655"
+			},
+			"answers": ["-0.57x+4.27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5689",
+				"v": "42655"
+			},
+			"answers": ["4.27x-0.57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coefficients : a multiplie x."
+			}
+		},
+		{
+			"description": "Troncature",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5689",
+				"v": "42655"
+			},
+			"answers": ["-0.56x+4.26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5165",
+				"v": "86753"
+			},
+			"answers": ["-0.52x+8.68"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5165",
+				"v": "86753"
+			},
+			"answers": ["8.68x-0.52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coefficients : a multiplie x."
+			}
+		},
+		{
+			"description": "Troncature",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5165",
+				"v": "86753"
+			},
+			"answers": ["-0.51x+8.67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4163",
+				"v": "84074"
+			},
+			"answers": ["0.42x-8.41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4163",
+				"v": "84074"
+			},
+			"answers": ["-8.41x+0.42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coefficients : a multiplie x."
+			}
+		},
+		{
+			"description": "Troncature",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4163",
+				"v": "84074"
+			},
+			"answers": ["0.41x-8.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "35957",
+				"v": "67156"
+			},
+			"answers": ["3.6x-6.72"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "35957",
+				"v": "67156"
+			},
+			"answers": ["-6.72x+3.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coefficients : a multiplie x."
+			}
+		},
+		{
+			"description": "Troncature",
+			"variationIndex": 2,
+			"variables": {
+				"u": "35957",
+				"v": "67156"
+			},
+			"answers": ["3.59x-6.71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as coupé les décimales : pour arrondir, regarde le chiffre des millièmes."
+			}
+		}
+	]
+}

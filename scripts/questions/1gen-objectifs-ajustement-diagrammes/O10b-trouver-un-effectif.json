@@ -1,0 +1,669 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés",
+		"point": "1GEN-001"
+	},
+	"title": "Calculer à partir d'un diagramme : cas 2",
+	"description": "Pourcentages donnés, on cherche un effectif.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a demandé à ${{n}}$ lycéens comment ils viennent au lycée.\n\n```circulaire\ntitre: Façon de venir (en %)\nétiquettes: pourcentages\nÀ pied = {{p1}} %\nVélo = {{p2}} %\nBus = {{p3}} %\nVoiture = {{p4}} %\n```\n\nLe nombre de lycéens qui viennent à vélo est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..30"
+				},
+				{
+					"name": "n",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "r1",
+					"expression": "1..10"
+				},
+				{
+					"name": "r2",
+					"expression": "1..10"
+				},
+				{
+					"name": "r3",
+					"expression": "1..10"
+				},
+				{
+					"name": "r4",
+					"expression": "eval:20-r1-r2-r3"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:5*r1"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:5*r2"
+				},
+				{
+					"name": "p3",
+					"expression": "eval:5*r3"
+				},
+				{
+					"name": "p4",
+					"expression": "eval:5*r4"
+				}
+			],
+			"conditions": [
+				"r4 >= 1",
+				"r4 <= 10",
+				"((p2)*n/100) - (p2) != 0",
+				"((p2)*n/100) - (n-(p2)*n/100) != 0",
+				"(p2) - (n-(p2)*n/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p2)*n/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p2}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as donné un pourcentage : applique-le à l'effectif total."
+						},
+						{
+							"answer": "{{eval:n-(p2)*n/100}}",
+							"label": "Les autres",
+							"message": "Tu as compté les autres : on veut ceux qui viennent à vélo."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit le pourcentage : ${{eval:p2}}\\,\\%$.",
+					"$\\dfrac{ {{eval:p2}} }{100}\\times{{n}}=\\textcolor{{{color:primary.0}}}{ {{eval:(p2)*n/100}} }$."
+				]
+			},
+			"hint": "Le pourcentage lu porte sur l'effectif total : quelle opération donne l'effectif cherché ?"
+		},
+		{
+			"statement": "Un club compte ${{n}}$ adhérents, répartis entre quatre sports.\n\n```barres\ntitre: Répartition des adhérents (en %)\nvaleurs: oui\nJudo = {{p1}} %\nNatation = {{p2}} %\nTennis = {{p3}} %\nDanse = {{p4}} %\n```\n\nLe nombre d'adhérents qui font de la danse est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..30"
+				},
+				{
+					"name": "n",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "r1",
+					"expression": "1..10"
+				},
+				{
+					"name": "r2",
+					"expression": "1..10"
+				},
+				{
+					"name": "r3",
+					"expression": "1..10"
+				},
+				{
+					"name": "r4",
+					"expression": "eval:20-r1-r2-r3"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:5*r1"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:5*r2"
+				},
+				{
+					"name": "p3",
+					"expression": "eval:5*r3"
+				},
+				{
+					"name": "p4",
+					"expression": "eval:5*r4"
+				}
+			],
+			"conditions": [
+				"r4 >= 1",
+				"r4 <= 10",
+				"((p4)*n/100) - (p4) != 0",
+				"((p4)*n/100) - (n-(p4)*n/100) != 0",
+				"(p4) - (n-(p4)*n/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p4)*n/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p4}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as donné un pourcentage : applique-le à l'effectif total."
+						},
+						{
+							"answer": "{{eval:n-(p4)*n/100}}",
+							"label": "Les autres",
+							"message": "Tu as compté les autres : on veut ceux qui font de la danse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit le pourcentage : ${{eval:p4}}\\,\\%$.",
+					"$\\dfrac{ {{eval:p4}} }{100}\\times{{n}}=\\textcolor{{{color:primary.0}}}{ {{eval:(p4)*n/100}} }$."
+				]
+			},
+			"hint": "Le pourcentage lu porte sur l'effectif total : quelle opération donne l'effectif cherché ?"
+		},
+		{
+			"statement": "On a demandé à ${{n}}$ lycéens comment ils viennent au lycée.\n\n```circulaire\ntitre: Façon de venir (en %)\nétiquettes: pourcentages\nÀ pied = {{p1}} %\nVélo = {{p2}} %\nBus = {{p3}} %\nVoiture = {{p4}} %\n```\n\nLe nombre de lycéens qui viennent à pied ou à vélo est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..30"
+				},
+				{
+					"name": "n",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "r1",
+					"expression": "1..10"
+				},
+				{
+					"name": "r2",
+					"expression": "1..10"
+				},
+				{
+					"name": "r3",
+					"expression": "1..10"
+				},
+				{
+					"name": "r4",
+					"expression": "eval:20-r1-r2-r3"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:5*r1"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:5*r2"
+				},
+				{
+					"name": "p3",
+					"expression": "eval:5*r3"
+				},
+				{
+					"name": "p4",
+					"expression": "eval:5*r4"
+				}
+			],
+			"conditions": [
+				"r4 >= 1",
+				"r4 <= 10",
+				"((p1+p2)*n/100) - (p1+p2) != 0",
+				"((p1+p2)*n/100) - (n-(p1+p2)*n/100) != 0",
+				"((p1+p2)*n/100) - (p1*n/100) != 0",
+				"(p1+p2) - (n-(p1+p2)*n/100) != 0",
+				"(p1+p2) - (p1*n/100) != 0",
+				"(n-(p1+p2)*n/100) - (p1*n/100) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p1+p2)*n/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p1+p2}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as donné un pourcentage : applique-le à l'effectif total."
+						},
+						{
+							"answer": "{{eval:n-(p1+p2)*n/100}}",
+							"label": "Les autres",
+							"message": "Tu as compté les autres : on veut ceux qui viennent à pied ou à vélo."
+						},
+						{
+							"answer": "{{eval:p1*n/100}}",
+							"label": "Une seule catégorie",
+							"message": "Deux catégories sont concernées : additionne leurs pourcentages."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit le pourcentage : ${{p1}}+{{p2}}={{eval:p1+p2}}\\,\\%$.",
+					"$\\dfrac{ {{eval:p1+p2}} }{100}\\times{{n}}=\\textcolor{{{color:primary.0}}}{ {{eval:(p1+p2)*n/100}} }$."
+				]
+			},
+			"hint": "Le pourcentage lu porte sur l'effectif total : quelle opération donne l'effectif cherché ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"n": "280",
+				"r1": "3",
+				"r2": "7",
+				"r3": "1",
+				"r4": "9",
+				"p1": "15",
+				"p2": "35",
+				"p3": "5",
+				"p4": "45"
+			},
+			"answers": ["98"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"n": "280",
+				"r1": "3",
+				"r2": "7",
+				"r3": "1",
+				"r4": "9",
+				"p1": "15",
+				"p2": "35",
+				"p3": "5",
+				"p4": "45"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : applique-le à l'effectif total."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 0,
+			"variables": {
+				"m": "14",
+				"n": "280",
+				"r1": "3",
+				"r2": "7",
+				"r3": "1",
+				"r4": "9",
+				"p1": "15",
+				"p2": "35",
+				"p3": "5",
+				"p4": "45"
+			},
+			"answers": ["182"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les autres : on veut ceux qui viennent à vélo."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "120",
+				"r1": "9",
+				"r2": "2",
+				"r3": "6",
+				"r4": "3",
+				"p1": "45",
+				"p2": "10",
+				"p3": "30",
+				"p4": "15"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "120",
+				"r1": "9",
+				"r2": "2",
+				"r3": "6",
+				"r4": "3",
+				"p1": "45",
+				"p2": "10",
+				"p3": "30",
+				"p4": "15"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : applique-le à l'effectif total."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "120",
+				"r1": "9",
+				"r2": "2",
+				"r3": "6",
+				"r4": "3",
+				"p1": "45",
+				"p2": "10",
+				"p3": "30",
+				"p4": "15"
+			},
+			"answers": ["108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les autres : on veut ceux qui viennent à vélo."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "22",
+				"n": "440",
+				"r1": "1",
+				"r2": "9",
+				"r3": "4",
+				"r4": "6",
+				"p1": "5",
+				"p2": "45",
+				"p3": "20",
+				"p4": "30"
+			},
+			"answers": ["132"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "22",
+				"n": "440",
+				"r1": "1",
+				"r2": "9",
+				"r3": "4",
+				"r4": "6",
+				"p1": "5",
+				"p2": "45",
+				"p3": "20",
+				"p4": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : applique-le à l'effectif total."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 1,
+			"variables": {
+				"m": "22",
+				"n": "440",
+				"r1": "1",
+				"r2": "9",
+				"r3": "4",
+				"r4": "6",
+				"p1": "5",
+				"p2": "45",
+				"p3": "20",
+				"p4": "30"
+			},
+			"answers": ["308"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les autres : on veut ceux qui font de la danse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"n": "120",
+				"r1": "4",
+				"r2": "2",
+				"r3": "9",
+				"r4": "5",
+				"p1": "20",
+				"p2": "10",
+				"p3": "45",
+				"p4": "25"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"n": "120",
+				"r1": "4",
+				"r2": "2",
+				"r3": "9",
+				"r4": "5",
+				"p1": "20",
+				"p2": "10",
+				"p3": "45",
+				"p4": "25"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : applique-le à l'effectif total."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"n": "120",
+				"r1": "4",
+				"r2": "2",
+				"r3": "9",
+				"r4": "5",
+				"p1": "20",
+				"p2": "10",
+				"p3": "45",
+				"p4": "25"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les autres : on veut ceux qui font de la danse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "17",
+				"n": "340",
+				"r1": "1",
+				"r2": "10",
+				"r3": "2",
+				"r4": "7",
+				"p1": "5",
+				"p2": "50",
+				"p3": "10",
+				"p4": "35"
+			},
+			"answers": ["187"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "17",
+				"n": "340",
+				"r1": "1",
+				"r2": "10",
+				"r3": "2",
+				"r4": "7",
+				"p1": "5",
+				"p2": "50",
+				"p3": "10",
+				"p4": "35"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : applique-le à l'effectif total."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 2,
+			"variables": {
+				"m": "17",
+				"n": "340",
+				"r1": "1",
+				"r2": "10",
+				"r3": "2",
+				"r4": "7",
+				"p1": "5",
+				"p2": "50",
+				"p3": "10",
+				"p4": "35"
+			},
+			"answers": ["153"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les autres : on veut ceux qui viennent à pied ou à vélo."
+			}
+		},
+		{
+			"description": "Une seule catégorie",
+			"variationIndex": 2,
+			"variables": {
+				"m": "17",
+				"n": "340",
+				"r1": "1",
+				"r2": "10",
+				"r3": "2",
+				"r4": "7",
+				"p1": "5",
+				"p2": "50",
+				"p3": "10",
+				"p4": "35"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux catégories sont concernées : additionne leurs pourcentages."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "22",
+				"n": "440",
+				"r1": "7",
+				"r2": "1",
+				"r3": "4",
+				"r4": "8",
+				"p1": "35",
+				"p2": "5",
+				"p3": "20",
+				"p4": "40"
+			},
+			"answers": ["176"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "22",
+				"n": "440",
+				"r1": "7",
+				"r2": "1",
+				"r3": "4",
+				"r4": "8",
+				"p1": "35",
+				"p2": "5",
+				"p3": "20",
+				"p4": "40"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : applique-le à l'effectif total."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 2,
+			"variables": {
+				"m": "22",
+				"n": "440",
+				"r1": "7",
+				"r2": "1",
+				"r3": "4",
+				"r4": "8",
+				"p1": "35",
+				"p2": "5",
+				"p3": "20",
+				"p4": "40"
+			},
+			"answers": ["264"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les autres : on veut ceux qui viennent à pied ou à vélo."
+			}
+		},
+		{
+			"description": "Une seule catégorie",
+			"variationIndex": 2,
+			"variables": {
+				"m": "22",
+				"n": "440",
+				"r1": "7",
+				"r2": "1",
+				"r3": "4",
+				"r4": "8",
+				"p1": "35",
+				"p2": "5",
+				"p3": "20",
+				"p4": "40"
+			},
+			"answers": ["154"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux catégories sont concernées : additionne leurs pourcentages."
+			}
+		}
+	]
+}

@@ -6,7 +6,8 @@
  *   - le PARCOURS de l'élève : son niveau et ses niveaux antérieurs
  *     (`grade_ancestors`, clôture transitive de `grade_predecessors`),
  *   - `curriculum_points` de ces niveaux (non archivés, rattachés à un nœud),
- *   - `question_template_points` (un point est travaillable s'il est tagué par
+ *   - `question_template_points`, par la fonction `published_point_templates`, en un
+ *     appel (un point est travaillable s'il est tagué par
  *     au moins un modèle PUBLIÉ : un brouillon ne fait jamais naître un Mathou) ;
  *     la même lecture rapporte les modèles publiés de chaque point, d'où le lien
  *     « Faire grandir » (Entraînement sur la notion) sans requête de plus,
@@ -40,10 +41,9 @@
  * Coût, en 4 allers-retours : 1 appel (parcours), la mémoire et l'identité
  * (`auth.getUser`), en parallèle ; une requête de points PAR
  * NIVEAU en parallèle (chacune sous le plafond de 1 000 lignes de PostgREST, que
- * le parcours entier d'une Terminale dépasserait) ; tags (par lots de 100
- * points, chaque lot lu par pages de 1 000 lignes), branches et notions,
- * sous-notions référencées ; puis, sur les seuls points travaillables, les états
- * et l'appel unique de `computePointBadges` (`my_point_badges`, en parallèle
+ * le parcours entier d'une Terminale dépasserait) ; les modèles publiés (un appel,
+ * V439), branches et notions, sous-notions référencées ; puis les états de l'élève
+ * (par pages de 1 000 lignes) et, sur les seuls points travaillables, l'appel unique de `computePointBadges` (`my_point_badges`, en parallèle
  * des états). Puis l'écriture éventuelle de la
  * mémoire, au client service : 0 requête s'il n'y a rien de nouveau (le cas
  * courant) ; sinon 1 insert groupé pour les naissances (+ 1 relecture si une
@@ -53,6 +53,7 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { z } from 'zod';
 import type { Database } from '#lib/types/database.ts';
 import {
 	computePointBadges,
@@ -94,7 +95,14 @@ const EMPTY_COLLECTION: MathouCollection = {
 };
 
 /** Plafond `max_rows` de PostgREST (supabase/config.toml). */
-const TAG_PAGE_SIZE = 1000;
+const STATE_PAGE_SIZE = 1000;
+
+/** Réponse de `published_point_templates` : `{ point: [[modèle, durée], …] }`. */
+const publishedPointTemplatesSchema = z.record(
+	z.string(),
+	z.array(z.tuple([z.string(), z.number().nullable()]))
+);
+type PublishedPointTemplates = z.infer<typeof publishedPointTemplatesSchema>;
 
 const NODE_KINDS: readonly CollectionNodeKind[] = ['branch', 'notion', 'subnotion'];
 
@@ -241,8 +249,8 @@ async function computeCollection(
 	const subnotionCandidateIds = [...new Set(gradePoints.map((p) => p.nodeId))];
 
 	// 3. Tags par un modèle publié, arbre (branches + notions, puis nœuds référencés), en parallèle
-	const [tagsResult, treeResult, referencedResult] = await Promise.all([
-		fetchInChunks(pointIds, (batch) => fetchPublishedTagPages(supabase, batch)),
+	const [publishedTemplates, treeResult, referencedResult] = await Promise.all([
+		loadPublishedPointTemplates(supabase, pointIds),
 		supabase
 			.from('classification_nodes')
 			.select('id, kind, parent_id, name, position')
@@ -258,15 +266,13 @@ async function computeCollection(
 		)
 	]);
 
-	if (tagsResult.error) throw new Error(`Tags illisibles : ${tagsResult.error.message}`);
 	if (treeResult.error) throw new Error(`Arbre illisible : ${treeResult.error.message}`);
 	if (referencedResult.error) {
 		throw new Error(`Sous-notions illisibles : ${referencedResult.error.message}`);
 	}
 
-	const taggedPointIds = new Set((tagsResult.data ?? []).map((row) => row.point_id));
-	const templatesByPoint = templatesByPointFrom(tagsResult.data ?? []);
-	const workablePoints = gradePoints.filter((p) => taggedPointIds.has(p.id));
+	const templatesByPoint = templatesByPointFrom(publishedTemplates);
+	const workablePoints = gradePoints.filter((p) => templatesByPoint.has(p.id));
 	// Un Mathou mémorisé reste même quand plus aucun de ses points n'est travaillable
 	if (workablePoints.length === 0 && memory.size === 0) {
 		return { collection: EMPTY_COLLECTION, memory };
@@ -292,7 +298,8 @@ async function computeCollection(
 		);
 	}
 
-	// 4. États et sieste, sur les seuls points travaillables (≈ 30 en Tle spé, pas 1 600)
+	// 4. États et sieste des points travaillables (presque tout le parcours : 2 288 points
+	//    sur 2 540, tous niveaux, le 2026-12-29)
 	const workableIds = workablePoints.map((p) => p.id);
 	const { progress, nappingPointIds } =
 		workableIds.length > 0
@@ -352,15 +359,7 @@ async function loadProgress(
 	reader: 'student' | 'teacher'
 ): Promise<{ progress: Map<string, PointProgress>; nappingPointIds: Set<string> }> {
 	const [statesResult, badges] = await Promise.all([
-		fetchInChunks(workableIds, (batch) =>
-			supabase
-				.from('student_point_state')
-				.select(
-					'point_id, is_acquired, total_successes, distinct_template_successes, success_days, last_success_at'
-				)
-				.eq('student_id', studentId)
-				.in('point_id', batch)
-		),
+		fetchStudentStates(supabase, studentId),
 		// Sieste : badge FSRS « à revoir », sur un point de n'importe quel niveau ; une
 		// panne lève (sinon toutes les siestes disparaîtraient en silence)
 		reader === 'student'
@@ -369,8 +368,10 @@ async function loadProgress(
 	]);
 	if (statesResult.error) throw new Error(`États illisibles : ${statesResult.error.message}`);
 
+	const workable = new Set(workableIds);
 	const progress = new Map<string, PointProgress>();
-	for (const row of statesResult.data ?? []) {
+	for (const row of statesResult.data) {
+		if (!workable.has(row.point_id)) continue;
 		progress.set(row.point_id, {
 			isAcquired: row.is_acquired,
 			hasSuccess: row.total_successes > 0 || row.last_success_at !== null,
@@ -408,63 +409,71 @@ async function loadPathGrades(supabase: SB, grade: string): Promise<string[]> {
 	return [...new Set([grade, ...ancestors])];
 }
 
-/** Ligne de tag lue : le point, le modèle et, par la jointure, son statut et sa durée. */
-interface PublishedTagRow {
-	point_id: string;
-	template_id?: string;
-	question_templates?: {
-		status: string;
-		delay: number | null;
-	} | null;
-}
-
 /**
- * Modèles publiés par point, pour « Faire grandir ». Une ligne sans modèle
- * joint lisible (forme inattendue) ne donne qu'un point travaillable, sans
- * modèle : la notion n'aura pas de lien plutôt qu'un lien faux.
+ * Modèles PUBLIÉS de chaque point, en un appel (`published_point_templates`, V439).
+ * Un brouillon ne rend pas un point travaillable. Lève sur une panne ou une
+ * réponse inattendue : elle ne doit pas se lire « Chatterie vide ».
  */
-function templatesByPointFrom(rows: PublishedTagRow[]): Map<string, TrainingTemplate[]> {
-	const byPoint = new Map<string, TrainingTemplate[]>();
-	for (const row of rows) {
-		const joined = row.question_templates;
-		if (!row.template_id || !joined) continue;
-		const template = trainingTemplateFrom({ id: row.template_id, ...joined });
-		if (!template) continue;
-		const list = byPoint.get(row.point_id) ?? [];
-		list.push(template);
-		byPoint.set(row.point_id, list);
-	}
-	return byPoint;
-}
-
-/**
- * Tags d'un lot de points par un modèle PUBLIÉ, lus par pages de 1 000 lignes.
- *
- * Un lot de 100 points peut porter plus de 1 000 tags (14 au plus par point en
- * prod, le 2026-10-18) : PostgREST tronquerait alors en silence au plafond
- * `max_rows`. L'ordre (point, modèle) rend les pages stables.
- *
- * Jointure `!inner` voulue : un modèle invisible à l'élève est un brouillon
- * (« Students can view published templates »), et un brouillon ne rend pas un
- * point travaillable.
- */
-async function fetchPublishedTagPages(
+async function loadPublishedPointTemplates(
 	supabase: SB,
 	pointIds: string[]
-): Promise<{ data: PublishedTagRow[]; error: { message: string } | null }> {
-	const rows: PublishedTagRow[] = [];
-	for (let from = 0; ; from += TAG_PAGE_SIZE) {
+): Promise<PublishedPointTemplates> {
+	if (pointIds.length === 0) return {};
+	const { data, error } = await supabase.rpc('published_point_templates', {
+		p_point_ids: pointIds
+	});
+	if (error) throw new Error(`Tags illisibles : ${error.message}`);
+	const parsed = publishedPointTemplatesSchema.safeParse(data);
+	if (!parsed.success) {
+		throw new Error('Tags illisibles : réponse inattendue de published_point_templates');
+	}
+	return parsed.data;
+}
+
+/** Modèles de l'Entraînement par point travaillable, pour « Faire grandir ». */
+function templatesByPointFrom(published: PublishedPointTemplates): Map<string, TrainingTemplate[]> {
+	return new Map(
+		Object.entries(published).map(([pointId, templates]) => [
+			pointId,
+			templates.flatMap(([id, delay]) => {
+				const template = trainingTemplateFrom({ id, status: 'published', delay });
+				return template ? [template] : [];
+			})
+		])
+	);
+}
+
+type StudentStateRow = Pick<
+	Database['public']['Tables']['student_point_state']['Row'],
+	| 'point_id'
+	| 'is_acquired'
+	| 'total_successes'
+	| 'distinct_template_successes'
+	| 'success_days'
+	| 'last_success_at'
+>;
+
+/**
+ * Tous les états de l'élève, par pages de 1 000 lignes. Pas de liste de points :
+ * l'élève n'a d'état que sur ce qu'il a travaillé, bien moins que son parcours.
+ */
+async function fetchStudentStates(
+	supabase: SB,
+	studentId: string
+): Promise<{ data: StudentStateRow[]; error: { message: string } | null }> {
+	const rows: StudentStateRow[] = [];
+	for (let from = 0; ; from += STATE_PAGE_SIZE) {
 		const { data, error } = await supabase
-			.from('question_template_points')
-			.select('point_id, template_id, question_templates!inner(status, delay)')
-			.eq('question_templates.status', 'published')
-			.in('point_id', pointIds)
+			.from('student_point_state')
+			.select(
+				'point_id, is_acquired, total_successes, distinct_template_successes, success_days, last_success_at'
+			)
+			.eq('student_id', studentId)
 			.order('point_id')
-			.order('template_id')
-			.range(from, from + TAG_PAGE_SIZE - 1);
+			.range(from, from + STATE_PAGE_SIZE - 1);
 		if (error) return { data: [], error };
 		const page = data ?? [];
 		rows.push(...page);
-		if (page.length < TAG_PAGE_SIZE) return { data: rows, error: null };
+		if (page.length < STATE_PAGE_SIZE) return { data: rows, error: null };
 	}
 }

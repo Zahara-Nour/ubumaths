@@ -1,0 +1,703 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-007"
+	},
+	"title": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 2",
+	"description": "Coefficient directeur donné, point moyen à calculer à partir du tableau.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On étudie le nombre $x$ d'heures de pratique par semaine et le score $y$ obtenu à un jeu.\n\n| $x$ | ${{eval:gx-p-1}}$ | ${{eval:gx-1}}$ | ${{eval:gx}}$ | ${{eval:gx+p}}$ | ${{eval:gx+2}}$ |\n|---|---|---|---|---|---|\n| $y$ | ${{eval:gy-q}}$ | ${{eval:gy-r}}$ | ${{eval:gy-s}}$ | ${{eval:gy+t}}$ | ${{eval:gy+(q+r+s-t)}}$ |\n\nOn ajuste ce nuage par la droite de coefficient directeur ${{eval:h/2;d}}$ qui passe par son point moyen. Son équation est $y={{eval:h/2;d}}x+b$, avec $b=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "gx",
+					"expression": "4..8"
+				},
+				{
+					"name": "gy",
+					"expression": "20..50"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(h*(p+1)+mod(h*(p+1),2))/2"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(h+1)/2"
+				},
+				{
+					"name": "t",
+					"expression": "eval:(h*p+mod(h*p,2))/2"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [
+				"gx-p-1 != gx-1",
+				"(gy-(h/2)*gx) - (gy+(h/2)*gx) != 0",
+				"(gy-(h/2)*gx) - (gy) != 0",
+				"(gy-(h/2)*gx) - (gy-q-(h/2)*(gx-p-1)) != 0",
+				"(gy+(h/2)*gx) - (gy) != 0",
+				"(gy+(h/2)*gx) - (gy-q-(h/2)*(gx-p-1)) != 0",
+				"(gy) - (gy-q-(h/2)*(gx-p-1)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:gy-(h/2)*gx;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy+(h/2)*gx;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						},
+						{
+							"answer": "{{eval:gy;d}}",
+							"label": "Ordonnée du point moyen",
+							"message": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:gy-q-(h/2)*(gx-p-1);d}}",
+							"label": "Premier point du tableau",
+							"message": "La droite passe par le point moyen, pas par le premier point du tableau."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+t}}+{{eval:gy+(q+r+s-t)}} }{5}={{gy}}$.",
+					"Le point moyen est sur la droite : ${{gy}}={{eval:h/2;d}}\\times{{gx}}+b$.",
+					"Donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-(h/2)*gx;d}} }$."
+				]
+			},
+			"hint": "Le point moyen est sur la droite : ses coordonnées vérifient l'équation. Que devient l'équation quand tu remplaces x et y ?"
+		},
+		{
+			"statement": "On étudie l'âge $x$ d'une batterie (en années) et son autonomie $y$ (en heures).\n\n| $x$ | ${{eval:gx-p-1}}$ | ${{eval:gx-1}}$ | ${{eval:gx}}$ | ${{eval:gx+p}}$ | ${{eval:gx+2}}$ |\n|---|---|---|---|---|---|\n| $y$ | ${{eval:gy+q}}$ | ${{eval:gy+r}}$ | ${{eval:gy+s}}$ | ${{eval:gy-t}}$ | ${{eval:gy-(q+r+s-t)}}$ |\n\nOn ajuste ce nuage par la droite de coefficient directeur ${{eval:-h/2;d}}$ qui passe par son point moyen. Son équation est $y={{eval:-h/2;d}}x+b$, avec $b=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "gx",
+					"expression": "4..8"
+				},
+				{
+					"name": "gy",
+					"expression": "20..50"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(h*(p+1)+mod(h*(p+1),2))/2"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(h+1)/2"
+				},
+				{
+					"name": "t",
+					"expression": "eval:(h*p+mod(h*p,2))/2"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [
+				"gx-p-1 != gx-1",
+				"(gy-(-h/2)*gx) - (gy+(-h/2)*gx) != 0",
+				"(gy-(-h/2)*gx) - (gy) != 0",
+				"(gy-(-h/2)*gx) - (gy+q-(-h/2)*(gx-p-1)) != 0",
+				"(gy+(-h/2)*gx) - (gy) != 0",
+				"(gy+(-h/2)*gx) - (gy+q-(-h/2)*(gx-p-1)) != 0",
+				"(gy) - (gy+q-(-h/2)*(gx-p-1)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:gy-(-h/2)*gx;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy+(-h/2)*gx;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						},
+						{
+							"answer": "{{eval:gy;d}}",
+							"label": "Ordonnée du point moyen",
+							"message": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:gy+q-(-h/2)*(gx-p-1);d}}",
+							"label": "Premier point du tableau",
+							"message": "La droite passe par le point moyen, pas par le premier point du tableau."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$",
+					"$y_G=\\dfrac{ {{eval:gy+q}}+{{eval:gy+r}}+{{eval:gy+s}}+{{eval:gy-t}}+{{eval:gy-(q+r+s-t)}} }{5}={{gy}}$.",
+					"Le point moyen est sur la droite : ${{gy}}={{eval:-h/2;d}}\\times{{gx}}+b$.",
+					"Donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-(-h/2)*gx;d}} }$."
+				]
+			},
+			"hint": "Le point moyen est sur la droite : ses coordonnées vérifient l'équation. Que devient l'équation quand tu remplaces x et y ?"
+		},
+		{
+			"statement": "On étudie la surface $x$ d'un potager (en dizaines de m²) et la récolte $y$ (en kg).\n\n| $x$ | ${{eval:gx-p-1}}$ | ${{eval:gx-1}}$ | ${{eval:gx}}$ | ${{eval:gx+p}}$ | ${{eval:gx+2}}$ |\n|---|---|---|---|---|---|\n| $y$ | ${{eval:gy-q}}$ | ${{eval:gy-r}}$ | ${{eval:gy-s}}$ | ${{eval:gy+t}}$ | ${{eval:gy+(q+r+s-t)}}$ |\n\nOn ajuste ce nuage par la droite de coefficient directeur ${{eval:h/2;d}}$ qui passe par son point moyen. Son équation est $y={{eval:h/2;d}}x+b$, avec $b=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "gx",
+					"expression": "4..8"
+				},
+				{
+					"name": "gy",
+					"expression": "20..50"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(h*(p+1)+mod(h*(p+1),2))/2"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(h+1)/2"
+				},
+				{
+					"name": "t",
+					"expression": "eval:(h*p+mod(h*p,2))/2"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [
+				"gx-p-1 != gx-1",
+				"(gy-(h/2)*gx) - (gy+(h/2)*gx) != 0",
+				"(gy-(h/2)*gx) - (gy) != 0",
+				"(gy-(h/2)*gx) - (gy-q-(h/2)*(gx-p-1)) != 0",
+				"(gy+(h/2)*gx) - (gy) != 0",
+				"(gy+(h/2)*gx) - (gy-q-(h/2)*(gx-p-1)) != 0",
+				"(gy) - (gy-q-(h/2)*(gx-p-1)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:gy-(h/2)*gx;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gy+(h/2)*gx;d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						},
+						{
+							"answer": "{{eval:gy;d}}",
+							"label": "Ordonnée du point moyen",
+							"message": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:gy-q-(h/2)*(gx-p-1);d}}",
+							"label": "Premier point du tableau",
+							"message": "La droite passe par le point moyen, pas par le premier point du tableau."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x_G=\\dfrac{ {{eval:gx-p-1}}+{{eval:gx-1}}+{{eval:gx}}+{{eval:gx+p}}+{{eval:gx+2}} }{5}={{gx}}$",
+					"$y_G=\\dfrac{ {{eval:gy-q}}+{{eval:gy-r}}+{{eval:gy-s}}+{{eval:gy+t}}+{{eval:gy+(q+r+s-t)}} }{5}={{gy}}$.",
+					"Le point moyen est sur la droite : ${{gy}}={{eval:h/2;d}}\\times{{gx}}+b$.",
+					"Donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:gy-(h/2)*gx;d}} }$."
+				]
+			},
+			"hint": "Le point moyen est sur la droite : ses coordonnées vérifient l'équation. Que devient l'équation quand tu remplaces x et y ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"gx": "4",
+				"gy": "33",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "0"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"gx": "4",
+				"gy": "33",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "0"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"gx": "4",
+				"gy": "33",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "0"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"gx": "4",
+				"gy": "33",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "0"
+			},
+			"answers": ["30.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"gx": "4",
+				"gy": "37",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "0"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"gx": "4",
+				"gy": "37",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "0"
+			},
+			"answers": ["43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"gx": "4",
+				"gy": "37",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "0"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"gx": "4",
+				"gy": "37",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "0"
+			},
+			"answers": ["30.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"gx": "7",
+				"gy": "41",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "1"
+			},
+			"answers": ["51.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"gx": "7",
+				"gy": "41",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "1"
+			},
+			"answers": ["30.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"gx": "7",
+				"gy": "41",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "1"
+			},
+			"answers": ["41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"gx": "7",
+				"gy": "41",
+				"p": "2",
+				"q": "5",
+				"r": "2",
+				"t": "3",
+				"s": "1"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "7",
+				"gx": "8",
+				"gy": "49",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "1"
+			},
+			"answers": ["77"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"h": "7",
+				"gx": "8",
+				"gy": "49",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "1"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 1,
+			"variables": {
+				"h": "7",
+				"gx": "8",
+				"gy": "49",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "1"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 1,
+			"variables": {
+				"h": "7",
+				"gx": "8",
+				"gy": "49",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "1"
+			},
+			"answers": ["77.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"gx": "8",
+				"gy": "29",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "1"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"gx": "8",
+				"gy": "29",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "1"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"gx": "8",
+				"gy": "29",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "1"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"gx": "8",
+				"gy": "29",
+				"p": "2",
+				"q": "2",
+				"r": "1",
+				"t": "1",
+				"s": "1"
+			},
+			"answers": ["24.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "7",
+				"gx": "5",
+				"gy": "44",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "0"
+			},
+			"answers": ["26.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"h": "7",
+				"gx": "5",
+				"gy": "44",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "0"
+			},
+			"answers": ["61.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "Ordonnée du point moyen",
+			"variationIndex": 2,
+			"variables": {
+				"h": "7",
+				"gx": "5",
+				"gy": "44",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "0"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Premier point du tableau",
+			"variationIndex": 2,
+			"variables": {
+				"h": "7",
+				"gx": "5",
+				"gy": "44",
+				"p": "2",
+				"q": "11",
+				"r": "4",
+				"t": "7",
+				"s": "0"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par le point moyen, pas par le premier point du tableau."
+			}
+		}
+	]
+}

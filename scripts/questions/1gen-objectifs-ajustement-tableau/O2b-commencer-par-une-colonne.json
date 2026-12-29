@@ -1,0 +1,1156 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "1GEN-001"
+	},
+	"title": "Compléter un tableau croisé à l'aide des totaux : cas 2",
+	"description": "Deux valeurs manquent dans une ligne : il faut commencer par une colonne.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir. Quatre valeurs sont cachées.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\nmasquer: Filles/À pied ; Filles/Bus ; Garçons/Bus ; Garçons/Total\n```\n\nComplète.\n\nFilles à pied : $?$\n\nFilles en bus : $?$\n\nGarçons en bus : $?$\n\nTotal des garçons : $?$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1) - (a1+b1) != 0",
+				"(a1) - (a1+a3) != 0",
+				"(a1+b1) - (a1+a3) != 0",
+				"(a3) - (a3+b3) != 0",
+				"(a3) - (a1+a3) != 0",
+				"(a3+b3) - (a1+a3) != 0",
+				"(b3) - (a3+b3) != 0",
+				"(b1+b2+b3) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(b1+b2+b3) - (b1+b2) != 0",
+				"(a1+a2+a3+b1+b2+b3) - (b1+b2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+b1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+						},
+						{
+							"answer": "{{eval:a1+a3}}",
+							"label": "Deux cases ensemble",
+							"message": "Il manque deux cases dans cette ligne : commence par la colonne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+						},
+						{
+							"answer": "{{eval:a1+a3}}",
+							"label": "Deux cases ensemble",
+							"message": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b1+b2+b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+a2+a3+b1+b2+b3}}",
+							"label": "Effectif total",
+							"message": "Tu as donné l'effectif total : retire le total de la première ligne."
+						},
+						{
+							"answer": "{{eval:b1+b2}}",
+							"label": "Une colonne oubliée",
+							"message": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la première ligne, il manque deux valeurs : on commence par la première colonne, où il n'en manque qu'une.",
+					"Filles à pied : ${{eval:a1+b1}}-{{b1}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1}} }$.",
+					"Filles en bus : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"Garçons en bus : ${{eval:a3+b3}}-{{a3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b3}} }$.",
+					"Total des garçons : ${{eval:a1+a2+a3+b1+b2+b3}}-{{eval:a1+a2+a3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2+b3}} }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\n```"
+				]
+			},
+			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
+		},
+		{
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport. Quatre valeurs sont cachées.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\nmasquer: Juniors/Judo ; Juniors/Golf ; Adultes/Golf ; Adultes/Total\n```\n\nComplète.\n\nJuniors au judo : $?$\n\nJuniors au golf : $?$\n\nAdultes au golf : $?$\n\nTotal des adultes : $?$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1) - (a1+b1) != 0",
+				"(a1) - (a1+a3) != 0",
+				"(a1+b1) - (a1+a3) != 0",
+				"(a3) - (a3+b3) != 0",
+				"(a3) - (a1+a3) != 0",
+				"(a3+b3) - (a1+a3) != 0",
+				"(b3) - (a3+b3) != 0",
+				"(b1+b2+b3) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(b1+b2+b3) - (b1+b2) != 0",
+				"(a1+a2+a3+b1+b2+b3) - (b1+b2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+b1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+						},
+						{
+							"answer": "{{eval:a1+a3}}",
+							"label": "Deux cases ensemble",
+							"message": "Il manque deux cases dans cette ligne : commence par la colonne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+						},
+						{
+							"answer": "{{eval:a1+a3}}",
+							"label": "Deux cases ensemble",
+							"message": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b1+b2+b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+a2+a3+b1+b2+b3}}",
+							"label": "Effectif total",
+							"message": "Tu as donné l'effectif total : retire le total de la première ligne."
+						},
+						{
+							"answer": "{{eval:b1+b2}}",
+							"label": "Une colonne oubliée",
+							"message": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la première ligne, il manque deux valeurs : on commence par la première colonne, où il n'en manque qu'une.",
+					"Juniors au judo : ${{eval:a1+b1}}-{{b1}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1}} }$.",
+					"Juniors au golf : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"Adultes au golf : ${{eval:a3+b3}}-{{a3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b3}} }$.",
+					"Total des adultes : ${{eval:a1+a2+a3+b1+b2+b3}}-{{eval:a1+a2+a3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2+b3}} }$.",
+					"```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\n```"
+				]
+			},
+			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
+		},
+		{
+			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document. Quatre valeurs sont cachées.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\nmasquer: Adultes/Romans ; Adultes/CD ; Jeunes/CD ; Jeunes/Total\n```\n\nComplète.\n\nRomans, adultes : $?$\n\nCD, adultes : $?$\n\nCD, jeunes : $?$\n\nTotal des jeunes : $?$",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a1) - (a1+b1) != 0",
+				"(a1) - (a1+a3) != 0",
+				"(a1+b1) - (a1+a3) != 0",
+				"(a3) - (a3+b3) != 0",
+				"(a3) - (a1+a3) != 0",
+				"(a3+b3) - (a1+a3) != 0",
+				"(b3) - (a3+b3) != 0",
+				"(b1+b2+b3) - (a1+a2+a3+b1+b2+b3) != 0",
+				"(b1+b2+b3) - (b1+b2) != 0",
+				"(a1+a2+a3+b1+b2+b3) - (b1+b2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+b1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+						},
+						{
+							"answer": "{{eval:a1+a3}}",
+							"label": "Deux cases ensemble",
+							"message": "Il manque deux cases dans cette ligne : commence par la colonne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+						},
+						{
+							"answer": "{{eval:a1+a3}}",
+							"label": "Deux cases ensemble",
+							"message": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le total de la colonne : retire la case de la première ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b1+b2+b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+a2+a3+b1+b2+b3}}",
+							"label": "Effectif total",
+							"message": "Tu as donné l'effectif total : retire le total de la première ligne."
+						},
+						{
+							"answer": "{{eval:b1+b2}}",
+							"label": "Une colonne oubliée",
+							"message": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la première ligne, il manque deux valeurs : on commence par la première colonne, où il n'en manque qu'une.",
+					"Romans, adultes : ${{eval:a1+b1}}-{{b1}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1}} }$.",
+					"CD, adultes : ${{eval:a1+a2+a3}}-{{a1}}-{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a3}} }$.",
+					"CD, jeunes : ${{eval:a3+b3}}-{{a3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b3}} }$.",
+					"Total des jeunes : ${{eval:a1+a2+a3+b1+b2+b3}}-{{eval:a1+a2+a3}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2+b3}} }$.",
+					"```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; CD\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\n```"
+				]
+			},
+			"hint": "Cherche d'abord une ligne ou une colonne où il ne manque qu'une seule valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["28", "33", "12", "72"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["77", "33", "12", "72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["61", "33", "12", "72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque deux cases dans cette ligne : commence par la colonne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["28", "45", "12", "72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["28", "61", "12", "72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["28", "33", "45", "72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["28", "33", "12", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : retire le total de la première ligne."
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["28", "33", "12", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["60", "14", "11", "87"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["91", "14", "11", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["74", "14", "11", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque deux cases dans cette ligne : commence par la colonne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["60", "25", "11", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["60", "74", "11", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["60", "14", "25", "87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["60", "14", "11", "203"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : retire le total de la première ligne."
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["60", "14", "11", "76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["40", "10", "34", "82"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["53", "10", "34", "82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["50", "10", "34", "82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque deux cases dans cette ligne : commence par la colonne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["40", "44", "34", "82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["40", "50", "34", "82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["40", "10", "44", "82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["40", "10", "34", "153"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : retire le total de la première ligne."
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["40", "10", "34", "48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["12", "13", "11", "89"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["55", "13", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["25", "13", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque deux cases dans cette ligne : commence par la colonne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["12", "24", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["12", "25", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["12", "13", "24", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["12", "13", "11", "137"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : retire le total de la première ligne."
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["12", "13", "11", "78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["60", "15", "48", "118"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["82", "15", "48", "118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["75", "15", "48", "118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque deux cases dans cette ligne : commence par la colonne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["60", "63", "48", "118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["60", "75", "48", "118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["60", "15", "63", "118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["60", "15", "48", "237"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : retire le total de la première ligne."
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["60", "15", "48", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["45", "44", "11", "89"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["90", "44", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la seconde ligne."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["89", "44", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque deux cases dans cette ligne : commence par la colonne."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["45", "55", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : il faut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["45", "89", "11", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré la première case, celle que tu viens de trouver."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["45", "44", "55", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la colonne : retire la case de la première ligne."
+			}
+		},
+		{
+			"description": "Effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["45", "44", "11", "189"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : retire le total de la première ligne."
+			}
+		},
+		{
+			"description": "Une colonne oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["45", "44", "11", "78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la case que tu viens de trouver dans cette ligne."
+			}
+		}
+	]
+}

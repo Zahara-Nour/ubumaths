@@ -1,0 +1,232 @@
+{
+	"id": "1c14de1c-c007-450a-a688-c53d81e61d4e",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1GEN-046"
+	},
+	"title": "Problème où une épreuve se répète : cas 3",
+	"description": "Exactement k succès ; la probabilité du succès est à trouver.",
+	"grades": ["1_GEN"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un QCM compte quatre questions, chacune à ${{m}}$ réponses dont une seule est juste. Tom répond à chaque question au hasard, de façon indépendante. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que Tom ait exactement une réponse juste est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*(m-1)^3/m^4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m-1)^3/m^4}}",
+							"label": "Un seul chemin",
+							"message": "Tu n'as compté qu'un chemin de l'arbre : plusieurs ordres conviennent."
+						},
+						{
+							"answer": "{{eval:4/m}}",
+							"label": "Échecs oubliés",
+							"message": "Les trois réponses fausses comptent aussi dans la probabilité du chemin."
+						},
+						{
+							"answer": "{{eval:1-((m-1)/m)^4}}",
+							"label": "Au moins une",
+							"message": "C'est la probabilité d'avoir au moins une réponse juste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une réponse est juste avec la probabilité $\\dfrac{1}{ {{m}} }$, fausse avec la probabilité ${{eval:(m-1)/m}}$.",
+					"La réponse juste peut être la première, la deuxième, la troisième ou la quatrième : $4$ chemins, chacun de probabilité $\\dfrac{1}{ {{m}} }\\times\\left({{eval:(m-1)/m}}\\right)^3={{eval:(m-1)^3/m^4}}$.",
+					"$4\\times{{eval:(m-1)^3/m^4}}={{eval:4*(m-1)^3/m^4}}$."
+				]
+			},
+			"hint": "Combien de chemins de l'arbre conviennent ? Ont-ils la même probabilité ?"
+		},
+		{
+			"statement": "Un sac contient ${{r}}$ jetons rouges et ${{v}}$ jetons verts. On tire un jeton au hasard, on note sa couleur et on le remet dans le sac ; on fait cela trois fois. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de tirer exactement deux jetons rouges est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["r != v", "r+v <= 7", "3*v != r+v"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*r*r*v/(r+v)^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*r*v/(r+v)^3}}",
+							"label": "Un seul chemin",
+							"message": "Tu n'as compté qu'un chemin de l'arbre : plusieurs ordres conviennent."
+						},
+						{
+							"answer": "{{eval:3*r*v*v/(r+v)^3}}",
+							"label": "Exactement un rouge",
+							"message": "C'est la probabilité de tirer exactement un jeton rouge."
+						},
+						{
+							"answer": "{{eval:(r/(r+v))^2}}",
+							"label": "Troisième tirage oublié",
+							"message": "Le troisième jeton est vert : ce tirage compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque tirage, on tire un rouge avec la probabilité ${{eval:r/(r+v)}}$, un vert avec la probabilité ${{eval:v/(r+v)}}$.",
+					"Le jeton vert peut être le premier, le deuxième ou le troisième : $3$ chemins, chacun de probabilité $\\left({{eval:r/(r+v)}}\\right)^2\\times{{eval:v/(r+v)}}={{eval:r*r*v/(r+v)^3}}$.",
+					"$3\\times{{eval:r*r*v/(r+v)^3}}={{eval:3*r*r*v/(r+v)^3}}$."
+				]
+			},
+			"hint": "Combien de chemins de l'arbre conviennent ? Ont-ils la même probabilité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["\\frac{256}{625}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["0{,}4096"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["\\frac{64}{625}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'un chemin de l'arbre : plusieurs ordres conviennent."
+			}
+		},
+		{
+			"description": "Échecs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois réponses fausses comptent aussi dans la probabilité du chemin."
+			}
+		},
+		{
+			"description": "Au moins une",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["\\frac{369}{625}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir au moins une réponse juste."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "2"
+			},
+			"answers": ["\\frac{54}{125}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "2"
+			},
+			"answers": ["0{,}432"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "2"
+			},
+			"answers": ["\\frac{18}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'un chemin de l'arbre : plusieurs ordres conviennent."
+			}
+		},
+		{
+			"description": "Exactement un rouge",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "2"
+			},
+			"answers": ["\\frac{36}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer exactement un jeton rouge."
+			}
+		},
+		{
+			"description": "Troisième tirage oublié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"v": "2"
+			},
+			"answers": ["\\frac{9}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le troisième jeton est vert : ce tirage compte aussi."
+			}
+		}
+	]
+}

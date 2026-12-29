@@ -1,0 +1,447 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Répéter une expérience : l'indépendance",
+		"id": "2410d7cc-4c64-4937-b38f-fce28f6cb667"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "f44cdadf-d14a-4e55-a73e-7ba08eb3361e",
+			"titre": "1ère G · Probabilité conditionnelle · Applications"
+		},
+		{
+			"id": "082d3e0c-c690-45ad-8e25-bdaa7543484b",
+			"titre": "1ère G · Arbres pondérés · Applications"
+		},
+		{
+			"id": "1b7e30dd-7eac-4142-9a59-e5d2962a29cc",
+			"titre": "1ère G · Arbres pondérés · Problèmes"
+		},
+		{
+			"id": "41a2c900-ec59-49f6-93d7-ec94d1d90408",
+			"titre": "1ère G · Indépendance · Applications"
+		},
+		{
+			"id": "795eb65d-e672-45bc-857e-79d745a50c05",
+			"titre": "1ère G · Répétition d'une épreuve de Bernoulli · Applications"
+		},
+		{
+			"id": "45160200-284f-4b2a-9532-ea88f068595a",
+			"titre": "1ère G · Répétition d'une épreuve de Bernoulli · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire quelle probabilité décrit une phrase ou un pourcentage : celle de A, de « A et B », de B sachant A ou de A sachant B",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+					"modele": "Méthode : quelle probabilité est demandée ?"
+				},
+				{
+					"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
+					"modele": "Méthode : un pourcentage, quelle probabilité ?"
+				},
+				{
+					"templateId": "31096bae-515c-40e9-8305-000c28258afb",
+					"modele": "Traduire un énoncé en notations de probabilités"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f6af5e47-f660-40ce-a688-02164b6fd2df",
+					"modele": "Quelle probabilité décrit la phrase : cas 1"
+				},
+				{
+					"templateId": "a694b7f7-cc77-455b-9980-3276e2537254",
+					"modele": "Quelle probabilité décrit la phrase : cas 2"
+				},
+				{
+					"templateId": "d641fc64-0e8b-4e2c-a763-17c1057fa20f",
+					"modele": "Quelle probabilité décrit la phrase : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité conditionnelle dans un tableau croisé",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "2745226e-c500-47f1-9f17-281aeace0a50",
+					"modele": "Méthode : dans un tableau croisé, quelle division ?"
+				},
+				{
+					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+					"modele": "Tableau croisé : probabilités conditionnelles sachant A"
+				},
+				{
+					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
+					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage"
+				},
+				{
+					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+					"modele": "Faux positifs : P_M(T) ou P_T(M)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+					"modele": "Tableau croisé : probabilité de A sachant B"
+				},
+				{
+					"templateId": "9afaf63d-6c25-4cb6-945c-02e4f86cf28e",
+					"modele": "Tableau croisé : probabilité de B sachant A"
+				},
+				{
+					"templateId": "95da97a4-e50a-472d-a8ac-29749cacc80c",
+					"modele": "Tableau croisé sans totaux : parmi les…"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de « A et B » quand je connais celle de B sachant A",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?"
+				},
+				{
+					"templateId": "15216ac9-b58a-4774-982f-17fb5d8b68e3",
+					"modele": "Calculer P(A et B) avec P(A) et P(B sachant A)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c199622b-8b8f-4127-a032-b9762e1e336a",
+					"modele": "Calculer P(A et B) : bien choisir le produit"
+				},
+				{
+					"templateId": "e4e08488-b70a-4bbd-9121-a6ee7d8569d5",
+					"modele": "Probabilité d'un « et » : énoncé en pourcentages"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de B sachant A quand je connais celle de « A et B »",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+					"modele": "Méthode : que calculer avec P(A) et P(A ∩ B) ?"
+				},
+				{
+					"templateId": "e0517333-8162-442c-8e9c-7591034bb4bf",
+					"modele": "Calculer P(B sachant A) avec P(A) et P(A et B)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "77dbd7ee-96e4-41a9-bee8-a7729965d571",
+					"modele": "Probabilité conditionnelle : bien choisir le quotient"
+				},
+				{
+					"templateId": "cd9bec57-790f-4b2c-9d55-997aa9db246f",
+					"modele": "Probabilité conditionnelle : énoncé en pourcentages"
+				}
+			]
+		},
+		{
+			"content": "Construire un arbre pondéré à partir d'un énoncé",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?"
+				},
+				{
+					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+					"modele": "Compléter une branche d'un arbre pondéré"
+				},
+				{
+					"templateId": "b28f4a68-de95-4437-9e5a-c423fce38ead",
+					"modele": "Construire un arbre pondéré"
+				},
+				{
+					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+					"modele": "Construire un arbre pondéré à partir d'un énoncé"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?"
+				},
+				{
+					"templateId": "4bea8daf-d15f-4bd9-8ddd-15e59a7d8a73",
+					"modele": "Compléter un arbre pondéré : cas 1"
+				},
+				{
+					"templateId": "73bd7b5d-1941-4993-8609-2592067d3ff9",
+					"modele": "Compléter un arbre pondéré : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'un évènement qui apparait au bout de plusieurs branches d'un arbre",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+					"modele": "Probabilité d'un chemin dans un arbre pondéré"
+				},
+				{
+					"templateId": "ca014a7e-30c1-4d41-a2bd-416fb698186c",
+					"modele": "Méthode : quand utiliser les probabilités totales ?"
+				},
+				{
+					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+					"modele": "Formule des probabilités totales"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9644b58-2c0d-46ee-acc9-58826b5a6727",
+					"modele": "Probabilité d'un évènement au bout de plusieurs branches : arbre 1"
+				},
+				{
+					"templateId": "65523dd1-1124-4f6c-a12b-5f5f94498068",
+					"modele": "Probabilité d'un évènement au bout de plusieurs branches : arbre 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de A sachant B quand l'arbre donne celle de B sachant A",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "209861fb-4b54-4b30-8a54-c264d024d258",
+					"modele": "Méthode : calculer une probabilité « inverse » (étapes)"
+				},
+				{
+					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+					"modele": "Probabilité « inverse » à partir d'un arbre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3de32945-7ac2-4d67-ae30-f9a7b56858e4",
+					"modele": "Remonter un arbre : cas 1"
+				},
+				{
+					"templateId": "3443eeb2-7cd7-42c9-8886-db76fb1b898d",
+					"modele": "Remonter un arbre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec des probabilités conditionnelles",
+			"group_name": "Arbres pondérés",
+			"entrainer": [
+				{
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?"
+				},
+				{
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"modele": "Test de dépistage"
+				},
+				{
+					"templateId": "201e64fd-6964-44a3-b250-51d2ae164e90",
+					"modele": "Problème à données mélangées : retrouver P_A(B), puis P(B), puis inverser"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?"
+				},
+				{
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"modele": "Test de dépistage"
+				},
+				{
+					"templateId": "201e64fd-6964-44a3-b250-51d2ae164e90",
+					"modele": "Problème à données mélangées : retrouver P_A(B), puis P(B), puis inverser"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux évènements sont indépendants",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "3b882e87-7572-403c-921b-367afc93a852",
+					"modele": "Méthode : justifier que deux évènements sont indépendants"
+				},
+				{
+					"templateId": "ebe7e788-3fdc-4d48-8429-ecc959f35349",
+					"modele": "Tester l'indépendance de deux événements"
+				},
+				{
+					"templateId": "ab35bb06-4828-4574-969b-25364b1d3c04",
+					"modele": "Indépendance lue sur un tableau d'effectifs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ab35bb06-4828-4574-969b-25364b1d3c04",
+					"modele": "Indépendance lue sur un tableau d'effectifs"
+				},
+				{
+					"templateId": "fcddb1e8-4fe3-408c-8e51-4c41195c457a",
+					"modele": "Deux évènements sont-ils indépendants : cas 1"
+				},
+				{
+					"templateId": "0df1d9d2-3a70-4b98-8d0f-8e22c382c56a",
+					"modele": "Deux évènements sont-ils indépendants : cas 2"
+				},
+				{
+					"templateId": "5d747014-8f5a-494b-9a0a-2df121e3abf0",
+					"modele": "Deux évènements sont-ils indépendants : cas 3"
+				},
+				{
+					"templateId": "2215e194-6e4c-45f2-9b80-87f9cb40c876",
+					"modele": "Deux évènements sont-ils indépendants : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité avec deux évènements indépendants",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "f213edb3-7b35-4a9e-b1e9-ee6bbf3f26e9",
+					"modele": "Méthode : utiliser l'indépendance de deux évènements"
+				},
+				{
+					"templateId": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
+					"modele": "Probabilité d'une réunion d'événements indépendants"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
+					"modele": "Probabilité d'une réunion d'événements indépendants"
+				},
+				{
+					"templateId": "903b9fd5-336f-4b40-8ec5-4d6a3bda5f2b",
+					"modele": "Utiliser l'indépendance : retrouver une probabilité"
+				},
+				{
+					"templateId": "b78c1386-4f87-4fd4-b957-614daf5c8aa1",
+					"modele": "Utiliser l'indépendance avec un évènement contraire"
+				}
+			]
+		},
+		{
+			"content": "Dire si les répétitions d'une épreuve sont indépendantes",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "9a3a524b-a492-4727-ab30-70a05a8603da",
+					"modele": "Reconnaître des épreuves indépendantes : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9a3a524b-a492-4727-ab30-70a05a8603da",
+					"modele": "Reconnaître des épreuves indépendantes : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Compléter l'arbre d'une épreuve de Bernoulli répétée deux, trois ou quatre fois",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+					"modele": "Arbre de trois épreuves de Bernoulli"
+				},
+				{
+					"templateId": "dd63a30a-1a9e-49c5-853a-acf108b8a15d",
+					"modele": "Compléter l'arbre de deux tirages avec remise"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dd63a30a-1a9e-49c5-853a-acf108b8a15d",
+					"modele": "Compléter l'arbre de deux tirages avec remise"
+				},
+				{
+					"templateId": "4c79583b-c4b9-4ca3-8323-ffc843c2222f",
+					"modele": "Arbre d'une épreuve répétée trois fois"
+				},
+				{
+					"templateId": "9dc2432e-3f29-4b8d-807c-1d4a70639fca",
+					"modele": "Arbre d'une épreuve répétée quatre fois"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité quand on répète une épreuve de Bernoulli, jusqu'à quatre fois",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "55f98836-2a12-47d2-be71-7d9d1e1f03f2",
+					"modele": "Méthode : répétition d'une épreuve, quel calcul ?"
+				},
+				{
+					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+					"modele": "Répéter une épreuve de Bernoulli"
+				},
+				{
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"modele": "Probabilités d'une répétition (n ⩽ 4)"
+				},
+				{
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"modele": "Deux épreuves indépendantes : « au moins une fois »"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8e705807-02e6-4f0e-a716-c983852969dd",
+					"modele": "Probabilité d'une épreuve répétée : cas 1"
+				},
+				{
+					"templateId": "b0734588-0222-4fa7-a54a-2995b102d4a8",
+					"modele": "Probabilité d'une épreuve répétée : cas 2"
+				},
+				{
+					"templateId": "ce25e6b7-def4-40cc-a1c3-a9886118836a",
+					"modele": "Probabilité d'une épreuve répétée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret où une épreuve se répète",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "a8ada6c5-093c-4fd3-bc4d-3df4e63e6bcb",
+					"modele": "Problème : jeux de hasard et répétitions"
+				},
+				{
+					"templateId": "414ae307-955a-4f9c-95c9-ca775e19d93e",
+					"modele": "Problème : la partie interrompue"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f2516d85-35eb-4991-a7b4-f5ad7ca7c15b",
+					"modele": "Problème où une épreuve se répète : cas 1"
+				},
+				{
+					"templateId": "56d06748-25b0-4ce6-bd91-c7b19fe98cdf",
+					"modele": "Problème où une épreuve se répète : cas 2"
+				},
+				{
+					"templateId": "1c14de1c-c007-450a-a688-c53d81e61d4e",
+					"modele": "Problème où une épreuve se répète : cas 3"
+				}
+			]
+		}
+	]
+}

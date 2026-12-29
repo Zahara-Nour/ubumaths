@@ -1,0 +1,791 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-003"
+	},
+	"title": "Choisir au jugé la droite qui ajuste le mieux un nuage",
+	"description": "Quatre droites : la bonne, une décalée, une dans le mauvais sens, une qui joint le premier et le dernier point.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quatre droites sont tracées sur ce nuage de points.\n\n```courbe\nx: 0 ; 9\ny: 0 ; 26\ngrille: 1 ; 2\npoints: A(1 ; {{eval:(a)*1+b+(7)}}), B(2 ; {{eval:(a)*2+b+(-1)}}), C(3 ; {{eval:(a)*3+b+(n3)}}), D(4 ; {{eval:(a)*4+b+(n4)}}), E(5 ; {{eval:(a)*5+b+(n5)}}), F(6 ; {{eval:(a)*6+b+(n6)}}), G(7 ; {{eval:(a)*7+b+(1)}}), H(8 ; {{eval:(a)*8+b+(0)}})\nf(x) = ({{eval:a}})*x+({{b}})   bleu   nom=d_1\ng(x) = ({{eval:a}})*x+({{eval:b-5}})   rouge   nom=d_2\nh(x) = ({{eval:-(a)}})*x+({{eval:b+9*(a)}})   vert   nom=d_3\nk(x) = ({{eval:a-(7)/7;d}})*x+({{eval:b+7+(7)/7}})   orange   nom=d_4\ntaille: grande\ndescription: Nuage de huit points et quatre droites : d₁ (bleue), d₂ (rouge), d₃ (verte), d₄ (orange).\n```\n\nLa droite qui ajuste le mieux ce nuage est :\n\n```choix\nmelanger: non\n- $d_1$ (bleue)\n- $d_2$ (rouge)\n- $d_3$ (verte)\n- $d_4$ (orange)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "4..6"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise droite",
+							"message": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise droite",
+							"message": "Cette droite ne va pas dans le sens du nuage."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise droite",
+							"message": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bonne droite d'ajustement suit la direction du nuage et passe près du plus grand nombre de points, avec des points de chaque côté.",
+					"La droite $d_1$ passe tout près de sept points sur huit ; un seul point est loin d'elle."
+				]
+			},
+			"hint": "Écarte les droites qui ne vont pas dans la direction du nuage, puis celles qui passent loin de la plupart des points."
+		},
+		{
+			"statement": "Quatre droites sont tracées sur ce nuage de points.\n\n```courbe\nx: 0 ; 9\ny: 0 ; 26\ngrille: 1 ; 2\npoints: A(1 ; {{eval:(-a)*1+b+(-7)}}), B(2 ; {{eval:(-a)*2+b+(-1)}}), C(3 ; {{eval:(-a)*3+b+(n3)}}), D(4 ; {{eval:(-a)*4+b+(n4)}}), E(5 ; {{eval:(-a)*5+b+(n5)}}), F(6 ; {{eval:(-a)*6+b+(n6)}}), G(7 ; {{eval:(-a)*7+b+(-1)}}), H(8 ; {{eval:(-a)*8+b+(0)}})\nf(x) = ({{eval:-a}})*x+({{eval:b+5}})   bleu   nom=d_1\ng(x) = ({{eval:-a}})*x+({{b}})   rouge   nom=d_2\nh(x) = ({{eval:-(-a)}})*x+({{eval:b+9*(-a)}})   vert   nom=d_3\nk(x) = ({{eval:-a-(-7)/7;d}})*x+({{eval:b+-7+(-7)/7}})   orange   nom=d_4\ntaille: grande\ndescription: Nuage de huit points et quatre droites : d₁ (bleue), d₂ (rouge), d₃ (verte), d₄ (orange).\n```\n\nLa droite qui ajuste le mieux ce nuage est :\n\n```choix\nmelanger: non\n- $d_1$ (bleue)\n- $d_2$ (rouge)\n- $d_3$ (verte)\n- $d_4$ (orange)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "19..21"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise droite",
+							"message": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise droite",
+							"message": "Cette droite ne va pas dans le sens du nuage."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise droite",
+							"message": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bonne droite d'ajustement suit la direction du nuage et passe près du plus grand nombre de points, avec des points de chaque côté.",
+					"La droite $d_2$ passe tout près de sept points sur huit ; un seul point est loin d'elle."
+				]
+			},
+			"hint": "Écarte les droites qui ne vont pas dans la direction du nuage, puis celles qui passent loin de la plupart des points."
+		},
+		{
+			"statement": "Quatre droites sont tracées sur ce nuage de points.\n\n```courbe\nx: 0 ; 9\ny: 0 ; 26\ngrille: 1 ; 2\npoints: A(1 ; {{eval:(a)*1+b+(7)}}), B(2 ; {{eval:(a)*2+b+(-1)}}), C(3 ; {{eval:(a)*3+b+(n3)}}), D(4 ; {{eval:(a)*4+b+(n4)}}), E(5 ; {{eval:(a)*5+b+(n5)}}), F(6 ; {{eval:(a)*6+b+(n6)}}), G(7 ; {{eval:(a)*7+b+(1)}}), H(8 ; {{eval:(a)*8+b+(0)}})\nf(x) = ({{eval:a}})*x+({{eval:b-5}})   bleu   nom=d_1\ng(x) = ({{eval:-(a)}})*x+({{eval:b+9*(a)}})   rouge   nom=d_2\nh(x) = ({{eval:a}})*x+({{b}})   vert   nom=d_3\nk(x) = ({{eval:a-(7)/7;d}})*x+({{eval:b+7+(7)/7}})   orange   nom=d_4\ntaille: grande\ndescription: Nuage de huit points et quatre droites : d₁ (bleue), d₂ (rouge), d₃ (verte), d₄ (orange).\n```\n\nLa droite qui ajuste le mieux ce nuage est :\n\n```choix\nmelanger: non\n- $d_1$ (bleue)\n- $d_2$ (rouge)\n- $d_3$ (verte)\n- $d_4$ (orange)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "4..6"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise droite",
+							"message": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise droite",
+							"message": "Cette droite ne va pas dans le sens du nuage."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise droite",
+							"message": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bonne droite d'ajustement suit la direction du nuage et passe près du plus grand nombre de points, avec des points de chaque côté.",
+					"La droite $d_3$ passe tout près de sept points sur huit ; un seul point est loin d'elle."
+				]
+			},
+			"hint": "Écarte les droites qui ne vont pas dans la direction du nuage, puis celles qui passent loin de la plupart des points."
+		},
+		{
+			"statement": "Quatre droites sont tracées sur ce nuage de points.\n\n```courbe\nx: 0 ; 9\ny: 0 ; 26\ngrille: 1 ; 2\npoints: A(1 ; {{eval:(-a)*1+b+(-7)}}), B(2 ; {{eval:(-a)*2+b+(-1)}}), C(3 ; {{eval:(-a)*3+b+(n3)}}), D(4 ; {{eval:(-a)*4+b+(n4)}}), E(5 ; {{eval:(-a)*5+b+(n5)}}), F(6 ; {{eval:(-a)*6+b+(n6)}}), G(7 ; {{eval:(-a)*7+b+(-1)}}), H(8 ; {{eval:(-a)*8+b+(0)}})\nf(x) = ({{eval:-a}})*x+({{eval:b+5}})   bleu   nom=d_1\ng(x) = ({{eval:-(-a)}})*x+({{eval:b+9*(-a)}})   rouge   nom=d_2\nh(x) = ({{eval:-a-(-7)/7;d}})*x+({{eval:b+-7+(-7)/7}})   vert   nom=d_3\nk(x) = ({{eval:-a}})*x+({{b}})   orange   nom=d_4\ntaille: grande\ndescription: Nuage de huit points et quatre droites : d₁ (bleue), d₂ (rouge), d₃ (verte), d₄ (orange).\n```\n\nLa droite qui ajuste le mieux ce nuage est :\n\n```choix\nmelanger: non\n- $d_1$ (bleue)\n- $d_2$ (rouge)\n- $d_3$ (verte)\n- $d_4$ (orange)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "19..21"
+				},
+				{
+					"name": "n3",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n4",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n5",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n6",
+					"expression": "-1..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise droite",
+							"message": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvaise droite",
+							"message": "Cette droite ne va pas dans le sens du nuage."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise droite",
+							"message": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bonne droite d'ajustement suit la direction du nuage et passe près du plus grand nombre de points, avec des points de chaque côté.",
+					"La droite $d_4$ passe tout près de sept points sur huit ; un seul point est loin d'elle."
+				]
+			},
+			"hint": "Écarte les droites qui ne vont pas dans la direction du nuage, puis celles qui passent loin de la plupart des points."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "0",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "0",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "0",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "0",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "5",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "19",
+				"n3": "0",
+				"n4": "0",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "19",
+				"n3": "0",
+				"n4": "0",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "19",
+				"n3": "0",
+				"n4": "0",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "19",
+				"n3": "0",
+				"n4": "0",
+				"n5": "-1",
+				"n6": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "21",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "21",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "21",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "21",
+				"n3": "0",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "6",
+				"n3": "1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "6",
+				"n3": "1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "6",
+				"n3": "1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "6",
+				"n3": "1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n3": "-1",
+				"n4": "-1",
+				"n5": "1",
+				"n6": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "20",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "20",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "20",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "20",
+				"n3": "-1",
+				"n4": "1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "21",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "21",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite a la bonne direction, mais presque tous les points sont du même côté."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "21",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite ne va pas dans le sens du nuage."
+			}
+		},
+		{
+			"description": "Mauvaise droite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "21",
+				"n3": "1",
+				"n4": "-1",
+				"n5": "-1",
+				"n6": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite joint le premier et le dernier point, mais elle passe loin des autres."
+			}
+		}
+	]
+}

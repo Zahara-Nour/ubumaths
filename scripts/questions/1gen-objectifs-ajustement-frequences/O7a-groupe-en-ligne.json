@@ -1,0 +1,553 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "1GEN-001"
+	},
+	"title": "Calculer une fréquence conditionnelle : cas 1",
+	"description": "Le groupe étudié est une ligne du tableau.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{a1}} ; {{a2}}\nGarçons = {{b1}} ; {{b2}}\ncoin: Sexe \\ Régime\n```\n\nDonne le pourcentage arrondi à $0{,}1\\,\\%$ près.\n\nParmi les garçons, la part des internes est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "12..95"
+				},
+				{
+					"name": "a2",
+					"expression": "12..95"
+				},
+				{
+					"name": "b1",
+					"expression": "12..95"
+				},
+				{
+					"name": "b2",
+					"expression": "12..95"
+				}
+			],
+			"conditions": [
+				"(round(1000*b1/(b1+b2))/10) - (round(1000*b1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*b1/(b1+b2))/10) - (round(1000*b1/(a1+b1))/10) != 0",
+				"(round(1000*b1/(b1+b2))/10) - (round(1000*b1+b2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*b1/(a1+a2+b1+b2))/10) - (round(1000*b1/(a1+b1))/10) != 0",
+				"(round(1000*b1/(a1+a2+b1+b2))/10) - (round(1000*b1+b2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*b1/(a1+b1))/10) - (round(1000*b1+b2/(a1+a2+b1+b2))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(1000*b1/(b1+b2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*b1/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : on regarde seulement les garçons."
+						},
+						{
+							"answer": "{{eval:round(1000*b1/(a1+b1))/10;d}}",
+							"label": "Condition inversée",
+							"message": "Tu as divisé par l'effectif de l'autre groupe : on regarde les garçons."
+						},
+						{
+							"answer": "{{eval:round(1000*b1+b2/(a1+a2+b1+b2))/10;d}}",
+							"label": "Part du groupe",
+							"message": "Tu as calculé la part du groupe dans l'ensemble."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regarde seulement les garçons : l'effectif de ce groupe est ${{eval:b1+b2}}$.",
+					"Dans ce groupe, on compte ${{b1}}$ : c'est la case à lire.",
+					"$\\dfrac{ {{b1}} }{ {{eval:b1+b2}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*b1/(b1+b2))/10;d}}\\,\\% }$."
+				]
+			},
+			"hint": "Le mot « parmi » donne le groupe étudié. Quel est l'effectif de ce groupe ? C'est lui qui va au dénominateur."
+		},
+		{
+			"statement": "Le tableau donne l'avis des spectateurs d'un film selon leur âge.\n\n```tableau-croise\nlignes: Moins de 25 ans ; 25 ans et plus\ncolonnes: Avis favorable ; Avis défavorable\nMoins de 25 ans = {{a1}} ; {{a2}}\n25 ans et plus = {{b1}} ; {{b2}}\ncoin: Âge \\ Avis\n```\n\nDonne le pourcentage arrondi à $0{,}1\\,\\%$ près.\n\nParmi les moins de 25 ans, la part des avis favorables est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "12..95"
+				},
+				{
+					"name": "a2",
+					"expression": "12..95"
+				},
+				{
+					"name": "b1",
+					"expression": "12..95"
+				},
+				{
+					"name": "b2",
+					"expression": "12..95"
+				}
+			],
+			"conditions": [
+				"(round(1000*a1/(a1+a2))/10) - (round(1000*a1/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a1/(a1+a2))/10) - (round(1000*a1/(a1+b1))/10) != 0",
+				"(round(1000*a1/(a1+a2))/10) - (round(1000*a1+a2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a1/(a1+a2+b1+b2))/10) - (round(1000*a1/(a1+b1))/10) != 0",
+				"(round(1000*a1/(a1+a2+b1+b2))/10) - (round(1000*a1+a2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*a1/(a1+b1))/10) - (round(1000*a1+a2/(a1+a2+b1+b2))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(1000*a1/(a1+a2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a1/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : on regarde seulement les moins de 25 ans."
+						},
+						{
+							"answer": "{{eval:round(1000*a1/(a1+b1))/10;d}}",
+							"label": "Condition inversée",
+							"message": "Tu as divisé par l'effectif de l'autre groupe : on regarde les moins de 25 ans."
+						},
+						{
+							"answer": "{{eval:round(1000*a1+a2/(a1+a2+b1+b2))/10;d}}",
+							"label": "Part du groupe",
+							"message": "Tu as calculé la part du groupe dans l'ensemble."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regarde seulement les moins de 25 ans : l'effectif de ce groupe est ${{eval:a1+a2}}$.",
+					"Dans ce groupe, on compte ${{a1}}$ : c'est la case à lire.",
+					"$\\dfrac{ {{a1}} }{ {{eval:a1+a2}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*a1/(a1+a2))/10;d}}\\,\\% }$."
+				]
+			},
+			"hint": "Le mot « parmi » donne le groupe étudié. Quel est l'effectif de ce groupe ? C'est lui qui va au dénominateur."
+		},
+		{
+			"statement": "Le tableau donne la répartition des foyers d'une commune selon leur logement et le tri des déchets.\n\n```tableau-croise\nlignes: Maison ; Appartement\ncolonnes: Trie ; Ne trie pas\nMaison = {{a1}} ; {{a2}}\nAppartement = {{b1}} ; {{b2}}\ncoin: Logement \\ Tri\n```\n\nDonne le pourcentage arrondi à $0{,}1\\,\\%$ près.\n\nParmi les foyers en appartement, la part de ceux qui ne trient pas est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "12..95"
+				},
+				{
+					"name": "a2",
+					"expression": "12..95"
+				},
+				{
+					"name": "b1",
+					"expression": "12..95"
+				},
+				{
+					"name": "b2",
+					"expression": "12..95"
+				}
+			],
+			"conditions": [
+				"(round(1000*b2/(b1+b2))/10) - (round(1000*b2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*b2/(b1+b2))/10) - (round(1000*b2/(a2+b2))/10) != 0",
+				"(round(1000*b2/(b1+b2))/10) - (round(1000*b1+b2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*b2/(a1+a2+b1+b2))/10) - (round(1000*b2/(a2+b2))/10) != 0",
+				"(round(1000*b2/(a1+a2+b1+b2))/10) - (round(1000*b1+b2/(a1+a2+b1+b2))/10) != 0",
+				"(round(1000*b2/(a2+b2))/10) - (round(1000*b1+b2/(a1+a2+b1+b2))/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(1000*b2/(b1+b2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*b2/(a1+a2+b1+b2))/10;d}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : on regarde seulement les foyers en appartement."
+						},
+						{
+							"answer": "{{eval:round(1000*b2/(a2+b2))/10;d}}",
+							"label": "Condition inversée",
+							"message": "Tu as divisé par l'effectif de l'autre groupe : on regarde les foyers en appartement."
+						},
+						{
+							"answer": "{{eval:round(1000*b1+b2/(a1+a2+b1+b2))/10;d}}",
+							"label": "Part du groupe",
+							"message": "Tu as calculé la part du groupe dans l'ensemble."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regarde seulement les foyers en appartement : l'effectif de ce groupe est ${{eval:b1+b2}}$.",
+					"Dans ce groupe, on compte ${{b2}}$ : c'est la case à lire.",
+					"$\\dfrac{ {{b2}} }{ {{eval:b1+b2}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(1000*b2/(b1+b2))/10;d}}\\,\\% }$."
+				]
+			},
+			"hint": "Le mot « parmi » donne le groupe étudié. Quel est l'effectif de ce groupe ? C'est lui qui va au dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "53",
+				"a2": "31",
+				"b1": "62",
+				"b2": "95"
+			},
+			"answers": ["39.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "53",
+				"a2": "31",
+				"b1": "62",
+				"b2": "95"
+			},
+			"answers": ["25.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on regarde seulement les garçons."
+			}
+		},
+		{
+			"description": "Condition inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "53",
+				"a2": "31",
+				"b1": "62",
+				"b2": "95"
+			},
+			"answers": ["53.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de l'autre groupe : on regarde les garçons."
+			}
+		},
+		{
+			"description": "Part du groupe",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "53",
+				"a2": "31",
+				"b1": "62",
+				"b2": "95"
+			},
+			"answers": ["6200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la part du groupe dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "18",
+				"a2": "21",
+				"b1": "80",
+				"b2": "24"
+			},
+			"answers": ["76.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "18",
+				"a2": "21",
+				"b1": "80",
+				"b2": "24"
+			},
+			"answers": ["55.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on regarde seulement les garçons."
+			}
+		},
+		{
+			"description": "Condition inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "18",
+				"a2": "21",
+				"b1": "80",
+				"b2": "24"
+			},
+			"answers": ["81.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de l'autre groupe : on regarde les garçons."
+			}
+		},
+		{
+			"description": "Part du groupe",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "18",
+				"a2": "21",
+				"b1": "80",
+				"b2": "24"
+			},
+			"answers": ["8000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la part du groupe dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["40.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["24.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on regarde seulement les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Condition inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["75.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de l'autre groupe : on regarde les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Part du groupe",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "58",
+				"a2": "86",
+				"b1": "19",
+				"b2": "76"
+			},
+			"answers": ["5800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la part du groupe dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "39",
+				"a2": "16",
+				"b1": "23",
+				"b2": "67"
+			},
+			"answers": ["70.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "39",
+				"a2": "16",
+				"b1": "23",
+				"b2": "67"
+			},
+			"answers": ["26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on regarde seulement les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Condition inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "39",
+				"a2": "16",
+				"b1": "23",
+				"b2": "67"
+			},
+			"answers": ["62.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de l'autre groupe : on regarde les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Part du groupe",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "39",
+				"a2": "16",
+				"b1": "23",
+				"b2": "67"
+			},
+			"answers": ["3900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la part du groupe dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "65",
+				"a2": "20",
+				"b1": "42",
+				"b2": "23"
+			},
+			"answers": ["35.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "65",
+				"a2": "20",
+				"b1": "42",
+				"b2": "23"
+			},
+			"answers": ["15.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on regarde seulement les foyers en appartement."
+			}
+		},
+		{
+			"description": "Condition inversée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "65",
+				"a2": "20",
+				"b1": "42",
+				"b2": "23"
+			},
+			"answers": ["53.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de l'autre groupe : on regarde les foyers en appartement."
+			}
+		},
+		{
+			"description": "Part du groupe",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "65",
+				"a2": "20",
+				"b1": "42",
+				"b2": "23"
+			},
+			"answers": ["4200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la part du groupe dans l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "82",
+				"a2": "66",
+				"b1": "19",
+				"b2": "84"
+			},
+			"answers": ["81.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "82",
+				"a2": "66",
+				"b1": "19",
+				"b2": "84"
+			},
+			"answers": ["33.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on regarde seulement les foyers en appartement."
+			}
+		},
+		{
+			"description": "Condition inversée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "82",
+				"a2": "66",
+				"b1": "19",
+				"b2": "84"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de l'autre groupe : on regarde les foyers en appartement."
+			}
+		},
+		{
+			"description": "Part du groupe",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "82",
+				"a2": "66",
+				"b1": "19",
+				"b2": "84"
+			},
+			"answers": ["1900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la part du groupe dans l'ensemble."
+			}
+		}
+	]
+}

@@ -1,0 +1,514 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-045"
+	},
+	"title": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 1",
+	"description": "La valeur de x est donnée.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On étudie la recette $y$ d'un glacier (en centaines d'euros) en fonction de la température $x$ (en °C). Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$.\n\nPour une température de ${{x0}}$ °C, on estime la recette à $?$ centaines d'euros.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "10..30"
+				},
+				{
+					"name": "x0",
+					"expression": "18..34"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(u*x0/10+b) - (b*x0+u/10) != 0",
+				"(u*x0/10+b) - (u*x0/10) != 0",
+				"(u*x0/10+b) - (u/10+b+x0) != 0",
+				"(b*x0+u/10) - (u*x0/10) != 0",
+				"(b*x0+u/10) - (u/10+b+x0) != 0",
+				"(u*x0/10) - (u/10+b+x0) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*x0/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*x0+u/10;d}}",
+							"label": "Coefficients échangés",
+							"message": "Tu as échangé les coefficients : c'est a qui multiplie x."
+						},
+						{
+							"answer": "{{eval:u*x0/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						},
+						{
+							"answer": "{{eval:u/10+b+x0;d}}",
+							"label": "Addition au lieu du produit",
+							"message": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{x0}}$ : $y={{eval:u/10;d}}\\times{{x0}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:u*x0/10+b;d}} }$."
+				]
+			},
+			"hint": "Dans l'équation, que représente x ? Remplace-le par la valeur donnée."
+		},
+		{
+			"statement": "On étudie l'autonomie $y$ d'un téléphone (en heures) en fonction de son âge $x$ (en années). Une droite d'ajustement a pour équation $y=-{{eval:u/10;d}}x+{{b}}$.\n\nPour un téléphone de ${{x0}}$ ans, on estime l'autonomie à $?$ heures.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "30..45"
+				},
+				{
+					"name": "x0",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(-u*x0/10+b) - (b*x0-u/10) != 0",
+				"(-u*x0/10+b) - (-u*x0/10) != 0",
+				"(-u*x0/10+b) - (-u/10+b+x0) != 0",
+				"(b*x0-u/10) - (-u*x0/10) != 0",
+				"(b*x0-u/10) - (-u/10+b+x0) != 0",
+				"(-u*x0/10) - (-u/10+b+x0) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-u*x0/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*x0-u/10;d}}",
+							"label": "Coefficients échangés",
+							"message": "Tu as échangé les coefficients : c'est a qui multiplie x."
+						},
+						{
+							"answer": "{{eval:-u*x0/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						},
+						{
+							"answer": "{{eval:-u/10+b+x0;d}}",
+							"label": "Addition au lieu du produit",
+							"message": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{x0}}$ : $y={{eval:-u/10;d}}\\times{{x0}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:-u*x0/10+b;d}} }$."
+				]
+			},
+			"hint": "Dans l'équation, que représente x ? Remplace-le par la valeur donnée."
+		},
+		{
+			"statement": "On étudie la hauteur $y$ d'un plant (en cm) en fonction du nombre $x$ de semaines. Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$.\n\nAu bout de ${{x0}}$ semaines, on estime la hauteur du plant à $?$ cm.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "5..20"
+				},
+				{
+					"name": "x0",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"(u*x0/10+b) - (b*x0+u/10) != 0",
+				"(u*x0/10+b) - (u*x0/10) != 0",
+				"(u*x0/10+b) - (u/10+b+x0) != 0",
+				"(b*x0+u/10) - (u*x0/10) != 0",
+				"(b*x0+u/10) - (u/10+b+x0) != 0",
+				"(u*x0/10) - (u/10+b+x0) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*x0/10+b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*x0+u/10;d}}",
+							"label": "Coefficients échangés",
+							"message": "Tu as échangé les coefficients : c'est a qui multiplie x."
+						},
+						{
+							"answer": "{{eval:u*x0/10;d}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter b."
+						},
+						{
+							"answer": "{{eval:u/10+b+x0;d}}",
+							"label": "Addition au lieu du produit",
+							"message": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{x0}}$ : $y={{eval:u/10;d}}\\times{{x0}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:u*x0/10+b;d}} }$."
+				]
+			},
+			"hint": "Dans l'équation, que représente x ? Remplace-le par la valeur donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "14",
+				"x0": "30"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "14",
+				"x0": "30"
+			},
+			"answers": ["423.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "14",
+				"x0": "30"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "14",
+				"x0": "30"
+			},
+			"answers": ["47.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "15",
+				"b": "12",
+				"x0": "21"
+			},
+			"answers": ["43.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "15",
+				"b": "12",
+				"x0": "21"
+			},
+			"answers": ["253.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "15",
+				"b": "12",
+				"x0": "21"
+			},
+			"answers": ["31.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"u": "15",
+				"b": "12",
+				"x0": "21"
+			},
+			"answers": ["34.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "35",
+				"b": "31",
+				"x0": "6"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "35",
+				"b": "31",
+				"x0": "6"
+			},
+			"answers": ["182.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "35",
+				"b": "31",
+				"x0": "6"
+			},
+			"answers": ["-21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"u": "35",
+				"b": "31",
+				"x0": "6"
+			},
+			"answers": ["33.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"b": "31",
+				"x0": "2"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"b": "31",
+				"x0": "2"
+			},
+			"answers": ["59.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"b": "31",
+				"x0": "2"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"b": "31",
+				"x0": "2"
+			},
+			"answers": ["30.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "39",
+				"b": "18",
+				"x0": "5"
+			},
+			"answers": ["37.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "39",
+				"b": "18",
+				"x0": "5"
+			},
+			"answers": ["93.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "39",
+				"b": "18",
+				"x0": "5"
+			},
+			"answers": ["19.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 2,
+			"variables": {
+				"u": "39",
+				"b": "18",
+				"x0": "5"
+			},
+			"answers": ["26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "27",
+				"b": "7",
+				"x0": "12"
+			},
+			"answers": ["39.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients échangés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "27",
+				"b": "7",
+				"x0": "12"
+			},
+			"answers": ["86.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coefficients : c'est a qui multiplie x."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "27",
+				"b": "7",
+				"x0": "12"
+			},
+			"answers": ["32.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter b."
+			}
+		},
+		{
+			"description": "Addition au lieu du produit",
+			"variationIndex": 2,
+			"variables": {
+				"u": "27",
+				"b": "7",
+				"x0": "12"
+			},
+			"answers": ["21.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ax, il y a un produit : multiplie a par la valeur de x."
+			}
+		}
+	]
+}

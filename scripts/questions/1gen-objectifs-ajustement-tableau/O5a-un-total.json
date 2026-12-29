@@ -1,0 +1,526 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "1GEN-006"
+	},
+	"title": "Choisir la formule de tableur : cas 1",
+	"description": "Formule d'un total de ligne, de colonne, ou de tout le tableau.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une feuille de calcul contient le tableau croisé des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n|   | A | B | C | D |\n|---|---|---|---|---|\n| 1 |   | Vélo | Bus | Total |\n| 2 | Filles | {{a1}} | {{a2}} |   |\n| 3 | Garçons | {{b1}} | {{b2}} |   |\n| 4 | Total |   |   |   |\n\nQuelle formule écrire en D3 pour obtenir le nombre total de garçons ?\n\n```choix\n- =SOMME(B3:C3)\n- =SOMME(B2:B3)\n- =SOMME(B3:D3)\n- =B3*C3\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "5..40"
+				},
+				{
+					"name": "a2",
+					"expression": "5..40"
+				},
+				{
+					"name": "b1",
+					"expression": "5..40"
+				},
+				{
+					"name": "b2",
+					"expression": "5..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette plage additionne la colonne Vélo, filles et garçons."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Un total est une somme, pas un produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les garçons sont sur la ligne 3, dans les colonnes B et C.",
+					"La formule est **=SOMME(B3:C3)**."
+				]
+			},
+			"hint": "Une plage « de… à… » s'écrit avec deux-points. Repère les cellules à additionner : sont-elles sur la même ligne ou dans la même colonne ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient le tableau croisé des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n|   | A | B | C | D |\n|---|---|---|---|---|\n| 1 |   | Vélo | Bus | Total |\n| 2 | Filles | {{a1}} | {{a2}} |   |\n| 3 | Garçons | {{b1}} | {{b2}} |   |\n| 4 | Total |   |   |   |\n\nQuelle formule écrire en C4 pour obtenir le nombre total d'élèves qui viennent en bus ?\n\n```choix\n- =SOMME(C2:C3)\n- =SOMME(B2:C2)\n- =SOMME(C2:C4)\n- =SOMME(B4:C4)\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "5..40"
+				},
+				{
+					"name": "a2",
+					"expression": "5..40"
+				},
+				{
+					"name": "b1",
+					"expression": "5..40"
+				},
+				{
+					"name": "b2",
+					"expression": "5..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette plage additionne la ligne des filles."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les élèves qui viennent en bus sont dans la colonne C, lignes 2 et 3.",
+					"La formule est **=SOMME(C2:C3)**."
+				]
+			},
+			"hint": "Une plage « de… à… » s'écrit avec deux-points. Repère les cellules à additionner : sont-elles sur la même ligne ou dans la même colonne ?"
+		},
+		{
+			"statement": "Une feuille de calcul contient le tableau croisé des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n|   | A | B | C | D |\n|---|---|---|---|---|\n| 1 |   | Vélo | Bus | Total |\n| 2 | Filles | {{a1}} | {{a2}} |   |\n| 3 | Garçons | {{b1}} | {{b2}} |   |\n| 4 | Total |   |   |   |\n\nLes cellules B4 et C4 contiennent déjà les totaux des colonnes. Quelle formule écrire en D4 pour obtenir le nombre total d'élèves ?\n\n```choix\n- =SOMME(B4:C4)\n- =SOMME(B2:C2)\n- =SOMME(B4:D4)\n- =SOMME(B2:C4)\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "5..40"
+				},
+				{
+					"name": "a2",
+					"expression": "5..40"
+				},
+				{
+					"name": "b1",
+					"expression": "5..40"
+				},
+				{
+					"name": "b2",
+					"expression": "5..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette plage additionne seulement les filles."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Cette plage compte chaque élève deux fois : dans sa case, puis dans le total de sa colonne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est la somme des totaux des deux colonnes, en B4 et C4.",
+					"La formule est **=SOMME(B4:C4)**."
+				]
+			},
+			"hint": "Une plage « de… à… » s'écrit avec deux-points. Repère les cellules à additionner : sont-elles sur la même ligne ou dans la même colonne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage additionne la colonne Vélo, filles et garçons."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "25",
+				"a2": "14",
+				"b1": "30",
+				"b2": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total est une somme, pas un produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage additionne la colonne Vélo, filles et garçons."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "9",
+				"a2": "39",
+				"b1": "11",
+				"b2": "28"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total est une somme, pas un produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage additionne la ligne des filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "8",
+				"a2": "37",
+				"b1": "18",
+				"b2": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage additionne la ligne des filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "10",
+				"a2": "32",
+				"b1": "31",
+				"b2": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage additionne seulement les filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "20",
+				"a2": "10",
+				"b1": "40",
+				"b2": "32"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage compte chaque élève deux fois : dans sa case, puis dans le total de sa colonne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage additionne seulement les filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage contient la cellule où tu écris la formule : le tableur ne peut pas calculer."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "8",
+				"a2": "12",
+				"b1": "19",
+				"b2": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette plage compte chaque élève deux fois : dans sa case, puis dans le total de sa colonne."
+			}
+		}
+	]
+}
