@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : après validation des paquets du groupe 1, proposer ceux de « Règles de calcul et normes ».
-- **En attente de David** : valider les paquets du groupe « Calculer un produit scalaire » (étape 2).
+- **Prochaine action** : proposer les paquets du groupe 2, « Règles de calcul et normes ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -90,7 +90,7 @@ Laissés au chapitre « géométrie repérée » : vecteur normal, projeté orth
 
 ## Étape 2 : les deux paquets
 
-**Calculer un produit scalaire : PROPOSÉ le 2026-12-29, en attente de validation.** 16 modèles à créer. Tous les modèles
+**Calculer un produit scalaire : validé par David le 2026-12-29.** 16 modèles à créer. Tous les modèles
 repris sont publiés et de niveau 1re spé ; `ba8ae428` sert aussi à une série Préparation de Tle spé : ne pas le modifier.
 
 1. Avec un projeté orthogonal
