@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : relevé fait, liste de 27 objectifs en cinq groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : étape 2, paquets du premier groupe à proposer.
-- **En attente de David** : rien.
+- **Prochaine action** : étape 2, paquets du deuxième groupe, une fois le premier validé.
+- **En attente de David** : validation des paquets du groupe « Trouver une primitive ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
@@ -95,3 +95,37 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - 25 et 27 sont des ajouts : aucun point ne les demande, mais le programme lie ces équations à la modélisation. Le chapitre n'a
   qu'un modèle de problème (`2595443d`, niveau Tle complémentaires).
 - 23 et 24 vont un peu au-delà de 465, qui ne cite que y′ = ay ; un modèle publié (`624bf511`) traite déjà y′ = ay + b.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**.
+
+**Trouver une primitive : proposé le 2026-12-29, à valider.** 16 modèles à créer.
+
+1. Vérifier si une fonction est une primitive d'une autre
+   - M'entraîner : `4329e837` (réponse oui ou non).
+   - Me tester, à créer, quatre fonctions F proposées dont une seule convient : F est un produit, comme (2x − 1)eˣ ; F est une
+     composée, comme ln(x² + 3), où l'erreur est d'oublier u′.
+2. Trouver une primitive à partir d'une autre
+   - M'entraîner : `3dbc5a7b`.
+   - Me tester, à créer : F donnée, que l'élève ne saurait pas trouver seul, comme (x − 1)eˣ, et G(a) = b ; donner G(x).
+3. Variations d'une primitive à partir de la courbe de f
+   - M'entraîner : `e6f2aed3` (sa v1 demande la convexité de F) ; et le modèle neuf « signe constant ».
+   - Me tester, à créer : f change de signe ; f garde un signe constant mais change de sens (l'erreur : lire les variations de f).
+4. Primitive d'un polynôme
+   - M'entraîner : `fe25be0a` ; et le modèle neuf « produit ».
+   - Me tester, à créer : somme de termes (tiré de v5) ; produit à développer d'abord, comme (x + 1)(2x − 3).
+5. 1/x, 1/xⁿ ou 1/√x
+   - M'entraîner : `d0930e8c`, `9f47bf89`, `10c6d48e` ; et les modèles neufs « 1/xⁿ » et « quotient ».
+   - Me tester, à créer, chacun dans une somme : a/x ; a/xⁿ avec n ≥ 2 ; a/√x ; quotient à séparer, comme (x² + 3)/x.
+6. eˣ, sin x ou cos x
+   - M'entraîner : `b46ed512`, `31789847`, `e002fdd3`, `23402520`.
+   - Me tester, à créer : a eˣ + bx + c ; a cos x + b sin x (les signes).
+7. La primitive qui prend une valeur donnée
+   - M'entraîner : `fe25be0a`, `d0930e8c`, `23402520`.
+   - Me tester, à créer : polynôme, condition ailleurs qu'en 0 (tiré de v1 de `fe25be0a`) ; avec ln x, 1/x² ou 1/√x,
+     condition en 1 ; avec eˣ ou cos x, condition en 0 (l'erreur : e⁰ ou cos 0 pris égal à 0).
+
+Tous les modèles repris ont le niveau Tle spé. `4329e837`, `3dbc5a7b`, `fe25be0a`, `d0930e8c`, `9f47bf89`, `10c6d48e` et `b46ed512`
+servent aussi à des séries de Tle complémentaires : repris tels quels. Pour 4 à 6, toute primitive juste est acceptée, quelle
+que soit la constante (`answerKind: primitive`). `d0930e8c` contient aussi eˣ (v1, v5).
