@@ -1,0 +1,350 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements > par l'absurde",
+		"point": "2-217"
+	},
+	"title": "Compléter un raisonnement par l'absurde : cas 1",
+	"description": "Choisir la phrase de départ.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par l'absurde : « $\\sqrt{ {{p}} }$ est irrationnel ».\n\nLa démonstration commence par :\n\n```choix\n- « Supposons que $\\sqrt{ {{p}} }$ est rationnel. »\n- « Supposons que $\\sqrt{ {{p}} }$ est irrationnel. »\n- « Calculons des valeurs approchées de $\\sqrt{ {{p}} }$. »\n- « Supposons que $\\sqrt{ {{p}} }$ est un entier. »\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|5|7|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Propriété supposée vraie",
+							"message": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+						},
+						{
+							"answer": "2",
+							"label": "Exemples",
+							"message": "Essayer quelques valeurs ne démontre rien."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "Ce n'est pas le contraire de la propriété à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un raisonnement par l'absurde suppose le contraire de ce qu'on veut démontrer.",
+					"Le contraire de « irrationnel » est « rationnel »."
+				]
+			},
+			"hint": "On suppose le contraire de ce qu'on veut démontrer, puis on cherche une impossibilité."
+		},
+		{
+			"statement": "On veut démontrer par l'absurde : « $\\dfrac{1}{ {{q}} }$ n'est pas un nombre décimal ».\n\nLa démonstration commence par :\n\n```choix\n- « Supposons que $\\dfrac{1}{ {{q}} }$ est un nombre décimal. »\n- « Supposons que $\\dfrac{1}{ {{q}} }$ n'est pas un nombre décimal. »\n- « Calculons les premières décimales de $\\dfrac{1}{ {{q}} }$. »\n- « Supposons que $\\dfrac{1}{ {{q}} }$ est un nombre entier. »\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|7|9|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Propriété supposée vraie",
+							"message": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+						},
+						{
+							"answer": "2",
+							"label": "Exemples",
+							"message": "Essayer quelques valeurs ne démontre rien."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "Ce n'est pas le contraire de la propriété à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un raisonnement par l'absurde suppose le contraire de ce qu'on veut démontrer.",
+					"Le contraire de « n'est pas un nombre décimal » est « est un nombre décimal »."
+				]
+			},
+			"hint": "On suppose le contraire de ce qu'on veut démontrer, puis on cherche une impossibilité."
+		},
+		{
+			"statement": "On veut démontrer par l'absurde : « il n'existe pas de plus grand entier naturel ».\n\nLa démonstration commence par :\n\n```choix\n- « Supposons qu'il existe un plus grand entier naturel. »\n- « Supposons qu'il n'existe pas de plus grand entier naturel. »\n- « Prenons un très grand entier naturel et ajoutons-lui $1$. »\n- « Supposons qu'il existe un plus petit entier naturel. »\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Propriété supposée vraie",
+							"message": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+						},
+						{
+							"answer": "2",
+							"label": "Exemples",
+							"message": "Essayer quelques valeurs ne démontre rien."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "Ce n'est pas le contraire de la propriété à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un raisonnement par l'absurde suppose le contraire de ce qu'on veut démontrer.",
+					"Le contraire de « il n'existe pas » est « il existe »."
+				]
+			},
+			"hint": "On suppose le contraire de ce qu'on veut démontrer, puis on cherche une impossibilité."
+		},
+		{
+			"statement": "On veut démontrer par l'absurde : « aucun entier $n$ ne vérifie $2n={{m}}$ ».\n\nLa démonstration commence par :\n\n```choix\n- « Supposons qu'il existe un entier $n$ tel que $2n={{m}}$. »\n- « Supposons que, pour tout entier $n$, $2n\\neq {{m}}$. »\n- « Vérifions que $n=1$, $n=2$ et $n=3$ ne conviennent pas. »\n- « Supposons que, pour tout entier $n$, $2n={{m}}$. »\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "15|17|19|21|23"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Propriété supposée vraie",
+							"message": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+						},
+						{
+							"answer": "2",
+							"label": "Exemples",
+							"message": "Essayer quelques valeurs ne démontre rien."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "Ce n'est pas le contraire de la propriété à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un raisonnement par l'absurde suppose le contraire de ce qu'on veut démontrer.",
+					"Le contraire de « aucun entier ne vérifie » est « il existe un entier qui vérifie »."
+				]
+			},
+			"hint": "On suppose le contraire de ce qu'on veut démontrer, puis on cherche une impossibilité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Propriété supposée vraie",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+			}
+		},
+		{
+			"description": "Exemples",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essayer quelques valeurs ne démontre rien."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le contraire de la propriété à démontrer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Propriété supposée vraie",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+			}
+		},
+		{
+			"description": "Exemples",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essayer quelques valeurs ne démontre rien."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le contraire de la propriété à démontrer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Propriété supposée vraie",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+			}
+		},
+		{
+			"description": "Exemples",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essayer quelques valeurs ne démontre rien."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le contraire de la propriété à démontrer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Propriété supposée vraie",
+			"variationIndex": 3,
+			"variables": {
+				"m": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu supposes ce qu'on veut démontrer : il faut supposer le contraire."
+			}
+		},
+		{
+			"description": "Exemples",
+			"variationIndex": 3,
+			"variables": {
+				"m": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essayer quelques valeurs ne démontre rien."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 3,
+			"variables": {
+				"m": "17"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le contraire de la propriété à démontrer."
+			}
+		}
+	]
+}

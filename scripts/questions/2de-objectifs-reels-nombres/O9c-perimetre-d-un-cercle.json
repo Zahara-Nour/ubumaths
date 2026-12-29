@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > nombres irrationnels",
+		"point": "2-422"
+	},
+	"title": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 3",
+	"description": "Périmètre d'un cercle.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cercle a pour rayon ${{r}}$ cm.\n\nLa valeur exacte de son périmètre, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*(r)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}\\pi",
+							"label": "Rayon au lieu du diamètre",
+							"message": "Tu as multiplié π par le rayon : le périmètre est π fois le diamètre."
+						},
+						{
+							"answer": "{{eval:(r)^2}}\\pi",
+							"label": "Aire au lieu du périmètre",
+							"message": "Tu as calculé l'aire du disque, pas le périmètre du cercle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre vaut $2\\times\\pi\\times{{r}}={{d}}\\pi$ cm.",
+					"$\\pi$ est irrationnel, donc ${{d}}\\pi$ aussi."
+				]
+			},
+			"hint": "Retrouve la formule du périmètre, puis demande-toi si π s'écrit comme quotient de deux entiers."
+		},
+		{
+			"statement": "Un cercle a pour diamètre ${{d}}$ cm.\n\nLa valeur exacte de son périmètre, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(d)}}\\pi",
+							"label": "Diamètre pris pour le rayon",
+							"message": "Tu as pris le diamètre pour le rayon : le périmètre est π fois le diamètre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre vaut $\\pi\\times{{d}}={{d}}\\pi$ cm.",
+					"$\\pi$ est irrationnel, donc ${{d}}\\pi$ aussi."
+				]
+			},
+			"hint": "Retrouve la formule du périmètre, puis demande-toi si π s'écrit comme quotient de deux entiers."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"d": "10"
+			},
+			"answers": ["10\\pi", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon au lieu du diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"d": "10"
+			},
+			"answers": ["5\\pi", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié π par le rayon : le périmètre est π fois le diamètre."
+			}
+		},
+		{
+			"description": "Aire au lieu du périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"d": "10"
+			},
+			"answers": ["25\\pi", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire du disque, pas le périmètre du cercle."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"d": "10"
+			},
+			"answers": ["10\\pi", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "8"
+			},
+			"answers": ["8\\pi", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diamètre pris pour le rayon",
+			"variationIndex": 1,
+			"variables": {
+				"d": "8"
+			},
+			"answers": ["16\\pi", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le périmètre est π fois le diamètre."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"d": "8"
+			},
+			"answers": ["8\\pi", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		}
+	]
+}

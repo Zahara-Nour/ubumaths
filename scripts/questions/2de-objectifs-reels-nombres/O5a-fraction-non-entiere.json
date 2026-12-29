@@ -1,0 +1,204 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-247"
+	},
+	"title": "Trouver tous les ensembles de nombres auxquels un nombre appartient : cas 1",
+	"description": "Fraction qui n'est pas un entier, décimale ou non.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère le nombre $x={{if:s==1|-}}\\dfrac{ {{p}} }{ {{q}} }$.\n\nÀ quels ensembles le nombre $x$ appartient-il ?\n\n```choix\nplusieurs: oui\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "q",
+					"expression": "4|5|8|20|25"
+				},
+				{
+					"name": "p",
+					"expression": "1..39"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "2;3;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ℕ à tort",
+							"message": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "1",
+							"label": "ℤ à tort",
+							"message": "Ce nombre n'est pas un entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fraction est irréductible et ${{q}}$ n'a que des facteurs premiers égaux à $2$ ou $5$ : $x={{if:s==1|-}}{{eval:p/q;d}}$.",
+					"$x$ est décimal, donc aussi rationnel et réel : $𝔻$, $\\mathbb{Q}$ et $\\mathbb{R}$."
+				]
+			},
+			"hint": "Simplifie d'abord la fraction. Est-ce un entier ? Sinon, regarde les facteurs premiers du dénominateur."
+		},
+		{
+			"statement": "On considère le nombre $x={{if:s==1|-}}\\dfrac{ {{p}} }{ {{q}} }$.\n\nÀ quels ensembles le nombre $x$ appartient-il ?\n\n```choix\nplusieurs: oui\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "q",
+					"expression": "3|6|7|9|11"
+				},
+				{
+					"name": "p",
+					"expression": "1..39"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "3;4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ℕ à tort",
+							"message": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "1",
+							"label": "ℤ à tort",
+							"message": "Ce nombre n'est pas un entier."
+						},
+						{
+							"answer": "2",
+							"label": "𝔻 à tort",
+							"message": "L'écriture décimale de ce nombre ne s'arrête pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fraction est irréductible et ${{q}}$ a un facteur premier autre que $2$ et $5$ : l'écriture décimale de $x$ ne s'arrête pas.",
+					"$x$ est rationnel et réel : $\\mathbb{Q}$ et $\\mathbb{R}$."
+				]
+			},
+			"hint": "Simplifie d'abord la fraction. Est-ce un entier ? Sinon, regarde les facteurs premiers du dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"q": "4",
+				"p": "7"
+			},
+			"answers": ["2;3;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ℕ à tort",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"q": "4",
+				"p": "7"
+			},
+			"answers": ["0;2;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "ℤ à tort",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"q": "4",
+				"p": "7"
+			},
+			"answers": ["1;2;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas un entier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"q": "3",
+				"p": "5"
+			},
+			"answers": ["3;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ℕ à tort",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"q": "3",
+				"p": "5"
+			},
+			"answers": ["0;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "ℤ à tort",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"q": "3",
+				"p": "5"
+			},
+			"answers": ["1;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas un entier."
+			}
+		},
+		{
+			"description": "𝔻 à tort",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"q": "3",
+				"p": "5"
+			},
+			"answers": ["2;3;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écriture décimale de ce nombre ne s'arrête pas."
+			}
+		}
+	]
+}

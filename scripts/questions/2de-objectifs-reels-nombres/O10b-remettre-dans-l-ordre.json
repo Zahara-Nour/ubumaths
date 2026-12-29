@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements > par l'absurde",
+		"point": "2-217"
+	},
+	"title": "Compléter un raisonnement par l'absurde : cas 2",
+	"description": "Remettre les étapes dans l'ordre.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer qu'il n'existe pas de plus grand entier naturel.\n\nRemets les étapes de la démonstration par l'absurde dans l'ordre.\n\n```ranger\nsigne: aucun\n- Supposons qu'il existe un plus grand entier naturel, noté $n$.\n- On considère alors l'entier naturel $n+1$.\n- Il est plus grand que $n$ : c'est impossible, puisque $n$ est le plus grand.\n- L'hypothèse est donc fausse : il n'existe pas de plus grand entier naturel.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On suppose qu'il existe un plus grand entier naturel, puis on en trouve un encore plus grand.",
+					"Cette impossibilité montre que l'hypothèse de départ est fausse."
+				]
+			},
+			"hint": "On commence par supposer le contraire de ce qu'on veut démontrer, et on finit par la conclusion."
+		},
+		{
+			"statement": "Soit $x$ un nombre irrationnel. On veut démontrer que $x+{{k}}$ est irrationnel.\n\nRemets les étapes de la démonstration par l'absurde dans l'ordre.\n\n```ranger\nsigne: aucun\n- Supposons que $x+{{k}}$ est rationnel : $x+{{k}}=\\dfrac{a}{b}$, avec $a$ et $b$ entiers.\n- On soustrait ${{k}}$ : $x=\\dfrac{a-{{k}}b}{b}$.\n- Ainsi, $x$ est un quotient de deux entiers : il serait rationnel.\n- C'est impossible, donc $x+{{k}}$ est irrationnel.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On suppose que $x+{{k}}$ est rationnel, et on en déduit que $x$ l'est aussi.",
+					"C'est contraire à la donnée : $x$ est irrationnel. L'hypothèse de départ est fausse."
+				]
+			},
+			"hint": "On commence par supposer le contraire de ce qu'on veut démontrer, et on finit par la conclusion."
+		},
+		{
+			"statement": "Soit $n$ un entier dont le carré $n^2$ est pair. On veut démontrer que $n$ est pair.\n\nRemets les étapes de la démonstration par l'absurde dans l'ordre.\n\n```ranger\nsigne: aucun\n- Supposons que $n$ est impair : $n=2k+1$, avec $k$ entier.\n- On calcule son carré : $n^2=4k^2+4k+1=2(2k^2+2k)+1$.\n- Ainsi, $n^2$ serait impair.\n- C'est impossible, car $n^2$ est pair. Donc $n$ est pair.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On suppose que $n$ est impair, et on en déduit que $n^2$ l'est aussi.",
+					"C'est contraire à la donnée : $n^2$ est pair. L'hypothèse de départ est fausse."
+				]
+			},
+			"hint": "On commence par supposer le contraire de ce qu'on veut démontrer, et on finit par la conclusion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "départ et conclusion échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "étapes du milieu échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "départ et conclusion échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2", "0", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "étapes du milieu échangées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "départ et conclusion échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "0", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "étapes du milieu échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

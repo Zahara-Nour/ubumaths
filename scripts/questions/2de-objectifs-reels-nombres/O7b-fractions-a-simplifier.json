@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-247"
+	},
+	"title": "Dire si une fraction est un nombre décimal : cas 2",
+	"description": "Fractions à simplifier d'abord.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche tous les nombres décimaux.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{eval:3*(a)}} }{ 15 }$\n- $\\dfrac{ {{eval:5*(b)}} }{ 15 }$\n- $\\dfrac{ {{eval:3*(c)}} }{ 12 }$\n- $\\dfrac{ {{eval:4*(d)}} }{ 12 }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|4"
+				},
+				{
+					"name": "b",
+					"expression": "1|2|4"
+				},
+				{
+					"name": "c",
+					"expression": "1|3|5"
+				},
+				{
+					"name": "d",
+					"expression": "1|2|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Fraction non décimale cochée",
+							"message": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+						},
+						{
+							"answer": "3",
+							"label": "Fraction non décimale cochée",
+							"message": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:3*(a)}} }{15}=\\dfrac{ {{a}} }{5}$ et $\\dfrac{ {{eval:3*(c)}} }{12}=\\dfrac{ {{c}} }{4}$ : ce sont des nombres décimaux.",
+					"$\\dfrac{ {{eval:5*(b)}} }{15}=\\dfrac{ {{b}} }{3}$ et $\\dfrac{ {{eval:4*(d)}} }{12}=\\dfrac{ {{d}} }{3}$ : ce ne sont pas des nombres décimaux."
+				]
+			},
+			"hint": "Simplifie chaque fraction avant de regarder son dénominateur."
+		},
+		{
+			"statement": "Coche tous les nombres décimaux.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{eval:7*(a)}} }{ 14 }$\n- $\\dfrac{ {{eval:2*(b)}} }{ 14 }$\n- $\\dfrac{ {{eval:3*(c)}} }{ 24 }$\n- $\\dfrac{ {{eval:8*(d)}} }{ 24 }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|3|5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "d",
+					"expression": "1|2|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Fraction non décimale cochée",
+							"message": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+						},
+						{
+							"answer": "3",
+							"label": "Fraction non décimale cochée",
+							"message": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:7*(a)}} }{14}=\\dfrac{ {{a}} }{2}$ et $\\dfrac{ {{eval:3*(c)}} }{24}=\\dfrac{ {{c}} }{8}$ : ce sont des nombres décimaux.",
+					"$\\dfrac{ {{eval:2*(b)}} }{14}=\\dfrac{ {{b}} }{7}$ et $\\dfrac{ {{eval:8*(d)}} }{24}=\\dfrac{ {{d}} }{3}$ : ce ne sont pas des nombres décimaux."
+				]
+			},
+			"hint": "Simplifie chaque fraction avant de regarder son dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction non décimale cochée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+			}
+		},
+		{
+			"description": "Fraction non décimale cochée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["0;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction non décimale cochée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+			}
+		},
+		{
+			"description": "Fraction non décimale cochée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["0;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la fraction irréductible a un facteur premier autre que 2 et 5."
+			}
+		}
+	]
+}

@@ -1,0 +1,346 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-243"
+	},
+	"title": "Trouver le plus petit ensemble de nombres qui contient un nombre : cas 2",
+	"description": "Une racine carrée.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère le nombre $x=\\sqrt{ {{n}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(k)*(k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ensemble trop grand",
+							"message": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble trop grand",
+							"message": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Ensemble trop grand",
+							"message": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble trop grand",
+							"message": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x={{k}}$, car ${{k}}^2={{n}}$ : c'est un entier naturel.",
+					"Le plus petit ensemble qui contient $x$ est $\\mathbb{N}$."
+				]
+			},
+			"hint": "Le nombre sous la racine est-il le carré d'un entier ? Regarde aussi le signe."
+		},
+		{
+			"statement": "On considère le nombre $x=\\sqrt{ {{n}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5|6|7|8|10|11|13|15|17|19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Ensemble trop petit",
+							"message": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "1",
+							"label": "Ensemble trop petit",
+							"message": "Ce nombre n'est pas un entier."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble trop petit",
+							"message": "L'écriture décimale de ce nombre ne s'arrête pas."
+						},
+						{
+							"answer": "3",
+							"label": "Ensemble trop petit",
+							"message": "Ce nombre ne s'écrit pas comme quotient de deux entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ n'est pas le carré d'un entier : $\\sqrt{ {{n}} }$ est irrationnel.",
+					"Le plus petit ensemble qui contient $x$ est $\\mathbb{R}$."
+				]
+			},
+			"hint": "Le nombre sous la racine est-il le carré d'un entier ? Regarde aussi le signe."
+		},
+		{
+			"statement": "On considère le nombre $x=-\\sqrt{ {{n}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(k)*(k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Ensemble trop petit",
+							"message": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Ensemble trop grand",
+							"message": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Ensemble trop grand",
+							"message": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+						},
+						{
+							"answer": "4",
+							"label": "Ensemble trop grand",
+							"message": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x=-{{k}}$, car ${{k}}^2={{n}}$ : c'est un entier négatif.",
+					"Le plus petit ensemble qui contient $x$ est $\\mathbb{Z}$."
+				]
+			},
+			"hint": "Le nombre sous la racine est-il le carré d'un entier ? Regarde aussi le signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ensemble trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+			}
+		},
+		{
+			"description": "Ensemble trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+			}
+		},
+		{
+			"description": "Ensemble trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+			}
+		},
+		{
+			"description": "Ensemble trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ensemble trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Ensemble trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas un entier."
+			}
+		},
+		{
+			"description": "Ensemble trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écriture décimale de ce nombre ne s'arrête pas."
+			}
+		},
+		{
+			"description": "Ensemble trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne s'écrit pas comme quotient de deux entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ensemble trop petit",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un entier naturel est un entier positif ou nul : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Ensemble trop grand",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+			}
+		},
+		{
+			"description": "Ensemble trop grand",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+			}
+		},
+		{
+			"description": "Ensemble trop grand",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"n": "49"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans cet ensemble, mais un ensemble plus petit le contient aussi."
+			}
+		}
+	]
+}

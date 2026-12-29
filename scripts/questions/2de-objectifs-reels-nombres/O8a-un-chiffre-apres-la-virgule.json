@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-248"
+	},
+	"title": "Écrire un nombre décimal sous la forme d'une fraction irréductible : cas 1",
+	"description": "Un chiffre après la virgule, signe compris.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris $-{{a}}{,}{{b}}$ sous la forme d'une fraction irréductible.\n\n$-{{a}}{,}{{b}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|5|6|8"
+				},
+				{
+					"name": "n",
+					"expression": "eval:10*(a)+(b)"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(n,10)"
+				},
+				{
+					"name": "p",
+					"expression": "eval:(n)/(g)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:10/(g)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{p}} }{ {{q}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{p}} }{ {{q}} }",
+							"label": "Signe oublié",
+							"message": "Ta fraction est positive : garde le signe du nombre."
+						},
+						{
+							"answer": "-\\frac{ {{n}} }{100}",
+							"label": "Dénominateur 100",
+							"message": "Il y a un seul chiffre après la virgule : ce sont des dixièmes."
+						},
+						{
+							"answer": "-\\frac{ {{b}} }{10}",
+							"label": "Partie entière oubliée",
+							"message": "Tu as gardé seulement les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le signe reste devant la fraction.",
+					"$-{{a}}{,}{{b}}=-\\dfrac{ {{n}} }{10}$, et on simplifie par ${{g}}$ : $-\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Lis le nombre : combien de dixièmes, de centièmes ou de millièmes ? Écris la fraction, puis simplifie-la."
+		},
+		{
+			"statement": "Écris ${{a}}{,}{{b}}$ sous la forme d'une fraction irréductible.\n\n${{a}}{,}{{b}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|5|6|8"
+				},
+				{
+					"name": "n",
+					"expression": "eval:10*(a)+(b)"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(n,10)"
+				},
+				{
+					"name": "p",
+					"expression": "eval:(n)/(g)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:10/(g)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}} }{ {{q}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{n}} }{100}",
+							"label": "Dénominateur 100",
+							"message": "Il y a un seul chiffre après la virgule : ce sont des dixièmes."
+						},
+						{
+							"answer": "\\frac{ {{b}} }{10}",
+							"label": "Partie entière oubliée",
+							"message": "Tu as gardé seulement les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}{,}{{b}}=\\dfrac{ {{n}} }{10}$, et on simplifie par ${{g}}$ : $\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Lis le nombre : combien de dixièmes, de centièmes ou de millièmes ? Écris la fraction, puis simplifie-la."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["-\\frac{12}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["\\frac{12}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est positive : garde le signe du nombre."
+			}
+		},
+		{
+			"description": "Dénominateur 100",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["-\\frac{24}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un seul chiffre après la virgule : ce sont des dixièmes."
+			}
+		},
+		{
+			"description": "Partie entière oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["-\\frac{4}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement les chiffres après la virgule."
+			}
+		},
+		{
+			"description": "non simplifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["-\\frac{24}{10}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["\\frac{12}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur 100",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["\\frac{24}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un seul chiffre après la virgule : ce sont des dixièmes."
+			}
+		},
+		{
+			"description": "Partie entière oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["\\frac{4}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement les chiffres après la virgule."
+			}
+		},
+		{
+			"description": "non simplifiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"n": "24",
+				"g": "2",
+				"p": "12",
+				"q": "5"
+			},
+			"answers": ["\\frac{24}{10}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			}
+		}
+	]
+}
