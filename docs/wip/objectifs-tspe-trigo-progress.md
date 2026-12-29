@@ -9,15 +9,16 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 ## Reprendre ici
 
 - **État** : 25 objectifs et quatre groupes de paquets validés (2026-12-29) ; les 60 modèles neufs sont en prod, en
-  brouillon (ids commités). Migration de rangement `20261229100738` écrite, audit sans finding bloquant.
-- **Prochaine action** : rangement prouvé (5 tests d'intégration verts) : PR → merge → `db:migrate` → vérifier en prod, puis donner
-  à David les adresses de relecture `/dev/modeles`.
-- **En attente de David** : la relecture, une fois les modèles rangés. À lui dire alors : l'objectif 9 est écrit en phrase
-  à trou (« Les solutions de l'équation … sont les réels x = … + 2kπ et x = … + 2kπ »), car la garde de rédaction refuse
-  « Résous dans ℝ ». À lui demander ensuite : ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
+  brouillon, rangés et tagués (#4807, migration `20261229100738` appliquée, vérifié en base).
+- **Prochaine action** : après la relecture, corriger ce que David signale (verdicts dans `question_template_reviews`),
+  puis simuler la publication ; ensuite étape 4 (fichier `scripts/objectifs/chapitres/T_SPE-trigo.json`).
+- **En attente de David** : la relecture des 60 brouillons, aucun autre mêlé :
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~26ca7245-f68b-423b-a1e3-ba8f10edb5f4`. Lui rappeler que
+  l'objectif 9 est écrit en phrase à trou, car la garde de rédaction refuse « Résous dans ℝ ». Lui demander ensuite :
+  ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo`.
+- **Worktree** : aucun (retiré après #4807) ; en ouvrir un pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
