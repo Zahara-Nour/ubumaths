@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des groupes 1 et 2 validés ; proposer ceux du groupe 3 (étape 2).
-- **En attente de David** : rien.
+- **Prochaine action** : paquets des groupes 1 et 2 validés, ceux du groupe 3 proposés ; ensuite le groupe 4 (étape 2).
+- **En attente de David** : la validation des paquets du groupe 3, « Propriétés de l'intégrale ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -159,3 +159,25 @@ demandée partout.
 `cbf68747` n'a que le niveau Tle complémentaires (déjà dans des séries du chapitre) ; `b52c53d8` a les deux, `1093da29` n'a que la
 Tle spé. Tous repris tels quels. `b52c53d8` mêle les formes (v0 et v5 : polynômes, v2 : a/x, v1, v3, v4 et v6 : composées) : il ne
 sert qu'à l'objectif 8. Développer un produit avant d'intégrer est déjà testé au chapitre des équations différentielles.
+
+**Propriétés de l'intégrale : proposé le 2026-12-29, à valider.** 7 modèles à créer, 25 en tout.
+
+9. Calculer l'intégrale d'une somme de fonctions à partir d'intégrales connues
+   - M'entraîner : `e68152f7`.
+   - Me tester, à créer : kf + mg (tiré de v0) ; kf + c, avec c constante (tiré de v2 ; l'erreur : compter c au lieu de
+     c(b − a)).
+10. Calculer une intégrale à partir d'intégrales de la même fonction sur d'autres intervalles
+    - M'entraîner : `3b396d9c`.
+    - Me tester, à créer : intégrale du grand intervalle connue, donc une soustraction (tiré de v1) ; une des intégrales
+      données avec les bornes dans l'ordre décroissant (l'erreur : le signe).
+11. Trouver la dérivée d'une fonction définie par une intégrale
+    - M'entraîner : `95ee8348`.
+    - Me tester, à créer : F(x) = ∫ de a à x de f(t) dt, où l'on ne sait pas écrire de primitive de f ; donner F′(x) (les
+      erreurs : f′(x), f(x) − f(a)).
+12. Trouver les variations d'une fonction définie par une intégrale
+    - M'entraîner : `5e702745` (sa v1 demande F(a)) ; et le modèle neuf « courbe ».
+    - Me tester, à créer : f donnée par son expression, signe à étudier ; f donnée par sa courbe (l'erreur : lire les
+      variations de f au lieu de son signe).
+
+`3b396d9c`, `95ee8348` et `5e702745` servent aussi à des séries de Tle complémentaires : repris tels quels. Écarté : `a497be81`,
+questions de cours. x en borne du bas, comme ∫ de x à 3, n'est pas testé : le programme ne cite que ∫ de a à x.
