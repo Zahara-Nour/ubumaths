@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies, les 74 modèles sont publiés en prod (2026-12-29). Étape 4 : fichier `scripts/objectifs/chapitres/T_SPE-grands-nombres.json` dans la PR #4822, simulation « prêt à écrire », 0 refus.
-- **Prochaine action** : `pnpm pr:merger 4822` (premier passage : « Types des tests (cliquet) » annulé à 20 min, sans erreur trouvée ; CI relancée par la poussée du journal). Puis `git pull` du dépôt principal et donner à David la commande `creer-objectifs-chapitre.ts --fichier … --publier` ; vérifier en base ; étape 5 : 9 séries à retirer (`seriesRemplacees`), à ôter aussi de `scripts/series/chapitres/T_SPE-grands-nombres.json`, accord de David requis.
-- **En attente de David** : rien avant le merge de #4822 ; ensuite, écrire les 28 objectifs en prod.
+- **État** : étapes 1 à 3 finies, 74 modèles publiés en prod. Étape 4 : fichier des 28 objectifs mergé (#4822, 2026-12-29), simulation refaite depuis `main` : « prêt à écrire », 0 refus, 0 objectif en base.
+- **Prochaine action** : une fois l'écriture lancée par David, vérifier en base (28 objectifs, 6 groupes, ordre, section, 0 modèle non publié ; relance sans `--publier` : « conformes »). Puis étape 5 : contrôler les 9 séries à retirer (rattachements ailleurs, copies dans des classes, évaluations), les ôter aussi de `scripts/series/chapitres/T_SPE-grands-nombres.json`, demander l'accord de David.
+- **En attente de David** : lancer, dans le dépôt principal, `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-grands-nombres.json --publier`.
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres-fichier`.
+- **Worktree** : aucun (retiré au merge de #4822) ; en rouvrir un pour l'étape 5.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
