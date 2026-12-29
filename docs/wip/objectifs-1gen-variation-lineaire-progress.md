@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 21 objectifs proposée, pas encore validée. Rien d'écrit en prod.
-- **Prochaine action** : après validation de la liste, les paquets du groupe « Suites arithmétiques ».
-- **En attente de David** : valider la liste.
+- **État** : étape 2 ; liste de 21 objectifs validée. Rien d'écrit en prod.
+- **Prochaine action** : proposer les paquets du groupe « Suites arithmétiques ».
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 - Un seul modèle de chapitre : `33488b06-ef58-4d3c-9c89-6e6e63759c65`, en brouillon, aucune classe liée, 24 séries.
 - 15 points du programme, tous attendus, aucun approfondissement.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Suites arithmétiques**
 
