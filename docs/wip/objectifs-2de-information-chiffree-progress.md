@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 date: 2026-12-29
-status: étape 1, liste proposée à David
+status: étape 2, paquets
 ---
 
 # Objectifs du chapitre « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 
 ## Reprendre ici
 
-- **État** : relevé fait, liste de 23 objectifs proposée (étape 1), pas encore validée.
-- **Prochaine action** : après la validation de la liste, les paquets, groupe par groupe (étape 2).
-- **En attente de David** : valider ou corriger la liste.
+- **État** : liste de 23 objectifs validée par David le 2026-12-29 (étape 1).
+- **Prochaine action** : les paquets, groupe par groupe (étape 2), en commençant par « Proportions ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
 
@@ -23,7 +23,7 @@ Démarche : skill `/objectifs-chapitre`.
 - 21 points du programme, tous attendus, aucun approfondissement.
 - 20 séries, aucune rattachée ailleurs : [`2-information-chiffree.json`](../../scripts/series/chapitres/2-information-chiffree.json).
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Proportions**
 
