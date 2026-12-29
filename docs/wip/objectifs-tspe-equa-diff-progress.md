@@ -8,14 +8,14 @@ status: étape 3, écriture des modèles
 
 ## Reprendre ici
 
-- **État** : liste (27 objectifs) et paquets validés par David le 2026-12-29 ; les 61 modèles sont écrits, specs vertes, essayés en
-  base locale, énoncés et corrections vus au format iPhone (photos, aucune réponse tapée). PR des fichiers ouverte.
-- **Prochaine action** : PR mergée → David crée les brouillons en prod (`create-questions.ts --dir <chemin absolu du worktree>
---publier`, cinq dossiers `tspe-objectifs-equa-diff-*`), puis ids commités, migration de rangement, relecture `/dev/modeles`.
-- **En attente de David** : rien tant que la PR n'est pas mergée.
+- **État** : liste (27 objectifs) et paquets validés par David le 2026-12-29 ; les 61 modèles sont mergés (#4804), pas encore en
+  prod. Specs vertes, énoncés et corrections vus au format iPhone (photos, aucune réponse tapée).
+- **Prochaine action** : après la création des brouillons, commiter les ids écrits dans `scripts/questions/tspe-objectifs-equa-diff-*`,
+  puis migration de rangement (`migration-rangement.ts`), `security-auditor`, PR, `db:migrate`, relecture `/dev/modeles`.
+- **En attente de David** : lancer `create-questions.ts --publier` sur les cinq dossiers (chemins absolus de ce worktree).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
