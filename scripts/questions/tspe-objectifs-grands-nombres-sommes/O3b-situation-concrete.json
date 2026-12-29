@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-526"
+	},
+	"title": "Calculer l'espérance d'une somme : cas 2",
+	"description": "Situation concrète, la somme est à écrire, variables non indépendantes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans une boulangerie, une baguette coûte ${{p}}$ € et un gâteau ${{q}}$ €. Un client achète en moyenne ${{eval:u/10;d}}$ baguette et ${{eval:w/10;d}}$ gâteau. Ces deux nombres ne sont pas indépendants.\n\nEn moyenne, un client dépense $?$ €.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|2"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "u",
+					"expression": "11..19"
+				},
+				{
+					"name": "w",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p*u+q*w)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(u+w)/10}}",
+							"label": "Prix oubliés",
+							"message": "C'est le nombre moyen d'articles achetés : chacun a son prix."
+						},
+						{
+							"answer": "{{eval:(p+q)*(u+w)/10}}",
+							"label": "Prix ajoutés",
+							"message": "Chaque prix ne multiplie que le nombre moyen de ses articles."
+						},
+						{
+							"answer": "{{eval:(q*u+p*w)/10}}",
+							"label": "Prix échangés",
+							"message": "Tu as échangé les deux prix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $X$ le nombre de baguettes et $Y$ le nombre de gâteaux : la dépense est ${{if:p==1||{{p}}}}X+{{q}}Y$.",
+					"La linéarité de l'espérance vaut même si $X$ et $Y$ ne sont pas indépendantes : ${{p}}\\times{{eval:u/10;d}}+{{q}}\\times{{eval:w/10;d}}={{eval:(p*u+q*w)/10;d}}$."
+				]
+			},
+			"hint": "Écris la dépense avec le nombre $X$ de baguettes et le nombre $Y$ de gâteaux."
+		},
+		{
+			"statement": "Une livreuse gagne ${{f}}$ € par jour, plus ${{a}}$ € par colis livré. Elle livre en moyenne ${{eval:u/10;d}}$ colis le matin et ${{eval:w/10;d}}$ colis l'après-midi. Plus elle en livre le matin, moins elle en livre l'après-midi.\n\nEn moyenne, elle gagne $?$ € par jour.",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "20..40"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "u",
+					"expression": "125..189"
+				},
+				{
+					"name": "w",
+					"expression": "65..119"
+				}
+			],
+			"conditions": ["(a*(u+w)/10) != (f+(u+w)/10)", "(a*(u+w)/10) != (f+(a*u+w)/10)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f+a*(u+w)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(u+w)/10}}",
+							"label": "Part fixe oubliée",
+							"message": "Elle gagne aussi une somme fixe chaque jour."
+						},
+						{
+							"answer": "{{eval:f+(u+w)/10}}",
+							"label": "Prix du colis oublié",
+							"message": "Chaque colis rapporte ${{a}}$ €."
+						},
+						{
+							"answer": "{{eval:f+(a*u+w)/10}}",
+							"label": "Après-midi mal compté",
+							"message": "Les colis de l'après-midi rapportent aussi ${{a}}$ € chacun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $X$ et $Y$ les nombres de colis du matin et de l'après-midi : le gain est ${{a}}(X+Y)+{{f}}$.",
+					"La linéarité de l'espérance vaut même si $X$ et $Y$ ne sont pas indépendantes : ${{a}}\\times({{eval:u/10;d}}+{{eval:w/10;d}})+{{f}}={{eval:f+a*(u+w)/10;d}}$."
+				]
+			},
+			"hint": "Écris le gain avec le nombre $X$ de colis du matin et le nombre $Y$ de colis de l'après-midi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"u": "15",
+				"w": "4"
+			},
+			"answers": ["4{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"u": "15",
+				"w": "4"
+			},
+			"answers": ["\\frac{19}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'articles achetés : chacun a son prix."
+			}
+		},
+		{
+			"description": "Prix ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"u": "15",
+				"w": "4"
+			},
+			"answers": ["\\frac{57}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque prix ne multiplie que le nombre moyen de ses articles."
+			}
+		},
+		{
+			"description": "Prix échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"u": "15",
+				"w": "4"
+			},
+			"answers": ["\\frac{34}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux prix."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"f": "37",
+				"a": "3",
+				"u": "143",
+				"w": "118"
+			},
+			"answers": ["115{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part fixe oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"f": "37",
+				"a": "3",
+				"u": "143",
+				"w": "118"
+			},
+			"answers": ["\\frac{783}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle gagne aussi une somme fixe chaque jour."
+			}
+		},
+		{
+			"description": "Prix du colis oublié",
+			"variationIndex": 1,
+			"variables": {
+				"f": "37",
+				"a": "3",
+				"u": "143",
+				"w": "118"
+			},
+			"answers": ["\\frac{631}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque colis rapporte $3$ €."
+			}
+		},
+		{
+			"description": "Après-midi mal compté",
+			"variationIndex": 1,
+			"variables": {
+				"f": "37",
+				"a": "3",
+				"u": "143",
+				"w": "118"
+			},
+			"answers": ["\\frac{917}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les colis de l'après-midi rapportent aussi $3$ € chacun."
+			}
+		}
+	]
+}

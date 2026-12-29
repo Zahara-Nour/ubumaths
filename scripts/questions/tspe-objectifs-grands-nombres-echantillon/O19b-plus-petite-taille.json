@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Trouver une taille d'échantillon à partir de l'écart type : cas 1",
+	"description": "Plus petite taille qui donne un écart type assez petit.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La mesure d'une longueur, en millimètres, a pour écart type ${{s}}$. On fait $n$ mesures indépendantes et on prend leur moyenne.\n\nLe plus petit nombre de mesures pour que l'écart type de cette moyenne soit inférieur ou égal à ${{eval:l/10;d}}$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "l",
+					"expression": "3|6|7|9"
+				}
+			],
+			"conditions": ["floor(100*s^2/l^2) != 100*s^2/l^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-floor(-(100*s^2/l^2))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-floor(-(10*s/l))}}",
+							"label": "Carré oublié",
+							"message": "L'écart type est divisé par $\\sqrt{n}$, pas par $n$ : il reste à élever au carré."
+						},
+						{
+							"answer": "{{eval:floor(100*s^2/l^2)}}",
+							"label": "Arrondi par défaut",
+							"message": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+						},
+						{
+							"answer": "{{eval:-floor(-(10*s^2/l))}}",
+							"label": "Seul un des deux est au carré",
+							"message": "Mets aussi ${{eval:l/10;d}}$ au carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut $\\dfrac{ {{s}} }{ \\sqrt{n} }\\leqslant{{eval:l/10;d}}$, c'est-à-dire $\\sqrt{n}\\geqslant\\dfrac{ {{s}} }{ {{eval:l/10;d}} }$.",
+					"Donc $n\\geqslant\\left(\\dfrac{ {{s}} }{ {{eval:l/10;d}} }\\right)^2$, avec $\\left(\\dfrac{ {{s}} }{ {{eval:l/10;d}} }\\right)^2{{if:floor(100*s^2/l^2)==100*s^2/l^2|=|\\approx}}{{eval:round(10*100*s^2/l^2)/10;d}}$.",
+					"Le plus petit entier qui convient est ${{eval:-floor(-(100*s^2/l^2))}}$."
+				]
+			},
+			"hint": "Écris $\\sigma(M)$ avec $n$, puis passe au carré."
+		},
+		{
+			"statement": "La note donnée par un juge a pour écart type ${{s}}$. On demande à $n$ juges de noter, de façon indépendante, et on prend la moyenne de leurs notes.\n\nLe plus petit nombre de juges pour que l'écart type de cette moyenne soit inférieur ou égal à ${{eval:l/10;d}}$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "l",
+					"expression": "3|6|7|9"
+				}
+			],
+			"conditions": ["floor(100*s^2/l^2) != 100*s^2/l^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-floor(-(100*s^2/l^2))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-floor(-(10*s/l))}}",
+							"label": "Carré oublié",
+							"message": "L'écart type est divisé par $\\sqrt{n}$, pas par $n$ : il reste à élever au carré."
+						},
+						{
+							"answer": "{{eval:floor(100*s^2/l^2)}}",
+							"label": "Arrondi par défaut",
+							"message": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+						},
+						{
+							"answer": "{{eval:-floor(-(10*s^2/l))}}",
+							"label": "Seul un des deux est au carré",
+							"message": "Mets aussi ${{eval:l/10;d}}$ au carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut $\\dfrac{ {{s}} }{ \\sqrt{n} }\\leqslant{{eval:l/10;d}}$, c'est-à-dire $\\sqrt{n}\\geqslant\\dfrac{ {{s}} }{ {{eval:l/10;d}} }$.",
+					"Donc $n\\geqslant\\left(\\dfrac{ {{s}} }{ {{eval:l/10;d}} }\\right)^2$, avec $\\left(\\dfrac{ {{s}} }{ {{eval:l/10;d}} }\\right)^2{{if:floor(100*s^2/l^2)==100*s^2/l^2|=|\\approx}}{{eval:round(10*100*s^2/l^2)/10;d}}$.",
+					"Le plus petit entier qui convient est ${{eval:-floor(-(100*s^2/l^2))}}$."
+				]
+			},
+			"hint": "Écris $\\sigma(M)$ avec $n$, puis passe au carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart type est divisé par $\\sqrt{n}$, pas par $n$ : il reste à élever au carré."
+			}
+		},
+		{
+			"description": "Arrondi par défaut",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["69"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+			}
+		},
+		{
+			"description": "Seul un des deux est au carré",
+			"variationIndex": 0,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets aussi $0.6$ au carré."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart type est divisé par $\\sqrt{n}$, pas par $n$ : il reste à élever au carré."
+			}
+		},
+		{
+			"description": "Arrondi par défaut",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["69"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+			}
+		},
+		{
+			"description": "Seul un des deux est au carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "5",
+				"l": "6"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets aussi $0.6$ au carré."
+			}
+		}
+	]
+}

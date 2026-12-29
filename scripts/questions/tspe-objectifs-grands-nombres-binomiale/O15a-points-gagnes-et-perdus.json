@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-522"
+	},
+	"title": "Résoudre un problème avec une transformation de X : cas 1",
+	"description": "Points gagnés et perdus.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un QCM compte ${{n}}$ questions, avec quatre réponses proposées dont une seule juste. Une bonne réponse rapporte ${{g}}$ points, une mauvaise en fait perdre ${{l}}$. Léo répond au hasard à chaque question. $N$ est son nombre total de points.\n\nArrondis l'écart type au centième.\n\n$E(N)=?$ et $\\sigma(N)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12|20|24|32|40"
+				},
+				{
+					"name": "g",
+					"expression": "2..4"
+				},
+				{
+					"name": "l",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [
+				"floor(100*(abs(g+l)*sqrt(n*(1)*(4-(1))/4^2))) != 100*(abs(g+l)*sqrt(n*(1)*(4-(1))/4^2))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(g+l)*n*(1)/4+(-l*n);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g*n*(1)/4}}",
+							"label": "Points perdus oubliés",
+							"message": "Les mauvaises réponses font perdre des points."
+						},
+						{
+							"answer": "{{eval:n*(1)/4}}",
+							"label": "Nombre de bonnes réponses",
+							"message": "C'est le nombre moyen de bonnes réponses, pas de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(g+l)*sqrt(n*(1)*(4-(1))/4^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(1)*(4-(1))/4^2)))/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+						},
+						{
+							"answer": "{{eval:round(100*((g+l)^2*n*(1)*(4-(1))/4^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de bonnes réponses suit la loi $\\mathcal{B}({{n}}\\,;0{,}25)$ : $E(X)={{eval:n/4}}$ et $V(X)={{eval:n*(1)*(4-(1))/4^2;d}}$.",
+					"$N={{g}}X-{{l}}({{n}}-X)={{eval:g+l}}X-{{eval:l*n}}$, donc $E(N)={{eval:(g+l)*n*(1)/4+(-l*n);d}}$.",
+					"$\\sigma(N)={{eval:g+l}}\\,\\sigma(X)\\approx{{eval:abs(g+l)*sqrt(n*(1)*(4-(1))/4^2);a2}}$."
+				]
+			},
+			"hint": "Écris $N$ avec le nombre $X$ de bonnes réponses. Combien y a-t-il de mauvaises réponses ?"
+		},
+		{
+			"statement": "Un joueur lance ${{n}}$ fléchettes. Chacune touche la cible avec la probabilité ${{eval:t/10;d}}$, indépendamment des autres. Une fléchette qui touche la cible rapporte ${{g}}$ points, une fléchette ratée en fait perdre ${{l}}$. $S$ est son score.\n\nArrondis l'écart type au centième.\n\n$E(S)=?$ et $\\sigma(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|15|20|25|30"
+				},
+				{
+					"name": "t",
+					"expression": "4|6|7|8"
+				},
+				{
+					"name": "g",
+					"expression": "3..6"
+				},
+				{
+					"name": "l",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [
+				"floor(100*(abs(g+l)*sqrt(n*(t)*(10-(t))/10^2))) != 100*(abs(g+l)*sqrt(n*(t)*(10-(t))/10^2))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(g+l)*n*(t)/10+(-l*n);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g*n*(t)/10}}",
+							"label": "Points perdus oubliés",
+							"message": "Les fléchettes ratées font perdre des points."
+						},
+						{
+							"answer": "{{eval:n*(t)/10}}",
+							"label": "Nombre de réussites",
+							"message": "C'est le nombre moyen de fléchettes réussies, pas le score."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(g+l)*sqrt(n*(t)*(10-(t))/10^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(t)*(10-(t))/10^2)))/100}}",
+							"label": "Coefficient oublié",
+							"message": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+						},
+						{
+							"answer": "{{eval:round(100*((g+l)^2*n*(t)*(10-(t))/10^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de fléchettes réussies suit la loi $\\mathcal{B}({{n}}\\,;{{eval:t/10;d}})$ : $E(X)={{eval:n*(t)/10;d}}$ et $V(X)={{eval:n*(t)*(10-(t))/10^2;d}}$.",
+					"$S={{g}}X-{{if:l==1||{{l}}}}({{n}}-X)={{eval:g+l}}X-{{eval:l*n}}$, donc $E(S)={{eval:(g+l)*n*(t)/10+(-l*n);d}}$.",
+					"$\\sigma(S)={{eval:g+l}}\\,\\sigma(X)\\approx{{eval:abs(g+l)*sqrt(n*(t)*(10-(t))/10^2);a2}}$."
+				]
+			},
+			"hint": "Écris $S$ avec le nombre $X$ de fléchettes réussies. Combien sont ratées ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "24",
+				"g": "2",
+				"l": "2"
+			},
+			"answers": ["-24", "8{,}49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points perdus oubliés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "24",
+				"g": "2",
+				"l": "2"
+			},
+			"answers": ["12", "8{,}49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les mauvaises réponses font perdre des points."
+			}
+		},
+		{
+			"description": "Nombre de bonnes réponses (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "24",
+				"g": "2",
+				"l": "2"
+			},
+			"answers": ["6", "8{,}49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de bonnes réponses, pas de points."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "24",
+				"g": "2",
+				"l": "2"
+			},
+			"answers": ["-24", "2{,}12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "24",
+				"g": "2",
+				"l": "2"
+			},
+			"answers": ["-24", "72{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"t": "6",
+				"g": "6",
+				"l": "2"
+			},
+			"answers": ["84", "21{,}47"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points perdus oubliés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"t": "6",
+				"g": "6",
+				"l": "2"
+			},
+			"answers": ["108", "21{,}47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les fléchettes ratées font perdre des points."
+			}
+		},
+		{
+			"description": "Nombre de réussites (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"t": "6",
+				"g": "6",
+				"l": "2"
+			},
+			"answers": ["18", "21{,}47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de fléchettes réussies, pas le score."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"t": "6",
+				"g": "6",
+				"l": "2"
+			},
+			"answers": ["84", "2{,}68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de $X$ : multiplie-le par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"t": "6",
+				"g": "6",
+				"l": "2"
+			},
+			"answers": ["84", "460{,}80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		}
+	]
+}

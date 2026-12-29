@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-518"
+	},
+	"title": "Trouver les valeurs possibles d'une somme",
+	"description": "Deux couples donnent parfois la même somme.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ et $Y$ sont deux variables aléatoires indépendantes. $X$ prend les valeurs ${{a}}$ et ${{eval:a+r}}$ ; $Y$ prend les valeurs ${{b}}$ et ${{eval:b+s}}$. Aucune de ces valeurs n'a une probabilité nulle.\n\nÉcris un ensemble entre accolades.\n\nL'ensemble des valeurs possibles de $X+Y$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["r < s"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:a+b}} ; {{eval:a+b+r}} ; {{eval:a+b+s}} ; {{eval:a+b+r+s}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:a+b}} ; {{eval:a+b+r+s}} \\}",
+							"label": "Termes ajoutés rang par rang",
+							"message": "Chaque valeur de $X$ peut tomber avec chaque valeur de $Y$ : il manque des sommes."
+						},
+						{
+							"answer": "\\{ {{eval:a}} ; {{eval:a+r}} ; {{eval:b}} ; {{eval:b+s}} \\}",
+							"label": "Valeurs des deux variables réunies",
+							"message": "Ce sont les valeurs de $X$ et celles de $Y$ : il faut les ajouter."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute chaque valeur de $X$ à chaque valeur de $Y$ : ${{a}}+{{b}}={{eval:a+b}}$, ${{eval:a+r}}+{{b}}={{eval:a+r+b}}$, ${{a}}+{{eval:b+s}}={{eval:a+b+s}}$ et ${{eval:a+r}}+{{eval:b+s}}={{eval:a+b+r+s}}$.",
+					"L'ensemble des valeurs de $X+Y$ est $\\{ {{eval:a+b}} ; {{eval:a+b+r}} ; {{eval:a+b+s}} ; {{eval:a+b+r+s}} \\}$."
+				]
+			},
+			"hint": "Fais un tableau : les valeurs de $X$ en ligne, celles de $Y$ en colonne."
+		},
+		{
+			"statement": "On joue à deux jeux indépendants. Le premier rapporte $X={{a}}$ ou $X={{eval:a+r}}$ points ; le second rapporte $Y={{b}}$ ou $Y={{eval:b+r}}$ points. Aucun de ces résultats n'est impossible.\n\nÉcris un ensemble entre accolades.\n\nL'ensemble des valeurs possibles de $X+Y$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:a+b}} ; {{eval:a+b+r}} ; {{eval:a+b+2*r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:a+b}} ; {{eval:a+b+2*r}} \\}",
+							"label": "Termes ajoutés rang par rang",
+							"message": "Chaque valeur de $X$ peut tomber avec chaque valeur de $Y$ : il manque des sommes."
+						},
+						{
+							"answer": "\\{ {{eval:a}} ; {{eval:a+r}} ; {{eval:b}} ; {{eval:b+r}} \\}",
+							"label": "Valeurs des deux variables réunies",
+							"message": "Ce sont les valeurs de $X$ et celles de $Y$ : il faut les ajouter."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute chaque valeur de $X$ à chaque valeur de $Y$ : ${{a}}+{{b}}={{eval:a+b}}$, ${{eval:a+r}}+{{b}}={{eval:a+r+b}}$, ${{a}}+{{eval:b+r}}={{eval:a+b+r}}$ et ${{eval:a+r}}+{{eval:b+r}}={{eval:a+b+2*r}}$.",
+					"Deux couples donnent la même somme, ${{eval:a+b+r}}$ : on ne l'écrit qu'une fois. L'ensemble des valeurs de $X+Y$ est $\\{ {{eval:a+b}} ; {{eval:a+b+r}} ; {{eval:a+b+2*r}} \\}$."
+				]
+			},
+			"hint": "Fais un tableau : les valeurs de $X$ en ligne, celles de $Y$ en colonne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"r": "3",
+				"s": "6"
+			},
+			"answers": ["\\{ 6 ; 9 ; 12 ; 15 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes ajoutés rang par rang",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"r": "3",
+				"s": "6"
+			},
+			"answers": ["\\{ 6 ; 15 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque valeur de $X$ peut tomber avec chaque valeur de $Y$ : il manque des sommes."
+			}
+		},
+		{
+			"description": "Valeurs des deux variables réunies",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"r": "3",
+				"s": "6"
+			},
+			"answers": ["\\{ 3 ; 6 ; 3 ; 9 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$ et celles de $Y$ : il faut les ajouter."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"r": "3"
+			},
+			"answers": ["\\{ 3 ; 6 ; 9 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes ajoutés rang par rang",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"r": "3"
+			},
+			"answers": ["\\{ 3 ; 9 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque valeur de $X$ peut tomber avec chaque valeur de $Y$ : il manque des sommes."
+			}
+		},
+		{
+			"description": "Valeurs des deux variables réunies",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"r": "3"
+			},
+			"answers": ["\\{ 2 ; 5 ; 1 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$ et celles de $Y$ : il faut les ajouter."
+			}
+		}
+	]
+}

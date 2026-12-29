@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Calculer la dispersion d'une moyenne d'échantillon : cas 2",
+	"description": "Écart type de la moyenne.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une machine remplit des bouteilles. Le volume d'une bouteille, en millilitres, a pour écart type ${{s}}$. On prélève ${{n}}$ bouteilles, de façon indépendante. $M$ est la moyenne de leurs volumes.\n\n$\\sigma(M)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|4|{{if:c==1|16|{{if:c==2|25|{{if:c==3|64|100}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|2|{{if:c==1|4|{{if:c==2|5|{{if:c==3|8|10}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["s != r", "(s*r) != (s^2/n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s/r;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s/n}}",
+							"label": "Divisé par n",
+							"message": "La variance est divisée par ${{n}}$, donc l'écart type par $\\sqrt{ {{n}} }$."
+						},
+						{
+							"answer": "{{eval:s*r}}",
+							"label": "Écart type de la somme",
+							"message": "C'est l'écart type de la somme, pas celui de la moyenne."
+						},
+						{
+							"answer": "{{eval:s^2/n}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance de $M$ : l'écart type est sa racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(M)=\\dfrac{ {{s}}^2 }{ {{n}} }$.",
+					"$\\sigma(M)=\\dfrac{ {{s}} }{ \\sqrt{ {{n}} } }=\\dfrac{ {{s}} }{ {{r}} }={{eval:s/r;d}}$."
+				]
+			},
+			"hint": "$M=\\dfrac{ S }{ {{n}} }$ : par quoi la variance est-elle divisée ?"
+		},
+		{
+			"statement": "La durée d'un trajet, en minutes, a pour variance ${{v}}$. On note les durées de ${{n}}$ trajets indépendants. $M$ est la moyenne de ces durées.\n\nArrondis au centième.\n\n$\\sigma(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|40|50"
+				},
+				{
+					"name": "v",
+					"expression": "2|3|5|6|7|12|15"
+				}
+			],
+			"conditions": ["floor(100*(sqrt(v/n))) != 100*(sqrt(v/n))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:sqrt(v/n);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(v/n))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance de $M$ : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(100*(sqrt(v)/n))/100}}",
+							"label": "Divisé par n",
+							"message": "La variance est divisée par ${{n}}$, donc l'écart type par $\\sqrt{ {{n}} }$."
+						},
+						{
+							"answer": "{{eval:round(100*(sqrt(n*v)))/100}}",
+							"label": "Écart type de la somme",
+							"message": "C'est l'écart type de la somme, pas celui de la moyenne."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(M)=\\dfrac{ {{v}} }{ {{n}} }={{eval:v/n;d}}$.",
+					"$\\sigma(M)=\\sqrt{ {{eval:v/n;d}} }\\approx{{eval:sqrt(v/n);a2}}$."
+				]
+			},
+			"hint": "$M=\\dfrac{ S }{ {{n}} }$ : par quoi la variance est-elle divisée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"s": "4"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par n",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"s": "4"
+			},
+			"answers": ["\\frac{4}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est divisée par $25$, donc l'écart type par $\\sqrt{25}$."
+			}
+		},
+		{
+			"description": "Écart type de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"s": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de la somme, pas celui de la moyenne."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"s": "4"
+			},
+			"answers": ["\\frac{16}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $M$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"v": "5"
+			},
+			"answers": ["0{,}71"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"v": "5"
+			},
+			"answers": ["0{,}50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $M$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Divisé par n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"v": "5"
+			},
+			"answers": ["0{,}22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est divisée par $10$, donc l'écart type par $\\sqrt{10}$."
+			}
+		},
+		{
+			"description": "Écart type de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"v": "5"
+			},
+			"answers": ["7{,}07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de la somme, pas celui de la moyenne."
+			}
+		}
+	]
+}

@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-518"
+	},
+	"title": "Calculer la probabilité d'une valeur de la somme : cas 2",
+	"description": "Situation concrète, les deux lois sont à trouver.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à quatre faces, numérotées de $1$ à $4$, et un dé équilibré à huit faces, numérotées de $1$ à $8$.\n\nLa probabilité que la somme des deux numéros soit égale à ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "3..11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:min(min(s-1,4),min(8,13-s))/32}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/32}}",
+							"label": "Un seul couple",
+							"message": "Plusieurs couples de numéros donnent cette somme : compte-les tous."
+						},
+						{
+							"answer": "{{eval:1/11}}",
+							"label": "Sommes équiprobables",
+							"message": "Les onze sommes possibles n'ont pas toutes la même probabilité : compte les couples de numéros."
+						},
+						{
+							"answer": "{{eval:min(min(s-1,4),min(8,13-s))/12}}",
+							"label": "Faces ajoutées",
+							"message": "Il y a $4\\times8$ couples de numéros, pas $4+8$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $4\\times8=32$ couples de numéros, tous de même probabilité.",
+					"La somme vaut ${{s}}$ quand le premier dé donne un numéro de ${{eval:max(1,s-8)}}$ à ${{eval:min(4,s-1)}}$ et le second le complément : ${{eval:min(min(s-1,4),min(8,13-s))}}$ couples.",
+					"La probabilité est $\\dfrac{ {{eval:min(min(s-1,4),min(8,13-s))}} }{ 32 }{{if:gcd(min(min(s-1,4),min(8,13-s)),32) > 1|={{eval:min(min(s-1,4),min(8,13-s))/32}}|}}$."
+				]
+			},
+			"hint": "Combien y a-t-il de couples de numéros en tout ? Lesquels donnent ${{s}}$ ?"
+		},
+		{
+			"statement": "Une urne A contient $10$ boules : ${{a}}$ portent le numéro $0$, les autres le numéro $1$. Une urne B contient $10$ boules : ${{b}}$ portent le numéro $1$, les autres le numéro $2$. On tire au hasard une boule dans chaque urne.\n\nLa probabilité que la somme des deux numéros soit égale à $2$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["(a*(10-b)/100) != ((10-a)*b/100)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*(10-b)+(10-a)*b)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-b)/100}}",
+							"label": "Un couple oublié",
+							"message": "Un autre couple de numéros donne la même somme : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:(10-a)*b/100}}",
+							"label": "Un couple oublié",
+							"message": "Un autre couple de numéros donne la même somme : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:1/3}}",
+							"label": "Sommes équiprobables",
+							"message": "Les sommes $1$, $2$ et $3$ n'ont pas la même probabilité : passe par les couples de numéros."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux couples de numéros donnent $2$ : $0$ puis $2$, et $1$ puis $1$.",
+					"Les tirages sont indépendants : la probabilité est ${{eval:a/10;d}}\\times{{eval:1-b/10;d}}+{{eval:1-a/10;d}}\\times{{eval:b/10;d}}={{eval:(a*(10-b)+(10-a)*b)/100;d}}$."
+				]
+			},
+			"hint": "Écris d'abord la loi du numéro tiré dans chaque urne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "6"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul couple",
+			"variationIndex": 0,
+			"variables": {
+				"s": "6"
+			},
+			"answers": ["\\frac{1}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples de numéros donnent cette somme : compte-les tous."
+			}
+		},
+		{
+			"description": "Sommes équiprobables",
+			"variationIndex": 0,
+			"variables": {
+				"s": "6"
+			},
+			"answers": ["\\frac{1}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les onze sommes possibles n'ont pas toutes la même probabilité : compte les couples de numéros."
+			}
+		},
+		{
+			"description": "Faces ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"s": "6"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a $4\\times8$ couples de numéros, pas $4 + 8$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un couple oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre couple de numéros donne la même somme : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Un couple oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre couple de numéros donne la même somme : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Sommes équiprobables",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes $1$, $2$ et $3$ n'ont pas la même probabilité : passe par les couples de numéros."
+			}
+		}
+	]
+}

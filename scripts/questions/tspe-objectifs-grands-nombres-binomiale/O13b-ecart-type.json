@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-621"
+	},
+	"title": "Calculer la dispersion d'une loi binomiale : cas 2",
+	"description": "Écart type, situation concrète.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ fois un dé équilibré à six faces. $X$ est le nombre de « $6$ » obtenus.\n\nArrondis au centième.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|24|30|40|60|90|100|120"
+				}
+			],
+			"conditions": ["floor(100*(sqrt(n*(1)*(6-(1))/6^2))) != 100*(sqrt(n*(1)*(6-(1))/6^2))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:sqrt(n*(1)*(6-(1))/6^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(n*(1)*(6-(1))/6^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(1)/6)))/100}}",
+							"label": "1 − p oublié",
+							"message": "La variance est $np(1-p)$ : il manque un facteur."
+						},
+						{
+							"answer": "{{eval:round(100*(n*(1)/6))/100}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance, pas l'écart type."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}\\left({{n}}\\,;\\dfrac{ 1 }{ 6 }\\right)$ : $V(X)={{n}}\\times\\dfrac{ 1 }{ 6 }\\times\\dfrac{ 5 }{ 6 }={{eval:5*n/36}}$.",
+					"$\\sigma(X)=\\sqrt{ {{eval:5*n/36}} }\\approx{{eval:sqrt(5*n/36);a2}}$."
+				]
+			},
+			"hint": "Quelle loi suit ce nombre ? Calcule d'abord sa variance."
+		},
+		{
+			"statement": "Dans une population, ${{t}}~\\%$ des personnes portent des lunettes. On interroge ${{n}}$ personnes au hasard ; on assimile ce choix à des tirages avec remise. $X$ est le nombre de personnes interrogées qui **ne portent pas** de lunettes.\n\nArrondis au centième.\n\n$\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "40|50|80|120|150|200"
+				},
+				{
+					"name": "t",
+					"expression": "55..80"
+				}
+			],
+			"conditions": [
+				"floor(100*(sqrt(n*(100-t)*(100-(100-t))/100^2))) != 100*(sqrt(n*(100-t)*(100-(100-t))/100^2))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:sqrt(n*(100-t)*(100-(100-t))/100^2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(n*(100-t)*(100-(100-t))/100^2))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(100*(sqrt(n*(100-t)/100)))/100}}",
+							"label": "1 − p oublié",
+							"message": "La variance est $np(1-p)$ : il manque un facteur."
+						},
+						{
+							"answer": "{{eval:round(100*(n*(100-t)/100))/100}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance, pas l'écart type."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une personne ne porte pas de lunettes avec la probabilité $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{eval:1-t/100;d}})$ : $V(X)={{n}}\\times{{eval:1-t/100;d}}\\times{{eval:t/100;d}}={{eval:n*(100-t)*(100-(100-t))/100^2;d}}$.",
+					"$\\sigma(X)=\\sqrt{ {{eval:n*(100-t)*(100-(100-t))/100^2;d}} }\\approx{{eval:sqrt(n*(100-t)*(100-(100-t))/100^2);a2}}$."
+				]
+			},
+			"hint": "Quelle loi suit ce nombre ? Calcule d'abord sa variance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "90"
+			},
+			"answers": ["3{,}54"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "90"
+			},
+			"answers": ["12{,}50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "1 − p oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "90"
+			},
+			"answers": ["3{,}87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est $n p \\left( 1 - p \\right)$ : il manque un facteur."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"n": "90"
+			},
+			"answers": ["15{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance, pas l'écart type."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "150",
+				"t": "61"
+			},
+			"answers": ["5{,}97"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "150",
+				"t": "61"
+			},
+			"answers": ["35{,}69"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "1 − p oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "150",
+				"t": "61"
+			},
+			"answers": ["7{,}65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est $n p \\left( 1 - p \\right)$ : il manque un facteur."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "150",
+				"t": "61"
+			},
+			"answers": ["58{,}50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance, pas l'écart type."
+			}
+		}
+	]
+}

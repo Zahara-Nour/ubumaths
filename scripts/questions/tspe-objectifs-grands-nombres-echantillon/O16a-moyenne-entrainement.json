@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-524"
+	},
+	"title": "Calculer l'espérance d'une moyenne d'échantillon : entrainement",
+	"description": "E(M), loi donnée par son espérance ou à étudier.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$(X_1, \\ldots, X_{ {{n}} })$ est un échantillon de taille ${{n}}$ d'une loi d'espérance $\\mu={{eval:m/10;d}}$. On note $M=\\dfrac{ X_1+\\cdots+X_{ {{n}} } }{ {{n}} }$ sa moyenne.\n\n$E(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|25|40|50"
+				},
+				{
+					"name": "m",
+					"expression": "11..89"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/(10*n)}}",
+							"label": "Divisée par n",
+							"message": "$E(S)$ vaut déjà ${{n}}$ fois l'espérance de la loi : en divisant par ${{n}}$, on la retrouve."
+						},
+						{
+							"answer": "{{eval:n*m/10}}",
+							"label": "Somme au lieu de la moyenne",
+							"message": "C'est l'espérance de la somme, pas celle de la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(M)=\\dfrac{ E(S) }{ {{n}} }=\\dfrac{ {{n}}\\times{{eval:m/10;d}} }{ {{n}} }={{eval:m/10;d}}$.",
+					"La moyenne d'un échantillon a la même espérance que la loi."
+				]
+			},
+			"hint": "Calcule d'abord l'espérance de la somme, puis divise par ${{n}}$."
+		},
+		{
+			"statement": "On lance ${{n}}$ fois un dé équilibré à six faces. $M$ est la moyenne des numéros obtenus.\n\n$E(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|50|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:7/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:7/(2*n)}}",
+							"label": "Divisée par n",
+							"message": "$E(S)$ vaut déjà ${{n}}$ fois l'espérance de la loi : en divisant par ${{n}}$, on la retrouve."
+						},
+						{
+							"answer": "{{eval:7*n/2}}",
+							"label": "Somme au lieu de la moyenne",
+							"message": "C'est l'espérance de la somme, pas celle de la moyenne."
+						},
+						{
+							"answer": "{{eval:3}}",
+							"label": "Espérance fausse",
+							"message": "L'espérance d'un dé est la moyenne de ses six faces, et ce n'est pas $3$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'espérance d'un lancer est $\\dfrac{ 1+2+3+4+5+6 }{ 6 }=3{,}5$.",
+					"La moyenne d'un échantillon a la même espérance que la loi : $E(M)=3{,}5$."
+				]
+			},
+			"hint": "Quelle est l'espérance d'un seul lancer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "40",
+				"m": "72"
+			},
+			"answers": ["7{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisée par n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "40",
+				"m": "72"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E \\left( S \\right)$ vaut déjà $40$ fois l'espérance de la loi : en divisant par $40$, on la retrouve."
+			}
+		},
+		{
+			"description": "Somme au lieu de la moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "40",
+				"m": "72"
+			},
+			"answers": ["288"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de la somme, pas celle de la moyenne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisée par n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["\\frac{7}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E \\left( S \\right)$ vaut déjà $10$ fois l'espérance de la loi : en divisant par $10$, on la retrouve."
+			}
+		},
+		{
+			"description": "Somme au lieu de la moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de la somme, pas celle de la moyenne."
+			}
+		},
+		{
+			"description": "Espérance fausse",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance d'un dé est la moyenne de ses six faces, et ce n'est pas $3$."
+			}
+		}
+	]
+}

@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-521"
+	},
+	"title": "Choisir la propriété à utiliser : cas 3",
+	"description": "Variance de aX + b.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un taxi demande $4$ € de prise en charge et $2$ € par kilomètre. La longueur d'une course, en kilomètres, est une variable aléatoire $X$. On connaît $V(X)$. Le prix d'une course est $C=2X+4$.\n\nQuelle propriété donne $V(C)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une espérance, et on cherche une variance."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Il n'y a qu'une seule variable aléatoire, $X$ : $4$ est une constante."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Une seule variable et une constante : l'une de ces propriétés suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche la variance de $C=2X+4$ : c'est la forme $aX+b$.",
+					"$V(C)=2^2V(X)=4V(X)$."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		},
+		{
+			"statement": "Un élève commence avec $20$ points et perd $3$ points par erreur. Son nombre d'erreurs est une variable aléatoire $X$. On connaît $V(X)$. Sa note est $N=20-3X$.\n\nQuelle propriété donne $V(N)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une espérance, et on cherche une variance."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Il n'y a qu'une seule variable aléatoire, $X$ : $20$ est une constante."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Une seule variable et une constante : l'une de ces propriétés suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche la variance de $N=-3X+20$ : c'est la forme $aX+b$.",
+					"$V(N)=(-3)^2V(X)=9V(X)$."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une espérance, et on cherche une variance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'une seule variable aléatoire, $X$ : $4$ est une constante."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule variable et une constante : l'une de ces propriétés suffit."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une espérance, et on cherche une variance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a qu'une seule variable aléatoire, $X$ : $20$ est une constante."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule variable et une constante : l'une de ces propriétés suffit."
+			}
+		}
+	]
+}

@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Calculer la variance d'un total : cas 2",
+	"description": "Succès de deux sortes, avec deux probabilités.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{p}}$ fois une pièce équilibrée, puis ${{q}}$ fois un dé équilibré à six faces. $N$ est le nombre total de succès : « pile » pour la pièce, « $6$ » pour le dé. Tous les lancers sont indépendants.\n\n$V(N)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..12"
+				},
+				{
+					"name": "q",
+					"expression": "3..24"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*1/4+q*5/36}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*1/2+q*1/6}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance de $N$ : la variance d'une épreuve est $p(1-p)$."
+						},
+						{
+							"answer": "{{eval:p*1/4+q*1/36}}",
+							"label": "p au carré",
+							"message": "La variance d'une épreuve est $p(1-p)$, pas $p^2$."
+						},
+						{
+							"answer": "{{eval:p*1/4}}",
+							"label": "Une seule sorte",
+							"message": "Il manque la seconde sorte d'épreuves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pièce : la variance est ${{p}}\\times\\dfrac{ 1 }{ 2 }\\times\\dfrac{ 1 }{ 2 }$. Dé : ${{q}}\\times\\dfrac{ 1 }{ 6 }\\times\\dfrac{ 5 }{ 6 }$.",
+					"Toutes les épreuves sont indépendantes, les variances s'ajoutent : $V(N)={{eval:p*1/4}}+{{eval:q*5/36}}={{eval:p*1/4+q*5/36}}$."
+				]
+			},
+			"hint": "Une épreuve de probabilité $p$ a pour variance $p(1-p)$. Sépare la pièce et le dé."
+		},
+		{
+			"statement": "Un test compte ${{p}}$ questions à quatre réponses, puis ${{q}}$ questions « vrai ou faux ». Chaque question a une seule bonne réponse. Lou répond au hasard, indépendamment d'une question à l'autre. $N$ est son nombre de bonnes réponses.\n\n$V(N)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..20"
+				},
+				{
+					"name": "q",
+					"expression": "4..20"
+				}
+			],
+			"conditions": ["(p*1/16+q*1/4) != (p*3/16)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*3/16+q*1/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*1/4+q*1/2}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance de $N$ : la variance d'une épreuve est $p(1-p)$."
+						},
+						{
+							"answer": "{{eval:p*1/16+q*1/4}}",
+							"label": "p au carré",
+							"message": "La variance d'une épreuve est $p(1-p)$, pas $p^2$."
+						},
+						{
+							"answer": "{{eval:p*3/16}}",
+							"label": "Une seule sorte",
+							"message": "Il manque la seconde sorte d'épreuves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quatre réponses : la variance est ${{p}}\\times\\dfrac{ 1 }{ 4 }\\times\\dfrac{ 3 }{ 4 }$. Vrai ou faux : ${{q}}\\times\\dfrac{ 1 }{ 2 }\\times\\dfrac{ 1 }{ 2 }$.",
+					"Toutes les épreuves sont indépendantes, les variances s'ajoutent : $V(N)={{eval:p*3/16}}+{{eval:q*1/4}}={{eval:p*3/16+q*1/4}}$."
+				]
+			},
+			"hint": "Une épreuve de probabilité $p$ a pour variance $p(1-p)$. Sépare les deux sortes de questions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "5"
+			},
+			"answers": ["\\frac{22}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "5"
+			},
+			"answers": ["\\frac{13}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de $N$ : la variance d'une épreuve est $p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "p au carré",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "5"
+			},
+			"answers": ["\\frac{17}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance d'une épreuve est $p \\left( 1 - p \\right)$, pas $p^2$."
+			}
+		},
+		{
+			"description": "Une seule sorte",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "5"
+			},
+			"answers": ["\\frac{7}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la seconde sorte d'épreuves."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13",
+				"q": "14"
+			},
+			"answers": ["\\frac{95}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13",
+				"q": "14"
+			},
+			"answers": ["\\frac{41}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de $N$ : la variance d'une épreuve est $p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "p au carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13",
+				"q": "14"
+			},
+			"answers": ["\\frac{69}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance d'une épreuve est $p \\left( 1 - p \\right)$, pas $p^2$."
+			}
+		},
+		{
+			"description": "Une seule sorte",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13",
+				"q": "14"
+			},
+			"answers": ["\\frac{39}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la seconde sorte d'épreuves."
+			}
+		}
+	]
+}

@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-530"
+	},
+	"title": "Majorer la probabilité d'un écart après avoir calculé la variance : cas 2",
+	"description": "Somme de variables indépendantes de même loi.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La masse d'un œuf, en grammes, a pour espérance ${{m}}$ et pour variance ${{v}}$. Une boite contient ${{n}}$ œufs, dont les masses sont indépendantes. $S$ est la masse totale des œufs.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\n$P\\left(\\left|S-{{eval:n*m}}\\right|\\geqslant{{r}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|30"
+				},
+				{
+					"name": "m",
+					"expression": "55..65"
+				},
+				{
+					"name": "v",
+					"expression": "5..20"
+				},
+				{
+					"name": "r",
+					"expression": "20|25|40|50"
+				}
+			],
+			"conditions": ["n*(v) < r^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(v)/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v)/r^2}}",
+							"label": "n oublié",
+							"message": "C'est la variance de $S$ qui compte : elle vaut ${{n}}$ fois celle d'une variable."
+						},
+						{
+							"answer": "{{eval:n*(v)/r}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise la variance par le **carré** de l'écart."
+						},
+						{
+							"answer": "{{eval:1-n*v/r^2}}",
+							"label": "Probabilité du contraire",
+							"message": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(S)={{n}}\\times{{m}}={{eval:n*m}}$ et, par indépendance, $V(S)={{n}}\\times{{v}}={{eval:n*v}}$.",
+					"Le majorant est $\\dfrac{ {{eval:n*v}} }{ {{r}}^2 }={{eval:n*(v)/r^2;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'espérance et la variance de la variable."
+		},
+		{
+			"statement": "La durée d'une chanson, en secondes, a pour espérance ${{m}}$ et pour écart type ${{s}}$. Une liste compte ${{n}}$ chansons, dont les durées sont indépendantes. $S$ est la durée totale de la liste.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\nLa probabilité que $S$ s'écarte de son espérance d'au moins ${{r}}$ secondes est inférieure ou égale à $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|40"
+				},
+				{
+					"name": "m",
+					"expression": "180|200|210|240"
+				},
+				{
+					"name": "s",
+					"expression": "10|15|20|30"
+				},
+				{
+					"name": "r",
+					"expression": "100|200|250"
+				}
+			],
+			"conditions": ["n*(s^2) < r^2", "((s^2)/r^2) != (n*s/r^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(s^2)/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(s^2)/r^2}}",
+							"label": "n oublié",
+							"message": "C'est la variance de $S$ qui compte : elle vaut ${{n}}$ fois celle d'une variable."
+						},
+						{
+							"answer": "{{eval:n*(s^2)/r}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise la variance par le **carré** de l'écart."
+						},
+						{
+							"answer": "{{eval:n*s/r^2}}",
+							"label": "Écart type au lieu de la variance",
+							"message": "${{s}}$ est l'écart type : la variance est son carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(S)={{n}}\\times{{m}}={{eval:n*m}}$ et, par indépendance, $V(S)={{n}}\\times{{s}}^2={{eval:n*s^2}}$.",
+					"Le majorant est $\\dfrac{ {{eval:n*s^2}} }{ {{r}}^2 }={{eval:n*(s^2)/r^2;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'espérance et la variance de la variable."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "57",
+				"v": "12",
+				"r": "20"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "57",
+				"v": "12",
+				"r": "20"
+			},
+			"answers": ["\\frac{3}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $S$ qui compte : elle vaut $20$ fois celle d'une variable."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "57",
+				"v": "12",
+				"r": "20"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise la variance par le **carré** de l'écart."
+			}
+		},
+		{
+			"description": "Probabilité du contraire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "57",
+				"v": "12",
+				"r": "20"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"m": "210",
+				"s": "30",
+				"r": "100"
+			},
+			"answers": ["0{,}9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"m": "210",
+				"s": "30",
+				"r": "100"
+			},
+			"answers": ["\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $S$ qui compte : elle vaut $10$ fois celle d'une variable."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"m": "210",
+				"s": "30",
+				"r": "100"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise la variance par le **carré** de l'écart."
+			}
+		},
+		{
+			"description": "Écart type au lieu de la variance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"m": "210",
+				"s": "30",
+				"r": "100"
+			},
+			"answers": ["\\frac{3}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$30$ est l'écart type : la variance est son carré."
+			}
+		}
+	]
+}

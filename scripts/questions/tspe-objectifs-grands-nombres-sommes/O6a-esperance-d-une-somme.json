@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-519"
+	},
+	"title": "Choisir la propriété à utiliser : cas 1",
+	"description": "Espérance d'une somme, sans indépendance.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un client achète $X$ pains et $Y$ gâteaux ; ces deux nombres ne sont pas indépendants. Un pain coûte $2$ €, un gâteau $4$ €. On connaît $E(X)$ et $E(Y)$. La dépense est $D=2X+4Y$.\n\nQuelle propriété donne $E(D)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une variance, et on cherche une espérance."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une variance, et on cherche une espérance."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "L'espérance d'une somme se calcule terme à terme, même sans indépendance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche une espérance : par linéarité, $E(D)=2E(X)+4E(Y)$.",
+					"Cette propriété est vraie même si $X$ et $Y$ ne sont pas indépendantes."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		},
+		{
+			"statement": "On tire deux boules numérotées, sans remise. $X$ est le premier numéro, $Y$ le second. On connaît $E(X)$ et $E(Y)$. La somme des numéros est $S=X+Y$.\n\nQuelle propriété donne $E(S)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une variance, et on cherche une espérance."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une variance, et on cherche une espérance."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "L'espérance d'une somme se calcule terme à terme, même sans indépendance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche une espérance : par linéarité, $E(S)=E(X)+E(Y)$, avec $a=b=1$.",
+					"Les tirages sont sans remise, mais cette propriété ne demande pas l'indépendance."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une variance, et on cherche une espérance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une variance, et on cherche une espérance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance d'une somme se calcule terme à terme, même sans indépendance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une variance, et on cherche une espérance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une variance, et on cherche une espérance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance d'une somme se calcule terme à terme, même sans indépendance."
+			}
+		}
+	]
+}

@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies : 28 objectifs et les paquets des six groupes validés le 2026-12-29 ; étape 3 (modèles) commencée.
-- **Prochaine action** : étape 3 : écrire les 74 modèles neufs, un dossier `scripts/questions/tspe-objectifs-grands-nombres-<groupe>/` par groupe.
+- **État** : étapes 1 et 2 finies ; étape 3 : les 74 modèles sont écrits (155 énoncés), specs et formules vertes, simulation 74/74.
+- **Prochaine action** : essai en base locale et à l'écran, puis PR des fichiers seuls ; ensuite David crée les brouillons.
 - **En attente de David** : rien pour l'instant ; ensuite la relecture des brouillons.
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.

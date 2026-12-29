@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > loi des grands nombres",
+		"point": "TSPE-532"
+	},
+	"title": "Juger une affirmation sur un grand nombre d'épreuves : cas 1",
+	"description": "Après une longue série de résultats semblables.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une pièce équilibrée vient de tomber huit fois de suite sur « face ». Adam affirme : « “Pile” doit rattraper son retard : il a plus d'une chance sur deux de sortir au prochain lancer. »\n\nQue penses-tu de cette affirmation ?\n\n```choix\n- Elle est juste.\n- Elle est fausse : les résultats passés ne changent pas les suivants.\n- Elle est fausse : c'est la fréquence qui se rapproche de sa valeur théorique, pas le nombre de succès.\n- Elle est fausse : la fréquence se rapproche de la probabilité, mais rien ne dit qu'elle lui sera égale.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais jugement",
+							"message": "La pièce, le dé ou la roue n'a pas de mémoire : relis l'affirmation."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais jugement",
+							"message": "L'affirmation ne porte pas sur le nombre de succès."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais jugement",
+							"message": "L'affirmation ne dit pas que la fréquence sera égale à la probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les épreuves sont indépendantes : la probabilité d'un succès reste la même à chaque fois.",
+					"La loi des grands nombres parle d'un très grand nombre d'épreuves ; elle n'annonce aucun rattrapage."
+				]
+			},
+			"hint": "Que dit la loi des grands nombres : sur la fréquence ou sur le nombre de succès ? Avec certitude ou avec une grande probabilité ?"
+		},
+		{
+			"statement": "À une tombola où l'on gagne une fois sur dix, avec des tirages indépendants, Jade vient de perdre $20$ fois. Elle affirme : « J'ai tellement perdu que ma chance de gagner au prochain tirage a augmenté. »\n\nQue penses-tu de cette affirmation ?\n\n```choix\n- Elle est juste.\n- Elle est fausse : les résultats passés ne changent pas les suivants.\n- Elle est fausse : c'est la fréquence qui se rapproche de sa valeur théorique, pas le nombre de succès.\n- Elle est fausse : la fréquence se rapproche de la probabilité, mais rien ne dit qu'elle lui sera égale.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais jugement",
+							"message": "La pièce, le dé ou la roue n'a pas de mémoire : relis l'affirmation."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais jugement",
+							"message": "L'affirmation ne porte pas sur le nombre de succès."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais jugement",
+							"message": "L'affirmation ne dit pas que la fréquence sera égale à la probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les épreuves sont indépendantes : la probabilité d'un succès reste la même à chaque fois.",
+					"La loi des grands nombres parle d'un très grand nombre d'épreuves ; elle n'annonce aucun rattrapage."
+				]
+			},
+			"hint": "Que dit la loi des grands nombres : sur la fréquence ou sur le nombre de succès ? Avec certitude ou avec une grande probabilité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais jugement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce, le dé ou la roue n'a pas de mémoire : relis l'affirmation."
+			}
+		},
+		{
+			"description": "Mauvais jugement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'affirmation ne porte pas sur le nombre de succès."
+			}
+		},
+		{
+			"description": "Mauvais jugement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'affirmation ne dit pas que la fréquence sera égale à la probabilité."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais jugement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce, le dé ou la roue n'a pas de mémoire : relis l'affirmation."
+			}
+		},
+		{
+			"description": "Mauvais jugement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'affirmation ne porte pas sur le nombre de succès."
+			}
+		},
+		{
+			"description": "Mauvais jugement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'affirmation ne dit pas que la fréquence sera égale à la probabilité."
+			}
+		}
+	]
+}

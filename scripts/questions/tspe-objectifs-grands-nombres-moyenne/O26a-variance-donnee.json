@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-533"
+	},
+	"title": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 1",
+	"description": "La variance est donnée.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$M$ est la moyenne d'un échantillon de taille $n$ d'une loi d'espérance ${{m}}$ et de variance ${{v}}$. On veut que $P\\left(\\left|M-{{m}}\\right|\\geqslant{{eval:k/10;d}}\\right)\\leqslant{{eval:a/100;d}}$.\n\nL'inégalité de concentration le garantit à partir de $n=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..30"
+				},
+				{
+					"name": "v",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "k",
+					"expression": "3|6|7"
+				},
+				{
+					"name": "a",
+					"expression": "5|10"
+				}
+			],
+			"conditions": ["floor((v)/((a/100)*(k/10)^2)) != (v)/((a/100)*(k/10)^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-floor(-((v)/((a/100)*(k/10)^2)))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((v)/((a/100)*(k/10)^2))}}",
+							"label": "Arrondi par défaut",
+							"message": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+						},
+						{
+							"answer": "{{eval:-floor(-((v)/((a/100)*(k/10))))}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						},
+						{
+							"answer": "{{eval:-floor(-(v/(k/10)^2))}}",
+							"label": "Risque oublié",
+							"message": "Divise aussi par le risque ${{eval:a/100;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k/10;d}}^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:a/100;d}}\\times{{eval:k/10;d}}^2 }\\approx{{eval:round(10*((v)/((a/100)*(k/10)^2)))/10;d}}$.",
+					"Le plus petit entier qui convient est ${{eval:-floor(-((v)/((a/100)*(k/10)^2)))}}$."
+				]
+			},
+			"hint": "Écris que le majorant de l'inégalité de concentration est inférieur ou égal au risque, puis résous."
+		},
+		{
+			"statement": "La durée d'attente à un guichet, en minutes, a pour variance ${{v}}$. On mesure $n$ attentes indépendantes et on calcule leur moyenne. On veut que cette moyenne s'écarte de l'espérance d'au moins ${{k}}$ minutes avec une probabilité inférieure ou égale à ${{eval:a/100;d}}$.\n\nL'inégalité de concentration le garantit à partir de $n=?$.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "10|14|20|25|40"
+				},
+				{
+					"name": "k",
+					"expression": "3|6|7"
+				},
+				{
+					"name": "a",
+					"expression": "2|5|10"
+				}
+			],
+			"conditions": ["floor((v)/((a/100)*(k)^2)) != (v)/((a/100)*(k)^2)", "v/((a/100)*k^2) > 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-floor(-((v)/((a/100)*(k)^2)))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((v)/((a/100)*(k)^2))}}",
+							"label": "Arrondi par défaut",
+							"message": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+						},
+						{
+							"answer": "{{eval:-floor(-((v)/((a/100)*(k))))}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						},
+						{
+							"answer": "{{eval:-floor(-(v/k^2))}}",
+							"label": "Risque oublié",
+							"message": "Divise aussi par le risque ${{eval:a/100;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k;d}}^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:a/100;d}}\\times{{eval:k;d}}^2 }\\approx{{eval:round(10*((v)/((a/100)*(k)^2)))/10;d}}$.",
+					"Le plus petit entier qui convient est ${{eval:-floor(-((v)/((a/100)*(k)^2)))}}$."
+				]
+			},
+			"hint": "Écris que le majorant de l'inégalité de concentration est inférieur ou égal au risque, puis résous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "13",
+				"v": "8",
+				"k": "6",
+				"a": "10"
+			},
+			"answers": ["223"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi par défaut",
+			"variationIndex": 0,
+			"variables": {
+				"m": "13",
+				"v": "8",
+				"k": "6",
+				"a": "10"
+			},
+			"answers": ["222"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"m": "13",
+				"v": "8",
+				"k": "6",
+				"a": "10"
+			},
+			"answers": ["134"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		},
+		{
+			"description": "Risque oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "13",
+				"v": "8",
+				"k": "6",
+				"a": "10"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise aussi par le risque $0.1$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "14",
+				"k": "7",
+				"a": "2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi par défaut",
+			"variationIndex": 1,
+			"variables": {
+				"v": "14",
+				"k": "7",
+				"a": "2"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"v": "14",
+				"k": "7",
+				"a": "2"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		},
+		{
+			"description": "Risque oublié",
+			"variationIndex": 1,
+			"variables": {
+				"v": "14",
+				"k": "7",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise aussi par le risque $0.02$."
+			}
+		}
+	]
+}

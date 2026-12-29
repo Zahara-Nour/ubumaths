@@ -1,0 +1,203 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-533"
+	},
+	"title": "Trouver la précision garantie par une taille d'échantillon",
+	"description": "Précision garantie, la taille et le risque sont donnés.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La longueur d'une vis, en millimètres, a pour variance ${{eval:n*a*k^2/10000;d}}$. On mesure ${{n}}$ vis, de façon indépendante. $M$ est la moyenne des longueurs, $\\mu$ l'espérance.\n\nD'après l'inégalité de concentration :\n\nLa probabilité que $M$ s'écarte de $\\mu$ d'au moins $\\delta$ est inférieure ou égale à ${{eval:a/100;d}}$ dès que $\\delta\\geqslant?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|100|{{if:c==1|400|{{if:c==2|900|{{if:c==3|1600|2500}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|10|{{if:c==1|20|{{if:c==2|30|{{if:c==3|40|50}}}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "1|5|10"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["n*a*k^2/10000 >= 0.2", "n*a*k^2/10000 <= 40"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^2/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est $\\delta^2$ : prends la racine carrée."
+						},
+						{
+							"answer": "{{eval:r*k/10}}",
+							"label": "n oublié",
+							"message": "Divise aussi la variance par ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut $\\dfrac{ {{eval:n*a*k^2/10000;d}} }{ {{n}}\\times\\delta^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $\\delta^2\\geqslant\\dfrac{ {{eval:n*a*k^2/10000;d}} }{ {{n}}\\times{{eval:a/100;d}} }={{eval:k^2/100;d}}$.",
+					"Donc $\\delta\\geqslant\\sqrt{ {{eval:k^2/100;d}} }={{eval:k/10;d}}$."
+				]
+			},
+			"hint": "Écris que le majorant de l'inégalité de concentration est égal au risque, puis isole $\\delta^2$."
+		},
+		{
+			"statement": "Une urne contient une proportion ${{eval:t/10;d}}$ de boules rouges. On tire ${{n}}$ fois une boule, avec remise. $F$ est la fréquence des boules rouges obtenues.\n\nD'après l'inégalité de concentration :\n\n$P\\left(\\left|F-{{eval:t/10;d}}\\right|\\geqslant\\delta\\right)\\leqslant{{eval:a/100;d}}$ dès que $\\delta\\geqslant?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..13"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|2|{{if:c==1|2|{{if:c==2|5|{{if:c==3|5|{{if:c==4|5|{{if:c==5|5|{{if:c==6|2|{{if:c==7|8|{{if:c==8|1|{{if:c==9|9|{{if:c==10|1|{{if:c==11|8|{{if:c==12|9|1}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|1600|{{if:c==1|400|{{if:c==2|2500|{{if:c==3|1000|{{if:c==4|500|{{if:c==5|2000|{{if:c==6|1280|{{if:c==7|1600|{{if:c==8|900|{{if:c==9|900|{{if:c==10|3600|{{if:c==11|6400|{{if:c==12|360|180}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|1|{{if:c==1|4|{{if:c==2|1|{{if:c==3|10|{{if:c==4|5|{{if:c==5|5|{{if:c==6|5|{{if:c==7|1|{{if:c==8|1|{{if:c==9|1|{{if:c==10|1|{{if:c==11|1|{{if:c==12|10|5}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|10|{{if:c==1|10|{{if:c==2|10|{{if:c==3|5|{{if:c==4|10|{{if:c==5|5|{{if:c==6|5|{{if:c==7|10|{{if:c==8|10|{{if:c==9|10|{{if:c==10|5|{{if:c==11|5|{{if:c==12|5|10}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": ["(k^2/10000) != (t*(10-t)/100/(n*k/100))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^2/10000}}",
+							"label": "Racine oubliée",
+							"message": "C'est $\\delta^2$ : prends la racine carrée."
+						},
+						{
+							"answer": "{{eval:t*(10-t)/100/(n*k/100)}}",
+							"label": "Risque oublié",
+							"message": "Le risque ${{eval:a/100;d}}$ doit intervenir dans le calcul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque épreuve a pour variance $p(1-p)={{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:t*(10-t)/100;d}}$.",
+					"On veut $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times\\delta^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $\\delta^2\\geqslant\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times{{eval:a/100;d}} }={{eval:k^2/10000;d}}$.",
+					"Donc $\\delta\\geqslant\\sqrt{ {{eval:k^2/10000;d}} }={{eval:k/100;d}}$."
+				]
+			},
+			"hint": "Écris que le majorant de l'inégalité de concentration est égal au risque, puis isole $\\delta^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["\\frac{4}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\delta^2$ : prends la racine carrée."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"a": "5",
+				"k": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise aussi la variance par $400$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["\\frac{1}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\delta^2$ : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Risque oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["\\frac{1}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le risque $0.01$ doit intervenir dans le calcul."
+			}
+		}
+	]
+}

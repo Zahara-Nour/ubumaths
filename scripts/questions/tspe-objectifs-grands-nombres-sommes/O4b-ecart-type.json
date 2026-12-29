@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-521"
+	},
+	"title": "Calculer la dispersion de aX + b : cas 2",
+	"description": "Écart type de aX + b, avec a négatif.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ a pour écart type ${{s}}$. On pose $Y=-{{a}}X+{{b}}$.\n\n$\\sigma(Y)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(a^2*s) != (b-a*s)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*s}}",
+							"label": "Écart type négatif",
+							"message": "Un écart type n'est jamais négatif."
+						},
+						{
+							"answer": "{{eval:a^2*s}}",
+							"label": "Coefficient au carré",
+							"message": "C'est la variance qui est multipliée par le carré du coefficient."
+						},
+						{
+							"answer": "{{eval:b-a*s}}",
+							"label": "Calcul d'une espérance",
+							"message": "C'est la règle de l'espérance, pas celle de l'écart type."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(Y)=(-{{a}})^2V(X)$, donc $\\sigma(Y)={{a}}\\,\\sigma(X)$.",
+					"$\\sigma(Y)={{a}}\\times{{s}}={{eval:a*s}}$."
+				]
+			},
+			"hint": "Passe par la variance de $Y$, puis prends la racine carrée."
+		},
+		{
+			"statement": "Un élève commence un jeu avec ${{b}}$ points et perd ${{a}}$ points par erreur. Son nombre d'erreurs $X$ a pour variance ${{eval:s^2}}$. On note $N$ son nombre de points à la fin.\n\n$\\sigma(N)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "50|60|80|100"
+				},
+				{
+					"name": "s",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*s}}",
+							"label": "Écart type négatif",
+							"message": "Un écart type n'est jamais négatif."
+						},
+						{
+							"answer": "{{eval:a^2*s^2}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance de $N$ : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:a*s^2}}",
+							"label": "Variance prise pour un écart type",
+							"message": "${{eval:s^2}}$ est la variance de $X$, pas son écart type."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N={{b}}-{{a}}X$, donc $V(N)=(-{{a}})^2V(X)={{eval:a^2}}\\times{{eval:s^2}}={{eval:a^2*s^2}}$.",
+					"$\\sigma(N)=\\sqrt{ {{eval:a^2*s^2}} }={{eval:a*s}}$."
+				]
+			},
+			"hint": "Écris $N$ en fonction de $X$, puis calcule d'abord $V(N)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"s": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart type négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"s": "6"
+			},
+			"answers": ["-36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un écart type n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Coefficient au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"s": "6"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance qui est multipliée par le carré du coefficient."
+			}
+		},
+		{
+			"description": "Calcul d'une espérance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"s": "6"
+			},
+			"answers": ["-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la règle de l'espérance, pas celle de l'écart type."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "100",
+				"s": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart type négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "100",
+				"s": "2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un écart type n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "100",
+				"s": "2"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $N$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Variance prise pour un écart type",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "100",
+				"s": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$4$ est la variance de $X$, pas son écart type."
+			}
+		}
+	]
+}

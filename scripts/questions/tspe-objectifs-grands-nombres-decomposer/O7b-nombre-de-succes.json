@@ -1,0 +1,198 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-525"
+	},
+	"title": "Écrire une variable comme somme : cas 1",
+	"description": "Un nombre de succès, somme de variables de Bernoulli.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un QCM compte ${{n}}$ questions. Noé répond au hasard. $X$ est son nombre de bonnes réponses. Pour chaque $k$, $X_k$ vaut $1$ si la $k$-ième réponse est juste, et $0$ sinon.\n\nQuelle écriture est juste ?\n\n```choix\n- $X=X_1+X_2+\\cdots+X_{ {{n}} }$\n- $X={{n}}X_1$\n- $X=X_1\\times X_2\\times\\cdots\\times X_{ {{n}} }$\n- $X=\\dfrac{ X_1+X_2+\\cdots+X_{ {{n}} } }{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule épreuve",
+							"message": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "Ce produit vaut $1$ seulement si toutes les épreuves réussissent, et $0$ sinon."
+						},
+						{
+							"answer": "3",
+							"label": "Moyenne",
+							"message": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque succès compte pour $1$, chaque échec pour $0$ : ajouter les $X_k$ compte les succès.",
+					"$X=X_1+X_2+\\cdots+X_{ {{n}} }$."
+				]
+			},
+			"hint": "Que vaut chaque terme pour une seule épreuve ? Comment les rassembler ?"
+		},
+		{
+			"statement": "Une basketteuse tire ${{n}}$ lancers francs. $N$ est le nombre de lancers réussis. Pour chaque $k$, $Y_k$ vaut $1$ si le $k$-ième lancer est réussi, et $0$ sinon.\n\nQuelle écriture est juste ?\n\n```choix\n- $N=Y_1+Y_2+\\cdots+Y_{ {{n}} }$\n- $N={{n}}Y_1$\n- $N=Y_1\\times Y_2\\times\\cdots\\times Y_{ {{n}} }$\n- $N=\\dfrac{ Y_1+Y_2+\\cdots+Y_{ {{n}} } }{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule épreuve",
+							"message": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "Ce produit vaut $1$ seulement si toutes les épreuves réussissent, et $0$ sinon."
+						},
+						{
+							"answer": "3",
+							"label": "Moyenne",
+							"message": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque succès compte pour $1$, chaque échec pour $0$ : ajouter les $Y_k$ compte les succès.",
+					"$N=Y_1+Y_2+\\cdots+Y_{ {{n}} }$."
+				]
+			},
+			"hint": "Que vaut chaque terme pour une seule épreuve ? Comment les rassembler ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit vaut $1$ seulement si toutes les épreuves réussissent, et $0$ sinon."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "19"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"n": "19"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture ne regarde que la première épreuve : les autres peuvent donner un autre résultat."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "19"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit vaut $1$ seulement si toutes les épreuves réussissent, et $0$ sinon."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "19"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une moyenne : on a divisé par le nombre d'épreuves."
+			}
+		}
+	]
+}

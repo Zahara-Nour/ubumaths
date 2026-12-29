@@ -1,0 +1,12 @@
+{
+	"La variance est $p(1-p)$, pas $p^2$.": "La variance est $p \\left( 1 - p \\right)$, pas $p^2$.",
+	"Multiplie aussi par $p$ : la variance est $p(1-p)$.": "Multiplie aussi par $p$ : la variance est $p \\left( 1 - p \\right)$.",
+	"C'est la variance : l'espérance est $np$.": "C'est la variance : l'espérance est $n p$.",
+	"C'est le nombre moyen d'échecs : l'espérance est $np$.": "C'est le nombre moyen d'échecs : l'espérance est $n p$.",
+	"C'est l'espérance $np$ : la variance est $np(1-p)$.": "C'est l'espérance $n p$ : la variance est $n p \\left( 1 - p \\right)$.",
+	"La variance est $np(1-p)$, pas $np^2$.": "La variance est $n p \\left( 1 - p \\right)$, pas $n p^2$.",
+	"La variance est $np(1-p)$ : il manque un facteur.": "La variance est $n p \\left( 1 - p \\right)$ : il manque un facteur.",
+	"Divise l'espérance par $p$, pas par $1-p$.": "Divise l'espérance par $p$, pas par $1 - p$.",
+	"C'est $E(X)=np$, pas $n$.": "C'est $E \\left( X \\right) = n p$, pas $n$.",
+	"Ce quotient donne $1-p$, pas $p$.": "Ce quotient donne $1 - p$, pas $p$."
+}

@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-526"
+	},
+	"title": "Calculer l'espérance d'un total : cas 2",
+	"description": "Succès de deux sortes, avec deux probabilités.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{p}}$ fois une pièce équilibrée, puis ${{q}}$ fois un dé équilibré à six faces. $N$ est le nombre total de succès : « pile » pour la pièce, « $6$ » pour le dé. Tous les lancers sont indépendants.\n\n$E(N)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..12"
+				},
+				{
+					"name": "q",
+					"expression": "3..24"
+				}
+			],
+			"conditions": ["p != q", "(p*1/6+q*1/2) != (p*1/2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*1/2+q*1/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*1/6+q*1/2}}",
+							"label": "Probabilités échangées",
+							"message": "Tu as échangé les deux probabilités de succès."
+						},
+						{
+							"answer": "{{eval:p*1/2}}",
+							"label": "Une seule sorte",
+							"message": "Il manque les succès de la seconde sorte."
+						},
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Probabilités oubliées",
+							"message": "Chaque lancer compte pour sa probabilité de succès, pas pour $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pièce : en moyenne ${{p}}\\times\\dfrac{ 1 }{ 2 }$. Dé : en moyenne ${{q}}\\times\\dfrac{ 1 }{ 6 }$.",
+					"Par linéarité, $E(N)={{p}}\\times\\dfrac{ 1 }{ 2 }+{{q}}\\times\\dfrac{ 1 }{ 6 }={{eval:p*1/2+q*1/6}}$."
+				]
+			},
+			"hint": "Sépare les succès de la pièce et ceux du dé."
+		},
+		{
+			"statement": "Un test compte ${{p}}$ questions à quatre réponses, puis ${{q}}$ questions « vrai ou faux ». Chaque question a une seule bonne réponse. Lou répond au hasard, indépendamment d'une question à l'autre. $N$ est son nombre de bonnes réponses.\n\n$E(N)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..20"
+				},
+				{
+					"name": "q",
+					"expression": "4..20"
+				}
+			],
+			"conditions": ["p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*1/4+q*1/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*1/2+q*1/4}}",
+							"label": "Probabilités échangées",
+							"message": "Tu as échangé les deux probabilités de succès."
+						},
+						{
+							"answer": "{{eval:p*1/4}}",
+							"label": "Une seule sorte",
+							"message": "Il manque les succès de la seconde sorte."
+						},
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Probabilités oubliées",
+							"message": "Chaque lancer compte pour sa probabilité de succès, pas pour $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quatre réponses : en moyenne ${{p}}\\times\\dfrac{ 1 }{ 4 }$. Vrai ou faux : en moyenne ${{q}}\\times\\dfrac{ 1 }{ 2 }$.",
+					"Par linéarité, $E(N)={{p}}\\times\\dfrac{ 1 }{ 4 }+{{q}}\\times\\dfrac{ 1 }{ 2 }={{eval:p*1/4+q*1/2}}$."
+				]
+			},
+			"hint": "Sépare les deux sortes de questions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"q": "21"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilités échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"q": "21"
+			},
+			"answers": ["\\frac{71}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux probabilités de succès."
+			}
+		},
+		{
+			"description": "Une seule sorte",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"q": "21"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les succès de la seconde sorte."
+			}
+		},
+		{
+			"description": "Probabilités oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "8",
+				"q": "21"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque lancer compte pour sa probabilité de succès, pas pour $1$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "9"
+			},
+			"answers": ["\\frac{19}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilités échangées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "9"
+			},
+			"answers": ["\\frac{49}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux probabilités de succès."
+			}
+		},
+		{
+			"description": "Une seule sorte",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "9"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les succès de la seconde sorte."
+			}
+		},
+		{
+			"description": "Probabilités oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "9"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque lancer compte pour sa probabilité de succès, pas pour $1$."
+			}
+		}
+	]
+}

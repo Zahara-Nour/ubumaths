@@ -1,0 +1,270 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-524"
+	},
+	"title": "Calculer l'espérance d'une somme et d'une moyenne d'échantillon",
+	"description": "Situation concrète, E(S) et E(M) demandées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La masse d'un œuf, en grammes, est une variable aléatoire d'espérance ${{eval:m/10;d}}$. On choisit ${{n}}$ œufs, de façon indépendante. $S$ est leur masse totale et $M$ la moyenne de leurs masses, en grammes.\n\n$E(S)=?$ et $E(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|10|12|20|30"
+				},
+				{
+					"name": "m",
+					"expression": "551..649"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(m/10);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/10}}",
+							"label": "Une seule variable",
+							"message": "C'est l'espérance d'une seule variable."
+						},
+						{
+							"answer": "{{eval:n+(m/10)}}",
+							"label": "Taille ajoutée",
+							"message": "On multiplie l'espérance par ${{n}}$, on ne l'ajoute pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m/10)/n}}",
+							"label": "Divisée par n",
+							"message": "$E(S)$ vaut déjà ${{n}}$ fois l'espérance de la loi : en divisant par ${{n}}$, on la retrouve."
+						},
+						{
+							"answer": "{{eval:n*(m/10)}}",
+							"label": "Somme au lieu de la moyenne",
+							"message": "C'est l'espérance de la somme, pas celle de la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(S)={{n}}\\times{{eval:m/10;d}}={{eval:n*(m/10);d}}$.",
+					"$E(M)=\\dfrac{ E(S) }{ {{n}} }={{eval:m/10;d}}$ : la moyenne a la même espérance que la loi."
+				]
+			},
+			"hint": "Commence par la somme. Que devient l'espérance quand on divise par ${{n}}$ ?"
+		},
+		{
+			"statement": "À une loterie, un billet rapporte ${{a}}$ € avec la probabilité ${{eval:t/100;d}}$, et rien sinon. On achète ${{n}}$ billets, dont les gains sont indépendants. $S$ est le gain total et $M$ le gain moyen par billet, en euros.\n\n$E(S)=?$ et $E(M)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|40|50"
+				},
+				{
+					"name": "a",
+					"expression": "5|10|20|30"
+				},
+				{
+					"name": "t",
+					"expression": "2|3|4|5|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(a*t/100);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*t/100}}",
+							"label": "Une seule variable",
+							"message": "C'est l'espérance d'une seule variable."
+						},
+						{
+							"answer": "{{eval:n+(a*t/100)}}",
+							"label": "Taille ajoutée",
+							"message": "On multiplie l'espérance par ${{n}}$, on ne l'ajoute pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*t/100)/n}}",
+							"label": "Divisée par n",
+							"message": "$E(S)$ vaut déjà ${{n}}$ fois l'espérance de la loi : en divisant par ${{n}}$, on la retrouve."
+						},
+						{
+							"answer": "{{eval:n*(a*t/100)}}",
+							"label": "Somme au lieu de la moyenne",
+							"message": "C'est l'espérance de la somme, pas celle de la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un billet, l'espérance du gain est ${{a}}\\times{{eval:t/100;d}}={{eval:a*t/100;d}}$.",
+					"$E(S)={{n}}\\times{{eval:a*t/100;d}}={{eval:n*(a*t/100);d}}$.",
+					"$E(M)=\\dfrac{ E(S) }{ {{n}} }={{eval:a*t/100;d}}$ : la moyenne a la même espérance que la loi."
+				]
+			},
+			"hint": "Commence par la somme. Que devient l'espérance quand on divise par ${{n}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "627"
+			},
+			"answers": ["1254", "62{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule variable (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "627"
+			},
+			"answers": ["\\frac{627}{10}", "62{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance d'une seule variable."
+			}
+		},
+		{
+			"description": "Taille ajoutée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "627"
+			},
+			"answers": ["\\frac{827}{10}", "62{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'espérance par $20$, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Divisée par n (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "627"
+			},
+			"answers": ["1254", "\\frac{627}{200}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E \\left( S \\right)$ vaut déjà $20$ fois l'espérance de la loi : en divisant par $20$, on la retrouve."
+			}
+		},
+		{
+			"description": "Somme au lieu de la moyenne (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"m": "627"
+			},
+			"answers": ["1254", "1254"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de la somme, pas celle de la moyenne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"a": "20",
+				"t": "3"
+			},
+			"answers": ["12", "0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule variable (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"a": "20",
+				"t": "3"
+			},
+			"answers": ["\\frac{3}{5}", "0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance d'une seule variable."
+			}
+		},
+		{
+			"description": "Taille ajoutée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"a": "20",
+				"t": "3"
+			},
+			"answers": ["\\frac{103}{5}", "0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'espérance par $20$, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Divisée par n (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"a": "20",
+				"t": "3"
+			},
+			"answers": ["12", "\\frac{3}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E \\left( S \\right)$ vaut déjà $20$ fois l'espérance de la loi : en divisant par $20$, on la retrouve."
+			}
+		},
+		{
+			"description": "Somme au lieu de la moyenne (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"a": "20",
+				"t": "3"
+			},
+			"answers": ["12", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de la somme, pas celle de la moyenne."
+			}
+		}
+	]
+}

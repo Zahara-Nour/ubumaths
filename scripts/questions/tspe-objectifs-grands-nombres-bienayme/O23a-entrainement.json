@@ -1,0 +1,234 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-530"
+	},
+	"title": "Majorer la probabilité d'un écart après avoir calculé la variance : entrainement",
+	"description": "Loi binomiale, puis somme de variables indépendantes.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi binomiale $\\mathcal{B}({{n}}\\,;{{eval:t/10;d}})$.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\n$P\\left(\\left|X-{{eval:n*t/10;d}}\\right|\\geqslant{{r}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..13"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|100|{{if:c==1|100|{{if:c==2|100|{{if:c==3|100|{{if:c==4|200|{{if:c==5|200|{{if:c==6|400|{{if:c==7|400|{{if:c==8|400|{{if:c==9|400|{{if:c==10|1000|{{if:c==11|1000|{{if:c==12|1000|1000}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|5|{{if:c==1|2|{{if:c==2|5|{{if:c==3|8|{{if:c==4|5|{{if:c==5|5|{{if:c==6|5|{{if:c==7|2|{{if:c==8|1|{{if:c==9|9|{{if:c==10|5|{{if:c==11|2|{{if:c==12|3|4}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|10|{{if:c==1|10|{{if:c==2|20|{{if:c==3|20|{{if:c==4|10|{{if:c==5|20|{{if:c==6|20|{{if:c==7|20|{{if:c==8|20|{{if:c==9|20|{{if:c==10|50|{{if:c==11|20|{{if:c==12|50|20}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*t*(10-t)/100/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*t*(10-t)/100/r}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise la variance par le **carré** de l'écart."
+						},
+						{
+							"answer": "{{eval:n*t/(10*r^2)}}",
+							"label": "Espérance au lieu de la variance",
+							"message": "Tu as pris l'espérance $np$ : la variance est $np(1-p)$."
+						},
+						{
+							"answer": "{{eval:1-n*t*(10-t)/100/r^2}}",
+							"label": "Probabilité du contraire",
+							"message": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{eval:t/10;d}})$ : $E(X)={{eval:n*t/10;d}}$ et $V(X)={{n}}\\times{{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:n*t*(10-t)/100;d}}$.",
+					"Le majorant est $\\dfrac{ {{eval:n*t*(10-t)/100;d}} }{ {{r}}^2 }={{eval:n*t*(10-t)/100/r^2;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'espérance et la variance de la variable."
+		},
+		{
+			"statement": "Les variables $X_1$, …, $X_{ {{n}} }$ sont indépendantes et suivent toutes la même loi, d'espérance ${{m}}$ et de variance ${{v}}$. On pose $S=X_1+\\cdots+X_{ {{n}} }$.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\n$P\\left(\\left|S-{{eval:n*m}}\\right|\\geqslant{{r}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "v",
+					"expression": "2..6"
+				},
+				{
+					"name": "r",
+					"expression": "20|25|50"
+				}
+			],
+			"conditions": ["n*(v) < r^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(v)/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v)/r^2}}",
+							"label": "n oublié",
+							"message": "C'est la variance de $S$ qui compte : elle vaut ${{n}}$ fois celle d'une variable."
+						},
+						{
+							"answer": "{{eval:n*(v)/r}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise la variance par le **carré** de l'écart."
+						},
+						{
+							"answer": "{{eval:1-n*v/r^2}}",
+							"label": "Probabilité du contraire",
+							"message": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(S)={{n}}\\times{{m}}={{eval:n*m}}$ et, par indépendance, $V(S)={{n}}\\times{{v}}={{eval:n*v}}$.",
+					"Le majorant est $\\dfrac{ {{eval:n*v}} }{ {{r}}^2 }={{eval:n*(v)/r^2;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'espérance et la variance de la variable."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "8"
+			},
+			"answers": ["0{,}09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"c": "8"
+			},
+			"answers": ["\\frac{9}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise la variance par le **carré** de l'écart."
+			}
+		},
+		{
+			"description": "Espérance au lieu de la variance",
+			"variationIndex": 0,
+			"variables": {
+				"c": "8"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'espérance $n p$ : la variance est $n p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "Probabilité du contraire",
+			"variationIndex": 0,
+			"variables": {
+				"c": "8"
+			},
+			"answers": ["\\frac{91}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25",
+				"m": "6",
+				"v": "4",
+				"r": "25"
+			},
+			"answers": ["0{,}16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25",
+				"m": "6",
+				"v": "4",
+				"r": "25"
+			},
+			"answers": ["\\frac{4}{625}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $S$ qui compte : elle vaut $25$ fois celle d'une variable."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25",
+				"m": "6",
+				"v": "4",
+				"r": "25"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise la variance par le **carré** de l'écart."
+			}
+		},
+		{
+			"description": "Probabilité du contraire",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25",
+				"m": "6",
+				"v": "4",
+				"r": "25"
+			},
+			"answers": ["\\frac{21}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+			}
+		}
+	]
+}

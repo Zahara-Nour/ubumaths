@@ -1,0 +1,5 @@
+{
+	"C'est l'espérance de $N$ : la variance d'une épreuve est $p(1-p)$.": "C'est l'espérance de $N$ : la variance d'une épreuve est $p \\left( 1 - p \\right)$.",
+	"La variance d'une épreuve est $p(1-p)$, pas $p^2$.": "La variance d'une épreuve est $p \\left( 1 - p \\right)$, pas $p^2$.",
+	"$1{,}5$ est un écart type : mets-le au carré.": "$1.5$ est un écart type : mets-le au carré."
+}

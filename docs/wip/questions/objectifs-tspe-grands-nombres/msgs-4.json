@@ -1,0 +1,17 @@
+{
+	"$E(S)$ vaut déjà $40$ fois l'espérance de la loi : en divisant par $40$, on la retrouve.": "$E \\left( S \\right)$ vaut déjà $40$ fois l'espérance de la loi : en divisant par $40$, on la retrouve.",
+	"$E(S)$ vaut déjà $10$ fois l'espérance de la loi : en divisant par $10$, on la retrouve.": "$E \\left( S \\right)$ vaut déjà $10$ fois l'espérance de la loi : en divisant par $10$, on la retrouve.",
+	"$E(S)$ vaut déjà $20$ fois l'espérance de la loi : en divisant par $20$, on la retrouve.": "$E \\left( S \\right)$ vaut déjà $20$ fois l'espérance de la loi : en divisant par $20$, on la retrouve.",
+	"$2{,}4$ est un écart type : mets-le au carré.": "$2.4$ est un écart type : mets-le au carré.",
+	"$V(S)$ vaut déjà $100$ fois la variance de la loi : en divisant par $100^2$, il reste une division par $100$.": "$V \\left( S \\right)$ vaut déjà $100$ fois la variance de la loi : en divisant par $100^2$, il reste une division par $100$.",
+	"La variance est divisée par $64$, donc l'écart type par $\\sqrt{ 64 }$.": "La variance est divisée par $64$, donc l'écart type par $\\sqrt{64}$.",
+	"La variance est divisée par $10$, donc l'écart type par $\\sqrt{ 10 }$.": "La variance est divisée par $10$, donc l'écart type par $\\sqrt{10}$.",
+	"$V(S)$ vaut déjà $20$ fois la variance de la loi : en divisant par $20^2$, il reste une division par $20$.": "$V \\left( S \\right)$ vaut déjà $20$ fois la variance de la loi : en divisant par $20^2$, il reste une division par $20$.",
+	"$V(S)$ vaut déjà $10$ fois la variance de la loi : en divisant par $10^2$, il reste une division par $10$.": "$V \\left( S \\right)$ vaut déjà $10$ fois la variance de la loi : en divisant par $10^2$, il reste une division par $10$.",
+	"La variance est divisée par $25$, donc l'écart type par $\\sqrt{ 25 }$.": "La variance est divisée par $25$, donc l'écart type par $\\sqrt{25}$.",
+	"La variance est divisée par $50$, donc l'écart type par $\\sqrt{ 50 }$.": "La variance est divisée par $50$, donc l'écart type par $\\sqrt{50}$.",
+	"Mets aussi $0{,}3$ au carré.": "Mets aussi $0.3$ au carré.",
+	"L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par $7$ ne le divise que par $\\sqrt{ 7 }$.": "L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par $7$ ne le divise que par $\\sqrt{7}$.",
+	"Mets aussi $0{,}6$ au carré.": "Mets aussi $0.6$ au carré.",
+	"L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par $6$ ne le divise que par $\\sqrt{ 6 }$.": "L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par $6$ ne le divise que par $\\sqrt{6}$."
+}

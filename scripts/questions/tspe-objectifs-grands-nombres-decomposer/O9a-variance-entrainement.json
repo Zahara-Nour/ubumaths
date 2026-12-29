@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Calculer la variance d'un total : entrainement",
+	"description": "Variables de même loi, puis succès de deux sortes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un sac contient cinq jetons numérotés de $1$ à $5$. On tire ${{n}}$ fois un jeton, avec remise. La variance du numéro d'un jeton est $2$. $S$ est la somme des numéros tirés.\n\n$V(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2}}",
+							"label": "Une seule épreuve",
+							"message": "C'est la variance pour une seule épreuve."
+						},
+						{
+							"answer": "{{eval:2*n^2}}",
+							"label": "n au carré",
+							"message": "Les variances s'ajoutent : on multiplie par ${{n}}$, pas par ${{n}}^2$."
+						},
+						{
+							"answer": "{{eval:3*n}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance de $S$, pas sa variance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les tirages se font avec remise : ils sont indépendants, donc les variances s'ajoutent.",
+					"$V(S)={{n}}\\times2={{eval:2*n}}$."
+				]
+			},
+			"hint": "Écris le total comme une somme de variables indépendantes, puis calcule la variance d'un seul terme."
+		},
+		{
+			"statement": "Une urne A contient $1$ boule rouge sur $5$, une urne B $1$ boule rouge sur $2$. On tire ${{p}}$ fois une boule dans l'urne A, puis ${{q}}$ fois une boule dans l'urne B, avec remise. $N$ est le nombre de boules rouges tirées.\n\n$V(N)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..20"
+				},
+				{
+					"name": "q",
+					"expression": "4..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*4/25+q*1/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*1/5+q*1/2}}",
+							"label": "Espérance",
+							"message": "C'est l'espérance de $N$ : la variance d'une épreuve est $p(1-p)$."
+						},
+						{
+							"answer": "{{eval:p*1/25+q*1/4}}",
+							"label": "p au carré",
+							"message": "La variance d'une épreuve est $p(1-p)$, pas $p^2$."
+						},
+						{
+							"answer": "{{eval:p*4/25}}",
+							"label": "Une seule sorte",
+							"message": "Il manque la seconde sorte d'épreuves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Urne A : la variance est ${{p}}\\times\\dfrac{ 1 }{ 5 }\\times\\dfrac{ 4 }{ 5 }$. Urne B : ${{q}}\\times\\dfrac{ 1 }{ 2 }\\times\\dfrac{ 1 }{ 2 }$.",
+					"Toutes les épreuves sont indépendantes, les variances s'ajoutent : $V(N)={{eval:p*4/25}}+{{eval:q*1/4}}={{eval:p*4/25+q*1/4}}$."
+				]
+			},
+			"hint": "Une épreuve de probabilité $p$ a pour variance $p(1-p)$. Sépare les deux urnes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance pour une seule épreuve."
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["578"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les variances s'ajoutent : on multiplie par $17$, pas par $17^2$."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"n": "17"
+			},
+			"answers": ["51"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de $S$, pas sa variance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "6"
+			},
+			"answers": ["\\frac{23}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "6"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance de $N$ : la variance d'une épreuve est $p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "p au carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "6"
+			},
+			"answers": ["\\frac{17}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance d'une épreuve est $p \\left( 1 - p \\right)$, pas $p^2$."
+			}
+		},
+		{
+			"description": "Une seule sorte",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "6"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la seconde sorte d'épreuves."
+			}
+		}
+	]
+}

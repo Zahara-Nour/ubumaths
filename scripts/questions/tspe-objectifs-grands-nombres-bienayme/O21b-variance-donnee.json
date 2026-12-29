@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-530"
+	},
+	"title": "Majorer la probabilité d'un écart à l'espérance : cas 1",
+	"description": "La variance est donnée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance ${{m}}$ et pour variance ${{v}}$.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\n$P\\left(\\left|X-{{m}}\\right|\\geqslant{{r}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "40..90"
+				},
+				{
+					"name": "c",
+					"expression": "0..16"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|2|{{if:c==1|3|{{if:c==2|4|{{if:c==3|6|{{if:c==4|7|{{if:c==5|9|{{if:c==6|12|{{if:c==7|16|{{if:c==8|9|{{if:c==9|12|{{if:c==10|15|{{if:c==11|20|{{if:c==12|25|{{if:c==13|30|{{if:c==14|36|{{if:c==15|50|60}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|5|{{if:c==1|5|{{if:c==2|5|{{if:c==3|5|{{if:c==4|5|{{if:c==5|5|{{if:c==6|5|{{if:c==7|5|{{if:c==8|10|{{if:c==9|10|{{if:c==10|10|{{if:c==11|10|{{if:c==12|10|{{if:c==13|10|{{if:c==14|20|{{if:c==15|20|20}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v)/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v/r}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise la variance par le **carré** de l'écart."
+						},
+						{
+							"answer": "{{eval:1-(v)/r^2}}",
+							"label": "Probabilité du contraire",
+							"message": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart à l'espérance est ${{r}}$ : le majorant est $\\dfrac{ V(X) }{ \\delta^2 }=\\dfrac{ {{v}} }{ {{r}}^2 }={{eval:(v)/r^2;d}}$."
+				]
+			},
+			"hint": "L'inégalité donne $P\\left(\\left|X-\\mu\\right|\\geqslant\\delta\\right)\\leqslant\\dfrac{ V(X) }{ \\delta^2 }$."
+		},
+		{
+			"statement": "Le nombre $X$ de visiteurs d'un musée en une heure a pour espérance ${{m}}$ et pour variance ${{v}}$.\n\nD'après l'inégalité de Bienaymé-Tchebychev :\n\n$P\\left(\\left|X-{{m}}\\right|\\geqslant{{r}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "40..90"
+				},
+				{
+					"name": "c",
+					"expression": "0..16"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|2|{{if:c==1|3|{{if:c==2|4|{{if:c==3|6|{{if:c==4|7|{{if:c==5|9|{{if:c==6|12|{{if:c==7|16|{{if:c==8|9|{{if:c==9|12|{{if:c==10|15|{{if:c==11|20|{{if:c==12|25|{{if:c==13|30|{{if:c==14|36|{{if:c==15|50|60}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|5|{{if:c==1|5|{{if:c==2|5|{{if:c==3|5|{{if:c==4|5|{{if:c==5|5|{{if:c==6|5|{{if:c==7|5|{{if:c==8|10|{{if:c==9|10|{{if:c==10|10|{{if:c==11|10|{{if:c==12|10|{{if:c==13|10|{{if:c==14|20|{{if:c==15|20|20}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v)/r^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v/r}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise la variance par le **carré** de l'écart."
+						},
+						{
+							"answer": "{{eval:1-(v)/r^2}}",
+							"label": "Probabilité du contraire",
+							"message": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart à l'espérance est ${{r}}$ : le majorant est $\\dfrac{ V(X) }{ \\delta^2 }=\\dfrac{ {{v}} }{ {{r}}^2 }={{eval:(v)/r^2;d}}$."
+				]
+			},
+			"hint": "L'inégalité donne $P\\left(\\left|X-\\mu\\right|\\geqslant\\delta\\right)\\leqslant\\dfrac{ V(X) }{ \\delta^2 }$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "71",
+				"c": "1"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"m": "71",
+				"c": "1"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise la variance par le **carré** de l'écart."
+			}
+		},
+		{
+			"description": "Probabilité du contraire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "71",
+				"c": "1"
+			},
+			"answers": ["\\frac{22}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "72",
+				"c": "14"
+			},
+			"answers": ["0{,}09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"m": "72",
+				"c": "14"
+			},
+			"answers": ["\\frac{9}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise la variance par le **carré** de l'écart."
+			}
+		},
+		{
+			"description": "Probabilité du contraire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "72",
+				"c": "14"
+			},
+			"answers": ["\\frac{91}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+			}
+		}
+	]
+}

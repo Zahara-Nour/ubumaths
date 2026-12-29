@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Calculer la dispersion d'une somme : cas 3",
+	"description": "Écart type de X + Y.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Deux variables aléatoires **indépendantes** $X$ et $Y$ ont pour écarts types $\\sigma(X)={{s}}$ et $\\sigma(Y)={{t}}$.\n\n$\\sigma(X+Y)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..6"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|3|{{if:c==1|6|{{if:c==2|5|{{if:c==3|8|{{if:c==4|9|{{if:c==5|12|7}}}}}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|4|{{if:c==1|8|{{if:c==2|12|{{if:c==3|15|{{if:c==4|12|{{if:c==5|16|24}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|5|{{if:c==1|10|{{if:c==2|13|{{if:c==3|17|{{if:c==4|15|{{if:c==5|20|25}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s+t}}",
+							"label": "Écarts types ajoutés",
+							"message": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+						},
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance de $X+Y$ : l'écart type est sa racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par indépendance, $V(X+Y)=V(X)+V(Y)={{s}}^2+{{t}}^2={{eval:r^2}}$.",
+					"$\\sigma(X+Y)=\\sqrt{ {{eval:r^2}} }={{r}}$."
+				]
+			},
+			"hint": "Passe par les variances."
+		},
+		{
+			"statement": "Un trajet se fait en bus, puis en train. La durée du bus a pour variance ${{u}}$, celle du train a pour variance ${{w}}$ (durées en minutes). Ces durées sont indépendantes.\n\nL'écart type de la durée totale est $?$ minutes.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..6"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|5|{{if:c==1|7|{{if:c==2|12|{{if:c==3|3|{{if:c==4|15|{{if:c==5|20|2}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|11|{{if:c==1|18|{{if:c==2|24|{{if:c==3|6|{{if:c==4|34|{{if:c==5|44|7}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|4|{{if:c==1|5|{{if:c==2|6|{{if:c==3|3|{{if:c==4|7|{{if:c==5|8|3}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance de la durée totale : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:r^2/2}}",
+							"label": "Moitié au lieu de la racine",
+							"message": "L'écart type est la racine carrée de la variance, pas sa moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les durées sont indépendantes : la variance du total est ${{u}}+{{w}}={{eval:r^2}}$.",
+					"L'écart type est $\\sqrt{ {{eval:r^2}} }={{r}}$ minutes."
+				]
+			},
+			"hint": "Calcule d'abord la variance de la durée totale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écarts types ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["169"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $X + Y$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de la durée totale : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Moitié au lieu de la racine",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["\\frac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart type est la racine carrée de la variance, pas sa moitié."
+			}
+		}
+	]
+}

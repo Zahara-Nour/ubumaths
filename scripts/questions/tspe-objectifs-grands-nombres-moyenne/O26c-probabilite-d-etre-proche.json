@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-533"
+	},
+	"title": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 3",
+	"description": "La probabilité donnée est celle d'être proche.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$M$ est la moyenne d'un échantillon de taille $n$ d'une loi d'espérance ${{m}}$ et de variance ${{v}}$. On veut que $P\\left(\\left|M-{{m}}\\right|<{{eval:k/10;d}}\\right)\\geqslant{{eval:c/100;d}}$.\n\nL'inégalité de concentration le garantit à partir de $n=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..30"
+				},
+				{
+					"name": "v",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "k",
+					"expression": "3|6|7"
+				},
+				{
+					"name": "c",
+					"expression": "90|95"
+				}
+			],
+			"conditions": ["floor((v)/((1-c/100)*(k/10)^2)) != (v)/((1-c/100)*(k/10)^2)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-floor(-((v)/((1-c/100)*(k/10)^2)))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((v)/((1-c/100)*(k/10)^2))}}",
+							"label": "Arrondi par défaut",
+							"message": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+						},
+						{
+							"answer": "{{eval:-floor(-((v)/((c/100)*(k/10)^2)))}}",
+							"label": "Probabilité prise pour le risque",
+							"message": "${{eval:c/100;d}}$ est la probabilité d'être **proche** : le risque est $1-{{eval:c/100;d}}$."
+						},
+						{
+							"answer": "{{eval:-floor(-((v)/((1-c/100)*(k/10))))}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Être proche avec une probabilité d'au moins ${{eval:c/100;d}}$, c'est s'écarter avec une probabilité d'au plus $1-{{eval:c/100;d}}={{eval:1-c/100;d}}$.",
+					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k/10;d}}^2 }\\leqslant{{eval:1-c/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:1-c/100;d}}\\times{{eval:k/10;d}}^2 }\\approx{{eval:round(10*((v)/((1-c/100)*(k/10)^2)))/10;d}}$.",
+					"Le plus petit entier qui convient est ${{eval:-floor(-((v)/((1-c/100)*(k/10)^2)))}}$."
+				]
+			},
+			"hint": "Écris que le majorant de l'inégalité de concentration est inférieur ou égal au risque, puis résous."
+		},
+		{
+			"statement": "Une archère touche la cible avec la probabilité ${{eval:t/10;d}}$. Elle tire $n$ flèches, de façon indépendante. On veut que la fréquence des flèches qui touchent la cible soit à moins de ${{eval:k/100;d}}$ de ${{eval:t/10;d}}$ avec une probabilité d'au moins ${{eval:c/100;d}}$.\n\nL'inégalité de concentration le garantit à partir de $n=?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "6|7|8"
+				},
+				{
+					"name": "k",
+					"expression": "3|6|7"
+				},
+				{
+					"name": "c",
+					"expression": "90|95"
+				}
+			],
+			"conditions": [
+				"floor((t*(10-t)/100)/((1-c/100)*(k/100)^2)) != (t*(10-t)/100)/((1-c/100)*(k/100)^2)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-floor(-((t*(10-t)/100)/((1-c/100)*(k/100)^2)))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((t*(10-t)/100)/((1-c/100)*(k/100)^2))}}",
+							"label": "Arrondi par défaut",
+							"message": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+						},
+						{
+							"answer": "{{eval:-floor(-((t*(10-t)/100)/((c/100)*(k/100)^2)))}}",
+							"label": "Probabilité prise pour le risque",
+							"message": "${{eval:c/100;d}}$ est la probabilité d'être **proche** : le risque est $1-{{eval:c/100;d}}$."
+						},
+						{
+							"answer": "{{eval:-floor(-((t*(10-t)/100)/((1-c/100)*(k/100))))}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Être proche avec une probabilité d'au moins ${{eval:c/100;d}}$, c'est s'écarter avec une probabilité d'au plus $1-{{eval:c/100;d}}={{eval:1-c/100;d}}$.",
+					"Chaque épreuve a pour variance $p(1-p)={{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:t*(10-t)/100;d}}$.",
+					"On veut $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ n\\times{{eval:k/100;d}}^2 }\\leqslant{{eval:1-c/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{eval:1-c/100;d}}\\times{{eval:k/100;d}}^2 }\\approx{{eval:round(10*((t*(10-t)/100)/((1-c/100)*(k/100)^2)))/10;d}}$.",
+					"Le plus petit entier qui convient est ${{eval:-floor(-((t*(10-t)/100)/((1-c/100)*(k/100)^2)))}}$."
+				]
+			},
+			"hint": "Écris que le majorant de l'inégalité de concentration est inférieur ou égal au risque, puis résous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "16",
+				"v": "2",
+				"k": "3",
+				"c": "95"
+			},
+			"answers": ["445"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi par défaut",
+			"variationIndex": 0,
+			"variables": {
+				"m": "16",
+				"v": "2",
+				"k": "3",
+				"c": "95"
+			},
+			"answers": ["444"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+			}
+		},
+		{
+			"description": "Probabilité prise pour le risque",
+			"variationIndex": 0,
+			"variables": {
+				"m": "16",
+				"v": "2",
+				"k": "3",
+				"c": "95"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0.95$ est la probabilité d'être **proche** : le risque est $1 - 0.95$."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"m": "16",
+				"v": "2",
+				"k": "3",
+				"c": "95"
+			},
+			"answers": ["134"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "7",
+				"k": "7",
+				"c": "95"
+			},
+			"answers": ["858"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi par défaut",
+			"variationIndex": 1,
+			"variables": {
+				"t": "7",
+				"k": "7",
+				"c": "95"
+			},
+			"answers": ["857"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+			}
+		},
+		{
+			"description": "Probabilité prise pour le risque",
+			"variationIndex": 1,
+			"variables": {
+				"t": "7",
+				"k": "7",
+				"c": "95"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0.95$ est la probabilité d'être **proche** : le risque est $1 - 0.95$."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"t": "7",
+				"k": "7",
+				"c": "95"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		}
+	]
+}

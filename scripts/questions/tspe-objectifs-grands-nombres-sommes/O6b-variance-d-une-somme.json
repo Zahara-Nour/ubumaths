@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-520"
+	},
+	"title": "Choisir la propriété à utiliser : cas 2",
+	"description": "Variance d'une somme de variables indépendantes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé rouge et un dé bleu. $X$ est le numéro du dé rouge, $Y$ celui du dé bleu. On connaît $V(X)$ et $V(Y)$. On pose $S=X+Y$.\n\nQuelle propriété donne $V(S)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une espérance, et on cherche une variance."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette propriété ne parle que d'une seule variable $X$."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Les deux variables sont indépendantes : l'une de ces propriétés suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche la variance d'une somme. Les deux lancers sont indépendants, donc $X$ et $Y$ aussi.",
+					"$V(S)=V(X)+V(Y)$."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		},
+		{
+			"statement": "La durée d'un trajet est $T=X+Y$, où $X$ est la durée en métro et $Y$ la durée à pied. Ces deux durées sont indépendantes. On connaît $V(X)$ et $V(Y)$.\n\nQuelle propriété donne $V(T)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Cette propriété donne une espérance, et on cherche une variance."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Cette propriété ne parle que d'une seule variable $X$."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Les deux variables sont indépendantes : l'une de ces propriétés suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche la variance d'une somme de deux variables indépendantes.",
+					"$V(T)=V(X)+V(Y)$."
+				]
+			},
+			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une espérance, et on cherche une variance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété ne parle que d'une seule variable $X$."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux variables sont indépendantes : l'une de ces propriétés suffit."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété donne une espérance, et on cherche une variance."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette propriété ne parle que d'une seule variable $X$."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux variables sont indépendantes : l'une de ces propriétés suffit."
+			}
+		}
+	]
+}
