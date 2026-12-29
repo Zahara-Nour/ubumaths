@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Fonction exponentielle » (1re spé)
 date: 2026-12-29
-status: en cours, étape 3 (62 modèles écrits, brouillons à créer)
+status: en cours, étape 3 (62 brouillons créés, à ranger puis relire)
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé)
@@ -12,9 +12,11 @@ _Mis à jour le 2026-12-29._
 
 - **État** : étapes 1 et 2 validées ; étape 3, les **62 modèles sont écrits** (`scripts/questions/1spe-objectifs-exponentielle-*`,
   13 + 13 + 12 + 9 + 15), specs vertes, simulation « 62 à créer », les 183 variations vues au format iPhone en base locale.
-- **Prochaine action** : une fois les brouillons créés (ids écrits dans les fichiers), commiter les ids, écrire la migration
-  de rangement (nœud + point), PR, puis relecture dans `/dev/modeles`.
-- **En attente de David** : lancer la création des 62 brouillons en prod (`create-questions.ts --publier`).
+- **Prochaine action** : PR (brouillons, ids, migration `20261229114449` de rangement), merge, `db:migrate`, puis donner à David
+  les adresses de relecture dans `/dev/modeles`. Ensuite : publication par David, fichier des objectifs (étape 4).
+- **En attente de David** : rien avant la relecture. Les 62 brouillons sont en prod depuis le 2026-12-29, ids dans les fichiers.
+- **Rangement** : équations, inéquations et extremums sous « Fonction exponentielle > variations », tangentes sous « dérivée »
+  (le point du programme n'est pas sur les nœuds de « Dérivation » ni sur « équations et inéquations »).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Générateurs** : `docs/wip/questions/objectifs-1spe-exponentielle/g1.py` à `g5.py` réécrivent les fichiers **sans** `id` :
