@@ -1,0 +1,413 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Trouver la formule d'un phénomène périodique : pas à pas",
+	"description": "Quatre étapes guidées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La hauteur $f(t)$ d'une nacelle, en mètres, varie entre ${{eval:a-b}}$ et ${{eval:a+b}}$, avec une période de ${{n}}$ minutes. Au départ, à $t=0$, elle est au point le plus bas.\n\nOn cherche une formule de la forme $f(t)=a+b\\cos(\\omega t)$, avec $\\omega>0$.\n\n$a$ est la moyenne du maximum et du minimum : $a=?$\n\nLe départ donne le signe de $b$ : $b=?$\n\nLa période est ${{n}}$ : $\\omega=?$\n\nLa formule est donc $f(t)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3|4|5|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Maximum",
+							"message": "C'est le maximum : $a$ est la moyenne du maximum et du minimum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+						},
+						{
+							"answer": "-{{eval:2*b}}",
+							"label": "Amplitude doublée",
+							"message": "C'est l'écart entre le maximum et le minimum : $b$ en vaut la moitié, au signe près."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Période",
+							"message": "C'est la période $T$ : $\\omega=\\dfrac{2\\pi}{T}$."
+						},
+						{
+							"answer": "{{if:n==3|\\frac{\\pi}{3}}}{{if:n==4|\\frac{\\pi}{4}}}{{if:n==5|\\frac{\\pi}{5}}}{{if:n==6|\\frac{\\pi}{6}}}{{if:n==8|\\frac{\\pi}{8}}}{{if:n==10|\\frac{\\pi}{10}}}{{if:n==12|\\frac{\\pi}{12}}}",
+							"label": "Facteur 2 oublié",
+							"message": "$\\omega=\\dfrac{2\\pi}{T}$ : il manque le facteur $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}-{{b}}\\cos\\left({{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}t\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{b}}\\cos\\left({{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}t\\right)",
+							"label": "Signe",
+							"message": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+						},
+						{
+							"answer": "{{a}}-{{b}}\\cos\\left({{n}}t\\right)",
+							"label": "Période dans la formule",
+							"message": "On multiplie $t$ par $\\omega=\\dfrac{2\\pi}{T}$, pas par la période."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=\\dfrac{ {{eval:a+b}}+{{eval:a-b}} }{2}={{a}}$ et l'écart à la moyenne est ${{eval:a+b}}-{{a}}={{b}}$.",
+					"En $0$, le cosinus vaut $1$ et la valeur est minimale : $b=-{{b}}$.",
+					"$\\omega=\\dfrac{2\\pi}{ {{n}} }={{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}$ : $f(t)={{a}}-{{b}}\\cos\\left({{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}t\\right)$."
+				]
+			},
+			"hint": "$a$ est la moyenne du maximum et du minimum. $\\omega=\\dfrac{2\\pi}{T}$, où $T$ est la période. Pour le signe de $b$, regarde ce qui se passe au départ."
+		},
+		{
+			"statement": "La hauteur d'eau $f(t)$ dans un bassin à vagues, en décimètres, varie entre ${{eval:a-b}}$ et ${{eval:a+b}}$, avec une période de ${{n}}$ secondes. À $t=0$, elle vaut ${{a}}$, puis elle augmente.\n\nOn cherche une formule de la forme $f(t)=a+b\\sin(\\omega t)$, avec $\\omega>0$.\n\n$a$ est la moyenne du maximum et du minimum : $a=?$\n\nLe départ donne le signe de $b$ : $b=?$\n\nLa période est ${{n}}$ : $\\omega=?$\n\nLa formule est donc $f(t)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3|4|5|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Maximum",
+							"message": "C'est le maximum : $a$ est la moyenne du maximum et du minimum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{b}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+						},
+						{
+							"answer": "{{eval:2*b}}",
+							"label": "Amplitude doublée",
+							"message": "C'est l'écart entre le maximum et le minimum : $b$ en vaut la moitié, au signe près."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Période",
+							"message": "C'est la période $T$ : $\\omega=\\dfrac{2\\pi}{T}$."
+						},
+						{
+							"answer": "{{if:n==3|\\frac{\\pi}{3}}}{{if:n==4|\\frac{\\pi}{4}}}{{if:n==5|\\frac{\\pi}{5}}}{{if:n==6|\\frac{\\pi}{6}}}{{if:n==8|\\frac{\\pi}{8}}}{{if:n==10|\\frac{\\pi}{10}}}{{if:n==12|\\frac{\\pi}{12}}}",
+							"label": "Facteur 2 oublié",
+							"message": "$\\omega=\\dfrac{2\\pi}{T}$ : il manque le facteur $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}+{{b}}\\sin\\left({{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}t\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}-{{b}}\\sin\\left({{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}t\\right)",
+							"label": "Signe",
+							"message": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+						},
+						{
+							"answer": "{{a}}+{{b}}\\sin\\left({{n}}t\\right)",
+							"label": "Période dans la formule",
+							"message": "On multiplie $t$ par $\\omega=\\dfrac{2\\pi}{T}$, pas par la période."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=\\dfrac{ {{eval:a+b}}+{{eval:a-b}} }{2}={{a}}$ et l'écart à la moyenne est ${{eval:a+b}}-{{a}}={{b}}$.",
+					"Juste après le départ, le sinus est positif et la valeur augmente : $b={{b}}$.",
+					"$\\omega=\\dfrac{2\\pi}{ {{n}} }={{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}$ : $f(t)={{a}}+{{b}}\\sin\\left({{if:n==3|\\frac{2\\pi}{3}}}{{if:n==4|\\frac{\\pi}{2}}}{{if:n==5|\\frac{2\\pi}{5}}}{{if:n==6|\\frac{\\pi}{3}}}{{if:n==8|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{5}}}{{if:n==12|\\frac{\\pi}{6}}}t\\right)$."
+				]
+			},
+			"hint": "$a$ est la moyenne du maximum et du minimum. $\\omega=\\dfrac{2\\pi}{T}$, où $T$ est la période. Pour le signe de $b$, regarde ce qui se passe au départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "-5", "\\frac{\\pi}{3}", "12-5\\cos\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["17", "-5", "\\frac{\\pi}{3}", "12-5\\cos\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le maximum : $a$ est la moyenne du maximum et du minimum."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "5", "\\frac{\\pi}{3}", "12-5\\cos\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+			}
+		},
+		{
+			"description": "Amplitude doublée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "-10", "\\frac{\\pi}{3}", "12-5\\cos\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre le maximum et le minimum : $b$ en vaut la moitié, au signe près."
+			}
+		},
+		{
+			"description": "Période (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "-5", "6", "12-5\\cos\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la période $T$ : $\\omega=\\dfrac{2\\pi}{T}$."
+			}
+		},
+		{
+			"description": "Facteur 2 oublié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "-5", "\\frac{\\pi}{6}", "12-5\\cos\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\omega=\\dfrac{2\\pi}{T}$ : il manque le facteur $2$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "-5", "\\frac{\\pi}{3}", "12+5\\cos\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+			}
+		},
+		{
+			"description": "Période dans la formule (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "-5", "\\frac{\\pi}{3}", "12-5\\cos\\left(6t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie $t$ par $\\omega=\\dfrac{2\\pi}{T}$, pas par la période."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "5", "\\frac{\\pi}{3}", "12+5\\sin\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["17", "5", "\\frac{\\pi}{3}", "12+5\\sin\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le maximum : $a$ est la moyenne du maximum et du minimum."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "-5", "\\frac{\\pi}{3}", "12+5\\sin\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+			}
+		},
+		{
+			"description": "Amplitude doublée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "10", "\\frac{\\pi}{3}", "12+5\\sin\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre le maximum et le minimum : $b$ en vaut la moitié, au signe près."
+			}
+		},
+		{
+			"description": "Période (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "5", "6", "12+5\\sin\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la période $T$ : $\\omega=\\dfrac{2\\pi}{T}$."
+			}
+		},
+		{
+			"description": "Facteur 2 oublié (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "5", "\\frac{\\pi}{6}", "12+5\\sin\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\omega=\\dfrac{2\\pi}{T}$ : il manque le facteur $2$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "5", "\\frac{\\pi}{3}", "12-5\\sin\\left(\\frac{\\pi}{3}t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $b$ : regarde la valeur au départ, puis juste après."
+			}
+		},
+		{
+			"description": "Période dans la formule (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"n": "6"
+			},
+			"answers": ["12", "5", "\\frac{\\pi}{3}", "12+5\\sin\\left(6t\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie $t$ par $\\omega=\\dfrac{2\\pi}{T}$, pas par la période."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

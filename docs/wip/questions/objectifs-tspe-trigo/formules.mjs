@@ -17,7 +17,7 @@ const dire = (q, f, ou) => {
 	if (ko <= 40) console.log(`${q} : ${f}   [${ou}]`);
 };
 for (const [f, ou] of vus) {
-	const g = f.replace(/\\placeholder\[\d+\]\{\}/g, 'x');
+	const g = f.replace(/\\placeholder\[\d+\]\{\}/g, 'x').replace(/~?\\unit\{[^{}]*\}/g, '');
 	const e = validateLatex(g);
 	if (e.length) dire('LaTeX ' + e[0].code, f, ou);
 	let p = 0,

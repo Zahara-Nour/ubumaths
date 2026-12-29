@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Exprimer une longueur ou une aire en fonction d'un angle : cas 2",
+	"description": "Aire.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$OPMQ$ est un rectangle. $M$ est sur l'arc de cercle de centre $O$ et de rayon ${{r}}$, et $\\widehat{POM}=\\theta$.\n\n```figure\nfenetre: -0.8 ; 4.8 ; -0.8 ; 4.6\ntaille: moyenne\ndescription: Quart de disque de centre O ; rectangle OPMQ, M sur l'arc ; angle thêta entre OP et OM.\n---\nO = point(0, 0, etiquette=\"bas-gauche\")\nI = point(4, 0, etiquette=\"bas-droite\")\nJ = point(0, 4, etiquette=\"haut-gauche\")\nM = point(3.28, 2.29, etiquette=\"haut-droite\")\nP = point(3.28, 0, etiquette=\"bas\")\nQ = point(0, 2.29, etiquette=\"gauche\")\nsegment(O, I)\nsegment(O, J)\narc(O, rayon=4, debut=0, fin=90, couleur=\"noir\", epaisseur=1)\npolygone(O, P, M, Q)\nsegment(O, M)\nangle(P, O, M)\ntexte(1.2, 0.38, \"θ\", ancre=\"centre\")\n```\n\nL'aire du rectangle, en fonction de $\\theta$, est $\\mathcal{A}(\\theta)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r^2}}\\cos\\theta\\sin\\theta",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}\\cos\\theta\\sin\\theta",
+							"label": "Rayon au carré",
+							"message": "Les deux côtés contiennent le facteur ${{r}}$ : leur produit contient ${{r}}^2$."
+						},
+						{
+							"answer": "{{eval:2*r}}\\left(\\cos\\theta+\\sin\\theta\\right)",
+							"label": "Périmètre",
+							"message": "C'est le périmètre : l'aire est le produit des deux côtés."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:r^2}} }{ 2 }\\cos\\theta\\sin\\theta",
+							"label": "Aire du triangle",
+							"message": "C'est l'aire du triangle $OPM$ : le rectangle est deux fois plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $OPM$ rectangle en $P$, $OM={{r}}$ : $OP={{r}}\\cos\\theta$ et $PM={{r}}\\sin\\theta$.",
+					"$\\mathcal{A}(\\theta)=OP\\times PM={{eval:r^2}}\\cos\\theta\\sin\\theta$."
+				]
+			},
+			"hint": "Écris d'abord la formule de l'aire, puis exprime chaque longueur utile en fonction de $\\theta$."
+		},
+		{
+			"statement": "Le triangle $ABC$ est isocèle en $A$, avec $AB=AC={{L}}$ et $\\widehat{ABC}=\\theta$. $H$ est le milieu de $[BC]$.\n\n```figure\nfenetre: -0.8 ; 6.8 ; -0.8 ; 3.4\ntaille: moyenne\ndescription: Triangle ABC isocèle en A, hauteur AH ; angle thêta en B.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(6, 0, etiquette=\"bas-droite\")\nA = point(3, 2.4, etiquette=\"haut\")\nH = point(3, 0, etiquette=\"bas\")\ntriangle(A, B, C)\nsegment(A, H)\nangle(C, H, A, marque=\"carre\", couleur=\"noir\")\nangle(C, B, A)\ntexte(1.4, 0.42, \"θ\", ancre=\"centre\")\ntexte(1.2, 1.6, \"{{L}}\", ancre=\"centre\")\n```\n\nL'aire du triangle, en fonction de $\\theta$, est $\\mathcal{A}(\\theta)=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L^2}}\\cos\\theta\\sin\\theta",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*L^2}}\\cos\\theta\\sin\\theta",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est $\\dfrac{\\text{base}\\times\\text{hauteur}}{2}$."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:L^2}} }{ 2 }\\cos\\theta\\sin\\theta",
+							"label": "Moitié de la base",
+							"message": "C'est l'aire du triangle $ABH$ : $ABC$ est deux fois plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $ABH$ rectangle en $H$ : $AH={{L}}\\sin\\theta$ et $BH={{L}}\\cos\\theta$, donc $BC={{eval:2*L}}\\cos\\theta$.",
+					"$\\mathcal{A}(\\theta)=\\dfrac{BC\\times AH}{2}={{eval:L^2}}\\cos\\theta\\sin\\theta$."
+				]
+			},
+			"hint": "Écris d'abord la formule de l'aire, puis exprime chaque longueur utile en fonction de $\\theta$."
+		},
+		{
+			"statement": "Le trapèze $ABCD$ a pour bases $[AB]$ et $[DC]$. $AD=DC=CB={{a}}$ et $\\widehat{BAD}=\\widehat{CBA}=\\theta$.\n\n```figure\nfenetre: -0.8 ; 6.4 ; -0.8 ; 3.6\ntaille: moyenne\ndescription: Trapèze ABCD de bases AB et DC ; angle thêta en A.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5.6, 0, etiquette=\"bas-droite\")\nC = point(4.3, 2.7, etiquette=\"haut-droite\")\nD = point(1.3, 2.7, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nangle(B, A, D)\ntexte(1.0, 0.5, \"θ\", ancre=\"centre\")\n```\n\nL'aire du trapèze, en fonction de $\\theta$, est $\\mathcal{A}(\\theta)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}\\sin\\theta\\left(1+\\cos\\theta\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}\\sin\\theta\\left(1+2\\cos\\theta\\right)",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un trapèze est $\\dfrac{(\\text{grande base}+\\text{petite base})\\times\\text{hauteur}}{2}$."
+						},
+						{
+							"answer": "{{eval:a^2}}\\sin\\theta",
+							"label": "Petite base seulement",
+							"message": "La grande base $AB$ est plus longue que $DC$ : ajoute les deux morceaux de longueur ${{a}}\\cos\\theta$."
+						},
+						{
+							"answer": "{{eval:a^2}}\\cos\\theta\\left(1+\\sin\\theta\\right)",
+							"label": "Sinus et cosinus échangés",
+							"message": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur du trapèze est ${{a}}\\sin\\theta$.",
+					"La grande base est $AB={{a}}+2\\times{{a}}\\cos\\theta$.",
+					"$\\mathcal{A}(\\theta)=\\dfrac{\\left({{eval:2*a}}+{{eval:2*a}}\\cos\\theta\\right)\\times{{a}}\\sin\\theta}{2}$",
+					"$\\mathcal{A}(\\theta)={{eval:a^2}}\\sin\\theta\\left(1+\\cos\\theta\\right)$."
+				]
+			},
+			"hint": "Écris d'abord la formule de l'aire, puis exprime chaque longueur utile en fonction de $\\theta$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["9\\cos\\theta\\sin\\theta"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon au carré",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["3\\cos\\theta\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux côtés contiennent le facteur $3$ : leur produit contient $3^2$."
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["6\\left(\\cos\\theta+\\sin\\theta\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre : l'aire est le produit des deux côtés."
+			}
+		},
+		{
+			"description": "Aire du triangle",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\dfrac{ 9 }{ 2 }\\cos\\theta\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du triangle $OPM$ : le rectangle est deux fois plus grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4"
+			},
+			"answers": ["16\\cos\\theta\\sin\\theta"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4"
+			},
+			"answers": ["32\\cos\\theta\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est $\\dfrac{\\text{base}\\times\\text{hauteur}}{2}$."
+			}
+		},
+		{
+			"description": "Moitié de la base",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4"
+			},
+			"answers": ["\\dfrac{ 16 }{ 2 }\\cos\\theta\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du triangle $ABH$ : $ABC$ est deux fois plus grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9\\sin\\theta\\left(1+\\cos\\theta\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9\\sin\\theta\\left(1+2\\cos\\theta\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un trapèze est $\\dfrac{(\\text{grande base}+\\text{petite base})\\times\\text{hauteur}}{2}$."
+			}
+		},
+		{
+			"description": "Petite base seulement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grande base $AB$ est plus longue que $DC$ : ajoute les deux morceaux de longueur $3\\cos\\theta$."
+			}
+		},
+		{
+			"description": "Sinus et cosinus échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9\\cos\\theta\\left(1+\\sin\\theta\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

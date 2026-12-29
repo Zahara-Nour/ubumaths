@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Exprimer une longueur ou une aire en fonction d'un angle : cas 1",
+	"description": "Longueur.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $B$, avec $AC={{L}}$ et $\\widehat{BAC}=\\theta$.\n\n```figure\nfenetre: -0.8 ; 5.8 ; -0.8 ; 4\ntaille: moyenne\ndescription: Triangle ABC rectangle en B ; angle thêta en A.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(5, 3.2, etiquette=\"haut-droite\")\ntriangle(A, B, C)\nangle(A, B, C, marque=\"carre\", couleur=\"noir\")\nangle(B, A, C)\ntexte(1.5, 0.42, \"θ\", ancre=\"centre\")\ntexte(2.2, 2.0, \"{{L}}\", ancre=\"centre\")\n```\n\nEn fonction de $\\theta$ : $AB=?$ et $BC=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{L}}\\cos\\theta",
+					"expectedErrors": [
+						{
+							"answer": "{{L}}\\sin\\theta",
+							"label": "Sinus au lieu de cosinus",
+							"message": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+						},
+						{
+							"answer": "\\dfrac{ {{L}} }{ \\cos\\theta }",
+							"label": "Division",
+							"message": "$\\cos\\theta=\\dfrac{AB}{AC}$ donne $AB=AC\\times\\cos\\theta$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{L}}\\sin\\theta",
+					"expectedErrors": [
+						{
+							"answer": "{{L}}\\cos\\theta",
+							"label": "Cosinus au lieu de sinus",
+							"message": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+						},
+						{
+							"answer": "\\dfrac{ {{L}} }{ \\sin\\theta }",
+							"label": "Division",
+							"message": "$\\sin\\theta=\\dfrac{BC}{AC}$ donne $BC=AC\\times\\sin\\theta$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AC]$ est l'hypoténuse, $[AB]$ est le côté adjacent à $\\theta$, $[BC]$ est le côté opposé.",
+					"$\\cos\\theta=\\dfrac{AB}{ {{L}} }$, donc $AB={{L}}\\cos\\theta$.",
+					"$\\sin\\theta=\\dfrac{BC}{ {{L}} }$, donc $BC={{L}}\\sin\\theta$."
+				]
+			},
+			"hint": "Cherche un triangle rectangle où $\\theta$ est un angle, puis utilise $\\cos\\theta=\\dfrac{\\text{côté adjacent}}{\\text{hypoténuse}}$ et $\\sin\\theta=\\dfrac{\\text{côté opposé}}{\\text{hypoténuse}}$."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $B$, avec $AB={{L}}$ et $\\widehat{BAC}=\\theta$.\n\n```figure\nfenetre: -0.8 ; 5.8 ; -0.8 ; 4\ntaille: moyenne\ndescription: Triangle ABC rectangle en B ; angle thêta en A.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(5, 3.2, etiquette=\"haut-droite\")\ntriangle(A, B, C)\nangle(A, B, C, marque=\"carre\", couleur=\"noir\")\nangle(B, A, C)\ntexte(1.5, 0.42, \"θ\", ancre=\"centre\")\ntexte(2.6, -0.4, \"{{L}}\", ancre=\"centre\")\n```\n\nEn fonction de $\\theta$ : $AC=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{L}} }{ \\cos\\theta }",
+					"expectedErrors": [
+						{
+							"answer": "{{L}}\\cos\\theta",
+							"label": "Produit au lieu de quotient",
+							"message": "$\\cos\\theta=\\dfrac{AB}{AC}$ donne $AC=\\dfrac{AB}{\\cos\\theta}$ : l'hypoténuse est plus grande que $AB$."
+						},
+						{
+							"answer": "\\dfrac{ {{L}} }{ \\sin\\theta }",
+							"label": "Sinus au lieu de cosinus",
+							"message": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AC]$ est l'hypoténuse et $[AB]$ est le côté adjacent à $\\theta$.",
+					"$\\cos\\theta=\\dfrac{ {{L}} }{AC}$, donc $AC=\\dfrac{ {{L}} }{\\cos\\theta}$."
+				]
+			},
+			"hint": "Cherche un triangle rectangle où $\\theta$ est un angle, puis utilise $\\cos\\theta=\\dfrac{\\text{côté adjacent}}{\\text{hypoténuse}}$ et $\\sin\\theta=\\dfrac{\\text{côté opposé}}{\\text{hypoténuse}}$."
+		},
+		{
+			"statement": "Le triangle $ABC$ est isocèle en $A$, avec $AB=AC={{L}}$ et $\\widehat{ABC}=\\theta$. $H$ est le milieu de $[BC]$.\n\n```figure\nfenetre: -0.8 ; 6.8 ; -0.8 ; 3.4\ntaille: moyenne\ndescription: Triangle ABC isocèle en A, hauteur AH ; angle thêta en B.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(6, 0, etiquette=\"bas-droite\")\nA = point(3, 2.4, etiquette=\"haut\")\nH = point(3, 0, etiquette=\"bas\")\ntriangle(A, B, C)\nsegment(A, H)\nangle(C, H, A, marque=\"carre\", couleur=\"noir\")\nangle(C, B, A)\ntexte(1.4, 0.42, \"θ\", ancre=\"centre\")\ntexte(1.2, 1.6, \"{{L}}\", ancre=\"centre\")\n```\n\nEn fonction de $\\theta$ : $AH=?$ et $BC=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{L}}\\sin\\theta",
+					"expectedErrors": [
+						{
+							"answer": "{{L}}\\cos\\theta",
+							"label": "Cosinus au lieu de sinus",
+							"message": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*L}}\\cos\\theta",
+					"expectedErrors": [
+						{
+							"answer": "{{L}}\\cos\\theta",
+							"label": "Moitié de la base",
+							"message": "C'est la longueur $BH$ : $BC$ est le double."
+						},
+						{
+							"answer": "{{eval:2*L}}\\sin\\theta",
+							"label": "Sinus au lieu de cosinus",
+							"message": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $ABH$ est rectangle en $H$ : $[AB]$ est son hypoténuse.",
+					"$AH={{L}}\\sin\\theta$ et $BH={{L}}\\cos\\theta$.",
+					"$H$ est le milieu de $[BC]$, donc $BC=2BH={{eval:2*L}}\\cos\\theta$."
+				]
+			},
+			"hint": "Cherche un triangle rectangle où $\\theta$ est un angle, puis utilise $\\cos\\theta=\\dfrac{\\text{côté adjacent}}{\\text{hypoténuse}}$ et $\\sin\\theta=\\dfrac{\\text{côté opposé}}{\\text{hypoténuse}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["5\\cos\\theta", "5\\sin\\theta"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["5\\sin\\theta", "5\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+			}
+		},
+		{
+			"description": "Division (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["\\dfrac{ 5 }{ \\cos\\theta }", "5\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\dfrac{AB}{AC}$ donne $AB=AC\\times\\cos\\theta$."
+			}
+		},
+		{
+			"description": "Cosinus au lieu de sinus (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["5\\cos\\theta", "5\\cos\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+			}
+		},
+		{
+			"description": "Division (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["5\\cos\\theta", "\\dfrac{ 5 }{ \\sin\\theta }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin\\theta=\\dfrac{BC}{AC}$ donne $BC=AC\\times\\sin\\theta$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4"
+			},
+			"answers": ["\\dfrac{ 4 }{ \\cos\\theta }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de quotient",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4"
+			},
+			"answers": ["4\\cos\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\dfrac{AB}{AC}$ donne $AC=\\dfrac{AB}{\\cos\\theta}$ : l'hypoténuse est plus grande que $AB$."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4"
+			},
+			"answers": ["\\dfrac{ 4 }{ \\sin\\theta }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"L": "3"
+			},
+			"answers": ["3\\sin\\theta", "6\\cos\\theta"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus au lieu de sinus (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"L": "3"
+			},
+			"answers": ["3\\cos\\theta", "6\\cos\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+			}
+		},
+		{
+			"description": "Moitié de la base (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"L": "3"
+			},
+			"answers": ["3\\sin\\theta", "3\\cos\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $BH$ : $BC$ est le double."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"L": "3"
+			},
+			"answers": ["3\\sin\\theta", "6\\sin\\theta"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$ et $\\sin=\\dfrac{\\text{opposé}}{\\text{hypoténuse}}$ : tu as échangé les deux."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
