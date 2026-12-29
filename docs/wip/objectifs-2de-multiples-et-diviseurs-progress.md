@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie : liste **validée par David le 2026-12-29** ; 29 objectifs en 7 groupes depuis le retrait du n° 14 (les autres gardent leur numéro). Étape 2 en cours.
-- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 à 3 validés, groupe 4 proposé.
+- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 à 4 validés, groupe 5 proposé.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
@@ -167,7 +167,7 @@ Sans le niveau 2de : `faf57d3b`, `c05f73ee`, `e81493f7`, `8cf8128d`, `815f1426` 
 
 Tous les modèles de 3e cités n'ont pas le niveau 2de ; `37ffa268`, `f15363a0` et `cd02a2c3` sont déjà dans les séries du chapitre.
 
-**Problèmes sur les entiers : proposé le 2026-12-29, à valider.** 10 modèles à créer.
+**Problèmes sur les entiers : validé par David le 2026-12-29.** 10 modèles à créer.
 
 15. Quotient et reste
     - M'entraîner : `1f76360a`, `3f4bacc6` (6e), `1c7a2f93` (3e).
@@ -186,3 +186,23 @@ Tous les modèles de 3e cités n'ont pas le niveau 2de ; `37ffa268`, `f15363a0` 
 
 Les mots PGCD et PPCM ne sont pas dans le programme de 2de : les modèles neufs parlent de diviseur commun et de multiple
 commun. `0bd51758` et `53c55b4a` mélangent plusieurs objectifs : dans aucun paquet.
+
+**Propositions : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+
+19. Proposition mathématique ou non
+    - M'entraîner : `fa39b703`.
+    - Me tester, à créer : cocher les propositions parmi cinq écritures tirées dans une réserve (proposition vraie,
+      proposition fausse, expression, consigne).
+20. Traduire une phrase
+    - M'entraîner : `9207c6e6` ; `25449f2b` (1re spé, « pour tout » ou « il existe » caché dans une phrase).
+    - Me tester, à créer : phrase → proposition « pour tout » ; phrase → proposition « il existe » ; proposition → phrase.
+21. Négation d'une proposition simple
+    - M'entraîner : `c4e19f99`.
+    - Me tester, à créer : une inégalité ; une phrase (pair, multiple, parallèles, rectangle).
+22. Vraie ou fausse
+    - M'entraîner : `61d0571e`, `24fd6a10` (aussi dans les objectifs des suites de 1re spé : ne pas modifier).
+    - Me tester, à créer, cocher toutes les propositions vraies (« vrai ou faux » se devine une fois sur deux) : quatre
+      « pour tout » ; quatre « il existe ».
+
+La négation d'un « pour tout » ou d'un « il existe » est de 1re spé (le BO de 2de dit « sans implication ni
+quantificateurs ») : ni `cf2473fc`, ni `8020090c`, ni `0ab3faa5`.
