@@ -1,7 +1,7 @@
 ---
 title: Lot fin-de-serie-mathoux — retour au chapitre lent après une série (V439)
 date: 2026-12-29
-status: en cours
+status: clos — #4839 mergée, migration en prod le 2026-12-29
 ---
 
 # Lot `fin-de-serie-mathoux` (V439)
@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-29, après #4839._
 
-- **État** : #4839 mergée. Migration `20261229155013` PAS encore en prod.
-- **Prochaine action** : au oui de David, relister les migrations en attente, `pnpm db:migrate --include-all`, vérifier la fonction en prod, barrer V439, archiver ce journal.
-- **En attente de David** : son oui pour pousser aussi `20261229155937` (session `objectifs-1gen-second-degre`, #4838). ⚠️ Pas de `deploy:prod` avant la migration : la Chatterie serait indisponible.
+- **État** : lot clos. #4839 mergée ; migration `20261229155013` en prod, fonction identique au dépôt, refusée à `anon`.
+- **Reste** : au prochain `deploy:prod` (David), le code arrive aux élèves ; relever alors le gain en prod.
+- **En attente de David** : rien.
 - **Pièges** : la vue du prof partage `computeCollection` ; ses badges passent par un autre calcul. Le filtre « publié » doit être dans la fonction : la RLS laisse le prof lire les brouillons. PostgREST tronque à 1 000 lignes.
 - **Worktree / branche** : aucun (retirés au merge).
 

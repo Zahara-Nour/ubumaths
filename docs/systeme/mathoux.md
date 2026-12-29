@@ -385,7 +385,7 @@ C'est trop pour `dashboard/student/+layout.server.ts`, qui tourne à chaque page
 le Palotin demande donc le résumé **après l'affichage**, une fois par montage du widget
 (`GET /api/student/mathoux`), et l'onglet le garde 10 minutes (voir
 [Le Palotin, gardien de la Chatterie](#le-palotin-gardien-de-la-chatterie)). Journaux : [badges-legers](../archive/wip/badges-legers-progress.md),
-[fin-de-serie-mathoux](../wip/ecarts-fin-de-serie-mathoux-progress.md).
+[fin-de-serie-mathoux](../archive/wip/ecarts-fin-de-serie-mathoux-progress.md).
 
 _Vérifié le 2026-12-29._
 
