@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: 40 brouillons rangés en prod, validés par David, à publier
+status: 40 brouillons rangés en prod, 40 modèles publiés, objectifs à écrire
 ---
 
 # Chantier `objectifs-1gen-ajustement`
@@ -20,11 +20,14 @@ status: 40 brouillons rangés en prod, validés par David, à publier
   [nuage, droite, prévoir, 22](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~492d0ee4-d488-4a34-877d-6c569bbd881d). Verdicts : table `question_template_reviews`.
 - **Validé** : David a validé les 40 brouillons le 2026-12-29 (message, aucun verdict en base) ; `publier-lot` simulé sur
   les six dossiers, 40 passent.
-- **Prochaine action** : David publie les six lots ; vérifier en base, simuler le fichier des objectifs (0 refus), PR.
-- **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé : seuls refus, les 40 brouillons).
+- **Publiés** : les 40 modèles, par David, le 2026-12-29 (40/40 relus en base).
+- **Prochaine action** : PR de la branche `-ecriture` mergée, David lance `creer-objectifs-chapitre --publier` depuis le
+  dépôt principal ; vérifier en base ; puis validation 4.
+- **Pas encore déployé** : la correction du disque rogné sur téléphone (`StatChart.svelte`, #4836) attend un `deploy:prod`.
+- **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé le 2026-12-29 : 0 refus).
 - **À demander à la validation 4** : le fichier retire les 8 séries « Applications ». Les 2 séries « Problèmes » (Comparer
   deux groupes ; Interpoler, extrapoler) ne contiennent que des modèles repris par les objectifs : les retirer aussi ?
-- **En attente de David** : `publier-lot --publier` sur les six dossiers.
+- **En attente de David** : l’écriture des 29 objectifs.
 - **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
   Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
   découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
