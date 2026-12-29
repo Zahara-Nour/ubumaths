@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie (35 objectifs, validés par David le 2026-12-29) ; étape 2 en cours.
-- **Prochaine action** : étape 2, paquets groupe par groupe, Puissances d'abord.
+- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances validé, Racines carrées ensuite.
 - **En attente de David** : la validation des paquets, un groupe par message.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs.
@@ -93,7 +93,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 Les modèles de 2de servent aussi aux séries Bilan du chapitre, et presque tous mêlent plusieurs types de question : rien
 n'est découpé sur place, les « Me tester » sont des modèles neufs, à côté. (vN = variation N)
 
-**Puissances : PROPOSÉ, à valider.** 21 modèles à créer.
+**Puissances : validé par David le 2026-12-29.** 21 modèles à créer.
 
 1. Valeur d'une puissance
    - M'entraîner : `8fb1a23a`, `f8736002`, `747d5773`, `fbb2d0da`.
