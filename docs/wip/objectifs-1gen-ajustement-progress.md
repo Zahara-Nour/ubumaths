@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: modèles écrits, à créer en prod puis à relire
+status: 40 brouillons rangés en prod, 40 modèles publiés, objectifs à écrire
 ---
 
 # Chantier `objectifs-1gen-ajustement`
@@ -14,13 +14,28 @@ status: modèles écrits, à créer en prod puis à relire
   aucune variation sans coup de pouce.
 - **Fait** : les 40 brouillons créés en prod par David le 2026-12-29, ids commités ; migration de rangement
   `20261229171153` générée.
-- **Prochaine action** : PR de rangement mergée → `db:migrate`, vérifier en prod, donner à David les adresses de relecture
-  dans `/dev/modeles` (validation 3). Puis il publie, et on écrit `scripts/objectifs/chapitres/1_GEN-ajustement.json`.
-- **En attente de David** : rien avant la relecture.
+- **Rangement en prod** : `20261229171153` appliquée le 2026-12-29 (oui de David), 40 brouillons vérifiés (nœud et point).
+- **Relecture (validation 3)**, brouillons seuls : [tableaux et diagrammes, 15](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~6924738e-9806-4033-98a9-44a4b9ff2a78) ·
+  [formules de tableur et type de diagramme, 3](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~d5f49f81-c74a-4e91-a2ec-405f6962c296) ·
+  [nuage, droite, prévoir, 22](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~492d0ee4-d488-4a34-877d-6c569bbd881d). Verdicts : table `question_template_reviews`.
+- **Validé** : David a validé les 40 brouillons le 2026-12-29 (message, aucun verdict en base) ; `publier-lot` simulé sur
+  les six dossiers, 40 passent.
+- **Publiés** : les 40 modèles, par David, le 2026-12-29 (40/40 relus en base).
+- **PR #4845** (fichier des 29 objectifs, 8 séries ôtées du fichier des séries) : premier passage de CI non mergé, « Type
+  Check » annulé au bout de 15 min, sans rapport établi avec la PR (données seules). Relancée par le push suivant.
+- **Prochaine action** : `gh pr view 4845` ; pas mergée → `pnpm pr:merger 4845` depuis le dépôt principal (retire ce worktree).
+  Mergée → `git pull --rebase`, puis David lance, depuis le dépôt principal, `pnpm tsx
+scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/1_GEN-ajustement.json --publier`.
+  Vérifier en base (29 objectifs, 6 groupes, section « Les exercices »), puis validation 4, puis fin (skill, étape 6).
+- **Pas encore déployé** : la correction du disque rogné sur téléphone (`StatChart.svelte`, #4836) attend un `deploy:prod`.
+- **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé le 2026-12-29 : 0 refus).
+- **À demander à la validation 4** : le fichier retire les 8 séries « Applications ». Les 2 séries « Problèmes » (Comparer
+  deux groupes ; Interpoler, extrapoler) ne contiennent que des modèles repris par les objectifs : les retirer aussi ?
+- **En attente de David** : l’écriture des 29 objectifs.
 - **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
   Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
   découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-ajustement`, branche `feat/objectifs-1gen-ajustement-rangement`.
+- **Worktree** : `../ubumaths-wt-objectifs-1gen-ajustement`, branche `feat/objectifs-1gen-ajustement-ecriture`.
 
 ## Relevé en prod (lecture seule, 2026-12-29)
 

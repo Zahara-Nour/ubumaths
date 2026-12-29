@@ -1,0 +1,655 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir à partir de données : l'ajustement affine",
+		"id": "d2bf309e-47fa-4bb4-a7b5-f1a09ba978f5"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "f9906f08-9c7a-4125-8ae5-aa68335f63fa",
+			"titre": "1ère G · Tableau croisé d'effectifs · Applications"
+		},
+		{
+			"id": "3c35d00b-4f61-4e40-9b03-6011b13995de",
+			"titre": "1ère G · Fréquences marginales et conditionnelles · Applications"
+		},
+		{
+			"id": "2275f22a-9950-48dd-b7c4-6b1eecb6bce3",
+			"titre": "1ère G · Comparer deux groupes · Applications"
+		},
+		{
+			"id": "25483b61-f00a-4681-bdee-b183125bcbaa",
+			"titre": "1ère G · Tableur · Applications"
+		},
+		{
+			"id": "d1845158-58a1-496a-9b46-c92b894c6d73",
+			"titre": "1ère G · Nuage de points · Applications"
+		},
+		{
+			"id": "06ef8774-5428-4002-8210-4cd7ea19f1ca",
+			"titre": "1ère G · Point moyen · Applications"
+		},
+		{
+			"id": "e550999c-6232-496e-8af2-bd3a91e776e3",
+			"titre": "1ère G · Ajustement affine · Applications"
+		},
+		{
+			"id": "87854d6e-38d8-44a7-ab7d-712a9927403d",
+			"titre": "1ère G · Interpoler, extrapoler · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Lire un effectif ou un total dans un tableau croisé",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "eb0dcd85-af63-442c-9bf4-3848b15891ea",
+					"modele": "Lire un tableau croisé d'effectifs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9790fed2-8f51-495b-84a8-e48898d3b6a7",
+					"modele": "Lire un effectif dans un tableau croisé : cas 1"
+				},
+				{
+					"templateId": "7119b414-d100-452c-813b-338d6f47034d",
+					"modele": "Lire un effectif dans un tableau croisé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compléter un tableau croisé à l'aide des totaux",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "6543f7c7-c513-472a-9a92-4425488371fd",
+					"modele": "Méthode : compléter un tableau croisé, quel calcul ?"
+				},
+				{
+					"templateId": "89e928a4-e0bf-4ba7-a3b8-46ff8abae375",
+					"modele": "Compléter un tableau croisé par les effectifs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db0a9e2b-b6fb-4a6f-90e5-adbe3fdbf5f1",
+					"modele": "Compléter un tableau croisé à l'aide des totaux : cas 1"
+				},
+				{
+					"templateId": "18b53636-6d63-45ea-8ad2-7780cc642b9d",
+					"modele": "Compléter un tableau croisé à l'aide des totaux : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compléter un tableau croisé à l'aide d'un pourcentage",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "b6ab5599-6995-4eea-9701-cde577c43541",
+					"modele": "Compléter un tableau croisé avec une fréquence conditionnelle"
+				},
+				{
+					"templateId": "4b6917bf-0075-4e0c-8bbc-20a50529a3d8",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bb4cde4e-bcb7-486d-90e1-f0c3a455105f",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 1"
+				},
+				{
+					"templateId": "4b6917bf-0075-4e0c-8bbc-20a50529a3d8",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Construire un tableau croisé à partir d'une liste de données",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"modele": "Tableau croisé d'après des données brutes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"modele": "Tableau croisé d'après des données brutes"
+				}
+			]
+		},
+		{
+			"content": "Choisir la formule de tableur qui calcule un total ou une fréquence",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "b83ebf8f-7e28-4cc1-8987-12c6476150bf",
+					"modele": "Choisir la formule de tableur : cas 1"
+				},
+				{
+					"templateId": "4622f216-c87f-4d1b-b8ff-59fe133790e1",
+					"modele": "Choisir la formule de tableur : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b83ebf8f-7e28-4cc1-8987-12c6476150bf",
+					"modele": "Choisir la formule de tableur : cas 1"
+				},
+				{
+					"templateId": "4622f216-c87f-4d1b-b8ff-59fe133790e1",
+					"modele": "Choisir la formule de tableur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une fréquence marginale (une part de toute la population)",
+			"group_name": "Fréquences et comparaison de deux groupes",
+			"entrainer": [
+				{
+					"templateId": "d64946e4-9383-484b-a9e8-41c9d8e208c3",
+					"modele": "Reconnaître une fréquence marginale"
+				},
+				{
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"modele": "Calculer une fréquence marginale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"modele": "Calculer une fréquence marginale"
+				}
+			]
+		},
+		{
+			"content": "Calculer une fréquence conditionnelle (une part d'un seul groupe)",
+			"group_name": "Fréquences et comparaison de deux groupes",
+			"entrainer": [
+				{
+					"templateId": "ba16b4f4-65d2-4850-8a9c-2b543f8cb379",
+					"modele": "Reconnaître une fréquence conditionnelle"
+				},
+				{
+					"templateId": "ed96107e-a0ba-49a2-afad-e5c75d5c4c3e",
+					"modele": "Calculer une fréquence conditionnelle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "da6cc44d-2d95-44c5-9a1f-b55752a20005",
+					"modele": "Calculer une fréquence conditionnelle : cas 1"
+				},
+				{
+					"templateId": "51fb2b84-a73b-40f3-9a16-34c31665953f",
+					"modele": "Calculer une fréquence conditionnelle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir les fréquences qui permettent de comparer deux groupes",
+			"group_name": "Fréquences et comparaison de deux groupes",
+			"entrainer": [
+				{
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux groupes à partir d'un tableau croisé",
+			"group_name": "Fréquences et comparaison de deux groupes",
+			"entrainer": [
+				{
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"modele": "Problème : comparer deux groupes avec un tableau croisé"
+				},
+				{
+					"templateId": "89c00d7b-2e93-4c16-9fae-29b46dd97263",
+					"modele": "Problème : lire une statistique dans les deux sens"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"modele": "Problème : comparer deux groupes avec un tableau croisé"
+				},
+				{
+					"templateId": "3aa81edd-bb2e-45ee-a1db-048d74356695",
+					"modele": "Comparer deux groupes avec un tableau croisé"
+				}
+			]
+		},
+		{
+			"content": "Calculer un effectif ou un pourcentage à partir d'un diagramme",
+			"group_name": "Les diagrammes",
+			"entrainer": [
+				{
+					"templateId": "86e43598-c030-41bb-8f06-3db0bbc51d1b",
+					"modele": "Interpréter un diagramme circulaire"
+				},
+				{
+					"templateId": "de7539d5-ff97-4508-9e12-3bd460a46e06",
+					"modele": "Calculer à partir d'un diagramme : cas 1"
+				},
+				{
+					"templateId": "7ee894fd-a04f-45b7-9347-43648c1448e0",
+					"modele": "Calculer à partir d'un diagramme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "de7539d5-ff97-4508-9e12-3bd460a46e06",
+					"modele": "Calculer à partir d'un diagramme : cas 1"
+				},
+				{
+					"templateId": "7ee894fd-a04f-45b7-9347-43648c1448e0",
+					"modele": "Calculer à partir d'un diagramme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'angle d'un secteur d'un diagramme circulaire",
+			"group_name": "Les diagrammes",
+			"entrainer": [
+				{
+					"templateId": "9852d62c-4109-4155-aa56-afef8c72d923",
+					"modele": "Angle d'un secteur d'un diagramme circulaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "549baff5-465b-4ed3-b3e7-41a9e5bea369",
+					"modele": "Calculer l'angle d'un secteur"
+				}
+			]
+		},
+		{
+			"content": "Choisir le diagramme qui représente des données",
+			"group_name": "Les diagrammes",
+			"entrainer": [
+				{
+					"templateId": "41fe4fef-261d-4b14-a7c4-d98545fa6e75",
+					"modele": "Choisir un diagramme : cas 1"
+				},
+				{
+					"templateId": "03251372-8290-4304-b6f1-71e9ba6d1522",
+					"modele": "Choisir un diagramme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "41fe4fef-261d-4b14-a7c4-d98545fa6e75",
+					"modele": "Choisir un diagramme : cas 1"
+				},
+				{
+					"templateId": "03251372-8290-4304-b6f1-71e9ba6d1522",
+					"modele": "Choisir un diagramme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux groupes à l'aide de diagrammes",
+			"group_name": "Les diagrammes",
+			"entrainer": [
+				{
+					"templateId": "9bedbaf4-d5d1-4464-947d-19b8946452ab",
+					"modele": "Comparer deux groupes à l'aide de diagrammes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "500601d5-48f6-4234-85bb-3b7b2f8f92ea",
+					"modele": "Comparer deux groupes avec des diagrammes : cas 1"
+				},
+				{
+					"templateId": "4c4cc24c-c1fe-4ad7-b505-41fafe159887",
+					"modele": "Comparer deux groupes avec des diagrammes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Représenter des données par un nuage de points",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"modele": "Représenter une série à deux variables par un nuage de points"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"modele": "Représenter une série à deux variables par un nuage de points"
+				}
+			]
+		},
+		{
+			"content": "Lire une information sur un nuage de points",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "efd73064-88c8-4669-87e8-94ce3313f151",
+					"modele": "Lire une information sur un nuage de points : cas 1"
+				},
+				{
+					"templateId": "a14338e2-fb5f-463e-a39f-1f0ac125d5e2",
+					"modele": "Lire une information sur un nuage de points : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "efd73064-88c8-4669-87e8-94ce3313f151",
+					"modele": "Lire une information sur un nuage de points : cas 1"
+				},
+				{
+					"templateId": "a14338e2-fb5f-463e-a39f-1f0ac125d5e2",
+					"modele": "Lire une information sur un nuage de points : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une quantité a tendance à augmenter ou à diminuer quand l'autre augmente",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "fc82d93e-0436-4005-816c-a36edc5623c5",
+					"modele": "Dire si une quantité a tendance à augmenter ou à diminuer"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fc82d93e-0436-4005-816c-a36edc5623c5",
+					"modele": "Dire si une quantité a tendance à augmenter ou à diminuer"
+				}
+			]
+		},
+		{
+			"content": "Décider si on peut ajuster un nuage par une droite",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "749d623c-ef36-4d5f-a7d3-f0602704b029",
+					"modele": "Décider si on peut ajuster un nuage par une droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "749d623c-ef36-4d5f-a7d3-f0602704b029",
+					"modele": "Décider si on peut ajuster un nuage par une droite"
+				}
+			]
+		},
+		{
+			"content": "Déterminer les coordonnées du point moyen d'un nuage",
+			"group_name": "Le nuage de points",
+			"entrainer": [
+				{
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"modele": "Statistique à deux variables : coordonnées du point moyen"
+				},
+				{
+					"templateId": "811c984b-22fb-4bf6-af64-8fa8ce85a53c",
+					"modele": "Déterminer le point moyen d'un nuage"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"modele": "Statistique à deux variables : coordonnées du point moyen"
+				},
+				{
+					"templateId": "811c984b-22fb-4bf6-af64-8fa8ce85a53c",
+					"modele": "Déterminer le point moyen d'un nuage"
+				}
+			]
+		},
+		{
+			"content": "Choisir au jugé la droite qui ajuste le mieux un nuage",
+			"group_name": "La droite d'ajustement",
+			"entrainer": [
+				{
+					"templateId": "fe669b28-ba3b-4488-aad3-c04c2067bec9",
+					"modele": "Choisir au jugé la droite qui ajuste le mieux un nuage"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fe669b28-ba3b-4488-aad3-c04c2067bec9",
+					"modele": "Choisir au jugé la droite qui ajuste le mieux un nuage"
+				}
+			]
+		},
+		{
+			"content": "Déterminer l'équation d'une droite d'ajustement tracée au jugé",
+			"group_name": "La droite d'ajustement",
+			"entrainer": [
+				{
+					"templateId": "7259e479-8937-46b3-8c0f-5291d230dc9d",
+					"modele": "Trouver l'équation d'une droite d'ajustement tracée au jugé : cas 1"
+				},
+				{
+					"templateId": "09c35f1a-5f91-4fb7-a47f-70a285e5f1d8",
+					"modele": "Trouver l'équation d'une droite d'ajustement tracée au jugé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7259e479-8937-46b3-8c0f-5291d230dc9d",
+					"modele": "Trouver l'équation d'une droite d'ajustement tracée au jugé : cas 1"
+				},
+				{
+					"templateId": "09c35f1a-5f91-4fb7-a47f-70a285e5f1d8",
+					"modele": "Trouver l'équation d'une droite d'ajustement tracée au jugé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Déterminer l'équation de la droite de Mayer",
+			"group_name": "La droite d'ajustement",
+			"entrainer": [
+				{
+					"templateId": "56fdad90-00c4-46fa-b45b-ec2c08f22d06",
+					"modele": "Déterminer l'équation de la droite de Mayer : cas 1"
+				},
+				{
+					"templateId": "9d1a5a8e-122a-4971-922c-a8c6841ecbf0",
+					"modele": "Déterminer l'équation de la droite de Mayer : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "56fdad90-00c4-46fa-b45b-ec2c08f22d06",
+					"modele": "Déterminer l'équation de la droite de Mayer : cas 1"
+				},
+				{
+					"templateId": "9d1a5a8e-122a-4971-922c-a8c6841ecbf0",
+					"modele": "Déterminer l'équation de la droite de Mayer : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire l'équation de la droite d'ajustement donnée par la calculatrice",
+			"group_name": "La droite d'ajustement",
+			"entrainer": [
+				{
+					"templateId": "385dbd83-d31f-4dff-a592-e0c3cd28e736",
+					"modele": "Écrire l'équation de la droite d'ajustement donnée par la calculatrice"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "385dbd83-d31f-4dff-a592-e0c3cd28e736",
+					"modele": "Écrire l'équation de la droite d'ajustement donnée par la calculatrice"
+				}
+			]
+		},
+		{
+			"content": "Déterminer l'équation d'une droite d'ajustement qui passe par le point moyen",
+			"group_name": "La droite d'ajustement",
+			"entrainer": [
+				{
+					"templateId": "b77b1738-d22b-41b6-8519-4c3053f664bc",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 1"
+				},
+				{
+					"templateId": "4d16a1fa-7caa-4bb3-b378-9de386b5b2d3",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b77b1738-d22b-41b6-8519-4c3053f664bc",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 1"
+				},
+				{
+					"templateId": "4d16a1fa-7caa-4bb3-b378-9de386b5b2d3",
+					"modele": "Déterminer une droite d'ajustement qui passe par le point moyen : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Interpréter les coefficients d'une droite d'ajustement",
+			"group_name": "La droite d'ajustement",
+			"entrainer": [
+				{
+					"templateId": "49fac266-f622-4ef5-8a2b-5638ca5a4c99",
+					"modele": "Ajustement affine : interpréter le coefficient directeur et l'ordonnée à l'origine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6c84d34c-424e-41b4-8fe1-80030344d5d9",
+					"modele": "Interpréter un coefficient d'une droite d'ajustement : cas 1"
+				},
+				{
+					"templateId": "3f955032-33d3-4d52-99b9-f5f0f9ae97fa",
+					"modele": "Interpréter un coefficient d'une droite d'ajustement : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Estimer une valeur à l'aide d'une droite d'ajustement",
+			"group_name": "Prévoir",
+			"entrainer": [
+				{
+					"templateId": "aacc47ec-0d50-458a-bb04-e45b08891e9f",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 1"
+				},
+				{
+					"templateId": "5bf714b2-1e20-4985-a8e1-681a06fdacb2",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aacc47ec-0d50-458a-bb04-e45b08891e9f",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 1"
+				},
+				{
+					"templateId": "5bf714b2-1e20-4985-a8e1-681a06fdacb2",
+					"modele": "Estimer une valeur à l'aide d'une droite d'ajustement : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Déterminer quand une valeur sera atteinte ou dépassée",
+			"group_name": "Prévoir",
+			"entrainer": [
+				{
+					"templateId": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
+					"modele": "Problème : extrapoler avec un ajustement affine"
+				},
+				{
+					"templateId": "38e54400-4090-4157-9d42-b20c926d43b9",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 1"
+				},
+				{
+					"templateId": "f074d648-73d9-4edb-9b35-f4572806d5f0",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "38e54400-4090-4157-9d42-b20c926d43b9",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 1"
+				},
+				{
+					"templateId": "f074d648-73d9-4edb-9b35-f4572806d5f0",
+					"modele": "Déterminer quand une valeur sera dépassée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une interpolation ou une extrapolation",
+			"group_name": "Prévoir",
+			"entrainer": [
+				{
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"modele": "Interpolation ou extrapolation ?"
+				},
+				{
+					"templateId": "d75c5a72-6db0-4953-be54-724bb0840725",
+					"modele": "Reconnaître les extrapolations"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d75c5a72-6db0-4953-be54-724bb0840725",
+					"modele": "Reconnaître les extrapolations"
+				}
+			]
+		},
+		{
+			"content": "Dire si une estimation est fiable",
+			"group_name": "Prévoir",
+			"entrainer": [
+				{
+					"templateId": "6eda9168-16c5-43eb-a946-1a6b9ce5c4bc",
+					"modele": "Dire si une estimation est fiable"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6eda9168-16c5-43eb-a946-1a6b9ce5c4bc",
+					"modele": "Dire si une estimation est fiable"
+				}
+			]
+		},
+		{
+			"content": "Déterminer un ajustement affine, puis l'utiliser pour prévoir",
+			"group_name": "Prévoir",
+			"entrainer": [
+				{
+					"templateId": "814ef673-aa60-4d0a-9ad3-cee83a15078f",
+					"modele": "Problème : ajuster par la droite de Mayer, puis prévoir"
+				},
+				{
+					"templateId": "a7b9e4c7-30ff-4f44-a743-d8c676f5da86",
+					"modele": "Ajuster par une droite qui passe par le point moyen, puis prévoir"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "814ef673-aa60-4d0a-9ad3-cee83a15078f",
+					"modele": "Problème : ajuster par la droite de Mayer, puis prévoir"
+				},
+				{
+					"templateId": "a7b9e4c7-30ff-4f44-a743-d8c676f5da86",
+					"modele": "Ajuster par une droite qui passe par le point moyen, puis prévoir"
+				}
+			]
+		}
+	]
+}
