@@ -1,0 +1,294 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Développer une expression avec des racines carrées : cas 2",
+	"description": "Carré d'une somme ou d'une différence.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$\\left({{a}}-\\sqrt{ {{b}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2+b}}-{{eval:2*a}}\\sqrt{ {{b}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+b}}",
+							"label": "Double produit oublié",
+							"message": "Le carré d'une somme ou d'une différence contient aussi le double produit."
+						},
+						{
+							"answer": "{{eval:a^2+b}}-{{a}}\\sqrt{ {{b}} }",
+							"label": "Double produit sans le double",
+							"message": "Le produit des deux termes apparaît deux fois."
+						},
+						{
+							"answer": "{{eval:a^2-b}}-{{eval:2*a}}\\sqrt{ {{b}} }",
+							"label": "Erreur de signe",
+							"message": "Le carré du second terme est positif : on l'ajoute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les carrés : ${{a}}^2={{eval:a^2}}$ et $\\left(\\sqrt{ {{b}} }\\right)^2={{b}}$. Le double produit : $2\\times{{a}}\\times\\sqrt{ {{b}} }={{eval:2*a}}\\sqrt{ {{b}} }$.",
+					"${{eval:a^2}}+{{b}}={{eval:a^2+b}}$, donc le résultat est ${{eval:a^2+b}}-{{eval:2*a}}\\sqrt{ {{b}} }$."
+				]
+			},
+			"hint": "Quelle identité remarquable reconnais-tu ? N'oublie pas le double produit."
+		},
+		{
+			"statement": "$$\\left({{a}}+\\sqrt{ {{b}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2+b}}+{{eval:2*a}}\\sqrt{ {{b}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+b}}",
+							"label": "Double produit oublié",
+							"message": "Le carré d'une somme ou d'une différence contient aussi le double produit."
+						},
+						{
+							"answer": "{{eval:a^2+b}}+{{a}}\\sqrt{ {{b}} }",
+							"label": "Double produit sans le double",
+							"message": "Le produit des deux termes apparaît deux fois."
+						},
+						{
+							"answer": "{{eval:a^2+b}}-{{eval:2*a}}\\sqrt{ {{b}} }",
+							"label": "Erreur de signe",
+							"message": "Tous les termes sont positifs : le double produit s'ajoute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les carrés : ${{a}}^2={{eval:a^2}}$ et $\\left(\\sqrt{ {{b}} }\\right)^2={{b}}$. Le double produit : $2\\times{{a}}\\times\\sqrt{ {{b}} }={{eval:2*a}}\\sqrt{ {{b}} }$.",
+					"${{eval:a^2}}+{{b}}={{eval:a^2+b}}$, donc le résultat est ${{eval:a^2+b}}+{{eval:2*a}}\\sqrt{ {{b}} }$."
+				]
+			},
+			"hint": "Quelle identité remarquable reconnais-tu ? N'oublie pas le double produit."
+		},
+		{
+			"statement": "$$\\left({{a}}-{{k}}\\sqrt{ {{b}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2+k^2*b}}-{{eval:2*a*k}}\\sqrt{ {{b}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+k^2*b}}",
+							"label": "Double produit oublié",
+							"message": "Le carré d'une somme ou d'une différence contient aussi le double produit."
+						},
+						{
+							"answer": "{{eval:a^2+k*b}}-{{eval:2*a*k}}\\sqrt{ {{b}} }",
+							"label": "Nombre non élevé au carré",
+							"message": "L'exposant porte aussi sur le nombre devant la racine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les carrés : ${{a}}^2={{eval:a^2}}$ et $\\left({{k}}\\sqrt{ {{b}} }\\right)^2={{eval:k^2*b}}$. Le double produit : $2\\times{{a}}\\times{{k}}\\sqrt{ {{b}} }={{eval:2*a*k}}\\sqrt{ {{b}} }$.",
+					"${{eval:a^2}}+{{eval:k^2*b}}={{eval:a^2+k^2*b}}$, donc le résultat est ${{eval:a^2+k^2*b}}-{{eval:2*a*k}}\\sqrt{ {{b}} }$."
+				]
+			},
+			"hint": "Quelle identité remarquable reconnais-tu ? N'oublie pas le double produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14-6\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une somme ou d'une différence contient aussi le double produit."
+			}
+		},
+		{
+			"description": "Double produit sans le double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14-3\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux termes apparaît deux fois."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["4-6\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du second terme est positif : on l'ajoute."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14+6\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une somme ou d'une différence contient aussi le double produit."
+			}
+		},
+		{
+			"description": "Double produit sans le double",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14+3\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux termes apparaît deux fois."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14-6\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont positifs : le double produit s'ajoute."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"b": "5"
+			},
+			"answers": ["29-12\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"b": "5"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une somme ou d'une différence contient aussi le double produit."
+			}
+		},
+		{
+			"description": "Nombre non élevé au carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"b": "5"
+			},
+			"answers": ["19-12\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le nombre devant la racine."
+			}
+		}
+	]
+}

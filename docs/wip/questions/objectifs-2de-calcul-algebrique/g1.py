@@ -4,14 +4,10 @@ Usage : python3 docs/wip/questions/objectifs-2de-calcul-algebrique/g1.py scripts
 """
 import sys
 
-from commun import CALCULE, G, IRREDUCTIBLE, SEULE, case, cocher, distinctes, err, ev, frac, groupe, puissance as pw, qcm, var, variation
+from commun import CALCULE, G, IRREDUCTIBLE, SEULE, calcul, case, cocher, distinctes, err, ev, frac, groupe, puissance as pw, qcm, var, variation
 
 modele = groupe(sys.argv[1], 'Nombres et calculs > Puissances : calculs', G)
 REGLE, CALCUL = '2-260', '2-270'
-
-
-def calcul(formule, attendu, erreurs, variables, etapes, hint, conditions=None, forme=None, avant=''):
-    return variation(avant + '$$%s=?$$' % formule, variables, [case(attendu, [err(*e) for e in erreurs], forme)], etapes, hint, conditions)
 
 
 # --- Objectif 1 : valeur d'une puissance ---------------------------------------------------------------------------------

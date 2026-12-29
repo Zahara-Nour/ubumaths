@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Écrire une racine carrée avec le plus petit nombre possible sous la racine : cas 2",
+	"description": "Nombre déjà placé devant la racine.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sous la forme $a\\sqrt{b}$, avec $b$ entier le plus petit possible.\n\n$${{k}}\\sqrt{ {{eval:c^2*m}} }=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": ["k*c != k+c", "c^2*m <= 150"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*c}}\\sqrt{ {{m}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+c}}\\sqrt{ {{m}} }",
+							"label": "Nombres ajoutés",
+							"message": "Le nombre qui sort de la racine multiplie celui qui est déjà devant."
+						},
+						{
+							"answer": "{{eval:k*c^2}}\\sqrt{ {{m}} }",
+							"label": "Carré sorti tel quel",
+							"message": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+						},
+						{
+							"answer": "{{c}}\\sqrt{ {{m}} }",
+							"label": "Premier nombre oublié",
+							"message": "N'oublie pas le nombre qui était déjà devant la racine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{ {{eval:c^2*m}} }={{c}}\\sqrt{ {{m}} }$, car ${{eval:c^2*m}}={{eval:c^2}}\\times{{m}}$.",
+					"${{k}}\\times{{c}}\\sqrt{ {{m}} }={{eval:k*c}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "Réduis d'abord la racine carrée, puis multiplie par le nombre qui est devant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["10\\sqrt{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["7\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui sort de la racine multiplie celui qui est déjà devant."
+			}
+		},
+		{
+			"description": "Carré sorti tel quel",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["20\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+			}
+		},
+		{
+			"description": "Premier nombre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["2\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le nombre qui était déjà devant la racine."
+			}
+		}
+	]
+}

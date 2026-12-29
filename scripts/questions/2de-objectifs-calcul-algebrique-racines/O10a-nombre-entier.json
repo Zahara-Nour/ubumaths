@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > propriétés",
+		"point": "2-423"
+	},
+	"title": "Simplifier la racine carrée d'un carré : cas 1",
+	"description": "Carré d'un entier négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\sqrt{(-{{k}})^2}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{k}}",
+							"label": "Racine négative",
+							"message": "Une racine carrée est toujours positive."
+						},
+						{
+							"answer": "{{eval:k^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as calculé le carré : il reste à prendre la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$(-{{k}})^2={{eval:k^2}}$.", "$\\sqrt{ {{eval:k^2}} }={{k}}$."]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		},
+		{
+			"statement": "$$-\\sqrt{(-{{k}})^2}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Signe devant la racine",
+							"message": "Il y a un signe moins devant la racine : on prend l'opposé."
+						},
+						{
+							"answer": "{{eval:-k^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as calculé le carré : il reste à prendre la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{k}})^2={{eval:k^2}}$, donc $\\sqrt{(-{{k}})^2}={{k}}$.",
+					"On prend l'opposé : $-{{k}}$."
+				]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée est toujours positive."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe devant la racine",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un signe moins devant la racine : on prend l'opposé."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["-49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré : il reste à prendre la racine carrée."
+			}
+		}
+	]
+}

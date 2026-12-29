@@ -56,3 +56,8 @@ def puissance(base, exposant):
 
 def frac(haut, bas, d=False):
     return '\\%s{ %s }{ %s }' % ('dfrac' if d else 'frac', haut, bas)
+
+
+def calcul(formule, attendu, erreurs, variables, etapes, hint, conditions=None, forme=None, avant=''):
+    """« formule = ? » ; `erreurs` : (réponse, nom, message)."""
+    return variation(avant + '$$%s=?$$' % formule, variables, [case(attendu, [err(*e) for e in erreurs], forme)], etapes, hint, conditions)

@@ -1,0 +1,227 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Écrire un quotient sans racine carrée au dénominateur : cas 2",
+	"description": "Nombre devant la racine carrée du dénominateur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{c}}\\sqrt{ {{m}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": ["gcd(a,c*m) == 1", "c != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{a}}\\sqrt{ {{m}} } }{ {{eval:c*m}} }",
+					"requiredForm": "exactNoRadicalDenominator",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{a}}\\sqrt{ {{m}} } }{ {{c}} }",
+							"label": "Dénominateur incomplet",
+							"message": "Tu as multiplié le numérateur : le dénominateur change aussi."
+						},
+						{
+							"answer": "\\frac{ {{a}}\\sqrt{ {{m}} } }{ {{m}} }",
+							"label": "Nombre du dénominateur oublié",
+							"message": "Le nombre devant la racine reste au dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{a}}\\sqrt{ {{m}} } }{ {{eval:c*m^2}} }",
+							"label": "Racine élevée deux fois au carré",
+							"message": "Une racine carrée multipliée par elle-même donne le nombre sous la racine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le numérateur et le dénominateur par $\\sqrt{ {{m}} }$.",
+					"Au dénominateur : ${{c}}\\sqrt{ {{m}} }\\times\\sqrt{ {{m}} }={{c}}\\times{{m}}={{eval:c*m}}$.",
+					"Le résultat est $\\dfrac{ {{a}}\\sqrt{ {{m}} } }{ {{eval:c*m}} }$."
+				]
+			},
+			"hint": "Multiplie le numérateur et le dénominateur par la racine carrée du dénominateur."
+		},
+		{
+			"statement": "$$\\dfrac{ \\sqrt{ {{p}} } }{ {{c}}\\sqrt{ {{m}} } }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|7"
+				}
+			],
+			"conditions": ["p != m", "c != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ \\sqrt{ {{eval:p*m}} } }{ {{eval:c*m}} }",
+					"requiredForm": "exactNoRadicalDenominator",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ \\sqrt{ {{eval:p*m}} } }{ {{c}} }",
+							"label": "Dénominateur incomplet",
+							"message": "Tu as multiplié le numérateur : le dénominateur change aussi."
+						},
+						{
+							"answer": "\\frac{ \\sqrt{ {{eval:p*m}} } }{ {{m}} }",
+							"label": "Nombre du dénominateur oublié",
+							"message": "Le nombre devant la racine reste au dénominateur."
+						},
+						{
+							"answer": "\\frac{ \\sqrt{ {{eval:p+m}} } }{ {{eval:c*m}} }",
+							"label": "Nombres ajoutés",
+							"message": "Pour un produit de racines carrées, on multiplie les nombres sous les racines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le numérateur et le dénominateur par $\\sqrt{ {{m}} }$.",
+					"Au numérateur : $\\sqrt{ {{p}} }\\times\\sqrt{ {{m}} }=\\sqrt{ {{eval:p*m}} }$. Au dénominateur : ${{c}}\\times{{m}}={{eval:c*m}}$.",
+					"Le résultat est $\\dfrac{ \\sqrt{ {{eval:p*m}} } }{ {{eval:c*m}} }$."
+				]
+			},
+			"hint": "Multiplie le numérateur et le dénominateur par la racine carrée du dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["\\frac{ 5\\sqrt{ 3 } }{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur incomplet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["\\frac{ 5\\sqrt{ 3 } }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur : le dénominateur change aussi."
+			}
+		},
+		{
+			"description": "Nombre du dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["\\frac{ 5\\sqrt{ 3 } }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la racine reste au dénominateur."
+			}
+		},
+		{
+			"description": "Racine élevée deux fois au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["\\frac{ 5\\sqrt{ 3 } }{ 18 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée multipliée par elle-même donne le nombre sous la racine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"m": "5"
+			},
+			"answers": ["\\frac{ \\sqrt{ 10 } }{ 15 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur incomplet",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"m": "5"
+			},
+			"answers": ["\\frac{ \\sqrt{ 10 } }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur : le dénominateur change aussi."
+			}
+		},
+		{
+			"description": "Nombre du dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"m": "5"
+			},
+			"answers": ["\\frac{ \\sqrt{ 10 } }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la racine reste au dénominateur."
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"m": "5"
+			},
+			"answers": ["\\frac{ \\sqrt{ 7 } }{ 15 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de racines carrées, on multiplie les nombres sous les racines."
+			}
+		}
+	]
+}
