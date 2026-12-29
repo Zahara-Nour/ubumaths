@@ -1,0 +1,673 @@
+{
+	"migration": "supabase/migrations/20261229113436_questions_tspe_objectifs_grands_nombres_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "16fd97eb-d6f6-400b-8d42-5a1f28665ef7",
+			"title": "Trouver les valeurs possibles d'une somme",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O1-valeurs-d-une-somme.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-518"]
+		},
+		{
+			"id": "6f480adc-6962-4abd-a7fe-464e66765d6b",
+			"title": "Calculer la probabilité d'une valeur de la somme : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O2a-deux-lois-donnees.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-518"]
+		},
+		{
+			"id": "d5bb690c-df05-4ea6-a543-eb1cc9c6b355",
+			"title": "Calculer la probabilité d'une valeur de la somme : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O2b-lois-a-trouver.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-518"]
+		},
+		{
+			"id": "a27d5e94-14f3-43d7-808d-b4465b91bf4b",
+			"title": "Calculer l'espérance d'une somme : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O3a-esperances-donnees.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-519"]
+		},
+		{
+			"id": "70efec41-bdaa-41dd-8499-4fa4318fc6b8",
+			"title": "Calculer l'espérance d'une somme : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O3b-situation-concrete.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-526"]
+		},
+		{
+			"id": "f308de8d-3700-4a62-af9f-01fd95c9dd34",
+			"title": "Calculer la dispersion de aX + b : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O4a-variance.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-521"]
+		},
+		{
+			"id": "b396853e-a585-4381-9ee4-311d364c9b02",
+			"title": "Calculer la dispersion de aX + b : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O4b-ecart-type.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-521"]
+		},
+		{
+			"id": "af9a9c31-d92f-4a19-825e-362525ccb5b4",
+			"title": "Calculer la dispersion d'une somme : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O5a-difference.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "a8194dce-4c49-489d-9f44-36be88f8c17a",
+			"title": "Calculer la dispersion d'une somme : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O5b-combinaison.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "07ebecd5-56fa-482c-92af-2e4f6d721164",
+			"title": "Calculer la dispersion d'une somme : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O5c-ecart-type.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "f2030223-09cd-4ca2-9a1c-dd13561d996d",
+			"title": "Choisir la propriété à utiliser : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O6a-esperance-d-une-somme.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-519"]
+		},
+		{
+			"id": "439eac6f-44db-421d-abab-a9f2a5acab5f",
+			"title": "Choisir la propriété à utiliser : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O6b-variance-d-une-somme.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-520"]
+		},
+		{
+			"id": "f26e767a-9814-4c8b-b03c-45ff16268645",
+			"title": "Choisir la propriété à utiliser : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O6c-variance-de-ax-plus-b.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-521"]
+		},
+		{
+			"id": "7b9b90f8-ee63-4918-a334-44fddcb63c6d",
+			"title": "Choisir la propriété à utiliser : cas 4",
+			"fichier": "tspe-objectifs-grands-nombres-sommes/O6d-variables-non-independantes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-520"]
+		},
+		{
+			"id": "a7696708-11ac-4b7c-b791-79079fa1843a",
+			"title": "Résoudre un problème sur un total : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O10a-gain-de-plusieurs-parties.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "acf64cd3-3b7b-45c9-ab8b-78fbd4c3ab9e",
+			"title": "Résoudre un problème sur un total : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O10b-deux-hasards.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "52eb19a7-512b-4bac-8eba-bd6d58ac5052",
+			"title": "Résoudre un problème sur un total : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O10c-durees.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "0b838c09-20c9-4eb0-a427-09bdd10ce650",
+			"title": "Écrire une variable comme somme : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O7a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-525"]
+		},
+		{
+			"id": "7ff63995-da0f-4066-b1a7-8d6052e2d7b3",
+			"title": "Écrire une variable comme somme : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O7b-nombre-de-succes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-525"]
+		},
+		{
+			"id": "e29772ef-95dc-408e-bf3c-268b0ac3a062",
+			"title": "Écrire une variable comme somme : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O7c-total-avec-coefficient.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-525"]
+		},
+		{
+			"id": "29941737-9216-44e9-87c9-e06578d65c11",
+			"title": "Calculer l'espérance d'un total : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O8a-esperance-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-526"]
+		},
+		{
+			"id": "d38380bf-702e-488f-baf4-6f85361e16da",
+			"title": "Calculer l'espérance d'un total : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O8b-meme-loi.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-526"]
+		},
+		{
+			"id": "20207c06-7385-4cdf-a84c-5dadd952a30e",
+			"title": "Calculer l'espérance d'un total : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O8c-deux-sortes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-526"]
+		},
+		{
+			"id": "42e3aa11-60a9-440e-947a-7ad8b4d4c9be",
+			"title": "Calculer la variance d'un total : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O9a-variance-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "4328f4da-b247-4fc0-8dea-299c007a290b",
+			"title": "Calculer la variance d'un total : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O9b-meme-loi.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "28131727-6e95-4110-af56-7230758bb827",
+			"title": "Calculer la variance d'un total : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-decomposer/O9c-deux-sortes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "c5973dfb-e527-4a0a-9437-4af7fea15ffa",
+			"title": "Calculer l'espérance et l'écart type d'une variable de Bernoulli",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O11-loi-de-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-522"]
+		},
+		{
+			"id": "9872d46f-336d-4f7d-9b07-eae4f8adf107",
+			"title": "Calculer l'espérance d'une loi binomiale : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O12a-n-et-p-donnes.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-522"]
+		},
+		{
+			"id": "26989834-873b-486b-bef0-2a1eb3aef8ea",
+			"title": "Calculer l'espérance d'une loi binomiale : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O12b-n-et-p-a-trouver.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-522"]
+		},
+		{
+			"id": "ef73a1a9-dbc2-4543-9260-c44609902584",
+			"title": "Calculer la dispersion d'une loi binomiale : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O13a-variance.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-621"]
+		},
+		{
+			"id": "19c6f263-f0e2-4d5e-95fb-5430c7f9fc65",
+			"title": "Calculer la dispersion d'une loi binomiale : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O13b-ecart-type.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-621"]
+		},
+		{
+			"id": "607f3c78-3c31-4d79-b690-9ff41c732e02",
+			"title": "Retrouver les paramètres d'une loi binomiale : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O14a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-621"]
+		},
+		{
+			"id": "cb675067-19e8-4a19-824a-56b0aad7eed3",
+			"title": "Retrouver les paramètres d'une loi binomiale : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O14b-esperance-et-variance.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-621"]
+		},
+		{
+			"id": "2c72166f-33c7-4176-97d2-51990abd78d3",
+			"title": "Retrouver les paramètres d'une loi binomiale : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O14c-esperance-et-ecart-type.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-621"]
+		},
+		{
+			"id": "8cae3351-206c-4b70-888b-2265f02f79e5",
+			"title": "Résoudre un problème avec une transformation de X : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O15a-points-gagnes-et-perdus.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-522"]
+		},
+		{
+			"id": "c92aab78-d08b-4290-98c9-3c3a052383cc",
+			"title": "Résoudre un problème avec une transformation de X : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O15b-cout-avec-partie-fixe.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-522"]
+		},
+		{
+			"id": "f8219ebf-ecd2-4b8b-bc20-a09ebc36f54b",
+			"title": "Résoudre un problème avec une transformation de X : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-binomiale/O15c-montant-lie-aux-echecs.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-522"]
+		},
+		{
+			"id": "c702ec8b-1f7f-4c65-8652-237e7899a087",
+			"title": "Calculer l'espérance d'une moyenne d'échantillon : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O16a-moyenne-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-524"]
+		},
+		{
+			"id": "784404e6-d9ba-448f-b1f0-b373d4b46ada",
+			"title": "Calculer l'espérance d'une somme et d'une moyenne d'échantillon",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O16b-somme-et-moyenne.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-524"]
+		},
+		{
+			"id": "2a1103e3-f0b9-49ed-b42e-e50634abd853",
+			"title": "Calculer la dispersion d'une somme d'échantillon : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O17a-somme-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "72e811b9-a591-40b1-93ca-70f5b118352c",
+			"title": "Calculer la dispersion d'une somme d'échantillon : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O17b-variance.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "01e8e026-535c-49b5-8b46-3e222663dbd6",
+			"title": "Calculer la dispersion d'une somme d'échantillon : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O17c-ecart-type.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "7f77d0aa-9c35-43c1-bd1b-8b4cc30c9edf",
+			"title": "Calculer la dispersion d'une moyenne d'échantillon : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O18a-moyenne-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "b1db58f1-59ac-49f8-85e1-6e80a963ee97",
+			"title": "Calculer la dispersion d'une moyenne d'échantillon : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O18b-variance.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "bee1ad27-9fac-4f35-9eeb-be61ea5666ff",
+			"title": "Calculer la dispersion d'une moyenne d'échantillon : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O18c-ecart-type.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "f4b7e852-1ca1-40f6-87f3-b1983d69ea36",
+			"title": "Trouver une taille d'échantillon à partir de l'écart type : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O19a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "cb5f6228-4217-4cdf-b70d-785ccafa083e",
+			"title": "Trouver une taille d'échantillon à partir de l'écart type : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O19b-plus-petite-taille.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "50ac7b62-12fc-41a6-92fe-980dca9c7c9d",
+			"title": "Trouver une taille d'échantillon à partir de l'écart type : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-echantillon/O19c-diviser-l-ecart-type.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "118421c0-3c32-47e0-9168-2c152942c703",
+			"title": "Traduire un encadrement par un écart à l'espérance : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O20a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "d25b0a63-f3b3-4e9c-80fa-53674496e571",
+			"title": "Traduire un encadrement par un écart à l'espérance : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O20b-entre-deux-valeurs.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "c81cddbb-c1e9-4f28-af43-80cc15aa50f0",
+			"title": "Traduire un encadrement par un écart à l'espérance : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O20c-en-dehors.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "dcdc27a9-cfa1-4972-a82b-3df8dd0aedff",
+			"title": "Traduire un encadrement par un écart à l'espérance : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O20d-valeurs-entieres.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "b78d7536-340c-4c1d-8e45-4ff38395289f",
+			"title": "Majorer la probabilité d'un écart à l'espérance : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O21a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "696e09b2-9b3c-45fa-9d9c-a0d52944a99d",
+			"title": "Majorer la probabilité d'un écart à l'espérance : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O21b-variance-donnee.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "a64b90ba-c2dc-47b8-93cf-b81dd2fabd85",
+			"title": "Majorer la probabilité d'un écart à l'espérance : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O21c-ecart-type-donne.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "77faa187-7404-424f-a5d5-3408aedf6312",
+			"title": "Minorer la probabilité d'un intervalle centré : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O22a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "a2c1079c-3baa-4f0c-93ec-c4d813e7fa9e",
+			"title": "Minorer la probabilité d'un intervalle centré",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O22b-intervalle-donne.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "724bb80d-3445-4aaa-b427-f62e1d4da4ba",
+			"title": "Majorer la probabilité d'un écart après avoir calculé la variance : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O23a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "d755326c-4ff0-4801-a64b-c0631c082ca1",
+			"title": "Majorer la probabilité d'un écart après avoir calculé la variance : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O23b-loi-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "9e612c6d-eade-4a89-a21d-e28d8794a8a4",
+			"title": "Majorer la probabilité d'un écart après avoir calculé la variance : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-bienayme/O23c-somme.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "002c72d5-1450-4f79-93d9-9f91455a1a99",
+			"title": "Majorer la probabilité qu'une moyenne s'écarte de l'espérance : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O24a-variance-donnee.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-531"]
+		},
+		{
+			"id": "a10c3994-1f0a-4b97-ba8b-88d24e8ea564",
+			"title": "Majorer la probabilité qu'une moyenne s'écarte de l'espérance : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O24b-frequence-de-succes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-531"]
+		},
+		{
+			"id": "906ec68a-66d3-4516-b696-6347288d126b",
+			"title": "Choisir la démarche pour un écart à l'espérance : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O25a-une-seule-variable.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "512a6712-73b7-4e3a-9b9f-44c1693fa41d",
+			"title": "Choisir la démarche pour un écart à l'espérance : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O25b-moyenne-d-un-echantillon.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-531"]
+		},
+		{
+			"id": "f12ec390-d0f5-4e51-ac35-b42bca58e86a",
+			"title": "Choisir la démarche pour un écart à l'espérance : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O25c-taille-a-trouver.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "877753fd-2d8d-46ad-b02e-74b1286a0528",
+			"title": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O26a-variance-donnee.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "8b112c77-35ec-47f6-ab28-602d2f2a1153",
+			"title": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O26b-proportion.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "367199fa-ff92-4e72-8507-bb958fd0a60b",
+			"title": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O26c-probabilite-d-etre-proche.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "b12be190-02dc-443a-8b08-d280dda38786",
+			"title": "Trouver la précision garantie par une taille d'échantillon : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O27a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "723d9072-2532-4495-8a47-a1c15942d090",
+			"title": "Trouver la précision garantie par une taille d'échantillon",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O27b-precision.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "b3315740-3320-4df7-bec7-acb257d2f5f8",
+			"title": "Juger une affirmation sur un grand nombre d'épreuves : entrainement",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O28a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "loi des grands nombres",
+			"points": ["TSPE-532"]
+		},
+		{
+			"id": "4ccd8f2b-2eb4-48bc-b922-b692f1eca083",
+			"title": "Juger une affirmation sur un grand nombre d'épreuves : cas 1",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O28b-apres-une-longue-serie.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "loi des grands nombres",
+			"points": ["TSPE-532"]
+		},
+		{
+			"id": "58c9e524-e224-4217-95a4-60ea0be45d32",
+			"title": "Juger une affirmation sur un grand nombre d'épreuves : cas 2",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O28c-nombre-de-succes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "loi des grands nombres",
+			"points": ["TSPE-532"]
+		},
+		{
+			"id": "e973759e-a71b-4847-8e88-7180a8f75da8",
+			"title": "Juger une affirmation sur un grand nombre d'épreuves : cas 3",
+			"fichier": "tspe-objectifs-grands-nombres-moyenne/O28d-egalite.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "loi des grands nombres",
+			"points": ["TSPE-532"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

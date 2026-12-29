@@ -32,7 +32,7 @@ H25="S'agit-il d'une seule variable ou d'une moyenne ? La taille de l'échantill
 U1="Il n'y a pas de moyenne ici : on n'étudie qu'une seule variable."; U2="Il s'agit d'une moyenne, pas d'une seule variable."
 C1="La taille de l'échantillon est donnée : on n'a pas à la chercher."; C2="La taille de l'échantillon n'est pas connue : c'est elle qu'on cherche."
 def ch(fich,n,desc,pt,bonne,ms,sits):
-    M(G,fich,T25%n,desc,CON,pt,2,60,[V(P(s,"Quelle démarche choisis-tu ?",CH),{},Q(bonne,*[('Mauvais choix',m) for m in ms]),et,H25) for s,et in sits])
+    M(G,fich,T25%n,desc,BT if pt=='TSPE-530' else CON,pt,2,60,[V(P(s,"Quelle démarche choisis-tu ?",CH),{},Q(bonne,*[('Mauvais choix',m) for m in ms]),et,H25) for s,et in sits])
 ch('O25a-une-seule-variable',1,"Une seule variable.",'TSPE-530',0,[U1,U1],[
  ("La masse d'un pain, en grammes, a pour espérance $250$ et pour variance $16$. On achète un pain. On veut majorer la probabilité que sa masse s'écarte de $250$ d'au moins $10$ grammes.",["On étudie la masse d'un seul pain : c'est une seule variable, dont on connaît l'espérance et la variance.","L'inégalité de Bienaymé-Tchebychev suffit."]),
  ("On lance $100$ fois une pièce équilibrée. Le nombre $X$ de « pile » suit une loi binomiale. On veut majorer la probabilité que $X$ s'écarte de $50$ d'au moins $20$.",["On étudie le nombre $X$ de « pile », pas une moyenne. On sait calculer $E(X)$ et $V(X)$.","L'inégalité de Bienaymé-Tchebychev, appliquée à $X$, suffit."])])
