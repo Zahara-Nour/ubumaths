@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Sinus et cosinus » (Tle spé)
 date: 2026-12-29
-status: étape 2, liste et groupes 1 et 2 validés, paquets du groupe 3 à valider
+status: étape 2, liste et groupes 1 à 3 validés, paquets du groupe 4 à valider
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène périodique : sinus et cosinus » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 25 objectifs validée (2026-12-29) ; étape 2 : groupes 1 et 2 validés (35 modèles à créer), groupe 3 proposé. Aucun modèle écrit.
-- **Prochaine action** : après validation du groupe 3, proposer les paquets de « Résoudre un problème ».
-- **En attente de David** : valider les paquets du groupe « Dériver et étudier une fonction ».
+- **État** : liste de 25 objectifs validée (2026-12-29) ; étape 2 : groupes 1 à 3 validés (50 modèles à créer), groupe 4 proposé. Aucun modèle écrit.
+- **Prochaine action** : après validation du groupe 4, demander quoi faire des coups de pouce absents, puis étape 3 : écrire les modèles du groupe 1.
+- **En attente de David** : valider les paquets du groupe « Résoudre un problème ».
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo`.
@@ -154,7 +154,7 @@ revoir pour les objectifs 19 et 23). Tous les modèles repris sont de Tle spé e
 `9c7fb7cf` et `7d552757` mêlent cos et sin : ils servent à l'entraînement de 12 et de 13. Tous ces modèles sont de Tle spé et ne
 servent qu'aux séries du chapitre.
 
-**Dériver et étudier une fonction : proposé le 2026-12-29, PAS encore validé.** 15 modèles à créer, 50 en tout.
+**Dériver et étudier une fonction : validé par David le 2026-12-29.** 15 modèles à créer, 50 en tout.
 
 15. Dériver une somme, un produit ou un quotient
     - M'entraîner : `0a2d3681`.
@@ -179,6 +179,27 @@ servent qu'aux séries du chapitre.
 
 Écartés : `f52b93c4` (quatre variations sur six sans cos ni sin, sert aussi au chapitre « convexité »), `9a8bf09c` (dérivée
 n-ième, « Pour aller plus loin »), `eeb72d3a` (déjà dans un objectif du chapitre « convexité », aucune expression donnée).
+
+**Résoudre un problème : proposé le 2026-12-29, PAS encore validé.** 10 modèles à créer, 60 en tout.
+
+21. Exprimer une longueur ou une aire en fonction d'un angle (aucun modèle publié)
+    - M'entraîner : les deux modèles neufs de « Me tester ».
+    - Me tester, à créer, sur une figure : longueur ; aire (triangle, rectangle ou trapèze).
+22. Angle qui rend une longueur ou une aire maximale ou minimale
+    - M'entraîner : `3633f315`.
+    - Me tester, à créer, angle et valeur extrême, autres figures que le trapèze : fonction donnée ; fonction à trouver soi-même.
+23. Période, maximum et minimum d'un phénomène
+    - M'entraîner : `139d80f0`.
+    - Me tester, à créer : un modèle, avec cos ou sin, signe plus ou moins, autres contextes.
+24. Instants où une valeur est atteinte ou dépassée
+    - M'entraîner : `139d80f0`.
+    - Me tester, à créer : valeur atteinte, deux instants ; valeur dépassée, durée ou intervalle de temps.
+25. Trouver la formule (aucun modèle publié)
+    - M'entraîner, à créer : pas à pas.
+    - Me tester, à créer, forme donnée a + b cos(ωt) ou a + b sin(ωt), trouver a, b et ω : à partir d'un texte ; à partir
+      d'une courbe.
+
+Écarté : `1fd789e2` (nacelle, 1re spé), qui donne une hauteur pour un angle fixé, sans fonction ni période.
 
 Coups de pouce : aucun des modèles publiés des groupes 1 à 3 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
 `139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David en fin d'étape 2.
