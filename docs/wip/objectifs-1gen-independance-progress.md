@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées. Étape 3 : PR #4837 mergée le 2026-12-29, les 5 modèles neufs sont en brouillon en prod,
-  rangés (migration `20261229155943` appliquée et vérifiée), simulation de publication verte. Étape 4 : le fichier
-  `scripts/objectifs/chapitres/1_GEN-independance.json` est généré (14 objectifs, 67 modèles, titres conformes à la base).
-- **Prochaine action** : une fois les 5 modèles publiés, simuler `creer-objectifs-chapitre.ts` (0 refus attendu), PR, puis
-  David lance `--publier`. Ensuite, étape 5 : proposer les séries à retirer.
-- **En attente de David** : relire les 5 brouillons dans `/dev/modeles`, puis les publier (`publier-lot.ts --publier`).
+- **État** : étapes 1 à 3 finies (5 modèles neufs publiés par David le 2026-12-29). Étape 4 : le fichier
+  `scripts/objectifs/chapitres/1_GEN-independance.json` (14 objectifs, 67 modèles) est dans la PR de cette branche, simulation
+  sans refus.
+- **Prochaine action** : après le merge et l'écriture par David, vérifier en base (nombre, groupes, ordre, section), puis
+  étape 5 : proposer les séries à retirer.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier` depuis le dépôt principal à jour.
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance-fichier`.
