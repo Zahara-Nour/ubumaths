@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : relevé fait, liste de 27 objectifs en cinq groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : étape 2, paquets du deuxième groupe, une fois le premier validé.
-- **En attente de David** : validation des paquets du groupe « Trouver une primitive ».
+- **Prochaine action** : étape 2, paquets du troisième groupe, une fois le deuxième validé.
+- **En attente de David** : validation des paquets du groupe « Trouver une primitive d'une fonction composée ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
@@ -100,7 +100,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 
 (vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**.
 
-**Trouver une primitive : proposé le 2026-12-29, à valider.** 16 modèles à créer.
+**Trouver une primitive : validé par David le 2026-12-29.** 16 modèles à créer.
 
 1. Vérifier si une fonction est une primitive d'une autre
    - M'entraîner : `4329e837` (réponse oui ou non).
@@ -129,3 +129,28 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 Tous les modèles repris ont le niveau Tle spé. `4329e837`, `3dbc5a7b`, `fe25be0a`, `d0930e8c`, `9f47bf89`, `10c6d48e` et `b46ed512`
 servent aussi à des séries de Tle complémentaires : repris tels quels. Pour 4 à 6, toute primitive juste est acceptée, quelle
 que soit la constante (`answerKind: primitive`). `d0930e8c` contient aussi eˣ (v1, v5).
+
+**Trouver une primitive d'une fonction composée : proposé le 2026-12-29, à valider.** 10 modèles à créer, 26 en tout.
+
+8. Choisir la forme à reconnaître
+   - M'entraîner : `118082b2`.
+   - Me tester, à créer, même consigne et mêmes six choix partout (u′uⁿ, u′/u, u′/u², u′/√u, u′eᵘ, u′ cos u) : f est un quotient
+     (u′/u, u′/u² ou u′/√u) ; f est un produit (u′uⁿ, u′eᵘ ou u′ cos u).
+9. u′uⁿ ou u′/u²
+   - M'entraîner : `5439aae4`, `0cbbbe91`, `e332140f`.
+   - Me tester, à créer : u′uⁿ, facteur à ajuster, comme x(x² + 1)³ ou (2x − 1)⁴ ; u′/u², comme 3/(2x + 1)² (le signe).
+10. u′/u ou u′/√u
+    - M'entraîner : `11eac96b`, `194a7c10` ; et le modèle neuf « u′/√u » (aucun modèle publié ne le couvre).
+    - Me tester, à créer : u′/u, facteur à ajuster, comme x/(x² + 3) ou eˣ/(eˣ + 2) ; u′/√u, comme x/√(x² + 1).
+11. u′eᵘ
+    - M'entraîner : `f01270c2`, `2d480f3d`.
+    - Me tester, à créer : exponentielle d'une fonction affine, comme e^(3x − 1) ; u non affine, facteur à ajuster, comme
+      xe^(−x²).
+12. u′ cos u ou u′ sin u
+    - M'entraîner : `264b9c11`, `e332140f`.
+    - Me tester, à créer : cos(ax + b) ou sin(ax + b) ; u non affine, comme x sin(x²).
+
+Pour 9 à 12, toute primitive juste est acceptée. Écarté : `9a165e2a`, dont la v3 dit que (x + 1)² n'a aucune forme à reconnaître :
+juste en Tle complémentaires, faux en Tle spé (c'est u′u²). `e332140f` mêle les formes de 9 et de 12 (sa v2 est x cos(x²)) : il
+sert à l'entraînement des deux. Partagés avec la Tle complémentaires, repris tels quels : `5439aae4`, `0cbbbe91`, `11eac96b`,
+`194a7c10`, `f01270c2`, `2d480f3d`.
