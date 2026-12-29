@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-038"
+	},
+	"title": "Dire si une évolution est linéaire ou exponentielle : relevés",
+	"description": "Linéaire, exponentielle, ni l'une ni l'autre.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé le nombre de livres d'une bibliothèque.\n\n| Année | Livres |\n| --- | --- |\n| 2022 | ${{a}}$ |\n| 2023 | ${{eval:a-r}}$ |\n| 2024 | ${{eval:a-2*r}}$ |\n| 2025 | ${{eval:a-3*r}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "400..900"
+				},
+				{
+					"name": "r",
+					"expression": "15..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "Calcule les trois quotients : ils ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Calcule les trois écarts, puis les trois quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de livres baisse de ${{r}}$ chaque année : l'évolution peut être linéaire."
+				]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		},
+		{
+			"statement": "On a relevé le nombre d'abonnés d'une chaîne.\n\n| Année | Abonnés |\n| --- | --- |\n| 2022 | ${{eval:1000*k}}$ |\n| 2023 | ${{eval:1200*k}}$ |\n| 2024 | ${{eval:1440*k}}$ |\n| 2025 | ${{eval:1728*k}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Linéaire",
+							"message": "Calcule les trois écarts : ils ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Calcule les trois écarts, puis les trois quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les trois quotients valent $1{,}2$ : l'évolution peut être exponentielle."]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		},
+		{
+			"statement": "On a relevé la valeur d'une machine, en euros.\n\n| Année | Valeur |\n| --- | --- |\n| 2022 | ${{eval:1000*k}}$ |\n| 2023 | ${{eval:900*k}}$ |\n| 2024 | ${{eval:810*k}}$ |\n| 2025 | ${{eval:729*k}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Linéaire",
+							"message": "Calcule les trois écarts : ils ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Calcule les trois écarts, puis les trois quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les trois quotients valent $0{,}9$ : l'évolution peut être exponentielle."]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		},
+		{
+			"statement": "On a relevé le nombre de cigognes d'une réserve.\n\n| Année | Cigognes |\n| --- | --- |\n| 2022 | ${{eval:10*a}}$ |\n| 2023 | ${{eval:12*a}}$ |\n| 2024 | ${{eval:16*a}}$ |\n| 2025 | ${{eval:22*a}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Linéaire",
+							"message": "Calcule les trois écarts : ils ne sont pas égaux."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "Calcule les trois quotients : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Écarts : ${{eval:2*a}}$, ${{eval:4*a}}$, ${{eval:6*a}}$. Ils ne sont pas égaux.",
+					"Quotients : $\\dfrac{ {{eval:12*a}} }{ {{eval:10*a}} }=1{,}2$ et $\\dfrac{ {{eval:16*a}} }{ {{eval:12*a}} }\\approx1{,}33$. Ils ne sont pas égaux non plus."
+				]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts, puis les trois quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts, puis les trois quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Linéaire",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts, puis les trois quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Linéaire",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils ne sont pas égaux."
+			}
+		}
+	]
+}

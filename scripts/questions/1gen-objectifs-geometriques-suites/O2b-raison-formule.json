@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > définition",
+		"point": "1GEN-028"
+	},
+	"title": "Calculer la raison d'une suite géométrique : cas 2",
+	"description": "Par la formule explicite.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)={{a}}\\times{{q;d}}^n$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "0.3|0.8|1.1|1.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Premier terme",
+							"message": "C'est un nombre fixe, pas la raison : cherche ce qui est élevé à la puissance $n$."
+						},
+						{
+							"answer": "{{eval:a*q;d}}",
+							"label": "Terme de rang 1",
+							"message": "C'est le terme de rang $1$, pas la raison."
+						},
+						{
+							"answer": "{{eval:1/q}}",
+							"label": "Inverse",
+							"message": "À chaque rang, on multiplie par la raison, on ne divise pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $n$ augmente de $1$, on multiplie une fois de plus par ${{q;d}}$ : la raison est ${{q;d}}$."
+				]
+			},
+			"hint": "Que devient $u(n)$ quand $n$ augmente de $1$ ?"
+		},
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)=\\dfrac{ {{a}} }{ {{q}}^n}$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2|4|5|10"
+				}
+			],
+			"conditions": ["a != q", "a != q^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Inverse",
+							"message": "La puissance est au dénominateur : à chaque rang, on divise par ${{q}}$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Premier terme",
+							"message": "C'est un nombre fixe, pas la raison : cherche ce qui est élevé à la puissance $n$."
+						},
+						{
+							"answer": "{{eval:a/q}}",
+							"label": "Terme de rang 1",
+							"message": "C'est le terme de rang $1$, pas la raison."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $n$ augmente de $1$, on divise par ${{q}}$, c'est-à-dire qu'on multiplie par $\\dfrac{1}{ {{q}} }$.",
+					"La raison est $\\dfrac{1}{ {{q}} }={{eval:1/q;d}}$."
+				]
+			},
+			"hint": "Que devient $u(n)$ quand $n$ augmente de $1$ ?"
+		},
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)=\\dfrac{ {{q}}^n}{ {{a}} }$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["a != q", "q != a^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Dénominateur",
+							"message": "C'est un nombre fixe, pas la raison : cherche ce qui est élevé à la puissance $n$."
+						},
+						{
+							"answer": "{{eval:q/a}}",
+							"label": "Terme de rang 1",
+							"message": "C'est le terme de rang $1$, pas la raison."
+						},
+						{
+							"answer": "{{eval:1/a}}",
+							"label": "Premier terme",
+							"message": "C'est le terme de rang $0$, pas la raison."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $n$ augmente de $1$, on multiplie une fois de plus par ${{q}}$ : la raison est ${{q}}$."
+				]
+			},
+			"hint": "Que devient $u(n)$ quand $n$ augmente de $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "0.8"
+			},
+			"answers": ["0.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "0.8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre fixe, pas la raison : cherche ce qui est élevé à la puissance $n$."
+			}
+		},
+		{
+			"description": "Terme de rang 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "0.8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le terme de rang $1$, pas la raison."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "0.8"
+			},
+			"answers": ["\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque rang, on multiplie par la raison, on ne divise pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"q": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est au dénominateur : à chaque rang, on divise par $4$."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre fixe, pas la raison : cherche ce qui est élevé à la puissance $n$."
+			}
+		},
+		{
+			"description": "Terme de rang 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le terme de rang $1$, pas la raison."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre fixe, pas la raison : cherche ce qui est élevé à la puissance $n$."
+			}
+		},
+		{
+			"description": "Terme de rang 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le terme de rang $1$, pas la raison."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le terme de rang $0$, pas la raison."
+			}
+		}
+	]
+}

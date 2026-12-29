@@ -1,0 +1,253 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1GEN-041"
+	},
+	"title": "Représenter quatre termes d'une suite géométrique : cas 1",
+	"description": "Formule explicite.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)={{t}}\\times2^n$.\n\nPlace les points $A$, $B$, $C$ et $D$ qui représentent $u(0)$, $u(1)$, $u(2)$ et $u(3)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:9*t}}\ngrille: 1 ; {{t}}\nplacer: A=(0 ; {{y0}}) ; B=(1 ; {{y1}}) ; C=(2 ; {{y2}}) ; D=(3 ; {{y3}})\ntaille: moyenne\ndescription: Repère : le rang en abscisse, de −1 à 5, de 1 en 1 ; le terme en ordonnée, gradué de {{t}} en {{t}}.\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:1*t"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:2*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:4*t"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:8*t"
+				}
+			],
+			"conditions": ["t != 1"],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par $0$, $1$, $2$, puis $3$ : $u(0)={{y0}}$, $u(1)={{y1}}$, $u(2)={{y2}}$, $u(3)={{y3}}$.",
+					"Le point d'abscisse $n$ a pour ordonnée $u(n)$ : $A(0\\,;{{y0}})$, $B(1\\,;{{y1}})$, $C(2\\,;{{y2}})$, $D(3\\,;{{y3}})$."
+				]
+			},
+			"hint": "Calcule d'abord les quatre termes. Le rang se lit en abscisse, le terme en ordonnée."
+		},
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)={{eval:8*t}}\\times0{,}5^n$.\n\nPlace les points $A$, $B$, $C$ et $D$ qui représentent $u(0)$, $u(1)$, $u(2)$ et $u(3)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:9*t}}\ngrille: 1 ; {{t}}\nplacer: A=(0 ; {{y0}}) ; B=(1 ; {{y1}}) ; C=(2 ; {{y2}}) ; D=(3 ; {{y3}})\ntaille: moyenne\ndescription: Repère : le rang en abscisse, de −1 à 5, de 1 en 1 ; le terme en ordonnée, gradué de {{t}} en {{t}}.\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:8*t"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:4*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:2*t"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:1*t"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par $0$, $1$, $2$, puis $3$ : $u(0)={{y0}}$, $u(1)={{y1}}$, $u(2)={{y2}}$, $u(3)={{y3}}$.",
+					"Le point d'abscisse $n$ a pour ordonnée $u(n)$ : $A(0\\,;{{y0}})$, $B(1\\,;{{y1}})$, $C(2\\,;{{y2}})$, $D(3\\,;{{y3}})$."
+				]
+			},
+			"hint": "Calcule d'abord les quatre termes. Le rang se lit en abscisse, le terme en ordonnée."
+		},
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)=\\dfrac{ {{eval:8*t}} }{2^n}$.\n\nPlace les points $A$, $B$, $C$ et $D$ qui représentent $u(0)$, $u(1)$, $u(2)$ et $u(3)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:9*t}}\ngrille: 1 ; {{t}}\nplacer: A=(0 ; {{y0}}) ; B=(1 ; {{y1}}) ; C=(2 ; {{y2}}) ; D=(3 ; {{y3}})\ntaille: moyenne\ndescription: Repère : le rang en abscisse, de −1 à 5, de 1 en 1 ; le terme en ordonnée, gradué de {{t}} en {{t}}.\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:8*t"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:4*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:2*t"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:1*t"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par $0$, $1$, $2$, puis $3$ : $u(0)={{y0}}$, $u(1)={{y1}}$, $u(2)={{y2}}$, $u(3)={{y3}}$.",
+					"Le point d'abscisse $n$ a pour ordonnée $u(n)$ : $A(0\\,;{{y0}})$, $B(1\\,;{{y1}})$, $C(2\\,;{{y2}})$, $D(3\\,;{{y3}})$."
+				]
+			},
+			"hint": "Calcule d'abord les quatre termes. Le rang se lit en abscisse, le terme en ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"y0": "5",
+				"y1": "10",
+				"y2": "20",
+				"y3": "40"
+			},
+			"answers": ["0;5", "1;10", "2;20", "3;40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"y0": "5",
+				"y1": "10",
+				"y2": "20",
+				"y3": "40"
+			},
+			"answers": ["0;10", "1;20", "2;40", "3;80"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"y0": "5",
+				"y1": "10",
+				"y2": "20",
+				"y3": "40"
+			},
+			"answers": ["0;5", "1;10", "2;15", "3;20"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"y0": "16",
+				"y1": "8",
+				"y2": "4",
+				"y3": "2"
+			},
+			"answers": ["0;16", "1;8", "2;4", "3;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"y0": "16",
+				"y1": "8",
+				"y2": "4",
+				"y3": "2"
+			},
+			"answers": ["0;8", "1;4", "2;2", "3;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"y0": "16",
+				"y1": "8",
+				"y2": "4",
+				"y3": "2"
+			},
+			"answers": ["0;16", "1;8", "2;0", "3;-8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"y0": "24",
+				"y1": "12",
+				"y2": "6",
+				"y3": "3"
+			},
+			"answers": ["0;24", "1;12", "2;6", "3;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décalage d'un rang",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"y0": "24",
+				"y1": "12",
+				"y2": "6",
+				"y3": "3"
+			},
+			"answers": ["0;12", "1;6", "2;3", "3;1.5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "suite arithmétique",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"y0": "24",
+				"y1": "12",
+				"y2": "6",
+				"y3": "3"
+			},
+			"answers": ["0;24", "1;12", "2;0", "3;-12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

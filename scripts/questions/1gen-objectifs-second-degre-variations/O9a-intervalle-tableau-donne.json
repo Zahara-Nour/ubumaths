@@ -1,0 +1,392 @@
+{
+	"id": "fcb56a08-9ccc-416e-8acd-10329f2a8a4b",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-054"
+	},
+	"title": "Maximum et minimum sur un intervalle, tableau donné",
+	"description": "Lire les valeurs du tableau de variations.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ du second degré, définie sur $\\left[{{m}}\\,;{{n}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{m}}, {{h}}, {{n}}\n\nvariation: f(x)\n  {{m}}: {{vm}}, {{if:a>0|top|bottom}}\n  {{h}}: {{k}}, {{if:a>0|bottom|top}}\n  {{n}}: {{vn}}, {{if:a>0|top|bottom}}\n```\n\nSon maximum est $?$, atteint en $x=?$.\n\nSon minimum est $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "h",
+					"expression": "-3..3"
+				},
+				{
+					"name": "o",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				},
+				{
+					"name": "g",
+					"expression": "eval:b+j"
+				},
+				{
+					"name": "k",
+					"expression": "-6..6"
+				},
+				{
+					"name": "pr",
+					"expression": "eval:h-o*b"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:h+o*g"
+				},
+				{
+					"name": "m",
+					"expression": "eval:min(pr,lo)"
+				},
+				{
+					"name": "n",
+					"expression": "eval:max(pr,lo)"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:k+a*b^2"
+				},
+				{
+					"name": "vl",
+					"expression": "eval:k+a*g^2"
+				},
+				{
+					"name": "vm",
+					"expression": "eval:k+a*(m-h)^2"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:k+a*(n-h)^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|{{vl}}|{{k}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|{{k}}|{{vl}}}}",
+							"label": "Maximum et minimum échangés",
+							"message": "Tu as échangé le maximum et le minimum."
+						},
+						{
+							"answer": "{{vp}}",
+							"label": "Mauvaise borne",
+							"message": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a>0|{{lo}}|{{h}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|{{h}}|{{lo}}}}",
+							"label": "Maximum et minimum échangés",
+							"message": "Tu as échangé le maximum et le minimum."
+						},
+						{
+							"answer": "{{pr}}",
+							"label": "Mauvaise borne",
+							"message": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a>0|{{k}}|{{vl}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|{{vl}}|{{k}}}}",
+							"label": "Maximum et minimum échangés",
+							"message": "Tu as échangé le maximum et le minimum."
+						},
+						{
+							"answer": "{{vp}}",
+							"label": "Mauvaise borne",
+							"message": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a>0|{{h}}|{{lo}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|{{lo}}|{{h}}}}",
+							"label": "Maximum et minimum échangés",
+							"message": "Tu as échangé le maximum et le minimum."
+						},
+						{
+							"answer": "{{pr}}",
+							"label": "Mauvaise borne",
+							"message": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le sommet donne le {{if:a>0|minimum|maximum}} : ${{k}}$, atteint en $x={{h}}$.",
+					"L'autre est à une borne : on compare $f({{m}})={{vm}}$ et $f({{n}})={{vn}}$. Le {{if:a>0|maximum|minimum}} est ${{vl}}$, atteint en $x={{lo}}$."
+				]
+			},
+			"hint": "Lis les trois valeurs de $f$ du tableau : la plus grande et la plus petite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["5", "3", "-3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Maximum et minimum échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["-3", "3", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le maximum et le minimum."
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["-1", "3", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+			}
+		},
+		{
+			"description": "Maximum et minimum échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["5", "1", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le maximum et le minimum."
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["5", "0", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+			}
+		},
+		{
+			"description": "Maximum et minimum échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["5", "3", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le maximum et le minimum."
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["5", "3", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+			}
+		},
+		{
+			"description": "Maximum et minimum échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["5", "3", "-3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le maximum et le minimum."
+			}
+		},
+		{
+			"description": "Mauvaise borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"o": "1",
+				"b": "1",
+				"j": "1",
+				"k": "-3",
+				"g": "2",
+				"pr": "0",
+				"lo": "3",
+				"m": "0",
+				"n": "3",
+				"vp": "-1",
+				"vl": "5",
+				"vm": "-1",
+				"vn": "5"
+			},
+			"answers": ["5", "3", "-3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare toutes les valeurs possibles : celle du sommet et celles des deux bornes de l'intervalle."
+			}
+		}
+	]
+}

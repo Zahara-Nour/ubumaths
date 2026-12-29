@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1GEN-029"
+	},
+	"title": "Exprimer une suite géométrique en fonction de n : cas 2",
+	"description": "Premier terme u(1) et raison.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est géométrique, de premier terme $u(1)={{c}}$ et de raison ${{q;d}}$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["c != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times{{q;d}}^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times{{q;d}}^n",
+							"label": "Départ au rang 0",
+							"message": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+						},
+						{
+							"answer": "{{c}}\\times{{q;d}}^{n+1}",
+							"label": "Signe du décalage",
+							"message": "Vérifie ta formule avec le premier terme donné."
+						},
+						{
+							"answer": "{{c}}+{{q;d}}(n-1)",
+							"label": "Suite arithmétique",
+							"message": "On multiplie par la raison, on ne l'ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u(1)$ à $u(n)$, on multiplie $n-1$ fois par ${{q;d}}$.",
+					"$u(n)={{c}}\\times{{q;d}}^{n-1}$."
+				]
+			},
+			"hint": "De $u(1)$ à $u(n)$, combien de fois multiplie-t-on par la raison ?"
+		},
+		{
+			"statement": "La suite $u$ est géométrique, de premier terme $u(1)={{c}}$ et de raison ${{q;d}}$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "10..90"
+				},
+				{
+					"name": "q",
+					"expression": "0.4|0.9|1.1|1.5"
+				}
+			],
+			"conditions": ["c != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times{{q;d}}^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times{{q;d}}^n",
+							"label": "Départ au rang 0",
+							"message": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+						},
+						{
+							"answer": "{{c}}\\times{{q;d}}^{n+1}",
+							"label": "Signe du décalage",
+							"message": "Vérifie ta formule avec le premier terme donné."
+						},
+						{
+							"answer": "{{c}}+{{q;d}}(n-1)",
+							"label": "Suite arithmétique",
+							"message": "On multiplie par la raison, on ne l'ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u(1)$ à $u(n)$, on multiplie $n-1$ fois par ${{q;d}}$.",
+					"$u(n)={{c}}\\times{{q;d}}^{n-1}$."
+				]
+			},
+			"hint": "De $u(1)$ à $u(n)$, combien de fois multiplie-t-on par la raison ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"q": "3"
+			},
+			"answers": ["5\\times3^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ au rang 0",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"q": "3"
+			},
+			"answers": ["5\\times3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "Signe du décalage",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"q": "3"
+			},
+			"answers": ["5\\times3^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le premier terme donné."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"q": "3"
+			},
+			"answers": ["5+3(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par la raison, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "20",
+				"q": "0.9"
+			},
+			"answers": ["20\\times0.9^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ au rang 0",
+			"variationIndex": 1,
+			"variables": {
+				"c": "20",
+				"q": "0.9"
+			},
+			"answers": ["20\\times0.9^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "Signe du décalage",
+			"variationIndex": 1,
+			"variables": {
+				"c": "20",
+				"q": "0.9"
+			},
+			"answers": ["20\\times0.9^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le premier terme donné."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"c": "20",
+				"q": "0.9"
+			},
+			"answers": ["20+0.9(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par la raison, on ne l'ajoute pas."
+			}
+		}
+	]
+}

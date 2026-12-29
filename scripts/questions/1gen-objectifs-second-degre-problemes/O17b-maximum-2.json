@@ -1,0 +1,316 @@
+{
+	"id": "fa3b8f23-02de-46a4-bb32-88e9dd4ab2fa",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-053"
+	},
+	"title": "Trouver le maximum d'une grandeur : cas 2",
+	"description": "Expression développée.",
+	"grades": ["1_GEN"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fusée à eau est lancée vers le haut depuis une plateforme. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t)=-5t^2+{{eval:10*m}}t+{{c}}$, tant qu'elle n'a pas touché le sol.\n\nLa fusée est au plus haut au bout de $?$ s, à une hauteur de $?$ m.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Milieu oublié",
+							"message": "À cet instant, la fusée est revenue à sa hauteur de départ : elle est au plus haut à mi-chemin."
+						},
+						{
+							"answer": "{{eval:10*m}}",
+							"label": "Coefficient de t",
+							"message": "C'est le coefficient de $t$ : cherche deux instants où la hauteur est la même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:5*m^2+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Hauteur de départ",
+							"message": "C'est la hauteur de départ : calcule la hauteur à l'instant trouvé."
+						},
+						{
+							"answer": "{{eval:5*m^2}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié la hauteur de la plateforme."
+						},
+						{
+							"answer": "{{eval:15*m^2+c}}",
+							"label": "Signe de t²",
+							"message": "Le terme en $t^2$ est négatif : vérifie ton calcul."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$h(0)={{c}}$. On résout $h(t)={{c}}$ : $-5t^2+{{eval:10*m}}t=0$, soit $-5t(t-{{eval:2*m}})=0$, donc $t=0$ ou $t={{eval:2*m}}$.",
+					"La hauteur est la même à ces deux instants, et la parabole est tournée vers le bas : la fusée est au plus haut au milieu, $t={{m}}$.",
+					"$h({{m}})=-{{eval:5*m^2}}+{{eval:10*m^2}}+{{c}}={{eval:5*m^2+c}}$ m."
+				]
+			},
+			"hint": "À quel autre instant la fusée est-elle à la même hauteur qu'au départ ?"
+		},
+		{
+			"statement": "Un artisan fabrique et vend $x$ objets par jour. Son bénéfice, en euros, est $B(x)=-{{a}}x^2+{{eval:2*a*m}}x-{{c}}$.\n\nLe bénéfice est maximal pour $x=?$ ; il vaut alors $?$ euros.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "5..12"
+				},
+				{
+					"name": "j",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:10*j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Milieu oublié",
+							"message": "C'est l'autre nombre qui a la même image que $0$ : le maximum est au milieu de $0$ et de ce nombre."
+						},
+						{
+							"answer": "{{eval:2*a*m}}",
+							"label": "Coefficient de x",
+							"message": "C'est le coefficient de $x$ : cherche deux valeurs de $x$ qui ont la même image."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:a*m^2-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m^2}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié de retrancher le terme constant."
+						},
+						{
+							"answer": "{{eval:a*m^2+c}}",
+							"label": "Signe du terme constant",
+							"message": "Attention au signe du terme constant."
+						},
+						{
+							"answer": "{{eval:-c}}",
+							"label": "Image de 0",
+							"message": "C'est le bénéfice sans aucun objet : calcule l'image de la valeur trouvée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B(0)=-{{c}}$. On résout $B(x)=-{{c}}$ : $-{{a}}x^2+{{eval:2*a*m}}x=0$, soit $-{{a}}x(x-{{eval:2*m}})=0$, donc $x=0$ ou $x={{eval:2*m}}$.",
+					"La parabole est tournée vers le bas : le maximum est atteint au milieu, $x={{m}}$.",
+					"$B({{m}})=-{{eval:a*m^2}}+{{eval:2*a*m^2}}-{{c}}={{eval:a*m^2-c}}$ euros."
+				]
+			},
+			"hint": "Résous $B(x)=B(0)$ : le maximum est au milieu des deux solutions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"c": "5"
+			},
+			"answers": ["2", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"c": "5"
+			},
+			"answers": ["4", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, la fusée est revenue à sa hauteur de départ : elle est au plus haut à mi-chemin."
+			}
+		},
+		{
+			"description": "Coefficient de t",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"c": "5"
+			},
+			"answers": ["20", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de $t$ : cherche deux instants où la hauteur est la même."
+			}
+		},
+		{
+			"description": "Hauteur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"c": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur de départ : calcule la hauteur à l'instant trouvé."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"c": "5"
+			},
+			"answers": ["2", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la hauteur de la plateforme."
+			}
+		},
+		{
+			"description": "Signe de t²",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"c": "5"
+			},
+			"answers": ["2", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $t^2$ est négatif : vérifie ton calcul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "10",
+				"j": "3",
+				"c": "30"
+			},
+			"answers": ["10", "170"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "10",
+				"j": "3",
+				"c": "30"
+			},
+			"answers": ["20", "170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre nombre qui a la même image que $0$ : le maximum est au milieu de $0$ et de ce nombre."
+			}
+		},
+		{
+			"description": "Coefficient de x",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "10",
+				"j": "3",
+				"c": "30"
+			},
+			"answers": ["40", "170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient de $x$ : cherche deux valeurs de $x$ qui ont la même image."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "10",
+				"j": "3",
+				"c": "30"
+			},
+			"answers": ["10", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher le terme constant."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "10",
+				"j": "3",
+				"c": "30"
+			},
+			"answers": ["10", "230"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe du terme constant."
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "10",
+				"j": "3",
+				"c": "30"
+			},
+			"answers": ["10", "-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bénéfice sans aucun objet : calcule l'image de la valeur trouvée."
+			}
+		}
+	]
+}

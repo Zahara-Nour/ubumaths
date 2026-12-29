@@ -1,0 +1,346 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1GEN-058"
+	},
+	"title": "Trouver le premier terme et la raison d'un nuage de points",
+	"description": "Nuage croissant ou décroissant.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite géométrique $u$ est représentée par ce nuage de points : le point d'abscisse $n$ a pour ordonnée $u(n)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:9*t}}\ngrille: 1 ; {{t}}\nu(n) = {{t}}*2^n pour n de 0 à 3   bleu\ntaille: moyenne\ndescription: Nuage de points : (0 ; {{eval:1*t}}), (1 ; {{eval:2*t}}), (2 ; {{eval:4*t}}), (3 ; {{eval:8*t}}).\n```\n\n$u(0)=?$ et la raison est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				}
+			],
+			"conditions": ["t != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*t}}",
+							"label": "Terme de rang 1",
+							"message": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+						},
+						{
+							"answer": "{{eval:8*t}}",
+							"label": "Dernier terme",
+							"message": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1*t}}",
+							"label": "Écart",
+							"message": "C'est l'écart entre deux termes : cherche par combien on multiplie."
+						},
+						{
+							"answer": "{{eval:1/2}}",
+							"label": "Quotient inversé",
+							"message": "Divise un terme par celui qui le précède, pas l'inverse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse $0$ a pour ordonnée ${{eval:1*t}}$ : $u(0)={{eval:1*t}}$.",
+					"Le point suivant donne $u(1)={{eval:2*t}}$ : la raison est $\\dfrac{ {{eval:2*t}} }{ {{eval:1*t}} }=2$."
+				]
+			},
+			"hint": "Lis les ordonnées des deux premiers points, puis cherche par combien on multiplie."
+		},
+		{
+			"statement": "La suite géométrique $u$ est représentée par ce nuage de points : le point d'abscisse $n$ a pour ordonnée $u(n)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:9*t}}\ngrille: 1 ; {{t}}\nu(n) = {{eval:8*t}}*0.5^n pour n de 0 à 3   bleu\ntaille: moyenne\ndescription: Nuage de points : (0 ; {{eval:8*t}}), (1 ; {{eval:4*t}}), (2 ; {{eval:2*t}}), (3 ; {{eval:1*t}}).\n```\n\n$u(0)=?$ et la raison est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:8*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*t}}",
+							"label": "Terme de rang 1",
+							"message": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+						},
+						{
+							"answer": "{{eval:1*t}}",
+							"label": "Dernier terme",
+							"message": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0.5",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-4*t}}",
+							"label": "Écart",
+							"message": "C'est l'écart entre deux termes : cherche par combien on multiplie."
+						},
+						{
+							"answer": "{{eval:8/4}}",
+							"label": "Quotient inversé",
+							"message": "Divise un terme par celui qui le précède, pas l'inverse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse $0$ a pour ordonnée ${{eval:8*t}}$ : $u(0)={{eval:8*t}}$.",
+					"Le point suivant donne $u(1)={{eval:4*t}}$ : la raison est $\\dfrac{ {{eval:4*t}} }{ {{eval:8*t}} }=0{,}5$."
+				]
+			},
+			"hint": "Lis les ordonnées des deux premiers points, puis cherche par combien on multiplie."
+		},
+		{
+			"statement": "La suite géométrique $u$ est représentée par ce nuage de points : le point d'abscisse $n$ a pour ordonnée $u(n)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:10*t}}\ngrille: 1 ; {{t}}\nu(n) = {{eval:4*t}}*1.5^n pour n de 0 à 2   bleu\ntaille: moyenne\ndescription: Nuage de points : (0 ; {{eval:4*t}}), (1 ; {{eval:6*t}}), (2 ; {{eval:9*t}}).\n```\n\n$u(0)=?$ et la raison est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*t}}",
+							"label": "Terme de rang 1",
+							"message": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+						},
+						{
+							"answer": "{{eval:9*t}}",
+							"label": "Dernier terme",
+							"message": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1.5",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*t}}",
+							"label": "Écart",
+							"message": "C'est l'écart entre deux termes : cherche par combien on multiplie."
+						},
+						{
+							"answer": "{{eval:4/6}}",
+							"label": "Quotient inversé",
+							"message": "Divise un terme par celui qui le précède, pas l'inverse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse $0$ a pour ordonnée ${{eval:4*t}}$ : $u(0)={{eval:4*t}}$.",
+					"Le point suivant donne $u(1)={{eval:6*t}}$ : la raison est $\\dfrac{ {{eval:6*t}} }{ {{eval:4*t}} }=1{,}5$."
+				]
+			},
+			"hint": "Lis les ordonnées des deux premiers points, puis cherche par combien on multiplie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme de rang 1",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["10", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+			}
+		},
+		{
+			"description": "Dernier terme",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["40", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+			}
+		},
+		{
+			"description": "Écart",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre deux termes : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["5", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise un terme par celui qui le précède, pas l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["24", "0.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme de rang 1",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["12", "0.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+			}
+		},
+		{
+			"description": "Dernier terme",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["3", "0.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+			}
+		},
+		{
+			"description": "Écart",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["24", "-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre deux termes : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["24", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise un terme par celui qui le précède, pas l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["20", "1.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme de rang 1",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["30", "1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+			}
+		},
+		{
+			"description": "Dernier terme",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["45", "1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point est sur l'axe des ordonnées : son abscisse est $0$."
+			}
+		},
+		{
+			"description": "Écart",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["20", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre deux termes : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["20", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise un terme par celui qui le précède, pas l'inverse."
+			}
+		}
+	]
+}

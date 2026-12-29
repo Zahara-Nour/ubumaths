@@ -1,0 +1,591 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Ajouter la même quantité : la variation linéaire",
+		"id": "33488b06-ef58-4d3c-9c89-6e6e63759c65"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "bed14efa-de44-42e9-9dd7-6af89c39ff4f",
+			"titre": "1ère G · Définition et sens de variation · Applications"
+		},
+		{
+			"id": "8c87a7b2-ad46-4220-b876-f4b6c7d7557a",
+			"titre": "1ère G · Terme de rang n · Applications"
+		},
+		{
+			"id": "52d4d0fa-b9e9-422e-827d-663fe6d41a2f",
+			"titre": "1ère G · Représentation graphique des termes · Applications"
+		},
+		{
+			"id": "0a200db5-dc7e-4cc4-8c6e-5bd1c1bb460e",
+			"titre": "1ère G · Droite d'une fonction affine · Applications"
+		},
+		{
+			"id": "c81dea64-ad07-43d6-8d9a-d29742cd95f6",
+			"titre": "1ère G · Coefficient directeur · Applications"
+		},
+		{
+			"id": "cf2f2555-5feb-4f24-ad24-5dfe2c970cf4",
+			"titre": "1ère G · Reconnaître et modéliser · Problèmes"
+		},
+		{
+			"id": "bd92a9a2-321d-4d5e-be46-b251b359fad2",
+			"titre": "1ère G · Seuil · Applications"
+		},
+		{
+			"id": "598f0b31-afbc-42fb-b08f-595f05273912",
+			"titre": "1ère G · Seuil · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Reconnaître une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "61e2ac1f-c21d-46ce-b5e2-57a72b9680af",
+					"modele": "Reconnaître une suite arithmétique à partir de ses premiers termes"
+				},
+				{
+					"templateId": "f63408c5-ec96-4a17-92bc-15796e0b9a61",
+					"modele": "Reconnaître une suite arithmétique à partir de sa relation de récurrence"
+				},
+				{
+					"templateId": "d2943133-ebf7-424d-946a-8fed6cfa76be",
+					"modele": "Reconnaître une suite arithmétique à partir de sa forme explicite"
+				},
+				{
+					"templateId": "55bb8507-9f2e-4e1d-b190-fc8f356c8f4c",
+					"modele": "Reconnaître une suite arithmétique sur un nuage de points"
+				},
+				{
+					"templateId": "86db3cc4-5386-470f-9e49-a19792245c85",
+					"modele": "Cours : quelle méthode pour une suite arithmétique ?"
+				},
+				{
+					"templateId": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
+					"modele": "Méthode : montrer qu'une suite n'est pas arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0ed78a9f-c6de-45a1-98fd-b328337db4fa",
+					"modele": "Reconnaître les suites arithmétiques : cas 3"
+				},
+				{
+					"templateId": "58a56d11-6f35-4c7c-8c1b-d5d3e71d2a6f",
+					"modele": "Repérer les suites arithmétiques : cas 1"
+				},
+				{
+					"templateId": "cedebf3b-df17-4454-86e9-0257ea0a3fbc",
+					"modele": "Repérer les suites arithmétiques : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la raison d'une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "1315d326-1a4b-4abc-af93-f8ab9aeecc66",
+					"modele": "Déterminer la raison d'une suite arithmétique"
+				},
+				{
+					"templateId": "c23840b6-f01c-4d33-ac40-4c5f9c2b6eab",
+					"modele": "Déterminer la raison d'une suite arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c23840b6-f01c-4d33-ac40-4c5f9c2b6eab",
+					"modele": "Déterminer la raison d'une suite arithmétique"
+				},
+				{
+					"templateId": "3a0720ae-4929-4db4-8f06-bf92bf13baca",
+					"modele": "Trouver la raison d'une suite arithmétique"
+				}
+			]
+		},
+		{
+			"content": "Exprimer le terme général d'une suite arithmétique en fonction de n",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "65e96f31-31fe-4c2b-b894-e689b998b849",
+					"modele": "Terme général d'une suite arithmétique"
+				},
+				{
+					"templateId": "373fc5b4-63af-409d-a1b9-1320ae9b3b75",
+					"modele": "Terme général d'une suite arithmétique"
+				},
+				{
+					"templateId": "0af4bf32-b97e-493d-bea4-917b6bbdf6f2",
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ad77ee99-5b4c-462f-8fe4-a88666db6dd4",
+					"modele": "Écrire le terme général d'une suite arithmétique : cas 1"
+				},
+				{
+					"templateId": "c5b892da-0c17-43c8-bc16-04ade0938771",
+					"modele": "Écrire le terme général d'une suite arithmétique : cas 2"
+				},
+				{
+					"templateId": "eab3089a-787e-4ccf-8264-617a2a56f23d",
+					"modele": "Écrire le terme général d'une suite arithmétique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer n'importe quel terme d'une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "7247dbb0-eeb4-49f0-9c54-4b6ce26f2db8",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "337d31c3-5d6b-4bd0-b9da-f025ddb26145",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "8ed02829-51de-40e2-af77-8fa47d01ea98",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "a8b51d16-261f-4acd-a2c2-933d3ea9bab5",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "c494b6f9-fb6c-4397-a20e-1d769cd70af3",
+					"modele": "Méthode : quel calcul pour un terme de rang donné ?"
+				},
+				{
+					"templateId": "7203fae1-523d-4ec3-8d35-f6fb97e60368",
+					"modele": "Trouver un terme éloigné : cas 1"
+				},
+				{
+					"templateId": "b22c0b81-44f6-4e40-b38f-6bf9b02e53d5",
+					"modele": "Trouver un terme éloigné : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5844f452-80eb-4650-b02c-225144e25b35",
+					"modele": "Calculer un terme d'une suite arithmétique : cas 1"
+				},
+				{
+					"templateId": "1da60cc6-b156-4c94-af30-14e758de75c7",
+					"modele": "Calculer un terme d'une suite arithmétique : cas 2"
+				},
+				{
+					"templateId": "7203fae1-523d-4ec3-8d35-f6fb97e60368",
+					"modele": "Trouver un terme éloigné : cas 1"
+				},
+				{
+					"templateId": "b22c0b81-44f6-4e40-b38f-6bf9b02e53d5",
+					"modele": "Trouver un terme éloigné : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner le sens de variation d'une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "5cb7f6ce-8c71-4874-9b42-cd9afd4a1c29",
+					"modele": "Sens de variation d'une suite arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "306b2644-acec-49ef-84f0-8ca167dd5c5c",
+					"modele": "Trouver le sens de variation d'une suite arithmétique : cas 1"
+				},
+				{
+					"templateId": "e953e528-a569-4308-9ae7-68442825787a",
+					"modele": "Trouver le sens de variation d'une suite arithmétique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Placer les premiers termes d'une suite arithmétique sur un graphique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "96668141-c1a7-4996-bb59-b39f6c106b45",
+					"modele": "Placer les premiers termes d'une suite arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7651d2a8-2982-4d8c-9482-5dfe4e8d6803",
+					"modele": "Représenter quatre termes d'une suite : cas 1"
+				},
+				{
+					"templateId": "0ed23c55-e592-42c4-8da5-b79d8a94aa5b",
+					"modele": "Représenter quatre termes d'une suite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver une suite arithmétique à partir de son nuage de points",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "817d257f-dcc6-4c31-92ca-57b0d20665da",
+					"modele": "Associer un nuage de points à une suite arithmétique"
+				},
+				{
+					"templateId": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+					"modele": "Lire le premier terme et la raison sur un graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+					"modele": "Lire le premier terme et la raison sur un graphique"
+				},
+				{
+					"templateId": "f7d8e6eb-fbec-4f2c-8208-e0c41a47bab0",
+					"modele": "Écrire la formule d'une suite à partir de son nuage de points"
+				}
+			]
+		},
+		{
+			"content": "Calculer le coefficient directeur d'une droite passant par deux points",
+			"group_name": "Fonctions affines",
+			"entrainer": [
+				{
+					"templateId": "912d267f-4bbf-4f33-9812-1da3f077f3b4",
+					"modele": "Méthode : comment trouver m ou p ?"
+				},
+				{
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"modele": "Pente d'une droite passant par deux points"
+				},
+				{
+					"templateId": "ddb2bf4e-114c-4e84-9f46-4ac275755a38",
+					"modele": "Coefficient directeur et taux d'accroissement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "386a9cd4-2ec7-4f5c-9c56-060af9b1c9c9",
+					"modele": "Calculer le coefficient directeur d'une droite avec deux points"
+				}
+			]
+		},
+		{
+			"content": "Tracer une droite avec un point et son coefficient directeur",
+			"group_name": "Fonctions affines",
+			"entrainer": [
+				{
+					"templateId": "dc5d7cb6-5d9a-41ca-89c3-83f4d6750613",
+					"modele": "Tracer une droite donnée par un point et sa pente"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "40cf9bb4-2436-46ea-ae1b-9f61cd0e139b",
+					"modele": "Tracer une droite avec un point et son coefficient directeur"
+				}
+			]
+		},
+		{
+			"content": "Tracer la droite d'une fonction affine",
+			"group_name": "Fonctions affines",
+			"entrainer": [
+				{
+					"templateId": "3b107d4d-297e-432a-81be-af9e0690a2af",
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction affine ?"
+				},
+				{
+					"templateId": "216555e7-9f28-4992-b0f4-416bc418e7da",
+					"modele": "Tracer la représentation graphique d'une fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb6ffb18-3974-495e-9f60-22ced7f53025",
+					"modele": "Tracer la droite d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "6696fe6a-2b9b-4463-803e-d74481e21818",
+					"modele": "Tracer la droite d'une fonction affine : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire une image ou un antécédent sur la droite d'une fonction affine",
+			"group_name": "Fonctions affines",
+			"entrainer": [
+				{
+					"templateId": "160ecd4d-d7bc-4f5f-b037-1dad5e4baa3d",
+					"modele": "Lire une image sur la droite d'une fonction affine"
+				},
+				{
+					"templateId": "c01f153e-a406-4c44-af60-9b094041d1da",
+					"modele": "Lire un antécédent sur la droite d'une fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "160ecd4d-d7bc-4f5f-b037-1dad5e4baa3d",
+					"modele": "Lire une image sur la droite d'une fonction affine"
+				},
+				{
+					"templateId": "c01f153e-a406-4c44-af60-9b094041d1da",
+					"modele": "Lire un antécédent sur la droite d'une fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'expression d'une fonction affine à partir de sa droite",
+			"group_name": "Fonctions affines",
+			"entrainer": [
+				{
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine"
+				},
+				{
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"modele": "Lire l'expression d'une fonction affine sur sa droite"
+				},
+				{
+					"templateId": "f5585668-2ec1-45d1-a279-d82f45903926",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e13e163a-0c54-46fe-a156-2abec1629da2",
+					"modele": "Trouver l'expression d'une fonction affine à partir de sa droite"
+				}
+			]
+		},
+		{
+			"content": "Donner le sens de variation d'une fonction affine",
+			"group_name": "Fonctions affines",
+			"entrainer": [
+				{
+					"templateId": "7c0ee046-124a-4f90-a84a-9a41042804f7",
+					"modele": "Déterminer le sens de variation d'une fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7666f6b0-0f2f-459b-9525-01b2433371fb",
+					"modele": "Donner le sens de variation d'une fonction affine : cas 1"
+				},
+				{
+					"templateId": "980d3352-213a-4baa-95cd-8c85e130a63b",
+					"modele": "Donner le sens de variation d'une fonction affine : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Relier une suite arithmétique à une fonction affine",
+			"group_name": "Fonctions affines",
+			"entrainer": [
+				{
+					"templateId": "bd27e002-ca19-444e-948b-f8ed4fc8bbb5",
+					"modele": "Suite arithmétique et fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "baffdda7-8bd0-4bfe-ab8a-2ef52c093784",
+					"modele": "Passer d'une droite à une suite arithmétique"
+				},
+				{
+					"templateId": "43dfabd8-4439-4cd6-b4a4-476555c6af52",
+					"modele": "Passer d'une suite arithmétique à une droite"
+				}
+			]
+		},
+		{
+			"content": "Dire si une évolution est linéaire",
+			"group_name": "Modéliser une évolution linéaire",
+			"entrainer": [
+				{
+					"templateId": "f328edd9-5857-43fe-8ab2-8f8fddb4ad22",
+					"modele": "Méthode : un relevé est-il linéaire ?"
+				},
+				{
+					"templateId": "ea0131d3-c782-4bba-87d4-1b063de2149b",
+					"modele": "Cours : croissance linéaire, vrai ou faux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3d4a7a63-c7fb-4d4c-bdbc-fbcc88ac65b5",
+					"modele": "Repérer les évolutions linéaires parmi des situations"
+				},
+				{
+					"templateId": "3d80c60b-d8a9-41e6-a595-ba8f9b9fb904",
+					"modele": "Repérer les évolutions linéaires parmi des relevés"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre une suite arithmétique et une fonction affine pour modéliser une situation",
+			"group_name": "Modéliser une évolution linéaire",
+			"entrainer": [
+				{
+					"templateId": "73f42371-98a1-4f20-82a3-a814d9c1260f",
+					"modele": "Cours : phénomène discret ou continu ?"
+				},
+				{
+					"templateId": "7e52c74a-34ab-4df4-a814-ff1ea4fecc3e",
+					"modele": "Méthode : suite arithmétique ou fonction affine ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9ff6b893-0a23-441f-9597-e5a95134b5e9",
+					"modele": "Choisir entre une suite arithmétique et une fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Traduire une situation par une suite arithmétique ou une fonction affine",
+			"group_name": "Modéliser une évolution linéaire",
+			"entrainer": [
+				{
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"modele": "Modéliser une situation par une fonction affine"
+				},
+				{
+					"templateId": "98c3f740-1fae-440f-a5d1-142a85029a36",
+					"modele": "Évolution à accroissement constant"
+				},
+				{
+					"templateId": "0a331b42-afbc-4137-862b-b5eb58364e50",
+					"modele": "Problème : degrés Celsius et Fahrenheit"
+				},
+				{
+					"templateId": "fe19c664-a344-408b-80e2-19ff23129f3f",
+					"modele": "Problème : niveau moyen des océans"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d571ea93-2eb0-4ab2-9a47-2961c62679ce",
+					"modele": "Traduire une situation par une formule"
+				},
+				{
+					"templateId": "7873a333-36ce-4484-bbb8-9fccd9380d54",
+					"modele": "Traduire une situation qui commence au rang 1"
+				},
+				{
+					"templateId": "9988b39c-bd38-4b76-b7b7-d827d983b14e",
+					"modele": "Traduire une situation par une suite arithmétique"
+				},
+				{
+					"templateId": "6ce37df2-0b0e-4884-8a14-c9cce062692e",
+					"modele": "Traduire une situation par une fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Trouver la formule d'un motif qui grandit toujours de la même quantité",
+			"group_name": "Modéliser une évolution linéaire",
+			"entrainer": [
+				{
+					"templateId": "9cbe0e49-5c2d-41cd-96bc-586a894803b8",
+					"modele": "Méthode : suite définie par un motif"
+				},
+				{
+					"templateId": "212e9bf5-accc-432d-8601-d3503f80dd01",
+					"modele": "Motif : trouver la formule explicite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d86e6276-9fbf-4bea-a79b-ffe5925c0274",
+					"modele": "Trouver la formule d'un motif qui grandit régulièrement"
+				}
+			]
+		},
+		{
+			"content": "Calculer la valeur d'un placement à intérêts simples",
+			"group_name": "Modéliser une évolution linéaire",
+			"entrainer": [
+				{
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"modele": "Valeur d'un placement à intérêts simples"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"modele": "Valeur d'un placement à intérêts simples"
+				}
+			]
+		},
+		{
+			"content": "Trouver à partir de quand une évolution linéaire franchit un seuil",
+			"group_name": "Modéliser une évolution linéaire",
+			"entrainer": [
+				{
+					"templateId": "b81374bd-40c5-47c9-873b-b84a114170e7",
+					"modele": "Méthode : problème de seuil d'une croissance linéaire"
+				},
+				{
+					"templateId": "eb9517ed-85ed-4702-b8d0-e155f5a5d474",
+					"modele": "Seuil d'une suite arithmétique par le calcul"
+				},
+				{
+					"templateId": "c7708047-e8d9-4662-8e36-1ac1a14aad2b",
+					"modele": "Seuil d'une fonction affine"
+				},
+				{
+					"templateId": "f745bb2a-f43b-4c6e-8a61-9097cede4600",
+					"modele": "Problème : seuil d'une croissance linéaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f745bb2a-f43b-4c6e-8a61-9097cede4600",
+					"modele": "Problème : seuil d'une croissance linéaire"
+				},
+				{
+					"templateId": "662b48c0-0747-47e1-8058-41df6a450f68",
+					"modele": "Trouver l'instant où un seuil est atteint"
+				},
+				{
+					"templateId": "e05def02-568f-4406-a6dc-5c6f98b53e38",
+					"modele": "Lire un seuil sur un graphique"
+				}
+			]
+		},
+		{
+			"content": "Trouver quand deux évolutions linéaires sont égales (deux tarifs, offre et demande)",
+			"group_name": "Modéliser une évolution linéaire",
+			"entrainer": [
+				{
+					"templateId": "691d31b1-b620-4598-b087-6a7f407059f6",
+					"modele": "Problème : quand deux droites se croisent"
+				},
+				{
+					"templateId": "c741448b-8201-48ba-b0a1-19f6453d6304",
+					"modele": "Problème : offre et demande"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c741448b-8201-48ba-b0a1-19f6453d6304",
+					"modele": "Problème : offre et demande"
+				},
+				{
+					"templateId": "c5d51762-f0c7-4714-833c-c53914b4d950",
+					"modele": "Trouver quand deux évolutions linéaires sont égales"
+				}
+			]
+		}
+	]
+}

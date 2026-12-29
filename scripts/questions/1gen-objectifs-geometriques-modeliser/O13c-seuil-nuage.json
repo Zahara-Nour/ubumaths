@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-044"
+	},
+	"title": "Trouver quand une évolution exponentielle franchit un seuil : cas 3",
+	"description": "Lu sur un nuage de points.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nuage de points représente une suite géométrique $u$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 18\ngrille: 1 ; 1\nu(n) = {{a}}*{{q}}^n pour n de 0 à 6   bleu\ng(x) = {{s}}   rouge   pointillé\ntaille: moyenne\ndescription: Nuage de points croissant, d'abscisses 0 à 6, et droite horizontale à la hauteur {{s}}.\n```\n\nLe plus petit entier $n$ tel que $u(n)>{{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|2.5|3|3.5|4|5"
+				},
+				{
+					"name": "q",
+					"expression": "1.2|1.25|1.3|1.4"
+				},
+				{
+					"name": "N",
+					"expression": "2..5"
+				},
+				{
+					"name": "s",
+					"expression": "eval:floor(a*q^(N-1))+1"
+				}
+			],
+			"conditions": ["a*q^N - s > 0.4", "s - a*q^(N-1) > 0.4", "abs(s-N) > 1", "a*q^6 < 17.5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Un point trop tôt",
+							"message": "Ce point n'a pas encore franchi la droite rouge."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Un point trop tard",
+							"message": "Un point plus à gauche a déjà franchi la droite rouge."
+						},
+						{
+							"answer": "{{s}}",
+							"label": "Seuil recopié",
+							"message": "C'est la hauteur de la droite : on demande l'abscisse d'un point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points d'abscisses $0$ à ${{eval:N-1}}$ sont au-dessous de la droite rouge, celui d'abscisse ${{N}}$ est au-dessus.",
+					"Le plus petit entier est donc ${{N}}$."
+				]
+			},
+			"hint": "Cherche le premier point situé au-dessus de la droite rouge."
+		},
+		{
+			"statement": "Le nuage de points représente une suite géométrique $u$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 18\ngrille: 1 ; 1\nu(n) = {{a}}*{{q}}^n pour n de 0 à 6   bleu\ng(x) = {{s}}   rouge   pointillé\ntaille: moyenne\ndescription: Nuage de points décroissant, d'abscisses 0 à 6, et droite horizontale à la hauteur {{s}}.\n```\n\nLe plus petit entier $n$ tel que $u(n)<{{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12|14|15|16"
+				},
+				{
+					"name": "q",
+					"expression": "0.6|0.7|0.8"
+				},
+				{
+					"name": "N",
+					"expression": "2..5"
+				},
+				{
+					"name": "s",
+					"expression": "eval:floor(a*q^N)+1"
+				}
+			],
+			"conditions": ["s - a*q^N > 0.4", "a*q^(N-1) - s > 0.4", "abs(s-N) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Un point trop tôt",
+							"message": "Ce point n'a pas encore franchi la droite rouge."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Un point trop tard",
+							"message": "Un point plus à gauche a déjà franchi la droite rouge."
+						},
+						{
+							"answer": "{{s}}",
+							"label": "Seuil recopié",
+							"message": "C'est la hauteur de la droite : on demande l'abscisse d'un point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points d'abscisses $0$ à ${{eval:N-1}}$ sont au-dessus de la droite rouge, celui d'abscisse ${{N}}$ est au-dessous.",
+					"Le plus petit entier est donc ${{N}}$."
+				]
+			},
+			"hint": "Cherche le premier point situé au-dessous de la droite rouge."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "1.3",
+				"N": "4",
+				"s": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un point trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "1.3",
+				"N": "4",
+				"s": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'a pas encore franchi la droite rouge."
+			}
+		},
+		{
+			"description": "Un point trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "1.3",
+				"N": "4",
+				"s": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point plus à gauche a déjà franchi la droite rouge."
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "1.3",
+				"N": "4",
+				"s": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur de la droite : on demande l'abscisse d'un point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"q": "0.8",
+				"N": "3",
+				"s": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un point trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"q": "0.8",
+				"N": "3",
+				"s": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'a pas encore franchi la droite rouge."
+			}
+		},
+		{
+			"description": "Un point trop tard",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"q": "0.8",
+				"N": "3",
+				"s": "9"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point plus à gauche a déjà franchi la droite rouge."
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "16",
+				"q": "0.8",
+				"N": "3",
+				"s": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur de la droite : on demande l'abscisse d'un point."
+			}
+		}
+	]
+}

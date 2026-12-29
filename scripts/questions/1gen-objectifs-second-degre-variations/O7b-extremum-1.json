@@ -1,0 +1,181 @@
+{
+	"id": "1c4c935e-515d-4c72-9d0a-6d39f3f34787",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-025"
+	},
+	"title": "Calculer le maximum ou le minimum d'une fonction du second degré : cas 1",
+	"description": "ax² + c.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2{{eval:c;+}}$ admet :\n\n```choix\nmelanger: non\n- un minimum\n- un maximum\n```\n\nIl est égal à $?$ et il est atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != c", "a != -c", "a + 2*c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|1|0}}",
+							"label": "Nature inversée",
+							"message": "Regarde le signe du coefficient de $x^2$ : la parabole est-elle tournée vers le haut ou vers le bas ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Valeur de x",
+							"message": "C'est la valeur de $x$ : on demande son image."
+						},
+						{
+							"answer": "{{eval:-c}}",
+							"label": "Signe",
+							"message": "Attention au signe du terme constant."
+						},
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Image de 1",
+							"message": "Tu as calculé l'image de $1$ : le sommet est ailleurs."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Terme constant",
+							"message": "C'est l'image de $0$ : on demande la valeur de $x$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Coefficient de x²",
+							"message": "Le coefficient de $x^2$ ne donne pas l'axe : cherche deux points symétriques."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x^2$ est {{if:a>0|positif : la parabole est tournée vers le haut, $f$ a un minimum|négatif : la parabole est tournée vers le bas, $f$ a un maximum}}.",
+					"Il n'y a pas de terme en $x$ : $f(-x)=f(x)$, la parabole est symétrique par rapport à l'axe des ordonnées, $x=0$.",
+					"Au sommet : $f(0)={{c}}$."
+				]
+			},
+			"hint": "Le maximum ou le minimum est l'ordonnée du sommet de la parabole."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["1", "5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nature inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["0", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient de $x^2$ : la parabole est-elle tournée vers le haut ou vers le bas ?"
+			}
+		},
+		{
+			"description": "Valeur de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : on demande son image."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["1", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe du terme constant."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["1", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $1$ : le sommet est ailleurs."
+			}
+		},
+		{
+			"description": "Terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["1", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $0$ : on demande la valeur de $x$."
+			}
+		},
+		{
+			"description": "Coefficient de x²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["1", "5", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $x^2$ ne donne pas l'axe : cherche deux points symétriques."
+			}
+		}
+	]
+}

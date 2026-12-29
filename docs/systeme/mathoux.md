@@ -358,38 +358,36 @@ _Vérifié le 2026-12-08._
 
 Quatre allers-retours (cinq s'il y a du nouveau à retenir) :
 
-1. `grade_ancestors`, la mémoire et l'identité (`auth.getUser`, non comptée dans les 39 requêtes ci-dessous), en parallèle ;
+1. `grade_ancestors`, la mémoire et l'identité (`auth.getUser`), en parallèle ;
 2. une requête de points **par niveau** du parcours, en parallèle (239 points au plus par niveau
    en prod, non vérifié le 2026-12-08, alors que le parcours entier d'une Terminale dépasserait le plafond de 1 000 lignes de
    PostgREST) ;
-3. en parallèle : les tags par un modèle publié (lots de 100 points, chaque lot lu par pages de
-   1 000 lignes avec `.range()` ; la jointure rapporte aussi le statut et la durée du modèle,
-   d'où « Faire grandir » sans requête de plus), l'arbre (branches et notions, environ 160 lignes) et les
-   sous-notions référencées (lots de 100 nœuds) ;
-4. sur les seuls points **travaillables**, en parallèle : les états de l'élève, et ses badges en
-   une demande (`computePointBadges` → fonction `my_point_badges`, aux droits de l'élève). La vue
-   du prof (`readMathouCollection`) lit à la place les badges de l'élève par l'ancien calcul
-   (`computeStudentPointBadges` : tags des modèles publiés, comme l'élève, puis cartes, en lots de
-   100).
+3. en parallèle : les modèles publiés de tous les points, en **un appel**
+   (`published_point_templates`, identifiant et durée, d'où « Faire grandir » sans requête de
+   plus), l'arbre (branches et notions) et les sous-notions référencées (lots de 100 nœuds) ;
+4. en parallèle : tous les états de l'élève (pages de 1 000 lignes, sans liste de points) et, sur les
+   seuls points **travaillables**, ses badges (`computePointBadges` → fonction `my_point_badges`, aux
+   droits de l'élève, 1 000 points par appel). La vue du prof (`readMathouCollection`) lit à la place
+   les badges de l'élève par l'ancien calcul (`computeStudentPointBadges` : tags des modèles publiés,
+   comme l'élève, puis cartes, en lots de 100).
 
-Pour un parcours de Tle spé, mesuré en prod le 2026-10-18 (non revérifié le 2026-12-08) : 12 niveaux, 1 624 points rattachés,
-440 nœuds, 31 points travaillables. Soit 1 + 12 + (17 + 1 + 5) + (1 + 1) = **38 requêtes**, plus 1 pour la mémoire ; l'écriture
-n'ajoute rien quand rien n'a changé (le cas courant), 1 requête pour les naissances et 1 par
-Mathou qui grandit.
+⚠️ Presque tout le parcours est travaillable depuis la fin 2026 : 2 288 points sur 2 540, tous niveaux
+(prod, 2026-12-29), contre 31 pour une Tle spé en octobre. Toute lecture découpée par points coûte
+donc une vingtaine de requêtes, simultanées : c'est ce qui saturait la base en fin de série et
+retardait le « Retour au chapitre » (écart V439). Ne pas en réintroduire.
 
-Les tags sont lus par pages : un lot de 100 points peut dépasser 1 000 tags (14 au plus par point,
-1 499 en tout en prod), et PostgREST tronquerait en silence. `my_point_badges` rend au plus une
-ligne par point demandé, et `computePointBadges` lui envoie au plus 1 000 points par appel : pas de
-troncature. ⚠️ `computeStudentPointBadges` (vue du prof) garde ce plafond latent sur ses lots de tags.
+`published_point_templates` rend un objet, pas des lignes : PostgREST tronquerait en silence à 1 000.
+Elle part des points en étapes `MATERIALIZED` : écrite avec `= any (liste)`, elle pouvait prendre
+800 ms au lieu de 40. `my_point_badges` rend au plus une ligne par point demandé : pas de troncature.
+⚠️ `computeStudentPointBadges` (vue du prof) garde ce plafond latent sur ses lots de tags.
 
 C'est trop pour `dashboard/student/+layout.server.ts`, qui tourne à chaque page de l'espace élève :
 le Palotin demande donc le résumé **après l'affichage**, une fois par montage du widget
 (`GET /api/student/mathoux`), et l'onglet le garde 10 minutes (voir
-[Le Palotin, gardien de la Chatterie](#le-palotin-gardien-de-la-chatterie)). Mesure du
-2026-12-18 (2de, base locale) : **48 appels** à la base par calcul depuis les badges en une demande
-(81 avant). Journal : [badges-legers](../archive/wip/badges-legers-progress.md).
+[Le Palotin, gardien de la Chatterie](#le-palotin-gardien-de-la-chatterie)). Journaux : [badges-legers](../archive/wip/badges-legers-progress.md),
+[fin-de-serie-mathoux](../wip/ecarts-fin-de-serie-mathoux-progress.md).
 
-_Vérifié le 2026-12-18._
+_Vérifié le 2026-12-29._
 
 ## Les dessins
 
@@ -664,7 +662,7 @@ Phase 0 validée par David le 2026-10-21 ([journal](../wip/mathoux-prof-progress
 - **Onglet « Mathoux »** de la Gamification (`/dashboard/teacher/gamification/mathoux`) : une carte
   par classe active, dépliée à la demande ; par élève, « 7 Mathoux, dont 2 grands matous »
   (`memoryCountsPhrase`). Ces compteurs viennent de la **mémoire seule**
-  (`loadMathouxCountsByStudent`) : le calcul complet coûterait une quarantaine de requêtes par
+  (`loadMathouxCountsByStudent`) : le calcul complet coûterait des dizaines de requêtes par
   élève. Un Mathou né depuis la dernière séance de l'élève n'y paraît donc qu'à la suivante, et les
   siestes ne s'y voient pas. Une notion archivée, ou dont la branche l'est, n'est pas comptée. La
   mémoire est lue par lots de 100 élèves, par pages de 1 000 lignes.

@@ -1,0 +1,113 @@
+{
+	"id": "94b11c09-f19e-48f3-a33b-4babc26148ad",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-052"
+	},
+	"title": "Choisir une démarche pour l'axe de symétrie : cas 1",
+	"description": "ax² + c.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour trouver l'axe de symétrie de la parabole qui représente $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2{{eval:c;+}}$, la démarche la plus rapide est de :\n\n```choix\n- dire que c'est l'axe des ordonnées\n- lire les deux racines dans l'expression, puis prendre leur milieu\n- résoudre $f(x)=f(0)$, puis prendre le milieu des deux solutions\n- calculer $f(0)$ : c'est l'abscisse du sommet\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != c", "a != -c", "a + 2*c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Racines",
+							"message": "Ici, les racines ne se lisent pas dans l'expression : elle n'est pas factorisée."
+						},
+						{
+							"answer": "2",
+							"label": "Résoudre f(x) = f(0)",
+							"message": "Cette démarche n'est pas la plus rapide ici : regarde la forme de l'expression."
+						},
+						{
+							"answer": "3",
+							"label": "Image de 0",
+							"message": "L'image de $0$ est une ordonnée : elle ne donne pas l'axe de symétrie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de terme en $x$ : $f(-x)=f(x)$, la parabole est symétrique par rapport à l'axe des ordonnées, $x=0$."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : que peux-tu y lire sans calcul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racines",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, les racines ne se lisent pas dans l'expression : elle n'est pas factorisée."
+			}
+		},
+		{
+			"description": "Résoudre f(x) = f(0)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette démarche n'est pas la plus rapide ici : regarde la forme de l'expression."
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $0$ est une ordonnée : elle ne donne pas l'axe de symétrie."
+			}
+		}
+	]
+}

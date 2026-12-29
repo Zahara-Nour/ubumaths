@@ -77,7 +77,11 @@ function buildMock(
 			Promise.resolve().then(() => onFulfilled(handler(calls)));
 		return qb;
 	});
-	const rpc = vi.fn().mockImplementation(() => Promise.resolve(ancestors()));
+	const rpc = vi
+		.fn()
+		.mockImplementation((name: string) =>
+			Promise.resolve(name === 'published_point_templates' ? handlers[name]([]) : ancestors())
+		);
 	const getUser = vi.fn().mockImplementation(() => Promise.resolve(authUser()));
 	const supabase = { from, rpc, auth: { getUser } } as unknown as Parameters<
 		typeof loadMathouCollection
@@ -106,7 +110,7 @@ function nominalHandlers(over: Partial<Record<string, Handler>> = {}): Record<st
 						{ id: 'p3', node_id: 'n2', grade: '1_SPE' }
 					])
 				: ok([]),
-		question_template_points: () => ok([{ point_id: 'p1' }, { point_id: 'p2' }]),
+		published_point_templates: () => ok({ p1: [], p2: [] }),
 		classification_nodes: (calls) =>
 			has(calls, 'eq', 'kind', 'subnotion')
 				? ok([{ id: 's1', kind: 'subnotion', parent_id: 'n1', name: 'Somme', position: 0 }])
@@ -212,7 +216,7 @@ describe('loadMathouCollection', () => {
 	});
 
 	it('aucun point tagué : collection vide, pas de badges demandés', async () => {
-		const { supabase } = buildMock(nominalHandlers({ question_template_points: () => ok([]) }));
+		const { supabase } = buildMock(nominalHandlers({ published_point_templates: () => ok({}) }));
 		const collection = await loadMathouCollection(supabase, STUDENT, '1_SPE');
 		expect(collection.races).toEqual([]);
 		expect(computePointBadges).not.toHaveBeenCalled();
@@ -265,38 +269,30 @@ describe('loadMathouCollection', () => {
 		await expect(loadMathouCollection(supabase, STUDENT, '1_SPE')).rejects.toThrow(/rpc refusée/);
 	});
 
-	it('travaillable = tagué par un modèle PUBLIÉ (un brouillon ne suffit pas)', async () => {
-		const { supabase, queries } = buildMock(nominalHandlers());
+	it('modèles publiés : UNE demande pour tous les points du parcours (V439), aucune lecture directe', async () => {
+		const { supabase, rpc, queries } = buildMock(nominalHandlers());
 		await loadMathouCollection(supabase, STUDENT, '1_SPE');
-		const tags = queries.filter((q) => q.table === 'question_template_points');
-		expect(tags.length).toBeGreaterThan(0);
-		for (const q of tags) {
-			const select = q.calls.find(([m]) => m === 'select')?.[1];
-			expect(select).toMatch(/question_templates!inner\(status[,)]/);
-			expect(has(q.calls, 'eq', 'question_templates.status', 'published')).toBe(true);
+		const calls = rpc.mock.calls.filter(([name]) => name === 'published_point_templates');
+		expect(calls).toEqual([['published_point_templates', { p_point_ids: ['p1', 'p2', 'p3'] }]]);
+		expect(queries.some((q) => q.table === 'question_template_points')).toBe(false);
+	});
+
+	it('modèles publiés illisibles, ou réponse inattendue : lève', async () => {
+		for (const result of [{ data: null, error: { message: 'tags refusés' } }, ok([{ x: 1 }])]) {
+			const { supabase } = buildMock(nominalHandlers({ published_point_templates: () => result }));
+			await expect(loadMathouCollection(supabase, STUDENT, '1_SPE')).rejects.toThrow(/Tags/);
 		}
 	});
 
 	it('« Faire grandir » : les modèles viennent de la MÊME lecture des tags (aucune requête en plus)', async () => {
 		const ACQUIS = '00000000-0000-4000-8000-0000000000a1';
 		const NON_ACQUIS = '00000000-0000-4000-8000-0000000000a2';
-		const tpl = () => ({ status: 'published', delay: null });
-		const { supabase, queries } = buildMock(
+		const { supabase } = buildMock(
 			nominalHandlers({
-				question_template_points: () =>
-					ok([
-						{ point_id: 'p1', template_id: ACQUIS, question_templates: tpl() },
-						{ point_id: 'p2', template_id: NON_ACQUIS, question_templates: tpl() }
-					])
+				published_point_templates: () => ok({ p1: [[ACQUIS, null]], p2: [[NON_ACQUIS, null]] })
 			})
 		);
 		const collection = await loadMathouCollection(supabase, STUDENT, '1_SPE');
-		const select = queries
-			.find((q) => q.table === 'question_template_points')
-			?.calls.find(([m]) => m === 'select')?.[1];
-		expect(select).toMatch(/question_templates!inner\(status, delay\)/);
-		expect(queries.filter((q) => q.table === 'question_template_points')).toHaveLength(1);
-
 		const [mathou] = collection.races[0].mathoux;
 		const launch = resolveTestLaunch(
 			new URLSearchParams(trainingQuery(mathou.trainingItems) ?? '')
@@ -310,40 +306,40 @@ describe('loadMathouCollection', () => {
 		]);
 	});
 
-	it('une ligne de tag sans modèle lisible ne casse rien : pas de lien « Faire grandir »', async () => {
+	it('un point sans modèle lançable ne casse rien : pas de lien « Faire grandir »', async () => {
 		const { supabase } = buildMock(nominalHandlers());
 		const collection = await loadMathouCollection(supabase, STUDENT, '1_SPE');
 		expect(collection.races[0].mathoux[0].trainingItems).toBeNull();
 	});
 
-	it('les états ne sont lus que pour les points travaillables', async () => {
-		const { supabase, queries } = buildMock(nominalHandlers());
-		await loadMathouCollection(supabase, STUDENT, '1_SPE');
-		const states = queries.filter((q) => q.table === 'student_point_state');
-		const ids = states.flatMap(
-			(q) => (q.calls.find(([m, col]) => m === 'in' && col === 'point_id')?.[2] as string[]) ?? []
-		);
-		expect(ids.sort()).toEqual(['p1', 'p2']);
-	});
-
-	it('tags lus par pages de 1 000 : un lot de plus de 1 000 lignes n’est pas tronqué', async () => {
-		const page1 = Array.from({ length: 1000 }, () => ({ point_id: 'p1' }));
+	it('états lus par élève, par pages de 1 000, sans découper par points (V439)', async () => {
+		const page1 = Array.from({ length: 1000 }, (_, i) => ({
+			point_id: `hors-parcours-${i}`,
+			is_acquired: true,
+			total_successes: 2,
+			last_success_at: null
+		}));
 		const { supabase, queries } = buildMock(
 			nominalHandlers({
-				question_template_points: (calls) =>
-					has(calls, 'range', 0, 999) ? ok(page1) : ok([{ point_id: 'p2' }])
+				student_point_state: (calls) =>
+					has(calls, 'range', 0, 999)
+						? ok(page1)
+						: ok([{ point_id: 'p1', is_acquired: true, total_successes: 2, last_success_at: null }])
 			})
 		);
 		const collection = await loadMathouCollection(supabase, STUDENT, '1_SPE');
-		// p2 n'apparaît qu'en 2e page : sans pagination, il ne serait pas travaillable
-		expect(collection.races[0].mathoux[0].workablePoints).toBe(2);
-		const ranges = queries
-			.filter((q) => q.table === 'question_template_points')
-			.map((q) => q.calls.find(([m]) => m === 'range')?.slice(1));
-		expect(ranges).toEqual([
+		// p1 n'arrive qu'en 2e page ; les points hors parcours ne comptent pas
+		expect(collection.races[0].mathoux[0]).toMatchObject({ workablePoints: 2, acquiredPoints: 1 });
+		const states = queries.filter((q) => q.table === 'student_point_state');
+		expect(states.map((q) => q.calls.find(([m]) => m === 'range')?.slice(1))).toEqual([
 			[0, 999],
 			[1000, 1999]
 		]);
+		for (const q of states) {
+			expect(has(q.calls, 'eq', 'student_id', STUDENT)).toBe(true);
+			expect(has(q.calls, 'order', 'point_id')).toBe(true);
+			expect(q.calls.some(([m]) => m === 'in')).toBe(false);
+		}
 	});
 
 	it('une lecture des points en échec lève', async () => {
@@ -633,7 +629,7 @@ describe('loadMathouCollection', () => {
 	it('mémoire : un Mathou mémorisé sans point travaillable reste affiché, sans lire d’états', async () => {
 		const { supabase, queries } = buildMock(
 			nominalHandlers({
-				question_template_points: () => ok([]),
+				published_point_templates: () => ok({}),
 				student_mathoux: () =>
 					ok([
 						{
@@ -698,7 +694,7 @@ describe('loadMathouCollection', () => {
 					has(calls, 'eq', 'grade', '1_SPE')
 						? ok([{ id: 'p1', node_id: 'n1', grade: '1_SPE', regime_acquisition: regime }])
 						: ok([]),
-				question_template_points: () => ok([{ point_id: 'p1' }]),
+				published_point_templates: () => ok({ p1: [] }),
 				student_point_state: () =>
 					ok([
 						{

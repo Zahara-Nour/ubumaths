@@ -8,15 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; 25 modèles neufs en prod, **en brouillon**, rangés et tagués (#4835, migration `20261229154520`
-  appliquée le 2026-12-29). Fichiers : `scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`.
-- **Prochaine action** : relecture validée par David le 2026-12-29, simulation de publication verte (25/25) ; après la
-  publication, étape 4 (`scripts/objectifs/chapitres/1_GEN-variation-lineaire.json`).
-- **En attente de David** : lancer `publier-lot.ts --publier` sur les trois dossiers.
+- **État** : étape 5 ; les 21 objectifs sont **en base** (2026-12-29), vérifiés : 3 groupes de 7, une section, aucun
+  modèle non publié, « conformes au fichier » (#4841).
+- **Prochaine action** : avec l'accord de David, retrait des 8 séries (simulation verte), puis étape 6 (lots, archive).
+- **En attente de David** : accord sur le retrait des 6 séries Applications et des 2 séries Problèmes, puis
+  `retirer-series-remplacees.ts --publier`. Seul modèle qui sort du chapitre : `89594aa7` (motif en triangle ou en carré).
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
-- **Worktree** : aucun (retiré après #4835).
+- **Worktree** : aucun (retiré après #4841).
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [suites (1re spé)](../archive/wip/objectifs-1spe-suites-progress.md), dont les modèles « Suites arithmétiques » existent déjà.
