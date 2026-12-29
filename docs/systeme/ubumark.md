@@ -278,8 +278,8 @@ _Vérifié le 2026-12-08._
   `patches/mathlive-0.111.4.patch`, avec la formule d'arnog/mathlive#3184 ; garde :
   `src/lib/utils/__tests__/mathlive-chapeau.test.ts`. Monter ou retirer le patch :
   [environnement-de-dev](../pratiques/environnement-de-dev.md).
-- **Formules mal écrites** : le même patch reprend de MathLive 0.112.0 et 0.112.1 les corrections de
-  lecture (options de `\bbox`, nombre en fin de formule, option entre crochets) sans lesquelles le
+- **Formules mal écrites** : le même patch reprend de MathLive 0.112.0 et 0.112.1 les corrections
+  de blocages de lecture (options de `\bbox`, nombre en fin de formule, option entre crochets) sans lesquelles le
   rendu pouvait ne pas se terminer ; garde : `src/lib/utils/__tests__/mathlive-blocages.test.ts`.
 - **Instanciation** des modèles : `src/lib/questions/generator/instance-generator.ts`
   (`generateInstance`) et `src/lib/questions/generator/content-resolver.ts` appellent le paramétrage.

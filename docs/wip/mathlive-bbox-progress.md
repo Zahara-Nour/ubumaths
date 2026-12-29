@@ -6,10 +6,10 @@ title: MathLive, corrections de lecture reprises de la 0.112 — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-29, à l’ouverture de la PR._
 
-- **État** : patch de `mathlive` 0.111.4 complété et commité, tests verts ; revue `code-reviewer` demandée.
-- **Prochaine action** : traiter la revue, ouvrir la PR, merger la CI verte.
+- **État** : patch de `mathlive` 0.111.4 complété, tests verts, revue faite sans bloquant, PR ouverte.
+- **Prochaine action** : merger dès la CI verte (`pnpm pr:merger`).
 - **En attente de David** : la mise en prod (`pnpm deploy:prod`), à faire sans tarder après le merge ; la publication de l'issue qui demande à MathLive de réexporter `convertLatexToMarkup` (texte donné dans la conversation).
 - **Pièges en cours** : ne pas monter en MathLive 0.112 par un simple changement de version (exports retirés, voir `docs/pratiques/environnement-de-dev.md`).
 - **Worktree / branche** : `../ubumaths-wt-mathlive-bbox`, `fix/mathlive-bbox`.
