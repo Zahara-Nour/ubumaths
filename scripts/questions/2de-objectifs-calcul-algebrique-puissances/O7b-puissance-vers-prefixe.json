@@ -1,0 +1,739 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Traduire un préfixe par une puissance de 10 : cas 2",
+	"description": "De la puissance de 10 au préfixe.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quel préfixe complète l'égalité ?\n\n$${{c}}\\times10^{ 3 }~\\unit{W}={{c}}~\\ldots\\text{watts}$$\n\n```choix\nmelanger: non\n- kilo (k)\n- méga (M)\n- giga (G)\n- milli (m)\n- micro (μ)\n- nano (n)\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Méga",
+							"message": "Le préfixe méga correspond à $10^6$."
+						},
+						{
+							"answer": "2",
+							"label": "Giga",
+							"message": "Le préfixe giga correspond à $10^9$."
+						},
+						{
+							"answer": "3",
+							"label": "Milli",
+							"message": "Le préfixe milli correspond à $10^{-3}$."
+						},
+						{
+							"answer": "4",
+							"label": "Micro",
+							"message": "Le préfixe micro correspond à $10^{-6}$."
+						},
+						{
+							"answer": "5",
+							"label": "Nano",
+							"message": "Le préfixe nano correspond à $10^{-9}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ 3 }$ correspond au préfixe kilo.",
+					"${{c}}\\times10^{ 3 }~\\unit{W}={{c}}~\\unit{kW}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Quel préfixe complète l'égalité ?\n\n$${{c}}\\times10^{ 6 }~\\unit{W}={{c}}~\\ldots\\text{watts}$$\n\n```choix\nmelanger: non\n- kilo (k)\n- méga (M)\n- giga (G)\n- milli (m)\n- micro (μ)\n- nano (n)\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Kilo",
+							"message": "Le préfixe kilo correspond à $10^3$."
+						},
+						{
+							"answer": "2",
+							"label": "Giga",
+							"message": "Le préfixe giga correspond à $10^9$."
+						},
+						{
+							"answer": "3",
+							"label": "Milli",
+							"message": "Le préfixe milli correspond à $10^{-3}$."
+						},
+						{
+							"answer": "4",
+							"label": "Micro",
+							"message": "Le préfixe micro correspond à $10^{-6}$."
+						},
+						{
+							"answer": "5",
+							"label": "Nano",
+							"message": "Le préfixe nano correspond à $10^{-9}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ 6 }$ correspond au préfixe méga.",
+					"${{c}}\\times10^{ 6 }~\\unit{W}={{c}}~\\unit{MW}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Quel préfixe complète l'égalité ?\n\n$${{c}}\\times10^{ 9 }~\\unit{W}={{c}}~\\ldots\\text{watts}$$\n\n```choix\nmelanger: non\n- kilo (k)\n- méga (M)\n- giga (G)\n- milli (m)\n- micro (μ)\n- nano (n)\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Kilo",
+							"message": "Le préfixe kilo correspond à $10^3$."
+						},
+						{
+							"answer": "1",
+							"label": "Méga",
+							"message": "Le préfixe méga correspond à $10^6$."
+						},
+						{
+							"answer": "3",
+							"label": "Milli",
+							"message": "Le préfixe milli correspond à $10^{-3}$."
+						},
+						{
+							"answer": "4",
+							"label": "Micro",
+							"message": "Le préfixe micro correspond à $10^{-6}$."
+						},
+						{
+							"answer": "5",
+							"label": "Nano",
+							"message": "Le préfixe nano correspond à $10^{-9}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ 9 }$ correspond au préfixe giga.",
+					"${{c}}\\times10^{ 9 }~\\unit{W}={{c}}~\\unit{GW}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Quel préfixe complète l'égalité ?\n\n$${{c}}\\times10^{ -3 }~\\unit{m}={{c}}~\\ldots\\text{mètres}$$\n\n```choix\nmelanger: non\n- kilo (k)\n- méga (M)\n- giga (G)\n- milli (m)\n- micro (μ)\n- nano (n)\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Kilo",
+							"message": "Le préfixe kilo correspond à $10^3$."
+						},
+						{
+							"answer": "1",
+							"label": "Méga",
+							"message": "Le préfixe méga correspond à $10^6$."
+						},
+						{
+							"answer": "2",
+							"label": "Giga",
+							"message": "Le préfixe giga correspond à $10^9$."
+						},
+						{
+							"answer": "4",
+							"label": "Micro",
+							"message": "Le préfixe micro correspond à $10^{-6}$."
+						},
+						{
+							"answer": "5",
+							"label": "Nano",
+							"message": "Le préfixe nano correspond à $10^{-9}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ -3 }$ correspond au préfixe milli.",
+					"${{c}}\\times10^{ -3 }~\\unit{m}={{c}}~\\unit{mm}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Quel préfixe complète l'égalité ?\n\n$${{c}}\\times10^{ -6 }~\\unit{m}={{c}}~\\ldots\\text{mètres}$$\n\n```choix\nmelanger: non\n- kilo (k)\n- méga (M)\n- giga (G)\n- milli (m)\n- micro (μ)\n- nano (n)\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Kilo",
+							"message": "Le préfixe kilo correspond à $10^3$."
+						},
+						{
+							"answer": "1",
+							"label": "Méga",
+							"message": "Le préfixe méga correspond à $10^6$."
+						},
+						{
+							"answer": "2",
+							"label": "Giga",
+							"message": "Le préfixe giga correspond à $10^9$."
+						},
+						{
+							"answer": "3",
+							"label": "Milli",
+							"message": "Le préfixe milli correspond à $10^{-3}$."
+						},
+						{
+							"answer": "5",
+							"label": "Nano",
+							"message": "Le préfixe nano correspond à $10^{-9}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ -6 }$ correspond au préfixe micro.",
+					"${{c}}\\times10^{ -6 }~\\unit{m}={{c}}~\\unit{μm}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Quel préfixe complète l'égalité ?\n\n$${{c}}\\times10^{ -9 }~\\unit{m}={{c}}~\\ldots\\text{mètres}$$\n\n```choix\nmelanger: non\n- kilo (k)\n- méga (M)\n- giga (G)\n- milli (m)\n- micro (μ)\n- nano (n)\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Kilo",
+							"message": "Le préfixe kilo correspond à $10^3$."
+						},
+						{
+							"answer": "1",
+							"label": "Méga",
+							"message": "Le préfixe méga correspond à $10^6$."
+						},
+						{
+							"answer": "2",
+							"label": "Giga",
+							"message": "Le préfixe giga correspond à $10^9$."
+						},
+						{
+							"answer": "3",
+							"label": "Milli",
+							"message": "Le préfixe milli correspond à $10^{-3}$."
+						},
+						{
+							"answer": "4",
+							"label": "Micro",
+							"message": "Le préfixe micro correspond à $10^{-6}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ -9 }$ correspond au préfixe nano.",
+					"${{c}}\\times10^{ -9 }~\\unit{m}={{c}}~\\unit{nm}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Méga",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe méga correspond à $10^6$."
+			}
+		},
+		{
+			"description": "Giga",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe giga correspond à $10^9$."
+			}
+		},
+		{
+			"description": "Milli",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe milli correspond à $10^{-3}$."
+			}
+		},
+		{
+			"description": "Micro",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe micro correspond à $10^{-6}$."
+			}
+		},
+		{
+			"description": "Nano",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe nano correspond à $10^{-9}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Kilo",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe kilo correspond à $10^3$."
+			}
+		},
+		{
+			"description": "Giga",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe giga correspond à $10^9$."
+			}
+		},
+		{
+			"description": "Milli",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe milli correspond à $10^{-3}$."
+			}
+		},
+		{
+			"description": "Micro",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe micro correspond à $10^{-6}$."
+			}
+		},
+		{
+			"description": "Nano",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe nano correspond à $10^{-9}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Kilo",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe kilo correspond à $10^3$."
+			}
+		},
+		{
+			"description": "Méga",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe méga correspond à $10^6$."
+			}
+		},
+		{
+			"description": "Milli",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe milli correspond à $10^{-3}$."
+			}
+		},
+		{
+			"description": "Micro",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe micro correspond à $10^{-6}$."
+			}
+		},
+		{
+			"description": "Nano",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe nano correspond à $10^{-9}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Kilo",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe kilo correspond à $10^3$."
+			}
+		},
+		{
+			"description": "Méga",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe méga correspond à $10^6$."
+			}
+		},
+		{
+			"description": "Giga",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe giga correspond à $10^9$."
+			}
+		},
+		{
+			"description": "Micro",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe micro correspond à $10^{-6}$."
+			}
+		},
+		{
+			"description": "Nano",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe nano correspond à $10^{-9}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Kilo",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe kilo correspond à $10^3$."
+			}
+		},
+		{
+			"description": "Méga",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe méga correspond à $10^6$."
+			}
+		},
+		{
+			"description": "Giga",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe giga correspond à $10^9$."
+			}
+		},
+		{
+			"description": "Milli",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe milli correspond à $10^{-3}$."
+			}
+		},
+		{
+			"description": "Nano",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe nano correspond à $10^{-9}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Kilo",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe kilo correspond à $10^3$."
+			}
+		},
+		{
+			"description": "Méga",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe méga correspond à $10^6$."
+			}
+		},
+		{
+			"description": "Giga",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe giga correspond à $10^9$."
+			}
+		},
+		{
+			"description": "Milli",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe milli correspond à $10^{-3}$."
+			}
+		},
+		{
+			"description": "Micro",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe micro correspond à $10^{-6}$."
+			}
+		}
+	]
+}

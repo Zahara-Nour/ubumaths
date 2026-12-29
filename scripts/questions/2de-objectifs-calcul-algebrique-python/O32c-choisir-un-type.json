@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > types",
+		"point": "2-218"
+	},
+	"title": "Donner le type d'une variable : cas 3",
+	"description": "Choisir le type pour une situation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Un programme Python garde en mémoire le nombre de pages d'un livre. Quel type convient le mieux ?\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Flottant",
+							"message": "Cette valeur est toujours un nombre entier."
+						},
+						{
+							"answer": "2",
+							"label": "Chaîne",
+							"message": "On veut pouvoir calculer avec cette valeur : ce n'est pas un texte."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Cette valeur peut prendre plus de deux états : un booléen ne suffit pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Un nombre de pages est un entier."]
+			},
+			"hint": "Donne un exemple de valeur : est-ce un nombre entier, un nombre à virgule, un texte, un vrai ou faux ?"
+		},
+		{
+			"statement": "Un programme Python garde en mémoire la température d'une pièce, au dixième de degré. Quel type convient le mieux ?\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "Cette valeur n'est pas toujours un nombre entier."
+						},
+						{
+							"answer": "2",
+							"label": "Chaîne",
+							"message": "On veut pouvoir calculer avec cette valeur : ce n'est pas un texte."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Cette valeur peut prendre plus de deux états : un booléen ne suffit pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Une température au dixième de degré est un nombre à virgule : un flottant."]
+			},
+			"hint": "Donne un exemple de valeur : est-ce un nombre entier, un nombre à virgule, un texte, un vrai ou faux ?"
+		},
+		{
+			"statement": "Un programme Python garde en mémoire le code postal d'une ville, par exemple celui de Bourg-en-Bresse, 01000. Quel type convient le mieux ?\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "Un code postal peut commencer par un zéro, qu'un nombre perdrait."
+						},
+						{
+							"answer": "1",
+							"label": "Flottant",
+							"message": "Un code postal peut commencer par un zéro, qu'un nombre perdrait."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Cette valeur peut prendre plus de deux états : un booléen ne suffit pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le zéro du début compte et on ne calcule pas avec un code postal : c'est une chaîne de caractères."
+				]
+			},
+			"hint": "Donne un exemple de valeur : est-ce un nombre entier, un nombre à virgule, un texte, un vrai ou faux ?"
+		},
+		{
+			"statement": "Un programme Python garde en mémoire le fait qu'une lampe soit allumée ou non. Quel type convient le mieux ?\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "Il n'y a que deux réponses possibles, oui ou non : un type est fait pour cela."
+						},
+						{
+							"answer": "1",
+							"label": "Flottant",
+							"message": "Il n'y a que deux réponses possibles, oui ou non : un type est fait pour cela."
+						},
+						{
+							"answer": "2",
+							"label": "Chaîne",
+							"message": "Il n'y a que deux réponses possibles, oui ou non : un type est fait pour cela."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Il n'y a que deux états, vrai ou faux : c'est un booléen."]
+			},
+			"hint": "Donne un exemple de valeur : est-ce un nombre entier, un nombre à virgule, un texte, un vrai ou faux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Flottant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est toujours un nombre entier."
+			}
+		},
+		{
+			"description": "Chaîne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On veut pouvoir calculer avec cette valeur : ce n'est pas un texte."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur peut prendre plus de deux états : un booléen ne suffit pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas toujours un nombre entier."
+			}
+		},
+		{
+			"description": "Chaîne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On veut pouvoir calculer avec cette valeur : ce n'est pas un texte."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur peut prendre plus de deux états : un booléen ne suffit pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un code postal peut commencer par un zéro, qu'un nombre perdrait."
+			}
+		},
+		{
+			"description": "Flottant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un code postal peut commencer par un zéro, qu'un nombre perdrait."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur peut prendre plus de deux états : un booléen ne suffit pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a que deux réponses possibles, oui ou non : un type est fait pour cela."
+			}
+		},
+		{
+			"description": "Flottant",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a que deux réponses possibles, oui ou non : un type est fait pour cela."
+			}
+		},
+		{
+			"description": "Chaîne",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a que deux réponses possibles, oui ou non : un type est fait pour cela."
+			}
+		}
+	]
+}

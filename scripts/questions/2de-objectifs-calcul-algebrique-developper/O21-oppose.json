@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > opposé d'une expression",
+		"point": "2-262"
+	},
+	"title": "Écrire l'opposé d'une expression sans parenthèses",
+	"description": "Deux ou trois termes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sans parenthèses.\n\n$$-({{b}}-{{a}}x)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x-{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{b}}-{{a}}x",
+							"label": "Un seul signe changé",
+							"message": "Seul le premier terme a changé de signe : tous doivent changer."
+						},
+						{
+							"answer": "{{b}}-{{a}}x",
+							"label": "Aucun signe changé",
+							"message": "Le signe moins devant la parenthèse change le signe de chaque terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque terme change de signe : ${{b}}$ devient $-{{b}}$ et $-{{a}}x$ devient $+{{a}}x$.",
+					"$-({{b}}-{{a}}x)=-{{b}}+{{a}}x$."
+				]
+			},
+			"hint": "Le signe moins devant la parenthèse change le signe de chaque terme."
+		},
+		{
+			"statement": "Écris sans parenthèses.\n\n$$-({{a}}x^2-{{b}}x+{{c}})=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}x^2+{{b}}x-{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}x^2-{{b}}x+{{c}}",
+							"label": "Un seul signe changé",
+							"message": "Seul le premier terme a changé de signe : tous doivent changer."
+						},
+						{
+							"answer": "-{{a}}x^2+{{b}}x+{{c}}",
+							"label": "Dernier signe oublié",
+							"message": "Le dernier terme doit changer de signe lui aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque terme change de signe.",
+					"$-({{a}}x^2-{{b}}x+{{c}})=-{{a}}x^2+{{b}}x-{{c}}$."
+				]
+			},
+			"hint": "Le signe moins devant la parenthèse change le signe de chaque terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3x-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-5-3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le premier terme a changé de signe : tous doivent changer."
+			}
+		},
+		{
+			"description": "Aucun signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["5-3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins devant la parenthèse change le signe de chaque terme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["-2x^2+3x-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["-2x^2-3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le premier terme a changé de signe : tous doivent changer."
+			}
+		},
+		{
+			"description": "Dernier signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["-2x^2+3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme doit changer de signe lui aussi."
+			}
+		}
+	]
+}

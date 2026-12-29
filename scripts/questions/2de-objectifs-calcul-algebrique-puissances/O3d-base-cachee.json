@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Écrire un calcul sous la forme d'une seule puissance : cas 4",
+	"description": "Nombres à écrire comme des puissances d'un même nombre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sous la forme d'une puissance de ${{b}}$.\n\n$${{eval:b^3}}^{ {{m}} }\\times{{eval:b^2}}^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(3*m+2*n) != 0",
+				"(3*m+2*n) != 1",
+				"(3*m+2*n) - (m+n) != 0",
+				"(3*m+2*n) - (3*m-2*n) != 0",
+				"(m+n) - (3*m-2*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}^{ {{eval:3*m+2*n}} }",
+					"requiredForm": {
+						"pattern": "{{b}}^n:integer",
+						"message": "C'est égal, mais on demande une puissance de ${{b}}$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{b}}^{ {{eval:m+n}} }",
+							"label": "Exposants calculés trop tôt",
+							"message": "Les nombres élevés à une puissance sont différents : écris-les d'abord comme des puissances du même nombre."
+						},
+						{
+							"answer": "{{b}}^{ {{eval:3*m-2*n}} }",
+							"label": "Mauvaise opération",
+							"message": "Produit : on ajoute les exposants. Quotient : on les soustrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:b^3}}={{b}}^3$, donc ${{eval:b^3}}^{ {{m}} }={{b}}^{ {{eval:3*m}} }$.",
+					"${{eval:b^2}}={{b}}^2$, donc ${{eval:b^2}}^{ {{n}} }={{b}}^{ {{eval:2*n}} }$.",
+					"${{eval:b^3}}^{ {{m}} }\\times{{eval:b^2}}^{ {{n}} }={{b}}^{ {{eval:3*m+2*n}} }$."
+				]
+			},
+			"hint": "Écris d'abord chaque nombre comme une puissance de ${{b}}$."
+		},
+		{
+			"statement": "Écris sous la forme d'une puissance de ${{b}}$.\n\n$$\\dfrac{ {{eval:b^2}}^{ {{m}} } }{ {{b}}^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(2*m-n) != 0",
+				"(2*m-n) != 1",
+				"(2*m-n) - (m-n) != 0",
+				"(2*m-n) - (2*m+n) != 0",
+				"(m-n) - (2*m+n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}^{ {{eval:2*m-n}} }",
+					"requiredForm": {
+						"pattern": "{{b}}^n:integer",
+						"message": "C'est égal, mais on demande une puissance de ${{b}}$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{b}}^{ {{eval:m-n}} }",
+							"label": "Exposants calculés trop tôt",
+							"message": "Les nombres élevés à une puissance sont différents : écris-les d'abord comme des puissances du même nombre."
+						},
+						{
+							"answer": "{{b}}^{ {{eval:2*m+n}} }",
+							"label": "Mauvaise opération",
+							"message": "Produit : on ajoute les exposants. Quotient : on les soustrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:b^2}}={{b}}^2$, donc ${{eval:b^2}}^{ {{m}} }={{b}}^{ {{eval:2*m}} }$.",
+					"On soustrait les exposants : ${{eval:2*m}}-{{n}}={{eval:2*m-n}}$.",
+					"$\\dfrac{ {{eval:b^2}}^{ {{m}} } }{ {{b}}^{ {{n}} } }={{b}}^{ {{eval:2*m-n}} }$."
+				]
+			},
+			"hint": "Écris d'abord chaque nombre comme une puissance de ${{b}}$."
+		},
+		{
+			"statement": "Écris sous la forme d'une puissance de ${{b}}$.\n\n$$\\dfrac{ {{eval:b^3}}^{ {{m}} } }{ {{eval:b^2}}^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(3*m-2*n) != 0",
+				"(3*m-2*n) != 1",
+				"(3*m-2*n) - (m-n) != 0",
+				"(3*m-2*n) - (3*m+2*n) != 0",
+				"(m-n) - (3*m+2*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}^{ {{eval:3*m-2*n}} }",
+					"requiredForm": {
+						"pattern": "{{b}}^n:integer",
+						"message": "C'est égal, mais on demande une puissance de ${{b}}$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{b}}^{ {{eval:m-n}} }",
+							"label": "Exposants calculés trop tôt",
+							"message": "Les nombres élevés à une puissance sont différents : écris-les d'abord comme des puissances du même nombre."
+						},
+						{
+							"answer": "{{b}}^{ {{eval:3*m+2*n}} }",
+							"label": "Mauvaise opération",
+							"message": "Produit : on ajoute les exposants. Quotient : on les soustrait."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:b^3}}={{b}}^3$, donc ${{eval:b^3}}^{ {{m}} }={{b}}^{ {{eval:3*m}} }$.",
+					"${{eval:b^2}}={{b}}^2$, donc ${{eval:b^2}}^{ {{n}} }={{b}}^{ {{eval:2*n}} }$.",
+					"$\\dfrac{ {{eval:b^3}}^{ {{m}} } }{ {{eval:b^2}}^{ {{n}} } }={{b}}^{ {{eval:3*m-2*n}} }$."
+				]
+			},
+			"hint": "Écris d'abord chaque nombre comme une puissance de ${{b}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "2",
+				"n": "3"
+			},
+			"answers": ["2^{ 12 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants calculés trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "2",
+				"n": "3"
+			},
+			"answers": ["2^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres élevés à une puissance sont différents : écris-les d'abord comme des puissances du même nombre."
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "2",
+				"n": "3"
+			},
+			"answers": ["2^{ 0 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Produit : on ajoute les exposants. Quotient : on les soustrait."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["5^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants calculés trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["5^{ 1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres élevés à une puissance sont différents : écris-les d'abord comme des puissances du même nombre."
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["5^{ 11 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Produit : on ajoute les exposants. Quotient : on les soustrait."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["3^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants calculés trop tôt",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["3^{ 1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres élevés à une puissance sont différents : écris-les d'abord comme des puissances du même nombre."
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["3^{ 18 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Produit : on ajoute les exposants. Quotient : on les soustrait."
+			}
+		}
+	]
+}

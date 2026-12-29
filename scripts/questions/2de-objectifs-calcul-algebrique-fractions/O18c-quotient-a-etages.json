@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "2-489"
+	},
+	"title": "Reconnaître deux écritures d'un même quotient : cas 3",
+	"description": "Quotient à étages.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les écritures égales à $\\dfrac{\\,\\dfrac{x}{ {{a}} }\\,}{ {{b}} }$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{x}{ {{eval:a*b}} }$\n- $\\dfrac{x}{ {{a}} }\\times\\dfrac{1}{ {{b}} }$\n- $\\dfrac{x}{ {{eval:a+b}} }$\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n- $\\dfrac{ {{a}}x }{ {{b}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombres ajoutés",
+							"message": "Diviser par un nombre, puis par un autre, c'est diviser par leur produit."
+						},
+						{
+							"answer": "3",
+							"label": "Produit au lieu du quotient",
+							"message": "On divise par le second nombre, on ne multiplie pas."
+						},
+						{
+							"answer": "4",
+							"label": "Mauvaise barre",
+							"message": "Regarde la barre la plus longue : elle dit quelle division se fait en dernier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{a}}$, puis par ${{b}}$ : $\\dfrac{x}{ {{a}} }\\times\\dfrac{1}{ {{b}} }=\\dfrac{x}{ {{eval:a*b}} }$."
+				]
+			},
+			"hint": "Diviser par un nombre, c'est multiplier par son inverse. Regarde bien quelle barre de fraction est la plus longue."
+		},
+		{
+			"statement": "Coche les écritures égales à $\\dfrac{x}{\\,\\dfrac{ {{a}} }{ {{b}} }\\,}$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n- $x\\times\\dfrac{ {{b}} }{ {{a}} }$\n- $\\dfrac{ {{a}}x }{ {{b}} }$\n- $\\dfrac{x}{ {{eval:a*b}} }$\n- $\\dfrac{ {{b}} }{ {{a}}x }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Produit au lieu du quotient",
+							"message": "On divise par la fraction : il faut multiplier par son inverse."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise barre",
+							"message": "Regarde la barre la plus longue : elle dit quelle division se fait en dernier."
+						},
+						{
+							"answer": "4",
+							"label": "Lettre au dénominateur",
+							"message": "La lettre est au numérateur de l'expression : elle y reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de $\\dfrac{ {{a}} }{ {{b}} }$ est $\\dfrac{ {{b}} }{ {{a}} }$ : $x\\times\\dfrac{ {{b}} }{ {{a}} }=\\dfrac{ {{b}}x }{ {{a}} }$."
+				]
+			},
+			"hint": "Diviser par un nombre, c'est multiplier par son inverse. Regarde bien quelle barre de fraction est la plus longue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre, puis par un autre, c'est diviser par leur produit."
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le second nombre, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Mauvaise barre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la barre la plus longue : elle dit quelle division se fait en dernier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par la fraction : il faut multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Mauvaise barre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la barre la plus longue : elle dit quelle division se fait en dernier."
+			}
+		},
+		{
+			"description": "Lettre au dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est au numérateur de l'expression : elle y reste."
+			}
+		}
+	]
+}

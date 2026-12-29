@@ -1,0 +1,279 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Réduire une expression littérale avec des puissances : cas 3",
+	"description": "Exposants qui contiennent n.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n$ :\n\n$$\\dfrac{ {{a}}^{ n+{{p}} } }{ {{a}}^{ n-{{q}} } }={{a}}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p-q}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout l'exposant du dénominateur : attention au signe du second terme."
+						},
+						{
+							"answer": "2n{{eval:p-q;+}}",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : $(n+{{p}})-(n-{{q}})=n+{{p}}-n+{{q}}={{eval:p+q}}$.",
+					"Le quotient est égal à ${{a}}^{ {{eval:p+q}} }$."
+				]
+			},
+			"hint": "Les règles sont les mêmes avec des lettres dans l'exposant. Mets des parenthèses autour de l'exposant que tu soustrais."
+		},
+		{
+			"statement": "Pour tout entier $n$ :\n\n$${{a}}^{ 2n+{{p}} }\\times{{a}}^{ {{q}}-n }={{a}}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["p*q != p+q"],
+			"blanks": [
+				{
+					"expectedAnswer": "n+{{eval:p+q}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "3n+{{eval:p+q}}",
+							"label": "Signe oublié",
+							"message": "Le second exposant contient l'opposé de $n$ : attention à son signe."
+						},
+						{
+							"answer": "n+{{eval:p*q}}",
+							"label": "Nombres multipliés",
+							"message": "Pour un produit, on ajoute les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les exposants : $2n+{{p}}+{{q}}-n=n+{{eval:p+q}}$.",
+					"Le produit est égal à ${{a}}^{ n+{{eval:p+q}} }$."
+				]
+			},
+			"hint": "Les règles sont les mêmes avec des lettres dans l'exposant. Mets des parenthèses autour de l'exposant que tu soustrais."
+		},
+		{
+			"statement": "Pour tout entier $n$ :\n\n$$\\dfrac{ {{a}}^{ 3n+{{p}} } }{ {{a}}^{ n+{{q}} } }={{a}}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["p > q"],
+			"blanks": [
+				{
+					"expectedAnswer": "2n+{{eval:p-q}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2n+{{eval:p+q}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout l'exposant du dénominateur : attention au signe du second terme."
+						},
+						{
+							"answer": "4n+{{eval:p+q}}",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : $(3n+{{p}})-(n+{{q}})=3n+{{p}}-n-{{q}}=2n+{{eval:p-q}}$.",
+					"Le quotient est égal à ${{a}}^{ 2n+{{eval:p-q}} }$."
+				]
+			},
+			"hint": "Les règles sont les mêmes avec des lettres dans l'exposant. Mets des parenthèses autour de l'exposant que tu soustrais."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout l'exposant du dénominateur : attention au signe du second terme."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["2n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["n+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["3n+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second exposant contient l'opposé de $n$ : attention à son signe."
+			}
+		},
+		{
+			"description": "Nombres multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["n+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"p": "7",
+				"q": "2"
+			},
+			"answers": ["2n+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"p": "7",
+				"q": "2"
+			},
+			"answers": ["2n+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout l'exposant du dénominateur : attention au signe du second terme."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"p": "7",
+				"q": "2"
+			},
+			"answers": ["4n+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient, on soustrait les exposants."
+			}
+		}
+	]
+}

@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "2-496"
+	},
+	"title": "Calculer une grandeur avec une formule : cas 2",
+	"description": "Un quotient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un cycliste fait l'aller à la vitesse $a$ et le retour, par la même route, à la vitesse $b$. Sa vitesse moyenne sur tout le trajet est $v=\\dfrac{2ab}{a+b}$.\n\nCalcule $v$, en km/h, pour $a={{a}}$ et $b={{b}}$ (en km/h).\n\n$v=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2"
+				},
+				{
+					"name": "a",
+					"expression": "eval:k*(m+1)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:k*m*(m+1)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/2}}",
+							"label": "Moyenne des deux vitesses",
+							"message": "Utilise la formule de l'énoncé : ce n'est pas la moyenne des deux vitesses."
+						},
+						{
+							"answer": "{{eval:3*b}}",
+							"label": "Dénominateur coupé en deux",
+							"message": "La barre de fraction porte sur toute la somme : calcule d'abord le dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Numérateur : $2\\times{{a}}\\times{{b}}={{eval:2*a*b}}$ ; dénominateur : ${{a}}+{{b}}={{eval:a+b}}$.",
+					"$v=\\dfrac{ {{eval:2*a*b}} }{ {{eval:a+b}} }={{eval:2*k*m}}$."
+				]
+			},
+			"hint": "Calcule le numérateur, puis le dénominateur, chacun de son côté."
+		},
+		{
+			"statement": "Dans un concours, l'épreuve pratique compte double. Le résultat est $M=\\dfrac{E+2P}{3}$, où $E$ est la note d'écrit et $P$ la note de pratique.\n\nCalcule $M$ pour $E={{x}}$ et $P={{p}}$.\n\n$M=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "6..19"
+				},
+				{
+					"name": "p",
+					"expression": "6..19"
+				}
+			],
+			"conditions": ["mod(x+2*p,3) == 0", "x != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x+2*p)/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(3*x+2*p)/3}}",
+							"label": "Seul le second terme divisé",
+							"message": "La barre de fraction porte sur toute la somme : calcule d'abord le numérateur."
+						},
+						{
+							"answer": "{{eval:(x+p)/2}}",
+							"label": "Moyenne simple",
+							"message": "La pratique compte double : utilise la formule de l'énoncé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Numérateur : ${{x}}+2\\times{{p}}={{eval:x+2*p}}$.",
+					"$M=\\dfrac{ {{eval:x+2*p}} }{3}={{eval:(x+2*p)/3}}$."
+				]
+			},
+			"hint": "Calcule d'abord le numérateur en entier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"m": "2",
+				"a": "15",
+				"b": "30"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne des deux vitesses",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"m": "2",
+				"a": "15",
+				"b": "30"
+			},
+			"answers": ["\\frac{45}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise la formule de l'énoncé : ce n'est pas la moyenne des deux vitesses."
+			}
+		},
+		{
+			"description": "Dénominateur coupé en deux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"m": "2",
+				"a": "15",
+				"b": "30"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre de fraction porte sur toute la somme : calcule d'abord le dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "9",
+				"p": "12"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seul le second terme divisé",
+			"variationIndex": 1,
+			"variables": {
+				"x": "9",
+				"p": "12"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre de fraction porte sur toute la somme : calcule d'abord le numérateur."
+			}
+		},
+		{
+			"description": "Moyenne simple",
+			"variationIndex": 1,
+			"variables": {
+				"x": "9",
+				"p": "12"
+			},
+			"answers": ["\\frac{21}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pratique compte double : utilise la formule de l'énoncé."
+			}
+		}
+	]
+}

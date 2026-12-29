@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "2-496"
+	},
+	"title": "Calculer la valeur d'une expression : cas 3",
+	"description": "Pour une racine carrée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Calcule ${{a}}x^2-{{b}}x+{{c}}$ pour $x=\\sqrt{ {{r}} }$.\n\n$?$ (forme la plus simple)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*r+c}}-{{b}}\\sqrt{ {{r}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r^2+c}}-{{b}}\\sqrt{ {{r}} }",
+							"label": "Carré d'une racine",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre."
+						},
+						{
+							"answer": "{{eval:a^2*r+c}}-{{b}}\\sqrt{ {{r}} }",
+							"label": "Produit avant le carré",
+							"message": "Le carré porte seulement sur $x$ : calcule-le avant de multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré : $\\left(\\sqrt{ {{r}} }\\right)^2={{r}}$.",
+					"${{a}}\\times{{r}}-{{b}}\\sqrt{ {{r}} }+{{c}}={{eval:a*r+c}}-{{b}}\\sqrt{ {{r}} }$."
+				]
+			},
+			"hint": "Remplace $x$ par sa valeur, entre parenthèses. Le carré se calcule en premier."
+		},
+		{
+			"statement": "Calcule ${{a}}x^2+{{b}}x+{{c}}$ pour $x=\\sqrt{ {{r}} }$.\n\n$?$ (forme la plus simple)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*r+c}}+{{b}}\\sqrt{ {{r}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r^2+c}}+{{b}}\\sqrt{ {{r}} }",
+							"label": "Carré d'une racine",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre."
+						},
+						{
+							"answer": "{{eval:a^2*r+c}}+{{b}}\\sqrt{ {{r}} }",
+							"label": "Produit avant le carré",
+							"message": "Le carré porte seulement sur $x$ : calcule-le avant de multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré : $\\left(\\sqrt{ {{r}} }\\right)^2={{r}}$.",
+					"${{a}}\\times{{r}}+{{b}}\\sqrt{ {{r}} }+{{c}}={{eval:a*r+c}}+{{b}}\\sqrt{ {{r}} }$."
+				]
+			},
+			"hint": "Remplace $x$ par sa valeur, entre parenthèses. Le carré se calcule en premier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"r": "3"
+			},
+			"answers": ["7-3\\sqrt{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'une racine",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"r": "3"
+			},
+			"answers": ["19-3\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre."
+			}
+		},
+		{
+			"description": "Produit avant le carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"r": "3"
+			},
+			"answers": ["13-3\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte seulement sur $x$ : calcule-le avant de multiplier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"r": "3"
+			},
+			"answers": ["7+3\\sqrt{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'une racine",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"r": "3"
+			},
+			"answers": ["19+3\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre."
+			}
+		},
+		{
+			"description": "Produit avant le carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"r": "3"
+			},
+			"answers": ["13+3\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte seulement sur $x$ : calcule-le avant de multiplier."
+			}
+		}
+	]
+}

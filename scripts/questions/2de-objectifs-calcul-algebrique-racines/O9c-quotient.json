@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > propriétés",
+		"point": "2-261"
+	},
+	"title": "Calculer avec des racines carrées : cas 3",
+	"description": "Quotient de deux racines carrées.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ \\sqrt{ {{eval:b*k^2}} } }{ \\sqrt{ {{b}} } }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b*k^2 <= 250"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as divisé les nombres sous les racines : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\sqrt{ {{eval:b*k^2-b}} }",
+							"label": "Nombres soustraits",
+							"message": "Pour un quotient de racines carrées, on divise les nombres sous les racines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ \\sqrt{ {{eval:b*k^2}} } }{ \\sqrt{ {{b}} } }=\\sqrt{ {{eval:k^2}} }$, car ${{eval:b*k^2}}\\div{{b}}={{eval:k^2}}$.",
+					"$\\sqrt{ {{eval:k^2}} }={{k}}$."
+				]
+			},
+			"hint": "Le quotient de deux racines carrées est la racine carrée du quotient."
+		},
+		{
+			"statement": "$$\\dfrac{ {{eval:c*d}}\\sqrt{ {{eval:b*k^2}} } }{ {{d}}\\sqrt{ {{b}} } }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*k}}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*k^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as divisé les nombres sous les racines : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Premiers nombres oubliés",
+							"message": "Divise aussi les nombres placés devant les racines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Devant les racines : ${{eval:c*d}}\\div{{d}}={{c}}$.",
+					"$\\dfrac{ \\sqrt{ {{eval:b*k^2}} } }{ \\sqrt{ {{b}} } }=\\sqrt{ {{eval:k^2}} }={{k}}$.",
+					"${{c}}\\times{{k}}={{eval:c*k}}$."
+				]
+			},
+			"hint": "Le quotient de deux racines carrées est la racine carrée du quotient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les nombres sous les racines : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Nombres soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "5"
+			},
+			"answers": ["\\sqrt{ 48 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de racines carrées, on divise les nombres sous les racines."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"k": "5",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"k": "5",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les nombres sous les racines : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Premiers nombres oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"k": "5",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise aussi les nombres placés devant les racines."
+			}
+		}
+	]
+}

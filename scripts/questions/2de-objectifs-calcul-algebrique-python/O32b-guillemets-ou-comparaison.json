@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > types",
+		"point": "2-223"
+	},
+	"title": "Donner le type d'une variable : cas 2",
+	"description": "Après des guillemets ou une comparaison.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Après cette instruction Python, quel est le type de la variable `x` ?\n\n```python\nx = \"{{n}}\"\n```\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Flottant",
+							"message": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Un booléen vaut `True` ou `False`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."]
+			},
+			"hint": "Y a-t-il des guillemets ? Est-ce une comparaison ?"
+		},
+		{
+			"statement": "Après cette instruction Python, quel est le type de la variable `x` ?\n\n```python\nx = {{a}} < {{b}}\n```\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "C'est une comparaison : le résultat est vrai ou faux, pas un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Flottant",
+							"message": "C'est une comparaison : le résultat est vrai ou faux, pas un nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Chaîne",
+							"message": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Une comparaison donne un booléen : ici `x` vaut `{{if:a<b|True|False}}`."]
+			},
+			"hint": "Y a-t-il des guillemets ? Est-ce une comparaison ?"
+		},
+		{
+			"statement": "Après cette instruction Python, quel est le type de la variable `x` ?\n\n```python\nx = \"{{a}}\" + \"{{b}}\"\n```\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Flottant",
+							"message": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Un booléen vaut `True` ou `False`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Entre deux chaînes, `+` les met bout à bout : `x` vaut `\"{{a}}{{b}}\"`."]
+			},
+			"hint": "Y a-t-il des guillemets ? Est-ce une comparaison ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+			}
+		},
+		{
+			"description": "Flottant",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un booléen vaut `True` ou `False`."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une comparaison : le résultat est vrai ou faux, pas un nombre."
+			}
+		},
+		{
+			"description": "Flottant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une comparaison : le résultat est vrai ou faux, pas un nombre."
+			}
+		},
+		{
+			"description": "Chaîne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+			}
+		},
+		{
+			"description": "Flottant",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les guillemets indiquent une chaîne de caractères, même autour d'un nombre."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un booléen vaut `True` ou `False`."
+			}
+		}
+	]
+}

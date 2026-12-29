@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Calculer la puissance d'un produit ou d'un quotient : cas 1",
+	"description": "Produit avec un signe moins.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sans parenthèses, sous la forme la plus simple.\n\n$$\\left(-{{k}}{{L}}\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^2}}{{L}}^2",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k^2}}{{L}}^2",
+							"label": "Erreur de signe",
+							"message": "Le carré d'un nombre négatif est positif."
+						},
+						{
+							"answer": "-{{k}}{{L}}^2",
+							"label": "Nombre non élevé à la puissance",
+							"message": "L'exposant porte aussi sur le nombre. Il porte aussi sur le signe moins."
+						},
+						{
+							"answer": "{{eval:2*k}}{{L}}^2",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève chaque facteur au carré : $\\left(-{{k}}{{L}}\\right)^2=(-{{k}})^2\\times {{L}}^2$.",
+					"$\\left(-{{k}}{{L}}\\right)^2={{eval:k^2}}{{L}}^2$."
+				]
+			},
+			"hint": "L'exposant porte sur chaque facteur entre parenthèses, signe compris."
+		},
+		{
+			"statement": "Écris sans parenthèses, sous la forme la plus simple.\n\n$$\\left(-{{k}}{{L}}\\right)^3=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k^3}}{{L}}^3",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^3}}{{L}}^3",
+							"label": "Erreur de signe",
+							"message": "Le cube d'un nombre négatif est négatif."
+						},
+						{
+							"answer": "-{{k}}{{L}}^3",
+							"label": "Nombre non élevé à la puissance",
+							"message": "L'exposant porte aussi sur le nombre."
+						},
+						{
+							"answer": "{{eval:-3*k}}{{L}}^3",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève chaque facteur au cube : $\\left(-{{k}}{{L}}\\right)^3=(-{{k}})^3\\times {{L}}^3$.",
+					"$\\left(-{{k}}{{L}}\\right)^3={{eval:-k^3}}{{L}}^3$."
+				]
+			},
+			"hint": "L'exposant porte sur chaque facteur entre parenthèses, signe compris."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3"
+			},
+			"answers": ["9x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3"
+			},
+			"answers": ["-9x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "Nombre non élevé à la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3"
+			},
+			"answers": ["-3x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le nombre. Il porte aussi sur le signe moins."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3"
+			},
+			"answers": ["6x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2"
+			},
+			"answers": ["-8x^3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2"
+			},
+			"answers": ["8x^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Nombre non élevé à la puissance",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2"
+			},
+			"answers": ["-2x^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le nombre."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2"
+			},
+			"answers": ["-6x^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		}
+	]
+}

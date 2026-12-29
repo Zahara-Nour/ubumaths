@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > propriétés",
+		"point": "2-423"
+	},
+	"title": "Simplifier la racine carrée d'un carré : cas 2",
+	"description": "Carré d'une différence qui contient une racine carrée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris ce nombre le plus simplement possible.\n\n$$\\sqrt{\\left({{a}}-\\sqrt{ {{b}} }\\right)^2}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": ["b > a^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{b}} }-{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}-\\sqrt{ {{b}} }",
+							"label": "Racine négative",
+							"message": "Une racine carrée est toujours positive. Vérifie le signe de ta réponse."
+						},
+						{
+							"answer": "{{a}}+\\sqrt{ {{b}} }",
+							"label": "Signe changé",
+							"message": "Cherche le signe de la différence, puis garde-la ou prends son opposé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les carrés : ${{a}}^2={{eval:a^2}}$ et $\\left(\\sqrt{ {{b}} }\\right)^2={{b}}$, donc ${{a}}-\\sqrt{ {{b}} }$ est négatif.",
+					"Une racine carrée est positive : le résultat est $\\sqrt{ {{b}} }-{{a}}$."
+				]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		},
+		{
+			"statement": "Écris ce nombre le plus simplement possible.\n\n$$\\sqrt{\\left(\\sqrt{ {{b}} }-{{a}}\\right)^2}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": ["b < a^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}-\\sqrt{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{b}} }-{{a}}",
+							"label": "Racine négative",
+							"message": "Une racine carrée est toujours positive. Vérifie le signe de ta réponse."
+						},
+						{
+							"answer": "{{a}}+\\sqrt{ {{b}} }",
+							"label": "Signe changé",
+							"message": "Cherche le signe de la différence, puis garde-la ou prends son opposé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les carrés : ${{a}}^2={{eval:a^2}}$ et $\\left(\\sqrt{ {{b}} }\\right)^2={{b}}$, donc $\\sqrt{ {{b}} }-{{a}}$ est négatif.",
+					"Une racine carrée est positive : le résultat est ${{a}}-\\sqrt{ {{b}} }$."
+				]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		},
+		{
+			"statement": "Écris ce nombre le plus simplement possible.\n\n$$\\sqrt{\\left({{a}}-\\sqrt{ {{b}} }\\right)^2}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": ["b < a^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}-\\sqrt{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{b}} }-{{a}}",
+							"label": "Racine négative",
+							"message": "Une racine carrée est toujours positive. Vérifie le signe de ta réponse."
+						},
+						{
+							"answer": "{{a}}+\\sqrt{ {{b}} }",
+							"label": "Signe changé",
+							"message": "Cherche le signe de la différence, puis garde-la ou prends son opposé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les carrés : ${{a}}^2={{eval:a^2}}$ et $\\left(\\sqrt{ {{b}} }\\right)^2={{b}}$, donc ${{a}}-\\sqrt{ {{b}} }$ est positif.",
+					"Une racine carrée est positive : le résultat est ${{a}}-\\sqrt{ {{b}} }$."
+				]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["\\sqrt{ 2 }-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1-\\sqrt{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée est toujours positive. Vérifie le signe de ta réponse."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1+\\sqrt{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de la différence, puis garde-la ou prends son opposé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3-\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\sqrt{ 5 }-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée est toujours positive. Vérifie le signe de ta réponse."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3+\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de la différence, puis garde-la ou prends son opposé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3-\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\sqrt{ 5 }-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée est toujours positive. Vérifie le signe de ta réponse."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3+\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de la différence, puis garde-la ou prends son opposé."
+			}
+		}
+	]
+}

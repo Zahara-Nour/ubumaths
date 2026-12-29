@@ -1,0 +1,62 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "2-414"
+	},
+	"title": "Écrire une suite d'instructions en Python : cas 2",
+	"description": "Traduire une situation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Une citerne contient de l'eau. On en utilise ${{r}}\\,\\%$, puis on y ajoute ${{q}}$ litres.\n\nÉcris la fonction `reste(v)` qui renvoie le volume final, en litres, quand la citerne contient `v` litres au départ.\n\n```python-a-ecrire\nfonction: reste\ndepart: |\n  def reste(v):\n      ...\n      return ...\nsolution: |\n  def reste(v):\n      v = v - v * {{r}} / 100\n      v = v + {{q}}\n      return v\nessais: reste(1000) ; reste(500) ; reste(0)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "10|15|20|30|40"
+				},
+				{
+					"name": "q",
+					"expression": "20|50|80|120"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On enlève ${{r}}\\,\\%$ : `v = v - v * {{r}} / 100`.",
+					"On ajoute l'eau : `v = v + {{q}}`, puis `return v`."
+				]
+			},
+			"hint": "Écris une instruction pour chaque étape, dans l'ordre."
+		},
+		{
+			"statement": "Pour une course en taxi, on paie ${{p}}$ € de prise en charge et ${{k}}$ € par kilomètre. Le client ajoute à ce total un pourboire de $10\\,\\%$.\n\nÉcris la fonction `prix(d)` qui renvoie la somme payée, en euros, pour une course de `d` kilomètres.\n\n```python-a-ecrire\nfonction: prix\ndepart: |\n  def prix(d):\n      ...\n      return ...\nsolution: |\n  def prix(d):\n      p = {{p}} + {{k}} * d\n      p = p + p * 10 / 100\n      return p\nessais: prix(0) ; prix(10) ; prix(25)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4|5|6"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le prix de la course : `p = {{p}} + {{k}} * d`.",
+					"Le pourboire se calcule sur tout ce prix : `p = p + p * 10 / 100`, puis `return p`."
+				]
+			},
+			"hint": "Écris une instruction pour chaque étape, dans l'ordre."
+		}
+	]
+}

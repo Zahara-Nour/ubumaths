@@ -1,0 +1,303 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > types",
+		"point": "2-223"
+	},
+	"title": "Donner le type d'une variable : cas 1",
+	"description": "Après un calcul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Après cette instruction Python, quel est le type de la variable `x` ?\n\n```python\nx = {{c}} / {{b}}\n```\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "La division `/` donne toujours un flottant, même si le résultat tombe juste."
+						},
+						{
+							"answer": "2",
+							"label": "Chaîne",
+							"message": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Un booléen vaut `True` ou `False`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La division `/` donne toujours un flottant : `x` vaut `{{q}}.0`."]
+			},
+			"hint": "Regarde l'opération, et pas seulement la valeur du résultat."
+		},
+		{
+			"statement": "Après cette instruction Python, quel est le type de la variable `x` ?\n\n```python\nx = {{a}} * {{b}} + 1\n```\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Flottant",
+							"message": "Il n'y a que des entiers, une multiplication et une addition : le résultat reste entier."
+						},
+						{
+							"answer": "2",
+							"label": "Chaîne",
+							"message": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Un booléen vaut `True` ou `False`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Une somme et un produit d'entiers donnent un entier."]
+			},
+			"hint": "Regarde l'opération, et pas seulement la valeur du résultat."
+		},
+		{
+			"statement": "Après cette instruction Python, quel est le type de la variable `x` ?\n\n```python\nx = {{a}} * {{b}}.0\n```\n\n```choix\nmelanger: non\n- entier (`int`)\n- flottant (`float`)\n- chaîne de caractères (`str`)\n- booléen (`bool`)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Entier",
+							"message": "Un des deux nombres est un flottant : le résultat l'est aussi."
+						},
+						{
+							"answer": "2",
+							"label": "Chaîne",
+							"message": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+						},
+						{
+							"answer": "3",
+							"label": "Booléen",
+							"message": "Un booléen vaut `True` ou `False`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["`{{b}}.0` est un flottant : le produit est un flottant."]
+			},
+			"hint": "Regarde l'opération, et pas seulement la valeur du résultat."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"q": "3",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"q": "3",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La division `/` donne toujours un flottant, même si le résultat tombe juste."
+			}
+		},
+		{
+			"description": "Chaîne",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"q": "3",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"q": "3",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un booléen vaut `True` ou `False`."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Flottant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a que des entiers, une multiplication et une addition : le résultat reste entier."
+			}
+		},
+		{
+			"description": "Chaîne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un booléen vaut `True` ou `False`."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux nombres est un flottant : le résultat l'est aussi."
+			}
+		},
+		{
+			"description": "Chaîne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de guillemets : ce n'est pas une chaîne de caractères."
+			}
+		},
+		{
+			"description": "Booléen",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un booléen vaut `True` ou `False`."
+			}
+		}
+	]
+}

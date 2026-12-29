@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "2-496"
+	},
+	"title": "Calculer la valeur d'une expression : cas 1",
+	"description": "Pour un nombre négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Calcule ${{a}}x^2-{{b}}x+{{c}}$ pour $x=-{{n}}$.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(a*n^2+b*n+c) - (-a*n^2+b*n+c) != 0",
+				"(a*n^2+b*n+c) - (a*n^2-b*n+c) != 0",
+				"(-a*n^2+b*n+c) - (a*n^2-b*n+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n^2+b*n+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n^2+b*n+c}}",
+							"label": "Carré d'un nombre négatif",
+							"message": "Le carré d'un nombre négatif est positif : pense aux parenthèses."
+						},
+						{
+							"answer": "{{eval:a*n^2-b*n+c}}",
+							"label": "Signe du produit",
+							"message": "Regarde le signe du second terme : $x$ est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace : ${{a}}\\times(-{{n}})^2-{{b}}\\times(-{{n}})+{{c}}$.",
+					"${{eval:a*n^2}}+{{eval:b*n}}+{{c}}={{eval:a*n^2+b*n+c}}$."
+				]
+			},
+			"hint": "Remplace $x$ par sa valeur, entre parenthèses. Le carré se calcule en premier."
+		},
+		{
+			"statement": "Calcule ${{a}}x^2+{{b}}x+{{c}}$ pour $x=-{{n}}$.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(a*n^2-b*n+c) - (-a*n^2-b*n+c) != 0",
+				"(a*n^2-b*n+c) - (a*n^2+b*n+c) != 0",
+				"(-a*n^2-b*n+c) - (a*n^2+b*n+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n^2-b*n+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*n^2-b*n+c}}",
+							"label": "Carré d'un nombre négatif",
+							"message": "Le carré d'un nombre négatif est positif : pense aux parenthèses."
+						},
+						{
+							"answer": "{{eval:a*n^2+b*n+c}}",
+							"label": "Signe du produit",
+							"message": "Regarde le signe du second terme : $x$ est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace : ${{a}}\\times(-{{n}})^2+{{b}}\\times(-{{n}})+{{c}}$.",
+					"${{eval:a*n^2}}-{{eval:b*n}}+{{c}}={{eval:a*n^2-b*n+c}}$."
+				]
+			},
+			"hint": "Remplace $x$ par sa valeur, entre parenthèses. Le carré se calcule en premier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"n": "3"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'un nombre négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"n": "3"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : pense aux parenthèses."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"n": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du second terme : $x$ est négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"n": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'un nombre négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"n": "3"
+			},
+			"answers": ["-26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : pense aux parenthèses."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"n": "3"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du second terme : $x$ est négatif."
+			}
+		}
+	]
+}

@@ -1,0 +1,276 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Choisir la méthode pour factoriser : cas 4",
+	"description": "Aucune des trois méthodes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut factoriser $x^2+{{eval:a^2}}$. Quelle méthode convient ?\n\n```choix\nmelanger: non\n- mettre en évidence un facteur commun\n- reconnaître une différence de deux carrés\n- reconnaître le carré d'une somme ou d'une différence\n- aucune des trois : elle ne se factorise pas ainsi\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Facteur commun",
+							"message": "Les termes n'ont pas de facteur commun."
+						},
+						{
+							"answer": "1",
+							"label": "Différence de deux carrés",
+							"message": "C'est une somme, pas une différence."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une somme ou d'une différence",
+							"message": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["C'est une somme de deux carrés, sans facteur commun ni double produit."]
+			},
+			"hint": "Compte les termes. Ont-ils un facteur commun ? Y a-t-il des carrés, un double produit ?"
+		},
+		{
+			"statement": "On veut factoriser ${{eval:k^2}}x^2+{{eval:a^2}}$. Quelle méthode convient ?\n\n```choix\nmelanger: non\n- mettre en évidence un facteur commun\n- reconnaître une différence de deux carrés\n- reconnaître le carré d'une somme ou d'une différence\n- aucune des trois : elle ne se factorise pas ainsi\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(k,a) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Facteur commun",
+							"message": "Les termes n'ont pas de facteur commun."
+						},
+						{
+							"answer": "1",
+							"label": "Différence de deux carrés",
+							"message": "C'est une somme, pas une différence."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une somme ou d'une différence",
+							"message": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["C'est une somme de deux carrés, sans facteur commun ni double produit."]
+			},
+			"hint": "Compte les termes. Ont-ils un facteur commun ? Y a-t-il des carrés, un double produit ?"
+		},
+		{
+			"statement": "On veut factoriser $x^2+{{a}}x+{{eval:a^2}}$. Quelle méthode convient ?\n\n```choix\nmelanger: non\n- mettre en évidence un facteur commun\n- reconnaître une différence de deux carrés\n- reconnaître le carré d'une somme ou d'une différence\n- aucune des trois : elle ne se factorise pas ainsi\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Facteur commun",
+							"message": "Les termes n'ont pas de facteur commun."
+						},
+						{
+							"answer": "1",
+							"label": "Différence de deux carrés",
+							"message": "Il y a trois termes : ce n'est pas une différence de deux carrés."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une somme ou d'une différence",
+							"message": "Vérifie le terme du milieu : le double produit n'est pas le bon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Le double produit serait ${{eval:2*a}}x$, pas ${{a}}x$ : ce n'est pas un carré."]
+			},
+			"hint": "Compte les termes. Ont-ils un facteur commun ? Y a-t-il des carrés, un double produit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur commun",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes n'ont pas de facteur commun."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une somme, pas une différence."
+			}
+		},
+		{
+			"description": "Carré d'une somme ou d'une différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur commun",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes n'ont pas de facteur commun."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une somme, pas une différence."
+			}
+		},
+		{
+			"description": "Carré d'une somme ou d'une différence",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur commun",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes n'ont pas de facteur commun."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trois termes : ce n'est pas une différence de deux carrés."
+			}
+		},
+		{
+			"description": "Carré d'une somme ou d'une différence",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme du milieu : le double produit n'est pas le bon."
+			}
+		}
+	]
+}

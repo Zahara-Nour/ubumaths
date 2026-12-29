@@ -1,0 +1,245 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Additionner et soustraire des fractions : cas 1",
+	"description": "Dénominateurs différents, aucun multiple de l'autre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|6|8|9|10|12|15"
+				},
+				{
+					"name": "d",
+					"expression": "4|6|8|9|10|12|15"
+				},
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "c",
+					"expression": "1..11"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"b != d",
+				"gcd(b,d) > 1",
+				"mod(b,d) != 0",
+				"mod(d,b) != 0",
+				"a-c != 0",
+				"a < 2*b",
+				"c < 2*d",
+				"m <= 60",
+				"(a/b-c/d) - ((a-c)/(b-d)) != 0",
+				"(a/b-c/d) - ((a-c)/m) != 0",
+				"((a-c)/(b-d)) - ((a-c)/m) != 0",
+				"a/b-c/d != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b-c/d}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:a-c}} }{ {{eval:b-d}} }",
+							"label": "Opération sur les dénominateurs",
+							"message": "On ne peut pas soustraire les dénominateurs : écris d'abord les deux fractions avec le même dénominateur."
+						},
+						{
+							"answer": "{{eval:(a-c)/m}}",
+							"label": "Numérateurs non multipliés",
+							"message": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un dénominateur commun est ${{m}}$ : $\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:a*m/b}} }{ {{m}} }$ et $\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:c*m/d}} }{ {{m}} }$.",
+					"$\\dfrac{ {{eval:a*m/b}}-{{eval:c*m/d}} }{ {{m}} }={{eval:a/b-c/d}}$."
+				]
+			},
+			"hint": "Il faut d'abord le même dénominateur : cherche un multiple commun des deux dénominateurs."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|6|8|9|10|12|15"
+				},
+				{
+					"name": "d",
+					"expression": "4|6|8|9|10|12|15"
+				},
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "c",
+					"expression": "1..11"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"b != d",
+				"gcd(b,d) > 1",
+				"mod(b,d) != 0",
+				"mod(d,b) != 0",
+				"a+c != 0",
+				"a < 2*b",
+				"c < 2*d",
+				"m <= 60",
+				"(a/b+c/d) - ((a+c)/(b+d)) != 0",
+				"(a/b+c/d) - ((a+c)/m) != 0",
+				"((a+c)/(b+d)) - ((a+c)/m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b+c/d}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:a+c}} }{ {{eval:b+d}} }",
+							"label": "Opération sur les dénominateurs",
+							"message": "On ne peut pas ajouter les dénominateurs : écris d'abord les deux fractions avec le même dénominateur."
+						},
+						{
+							"answer": "{{eval:(a+c)/m}}",
+							"label": "Numérateurs non multipliés",
+							"message": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un dénominateur commun est ${{m}}$ : $\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:a*m/b}} }{ {{m}} }$ et $\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:c*m/d}} }{ {{m}} }$.",
+					"$\\dfrac{ {{eval:a*m/b}}+{{eval:c*m/d}} }{ {{m}} }={{eval:a/b+c/d}}$."
+				]
+			},
+			"hint": "Il faut d'abord le même dénominateur : cherche un multiple commun des deux dénominateurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "1",
+				"d": "4",
+				"m": "12"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opération sur les dénominateurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "1",
+				"d": "4",
+				"m": "12"
+			},
+			"answers": ["\\frac{ 4 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas soustraire les dénominateurs : écris d'abord les deux fractions avec le même dénominateur."
+			}
+		},
+		{
+			"description": "Numérateurs non multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "1",
+				"d": "4",
+				"m": "12"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "3",
+				"d": "4",
+				"m": "12"
+			},
+			"answers": ["\\frac{19}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opération sur les dénominateurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "3",
+				"d": "4",
+				"m": "12"
+			},
+			"answers": ["\\frac{ 8 }{ 10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas ajouter les dénominateurs : écris d'abord les deux fractions avec le même dénominateur."
+			}
+		},
+		{
+			"description": "Numérateurs non multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "3",
+				"d": "4",
+				"m": "12"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+			}
+		}
+	]
+}

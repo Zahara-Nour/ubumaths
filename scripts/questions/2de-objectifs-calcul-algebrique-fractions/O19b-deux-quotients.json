@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-262"
+	},
+	"title": "Écrire une expression littérale en un seul quotient : cas 2",
+	"description": "Somme ou différence de deux quotients.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq0$ et $x\\neq-{{c}}$.\n\n$$\\dfrac{ {{a}} }{ x }-\\dfrac{ {{b}} }{ x+{{c}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["a-b >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:a-b}}x+{{eval:a*c}} }{ x(x+{{c}}) }",
+					"requiredForm": {
+						"pattern": "u/v",
+						"acceptable": "-(u/v)",
+						"message": "C'est égal, mais on demande un seul quotient : une seule barre de fraction."
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:a-b}} }{ x(x+{{c}}) }",
+							"label": "Numérateurs non multipliés",
+							"message": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:a-b}}x+{{c}} }{ x(x+{{c}}) }",
+							"label": "Parenthèses oubliées",
+							"message": "Le premier numérateur multiplie toute la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur commun est $x(x+{{c}})$ : le numérateur est ${{a}}(x+{{c}})-{{b}}x$.",
+					"${{a}}(x+{{c}})-{{b}}x={{a}}x+{{eval:a*c}}-{{b}}x={{eval:a-b}}x+{{eval:a*c}}$.",
+					"Le résultat est $\\dfrac{ {{eval:a-b}}x+{{eval:a*c}} }{ x(x+{{c}}) }$."
+				]
+			},
+			"hint": "Un dénominateur commun est le produit des deux dénominateurs."
+		},
+		{
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq0$ et $x\\neq-{{c}}$.\n\n$$\\dfrac{ {{a}} }{ x }+\\dfrac{ {{b}} }{ x+{{c}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["a-b >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:a+b}}x+{{eval:a*c}} }{ x(x+{{c}}) }",
+					"requiredForm": {
+						"pattern": "u/v",
+						"acceptable": "-(u/v)",
+						"message": "C'est égal, mais on demande un seul quotient : une seule barre de fraction."
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:a+b}} }{ x(x+{{c}}) }",
+							"label": "Numérateurs non multipliés",
+							"message": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:a+b}}x+{{c}} }{ x(x+{{c}}) }",
+							"label": "Parenthèses oubliées",
+							"message": "Le premier numérateur multiplie toute la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur commun est $x(x+{{c}})$ : le numérateur est ${{a}}(x+{{c}})+{{b}}x$.",
+					"${{a}}(x+{{c}})+{{b}}x={{a}}x+{{eval:a*c}}+{{b}}x={{eval:a+b}}x+{{eval:a*c}}$.",
+					"Le résultat est $\\dfrac{ {{eval:a+b}}x+{{eval:a*c}} }{ x(x+{{c}}) }$."
+				]
+			},
+			"hint": "Un dénominateur commun est le produit des deux dénominateurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{ 3x+5 }{ x(x+1) }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateurs non multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{ 3 }{ x(x+1) }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{ 3x+1 }{ x(x+1) }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier numérateur multiplie toute la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{ 7x+15 }{ x(x+3) }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateurs non multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{ 7 }{ x(x+3) }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En changeant le dénominateur, il faut aussi multiplier le numérateur."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{ 7x+3 }{ x(x+3) }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier numérateur multiplie toute la parenthèse."
+			}
+		}
+	]
+}

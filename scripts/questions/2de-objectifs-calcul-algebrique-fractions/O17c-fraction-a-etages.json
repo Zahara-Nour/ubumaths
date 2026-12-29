@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Calculer une expression avec des fractions en respectant les priorités : cas 3",
+	"description": "Fraction à étages.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{\\,{{n}}+\\dfrac{ {{a}} }{ {{b}} }\\,}{\\,\\dfrac{ {{c}} }{ {{d}} }\\,}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"c >= 2",
+				"mod((n*b+a)*d,b*c) != 0",
+				"((n+a/b)*d/c) - ((n+a/b)*c/d) != 0",
+				"((n+a/b)*d/c) - (n+a*d/(b*c)) != 0",
+				"((n+a/b)*c/d) - (n+a*d/(b*c)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+a/b)*d/c}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+a/b)*c/d}}",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						},
+						{
+							"answer": "{{eval:n+a*d/(b*c)}}",
+							"label": "Seul le second terme divisé",
+							"message": "La grande barre de fraction porte sur toute la somme du numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur : ${{n}}+\\dfrac{ {{a}} }{ {{b}} }={{eval:n+a/b}}$.",
+					"${{eval:n+a/b}}\\times\\dfrac{ {{d}} }{ {{c}} }={{eval:(n+a/b)*d/c}}$."
+				]
+			},
+			"hint": "Calcule d'abord le numérateur et le dénominateur, chacun de son côté."
+		},
+		{
+			"statement": "$$\\dfrac{\\,\\dfrac{ {{a}} }{ {{b}} }\\,}{\\,{{n}}-\\dfrac{ {{c}} }{ {{d}} }\\,}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"n-c/d > 0",
+				"n*d-c >= 2",
+				"mod(a*d,b*(n*d-c)) != 0",
+				"(a/(b*(n-c/d))) - (a/b*(n-c/d)) != 0",
+				"(a/(b*(n-c/d))) - (a/(b*n)-c/d) != 0",
+				"(a/b*(n-c/d)) - (a/(b*n)-c/d) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(b*(n-c/d))}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b*(n-c/d)}}",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						},
+						{
+							"answer": "{{eval:a/(b*n)-c/d}}",
+							"label": "Dénominateur coupé en deux",
+							"message": "Tout le dénominateur se calcule d'abord : on ne divise pas par un seul de ses termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur : ${{n}}-\\dfrac{ {{c}} }{ {{d}} }={{eval:n-c/d}}$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }\\times{{eval:1/(n-c/d)}}={{eval:a/(b*(n-c/d))}}$."
+				]
+			},
+			"hint": "Calcule d'abord le numérateur et le dénominateur, chacun de son côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "1",
+				"b": "3",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["\\frac{28}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "1",
+				"b": "3",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["\\frac{35}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "Seul le second terme divisé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "1",
+				"b": "3",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["\\frac{34}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grande barre de fraction porte sur toute la somme du numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{4}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "Dénominateur coupé en deux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["-\\frac{7}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tout le dénominateur se calcule d'abord : on ne divise pas par un seul de ses termes."
+			}
+		}
+	]
+}

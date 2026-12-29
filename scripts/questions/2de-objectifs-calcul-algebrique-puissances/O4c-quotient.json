@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Calculer la puissance d'un produit ou d'un quotient : cas 3",
+	"description": "Quotient d'une lettre et d'un nombre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sans parenthèses, sous la forme la plus simple.\n\n$$\\left(\\dfrac{ {{L}} }{ {{k}} }\\right)^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["k^n <= 125"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{L}}^{ {{n}} } }{ {{eval:k^n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{L}}^{ {{n}} } }{ {{k}} }",
+							"label": "Dénominateur oublié",
+							"message": "L'exposant porte aussi sur le dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{L}}^{ {{n}} } }{ {{eval:k*n}} }",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						},
+						{
+							"answer": "\\frac{ {{L}} }{ {{eval:k^n}} }",
+							"label": "Numérateur oublié",
+							"message": "L'exposant porte aussi sur le numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève le numérateur et le dénominateur à la puissance ${{n}}$ : ${{k}}^{ {{n}} }={{eval:k^n}}$.",
+					"Le résultat est $\\dfrac{ {{L}}^{ {{n}} } }{ {{eval:k^n}} }$."
+				]
+			},
+			"hint": "L'exposant porte sur le numérateur et sur le dénominateur."
+		},
+		{
+			"statement": "Écris sans parenthèses, sous la forme la plus simple.\n\n$$\\left(\\dfrac{ {{p}}{{L}} }{ {{q}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "p",
+					"expression": "3..7"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:p^2}}{{L}}^2 }{ {{eval:q^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{p}}{{L}}^2 }{ {{eval:q^2}} }",
+							"label": "Nombre du numérateur oublié",
+							"message": "L'exposant porte sur chaque facteur du numérateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:p^2}}{{L}}^2 }{ {{q}} }",
+							"label": "Dénominateur oublié",
+							"message": "L'exposant porte aussi sur le dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{eval:2*p}}{{L}}^2 }{ {{eval:2*q}} }",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève le numérateur et le dénominateur au carré : $\\left({{p}}{{L}}\\right)^2={{eval:p^2}}{{L}}^2$ et ${{q}}^2={{eval:q^2}}$.",
+					"Le résultat est $\\dfrac{ {{eval:p^2}}{{L}}^2 }{ {{eval:q^2}} }$."
+				]
+			},
+			"hint": "L'exposant porte sur le numérateur et sur le dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{ x^{ 2 } }{ 9 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{ x^{ 2 } }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le dénominateur."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{ x^{ 2 } }{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{ x }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 9x^2 }{ 25 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre du numérateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 3x^2 }{ 25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte sur chaque facteur du numérateur."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 9x^2 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le dénominateur."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 6x^2 }{ 10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		}
+	]
+}
