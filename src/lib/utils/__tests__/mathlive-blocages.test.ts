@@ -38,16 +38,13 @@ describe.concurrent('formules qui bloquaient MathLive', () => {
 		['couleur en fin de formule', '\\color x1f'],
 		['option entre accolades', '\\rule[{1em}]{1em}{2em}'],
 		['option mal formée', '\\rule[1em\\alpha]{1em}{2em}+z']
-	])(
-		'%s : le rendu se termine',
-		async ([, formule], { expect }) => {
-			await expect(rendre(formule)).resolves.toHaveLength(1);
-		},
-		2 * LIMITE_MS
-	);
+	])('%s : le rendu se termine', { timeout: 2 * LIMITE_MS }, async ([, formule], { expect }) => {
+		await expect(rendre(formule)).resolves.toHaveLength(1);
+	});
 
 	it(
 		'les écritures correctes gardent leur sens',
+		{ timeout: 2 * LIMITE_MS },
 		async ({ expect }) => {
 			const [hexa, groupee, simple, cadre] = await rendre(
 				'\\char x4A',
@@ -61,8 +58,7 @@ describe.concurrent('formules qui bloquaient MathLive', () => {
 			// Les virgules de `rgb(…)` ne coupent pas la couleur
 			expect(cadre).toMatch(/rgb\(1, ?2, ?3\)|#010203/);
 			expect(cadre).toContain('1px solid red');
-		},
-		2 * LIMITE_MS
+		}
 	);
 
 	// Les tests ci-dessus ne lisent que le fichier du serveur ; le navigateur charge les deux autres
