@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Sinus et cosinus » (Tle spé)
 date: 2026-12-29
-status: étape 2, liste et groupes 1 à 3 validés, paquets du groupe 4 à valider
+status: étape 3, liste et paquets validés, 60 modèles à écrire
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène périodique : sinus et cosinus » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 25 objectifs validée (2026-12-29) ; étape 2 : groupes 1 à 3 validés (50 modèles à créer), groupe 4 proposé. Aucun modèle écrit.
-- **Prochaine action** : après validation du groupe 4, demander quoi faire des coups de pouce absents, puis étape 3 : écrire les modèles du groupe 1.
-- **En attente de David** : valider les paquets du groupe « Résoudre un problème ».
+- **État** : liste de 25 objectifs validée (2026-12-29) ; les quatre groupes de paquets validés (étape 2), 60 modèles à créer. Aucun modèle écrit.
+- **Prochaine action** : étape 3, écrire les 17 modèles du groupe 1 dans `scripts/questions/tspe-objectifs-trigo-courbes/`.
+- **En attente de David** : rien pour l'instant ; à lui demander avec la relecture : ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo`.
@@ -180,7 +180,7 @@ servent qu'aux séries du chapitre.
 Écartés : `f52b93c4` (quatre variations sur six sans cos ni sin, sert aussi au chapitre « convexité »), `9a8bf09c` (dérivée
 n-ième, « Pour aller plus loin »), `eeb72d3a` (déjà dans un objectif du chapitre « convexité », aucune expression donnée).
 
-**Résoudre un problème : proposé le 2026-12-29, PAS encore validé.** 10 modèles à créer, 60 en tout.
+**Résoudre un problème : validé par David le 2026-12-29.** 10 modèles à créer, 60 en tout.
 
 21. Exprimer une longueur ou une aire en fonction d'un angle (aucun modèle publié)
     - M'entraîner : les deux modèles neufs de « Me tester ».
@@ -202,4 +202,4 @@ n-ième, « Pour aller plus loin »), `eeb72d3a` (déjà dans un objectif du cha
 Écarté : `1fd789e2` (nacelle, 1re spé), qui donne une hauteur pour un angle fixé, sans fonction ni période.
 
 Coups de pouce : aucun des modèles publiés des groupes 1 à 3 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
-`139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David en fin d'étape 2.
+`139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David avec la relecture.
