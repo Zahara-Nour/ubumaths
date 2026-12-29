@@ -8,14 +8,16 @@ status: étapes 1 et 2 validées, étape 3 en cours (42 brouillons en prod, rele
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés par David le 2026-12-29 ; les 42 modèles neufs sont en brouillon en prod, ids dans
-  `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}/`, migration de rangement `20261229121925`.
-- **Prochaine action** : après la relecture, corriger ce que David signale, simuler `publier-lot.ts` sur chaque dossier, puis
-  étape 4 (`scripts/objectifs/chapitres/1_SPE-geometrie-reperee.json`).
-- **En attente de David** : relire les 42 brouillons dans `/dev/modeles`, puis les publier.
+- **État** : liste et paquets validés par David le 2026-12-29 ; les 42 modèles neufs sont en brouillon en prod, rangés et
+  tagués (PR #4825, migration `20261229121925` appliquée et vérifiée : 13, 8, 13 et 8).
+- **Prochaine action** : corriger ce que David signale, simuler `publier-lot.ts` sur chaque dossier
+  `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}/`, puis étape 4
+  (`scripts/objectifs/chapitres/1_SPE-geometrie-reperee.json`).
+- **En attente de David** : relire les 42 brouillons, puis les publier. Adresse (aucun autre brouillon mêlé) :
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~41a2f42a-5052-4826-bc3b-b67fab9c83a3`.
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [équations dans l'espace (Tle spé)](../archive/wip/objectifs-tspe-equations-espace-progress.md).
