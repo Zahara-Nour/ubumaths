@@ -1,22 +1,21 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 3, brouillons créés, rangement en cours
+status: étape 3, relecture des brouillons par David
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 32 objectifs et leurs paquets validés (2026-12-29) ; 60 modèles mergés (#4814) et créés en brouillon en prod par
-  David, ids dans les fichiers. Migration de rangement `20261229114036` écrite, audit de sécurité sans finding bloquant.
-- **Prochaine action** : test d'intégration prouvé vert (1131) et rouge sans la migration (2026-12-29). Merger la PR de
-  rangement, `db:migrate` (relister les migrations en attente avant), vérifier en prod 60 modèles rangés et tagués, puis
-  donner à David les adresses de relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant la relecture ; ensuite la publication (`publier-lot --publier`), après ma simulation.
+- **État** : 32 objectifs et leurs paquets validés ; étape 3 : les 60 brouillons sont en prod, rangés et tagués (#4814, #4820,
+  migration `20261229114036` appliquée et vérifiée le 2026-12-29).
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, simuler la publication (`publier-lot`), puis
+  étape 4 (fichier des objectifs).
+- **En attente de David** : la relecture des 60 brouillons (adresses en fin de journal) ; ensuite la publication.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales-brouillons`.
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour les corrections ou l'étape 4.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -296,3 +295,12 @@ questions de cours.
   intégrales coupées à droite (O24), donc une formule `$…$` par intégrale ; corrections en étapes courtes.
 - Rangement : O18, O24 et O25 vont sur « Intégrale et aire > aire algébrique », le nœud de leurs points (608, 475, 479) ; le script
   refuse un modèle posé ailleurs que sur le nœud de son point ou sur sa notion.
+
+## Relecture des 60 brouillons
+
+`https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~<notion>` (aucun autre brouillon mêlé, relevé du 2026-12-29) :
+
+- Calcul d'intégrales, 35 : `83a394d1-ba60-4dcc-82b5-642908b88925`
+- Intégrale et aire, 17 : `7edbe90f-eb83-4186-9014-8a8f2fbddd84`
+- Valeur moyenne, 5 : `933094d2-56ef-4c43-9658-18b9e9294354`
+- Fonction intégrale, 3 : `40a5df0a-110f-43f1-b046-3eb898c7c3d7`
