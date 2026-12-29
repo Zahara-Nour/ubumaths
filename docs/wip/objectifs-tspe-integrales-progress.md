@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 2, les deux paquets
+status: étape 3, les modèles à créer
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des groupes 1 à 6 validés, ceux du groupe 7 proposés ; ensuite écrire les 60 modèles (étape 3).
-- **En attente de David** : la validation des paquets du groupe 7, « Valeur moyenne et problèmes ».
+- **Prochaine action** : paquets des sept groupes validés ; écrire les 60 modèles, groupe par groupe (étape 3).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -258,7 +258,7 @@ la liste ne le demande) et `a4fab858` (encadrement de Hₙ : approfondissement).
 `2bab4895` et `2c643669` n'ont que le niveau Tle complémentaires (déjà dans des séries du chapitre) ; `164edf6b` a les deux. Tous
 repris tels quels.
 
-**Valeur moyenne et problèmes : proposé le 2026-12-29, à valider.** 7 modèles à créer, 60 en tout.
+**Valeur moyenne et problèmes : validé par David le 2026-12-29**, reprise de `ef513335` comprise. 7 modèles à créer, 60 en tout.
 
 28. Calculer la valeur moyenne d'une fonction
     - M'entraîner : `76843d15`.
