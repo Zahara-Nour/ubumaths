@@ -11,8 +11,8 @@ status: en cours, étape 2 (paquets)
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
-- **Prochaine action** : après cette validation, paquets du groupe « Étudier une fonction ».
-- **En attente de David** : valider les paquets du groupe « Dériver » (étape 2).
+- **Prochaine action** : après cette validation, paquets du groupe « Croissance et décroissance exponentielles ».
+- **En attente de David** : valider les paquets du groupe « Étudier une fonction » (étape 2).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
@@ -135,7 +135,7 @@ vN = variation N, à partir de v0. « Tiré de » = modèle neuf à côté ; l'o
 
 Niveaux : `37d08368` et `038b23bb` (regrouper avant de résoudre) n'ont que le niveau Tle complémentaires.
 
-**Dériver : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+**Dériver : validé par David le 2026-12-29.** 12 modèles à créer.
 
 9. Forme e^(ax + b)
    - M'entraîner : `ce9ffeb7`, `227f2c9c`.
@@ -158,3 +158,24 @@ Niveaux : `37d08368` et `038b23bb` (regrouper avant de résoudre) n'ont que le n
     - M'entraîner : `9765d776`, `15d3aaa0`.
     - Me tester, à créer, « y = ? » seul : courbe de exp au point d'abscisse a (tiré de v2 de `15d3aaa0`) ; (ax + b)e^(kx) au
       point d'abscisse 0 (tiré de v3).
+
+**Étudier une fonction : proposé le 2026-12-29, à valider.** 9 modèles à créer.
+
+15. Tableau de variations
+    - M'entraîner : `c7b5130d`, `9a04eb9f`, `7697d86b`, `f61ddbbb`.
+    - Me tester, à créer, même énoncé et tableau à compléter partout : produit (ax + b)e^(kx) (tiré de v1 de `f61ddbbb`) ;
+      somme, comme 3x + 1 − 3eˣ, où f′(x) = 0 demande une équation (tiré de v2) ; c e^(kx) + d, une seule flèche, signes de c et
+      de k (tiré de v0 à v3 de `c7b5130d`).
+16. Maximum ou minimum
+    - M'entraîner : `a86fc757`, `c404a5ac`.
+    - Me tester, à créer : sur ℝ, (ax + b)e^(kx), dire si c'est un maximum ou un minimum, où, et sa valeur exacte (tiré de
+      `a86fc757`) ; sur un intervalle fermé, maximum et minimum, une borne à comparer.
+17. Reconnaître une courbe
+    - M'entraîner : `a2852ea5`, `5a132ffc`, `f40e8a4a`.
+    - Me tester, à créer : courbe de t ↦ e^(kt) ou e^(−kt) parmi quatre (tiré de v0 de `a2852ea5` et `5a132ffc`) ; deux
+      courbes de même sens, laquelle a le plus grand k (tiré de leurs v1) ; −eˣ, eˣ + b ou eˣ⁻ᶜ, expression à choisir
+      (tiré de v3 à v5 de `f40e8a4a`).
+18. Établir une inégalité
+    - M'entraîner : `4a1eb1ac`, `3fa3af6c`.
+    - Me tester, un seul modèle à créer : e^(x − a) ≥ x + b, étudier la différence, donner son minimum et où il est atteint (même
+      forme que `2ba6304c`, objectif 28 de « dérivation »).
