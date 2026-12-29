@@ -58,8 +58,10 @@
 			"correction": {
 				"steps": [
 					"On cherche le coefficient de $x^2$ dans chaque produit développé.",
-					"$f$ : ${{a}}\\times(-x)\\times x=-{{a}}x^2$, vers le bas. $g$ : $-{{b}}\\times(-x)\\times x={{b}}x^2$, vers le haut.",
-					"$h$ : $-{{a}}\\times x\\times x=-{{a}}x^2$, vers le bas. $k$ : ${{b}}\\times x\\times x={{b}}x^2$, vers le haut."
+					"$f$ : ${{a}}\\times(-x)\\times x=-{{a}}x^2$, vers le bas.",
+					"$g$ : $-{{b}}\\times(-x)\\times x={{b}}x^2$, vers le haut.",
+					"$h$ : $-{{a}}\\times x\\times x=-{{a}}x^2$, vers le bas.",
+					"$k$ : ${{b}}\\times x\\times x={{b}}x^2$, vers le haut."
 				]
 			},
 			"hint": "Quel serait le terme en $x^2$ si tu développais ?"

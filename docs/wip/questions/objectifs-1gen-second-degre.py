@@ -159,8 +159,8 @@ v = variation(COCHE % ('$f(x)={{a}}({{u}}-x)(x+{{v}})$', '$g(x)=-{{b}}({{v}}-x)(
               [case('1;3', [err('0', 'Signe écrit devant', "Pour $f$, développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."),
                             err('2', 'Signe devant oublié', "Pour $h$, n'oublie pas le signe placé devant les parenthèses.")])],
               ["On cherche le coefficient de $x^2$ dans chaque produit développé.",
-               "$f$ : ${{a}}\\times(-x)\\times x=-{{a}}x^2$, vers le bas. $g$ : $-{{b}}\\times(-x)\\times x={{b}}x^2$, vers le haut.",
-               "$h$ : $-{{a}}\\times x\\times x=-{{a}}x^2$, vers le bas. $k$ : ${{b}}\\times x\\times x={{b}}x^2$, vers le haut."],
+               "$f$ : ${{a}}\\times(-x)\\times x=-{{a}}x^2$, vers le bas.", "$g$ : $-{{b}}\\times(-x)\\times x={{b}}x^2$, vers le haut.",
+               "$h$ : $-{{a}}\\times x\\times x=-{{a}}x^2$, vers le bas.", "$k$ : ${{b}}\\times x\\times x={{b}}x^2$, vers le haut."],
               "Quel serait le terme en $x^2$ si tu développais ?", ['u != v', 'v != w', 'u != w'])
 modele(PAR, 'O1b-sens-facteur-u-moins-x', 'Sens de la parabole : cas 2', 'Forme factorisée, avec un facteur u − x.',
        '1GEN-022', [(v, dict(a=2, b=3, u=4, v=1, w=5), None)], level=2, delay=75)
@@ -425,6 +425,8 @@ ineq('O15c-inequation-2', "Résoudre une inéquation sous forme factorisée : ca
 UX = coef('k') + '({{u}}-x)(x{{eval:v;+}})'
 V_UX = [var('k', '1..3;±'), var('u', '1..6'), var('v', '1..6'), var('r', 'eval:-v'), var('s', 'eval:u'), var('a', 'eval:-k')]
 E_UX = "Développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."
+JOLI = {ENTRE_O: '$S=\\left]{{r}}\\,;{{s}}\\right[$', ENTRE_F: S_ENTRE_F, HORS_O: S_HORS_O,
+        HORS_F: '$S=\\left]-\\infty\\,;{{r}}\\right]\\cup\\left[{{s}}\\,;+\\infty\\right[$'}
 morceaux = []
 for op, bons, faux, croc, mess in (('>', (ENTRE_O, HORS_O), (HORS_O, ENTRE_O), (ENTRE_F, HORS_F), E_STRICT),
                                    ('\\leqslant', (HORS_F, ENTRE_F), (ENTRE_F, HORS_F), (HORS_O, ENTRE_O), E_LARGE)):
@@ -432,7 +434,7 @@ for op, bons, faux, croc, mess in (('>', (ENTRE_O, HORS_O), (HORS_O, ENTRE_O), (
     morceaux.append((variation('$' + UX + op + '0$\n\n$S=?$', V_UX,
                                [intervalles(si % bons, [err(si % faux, 'Signe du coefficient', E_UX), err(si % croc, 'Crochets', mess)])],
                                ["On note $P(x)$ le membre de gauche. En développant, le terme en $x^2$ est ${{a}}x^2$. ".replace('{{a}}', coef('a')) + REGLE, tab(''),
-                                mess + ' On lit les solutions dans le tableau : $S=' + si % bons + '$.'],
+                                mess + ' On lit les solutions dans le tableau : ' + si % tuple(JOLI[z] for z in bons) + '.'],
                                H15, ['u != v']), dict(k=2, u=3, v=1), None))
 ineq('O15d-inequation-3', "Résoudre une inéquation sous forme factorisée : cas 3", 'Facteur u − x.', morceaux)
 
@@ -518,7 +520,7 @@ def une_racine(enonce, f, phrase, x, coefs, raison):
                                                 err(']0;{{w}}[', '0 exclu', "En $0$, la grandeur n'est pas nulle : $0$ est une solution."),
                                                 err('[0;{{w}}]', 'Racine incluse', "L'inégalité est stricte : la racine n'est pas une solution.")])],
                      ["L'expression s'annule pour $%s=-{{u}}$ ou $%s={{w}}$. Le coefficient de $%s^2$ est négatif : elle est positive entre ces racines." % (x, x, x),
-                      "$-{{u}}$ n'est pas dans $\\left[0\\,;10\\right]$ : on part de $0$. $S=\\left[0\\,;{{w}}\\right[$. " + raison],
+                      "$-{{u}}$ n'est pas dans $\\left[0\\,;10\\right]$ : on part de zéro. Donc $S=\\left[0\\,;{{w}}\\right[$. " + raison],
                      "Cherche les racines, puis garde seulement ce qui est dans l'intervalle d'étude.")
 
 

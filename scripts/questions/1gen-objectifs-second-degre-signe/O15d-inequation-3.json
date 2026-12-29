@@ -65,7 +65,7 @@
 				"steps": [
 					"On note $P(x)$ le membre de gauche. En développant, le terme en $x^2$ est ${{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2$. Les racines sont ${{r}}$ et ${{s}}$. Le coefficient de $x^2$ est {{if:a>0|positif|négatif}} : $P(x)$ est {{if:a>0|positif|négatif}} à l'extérieur des racines, {{if:a>0|négatif|positif}} entre elles.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: {{if:a>0|+|-}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|-|+}}\n  {{s}}: z\n  {{s}},+inf: {{if:a>0|+|-}}\n```",
-					"L'inégalité est stricte : les racines ne sont pas solutions. On lit les solutions dans le tableau : $S={{if:k>0|]{{r}};{{s}}[|]-\\infty;{{r}}[\\cup]{{s}};+\\infty[}}$."
+					"L'inégalité est stricte : les racines ne sont pas solutions. On lit les solutions dans le tableau : {{if:k>0|$S=\\left]{{r}}\\,;{{s}}\\right[$|$S=\\left]-\\infty\\,;{{r}}\\right[\\cup\\left]{{s}}\\,;+\\infty\\right[$}}."
 				]
 			},
 			"hint": "Cherche les racines, puis dresse le tableau de signes."
@@ -121,7 +121,7 @@
 				"steps": [
 					"On note $P(x)$ le membre de gauche. En développant, le terme en $x^2$ est ${{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2$. Les racines sont ${{r}}$ et ${{s}}$. Le coefficient de $x^2$ est {{if:a>0|positif|négatif}} : $P(x)$ est {{if:a>0|positif|négatif}} à l'extérieur des racines, {{if:a>0|négatif|positif}} entre elles.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: {{if:a>0|+|-}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|-|+}}\n  {{s}}: z\n  {{s}},+inf: {{if:a>0|+|-}}\n```",
-					"L'inégalité est large : les racines sont solutions. On lit les solutions dans le tableau : $S={{if:k>0|]-\\infty;{{r}}]\\cup[{{s}};+\\infty[|[{{r}};{{s}}]}}$."
+					"L'inégalité est large : les racines sont solutions. On lit les solutions dans le tableau : {{if:k>0|$S=\\left]-\\infty\\,;{{r}}\\right]\\cup\\left[{{s}}\\,;+\\infty\\right[$|$S=\\left[{{r}}\\,;{{s}}\\right]$}}."
 				]
 			},
 			"hint": "Cherche les racines, puis dresse le tableau de signes."

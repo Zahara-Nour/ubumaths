@@ -10,9 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2, tous les paquets validés le même jour.
-- **Prochaine action** : étape 3, écrire les 34 modèles, un dossier par groupe (`scripts/questions/1gen-objectifs-second-degre-<groupe>/`).
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées par David le 2026-12-29 ; étape 3, les 34 modèles sont écrits, testés et vus à l'écran.
+- **Prochaine action** : après la création des brouillons par David : commiter les `id`, générer la migration de rangement,
+  une seule PR (fichiers et migration), `db:migrate`, puis donner les adresses de relecture.
+- **En attente de David** : créer les 34 brouillons en prod (commande à lui donner, chemin absolu du worktree).
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
@@ -160,3 +161,12 @@ discriminant : `fc2ea534`, `5ca0aac5`, `32a83509`, `345fb23d`.
 
 **À traiter à l'étape 5** : le Bilan « La parabole » pose aussi `1acb6d47`, `0113c53d` et `f900ea05`, dont la correction
 est hors programme en 1re générale.
+
+## Étape 3 : les modèles (2026-12-29)
+
+- 34 modèles dans `scripts/questions/1gen-objectifs-second-degre-{parabole,variations,signe,problemes}` (13, 11, 4, 6), écrits
+  par `docs/wip/questions/objectifs-1gen-second-degre.py` (le relancer garde les `id`).
+- Simulation sans refus, specs vertes, courbes sondées (0 problème).
+- Base locale, largeur d'un téléphone : les 34 vus en photo, énoncé et correction ; aucune formule en erreur, aucun débordement.
+  **Pas fait** : taper une réponse à l'écran, ouvrir les coups de pouce.
+- Objectif 1 : « coche les fonctions… » au lieu de « vers le haut / vers le bas », qui laissait une chance sur deux.
