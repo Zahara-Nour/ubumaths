@@ -357,26 +357,65 @@ export function completionSerie(
 	return { ajouts };
 }
 
+/** Réglages d'une ligne de composition, en clair */
+function reglages(i: unknown): string {
+	const l = (typeof i === 'object' && i !== null ? i : {}) as Record<string, unknown>;
+	const morceaux = [
+		`${String(l.quantity ?? '?')} q.`,
+		l.delay ? `${String(l.delay)} s` : 'durée par défaut',
+		l.variations ? `variations ${JSON.stringify(l.variations)}` : 'toutes les variations'
+	];
+	if (l.choiceVariations) morceaux.push(`QCM ${JSON.stringify(l.choiceVariations)}`);
+	return morceaux.join(', ');
+}
+
+/**
+ * Les ids de `--retoucher <id>[,<id>…]`. Refuse toute écriture dont une partie serait ignorée en
+ * silence : `--retoucher=…`, option répétée, id mal formé, espace après une virgule.
+ */
+export function lireRetouches(argv: readonly string[]): { ids: string[] } | { refus: string } {
+	const forme = '--retoucher <id>,<id> (sans espace, une seule fois)';
+	if (argv.some((a) => a.startsWith('--retoucher='))) return { refus: `écrire ${forme}` };
+	const rangs = argv.flatMap((a, i) => (a === '--retoucher' ? [i] : []));
+	if (rangs.length === 0) return { ids: [] };
+	const suivant = argv[rangs[0] + 2];
+	if (rangs.length > 1 || (suivant !== undefined && !suivant.startsWith('--'))) {
+		return { refus: `écrire ${forme}` };
+	}
+	const ids = (argv[rangs[0] + 1] ?? '').split(',');
+	const faux = ids.find((id) => !z.string().uuid().safeParse(id).success);
+	if (faux !== undefined) return { refus: `id de série invalide « ${faux} » : écrire ${forme}` };
+	return { ids };
+}
+
 /**
  * Ce qui change entre la composition en base et celle du fichier, en phrases à relire avant une
  * retouche demandée (`--retoucher`) : modèles retirés, ajoutés, réglages ou ordre changés. Vide si
- * les compositions sont les mêmes ; `null` si la base est illisible.
+ * les compositions sont les mêmes ; `null` si la base est illisible. `titres` : ceux des modèles en base,
+ * pour nommer un modèle retiré (il n'est plus dans le fichier).
  */
-export function retoucheSerie(baseItems: unknown, fichier: SerieChapitre): string[] | null {
+export function retoucheSerie(
+	baseItems: unknown,
+	fichier: SerieChapitre,
+	titres: ReadonlyMap<string, string> = new Map()
+): string[] | null {
 	if (!Array.isArray(baseItems)) return null;
 	const idDe = (i: unknown): string => {
 		const id = (typeof i === 'object' && i !== null ? i : {}) as { templateId?: unknown };
 		return String(id.templateId ?? '?');
 	};
-	const base = new Map(baseItems.map((i) => [idDe(i), cleItem(i)]));
+	const base = new Map(baseItems.map((i) => [idDe(i), i as unknown]));
 	const voulus = new Map(fichier.items.map((i) => [i.templateId, i]));
 	const lignes: string[] = [];
-	for (const id of base.keys()) if (!voulus.has(id)) lignes.push(`− ${id}`);
+	for (const id of base.keys())
+		if (!voulus.has(id)) lignes.push(`− « ${titres.get(id) ?? '?'} » (${id})`);
 	for (const [id, item] of voulus) {
 		const nom = `« ${item.modele ?? id} »`;
-		const avant = base.get(id);
-		if (avant === undefined) lignes.push(`+ ${nom}`);
-		else if (avant !== cleItem(versLigneSerie(item))) lignes.push(`~ ${nom} : réglages changés`);
+		const apres = versLigneSerie(item);
+		if (!base.has(id)) lignes.push(`+ ${nom}`);
+		else if (cleItem(base.get(id)) !== cleItem(apres)) {
+			lignes.push(`~ ${nom} : ${reglages(base.get(id))} → ${reglages(apres)}`);
+		}
 	}
 	const gardes = [...base.keys()].filter((id) => voulus.has(id));
 	const ordre = [...voulus.keys()].filter((id) => base.has(id));

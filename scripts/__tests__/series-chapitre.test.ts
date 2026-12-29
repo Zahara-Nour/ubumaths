@@ -10,6 +10,7 @@ import {
 	estFichierDuDepot,
 	formeDe,
 	lireChapitre,
+	lireRetouches,
 	memeComposition,
 	niveauxAcceptesDe,
 	sectionPreparation,
@@ -426,16 +427,17 @@ describe('retoucheSerie (--retoucher)', () => {
 	});
 	const s = (items: unknown[]) => lireChapitre(fichier(chapitre([serie({ items })]))).series[0];
 
-	it('nomme retraits, ajouts et réglages changés', () => {
-		expect(
-			retoucheSerie(
-				[item(M1), item(M2, { variations: [0, 1] })],
-				s([
-					{ modele: 'Neuf', ...item(M3) },
-					{ modele: 'Gardé', ...item(M2, { variations: [1] }) }
-				])
-			)
-		).toEqual([`− ${M1}`, '+ « Neuf »', '~ « Gardé » : réglages changés']);
+	it('nomme retraits, ajouts et réglages changés, avant et après', () => {
+		const voulue = s([
+			{ modele: 'Neuf', ...item(M3) },
+			{ modele: 'Gardé', ...item(M2, { variations: [1] }) }
+		]);
+		const base = [item(M1), item(M2, { variations: [0, 1] })];
+		expect(retoucheSerie(base, voulue, new Map([[M1, 'Ancien']]))).toEqual([
+			`− « Ancien » (${M1})`,
+			'+ « Neuf »',
+			'~ « Gardé » : 1 q., durée par défaut, variations [0,1] → 1 q., durée par défaut, variations [1]'
+		]);
 	});
 
 	it('ne dit rien d’une composition identique, clés dans un autre ordre', () => {
@@ -457,5 +459,25 @@ describe('retoucheSerie (--retoucher)', () => {
 		expect(memeComposition([item(M1)], [{ delay: 0, templateId: M1, quantity: 1 }])).toBe(true);
 		expect(memeComposition([item(M1)], [item(M1, { quantity: 2 })])).toBe(false);
 		expect(memeComposition('x', 'x')).toBe(false);
+	});
+});
+
+describe('lireRetouches', () => {
+	it('lit un ou plusieurs ids, et rien sans l’option', () => {
+		expect(lireRetouches(['--fichier', 'f.json'])).toEqual({ ids: [] });
+		expect(lireRetouches(['--retoucher', `${M1},${M2}`, '--publier'])).toEqual({ ids: [M1, M2] });
+		expect(lireRetouches(['--publier', '--retoucher', M1])).toEqual({ ids: [M1] });
+	});
+
+	it.each([
+		['signe égal', [`--retoucher=${M1}`]],
+		['option répétée', ['--retoucher', M1, '--retoucher', M2]],
+		['espace après la virgule', ['--retoucher', `${M1},`, M2]],
+		['espace sans virgule', ['--retoucher', M1, M2]],
+		['valeur absente', ['--retoucher']],
+		['option à la place de la valeur', ['--retoucher', '--publier']],
+		['id mal formé', ['--retoucher', 'abc']]
+	])('refuse : %s', (_nom, argv) => {
+		expect(lireRetouches(argv)).toHaveProperty('refus');
 	});
 });

@@ -39,7 +39,8 @@
  * - `--sans-publier` : enregistre et rattache, sans publier dans les chapitres.
  * - `--retoucher <id>[,<id>…]` : pour ces séries-là seulement, remplace la composition en base par celle
  *   du fichier (retraits, remplacements, variations) ; la simulation nomme chaque changement. Refusé si la
- *   série est verrouillée. Titre, type et notion ne sont jamais touchés.
+ *   série est verrouillée ; l'ancienne composition est affichée avant l'écriture. Le reste du fichier est
+ *   traité comme sans l'option. Titre, type et notion ne sont jamais touchés.
  * - `--republier` : publie aussi les séries du fichier déjà rattachées, non publiées, non masquées.
  *
  *   pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-quantifier-le-hasard.json
@@ -65,6 +66,7 @@ import {
 	estFichierDuDepot,
 	formeDe,
 	lireChapitre,
+	lireRetouches,
 	memeComposition,
 	niveauxAcceptesDe,
 	refusBase,
@@ -169,6 +171,27 @@ async function estVerrouillee(supabase: Client, serieId: string): Promise<boolea
 	return (seances ?? []).length > 0;
 }
 
+/** Titres des modèles d'une composition lue en base (ceux qu'on retire ne sont plus dans le fichier) */
+async function titresDe(supabase: Client, items: unknown): Promise<Map<string, string>> {
+	const ids = (Array.isArray(items) ? items : []).flatMap((i: { templateId?: unknown } | null) =>
+		typeof i?.templateId === 'string' ? [i.templateId] : []
+	);
+	if (ids.length === 0) return new Map();
+	const { data, error } = await supabase
+		.from('question_templates')
+		.select('id, title')
+		.in('id', ids);
+	if (error) throw new Error(`lecture des titres impossible — ${error.message}`);
+	return new Map((data ?? []).map((m) => [m.id, m.title]));
+}
+
+/** Évaluations bâties sur la série : non commencées, elles prendraient la nouvelle composition */
+async function nombreEvaluations(supabase: Client, serieId: string): Promise<number> {
+	const { data, error } = await supabase.from('evaluations').select('id').eq('series_id', serieId);
+	if (error) throw new Error(`lecture des évaluations impossible — ${error.message}`);
+	return (data ?? []).length;
+}
+
 /**
  * Rang suivant dans une section du modèle : `section_order` est partagé par les cinq types de
  * contenu, le dernier rang se cherche donc dans les cinq tables.
@@ -200,13 +223,12 @@ async function main(): Promise<number> {
 	const republier = hasFlag('--republier');
 	const modeleLocal = valeurArgument(process.argv, '--modele-de-chapitre');
 	const parTitre = hasFlag('--modeles-par-titre');
-	const aRetoucher = new Set(
-		(valeurArgument(process.argv, '--retoucher') ?? '').split(',').filter(Boolean)
-	);
-	if (hasFlag('--retoucher') && aRetoucher.size === 0) {
-		console.error(`⛔ --retoucher : donner les ids des séries, séparés par des virgules`);
+	const demande = lireRetouches(process.argv.slice(2));
+	if ('refus' in demande) {
+		console.error(`⛔ ${demande.refus}`);
 		return 2;
 	}
+	const aRetoucher = new Set(demande.ids);
 	if (!chemin) {
 		console.error(
 			'Usage : pnpm tsx scripts/series/creer-series-chapitre.ts --fichier <fichier.json> [--publier [--sans-publier]]'
@@ -425,7 +447,7 @@ async function main(): Promise<number> {
 				etat = 'enregistrée';
 				let ecarts = ecartsSerie(ex, s);
 				if (aRetoucher.has(s.id)) {
-					const lignes = retoucheSerie(ex.items, s);
+					const lignes = retoucheSerie(ex.items, s, await titresDe(supabase, ex.items));
 					if (lignes === null) refus.push(`${s.title} — composition illisible en base`);
 					else if (lignes.length > 0) {
 						ecarts = ecarts.filter((e) => e !== 'items');
@@ -433,7 +455,7 @@ async function main(): Promise<number> {
 							refus.push(`${s.title} — verrouillée par une évaluation commencée`);
 						} else {
 							retouches.set(i, ex.items);
-							complement = ` · à retoucher :${lignes.map((l) => `\n      ${l}`).join('')}`;
+							complement = ` · à retoucher (${await nombreEvaluations(supabase, s.id)} évaluation(s) l'utilisent) :${lignes.map((l) => `\n      ${l}`).join('')}`;
 						}
 					}
 				} else if (s.section === SECTION_PREPARATION && ecarts.includes('items')) {
@@ -550,6 +572,7 @@ async function main(): Promise<number> {
 				throw new Error(`${s.title} : changée depuis le plan, non retouchée`);
 			}
 			const voulue = champs(s).items;
+			console.log(`ℹ️  ${s.title} : ancienne composition ${JSON.stringify(lue.items)}`);
 			const { data, error } = await supabase
 				.from('series')
 				.update({ items: voulue })
