@@ -8,15 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 61 modèles neufs relus et publiés en prod par David (2026-12-29). Section « Les exercices » validée. PR du
-  fichier des 27 objectifs (93 modèles) ouverte, simulation sans refus.
-- **Prochaine action** : PR mergée → David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; puis étape 5
-  (`seriesRemplacees` est vide : proposer les 8 séries Applications).
-- **En attente de David** : écrire les objectifs en prod, après le merge.
+- **État** : 61 modèles neufs publiés en prod ; fichier des 27 objectifs dans la PR #4833. Retrait des 8 séries
+  « Applications » accepté par David (2026-12-29) : aucune ne sert ailleurs ; `seriesRemplacees` rempli, séries ôtées du
+  fichier des séries (19 restent).
+- **Prochaine action** : David lance `creer-objectifs-chapitre.ts --publier` (après #4833), vérifier en base ; puis
+  `retirer-series-remplacees.ts --publier` (après la PR du retrait) ; puis étape 6 du skill (finir).
+- **En attente de David** : les deux commandes ci-dessus, dans cet ordre.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche
-  `feat/objectifs-1spe-produit-scalaire-fichier`.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire-retrait`, branche
+  `feat/objectifs-1spe-produit-scalaire-retrait`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [produit scalaire de Tle spé](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
