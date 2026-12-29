@@ -1,0 +1,259 @@
+{
+	"migration": "supabase/migrations/20261229190807_questions_1gen_objectifs_geometriques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "5b0f9de5-f01e-483a-9d3f-f37a7a7c786f",
+			"title": "Repérer les suites géométriques : cas 1",
+			"fichier": "1gen-objectifs-geometriques-suites/O1a-reconnaitre-formules.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1GEN-028"]
+		},
+		{
+			"id": "a86cef5e-badb-4267-925d-fe23c51f59de",
+			"title": "Repérer les suites géométriques : cas 2",
+			"fichier": "1gen-objectifs-geometriques-suites/O1b-reconnaitre-recurrences.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1GEN-028"]
+		},
+		{
+			"id": "491254ff-76e8-4567-9ae0-fd38bedb92fc",
+			"title": "Repérer les suites géométriques : cas 3",
+			"fichier": "1gen-objectifs-geometriques-suites/O1c-reconnaitre-listes.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1GEN-028"]
+		},
+		{
+			"id": "102cfbcb-1c1f-49dd-a05a-ecc9a22178d0",
+			"title": "Calculer la raison d'une suite géométrique : cas 1",
+			"fichier": "1gen-objectifs-geometriques-suites/O2a-raison-deux-termes.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1GEN-028"]
+		},
+		{
+			"id": "5f5c6105-18e7-4582-9dad-2a603b531a34",
+			"title": "Calculer la raison d'une suite géométrique : cas 2",
+			"fichier": "1gen-objectifs-geometriques-suites/O2b-raison-formule.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1GEN-028"]
+		},
+		{
+			"id": "5b8f12a1-96c4-4659-93db-d930b1a6ef1c",
+			"title": "Exprimer une suite géométrique en fonction de n : cas 1",
+			"fichier": "1gen-objectifs-geometriques-suites/O3a-terme-general-recurrence.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1GEN-029"]
+		},
+		{
+			"id": "4c6f276c-8d15-4e51-b3be-001f4285528d",
+			"title": "Exprimer une suite géométrique en fonction de n : cas 2",
+			"fichier": "1gen-objectifs-geometriques-suites/O3b-terme-general-rang-un.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1GEN-029"]
+		},
+		{
+			"id": "4297fc3a-0daa-4bdc-b500-3db91ebb6716",
+			"title": "Exprimer une suite géométrique en fonction de n : cas 3",
+			"fichier": "1gen-objectifs-geometriques-suites/O3c-terme-general-deux-termes.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1GEN-029"]
+		},
+		{
+			"id": "f77b3da2-0b47-4616-a108-996a3015b2d3",
+			"title": "Calculer un terme d'une suite géométrique à termes positifs : cas 1",
+			"fichier": "1gen-objectifs-geometriques-suites/O4a-terme-recurrence-rang-eloigne.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1GEN-057"]
+		},
+		{
+			"id": "dba1cb1f-c9dd-41d1-9050-8b4e7940bb85",
+			"title": "Calculer un terme d'une suite géométrique à termes positifs : cas 2",
+			"fichier": "1gen-objectifs-geometriques-suites/O4b-terme-rang-plus-petit.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1GEN-057"]
+		},
+		{
+			"id": "d25878d0-0916-4149-b4fa-8e4b89a935d4",
+			"title": "Calculer un terme d'une suite géométrique à termes positifs : cas 3",
+			"fichier": "1gen-objectifs-geometriques-suites/O4c-terme-sans-la-raison.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1GEN-057"]
+		},
+		{
+			"id": "578a6a70-d490-475e-90d5-9f29c4500cbe",
+			"title": "Trouver le sens de variation d'une suite géométrique à termes positifs",
+			"fichier": "1gen-objectifs-geometriques-suites/O5a-sens-formule-ou-recurrence.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1GEN-030"]
+		},
+		{
+			"id": "2efc2ccf-4cb5-4f62-b12f-e6a72e9fe174",
+			"title": "Représenter quatre termes d'une suite géométrique : cas 1",
+			"fichier": "1gen-objectifs-geometriques-suites/O6a-placer-formule.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-041"]
+		},
+		{
+			"id": "8ecfb708-b68f-4420-9d28-586eda13456c",
+			"title": "Représenter quatre termes d'une suite géométrique : cas 2",
+			"fichier": "1gen-objectifs-geometriques-suites/O6b-placer-recurrence.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-041"]
+		},
+		{
+			"id": "3a33291c-ac4a-458f-a932-5d11c42bcde8",
+			"title": "Trouver le premier terme et la raison d'un nuage de points",
+			"fichier": "1gen-objectifs-geometriques-suites/O7a-nuage-vers-terme-et-raison.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-058"]
+		},
+		{
+			"id": "ee9eaccd-dcf2-4df9-b2c6-7adf1f6e674a",
+			"title": "Écrire la formule d'une suite géométrique à partir de son nuage de points",
+			"fichier": "1gen-objectifs-geometriques-suites/O7b-nuage-vers-formule.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-058"]
+		},
+		{
+			"id": "ac98a145-f6c0-4dd7-929a-1354bb1ff236",
+			"title": "Traduire une situation par une suite géométrique : cas 1",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O10a-situation-recurrence.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		},
+		{
+			"id": "74fd2bce-c0c8-410e-b615-da03007b9bd3",
+			"title": "Traduire une situation par une suite géométrique : cas 2",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O10b-situation-formule.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		},
+		{
+			"id": "54fe203f-3a30-4275-a092-5a3fbfbb569c",
+			"title": "Traduire une situation par une suite géométrique : cas 3",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O10c-situation-premier-rang.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		},
+		{
+			"id": "a346e0d4-f344-4b84-a602-4a1716906ce6",
+			"title": "Trouver la formule d'un motif : nombre d'éléments",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O11a-motif-nombre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		},
+		{
+			"id": "666db6e3-0717-4625-a5d3-73fe95f202c9",
+			"title": "Trouver la formule d'un motif : ce qui reste",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O11b-motif-reste.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		},
+		{
+			"id": "944e777e-0576-4ddf-8ddc-3cba2061cd7d",
+			"title": "Trouver quand une évolution exponentielle franchit un seuil : cas 1",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O13a-seuil-hausse.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-044"]
+		},
+		{
+			"id": "2e05b45d-331c-43f0-811f-81d6034095c5",
+			"title": "Trouver quand une évolution exponentielle franchit un seuil : cas 2",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O13b-seuil-baisse.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-044"]
+		},
+		{
+			"id": "77a57774-f881-4b2f-ba50-aa6903e96890",
+			"title": "Trouver quand une évolution exponentielle franchit un seuil : cas 3",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O13c-seuil-nuage.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-044"]
+		},
+		{
+			"id": "874d2db6-f083-4e2a-bea4-39d0c2ec362f",
+			"title": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 1",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O14a-depasse-par-le-calcul.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-044"]
+		},
+		{
+			"id": "5864a39d-120a-4cde-aa0c-899af32cf172",
+			"title": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 2",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O14b-depasse-nuages.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-044"]
+		},
+		{
+			"id": "db7387a4-7d4a-45c5-b19b-29d82820933f",
+			"title": "Dire si une évolution est linéaire ou exponentielle : quatre situations",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O8a-situations.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-038"]
+		},
+		{
+			"id": "0bb1b458-f777-4c79-9f76-933973f2d0ff",
+			"title": "Dire si une évolution est linéaire ou exponentielle : relevés",
+			"fichier": "1gen-objectifs-geometriques-modeliser/O8b-releves.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-038"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
