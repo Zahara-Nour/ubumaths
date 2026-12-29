@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Trouver la solution de y′ = ay + f avec une condition : cas 1",
+	"description": "Condition en 0, g(0) non nul.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}$$\n\nLa fonction $g$ définie sur $\\mathbb{R}$ par $g(x)={{p}}x{{q;+}}$ est solution de (E).\n\nLa solution $h$ de (E) sur $\\mathbb{R}$ telle que $h(0)={{y}}$ est définie par :\n\n$h(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["p != a*q", "abs(y-(q)) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-(q)}}\\mathrm{e}^{ {{a}}x }+{{p}}x{{q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{a}}x }+{{p}}x{{q;+}}",
+							"label": "C = valeur imposée",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+						},
+						{
+							"answer": "{{eval:y-(q)}}\\mathrm{e}^{ {{a}}x }",
+							"label": "g oubliée",
+							"message": "Il manque la solution particulière $g$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }+{{p}}x{{q;+}}$.",
+					"$h(0)=C{{eval:q;+}}={{y}}$, donc $C={{eval:y-(q)}}$.",
+					"$h(x)={{eval:y-(q)}}\\mathrm{e}^{ {{a}}x }+{{p}}x{{q;+}}$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, $g$ comprise. Trouve ensuite $C$ avec la condition."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }$$\n\nLa fonction $g$ définie sur $\\mathbb{R}$ par $g(x)={{A}}\\mathrm{e}^{ {{k}}x }$ est solution de (E).\n\nLa solution $h$ de (E) sur $\\mathbb{R}$ telle que $h(0)={{y}}$ est définie par :\n\n$h(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "A",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["abs(y-(A)) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-(A)}}\\mathrm{e}^{ {{eval:-a}}x }+{{A}}\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{eval:-a}}x }+{{A}}\\mathrm{e}^{ {{k}}x }",
+							"label": "C = valeur imposée",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+						},
+						{
+							"answer": "{{eval:y-(A)}}\\mathrm{e}^{ {{eval:-a}}x }",
+							"label": "g oubliée",
+							"message": "Il manque la solution particulière $g$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y+{{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }$. Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }+{{A}}\\mathrm{e}^{ {{k}}x }$.",
+					"$h(0)=C{{eval:A;+}}={{y}}$, donc $C={{eval:y-(A)}}$.",
+					"$h(x)={{eval:y-(A)}}\\mathrm{e}^{ {{eval:-a}}x }+{{A}}\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, $g$ comprise. Trouve ensuite $C$ avec la condition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "5",
+				"y": "9"
+			},
+			"answers": ["4\\mathrm{e}^{ 2x }+3x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = valeur imposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "5",
+				"y": "9"
+			},
+			"answers": ["9\\mathrm{e}^{ 2x }+3x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+			}
+		},
+		{
+			"description": "g oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "5",
+				"y": "9"
+			},
+			"answers": ["4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la solution particulière $g$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ -3x }+4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = valeur imposée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4",
+				"y": "7"
+			},
+			"answers": ["7\\mathrm{e}^{ -3x }+4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+			}
+		},
+		{
+			"description": "g oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la solution particulière $g$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

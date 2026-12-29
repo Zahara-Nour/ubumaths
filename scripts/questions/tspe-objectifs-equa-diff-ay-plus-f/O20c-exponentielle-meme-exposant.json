@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Trouver une solution particulière de forme donnée : cas 3",
+	"description": "Solution de la forme αxeᵃˣ.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{c;+}}\\mathrm{e}^{ {{a}}x }$$\n\nUne fonction $g$ de la forme $g(x)=\\alpha x\\mathrm{e}^{ {{a}}x }$, avec $\\alpha$ réel, est solution de (E) sur $\\mathbb{R}$. Elle est définie par :\n\n$g(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}x\\mathrm{e}^{ {{a}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{a}}x }",
+							"label": "Facteur x oublié",
+							"message": "Cette fonction est solution de $y'=ay$ : garde le facteur $x$ de la forme donnée."
+						},
+						{
+							"answer": "{{eval:c/a}}x\\mathrm{e}^{ {{a}}x }",
+							"label": "Division par a",
+							"message": "La dérivée de $x\\mapsto\\alpha x\\mathrm{e}^{ {{a}}x }$ est une dérivée de produit : elle a deux termes."
+						},
+						{
+							"answer": "{{eval:-c}}x\\mathrm{e}^{ {{a}}x }",
+							"label": "Signe",
+							"message": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On dérive un produit : $g'(x)=\\alpha\\mathrm{e}^{ {{a}}x }{{a;+}}\\alpha x\\mathrm{e}^{ {{a}}x }$.",
+					"On remplace, et les termes en $x\\mathrm{e}^{ {{a}}x }$ s'en vont : $\\alpha\\mathrm{e}^{ {{a}}x }={{c}}\\mathrm{e}^{ {{a}}x }$, donc $\\alpha={{c}}$.",
+					"$g(x)={{c}}x\\mathrm{e}^{ {{a}}x }$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, puis remplace $y$ par $g(x)$ et $y'$ par $g'(x)$ dans l'équation. L'égalité doit être vraie pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'+{{eval:p*a}}y={{eval:p*c}}\\mathrm{e}^{ {{eval:-a}}x }$$\n\nUne fonction $g$ de la forme $g(x)=\\alpha x\\mathrm{e}^{ {{eval:-a}}x }$, avec $\\alpha$ réel, est solution de (E) sur $\\mathbb{R}$. Elle est définie par :\n\n$g(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}x\\mathrm{e}^{ {{eval:-a}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{eval:-a}}x }",
+							"label": "Facteur x oublié",
+							"message": "Cette fonction est solution de $y'=ay$ : garde le facteur $x$ de la forme donnée."
+						},
+						{
+							"answer": "{{eval:p*c}}x\\mathrm{e}^{ {{eval:-a}}x }",
+							"label": "Division oubliée",
+							"message": "Le coefficient de $y'$ est ${{p}}$ : il multiplie aussi $\\alpha$."
+						},
+						{
+							"answer": "{{eval:-c}}x\\mathrm{e}^{ {{eval:-a}}x }",
+							"label": "Signe",
+							"message": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On dérive un produit : $g'(x)=\\alpha\\mathrm{e}^{ {{eval:-a}}x }-{{a}}\\alpha x\\mathrm{e}^{ {{eval:-a}}x }$.",
+					"On remplace, et les termes en $x\\mathrm{e}^{ {{eval:-a}}x }$ s'en vont : ${{p}}\\alpha\\mathrm{e}^{ {{eval:-a}}x }={{eval:p*c}}\\mathrm{e}^{ {{eval:-a}}x }$, donc $\\alpha={{c}}$.",
+					"$g(x)={{c}}x\\mathrm{e}^{ {{eval:-a}}x }$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, puis remplace $y$ par $g(x)$ et $y'$ par $g'(x)$ dans l'équation. L'égalité doit être vraie pour tout $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["3x\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["3\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction est solution de $y'=ay$ : garde le facteur $x$ de la forme donnée."
+			}
+		},
+		{
+			"description": "Division par a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{3}{2}x\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $x\\mapsto\\alpha x\\mathrm{e}^{ 2x }$ est une dérivée de produit : elle a deux termes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["-3x\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["5x\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["5\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction est solution de $y'=ay$ : garde le facteur $x$ de la forme donnée."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["10x\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $y'$ est $2$ : il multiplie aussi $\\alpha$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["-5x\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

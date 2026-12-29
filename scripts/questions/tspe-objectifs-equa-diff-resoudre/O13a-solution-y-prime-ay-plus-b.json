@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLaquelle de ces fonctions est solution de $(E)$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{eval:-m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{eval:-a*m;+}}$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{eval:-m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{eval:-a*m;+}}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -61,7 +61,7 @@
 			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLaquelle de ces fonctions est solution de $(E)$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:-m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:a*m;+}}$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:-m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:a*m;+}}$\n```",
 			"variables": [
 				{
 					"name": "a",

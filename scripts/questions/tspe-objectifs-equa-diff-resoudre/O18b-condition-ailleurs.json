@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLa solution $f$ de $(E)$ sur $\\mathbb{R}$ telle que $f({{t}})={{y}}$ est définie par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f({{t}})={{y}}$ est définie par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -61,7 +61,7 @@
 			"hint": "Écris d'abord toutes les solutions, solution constante comprise. Trouve ensuite $C$ avec la condition."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLa solution $f$ de $(E)$ sur $\\mathbb{R}$ telle que $f({{t}})={{y}}$ est définie par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f({{t}})={{y}}$ est définie par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "a",

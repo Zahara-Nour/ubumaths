@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'=y+{{c}}\\mathrm{e}^{ x }$$\n\nLaquelle de ces fonctions est solution de $(E)$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto ({{c}}x{{q;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto {{c}}x\\mathrm{e}^{ x }{{q;+}}$\n- $x\\mapsto (x{{q;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto {{c}}\\mathrm{e}^{ x }$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=y+{{c}}\\mathrm{e}^{ x }$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto ({{c}}x{{q;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto {{c}}x\\mathrm{e}^{ x }{{q;+}}$\n- $x\\mapsto (x{{q;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto {{c}}\\mathrm{e}^{ x }$\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -57,7 +57,7 @@
 			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}$$\n\nLaquelle de ces fonctions est solution de $(E)$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{p}}x{{q;+}}$\n- $x\\mapsto {{p}}x{{eval:-q;+}}$\n- $x\\mapsto {{eval:-p}}x{{q;+}}$\n- $x\\mapsto {{p}}\\mathrm{e}^{ {{a}}x }$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{p}}x{{q;+}}$\n- $x\\mapsto {{p}}x{{eval:-q;+}}$\n- $x\\mapsto {{eval:-p}}x{{q;+}}$\n- $x\\mapsto {{p}}\\mathrm{e}^{ {{a}}x }$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -104,7 +104,7 @@
 			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$xy'=y+{{c}}x$$\n\nLaquelle de ces fonctions est solution de $(E)$ sur $\\left]0\\,;+\\infty\\right[$ ?\n\n```choix\n- $x\\mapsto {{c}}x\\ln x$\n- $x\\mapsto {{c}}x\\ln x+{{c}}$\n- $x\\mapsto {{c}}\\ln x$\n- $x\\mapsto {{c}}x+\\ln x$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$xy'=y+{{c}}x$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\left]0\\,;+\\infty\\right[$ ?\n\n```choix\n- $x\\mapsto {{c}}x\\ln x$\n- $x\\mapsto {{c}}x\\ln x+{{c}}$\n- $x\\mapsto {{c}}\\ln x$\n- $x\\mapsto {{c}}x+\\ln x$\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -143,7 +143,7 @@
 			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'=2xy$$\n\nLaquelle de ces fonctions est solution de $(E)$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ x^2 }$\n- $x\\mapsto \\mathrm{e}^{ x^2 }+{{k}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ 2x }$\n- $x\\mapsto {{k}}x^2$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=2xy$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ x^2 }$\n- $x\\mapsto \\mathrm{e}^{ x^2 }+{{k}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ 2x }$\n- $x\\mapsto {{k}}x^2$\n```",
 			"variables": [
 				{
 					"name": "k",

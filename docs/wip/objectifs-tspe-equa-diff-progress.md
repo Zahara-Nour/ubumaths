@@ -8,8 +8,8 @@ status: étape 3, écriture des modèles
 
 ## Reprendre ici
 
-- **État** : liste (27 objectifs) et paquets des cinq groupes validés par David le 2026-12-29 ; 61 modèles à créer, aucun écrit.
-- **Prochaine action** : étape 3, écrire les 16 modèles du groupe « Trouver une primitive ».
+- **État** : liste (27 objectifs) et paquets des cinq groupes validés par David le 2026-12-29 ; 61 modèles écrits, specs vertes ; restent l’essai en base locale et l’écran.
+- **Prochaine action** : étape 3, essai local, rendu iPhone, puis PR des fichiers (brouillons créés ensuite par David).
 - **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.

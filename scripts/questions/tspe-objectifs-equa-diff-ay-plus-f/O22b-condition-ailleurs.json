@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Trouver la solution de y′ = ay + f avec une condition : cas 2",
+	"description": "Condition ailleurs qu'en 0.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}$$\n\nLa fonction $g$ définie sur $\\mathbb{R}$ par $g(x)={{p}}x{{q;+}}$ est solution de (E).\n\nLa solution $h$ de (E) sur $\\mathbb{R}$ telle que $h({{t}})={{y}}$ est définie par :\n\n$h(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "t",
+					"expression": "1|2|-1"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["p != a*q", "p*t+q != 0", "abs(y-(p*t+q)) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-(p*t+q)}}\\mathrm{e}^{ {{a}}x{{eval:-(a)*t;+}} }+{{p}}x{{q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{a}}x{{eval:-(a)*t;+}} }+{{p}}x{{q;+}}",
+							"label": "C = valeur imposée",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+						},
+						{
+							"answer": "{{eval:y-(p*t+q)}}\\mathrm{e}^{ {{a}}x{{eval:-(a)*t;+}} }",
+							"label": "g oubliée",
+							"message": "Il manque la solution particulière $g$."
+						},
+						{
+							"answer": "{{eval:y-(p*t+q)}}\\mathrm{e}^{ {{a}}x }+{{p}}x{{q;+}}",
+							"label": "Condition prise en 0",
+							"message": "La condition est donnée en ${{t}}$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }+{{p}}x{{q;+}}$.",
+					"$h({{t}})=C\\mathrm{e}^{ {{eval:(a)*t}} }{{eval:p*t+q;+}}={{y}}$, donc $C={{eval:y-(p*t+q)}}\\mathrm{e}^{ {{eval:-(a)*t}} }$.",
+					"$h(x)={{eval:y-(p*t+q)}}\\mathrm{e}^{ {{a}}x{{eval:-(a)*t;+}} }+{{p}}x{{q;+}}$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, $g$ comprise. Trouve ensuite $C$ avec la condition."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*p}}x{{eval:p+a*q;+}}$$\n\nLa fonction $g$ définie sur $\\mathbb{R}$ par $g(x)={{p}}x{{q;+}}$ est solution de (E).\n\nLa solution $h$ de (E) sur $\\mathbb{R}$ telle que $h({{t}})={{y}}$ est définie par :\n\n$h(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "t",
+					"expression": "1|2|-1"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["p+a*q != 0", "p*t+q != 0", "abs(y-(p*t+q)) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-(p*t+q)}}\\mathrm{e}^{ {{eval:-a}}x{{eval:-(-a)*t;+}} }+{{p}}x{{q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{eval:-a}}x{{eval:-(-a)*t;+}} }+{{p}}x{{q;+}}",
+							"label": "C = valeur imposée",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+						},
+						{
+							"answer": "{{eval:y-(p*t+q)}}\\mathrm{e}^{ {{eval:-a}}x{{eval:-(-a)*t;+}} }",
+							"label": "g oubliée",
+							"message": "Il manque la solution particulière $g$."
+						},
+						{
+							"answer": "{{eval:y-(p*t+q)}}\\mathrm{e}^{ {{eval:-a}}x }+{{p}}x{{q;+}}",
+							"label": "Condition prise en 0",
+							"message": "La condition est donnée en ${{t}}$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y{{eval:a*p;+}}x{{eval:p+a*q;+}}$. Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }+{{p}}x{{q;+}}$.",
+					"$h({{t}})=C\\mathrm{e}^{ {{eval:(-a)*t}} }{{eval:p*t+q;+}}={{y}}$, donc $C={{eval:y-(p*t+q)}}\\mathrm{e}^{ {{eval:-(-a)*t}} }$.",
+					"$h(x)={{eval:y-(p*t+q)}}\\mathrm{e}^{ {{eval:-a}}x{{eval:-(-a)*t;+}} }+{{p}}x{{q;+}}$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, $g$ comprise. Trouve ensuite $C$ avec la condition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x-2 }+3x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = valeur imposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["9\\mathrm{e}^{ 2x-2 }+3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+			}
+		},
+		{
+			"description": "g oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x-2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la solution particulière $g$."
+			}
+		},
+		{
+			"description": "Condition prise en 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x }+3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est donnée en $1$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["5\\mathrm{e}^{ -2x+2 }+3x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = valeur imposée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["9\\mathrm{e}^{ -2x+2 }+3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, $g$ comprise."
+			}
+		},
+		{
+			"description": "g oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["5\\mathrm{e}^{ -2x+2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la solution particulière $g$."
+			}
+		},
+		{
+			"description": "Condition prise en 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1",
+				"t": "1",
+				"y": "9"
+			},
+			"answers": ["5\\mathrm{e}^{ -2x }+3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est donnée en $1$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

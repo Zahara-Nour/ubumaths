@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLa fonction constante solution de $(E)$ est $x\\mapsto c$, avec $c=?$.",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -52,7 +52,7 @@
 			"hint": "Une fonction constante $x\\mapsto c$ a une dérivée nulle : remplace $y$ par $c$ et $y'$ par $0$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y{{b;+}}$$\n\nLa fonction constante solution de $(E)$ est $x\\mapsto c$, avec $c=?$.",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{b;+}}$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",
 			"variables": [
 				{
 					"name": "a",

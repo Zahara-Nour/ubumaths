@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-466"
+	},
+	"title": "Exprimer une grandeur en fonction du temps : cas 2",
+	"description": "Équation y′ = ay + b.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $y(t)$ la température d'un café, en degrés Celsius, au bout de $t$ minutes. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'=-{{eval:k/100;d}}y+{{eval:k*T/100;d}}$ et que $y(0)={{n}}$.\n\nExprime $y(t)$ en fonction de $t$.\n\n$y(t)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "70|75|80|85"
+				},
+				{
+					"name": "T",
+					"expression": "18..22"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n-T}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}",
+							"label": "C = valeur de départ",
+							"message": "Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C{{T;+}}={{n}}$."
+						},
+						{
+							"answer": "{{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }",
+							"label": "Solution constante oubliée",
+							"message": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+						},
+						{
+							"answer": "{{eval:n-T}}\\mathrm{e}^{ {{eval:k/100;d}}t }+{{T}}",
+							"label": "Signe de l'exposant",
+							"message": "Vérifie le signe de $a$ dans $y'=ay+b$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution constante vérifie $0=-{{eval:k/100;d}}c+{{eval:k*T/100;d}}$, donc $c={{T}}$.",
+					"$y(t)=C\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}$ et $y(0)=C+{{T}}={{n}}$, donc $C={{eval:n-T}}$.",
+					"$y(t)={{eval:n-T}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}$."
+				]
+			},
+			"hint": "Trouve la solution constante, ajoute-lui les solutions de $y'=ay$, puis trouve $C$ avec la valeur de départ."
+		},
+		{
+			"statement": "On note $y(t)$ la quantité de médicament dans le sang d'un patient sous perfusion, en milligrammes, au bout de $t$ heures. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'=-{{eval:k/100;d}}y+{{eval:k*T/100;d}}$ et que $y(0)={{n}}$.\n\nExprime $y(t)$ en fonction de $t$.\n\n$y(t)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12|15|21|24"
+				},
+				{
+					"name": "T",
+					"expression": "50|100|200"
+				},
+				{
+					"name": "n",
+					"expression": "5|10|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n-T}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}",
+							"label": "C = valeur de départ",
+							"message": "Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C{{T;+}}={{n}}$."
+						},
+						{
+							"answer": "{{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }",
+							"label": "Solution constante oubliée",
+							"message": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+						},
+						{
+							"answer": "{{eval:n-T}}\\mathrm{e}^{ {{eval:k/100;d}}t }+{{T}}",
+							"label": "Signe de l'exposant",
+							"message": "Vérifie le signe de $a$ dans $y'=ay+b$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution constante vérifie $0=-{{eval:k/100;d}}c+{{eval:k*T/100;d}}$, donc $c={{T}}$.",
+					"$y(t)=C\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}$ et $y(0)=C+{{T}}={{n}}$, donc $C={{eval:n-T}}$.",
+					"$y(t)={{eval:n-T}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}$."
+				]
+			},
+			"hint": "Trouve la solution constante, ajoute-lui les solutions de $y'=ay$, puis trouve $C$ avec la valeur de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["60\\mathrm{e}^{ -0.05t }+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["80\\mathrm{e}^{ -0.05t }+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C + 20 = 80$."
+			}
+		},
+		{
+			"description": "Solution constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["80\\mathrm{e}^{ -0.05t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["60\\mathrm{e}^{ 0.05t }+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $a$ dans $y'=ay+b$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["-90\\mathrm{e}^{ -0.15t }+100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["10\\mathrm{e}^{ -0.15t }+100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C + 100 = 10$."
+			}
+		},
+		{
+			"description": "Solution constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["10\\mathrm{e}^{ -0.15t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["-90\\mathrm{e}^{ 0.15t }+100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $a$ dans $y'=ay+b$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

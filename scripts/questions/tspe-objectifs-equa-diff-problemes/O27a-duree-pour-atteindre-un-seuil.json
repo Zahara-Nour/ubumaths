@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TSPE-464"
+	},
+	"title": "Trouver une durée ou une valeur limite : cas 1",
+	"description": "Durée pour atteindre un seuil.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $y(t)$ la masse, en grammes, d'une substance radioactive au bout de $t$ années. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'=-{{eval:k/100;d}}y$ et que $y(0)={{n}}$.\n\nAu bout de combien d'années la masse est-elle égale à ${{s}}$ grammes ?\n\nArrondis à l'unité.\n\n$?$ ans",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "200|300|500"
+				},
+				{
+					"name": "s",
+					"expression": "20|40|50|80"
+				}
+			],
+			"conditions": ["n/s >= 3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*ln(n/s)/k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(n-s)/(k*n))}}",
+							"label": "Vitesse constante",
+							"message": "La masse ne diminue pas à vitesse constante : exprime d'abord $y(t)$ avec une exponentielle."
+						},
+						{
+							"answer": "{{eval:round(ln(n/s))}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{eval:k/100;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y(t)={{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }$. On résout ${{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }={{s}}$.",
+					"$-{{eval:k/100;d}}t=\\ln\\left(\\dfrac{ {{s}} }{ {{n}} }\\right)$, donc $t=\\dfrac{\\ln({{s}}/{{n}})}{-{{eval:k/100;d}}}\\approx{{eval:round(100*ln(n/s)/k)}}$."
+				]
+			},
+			"hint": "Exprime d'abord $y(t)$, puis résous l'équation $y(t)={{s}}$ avec le logarithme."
+		},
+		{
+			"statement": "On note $y(t)$ la température d'un café, en degrés Celsius, au bout de $t$ minutes. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'=-{{eval:k/100;d}}y+{{eval:k*T/100;d}}$ et que $y(0)={{n}}$.\n\nAu bout de combien de minutes le café est-il à ${{s}}$ °C ?\n\nArrondis à l'unité.\n\n$?$ minutes",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "70|75|80|85"
+				},
+				{
+					"name": "T",
+					"expression": "18..22"
+				},
+				{
+					"name": "s",
+					"expression": "35|40|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*ln((n-T)/(s-T))/k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*ln(n/s)/k)}}",
+							"label": "Solution constante oubliée",
+							"message": "La solution de cette équation contient aussi une constante : ${{T}}$."
+						},
+						{
+							"answer": "{{eval:round(ln((n-T)/(s-T)))}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{eval:k/100;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y(t)={{eval:n-T}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}$. On résout ${{eval:n-T}}\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}={{s}}$, donc $\\mathrm{e}^{ -{{eval:k/100;d}}t }=\\dfrac{ {{eval:s-T}} }{ {{eval:n-T}} }$.",
+					"$t=\\dfrac{\\ln({{eval:s-T}}/{{eval:n-T}})}{-{{eval:k/100;d}}}\\approx{{eval:round(100*ln((n-T)/(s-T))/k)}}$."
+				]
+			},
+			"hint": "Exprime d'abord $y(t)$, puis résous l'équation $y(t)={{s}}$ avec le logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200",
+				"s": "50"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vitesse constante",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200",
+				"s": "50"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse ne diminue pas à vitesse constante : exprime d'abord $y \\left( t \\right)$ avec une exponentielle."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200",
+				"s": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $0.03$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20",
+				"s": "40"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20",
+				"s": "40"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La solution de cette équation contient aussi une constante : $20$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20",
+				"s": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $0.05$."
+			}
+		}
+	]
+}

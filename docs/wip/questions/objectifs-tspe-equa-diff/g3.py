@@ -3,7 +3,7 @@ from lib import *
 D='tspe-objectifs-equa-diff-resoudre'
 ay="{{a}}y"; axe=ex('{{a}}x'); axm=ex('{{eval:-a}}x'); A={'a':'2..6;±'}
 def QE(eq,ch,vs,er,st,h,dr,cond=(),dt=SR):
-    return V("On considère l'équation différentielle $(E)$ :\n\n$$"+eq+"$$\n\nLaquelle de ces fonctions est solution de $(E)$ "+dt+" ?\n\n"+choix(['$x\\mapsto '+c+'$' for c in ch]),vs,[B('0',*[(str(i+1),l,m) for i,(l,m) in enumerate(er)])],st,h,dr,cond)
+    return V("On considère l'équation différentielle (E) :\n\n$$"+eq+"$$\n\nLaquelle de ces fonctions est solution de (E) "+dt+" ?\n\n"+choix(['$x\\mapsto '+c+'$' for c in ch]),vs,[B('0',*[(str(i+1),l,m) for i,(l,m) in enumerate(er)])],st,h,dr,cond)
 T13="Reconnaître une solution d'une équation différentielle : cas %d"
 H13="Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
 M(D,'O13a-solution-y-prime-ay-plus-b',T13%1,"Équation y′ = ay + b, quatre fonctions au choix.",NB,'TSPE-466',2,75,[
@@ -63,7 +63,7 @@ M(D,'O15c-avec-une-condition',T15%3,"La solution qui prend une valeur donnée en
 # O16 : solution constante
 T16="Trouver la solution constante de y′ = ay + b : cas %d"
 H16="Une fonction constante $x\\mapsto c$ a une dérivée nulle : remplace $y$ par $c$ et $y'$ par $0$."
-def sc(eq,rep,errs,vs,st,dr,cond=()): return V("On considère l'équation différentielle $(E)$ :\n\n$$"+eq+"$$\n\nLa fonction constante solution de $(E)$ est $x\\mapsto c$, avec $c=?$.",vs,[B(rep,*errs)],["On remplace $y$ par $c$ et $y'$ par $0$ : "+st[0],st[1]],H16,dr,cond)
+def sc(eq,rep,errs,vs,st,dr,cond=()): return V("On considère l'équation différentielle (E) :\n\n$$"+eq+"$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",vs,[B(rep,*errs)],["On remplace $y$ par $c$ et $y'$ par $0$ : "+st[0],st[1]],H16,dr,cond)
 SI="Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
 M(D,'O16a-solution-constante',T16%1,"Équation y′ = ay + b.",NB,'TSPE-469',1,45,[
  sc("y'={{a}}y{{eval:-a*m;+}}",'{{m}}',[('{{eval:-m}}','Signe',SI),('{{eval:-a*m}}','Division oubliée',"Il reste à diviser par ${{a}}$.")],{'a':'2..9;±','m':'2..9;±'},["$0={{a}}c{{eval:-a*m;+}}$.","${{a}}c={{eval:a*m}}$, donc $c={{m}}$."],{'a':2,'m':3}),

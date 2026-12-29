@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -44,7 +44,7 @@
 			"hint": "Isole d'abord $y'$ pour lire $a$ et $b$ dans $y'=ay+b$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$${{p}}y'={{eval:p*a}}y{{eval:-p*a*m;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'={{eval:p*a}}y{{eval:-p*a*m;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "p",
@@ -78,7 +78,7 @@
 			"hint": "Isole d'abord $y'$ pour lire $a$ et $b$ dans $y'=ay+b$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'{{eval:a*m;+}}={{a}}y$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'{{eval:a*m;+}}={{a}}y$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "a",

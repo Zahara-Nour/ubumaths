@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y$$\n\nLa solution $f$ de $(E)$ sur $\\mathbb{R}$ telle que $f(0)={{k}}$ est définie par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f(0)={{k}}$ est définie par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -58,7 +58,7 @@
 			"hint": "Écris les solutions $x\\mapsto C\\mathrm{e}^{ax}$, puis remplace $x$ par $0$ pour trouver $C$."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'+{{a}}y=0$$\n\nLa solution $f$ de $(E)$ sur $\\mathbb{R}$ telle que $f(0)={{k}}$ est définie par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y=0$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f(0)={{k}}$ est définie par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "a",

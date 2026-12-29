@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TSPE-464"
+	},
+	"title": "Exprimer une grandeur en fonction du temps : cas 1",
+	"description": "Équation y′ = ay.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $y(t)$ la masse, en grammes, d'une substance radioactive au bout de $t$ années. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'=-{{eval:k/100;d}}y$ et que $y(0)={{n}}$.\n\nExprime $y(t)$ en fonction de $t$.\n\n$y(t)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "50|100|200|300|500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\mathrm{e}^{ {{eval:k/100;d}}t }",
+							"label": "Signe de l'exposant",
+							"message": "Vérifie le signe de $a$ dans $y'=ay$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ -{{eval:k/100;d}}t }",
+							"label": "Valeur de départ oubliée",
+							"message": "Cette fonction vaut $1$ au départ, pas ${{n}}$."
+						},
+						{
+							"answer": "{{n}}-{{eval:k/100;d}}t",
+							"label": "Évolution affine",
+							"message": "$y'$ n'est pas constante : l'évolution n'est pas affine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une équation $y'=ay$ avec $a=-{{eval:k/100;d}}$ : $y(t)=C\\mathrm{e}^{ -{{eval:k/100;d}}t }$.",
+					"$y(0)=C={{n}}$, donc $y(t)={{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }$."
+				]
+			},
+			"hint": "Les solutions de $y'=ay$ sont les fonctions $t\\mapsto C\\mathrm{e}^{at}$. Trouve $C$ avec la valeur de départ."
+		},
+		{
+			"statement": "On note $y(t)$ le nombre de bactéries, en milliers, dans une culture au bout de $t$ heures. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'={{eval:k/100;d}}y$ et que $y(0)={{n}}$.\n\nExprime $y(t)$ en fonction de $t$.\n\n$y(t)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12|15|21|24|32|35"
+				},
+				{
+					"name": "n",
+					"expression": "10|20|30|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}\\mathrm{e}^{ {{eval:k/100;d}}t }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }",
+							"label": "Signe de l'exposant",
+							"message": "Vérifie le signe de $a$ dans $y'=ay$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:k/100;d}}t }",
+							"label": "Valeur de départ oubliée",
+							"message": "Cette fonction vaut $1$ au départ, pas ${{n}}$."
+						},
+						{
+							"answer": "{{n}}+{{eval:k/100;d}}t",
+							"label": "Évolution affine",
+							"message": "$y'$ n'est pas constante : l'évolution n'est pas affine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une équation $y'=ay$ avec $a={{eval:k/100;d}}$ : $y(t)=C\\mathrm{e}^{ {{eval:k/100;d}}t }$.",
+					"$y(0)=C={{n}}$, donc $y(t)={{n}}\\mathrm{e}^{ {{eval:k/100;d}}t }$."
+				]
+			},
+			"hint": "Les solutions de $y'=ay$ sont les fonctions $t\\mapsto C\\mathrm{e}^{at}$. Trouve $C$ avec la valeur de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200"
+			},
+			"answers": ["200\\mathrm{e}^{ -0.03t }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200"
+			},
+			"answers": ["200\\mathrm{e}^{ 0.03t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $a$ dans $y'=ay$."
+			}
+		},
+		{
+			"description": "Valeur de départ oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200"
+			},
+			"answers": ["\\mathrm{e}^{ -0.03t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction vaut $1$ au départ, pas $200$."
+			}
+		},
+		{
+			"description": "Évolution affine",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200"
+			},
+			"answers": ["200-0.03t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'$ n'est pas constante : l'évolution n'est pas affine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "21",
+				"n": "20"
+			},
+			"answers": ["20\\mathrm{e}^{ 0.21t }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "21",
+				"n": "20"
+			},
+			"answers": ["20\\mathrm{e}^{ -0.21t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $a$ dans $y'=ay$."
+			}
+		},
+		{
+			"description": "Valeur de départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "21",
+				"n": "20"
+			},
+			"answers": ["\\mathrm{e}^{ 0.21t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction vaut $1$ au départ, pas $20$."
+			}
+		},
+		{
+			"description": "Évolution affine",
+			"variationIndex": 1,
+			"variables": {
+				"k": "21",
+				"n": "20"
+			},
+			"answers": ["20+0.21t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'$ n'est pas constante : l'évolution n'est pas affine."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -39,7 +39,7 @@
 			"hint": "Les solutions de $y'=ay$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$. Repère $a$, avec son signe."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'=\\dfrac{y}{ {{k}} }$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=\\dfrac{y}{ {{k}} }$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -64,7 +64,7 @@
 			"hint": "Les solutions de $y'=ay$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$. Repère $a$, avec son signe."
 		},
 		{
-			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'=-y$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=-y$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
 			"variables": [
 				{
 					"name": "z",
