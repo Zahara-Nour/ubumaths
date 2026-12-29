@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Équations différentielles » (Tle spé)
 date: 2026-12-29
-status: étape 1, liste proposée
+status: étape 2, paquets
 ---
 
 # Objectifs du chapitre « Trouver une fonction à partir de sa vitesse de variation : les équations différentielles » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé fait, liste de 27 objectifs en cinq groupes proposée le 2026-12-29, pas encore validée.
-- **Prochaine action** : après la validation, étape 2, paquets du premier groupe.
-- **En attente de David** : validation de la liste (étape 1).
+- **État** : relevé fait, liste de 27 objectifs en cinq groupes validée par David le 2026-12-29, telle quelle.
+- **Prochaine action** : étape 2, paquets du premier groupe à proposer.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Six sections, dont « Les exercices » (`3bd010c4`). Seule la série de préparation est rangée dans une section.
 - Le logarithme et la trigonométrie sont vus avant ce chapitre ; les intégrales viennent après.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle, ajouts 25 et 27 compris)
 
 **Trouver une primitive**
 
