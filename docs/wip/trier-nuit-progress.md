@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29, tri de la nuit du 2026-12-29._
+_Mis à jour le 2026-12-29, tri de la nuit du 2026-12-29, PR #4799 mergée._
 
 - **État** : nuit du 2026-12-29 triée : 7 rouges nouveaux, trois tests. #2574 recalé (plus de photo Google affichée), #1599/#1600/#1588 corrigé (course à la connexion), `cahier-pastilles-auto` = E107, laissé rouge. Aucun vrai défaut neuf. Les suivis de la nuit du 28 sont tous verts, WebKit compris.
 - **Prochaine action** : à la prochaine nuit, vérifier #2574 sous WebKit (pas rejoué de jour) et `gamification` #1599/#1600/#1588 sur Chrome. E107 et E127 se prennent par `/prendre-lot`.
-- **En attente de David** : merger la PR de la branche `test/verifs-nuit-2026-12-29`.
+- **En attente de David** : rien.
 - **Rouges à ne pas retrier** : E107, E120, E127 (`pages-prof-admin` #1764/#1767), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-29`, `test/verifs-nuit-2026-12-29` (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Worktree / branche** : aucun pour la nuit du 29 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -35,7 +35,7 @@ Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `edit
 
 _Main joué : f21a270d23. 7 rouges nouveaux (trois tests), 0 preuve cassée ; 6528 verts, 17 rouges,
 6 instables, 664 sautés. La nuit a ouvert le tri. Rejoué sur f21a270d23 (Chrome, Firefox, Android ;
-WebKit jamais de jour), PR de la branche `test/verifs-nuit-2026-12-29`._
+WebKit jamais de jour), PR #4799._
 
 - **palotin-paquet7 › #2574 catalogue rempli** (cinq navigateurs, deux essais) : **défaut du test,
   changement voulu** 4dab1e3ddb (décision de David du 2026-12-28 : plus aucune photo Google
