@@ -21,5 +21,14 @@
 	"$f$ n'est pas proportionnelle à $x$ : utilise la période, puis $f(0)$.": "$f$ n'est pas proportionnelle à $x$ : utilise la période, puis $f\\left( 0 \\right)$.",
 	"$f$ a pour période $2\\pi$ : le morceau entre $0$ et $\\pi$ ne se répète pas tel quel entre $\\pi$ et $2\\pi$.": "$f$ a pour période $2 \\pi$ : le morceau entre $0$ et $\\pi$ ne se répète pas tel quel entre $\\pi$ et $2 \\pi$.",
 	"Ajouter la période ne change pas la valeur : reprends celle de $f(-1)$.": "Ajouter la période ne change pas la valeur : reprends celle de $f\\left( -1 \\right)$.",
-	"Ajouter la période ne change pas la valeur : reprends celle de $f(-2)$.": "Ajouter la période ne change pas la valeur : reprends celle de $f\\left( -2 \\right)$."
+	"Ajouter la période ne change pas la valeur : reprends celle de $f(-2)$.": "Ajouter la période ne change pas la valeur : reprends celle de $f\\left( -2 \\right)$.",
+	"Divise aussi $2k\\pi$ par le coefficient de $x$ : cela ajoute des solutions dans l'intervalle.": "Divise aussi $2 k \\pi$ par le coefficient de $x$ : cela ajoute des solutions dans l'intervalle.",
+	"Ce sont les valeurs de $2x$ : divise-les pour trouver $x$.": "Ce sont les valeurs de $2 x$ : divise-les pour trouver $x$.",
+	"Ce sont les valeurs de $3x$ : divise-les pour trouver $x$.": "Ce sont les valeurs de $3 x$ : divise-les pour trouver $x$.",
+	"Ces valeurs ne sont pas dans l'intervalle demandé : ajoute $\\pi$, la moitié de $2\\pi$.": "Ces valeurs ne sont pas dans l'intervalle demandé : ajoute $\\pi$, la moitié de $2 \\pi$.",
+	"Le second point de même sinus est celui de $\\pi-x$, pas la fin de l'intervalle.": "Le second point de même sinus est celui de $\\pi - x$, pas la fin de l'intervalle.",
+	"$\\pi-x$ a le même sinus que $x$, pas le même cosinus. Pour le cosinus, le second point est celui de $-x$.": "$\\pi - x$ a le même sinus que $x$, pas le même cosinus. Pour le cosinus, le second point est celui de $-x$.",
+	"Cette valeur n'est pas dans l'intervalle demandé : ajoute ou retire un tour, $2\\pi$.": "Cette valeur n'est pas dans l'intervalle demandé : ajoute ou retire un tour, $2 \\pi$.",
+	"$-x$ a le même cosinus que $x$, pas le même sinus. Pour le sinus, le second point est celui de $\\pi-x$.": "$-x$ a le même cosinus que $x$, pas le même sinus. Pour le sinus, le second point est celui de $\\pi - x$.",
+	"$2\\pi$ n'est pas dans $\\left[0\\,;2\\pi\\right[$, et il correspond au même point que $0$.": "$2 \\pi$ n'est pas dans $\\left[0\\,;2\\pi\\right[$, et il correspond au même point que $0$."
 }

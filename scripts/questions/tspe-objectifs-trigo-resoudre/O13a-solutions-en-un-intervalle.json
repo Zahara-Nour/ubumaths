@@ -1,0 +1,390 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > inéquations",
+		"point": "TSPE-458"
+	},
+	"title": "Résoudre une inéquation avec sin : cas 1",
+	"description": "Solutions en un seul intervalle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $\\sin x\\geqslant{{if:n==2|\\dfrac{1}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{\\sqrt{3}}{2}}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-\\pi;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}]\\cup[{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}};\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\sin x$ est plus petit : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}[",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+						},
+						{
+							"answer": "[{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}]",
+							"label": "Sinus et cosinus échangés",
+							"message": "$\\sin x$ se lit sur l'axe des ordonnées : trace une droite horizontale."
+						},
+						{
+							"answer": "[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};\\pi]",
+							"label": "π − x oublié",
+							"message": "Le second point de même sinus est celui de $\\pi-x$, pas la fin de l'intervalle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur le cercle, on garde les points situés au-dessus de la droite horizontale d'ordonnée ${{if:n==2|\\dfrac{1}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==2|pi/6, 5*pi/6}}{{if:n==3|pi/4, 3*pi/4}}{{if:n==4|pi/3, 2*pi/3}}\nequation: sin(x) >= sin({{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"$S=\\left[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}\\right]$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\sin x$ est assez grand, puis lis-le dans l'intervalle demandé."
+		},
+		{
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $2\\sin x{{if:n==-2|+1}}{{if:n==-3|+\\sqrt{2}}}{{if:n==-4|+\\sqrt{3}}}<0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "-2|-3|-4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{if:n==-2|-\\frac{5\\pi}{6}}}{{if:n==-3|-\\frac{3\\pi}{4}}}{{if:n==-4|-\\frac{2\\pi}{3}}};{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}[",
+					"expectedErrors": [
+						{
+							"answer": "[-\\pi;{{if:n==-2|-\\frac{5\\pi}{6}}}{{if:n==-3|-\\frac{3\\pi}{4}}}{{if:n==-4|-\\frac{2\\pi}{3}}}[\\cup]{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}};\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\sin x$ est plus grand : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "[{{if:n==-2|-\\frac{5\\pi}{6}}}{{if:n==-3|-\\frac{3\\pi}{4}}}{{if:n==-4|-\\frac{2\\pi}{3}}};{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}]",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+						},
+						{
+							"answer": "[-\\pi;{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}[",
+							"label": "Second point oublié",
+							"message": "Le second point de même sinus est celui de $\\pi-x$, pas la fin de l'intervalle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : $\\sin x<{{if:n==-2|-\\dfrac{1}{2}}}{{if:n==-3|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==-4|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"Sur le cercle, on garde les points situés en dessous de la droite horizontale d'ordonnée ${{if:n==-2|-\\dfrac{1}{2}}}{{if:n==-3|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==-4|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==-2|-5*pi/6, -pi/6}}{{if:n==-3|-3*pi/4, -pi/4}}{{if:n==-4|-2*pi/3, -pi/3}}\nequation: sin(x) < sin({{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"$S=\\left]{{if:n==-2|-\\frac{5\\pi}{6}}}{{if:n==-3|-\\frac{3\\pi}{4}}}{{if:n==-4|-\\frac{2\\pi}{3}}};{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}\\right[$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\sin x$ est assez petit, puis lis-le dans l'intervalle demandé."
+		},
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right]$ l'inéquation $2\\sin x{{if:n==2|-1}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-\\sqrt{3}}}>0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}[\\cup]{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}};2\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\sin x$ est plus petit : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}]",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+						},
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};2\\pi]",
+							"label": "π − x oublié",
+							"message": "Le second point de même sinus est celui de $\\pi-x$, pas la fin de l'intervalle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : $\\sin x>{{if:n==2|\\dfrac{1}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{\\sqrt{3}}{2}}}$.",
+					"Sur le cercle, on garde les points situés au-dessus de la droite horizontale d'ordonnée ${{if:n==2|\\dfrac{1}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==2|pi/6, 5*pi/6}}{{if:n==3|pi/4, 3*pi/4}}{{if:n==4|pi/3, 2*pi/3}}\nequation: sin(x) > sin({{n}}*pi/12)\nmode: arc\nmesures: 0-2pi\n```",
+					"$S=\\left]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}\\right[$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\sin x$ est assez grand, puis lis-le dans l'intervalle demandé."
+		},
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right]$ l'inéquation $\\sin x\\leqslant{{if:n==-2|-\\dfrac{1}{2}}}{{if:n==-3|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==-4|-\\dfrac{\\sqrt{3}}{2}}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "-2|-3|-4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{if:n==-2|\\frac{7\\pi}{6}}}{{if:n==-3|\\frac{5\\pi}{4}}}{{if:n==-4|\\frac{4\\pi}{3}}};{{if:n==-2|\\frac{11\\pi}{6}}}{{if:n==-3|\\frac{7\\pi}{4}}}{{if:n==-4|\\frac{5\\pi}{3}}}]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==-2|\\frac{7\\pi}{6}}}{{if:n==-3|\\frac{5\\pi}{4}}}{{if:n==-4|\\frac{4\\pi}{3}}}]\\cup[{{if:n==-2|\\frac{11\\pi}{6}}}{{if:n==-3|\\frac{7\\pi}{4}}}{{if:n==-4|\\frac{5\\pi}{3}}};2\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\sin x$ est plus grand : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "]{{if:n==-2|\\frac{7\\pi}{6}}}{{if:n==-3|\\frac{5\\pi}{4}}}{{if:n==-4|\\frac{4\\pi}{3}}};{{if:n==-2|\\frac{11\\pi}{6}}}{{if:n==-3|\\frac{7\\pi}{4}}}{{if:n==-4|\\frac{5\\pi}{3}}}[",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+						},
+						{
+							"answer": "[{{if:n==-2|\\frac{7\\pi}{6}}}{{if:n==-3|\\frac{5\\pi}{4}}}{{if:n==-4|\\frac{4\\pi}{3}}};2\\pi]",
+							"label": "Second point oublié",
+							"message": "Le second point de même sinus est celui de $\\pi-x$, pas la fin de l'intervalle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur le cercle, on garde les points situés en dessous de la droite horizontale d'ordonnée ${{if:n==-2|-\\dfrac{1}{2}}}{{if:n==-3|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==-4|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==-2|7*pi/6, 11*pi/6}}{{if:n==-3|5*pi/4, 7*pi/4}}{{if:n==-4|4*pi/3, 5*pi/3}}\nequation: sin(x) <= sin({{n}}*pi/12)\nmode: arc\nmesures: 0-2pi\n```",
+					"$S=\\left[{{if:n==-2|\\frac{7\\pi}{6}}}{{if:n==-3|\\frac{5\\pi}{4}}}{{if:n==-4|\\frac{4\\pi}{3}}};{{if:n==-2|\\frac{11\\pi}{6}}}{{if:n==-3|\\frac{7\\pi}{4}}}{{if:n==-4|\\frac{5\\pi}{3}}}\\right]$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\sin x$ est assez petit, puis lis-le dans l'intervalle demandé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["[\\frac{\\pi}{6};\\frac{5\\pi}{6}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["[-\\pi;\\frac{\\pi}{6}]\\cup[\\frac{5\\pi}{6};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\sin x$ est plus petit : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["]\\frac{\\pi}{6};\\frac{5\\pi}{6}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+			}
+		},
+		{
+			"description": "Sinus et cosinus échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["[-\\frac{\\pi}{6};\\frac{\\pi}{6}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin x$ se lit sur l'axe des ordonnées : trace une droite horizontale."
+			}
+		},
+		{
+			"description": "π − x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["[\\frac{\\pi}{6};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second point de même sinus est celui de $\\pi - x$, pas la fin de l'intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-3"
+			},
+			"answers": ["]-\\frac{3\\pi}{4};-\\frac{\\pi}{4}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-3"
+			},
+			"answers": ["[-\\pi;-\\frac{3\\pi}{4}[\\cup]-\\frac{\\pi}{4};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\sin x$ est plus grand : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-3"
+			},
+			"answers": ["[-\\frac{3\\pi}{4};-\\frac{\\pi}{4}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Second point oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-3"
+			},
+			"answers": ["[-\\pi;-\\frac{\\pi}{4}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second point de même sinus est celui de $\\pi - x$, pas la fin de l'intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["]\\frac{\\pi}{3};\\frac{2\\pi}{3}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["[0;\\frac{\\pi}{3}[\\cup]\\frac{2\\pi}{3};2\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\sin x$ est plus petit : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["[\\frac{\\pi}{3};\\frac{2\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+			}
+		},
+		{
+			"description": "π − x oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["]\\frac{\\pi}{3};2\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second point de même sinus est celui de $\\pi - x$, pas la fin de l'intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-2"
+			},
+			"answers": ["[\\frac{7\\pi}{6};\\frac{11\\pi}{6}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-2"
+			},
+			"answers": ["[0;\\frac{7\\pi}{6}]\\cup[\\frac{11\\pi}{6};2\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\sin x$ est plus grand : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-2"
+			},
+			"answers": ["]\\frac{7\\pi}{6};\\frac{11\\pi}{6}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+			}
+		},
+		{
+			"description": "Second point oublié",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-2"
+			},
+			"answers": ["[\\frac{7\\pi}{6};2\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second point de même sinus est celui de $\\pi - x$, pas la fin de l'intervalle."
+			}
+		}
+	]
+}

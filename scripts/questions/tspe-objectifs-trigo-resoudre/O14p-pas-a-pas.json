@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > inéquations",
+		"point": "TSPE-458"
+	},
+	"title": "Trouver le signe d'une expression avec cos ou sin : pas à pas",
+	"description": "Trois étapes guidées.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur $\\left[0\\,;\\pi\\right]$, on étudie le signe de l'expression $A(x)=2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}$.\n\n$A(x)=0$ pour $x=?$\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}{{if:n==8|\\frac{\\pi}{3}}}{{if:n==9|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{6}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)=0$ quand $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$, donc en $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Sur $\\left[0\\,;\\pi\\right]$, le cosinus diminue : $A(x)$ est positif avant ${{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$, négatif après."
+				]
+			},
+			"hint": "Isole $\\cos x$ pour trouver la valeur qui annule $A(x)$. Sur $\\left[0\\,;\\pi\\right]$, $\\cos x$ diminue quand $x$ augmente."
+		},
+		{
+			"statement": "Sur $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$, on étudie le signe de l'expression $A(x)=2\\sin x{{if:n==2|-1}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-\\sqrt{3}}}{{if:n==-2|+1}}{{if:n==-3|+\\sqrt{2}}}{{if:n==-4|+\\sqrt{3}}}$.\n\n$A(x)=0$ pour $x=?$\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|-2|-3|-4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==-2|\\frac{\\pi}{6}}}{{if:n==-3|\\frac{\\pi}{4}}}{{if:n==-4|\\frac{\\pi}{3}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}};\\frac{\\pi}{2}]",
+					"expectedErrors": [
+						{
+							"answer": "[-\\frac{\\pi}{2};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[-\\frac{\\pi}{2};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}};\\frac{\\pi}{2}]",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)=0$ quand $\\sin x={{if:n==2|\\dfrac{1}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{\\sqrt{3}}{2}}}{{if:n==-2|-\\dfrac{1}{2}}}{{if:n==-3|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==-4|-\\dfrac{\\sqrt{3}}{2}}}$, donc en $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}$.",
+					"Sur $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$, le sinus augmente : $A(x)$ est négatif avant ${{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==-2|-\\frac{\\pi}{6}}}{{if:n==-3|-\\frac{\\pi}{4}}}{{if:n==-4|-\\frac{\\pi}{3}}}$, positif après."
+				]
+			},
+			"hint": "Isole $\\sin x$ pour trouver la valeur qui annule $A(x)$. Sur $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$, $\\sin x$ augmente quand $x$ augmente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "[0;\\frac{\\pi}{3}[", "]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "[0;\\frac{\\pi}{3}[", "]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "]\\frac{\\pi}{3};\\pi]", "]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "[0;\\frac{\\pi}{3}[", "[0;\\frac{\\pi}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"]\\frac{\\pi}{6};\\frac{\\pi}{2}]",
+				"[-\\frac{\\pi}{2};\\frac{\\pi}{6}["
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": [
+				"-\\frac{\\pi}{6}",
+				"]\\frac{\\pi}{6};\\frac{\\pi}{2}]",
+				"[-\\frac{\\pi}{2};\\frac{\\pi}{6}["
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"[-\\frac{\\pi}{2};\\frac{\\pi}{6}[",
+				"[-\\frac{\\pi}{2};\\frac{\\pi}{6}["
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"]\\frac{\\pi}{6};\\frac{\\pi}{2}]",
+				"]\\frac{\\pi}{6};\\frac{\\pi}{2}]"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		}
+	]
+}

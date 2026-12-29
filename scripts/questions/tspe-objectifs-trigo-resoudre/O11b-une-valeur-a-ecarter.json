@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > équations",
+		"point": "TSPE-457"
+	},
+	"title": "Résoudre une équation du second degré en cos x ou en sin x : cas 2",
+	"description": "Une valeur de X hors de [−1 ; 1].",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $2\\cos^2 x{{eval:-(2*k+s);+}}\\cos x{{eval:s*k;+}}=0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} \\right\\}|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} \\right\\}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tout rejeté",
+							"message": "L'autre valeur de $X$ est comprise entre $-1$ et $1$ : elle donne des solutions."
+						},
+						{
+							"answer": "{{if:s==1|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} \\right\\}|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} \\right\\}}}",
+							"label": "Signe des racines",
+							"message": "Vérifie le signe de la valeur de $X$ en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "{{if:s==1|\\left\\{ \\frac{\\pi}{3} \\right\\}|\\left\\{ \\frac{2\\pi}{3} \\right\\}}}",
+							"label": "Une seule solution",
+							"message": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $X=\\cos x$ : $2X^2{{eval:-(2*k+s);+}}X{{eval:s*k;+}}=0$, dont les racines sont ${{if:s==1|\\dfrac{1}{2}|-\\dfrac{1}{2}}}$ et ${{k}}$.",
+					"$\\cos x={{k}}$ est impossible : on écarte cette valeur.",
+					"$\\cos x={{if:s==1|\\dfrac{1}{2}|-\\dfrac{1}{2}}}$ donne $S={{if:s==1|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} \\right\\}|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} \\right\\}}}$."
+				]
+			},
+			"hint": "Pose $X=\\cos x$, résous l'équation du second degré en $X$, puis cherche les $x$ pour chaque valeur de $X$ comprise entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right[$ l'équation $2\\sin^2 x{{eval:-(2*k+s);+}}\\sin x{{eval:s*k;+}}=0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} \\right\\}|\\left\\{ \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tout rejeté",
+							"message": "L'autre valeur de $X$ est comprise entre $-1$ et $1$ : elle donne des solutions."
+						},
+						{
+							"answer": "{{if:s==1|\\left\\{ \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} \\right\\}}}",
+							"label": "Signe des racines",
+							"message": "Vérifie le signe de la valeur de $X$ en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "{{if:s==1|\\left\\{ \\frac{\\pi}{6} \\right\\}|\\left\\{ \\frac{7\\pi}{6} \\right\\}}}",
+							"label": "Une seule solution",
+							"message": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $X=\\sin x$ : $2X^2{{eval:-(2*k+s);+}}X{{eval:s*k;+}}=0$, dont les racines sont ${{if:s==1|\\dfrac{1}{2}|-\\dfrac{1}{2}}}$ et ${{k}}$.",
+					"$\\sin x={{k}}$ est impossible : on écarte cette valeur.",
+					"$\\sin x={{if:s==1|\\dfrac{1}{2}|-\\dfrac{1}{2}}}$ donne $S={{if:s==1|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} \\right\\}|\\left\\{ \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}}}$."
+				]
+			},
+			"hint": "Pose $X=\\sin x$, résous l'équation du second degré en $X$, puis cherche les $x$ pour chaque valeur de $X$ comprise entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\cos^2 x{{eval:-(j+k);+}}\\cos x{{eval:j*k;+}}=0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "-5..-2"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["abs(j+k) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{j}} ; {{k}} \\right\\}",
+							"label": "Valeurs de X",
+							"message": "${{j}}$ et ${{k}}$ sont les valeurs de $X=\\cos x$, pas celles de $x$."
+						},
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "{0} au lieu de ∅",
+							"message": "L'ensemble qui contient seulement $0$ n'est pas vide : l'ensemble vide s'écrit $\\varnothing$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $X=\\cos x$ : $X^2{{eval:-(j+k);+}}X{{eval:j*k;+}}=0$, dont les racines sont ${{j}}$ et ${{k}}$.",
+					"Un cosinus reste entre $-1$ et $1$ : aucune des deux valeurs ne convient, l'équation n'a pas de solution."
+				]
+			},
+			"hint": "Pose $X=\\cos x$, résous l'équation du second degré en $X$, puis cherche les $x$ pour chaque valeur de $X$ comprise entre $-1$ et $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout rejeté",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'autre valeur de $X$ est comprise entre $-1$ et $1$ : elle donne des solutions."
+			}
+		},
+		{
+			"description": "Signe des racines",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la valeur de $X$ en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout rejeté",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'autre valeur de $X$ est comprise entre $-1$ et $1$ : elle donne des solutions."
+			}
+		},
+		{
+			"description": "Signe des racines",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la valeur de $X$ en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{6} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "-2",
+				"k": "4"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs de X",
+			"variationIndex": 2,
+			"variables": {
+				"j": "-2",
+				"k": "4"
+			},
+			"answers": ["\\left\\{ -2 ; 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2$ et $4$ sont les valeurs de $X=\\cos x$, pas celles de $x$."
+			}
+		},
+		{
+			"description": "{0} au lieu de ∅",
+			"variationIndex": 2,
+			"variables": {
+				"j": "-2",
+				"k": "4"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble qui contient seulement $0$ n'est pas vide : l'ensemble vide s'écrit $\\varnothing$."
+			}
+		}
+	]
+}
