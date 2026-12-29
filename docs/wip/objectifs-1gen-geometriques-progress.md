@@ -8,12 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; les 28 modèles neufs sont en prod, en brouillon, rangés et tagués (#4840, #4846, migration
-  `20261229190807` appliquée et vérifiée). Simulation de `publier-lot.ts` : 28 passent, 0 refus.
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger les « À revoir », puis publication par David
-  (deux dossiers, chemin absolu du worktree) ; ensuite étape 4, le fichier des objectifs.
-- **En attente de David** : la relecture dans `/dev/modeles?statut=draft&titre=…`, avec les titres « géométrique » (18), « évolution » (7),
-  « motif » (2) et « nuage » (2, dont un déjà vu).
+- **État** : étape 4 ; les 28 modèles sont validés et publiés (David, 2026-12-29). `1_GEN-geometriques.json` écrit : 14 objectifs,
+  62 modèles, section « Les exercices », simulation à 0 refus. Rien d'écrit en prod pour les objectifs.
+- **Prochaine action** : accord obtenu → ôter les 6 séries de `scripts/series/chapitres/1_GEN-geometriques.json`, simuler
+  `creer-series-chapitre.ts`, PR, merge ; David lance `creer-objectifs-chapitre.ts --publier` puis
+  `retirer-series-remplacees.ts --publier`.
+- **En attente de David** : l'accord pour retirer les 6 séries Applications et Problèmes (rattachées à ce seul modèle de
+  chapitre, ni classe, ni évaluation).
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
