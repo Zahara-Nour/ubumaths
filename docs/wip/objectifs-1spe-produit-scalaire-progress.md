@@ -8,9 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste des 27 objectifs (étape 1) et paquets des 6 groupes (étape 2) validés ; 61 modèles à créer, aucun écrit.
-- **Prochaine action** : étape 3 : écrire les modèles du groupe 1 (couvrir-un-niveau.md § 5 à 8).
-- **En attente de David** : rien pour l'instant.
+- **État** : liste des 27 objectifs (étape 1) et paquets des 6 groupes (étape 2) validés ; étape 3 : les 61 modèles
+  sont écrits, contrôlés et essayés en base locale ; pas encore en prod.
+- **Prochaine action** : après la création des brouillons : commiter les ids, migration de rangement (nœud + point), relecture.
+- **En attente de David** : créer les 61 brouillons en prod (`create-questions --publier`, 6 dossiers).
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -206,3 +207,15 @@ chapitre). Les modèles repris ne servent que dans ce chapitre.
 27. Problème concret
     - M'entraîner : `4df68d0d`.
     - Me tester, à créer : trouver une longueur ; trouver un angle.
+
+## Étape 3 : les 61 modèles (2026-12-29)
+
+Générateurs `docs/wip/questions/objectifs-1spe-prodscal-<groupe>.py`, briques dans `objectifs_1spe_prodscal_commun.py`,
+contrôles par `controler-1spe-prodscal.sh <groupe>`. Dossiers `scripts/questions/1spe-objectifs-produit-scalaire-<groupe>/` :
+calculer (16), normes (8), base (7), orthogonalite (11), angles (9), lieux (10).
+
+- Specs vertes, 0 refus en simulation, 319 variations photographiées, 0 débordement sur téléphone ; essai réel : 61
+  réponses justes acceptées, 61 fausses refusées.
+- `photos-du-lot.ts` : attend la fin du chargement des figures, et signale une formule coupée au bord de la carte (elle ne
+  sortait pas de l'écran, le détecteur ne la voyait pas).
+- Un nombre à 6 chiffres sans espace est jugé mal écrit (`unoptimal_form`) : garder des résultats plus petits.
