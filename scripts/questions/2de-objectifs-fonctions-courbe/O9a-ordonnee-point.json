@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-447"
+	},
+	"title": "Trouver une coordonnée d'un point de la courbe : cas 1",
+	"description": "L'ordonnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-x^2{{b;+}}x{{c;+}}$ ; on note $\\mathcal{C}_f$ sa courbe. Le point $A$ de $\\mathcal{C}_f$ a pour abscisse ${{n}}$.\n\n$y_A=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				}
+			],
+			"conditions": [
+				"(-n^2+b*n) - (n^2+b*n) != 0",
+				"(-n^2+b*n) - (-n^2-b*n) != 0",
+				"(n^2+b*n) - (-n^2-b*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-n^2+b*n+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2+b*n+c}}",
+							"label": "Signe du carré",
+							"message": "Dans $-x^2$, seul $x$ est au carré : calcule le carré, puis prends son opposé."
+						},
+						{
+							"answer": "{{eval:-n^2-b*n+c}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit ${{b}}\\times({{n}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y_A=f({{n}})=-({{n}})^2{{b;+}}\\times({{n}}){{c;+}}$",
+					"$y_A=-{{eval:n^2}}{{eval:b*n;+}}{{c;+}}={{eval:-n^2+b*n+c}}$"
+				]
+			},
+			"hint": "L'ordonnée de $A$ est l'image de son abscisse."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=(x{{p;+}})({{a}}x{{q;+}})$ ; on note $\\mathcal{C}_f$ sa courbe. Le point $A$ de $\\mathcal{C}_f$ a pour abscisse ${{n}}$.\n\n$y_A=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				}
+			],
+			"conditions": [
+				"((n+p)*(a*n+q)) - (n+p+a*n+q) != 0",
+				"((n+p)*(a*n+q)) - ((p-n)*(q-a*n)) != 0",
+				"(n+p+a*n+q) - ((p-n)*(q-a*n)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+p)*(a*n+q)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+p+a*n+q}}",
+							"label": "Somme au lieu du produit",
+							"message": "Les deux parenthèses se multiplient."
+						},
+						{
+							"answer": "{{eval:(p-n)*(q-a*n)}}",
+							"label": "Signe de l'abscisse",
+							"message": "L'abscisse est négative : remplace $x$ par ${{n}}$, entre parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y_A=f({{n}})=({{n}}{{p;+}})({{a}}\\times({{n}}){{q;+}})$",
+					"$y_A={{eval:n+p;()}}\\times{{eval:a*n+q;()}}={{eval:(n+p)*(a*n+q)}}$"
+				]
+			},
+			"hint": "L'ordonnée de $A$ est l'image de son abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "4",
+				"n": "-2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du carré",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "4",
+				"n": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $-x^2$, seul $x$ est au carré : calcule le carré, puis prends son opposé."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "4",
+				"n": "-2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit $3\\times(-2)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"a": "2",
+				"q": "1",
+				"n": "-2"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"a": "2",
+				"q": "1",
+				"n": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parenthèses se multiplient."
+			}
+		},
+		{
+			"description": "Signe de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"a": "2",
+				"q": "1",
+				"n": "-2"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'abscisse est négative : remplace $x$ par $-2$, entre parenthèses."
+			}
+		}
+	]
+}

@@ -24,6 +24,7 @@ COURBE = GEN + ' > appartenance à une courbe'
 EQ = GEN + ' > équations et inéquations f(x) = k'
 CF, CG = '\\mathcal{C}_f', '\\mathcal{C}_g'
 DEFF = 'La fonction $f$ est définie par $f(x)=%s$.'
+DEFC = 'La fonction $f$ est définie par $f(x)=%s$ ; on note $' + CF + '$ sa courbe.'
 LA = 'La courbe $' + CF + '$ ci-dessous représente une fonction $f$'
 VIDE = '\\varnothing'
 
@@ -45,6 +46,9 @@ def deci(attendu, erreurs=None):
 def courbe(x, y, corps, description, grille='1 ; 1', taille='moyenne', axes=None):
     return (f'```courbe\nx: {x}\ny: {y}\ngrille: {grille}\n' + (f'axes: {axes}\n' if axes else '')
             + f'{corps}\ntaille: {taille}\ndescription: {description}\n```')
+
+
+SIGNES = ['<', '\\leqslant ', '>', '\\geqslant ']
 
 
 def ensemble(*valeurs):

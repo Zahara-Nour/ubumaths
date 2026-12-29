@@ -1,0 +1,235 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > ensemble de définition",
+		"point": "2-326"
+	},
+	"title": "Valeurs interdites d'un quotient : cas 1",
+	"description": "Dénominateur ax + b.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ x{{k;+}} }{ {{a}}x{{b;+}} }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*r"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["r != -k", "r != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-k}} \\}",
+							"label": "Numérateur annulé",
+							"message": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-r}} \\}",
+							"label": "Signe",
+							"message": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+						},
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Valeurs interdites données",
+							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
+					"${{a}}x{{b;+}}=0$ pour $x={{r}}$.",
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{r}} \\}$"
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ x{{k;+}} }{ {{a}}x{{b;+}} }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["mod(b,a) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:-b/a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-k}} \\}",
+							"label": "Numérateur annulé",
+							"message": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:b/a}} \\}",
+							"label": "Signe",
+							"message": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+						},
+						{
+							"answer": "\\{ {{eval:-b/a}} \\}",
+							"label": "Valeurs interdites données",
+							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
+					"${{a}}x{{b;+}}=0$ pour $x={{eval:-b/a}}$.",
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{eval:-b/a}} \\}$"
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2",
+				"k": "5",
+				"b": "-6"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur annulé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2",
+				"k": "5",
+				"b": "-6"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2",
+				"k": "5",
+				"b": "-6"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+			}
+		},
+		{
+			"description": "Valeurs interdites données",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2",
+				"k": "5",
+				"b": "-6"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -\\frac{3}{2} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur annulé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le dénominateur, pas le numérateur : c'est lui qui ne doit pas être nul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{ \\frac{3}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la solution : remplace $x$ par ta valeur, le dénominateur doit donner $0$."
+			}
+		},
+		{
+			"description": "Valeurs interdites données",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\{ -\\frac{3}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
+			}
+		}
+	]
+}

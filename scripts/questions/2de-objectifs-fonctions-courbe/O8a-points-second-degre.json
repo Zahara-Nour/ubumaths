@@ -1,0 +1,168 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-331"
+	},
+	"title": "Repérer les points de la courbe d'une fonction : cas 1",
+	"description": "Second degré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x^2{{b;+}}x{{c;+}}$ ; on note $\\mathcal{C}_f$ sa courbe. Coche les points de $\\mathcal{C}_f$.\n\n```choix\nplusieurs: oui\n- $({{n}}\\,;{{eval:a*(n)^2+b*(n)+c}})$\n- $({{m}}\\,;{{eval:a*(m)^2+b*(m)+c}})$\n- $({{y}}\\,;{{p}})$\n- $({{q}}\\,;{{eval:-a*q^2+b*q+c}})$\n- $({{eval:-m}}\\,;{{eval:a*(m)^2+b*(m)+c}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "q",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*(p)^2+b*(p)+c"
+				}
+			],
+			"conditions": [
+				"q != n",
+				"q != -m",
+				"n != -m",
+				"p != m",
+				"a*(y)^2+b*(y)+c != p",
+				"abs(y) < 13"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée est l'abscisse : c'est elle qui remplace $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Carré négatif",
+							"message": "Le carré d'un nombre négatif est positif : recalcule cette image."
+						},
+						{
+							"answer": "4",
+							"label": "Abscisses opposées",
+							"message": "Deux abscisses opposées n'ont pas toujours la même image : recalcule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{n}})={{eval:a*(n)^2+b*(n)+c}}$ et $f({{m}})={{eval:a*(m)^2+b*(m)+c}}$ : ces deux points sont sur la courbe.",
+					"Pour les autres, l'image de l'abscisse n'est pas l'ordonnée : $f({{y}})={{eval:a*(y)^2+b*(y)+c}}$, $f({{q}})={{eval:a*(q)^2+b*(q)+c}}$, $f({{eval:-m}})={{eval:a*(-m)^2+b*(-m)+c}}$."
+				]
+			},
+			"hint": "Pour chaque point, calcule l'image de l'abscisse et compare-la à l'ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "-1",
+				"q": "-2",
+				"m": "3",
+				"p": "2",
+				"y": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "-1",
+				"q": "-2",
+				"m": "3",
+				"p": "2",
+				"y": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est l'abscisse : c'est elle qui remplace $x$."
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "-1",
+				"q": "-2",
+				"m": "3",
+				"p": "2",
+				"y": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : recalcule cette image."
+			}
+		},
+		{
+			"description": "Abscisses opposées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "-1",
+				"q": "-2",
+				"m": "3",
+				"p": "2",
+				"y": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux abscisses opposées n'ont pas toujours la même image : recalcule."
+			}
+		}
+	]
+}

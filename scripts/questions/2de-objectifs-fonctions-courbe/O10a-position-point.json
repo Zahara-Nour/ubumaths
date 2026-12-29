@@ -1,0 +1,622 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-331"
+	},
+	"title": "Placer un point par rapport à une courbe, par le calcul",
+	"description": "Courbe qui n'est pas une droite, ordonnées négatives.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=x^2{{b;+}}x{{c;+}}$ ; on note $\\mathcal{C}_f$ sa courbe.\n\nLe point $M({{n}}\\,;{{y}})$ est :\n\n```choix\nmelanger: non\n- au-dessus de $\\mathcal{C}_f$\n- sur $\\mathcal{C}_f$\n- en dessous de $\\mathcal{C}_f$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "-12..-1"
+				},
+				{
+					"name": "n",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "w",
+					"expression": "eval:n^2+b*n+c"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w+t"
+				}
+			],
+			"conditions": ["w < -3"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sur",
+							"message": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+						},
+						{
+							"answer": "2",
+							"label": "En dessous",
+							"message": "Compare les ordonnées en faisant attention aux signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})=({{n}})^2{{b;+}}\\times({{n}}){{c;+}}={{w}}$.",
+					"L'ordonnée de $M$, ${{y}}$, est plus grande que ${{w}}$ : $M$ est au-dessus de $\\mathcal{C}_f$."
+				]
+			},
+			"hint": "Quel point de la courbe a la même abscisse que $M$ ? Compare les ordonnées."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=x^2{{b;+}}x{{c;+}}$ ; on note $\\mathcal{C}_f$ sa courbe.\n\nLe point $M({{n}}\\,;{{y}})$ est :\n\n```choix\nmelanger: non\n- au-dessus de $\\mathcal{C}_f$\n- sur $\\mathcal{C}_f$\n- en dessous de $\\mathcal{C}_f$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "-12..-1"
+				},
+				{
+					"name": "n",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "w",
+					"expression": "eval:n^2+b*n+c"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w"
+				}
+			],
+			"conditions": ["w < -3"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Au-dessus",
+							"message": "Recalcule l'image de l'abscisse de $M$, puis compare."
+						},
+						{
+							"answer": "2",
+							"label": "En dessous",
+							"message": "Recalcule l'image de l'abscisse de $M$, puis compare."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})=({{n}})^2{{b;+}}\\times({{n}}){{c;+}}={{w}}$.",
+					"L'ordonnée de $M$, ${{y}}$, est égale à ${{w}}$ : $M$ est sur $\\mathcal{C}_f$."
+				]
+			},
+			"hint": "Quel point de la courbe a la même abscisse que $M$ ? Compare les ordonnées."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=x^2{{b;+}}x{{c;+}}$ ; on note $\\mathcal{C}_f$ sa courbe.\n\nLe point $M({{n}}\\,;{{y}})$ est :\n\n```choix\nmelanger: non\n- au-dessus de $\\mathcal{C}_f$\n- sur $\\mathcal{C}_f$\n- en dessous de $\\mathcal{C}_f$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "-12..-1"
+				},
+				{
+					"name": "n",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "w",
+					"expression": "eval:n^2+b*n+c"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w-t"
+				}
+			],
+			"conditions": ["w < -3"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Au-dessus",
+							"message": "Compare les ordonnées en faisant attention aux signes."
+						},
+						{
+							"answer": "1",
+							"label": "Sur",
+							"message": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})=({{n}})^2{{b;+}}\\times({{n}}){{c;+}}={{w}}$.",
+					"L'ordonnée de $M$, ${{y}}$, est plus petite que ${{w}}$ : $M$ est en dessous de $\\mathcal{C}_f$."
+				]
+			},
+			"hint": "Quel point de la courbe a la même abscisse que $M$ ? Compare les ordonnées."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{c}}-x^2$ ; on note $\\mathcal{C}_f$ sa courbe.\n\nLe point $M({{n}}\\,;{{y}})$ est :\n\n```choix\nmelanger: non\n- au-dessus de $\\mathcal{C}_f$\n- sur $\\mathcal{C}_f$\n- en dessous de $\\mathcal{C}_f$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "w",
+					"expression": "eval:c-n^2"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w+t"
+				}
+			],
+			"conditions": ["w < -3"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sur",
+							"message": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+						},
+						{
+							"answer": "2",
+							"label": "En dessous",
+							"message": "Compare les ordonnées en faisant attention aux signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})={{c}}-({{n}})^2={{w}}$.",
+					"L'ordonnée de $M$, ${{y}}$, est plus grande que ${{w}}$ : $M$ est au-dessus de $\\mathcal{C}_f$."
+				]
+			},
+			"hint": "Quel point de la courbe a la même abscisse que $M$ ? Compare les ordonnées."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{c}}-x^2$ ; on note $\\mathcal{C}_f$ sa courbe.\n\nLe point $M({{n}}\\,;{{y}})$ est :\n\n```choix\nmelanger: non\n- au-dessus de $\\mathcal{C}_f$\n- sur $\\mathcal{C}_f$\n- en dessous de $\\mathcal{C}_f$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "w",
+					"expression": "eval:c-n^2"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w"
+				}
+			],
+			"conditions": ["w < -3"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Au-dessus",
+							"message": "Recalcule l'image de l'abscisse de $M$, puis compare."
+						},
+						{
+							"answer": "2",
+							"label": "En dessous",
+							"message": "Recalcule l'image de l'abscisse de $M$, puis compare."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})={{c}}-({{n}})^2={{w}}$.",
+					"L'ordonnée de $M$, ${{y}}$, est égale à ${{w}}$ : $M$ est sur $\\mathcal{C}_f$."
+				]
+			},
+			"hint": "Quel point de la courbe a la même abscisse que $M$ ? Compare les ordonnées."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{c}}-x^2$ ; on note $\\mathcal{C}_f$ sa courbe.\n\nLe point $M({{n}}\\,;{{y}})$ est :\n\n```choix\nmelanger: non\n- au-dessus de $\\mathcal{C}_f$\n- sur $\\mathcal{C}_f$\n- en dessous de $\\mathcal{C}_f$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "w",
+					"expression": "eval:c-n^2"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w-t"
+				}
+			],
+			"conditions": ["w < -3"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Au-dessus",
+							"message": "Compare les ordonnées en faisant attention aux signes."
+						},
+						{
+							"answer": "1",
+							"label": "Sur",
+							"message": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})={{c}}-({{n}})^2={{w}}$.",
+					"L'ordonnée de $M$, ${{y}}$, est plus petite que ${{w}}$ : $M$ est en dessous de $\\mathcal{C}_f$."
+				]
+			},
+			"hint": "Quel point de la courbe a la même abscisse que $M$ ? Compare les ordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+			}
+		},
+		{
+			"description": "En dessous",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les ordonnées en faisant attention aux signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$, puis compare."
+			}
+		},
+		{
+			"description": "En dessous",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$, puis compare."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Au-dessus",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les ordonnées en faisant attention aux signes."
+			}
+		},
+		{
+			"description": "Sur",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"c": "-8",
+				"n": "-2",
+				"t": "2",
+				"w": "-8",
+				"y": "-10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sur",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+			}
+		},
+		{
+			"description": "En dessous",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les ordonnées en faisant attention aux signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Au-dessus",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$, puis compare."
+			}
+		},
+		{
+			"description": "En dessous",
+			"variationIndex": 4,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$, puis compare."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-13"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Au-dessus",
+			"variationIndex": 5,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-13"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les ordonnées en faisant attention aux signes."
+			}
+		},
+		{
+			"description": "Sur",
+			"variationIndex": 5,
+			"variables": {
+				"c": "5",
+				"n": "-4",
+				"t": "2",
+				"w": "-11",
+				"y": "-13"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recalcule l'image de l'abscisse de $M$ : est-elle égale à son ordonnée ?"
+			}
+		}
+	]
+}

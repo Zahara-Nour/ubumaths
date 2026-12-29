@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Choisir une méthode pour résoudre f(x) = k : cas 1",
+	"description": "On n'a que la courbe.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "On a la courbe d'une fonction $f$, mais pas sa formule. On veut résoudre $f(x)={{k}}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- une lecture sur la courbe\n- un calcul : on résout l'équation\n- un tableau de valeurs, avec un pas de plus en plus petit\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul",
+							"message": "Il n'y a pas de formule : quelle équation écrirait-on ?"
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Il n'y a pas de formule : comment remplir le tableau ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans formule, on ne peut ni calculer ni remplir un tableau : il reste la lecture sur la courbe, qui donne une valeur approchée."
+				]
+			},
+			"hint": "Que connaît-on : la courbe, la formule ? Veut-on une valeur exacte ou approchée ?"
+		},
+		{
+			"statement": "Un appareil a tracé la courbe de la température d'un four en fonction du temps. On n'a aucune formule. On cherche quand la température a atteint ${{eval:10*k}}~\\unit{°C}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- une lecture sur la courbe\n- un calcul : on résout l'équation\n- un tableau de valeurs, avec un pas de plus en plus petit\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul",
+							"message": "Il n'y a pas de formule : quelle équation écrirait-on ?"
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Il n'y a pas de formule : comment remplir le tableau ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans formule, on ne peut ni calculer ni remplir un tableau : il reste la lecture sur la courbe, qui donne une valeur approchée."
+				]
+			},
+			"hint": "Que connaît-on : la courbe, la formule ? Veut-on une valeur exacte ou approchée ?"
+		},
+		{
+			"statement": "Un livre donne seulement le dessin de la courbe d'une fonction $f$. On cherche les antécédents de ${{k}}$ par $f$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- une lecture sur la courbe\n- un calcul : on résout l'équation\n- un tableau de valeurs, avec un pas de plus en plus petit\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul",
+							"message": "Il n'y a pas de formule : quelle équation écrirait-on ?"
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Il n'y a pas de formule : comment remplir le tableau ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans formule, on ne peut ni calculer ni remplir un tableau : il reste la lecture sur la courbe, qui donne une valeur approchée."
+				]
+			},
+			"hint": "Que connaît-on : la courbe, la formule ? Veut-on une valeur exacte ou approchée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de formule : quelle équation écrirait-on ?"
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de formule : comment remplir le tableau ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de formule : quelle équation écrirait-on ?"
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 1,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de formule : comment remplir le tableau ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de formule : quelle équation écrirait-on ?"
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de formule : comment remplir le tableau ?"
+			}
+		}
+	]
+}

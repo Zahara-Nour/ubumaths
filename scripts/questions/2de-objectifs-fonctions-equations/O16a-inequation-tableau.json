@@ -1,0 +1,742 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-448"
+	},
+	"title": "Résoudre f(x) < k avec un tableau de valeurs",
+	"description": "Fonction croissante ou décroissante, les quatre signes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)=x^2+{{a}}x$. Elle est croissante. On note $\\alpha$ la solution de l'équation $f(x)={{k}}$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(s+0)/10;d}}$ | ${{eval:((s+0)^2+10*a*(s+0))/100;d}}$ |\n| ${{eval:(s+1)/10;d}}$ | ${{eval:((s+1)^2+10*a*(s+1))/100;d}}$ |\n| ${{eval:(s+2)/10;d}}$ | ${{eval:((s+2)^2+10*a*(s+2))/100;d}}$ |\n| ${{eval:(s+3)/10;d}}$ | ${{eval:((s+3)^2+10*a*(s+3))/100;d}}$ |\n| ${{eval:(s+4)/10;d}}$ | ${{eval:((s+4)^2+10*a*(s+4))/100;d}}$ |\n| ${{eval:(s+5)/10;d}}$ | ${{eval:((s+5)^2+10*a*(s+5))/100;d}}$ |\n\nSur $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$, l'ensemble des solutions de l'inéquation $f(x)<{{k}}$ est :\n\n```choix\nmelanger: non\n- $\\left[{{eval:s/10;d}}\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$\n- $\\left]{{eval:u/10;d}}\\,;{{eval:(u+1)/10;d}}\\right[$\n- $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "u",
+					"expression": "11..34"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u-j"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round((u^2+10*a*u)/100+0.5)"
+				}
+			],
+			"conditions": [
+				"((u)^2+10*a*(u))/100 < k",
+				"((u+1)^2+10*a*(u+1))/100 > k",
+				"mod(u,10) != 0",
+				"mod(u+1,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais côté",
+							"message": "Lis une valeur de $f(x)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+						},
+						{
+							"answer": "2",
+							"label": "Encadrement de α",
+							"message": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+						},
+						{
+							"answer": "3",
+							"label": "Tout l'intervalle",
+							"message": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction est croissante et $f(\\alpha)={{k}}$ : l'inégalité $f(x)<{{k}}$ est vraie avant $\\alpha$.",
+					"En $\\alpha$, il y a égalité : $\\alpha$ ne convient pas. L'ensemble des solutions est $\\left[{{eval:s/10;d}}\\,;\\alpha\\right[$."
+				]
+			},
+			"hint": "Compare $f(x)$ à ${{k}}$ sur les premières lignes, puis sur les dernières."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)=x^2+{{a}}x$. Elle est croissante. On note $\\alpha$ la solution de l'équation $f(x)={{k}}$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(s+0)/10;d}}$ | ${{eval:((s+0)^2+10*a*(s+0))/100;d}}$ |\n| ${{eval:(s+1)/10;d}}$ | ${{eval:((s+1)^2+10*a*(s+1))/100;d}}$ |\n| ${{eval:(s+2)/10;d}}$ | ${{eval:((s+2)^2+10*a*(s+2))/100;d}}$ |\n| ${{eval:(s+3)/10;d}}$ | ${{eval:((s+3)^2+10*a*(s+3))/100;d}}$ |\n| ${{eval:(s+4)/10;d}}$ | ${{eval:((s+4)^2+10*a*(s+4))/100;d}}$ |\n| ${{eval:(s+5)/10;d}}$ | ${{eval:((s+5)^2+10*a*(s+5))/100;d}}$ |\n\nSur $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$, l'ensemble des solutions de l'inéquation $f(x)\\geqslant {{k}}$ est :\n\n```choix\nmelanger: non\n- $\\left[{{eval:s/10;d}}\\,;\\alpha\\right]$\n- $\\left[\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$\n- $\\left]{{eval:u/10;d}}\\,;{{eval:(u+1)/10;d}}\\right[$\n- $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "u",
+					"expression": "11..34"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u-j"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round((u^2+10*a*u)/100+0.5)"
+				}
+			],
+			"conditions": [
+				"((u)^2+10*a*(u))/100 < k",
+				"((u+1)^2+10*a*(u+1))/100 > k",
+				"mod(u,10) != 0",
+				"mod(u+1,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais côté",
+							"message": "Lis une valeur de $f(x)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+						},
+						{
+							"answer": "2",
+							"label": "Encadrement de α",
+							"message": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+						},
+						{
+							"answer": "3",
+							"label": "Tout l'intervalle",
+							"message": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction est croissante et $f(\\alpha)={{k}}$ : l'inégalité $f(x)\\geqslant {{k}}$ est vraie après $\\alpha$.",
+					"En $\\alpha$, il y a égalité : $\\alpha$ convient. L'ensemble des solutions est $\\left[\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$."
+				]
+			},
+			"hint": "Compare $f(x)$ à ${{k}}$ sur les premières lignes, puis sur les dernières."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)={{c}}-x^2$. Elle est décroissante. On note $\\alpha$ la solution de l'équation $f(x)={{k}}$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(s+0)/10;d}}$ | ${{eval:c-(s+0)^2/100;d}}$ |\n| ${{eval:(s+1)/10;d}}$ | ${{eval:c-(s+1)^2/100;d}}$ |\n| ${{eval:(s+2)/10;d}}$ | ${{eval:c-(s+2)^2/100;d}}$ |\n| ${{eval:(s+3)/10;d}}$ | ${{eval:c-(s+3)^2/100;d}}$ |\n| ${{eval:(s+4)/10;d}}$ | ${{eval:c-(s+4)^2/100;d}}$ |\n| ${{eval:(s+5)/10;d}}$ | ${{eval:c-(s+5)^2/100;d}}$ |\n\nSur $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$, l'ensemble des solutions de l'inéquation $f(x)>{{k}}$ est :\n\n```choix\nmelanger: non\n- $\\left[{{eval:s/10;d}}\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$\n- $\\left]{{eval:u/10;d}}\\,;{{eval:(u+1)/10;d}}\\right[$\n- $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "10..20"
+				},
+				{
+					"name": "u",
+					"expression": "11..29"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u-j"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round(c-u^2/100-0.5)"
+				}
+			],
+			"conditions": ["c-(u)^2/100 > k", "c-(u+1)^2/100 < k", "mod(u,10) != 0", "mod(u+1,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais côté",
+							"message": "Lis une valeur de $f(x)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+						},
+						{
+							"answer": "2",
+							"label": "Encadrement de α",
+							"message": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+						},
+						{
+							"answer": "3",
+							"label": "Tout l'intervalle",
+							"message": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction est décroissante et $f(\\alpha)={{k}}$ : l'inégalité $f(x)>{{k}}$ est vraie avant $\\alpha$.",
+					"En $\\alpha$, il y a égalité : $\\alpha$ ne convient pas. L'ensemble des solutions est $\\left[{{eval:s/10;d}}\\,;\\alpha\\right[$."
+				]
+			},
+			"hint": "Compare $f(x)$ à ${{k}}$ sur les premières lignes, puis sur les dernières."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)={{c}}-x^2$. Elle est décroissante. On note $\\alpha$ la solution de l'équation $f(x)={{k}}$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(s+0)/10;d}}$ | ${{eval:c-(s+0)^2/100;d}}$ |\n| ${{eval:(s+1)/10;d}}$ | ${{eval:c-(s+1)^2/100;d}}$ |\n| ${{eval:(s+2)/10;d}}$ | ${{eval:c-(s+2)^2/100;d}}$ |\n| ${{eval:(s+3)/10;d}}$ | ${{eval:c-(s+3)^2/100;d}}$ |\n| ${{eval:(s+4)/10;d}}$ | ${{eval:c-(s+4)^2/100;d}}$ |\n| ${{eval:(s+5)/10;d}}$ | ${{eval:c-(s+5)^2/100;d}}$ |\n\nSur $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$, l'ensemble des solutions de l'inéquation $f(x)\\leqslant {{k}}$ est :\n\n```choix\nmelanger: non\n- $\\left[{{eval:s/10;d}}\\,;\\alpha\\right]$\n- $\\left[\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$\n- $\\left]{{eval:u/10;d}}\\,;{{eval:(u+1)/10;d}}\\right[$\n- $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "10..20"
+				},
+				{
+					"name": "u",
+					"expression": "11..29"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u-j"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round(c-u^2/100-0.5)"
+				}
+			],
+			"conditions": ["c-(u)^2/100 > k", "c-(u+1)^2/100 < k", "mod(u,10) != 0", "mod(u+1,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais côté",
+							"message": "Lis une valeur de $f(x)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+						},
+						{
+							"answer": "2",
+							"label": "Encadrement de α",
+							"message": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+						},
+						{
+							"answer": "3",
+							"label": "Tout l'intervalle",
+							"message": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction est décroissante et $f(\\alpha)={{k}}$ : l'inégalité $f(x)\\leqslant {{k}}$ est vraie après $\\alpha$.",
+					"En $\\alpha$, il y a égalité : $\\alpha$ convient. L'ensemble des solutions est $\\left[\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$."
+				]
+			},
+			"hint": "Compare $f(x)$ à ${{k}}$ sur les premières lignes, puis sur les dernières."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)=x^2+{{a}}x$. Elle est croissante. On note $\\alpha$ la solution de l'équation $f(x)={{k}}$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(s+0)/10;d}}$ | ${{eval:((s+0)^2+10*a*(s+0))/100;d}}$ |\n| ${{eval:(s+1)/10;d}}$ | ${{eval:((s+1)^2+10*a*(s+1))/100;d}}$ |\n| ${{eval:(s+2)/10;d}}$ | ${{eval:((s+2)^2+10*a*(s+2))/100;d}}$ |\n| ${{eval:(s+3)/10;d}}$ | ${{eval:((s+3)^2+10*a*(s+3))/100;d}}$ |\n| ${{eval:(s+4)/10;d}}$ | ${{eval:((s+4)^2+10*a*(s+4))/100;d}}$ |\n| ${{eval:(s+5)/10;d}}$ | ${{eval:((s+5)^2+10*a*(s+5))/100;d}}$ |\n\nSur $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$, l'ensemble des solutions de l'inéquation $f(x)\\leqslant {{k}}$ est :\n\n```choix\nmelanger: non\n- $\\left[{{eval:s/10;d}}\\,;\\alpha\\right]$\n- $\\left[\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$\n- $\\left]{{eval:u/10;d}}\\,;{{eval:(u+1)/10;d}}\\right[$\n- $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "u",
+					"expression": "11..34"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u-j"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round((u^2+10*a*u)/100+0.5)"
+				}
+			],
+			"conditions": [
+				"((u)^2+10*a*(u))/100 < k",
+				"((u+1)^2+10*a*(u+1))/100 > k",
+				"mod(u,10) != 0",
+				"mod(u+1,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais côté",
+							"message": "Lis une valeur de $f(x)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+						},
+						{
+							"answer": "2",
+							"label": "Encadrement de α",
+							"message": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+						},
+						{
+							"answer": "3",
+							"label": "Tout l'intervalle",
+							"message": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction est croissante et $f(\\alpha)={{k}}$ : l'inégalité $f(x)\\leqslant {{k}}$ est vraie avant $\\alpha$.",
+					"En $\\alpha$, il y a égalité : $\\alpha$ convient. L'ensemble des solutions est $\\left[{{eval:s/10;d}}\\,;\\alpha\\right]$."
+				]
+			},
+			"hint": "Compare $f(x)$ à ${{k}}$ sur les premières lignes, puis sur les dernières."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)={{c}}-x^2$. Elle est décroissante. On note $\\alpha$ la solution de l'équation $f(x)={{k}}$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(s+0)/10;d}}$ | ${{eval:c-(s+0)^2/100;d}}$ |\n| ${{eval:(s+1)/10;d}}$ | ${{eval:c-(s+1)^2/100;d}}$ |\n| ${{eval:(s+2)/10;d}}$ | ${{eval:c-(s+2)^2/100;d}}$ |\n| ${{eval:(s+3)/10;d}}$ | ${{eval:c-(s+3)^2/100;d}}$ |\n| ${{eval:(s+4)/10;d}}$ | ${{eval:c-(s+4)^2/100;d}}$ |\n| ${{eval:(s+5)/10;d}}$ | ${{eval:c-(s+5)^2/100;d}}$ |\n\nSur $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$, l'ensemble des solutions de l'inéquation $f(x)<{{k}}$ est :\n\n```choix\nmelanger: non\n- $\\left[{{eval:s/10;d}}\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$\n- $\\left]{{eval:u/10;d}}\\,;{{eval:(u+1)/10;d}}\\right[$\n- $\\left[{{eval:s/10;d}}\\,;{{eval:(s+5)/10;d}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "10..20"
+				},
+				{
+					"name": "u",
+					"expression": "11..29"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u-j"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round(c-u^2/100-0.5)"
+				}
+			],
+			"conditions": ["c-(u)^2/100 > k", "c-(u+1)^2/100 < k", "mod(u,10) != 0", "mod(u+1,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais côté",
+							"message": "Lis une valeur de $f(x)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+						},
+						{
+							"answer": "2",
+							"label": "Encadrement de α",
+							"message": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+						},
+						{
+							"answer": "3",
+							"label": "Tout l'intervalle",
+							"message": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction est décroissante et $f(\\alpha)={{k}}$ : l'inégalité $f(x)<{{k}}$ est vraie après $\\alpha$.",
+					"En $\\alpha$, il y a égalité : $\\alpha$ ne convient pas. L'ensemble des solutions est $\\left]\\alpha\\,;{{eval:(s+5)/10;d}}\\right]$."
+				]
+			},
+			"hint": "Compare $f(x)$ à ${{k}}$ sur les premières lignes, puis sur les dernières."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis une valeur de $f\\left( x \\right)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Encadrement de α",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis une valeur de $f\\left( x \\right)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Encadrement de α",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis une valeur de $f\\left( x \\right)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Encadrement de α",
+			"variationIndex": 2,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis une valeur de $f\\left( x \\right)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Encadrement de α",
+			"variationIndex": 3,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis une valeur de $f\\left( x \\right)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Encadrement de α",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "14",
+				"j": "2",
+				"k": "5",
+				"s": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis une valeur de $f\\left( x \\right)$ dans la première ligne : l'inégalité y est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Encadrement de α",
+			"variationIndex": 5,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'encadrement de la solution de l'équation, pas les solutions de l'inéquation."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 5,
+			"variables": {
+				"c": "12",
+				"u": "17",
+				"j": "2",
+				"k": "9",
+				"s": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la première et la dernière ligne : l'inégalité est-elle vraie dans les deux ?"
+			}
+		}
+	]
+}

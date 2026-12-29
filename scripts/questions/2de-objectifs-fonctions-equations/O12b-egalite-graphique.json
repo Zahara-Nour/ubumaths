@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-338"
+	},
+	"title": "Équation f(x) = g(x), lue sur les courbes : cas 2",
+	"description": "Une seule solution ou aucune.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "-3..1"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+3"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:p-1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:p+2"
+				}
+			],
+			"conditions": ["a*p+b != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:a*p+b}} \\}",
+							"label": "Ordonnée",
+							"message": "Tu as lu l'ordonnée du point d'intersection : la solution est son abscisse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les abscisses des points communs aux deux courbes.",
+					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g\npoints: A({{p}} ; {{eval:a*(p)+b}})\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"Les courbes se coupent en un seul point, d'abscisse ${{p}}$ : $S=\\{ {{p}} \\}$."
+				]
+			},
+			"hint": "Où les deux courbes se coupent-elles ? Lis les abscisses."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*((x-({{m}}))^2+{{t}}) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-2..2"
+				},
+				{
+					"name": "t",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:m-2"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:m+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "0 pour « aucune »",
+							"message": "« Aucune solution » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ est solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les abscisses des points communs aux deux courbes.",
+					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*((x-({{m}}))^2+{{t}}) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g \ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"Les courbes ne se coupent pas : l'équation n'a pas de solution, $S=\\varnothing$."
+				]
+			},
+			"hint": "Où les deux courbes se coupent-elles ? Lis les abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"p": "-1",
+				"c": "1",
+				"q": "2",
+				"lo": "-2",
+				"hi": "1"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point d'intersection : la solution est son abscisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"m": "1",
+				"t": "2",
+				"c": "1",
+				"lo": "-1",
+				"hi": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 pour « aucune »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"m": "1",
+				"t": "2",
+				"c": "1",
+				"lo": "-1",
+				"hi": "3"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Aucune solution » s'écrit $\\varnothing$ : ta réponse veut dire que $0$ est solution."
+			}
+		}
+	]
+}

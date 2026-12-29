@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Choisir une méthode pour résoudre f(x) = k : cas 2",
+	"description": "On veut la valeur exacte et l'équation se résout.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$. On veut la valeur exacte de la solution de $f(x)={{k}}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- une lecture sur la courbe\n- un calcul : on résout l'équation\n- un tableau de valeurs, avec un pas de plus en plus petit\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Courbe",
+							"message": "Une lecture donne une valeur approchée, pas la valeur exacte."
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Un tableau donne un encadrement, pas la valeur exacte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}={{k}}$ est une équation du premier degré : on sait la résoudre, et le calcul donne la valeur exacte."
+				]
+			},
+			"hint": "Que connaît-on : la courbe, la formule ? Veut-on une valeur exacte ou approchée ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=(x{{p;+}})({{a}}x{{b;+}})$. On veut la valeur exacte de chaque solution de $f(x)=0$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- une lecture sur la courbe\n- un calcul : on résout l'équation\n- un tableau de valeurs, avec un pas de plus en plus petit\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "3|7"
+				},
+				{
+					"name": "b",
+					"expression": "1|2|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Courbe",
+							"message": "Une lecture donne une valeur approchée, pas la valeur exacte."
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Un tableau donne un encadrement, pas la valeur exacte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une équation produit nul : on sait la résoudre, et le calcul donne les valeurs exactes."
+				]
+			},
+			"hint": "Que connaît-on : la courbe, la formule ? Veut-on une valeur exacte ou approchée ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{a}} }{x{{b;+}}}$. On veut la valeur exacte de la solution de $f(x)={{k}}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- une lecture sur la courbe\n- un calcul : on résout l'équation\n- un tableau de valeurs, avec un pas de plus en plus petit\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Courbe",
+							"message": "Une lecture donne une valeur approchée, pas la valeur exacte."
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Un tableau donne un encadrement, pas la valeur exacte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On sait résoudre cette équation : elle donne ${{k}}(x{{b;+}})={{a}}$, du premier degré. Le calcul donne la valeur exacte."
+				]
+			},
+			"hint": "Que connaît-on : la courbe, la formule ? Veut-on une valeur exacte ou approchée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Courbe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lecture donne une valeur approchée, pas la valeur exacte."
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau donne un encadrement, pas la valeur exacte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Courbe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lecture donne une valeur approchée, pas la valeur exacte."
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau donne un encadrement, pas la valeur exacte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Courbe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lecture donne une valeur approchée, pas la valeur exacte."
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau donne un encadrement, pas la valeur exacte."
+			}
+		}
+	]
+}
