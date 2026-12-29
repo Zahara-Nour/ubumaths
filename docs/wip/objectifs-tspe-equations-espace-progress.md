@@ -10,7 +10,7 @@ status: en cours
 
 - **État** : liste de 28 objectifs validée.
 - **Prochaine action** : étape 2, les paquets groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe 4 (positions relatives et intersections).
+- **En attente de David** : la validation des paquets du groupe 5 (orthogonalité, projetés, distances).
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
@@ -158,7 +158,7 @@ déjà le sien.
     - Me tester, à créer, même question partout (« Que peut-on en déduire ? ») : une droite et un plan ; deux droites ; deux
       plans. Les solutions sont données, l'élève ne les cherche pas.
 
-**Positions relatives et intersections : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+**Positions relatives et intersections : validé par David le 2026-12-29.** 12 modèles à créer.
 
 15. Position relative de deux droites
     - M'entraîner : `35c6fad0`.
@@ -186,3 +186,35 @@ déjà le sien.
 
 `35c6fad0` et `3bace561` mêlent deux objectifs, sans être découpés. `6af86b6c` (diagonale d'un cube) reste dans la série
 Problèmes.
+
+**Orthogonalité, projetés et distances : proposé le 2026-12-29, à valider.** 11 modèles à créer.
+
+21. Deux droites orthogonales ou non
+    - M'entraîner : `dcabc409`, partagé avec le chapitre du produit scalaire, pris tel quel.
+    - Me tester, à créer : un modèle à trois choix (perpendiculaires ; orthogonales mais non sécantes ; pas orthogonales).
+22. Droite orthogonale à un plan ou non
+    - M'entraîner : `23644a9c`.
+    - Me tester, à créer : un modèle à trois choix (orthogonale au plan ; parallèle au plan ; ni l'un ni l'autre).
+23. Deux plans perpendiculaires ou non
+    - M'entraîner : `536db399`.
+    - Me tester, à créer : un modèle à trois choix (perpendiculaires ; parallèles ; sécants mais pas perpendiculaires).
+24. Droite orthogonale à un plan : représentation paramétrique
+    - M'entraîner : `c22cea08`.
+    - Me tester, à créer : un modèle, dont une équation où une variable est absente.
+25. Projeté orthogonal sur un plan
+    - M'entraîner : `95f04c3e`.
+    - Me tester, à créer : plan quelconque ; plan parallèle à un plan du repère.
+26. Projeté orthogonal sur une droite
+    - M'entraîner : `eae25eba`.
+    - Me tester, à créer : droite donnée par un point et un vecteur directeur ; droite donnée par deux points.
+27. Distance d'un point à un plan
+    - M'entraîner : `31b49cdf`.
+    - Me tester, à créer : un modèle, valeur exacte.
+28. Étapes à remettre dans l'ordre
+    - M'entraîner : `2171a1cb`.
+    - Me tester, à créer, avec des données chiffrées : projeté sur un plan ; projeté sur une droite.
+
+`4f056eb3` et `aaa16821` ne sont dans aucun paquet : partagés avec le chapitre du produit scalaire, où sont la distance à une
+droite et les aires.
+
+**Total : 56 modèles à créer** (9, 15, 9, 12, 11).
