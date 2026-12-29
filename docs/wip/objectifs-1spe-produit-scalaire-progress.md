@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste des objectifs proposée (étape 1), **pas encore validée**.
-- **Prochaine action** : après la validation, étape 2, les paquets du groupe « Calculer un produit scalaire ».
-- **En attente de David** : valider la liste ci-dessous.
+- **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
+- **Prochaine action** : étape 2, les paquets du groupe « Calculer un produit scalaire ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 - Séries : 8 Applications, 7 Cours, 3 Méthodes, 2 Démonstrations, 2 Problèmes (dont « Pour aller plus loin »), 3 Bilans,
   2 Préparation.
 
-## Étape 1 : la liste (PROPOSÉE le 2026-12-29, en attente de validation)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Calculer un produit scalaire**
 
