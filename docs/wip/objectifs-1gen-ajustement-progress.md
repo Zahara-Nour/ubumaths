@@ -9,7 +9,7 @@ status: liste validée, paquets en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-29.
-- **Prochaine action** : après validation des paquets du groupe A, proposer ceux du groupe B.
+- **Prochaine action** : après validation des paquets du groupe B, proposer ceux du groupe C.
 - **En attente de David** : validation 2, groupe par groupe.
 - **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
   séries de ce chapitre : ne pas les découper sur place.
@@ -90,7 +90,7 @@ status: liste validée, paquets en cours
 
 (vN = variation N ; ids courts)
 
-**A. Le tableau croisé : proposé le 2026-12-29, en attente de David.** Les modèles existants servent aussi en 2de (séries),
+**A. Le tableau croisé : validé par David le 2026-12-29**, ajout des quatre coups de pouce compris. Les modèles existants servent aussi en 2de (séries),
 sauf `2e898e54` : aucun ne se découpe, les 8 nouveaux se créent à côté. `grades` sans `1_GEN` : `eb0dcd85`, `89e928a4`,
 `6543f7c7`, `b6ab5599` (2de), `2405ca31` (1re techno).
 
@@ -113,3 +113,24 @@ Dans aucun paquet : `2e898e54` (sa v4, choisir un diagramme, relève du n° 12),
 `d4e19afb` (finit par une fréquence), `6fc7ef68` (ET, OU, NON : programme de 2de).
 
 À ajouter : un coup de pouce à `eb0dcd85`, `89e928a4`, `b6ab5599`, `2405ca31`, qui n'en ont pas.
+
+**B. Fréquences et comparaison de deux groupes : proposé le 2026-12-29, en attente de David.** Les six modèles
+existants servent aussi en 2de : aucun ne se découpe, les 3 nouveaux se créent à côté.
+
+6. Calculer une fréquence marginale
+   - M'entraîner : `d64946e4`, `62105594`.
+   - Me tester : `62105594` (un seul type de question).
+7. Calculer une fréquence conditionnelle
+   - M'entraîner : `ba16b4f4`, `ed96107e`.
+   - Me tester, **2 à créer**, même énoncé (« Parmi les… ») : le groupe est une ligne ; le groupe est une colonne.
+8. Choisir les fréquences qui permettent de comparer deux groupes
+   - M'entraîner et me tester : `f60a9ce4` (un seul type de question).
+9. Comparer deux groupes à partir d'un tableau croisé
+   - M'entraîner : `b08b60c8`, `89c00d7b`.
+   - Me tester : groupes en lignes, `b08b60c8` ; **1 à créer** : groupes en colonnes.
+
+Un coup de pouce à ajouter : `d64946e4`, `62105594`, `ba16b4f4`, `ed96107e`. `grades` sans `1_GEN` : ces quatre et
+`89c00d7b` (2de). Dans aucun paquet : `bb9b2cc5` (Cours).
+
+Relevé pour C : `9bedbaf4` (4 variations, 3 types de question, sans indice), `9852d62c` (3 types, 1re spé et techno),
+`593cb70b` et `86e43598` (5e).
