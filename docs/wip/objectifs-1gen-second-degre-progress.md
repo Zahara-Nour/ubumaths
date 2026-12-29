@@ -10,11 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étapes 1 à 3 finies (34 modèles validés et publiés par David le 2026-12-29) ; étape 4, le fichier
-  `scripts/objectifs/chapitres/1_GEN-second-degre.json` est écrit et simulé (19 objectifs, 71 modèles).
-- **Prochaine action** : David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; puis étape 5 : retrait des 6
-  Applications et des 2 Problèmes, avec son accord, et question des Bilans.
-- **En attente de David** : écrire les objectifs en prod.
+- **État** : étapes 1 à 4 finies ; 19 objectifs écrits en prod et contrôlés (2026-12-29, PR #4847). Étape 5 : retrait des 8
+  séries en double (6 Applications, 2 Problèmes) accepté par David le 2026-12-29, inscrit dans les deux fichiers.
+- **Prochaine action** : David lance `retirer-series-remplacees.ts --publier` ; vérifier en base ; question des Bilans (questions
+  corrigées hors programme) ; puis étape 6 (aperçu, `objectifs-lots.md`, archivage de ce journal).
+- **En attente de David** : la commande de retrait, puis sa décision sur les Bilans.
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : aucun (retirés après #4838) ; prochaine PR → nouveau worktree.
