@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 2 ; liste de 19 objectifs validée, paquets du groupe 1 validés. Rien d'écrit en prod.
+- **État** : étape 2 ; liste de 19 objectifs validée, paquets des groupes 1 et 2 validés. Rien d'écrit en prod.
 - **Prochaine action** : proposer les paquets, groupe par groupe.
-- **En attente de David** : valider les paquets du groupe 2 (sens de variation et courbe).
+- **En attente de David** : valider les paquets du groupe 3 (taux d'évolution).
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
@@ -101,7 +101,7 @@ Un paquet prend un modèle avec toutes ses variations. Les modèles neufs porten
 
 Tous les modèles repris ont déjà `1_GEN`.
 
-**Sens de variation et courbe : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+**Sens de variation et courbe : validé par David le 2026-12-29.** 8 modèles à créer.
 
 5. Sens de variation de x ↦ aˣ
    - M'entraîner : `2a9c316a`, et le modèle neuf.
@@ -123,3 +123,23 @@ Tous les modèles repris ont déjà `1_GEN`.
     - Me tester, à créer : aˣ, lire a ; k × aˣ, lire k et a (piège : a = f(1)).
 
 Tous les modèles repris ont déjà `1_GEN`. Écartés : `f6805041`, `069c1a53` (`T_TECHNO` : sur ℝ, k négatif).
+
+**Taux d'évolution : proposé le 2026-12-29, à valider.** 7 modèles à créer.
+
+11. Pourcentage d'une évolution modélisée par k × aˣ
+    - M'entraîner : `84f9823c`, et les deux modèles neufs.
+    - Me tester, à créer : évolution par unité de temps, hausse ou baisse (piège : 0,85 → 85 %) ; évolution sur une
+      autre durée (piège : multiplier le taux par la durée).
+12. Taux moyen entre un départ et une arrivée
+    - M'entraîner : `a2feb844`, `f84e23a3`, et les deux modèles neufs.
+    - Me tester, à créer : deux valeurs données ; évolution globale en pourcentage donnée. Hausse ou baisse.
+13. Taux moyen de plusieurs évolutions successives
+    - M'entraîner : `a2feb844`, `a439df84`, et le modèle neuf.
+    - Me tester : `a439df84` (2, 3 ou 4 évolutions) ; à créer : une évolution répétée plusieurs années, puis une autre
+      (piège : mal compter les évolutions).
+14. Taux annuel et taux mensuel
+    - M'entraîner : `f84e23a3`, et les deux modèles neufs.
+    - Me tester, à créer : annuel → mensuel (piège : diviser par 12) ; mensuel → annuel (piège : multiplier par 12).
+
+Sans `1_GEN` : `84f9823c` (1re spé, sur une suite géométrique, déjà pris par `1gen-geometriques`). Écartés : `a8aab24a`,
+`7c728b46` (1re spé).
