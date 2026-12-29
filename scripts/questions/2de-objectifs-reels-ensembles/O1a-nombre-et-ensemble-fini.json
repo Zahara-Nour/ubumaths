@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > appartenance et inclusion",
+		"point": "2-201"
+	},
+	"title": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 1",
+	"description": "Un nombre et un ensemble fini.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète par $\\in$, $\\notin$, $\\subset$ ou $\\not\\subset$.\n\n$${{b}}\\;\\ldots\\;\\{ {{a}};{{b}};{{c}} \\}$$\n\n```choix\nmelanger: non\n- $\\in$\n- $\\notin$\n- $\\subset$\n- $\\not\\subset$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(u)"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(b)+(w)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non-appartenance à tort",
+							"message": "Ce nombre est bien dans la liste des éléments."
+						},
+						{
+							"answer": "2",
+							"label": "⊂ pour un nombre",
+							"message": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+						},
+						{
+							"answer": "3",
+							"label": "⊄ pour un nombre",
+							"message": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}$ est un nombre : on choisit entre $\\in$ et $\\notin$.",
+					"${{b}}$ est dans la liste : ${{b}}\\in\\{ {{a}};{{b}};{{c}} \\}$."
+				]
+			},
+			"hint": "Ce qui est à gauche est-il un élément ou un ensemble ? Cela décide entre les deux familles de symboles."
+		},
+		{
+			"statement": "Complète par $\\in$, $\\notin$, $\\subset$ ou $\\not\\subset$.\n\n$${{x}}\\;\\ldots\\;\\{ {{a}};{{b}};{{c}} \\}$$\n\n```choix\nmelanger: non\n- $\\in$\n- $\\notin$\n- $\\subset$\n- $\\not\\subset$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(u)"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(b)+(w)"
+				},
+				{
+					"name": "x",
+					"expression": "eval:(b)+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Appartenance à tort",
+							"message": "Ce nombre n'est pas dans la liste des éléments."
+						},
+						{
+							"answer": "2",
+							"label": "⊂ pour un nombre",
+							"message": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+						},
+						{
+							"answer": "3",
+							"label": "⊄ pour un nombre",
+							"message": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x}}$ est un nombre : on choisit entre $\\in$ et $\\notin$.",
+					"${{x}}$ n'est pas dans la liste : ${{x}}\\notin\\{ {{a}};{{b}};{{c}} \\}$."
+				]
+			},
+			"hint": "Ce qui est à gauche est-il un élément ou un ensemble ? Cela décide entre les deux familles de symboles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non-appartenance à tort",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est bien dans la liste des éléments."
+			}
+		},
+		{
+			"description": "⊂ pour un nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+			}
+		},
+		{
+			"description": "⊄ pour un nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Appartenance à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas dans la liste des éléments."
+			}
+		},
+		{
+			"description": "⊂ pour un nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+			}
+		},
+		{
+			"description": "⊄ pour un nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un nombre, pas un ensemble : ce symbole relie deux ensembles."
+			}
+		}
+	]
+}

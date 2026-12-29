@@ -1,0 +1,381 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > appartenance et inclusion",
+		"point": "2-403"
+	},
+	"title": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 2",
+	"description": "Deux ensembles finis, singleton compris.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète par $\\in$, $\\notin$, $\\subset$ ou $\\not\\subset$.\n\n$$\\{ {{a}};{{c}} \\}\\;\\ldots\\;\\{ {{a}};{{b}};{{c}} \\}$$\n\n```choix\nmelanger: non\n- $\\in$\n- $\\notin$\n- $\\subset$\n- $\\not\\subset$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(u)"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(b)+(w)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "∈ pour un ensemble",
+							"message": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "∉ pour un ensemble",
+							"message": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Inclusion non vue",
+							"message": "Vérifie chaque élément de l'ensemble de gauche : ils sont tous dans celui de droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, c'est un ensemble : on choisit entre $\\subset$ et $\\not\\subset$.",
+					"${{a}}$ et ${{c}}$ sont tous les deux dans l'ensemble de droite : $\\{ {{a}};{{c}} \\}\\subset\\{ {{a}};{{b}};{{c}} \\}$."
+				]
+			},
+			"hint": "Ce qui est à gauche est-il un élément ou un ensemble ? Cela décide entre les deux familles de symboles."
+		},
+		{
+			"statement": "Complète par $\\in$, $\\notin$, $\\subset$ ou $\\not\\subset$.\n\n$$\\{ {{b}} \\}\\;\\ldots\\;\\{ {{a}};{{b}};{{c}} \\}$$\n\n```choix\nmelanger: non\n- $\\in$\n- $\\notin$\n- $\\subset$\n- $\\not\\subset$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(u)"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(b)+(w)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "∈ pour un singleton",
+							"message": "Avec des accolades, c'est un ensemble à un seul élément, pas un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "∉ pour un singleton",
+							"message": "Avec des accolades, c'est un ensemble à un seul élément, pas un nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Inclusion non vue",
+							"message": "Le seul élément de l'ensemble de gauche est dans celui de droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\{ {{b}} \\}$ est un ensemble à un seul élément : on choisit entre $\\subset$ et $\\not\\subset$.",
+					"Cet élément, ${{b}}$, est dans l'ensemble de droite : $\\{ {{b}} \\}\\subset\\{ {{a}};{{b}};{{c}} \\}$."
+				]
+			},
+			"hint": "Ce qui est à gauche est-il un élément ou un ensemble ? Cela décide entre les deux familles de symboles."
+		},
+		{
+			"statement": "Complète par $\\in$, $\\notin$, $\\subset$ ou $\\not\\subset$.\n\n$$\\{ {{a}};{{x}} \\}\\;\\ldots\\;\\{ {{a}};{{b}};{{c}} \\}$$\n\n```choix\nmelanger: non\n- $\\in$\n- $\\notin$\n- $\\subset$\n- $\\not\\subset$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(u)"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(b)+(w)"
+				},
+				{
+					"name": "x",
+					"expression": "eval:(c)+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "∈ pour un ensemble",
+							"message": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "∉ pour un ensemble",
+							"message": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Un seul élément vérifié",
+							"message": "Il faut que tous les éléments de gauche soient à droite, pas un seul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, c'est un ensemble : on choisit entre $\\subset$ et $\\not\\subset$.",
+					"${{x}}$ n'est pas dans l'ensemble de droite : $\\{ {{a}};{{x}} \\}\\not\\subset\\{ {{a}};{{b}};{{c}} \\}$."
+				]
+			},
+			"hint": "Ce qui est à gauche est-il un élément ou un ensemble ? Cela décide entre les deux familles de symboles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "∈ pour un ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+			}
+		},
+		{
+			"description": "∉ pour un ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+			}
+		},
+		{
+			"description": "Inclusion non vue",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie chaque élément de l'ensemble de gauche : ils sont tous dans celui de droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "∈ pour un singleton",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec des accolades, c'est un ensemble à un seul élément, pas un nombre."
+			}
+		},
+		{
+			"description": "∉ pour un singleton",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec des accolades, c'est un ensemble à un seul élément, pas un nombre."
+			}
+		},
+		{
+			"description": "Inclusion non vue",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seul élément de l'ensemble de gauche est dans celui de droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "∈ pour un ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+			}
+		},
+		{
+			"description": "∉ pour un ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, il y a un ensemble (il est écrit entre accolades), pas un nombre."
+			}
+		},
+		{
+			"description": "Un seul élément vérifié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"u": "4",
+				"b": "7",
+				"w": "3",
+				"c": "10",
+				"x": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut que tous les éléments de gauche soient à droite, pas un seul."
+			}
+		}
+	]
+}
