@@ -1,20 +1,20 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 4 (modèles publiés, écriture des objectifs par David)
+status: en cours, étape 5 (objectifs écrits, accord de David sur le retrait des séries)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 71 modèles neufs sont publiés en prod (2026-12-29, validés en bloc par David, sans verdict en base). Fichier
-  `scripts/objectifs/chapitres/T_SPE-logarithme.json` mergé (PR #4802) : 27 objectifs, simulation verte.
-- **Prochaine action** : une fois les objectifs écrits, vérifier en base (nombre, groupes, ordre, section « Les exercices ») et
-  relancer sans `--publier` (« conformes » attendu) ; puis étape 5, retrait des séries.
-- **En attente de David** : lancer, depuis le dépôt principal,
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-logarithme.json --publier` ;
-  ensuite son accord sur le retrait des 13 séries (10 « Applications », 3 « Problèmes » ; « Pour aller plus loin » reste).
+- **État** : 71 modèles neufs publiés et 27 objectifs écrits en prod le 2026-12-29 (PR #4802), vérifiés en base : 5 groupes, ordre,
+  section « Les exercices », 0 modèle non publié, « conformes ».
+- **Prochaine action** : après l'accord, David lance, depuis le dépôt principal,
+  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_SPE-logarithme.json --publier` ;
+  vérifier (20 séries restent), puis étape 6 (aperçu, `objectifs-lots.md`, archiver ce journal).
+- **En attente de David** : son accord sur le retrait des 13 séries (10 « Applications », 3 « Problèmes »). Simulation verte ;
+  aucune n'est rattachée ailleurs ni donnée à des élèves.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON
