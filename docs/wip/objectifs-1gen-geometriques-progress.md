@@ -9,9 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 2 ; liste de 14 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : proposer les paquets du groupe
-  « Modéliser une évolution exponentielle ».
-- **En attente de David** : rien.
+- **Prochaine action** : après la validation du groupe 2, écrire les 28 modèles neufs, un dossier par groupe.
+- **En attente de David** : valider les paquets du groupe « Modéliser une évolution exponentielle » (objectifs 8 à 14).
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
@@ -103,3 +102,34 @@ Sans `1_GEN` : `a43de156`, `acdf2fc5` (1re spé).
 
 Écartés : `4f8f420a` (une variation arithmétique, des raisons négatives dans les choix), `e5bcf304` (v3 sur les termes
 nuls), `fa0fdde8` (deux termes de rangs p et p + 2, raison négative ; non attendu ici).
+
+**Modéliser une évolution exponentielle : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+
+8. Linéaire, exponentielle, ou ni l'une ni l'autre
+   - M'entraîner : `bb7ea1ae`, `5dadd081`, `c90fa022`, `70ace26c`, `36ca5001`, `381b8f53`.
+   - Me tester, à créer, avec les mots de l'objectif (les modèles de 1re spé disent « arithmétique, géométrique ») :
+     associer quatre situations ; tableau de relevés.
+9. Pourcentage et raison
+   - M'entraîner : `cd8ec0e7`, `b6753dff`, `aeb1389d`.
+   - Me tester : `01b03726` (hausse), `ed83b73a` (baisse), `84f9823c` (raison → pourcentage).
+10. Traduire une situation
+    - M'entraîner : `cb9595d5`, `6473806d`, `aeb1389d`, et les trois modèles neufs.
+    - Me tester, à créer : relation de récurrence ; u(n) en fonction de n, départ au rang 0 ; départ au rang 1.
+11. Motif
+    - M'entraîner : `ed2a560d`, et les deux modèles neufs.
+    - Me tester, à créer : nombre d'éléments à l'étape n ; aire ou longueur qui reste à l'étape n.
+12. Intérêts composés : `27d77564`, dans les deux paquets.
+13. Seuil
+    - M'entraîner : `8ece36da`, `d626833d`, `7314d829`, et les trois modèles neufs.
+    - Me tester : `0b686e01` (tableau de valeurs) ; à créer, sans donner la formule : situation qui augmente ; situation
+      qui diminue ; lu sur un nuage de points.
+14. L'exponentielle dépasse la linéaire
+    - M'entraîner : `4057b985`, et les deux modèles neufs.
+    - Me tester, à créer : par le calcul, en situation (population et ressources) ; lu sur deux nuages de points.
+
+Sans `1_GEN` : `bb7ea1ae`, `5dadd081`, `70ace26c`, `36ca5001`, `381b8f53`, `cd8ec0e7`, `b6753dff`, `aeb1389d`, `01b03726`,
+`ed83b73a`, `84f9823c`, `6473806d`, `27d77564`, `4057b985` (1re spé).
+
+Écartés, car un paquet prend un modèle avec toutes ses variations : `6c83bcee` (v8) et `1a82af47` (v1, v2) portent sur
+une fonction, au chapitre suivant ; `92120570` et `8222c89c` parlent d'algorithme ; `45da9678` mêle des suites ni
+arithmétiques ni géométriques.
