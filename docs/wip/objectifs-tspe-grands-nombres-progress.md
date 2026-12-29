@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies ; étape 3 : les 74 modèles (155 énoncés) sont écrits, specs et formules vertes, essayés en base locale, énoncés et corrections vus au format téléphone.
-- **Prochaine action** : PR des fichiers, puis brouillons en prod, migration de rangement, relecture.
-- **En attente de David** : créer les brouillons en prod (`create-questions --publier`, six dossiers), après le merge.
+- **État** : étapes 1 et 2 finies ; étape 3 : les 74 brouillons sont en prod, rangés et tagués (#4813, #4817, migration appliquée le 2026-12-29).
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, simuler la publication, puis étape 4 (fichier des objectifs).
+- **En attente de David** : la relecture des 74 brouillons (adresses en fin de journal).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour les corrections ou l'étape 4.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -230,3 +230,10 @@ Dans aucun paquet : `0943e867` (mélange les n° 21 à 23 ; reste dans le Bilan)
       être égale à p.
 
 Dans aucun paquet : `dc08795e` (deux variations de cours sur trois ; reste dans la série de Cours et le Bilan).
+
+## Relecture des 74 brouillons
+
+`https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~<notion>` (aucun autre brouillon mêlé, relevé du 2026-12-29) :
+
+- Sommes et concentration (objectifs 1 à 10, 16 à 28), 63 : `4b942a44-3384-4c6b-aad5-b4824b0b8df1`
+- Loi binomiale (objectifs 11 à 15), 11 : `7f0932c3-16c8-4311-9864-f98d073bef9c`

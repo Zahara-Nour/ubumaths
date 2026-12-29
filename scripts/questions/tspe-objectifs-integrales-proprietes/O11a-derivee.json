@@ -1,0 +1,255 @@
+{
+	"id": "a54f0df0-b5a8-429b-9d4c-0c7612109ed3",
+	"rangement": {
+		"noeud": "Intégration > Fonction intégrale > dérivée d'une fonction intégrale",
+		"point": "TSPE-476"
+	},
+	"title": "Trouver la dérivée d'une fonction définie par une intégrale : cas 1",
+	"description": "Fonction dont on ne sait pas écrire de primitive.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $F$ la fonction définie sur $\\mathbb{R}$ par $F(x)=\\displaystyle\\int_{ {{a}} }^{ x }\\sqrt{t^2+{{c}}}\\,\\mathrm{d}t$.\n\n$F'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{x^2+{{c}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ x }{ \\sqrt{x^2+{{c}}} }",
+							"label": "Dérivée de la fonction à intégrer",
+							"message": "Tu as dérivé la fonction à intégrer. Or $F$ en est une primitive."
+						},
+						{
+							"answer": "\\sqrt{x^2+{{c}}}-\\sqrt{ {{eval:a^2+c}} }",
+							"label": "f(x) − f(a)",
+							"message": "$f(x)-f(a)$ mélange deux idées : la borne ${{a}}$ est fixe, elle ne change que la constante de $F$, pas sa dérivée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F$ est la primitive de $x\\mapsto\\sqrt{x^2+{{c}}}$ qui s'annule en ${{a}}$.",
+					"Donc $F'(x)=\\sqrt{x^2+{{c}}}$ : aucun calcul d'intégrale n'est nécessaire."
+				]
+			},
+			"hint": "Pas besoin de calculer l'intégrale. Quel lien y a-t-il entre $F$ et la fonction à intégrer ?"
+		},
+		{
+			"statement": "Soit $F$ la fonction définie sur $\\mathbb{R}$ par $F(x)=\\displaystyle\\int_{ {{a}} }^{ x }\\ln\\left(t^2+{{c}}\\right)\\,\\mathrm{d}t$.\n\n$F'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\ln\\left(x^2+{{c}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 2x }{ x^2+{{c}} }",
+							"label": "Dérivée de la fonction à intégrer",
+							"message": "Tu as dérivé la fonction à intégrer. Or $F$ en est une primitive."
+						},
+						{
+							"answer": "\\ln\\left(x^2+{{c}}\\right)-\\ln\\left({{eval:a^2+c}}\\right)",
+							"label": "f(x) − f(a)",
+							"message": "$f(x)-f(a)$ mélange deux idées : la borne ${{a}}$ est fixe, elle ne change que la constante de $F$, pas sa dérivée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F$ est la primitive de $x\\mapsto\\ln\\left(x^2+{{c}}\\right)$ qui s'annule en ${{a}}$.",
+					"Donc $F'(x)=\\ln\\left(x^2+{{c}}\\right)$ : aucun calcul d'intégrale n'est nécessaire."
+				]
+			},
+			"hint": "Pas besoin de calculer l'intégrale. Quel lien y a-t-il entre $F$ et la fonction à intégrer ?"
+		},
+		{
+			"statement": "Soit $F$ la fonction définie sur $\\mathbb{R}$ par $F(x)=\\displaystyle\\int_{ {{a}} }^{ x }\\dfrac{ {{k}} }{ t^4+{{c}} }\\,\\mathrm{d}t$.\n\n$F'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}} }{ x^4+{{c}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ -{{eval:4*k}}x^3 }{ \\left(x^4+{{c}}\\right)^2 }",
+							"label": "Dérivée de la fonction à intégrer",
+							"message": "Tu as dérivé la fonction à intégrer. Or $F$ en est une primitive."
+						},
+						{
+							"answer": "\\dfrac{ {{k}} }{ x^4+{{c}} }-{{eval:k/(a^4+c)}}",
+							"label": "f(x) − f(a)",
+							"message": "$f(x)-f(a)$ mélange deux idées : la borne ${{a}}$ est fixe, elle ne change que la constante de $F$, pas sa dérivée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F$ est la primitive de $x\\mapsto\\dfrac{ {{k}} }{ x^4+{{c}} }$ qui s'annule en ${{a}}$.",
+					"Donc $F'(x)=\\dfrac{ {{k}} }{ x^4+{{c}} }$ : aucun calcul d'intégrale n'est nécessaire."
+				]
+			},
+			"hint": "Pas besoin de calculer l'intégrale. Quel lien y a-t-il entre $F$ et la fonction à intégrer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "4"
+			},
+			"answers": ["\\sqrt{x^2+4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de la fonction à intégrer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ x }{ \\sqrt{x^2+4} }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé la fonction à intégrer. Or $F$ en est une primitive."
+			}
+		},
+		{
+			"description": "f(x) − f(a)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "4"
+			},
+			"answers": ["\\sqrt{x^2+4}-\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right) - f\\left( a \\right)$ mélange deux idées : la borne $1$ est fixe, elle ne change que la constante de $F$, pas sa dérivée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["\\ln\\left(x^2+3\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de la fonction à intégrer",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ 2x }{ x^2+3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé la fonction à intégrer. Or $F$ en est une primitive."
+			}
+		},
+		{
+			"description": "f(x) − f(a)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"c": "3"
+			},
+			"answers": ["\\ln\\left(x^2+3\\right)-\\ln\\left(3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right) - f\\left( a \\right)$ mélange deux idées : la borne $0$ est fixe, elle ne change que la constante de $F$, pas sa dérivée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["\\dfrac{ 3 }{ x^4+2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de la fonction à intégrer",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["\\dfrac{ -12x^3 }{ \\left(x^4+2\\right)^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé la fonction à intégrer. Or $F$ en est une primitive."
+			}
+		},
+		{
+			"description": "f(x) − f(a)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["\\dfrac{ 3 }{ x^4+2 }-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right) - f\\left( a \\right)$ mélange deux idées : la borne $1$ est fixe, elle ne change que la constante de $F$, pas sa dérivée."
+			}
+		}
+	]
+}

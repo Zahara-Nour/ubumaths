@@ -1,0 +1,264 @@
+{
+	"id": "244c86a7-1e09-479c-8ca0-188169f6efa5",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > linéarité",
+		"point": "TSPE-480"
+	},
+	"title": "Calculer l'intégrale d'une somme de fonctions : cas 1",
+	"description": "Combinaison de deux fonctions.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$f$ et $g$ sont deux fonctions continues sur $\\left[{{a}}\\,;{{b}}\\right]$, avec $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{p}}$ et $\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x={{q}}$.\n\n$\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x){{if:m==1|+|{{if:m==-1|-|{{m;+}}}}}}g(x)\\right)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..1"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*p+m*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*p-m*q}}",
+							"label": "Signe",
+							"message": "Regarde les signes : celui du coefficient de $g$ et celui de son intégrale."
+						},
+						{
+							"answer": "{{eval:p+m*q}}",
+							"label": "Coefficient de f oublié",
+							"message": "L'intégrale de ${{k}}f$ est ${{k}}$ fois celle de $f$."
+						},
+						{
+							"answer": "{{eval:k*(p+m*q)}}",
+							"label": "Coefficient de f mis en facteur",
+							"message": "Le coefficient ${{k}}$ ne multiplie que $f$, pas $g$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intégrale est linéaire : $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x){{if:m==1|+|{{if:m==-1|-|{{m;+}}}}}}g(x)\\right)\\,\\mathrm{d}x={{k}}\\times{{p;()}}{{m;+}}\\times{{q;()}}$.",
+					"${{k}}\\times{{p;()}}{{m;+}}\\times{{q;()}}={{eval:k*p}}{{eval:m*q;+}}={{eval:k*p+m*q}}$."
+				]
+			},
+			"hint": "L'intégrale d'une somme est la somme des intégrales, et un facteur constant sort de l'intégrale."
+		},
+		{
+			"statement": "$f$ et $g$ sont deux fonctions continues sur $\\left[{{a}}\\,;{{b}}\\right]$, avec $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{p}}$ et $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x)+g(x)\\right)\\,\\mathrm{d}x={{t}}$.\n\n$\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..1"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["t != k*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t-k*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t+k*p}}",
+							"label": "Somme au lieu de différence",
+							"message": "L'intégrale de ${{k}}f+g$ est la somme des deux : pour trouver celle de $g$, on retranche."
+						},
+						{
+							"answer": "{{eval:t-p}}",
+							"label": "Coefficient de f oublié",
+							"message": "Retranche l'intégrale de ${{k}}f$, pas celle de $f$."
+						},
+						{
+							"answer": "{{eval:k*p-t}}",
+							"label": "Différence à l'envers",
+							"message": "C'est l'intégrale de ${{k}}f$ qui se retranche de celle de ${{k}}f+g$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité, $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x)+g(x)\\right)\\,\\mathrm{d}x$ est égale à ${{k}}\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x$.",
+					"${{t}}={{k}}\\times{{p;()}}+\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x$, donc $\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x={{t}}{{eval:-k*p;+}}={{eval:t-k*p}}$."
+				]
+			},
+			"hint": "Écris l'intégrale de ${{k}}f+g$ avec celles de $f$ et de $g$. Il reste une petite équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "4",
+				"q": "-1",
+				"k": "3",
+				"m": "-2"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "4",
+				"q": "-1",
+				"k": "3",
+				"m": "-2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les signes : celui du coefficient de $g$ et celui de son intégrale."
+			}
+		},
+		{
+			"description": "Coefficient de f oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "4",
+				"q": "-1",
+				"k": "3",
+				"m": "-2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intégrale de $3 f$ est $3$ fois celle de $f$."
+			}
+		},
+		{
+			"description": "Coefficient de f mis en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "4",
+				"q": "-1",
+				"k": "3",
+				"m": "-2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $3$ ne multiplie que $f$, pas $g$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"t": "5"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu de différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"t": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intégrale de $3 f + g$ est la somme des deux : pour trouver celle de $g$, on retranche."
+			}
+		},
+		{
+			"description": "Coefficient de f oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"t": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retranche l'intégrale de $3 f$, pas celle de $f$."
+			}
+		},
+		{
+			"description": "Différence à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"t": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale de $3 f$ qui se retranche de celle de $3 f + g$."
+			}
+		}
+	]
+}

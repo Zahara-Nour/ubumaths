@@ -1,0 +1,114 @@
+{
+	"id": "3ee56c96-e3c3-44ce-a21d-2bff4f0bffa4",
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TSPE-486"
+	},
+	"title": "Estimer graphiquement une valeur moyenne : cas 1",
+	"description": "Courbe et quadrillage, quatre valeurs proposées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue et positive sur $\\left[0\\,;4\\right]$ ; le domaine sous la courbe est colorié.\n\n```courbe\nx: -0.5 ; 4.5\ny: -0.5 ; 6.5\ngrille: 1 ; 1\nf(x) = {{if:k==0|3*sqrt({{if:s>0|x|(4-x)}})|{{if:k==1|6*exp(-{{if:s>0|x|(4-x)}})|1+5*exp(-2*(x-2)^2)}}}} sur [0 ; 4]   bleu   nom=C_f\naire: f ; 0 ; 4\ntaille: moyenne\ndescription: {{if:k==0|Courbe {{if:s>0|croissante|décroissante}} entre les hauteurs 0 et 6, domaine colorié|{{if:k==1|Courbe {{if:s>0|décroissante|croissante}} entre les hauteurs 0 et 6, très aplatie sur la moitié de l'intervalle, domaine colorié|Courbe en forme de cloche étroite, de hauteur 1 aux bords et 6 au milieu, domaine colorié}}}}, quadrillage d'un carreau par unité.\n```\n\nLaquelle de ces valeurs est la meilleure estimation de la valeur moyenne de $f$ sur $\\left[0\\,;4\\right]$ ?\n\n```choix\n- ${{if:k==0|4|{{if:k==1|1{,}5|2{,}5}}}}$\n- ${{if:k==0|16|{{if:k==1|6|10}}}}$\n- ${{if:k==0|3|{{if:k==1|3|3{,}5}}}}$\n- ${{if:k==0|6|{{if:k==1|4{,}5|6}}}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Intégrale",
+							"message": "C'est l'aire du domaine, donc l'intégrale : il reste à diviser par la largeur de l'intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Milieu du minimum et du maximum",
+							"message": "C'est à peu près le milieu entre la plus petite et la plus grande valeur. La courbe ne reste pas aussi longtemps en bas qu'en haut."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "Un rectangle de cette hauteur aurait une aire bien plus grande que celle du domaine colorié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte environ ${{if:k==0|16|{{if:k==1|6|10}}}}$ carreaux sous la courbe : l'intégrale vaut environ ${{if:k==0|16|{{if:k==1|6|10}}}}$.",
+					"On divise par la largeur, $4$ : la valeur moyenne est proche de ${{if:k==0|4|{{if:k==1|1{,}5|2{,}5}}}}$."
+				]
+			},
+			"hint": "Imagine le rectangle de même largeur et de même aire que le domaine colorié : quelle est sa hauteur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du domaine, donc l'intégrale : il reste à diviser par la largeur de l'intervalle."
+			}
+		},
+		{
+			"description": "Milieu du minimum et du maximum",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est à peu près le milieu entre la plus petite et la plus grande valeur. La courbe ne reste pas aussi longtemps en bas qu'en haut."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"s": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rectangle de cette hauteur aurait une aire bien plus grande que celle du domaine colorié."
+			}
+		}
+	]
+}

@@ -1,0 +1,189 @@
+{
+	"id": "7507c749-c42d-476b-a566-0564e53e2879",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Convertir entre degrés et radians : cas 1",
+	"description": "Des degrés vers les radians.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "En radians, un angle de ${{d}}^\\circ$ mesure $?$ rad (valeur exacte).",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "30|45|60|90|120|135|150|210|225|240|270|300|315|330"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*\\pi/180}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d/180}}",
+							"label": "π oublié",
+							"message": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+						},
+						{
+							"answer": "{{eval:180*\\pi/d}}",
+							"label": "Rapport à l'envers",
+							"message": "Le rapport est à l'envers : on multiplie les degrés par $\\dfrac{\\pi}{180}$."
+						},
+						{
+							"answer": "{{eval:d*\\pi/360}}",
+							"label": "π lu 360°",
+							"message": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$180^\\circ$ correspondent à $\\pi$ radians : on multiplie par $\\dfrac{\\pi}{180}$.",
+					"${{d}}\\times\\dfrac{\\pi}{180}=\\textcolor{{{color:primary.0}}}{ {{eval:d*\\pi/180}} }$."
+				]
+			},
+			"hint": "Quelle fraction de $180^\\circ$ représente cet angle ? Prends la même fraction de $\\pi$."
+		},
+		{
+			"statement": "En radians, un angle de ${{d}}^\\circ$ mesure $?$ rad (valeur exacte).",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "10|20|36|40|72|75|100|105|108|140|144|160|200|250|320"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*\\pi/180}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d/180}}",
+							"label": "π oublié",
+							"message": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+						},
+						{
+							"answer": "{{eval:180*\\pi/d}}",
+							"label": "Rapport à l'envers",
+							"message": "Le rapport est à l'envers : on multiplie les degrés par $\\dfrac{\\pi}{180}$."
+						},
+						{
+							"answer": "{{eval:d*\\pi/360}}",
+							"label": "π lu 360°",
+							"message": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$180^\\circ$ correspondent à $\\pi$ radians : on multiplie par $\\dfrac{\\pi}{180}$.",
+					"${{d}}\\times\\dfrac{\\pi}{180}=\\textcolor{{{color:primary.0}}}{ {{eval:d*\\pi/180}} }$."
+				]
+			},
+			"hint": "Quelle fraction de $180^\\circ$ représente cet angle ? Prends la même fraction de $\\pi$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "150"
+			},
+			"answers": ["\\frac{5\\pi}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "150"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+			}
+		},
+		{
+			"description": "Rapport à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"d": "150"
+			},
+			"answers": ["\\frac{6\\pi}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rapport est à l'envers : on multiplie les degrés par $\\dfrac{\\pi}{180}$."
+			}
+		},
+		{
+			"description": "π lu 360°",
+			"variationIndex": 0,
+			"variables": {
+				"d": "150"
+			},
+			"answers": ["\\frac{5\\pi}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "72"
+			},
+			"answers": ["\\frac{2\\pi}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 1,
+			"variables": {
+				"d": "72"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+			}
+		},
+		{
+			"description": "Rapport à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"d": "72"
+			},
+			"answers": ["\\frac{5\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rapport est à l'envers : on multiplie les degrés par $\\dfrac{\\pi}{180}$."
+			}
+		},
+		{
+			"description": "π lu 360°",
+			"variationIndex": 1,
+			"variables": {
+				"d": "72"
+			},
+			"answers": ["\\frac{\\pi}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi$ radians correspondent à $180^\\circ$, pas à $360^\\circ$."
+			}
+		}
+	]
+}

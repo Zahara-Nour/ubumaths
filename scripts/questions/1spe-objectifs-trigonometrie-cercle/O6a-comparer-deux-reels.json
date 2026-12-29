@@ -1,0 +1,266 @@
+{
+	"id": "8018a5a1-996e-4693-bc48-badf1ff413f3",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-304"
+	},
+	"title": "Dire si deux réels sont associés au même point : cas 1",
+	"description": "Deux réels donnés, trois réponses possibles.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(p+2*q*k)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux points ni confondus, ni opposés\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5|6|8"
+				},
+				{
+					"name": "p",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|3|-1|-2|-3"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Points opposés",
+							"message": "Leur différence n'est pas un nombre impair de demi-tours."
+						},
+						{
+							"answer": "2",
+							"label": "Autres points",
+							"message": "Calcule la différence des deux réels : c'est un multiple de $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Leur différence est ${{eval:(p+2*q*k)*\\pi/q}}-{{if:p<0|\\left({{eval:p*\\pi/q}}\\right)|{{eval:p*\\pi/q}}}}=\\textcolor{{{color:primary.0}}}{ {{eval:(p+2*q*k-p)*\\pi/q}} }$.",
+					"C'est un nombre entier de tours ($2\\pi$) : les deux réels sont associés au même point."
+				]
+			},
+			"hint": "Calcule la différence des deux réels et compare-la à $2\\pi$ (un tour) et à $\\pi$ (un demi-tour)."
+		},
+		{
+			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(p+q*k)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux points ni confondus, ni opposés\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5|6|8"
+				},
+				{
+					"name": "p",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|3|5|-1|-3|-5"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même point",
+							"message": "Leur différence n'est pas un nombre entier de tours, c'est-à-dire un multiple de $2\\pi$."
+						},
+						{
+							"answer": "2",
+							"label": "Autres points",
+							"message": "Calcule la différence des deux réels : c'est un multiple de $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Leur différence est ${{eval:(p+q*k)*\\pi/q}}-{{if:p<0|\\left({{eval:p*\\pi/q}}\\right)|{{eval:p*\\pi/q}}}}=\\textcolor{{{color:primary.0}}}{ {{eval:(p+q*k-p)*\\pi/q}} }$.",
+					"C'est un nombre impair de demi-tours ($\\pi$) : les deux points sont diamétralement opposés."
+				]
+			},
+			"hint": "Calcule la différence des deux réels et compare-la à $2\\pi$ (un tour) et à $\\pi$ (un demi-tour)."
+		},
+		{
+			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(2*q*k-p)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux points ni confondus, ni opposés\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5|6|8"
+				},
+				{
+					"name": "p",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|-1|-2"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Même point",
+							"message": "Leur différence n'est pas un nombre entier de tours, c'est-à-dire un multiple de $2\\pi$."
+						},
+						{
+							"answer": "1",
+							"label": "Points opposés",
+							"message": "Leur différence n'est pas un nombre impair de demi-tours."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Leur différence est ${{eval:(2*q*k-p)*\\pi/q}}-{{if:p<0|\\left({{eval:p*\\pi/q}}\\right)|{{eval:p*\\pi/q}}}}=\\textcolor{{{color:primary.0}}}{ {{eval:(2*q*k-p-p)*\\pi/q}} }$.",
+					"Ce n'est pas un multiple de $\\pi$ : les deux points ne sont ni confondus, ni diamétralement opposés."
+				]
+			},
+			"hint": "Calcule la différence des deux réels et compare-la à $2\\pi$ (un tour) et à $\\pi$ (un demi-tour)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "-5",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points opposés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "-5",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Leur différence n'est pas un nombre impair de demi-tours."
+			}
+		},
+		{
+			"description": "Autres points",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "-5",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule la différence des deux réels : c'est un multiple de $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même point",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Leur différence n'est pas un nombre entier de tours, c'est-à-dire un multiple de $2 \\pi$."
+			}
+		},
+		{
+			"description": "Autres points",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule la différence des deux réels : c'est un multiple de $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "6",
+				"p": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même point",
+			"variationIndex": 2,
+			"variables": {
+				"q": "6",
+				"p": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Leur différence n'est pas un nombre entier de tours, c'est-à-dire un multiple de $2 \\pi$."
+			}
+		},
+		{
+			"description": "Points opposés",
+			"variationIndex": 2,
+			"variables": {
+				"q": "6",
+				"p": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Leur différence n'est pas un nombre impair de demi-tours."
+			}
+		}
+	]
+}

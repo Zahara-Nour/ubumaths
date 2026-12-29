@@ -1,0 +1,214 @@
+{
+	"id": "1b6f0219-b883-41f6-b01a-24be15febbbe",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > relation de Chasles",
+		"point": "TSPE-482"
+	},
+	"title": "Calculer une intégrale à partir d'autres intervalles : cas 2",
+	"description": "Une des intégrales a ses bornes dans l'ordre décroissant.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$f$ est une fonction continue sur $\\mathbb{R}$, avec $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{p}}$ et $\\displaystyle\\int_{ {{c}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{r}}$.\n\n$\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "b",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p-r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+r}}",
+							"label": "Bornes inversées non vues",
+							"message": "Regarde les bornes de la deuxième intégrale. Échanger les bornes change le signe de l'intégrale."
+						},
+						{
+							"answer": "{{eval:r-p}}",
+							"label": "Mauvais signe changé",
+							"message": "C'est la deuxième intégrale qui a ses bornes inversées, pas la première."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=-\\displaystyle\\int_{ {{c}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{eval:-r}}$.",
+					"D'après la relation de Chasles, $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{p}}{{eval:-r;+}}={{eval:p-r}}$."
+				]
+			},
+			"hint": "Échange d'abord les bornes de l'intégrale qui les a dans l'ordre décroissant. Échanger les bornes change le signe de l'intégrale."
+		},
+		{
+			"statement": "$f$ est une fonction continue sur $\\mathbb{R}$, avec $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{r}}$ et $\\displaystyle\\int_{ {{b}} }^{ {{a}} }f(x)\\,\\mathrm{d}x={{p}}$.\n\n$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "b",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != -r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r-p}}",
+							"label": "Signe changé à tort",
+							"message": "Relis la relation de Chasles : on va de ${{b}}$ à ${{a}}$, puis de ${{a}}$ à ${{c}}$. Les bornes s'enchaînent déjà."
+						},
+						{
+							"answer": "{{eval:p-r}}",
+							"label": "Mauvais signe changé",
+							"message": "Les bornes s'enchaînent déjà : de ${{b}}$ à ${{a}}$, puis de ${{a}}$ à ${{c}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La relation de Chasles est vraie quel que soit l'ordre des bornes : $\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ est la somme $\\displaystyle\\int_{ {{b}} }^{ {{a}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$.",
+					"$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{p}}{{r;+}}={{eval:p+r}}$."
+				]
+			},
+			"hint": "La relation de Chasles est vraie quel que soit l'ordre des bornes : il suffit qu'elles s'enchaînent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes inversées non vues",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"r": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les bornes de la deuxième intégrale. Échanger les bornes change le signe de l'intégrale."
+			}
+		},
+		{
+			"description": "Mauvais signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"r": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la deuxième intégrale qui a ses bornes inversées, pas la première."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"c": "3",
+				"p": "4",
+				"r": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe changé à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"c": "3",
+				"p": "4",
+				"r": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la relation de Chasles : on va de $1$ à $-2$, puis de $-2$ à $3$. Les bornes s'enchaînent déjà."
+			}
+		},
+		{
+			"description": "Mauvais signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"c": "3",
+				"p": "4",
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes s'enchaînent déjà : de $1$ à $-2$, puis de $-2$ à $3$."
+			}
+		}
+	]
+}

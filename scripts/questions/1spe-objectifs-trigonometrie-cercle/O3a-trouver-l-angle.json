@@ -1,0 +1,211 @@
+{
+	"id": "b2bab592-c269-4869-b4df-5cadd34d1a82",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 1",
+	"description": "Trouver l'angle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Sur un cercle de rayon ${{R}}$ cm, un arc de longueur ${{eval:R*t/10;d}}$ cm est intercepté par un angle au centre de $?$ rad.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "2..15"
+				},
+				{
+					"name": "t",
+					"expression": "4|5|6|8|12|15|16|18|22|24|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*R*t/10;d}}",
+							"label": "Multiplication",
+							"message": "La longueur de l'arc est $R\\times\\theta$ : pour trouver un facteur, on divise."
+						},
+						{
+							"answer": "{{eval:10/t}}",
+							"label": "Division à l'envers",
+							"message": "Tu as divisé le rayon par la longueur : c'est la longueur que l'on divise par le rayon."
+						},
+						{
+							"answer": "{{eval:t/20}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{R}}\\times\\theta={{eval:R*t/10;d}}$, donc $\\theta=\\dfrac{ {{eval:R*t/10;d}} }{ {{R}} }=\\textcolor{{{color:primary.0}}}{ {{eval:t/10;d}} }$ rad."
+				]
+			},
+			"hint": "La longueur de l'arc est $R\\times\\theta$, avec $\\theta$ en radians. Ici, quel facteur cherches-tu ?"
+		},
+		{
+			"statement": "Sur un cercle de rayon ${{R}}$ cm, un arc de longueur ${{eval:R*n*\\pi/q}}$ cm est intercepté par un angle au centre de $?$ rad (valeur exacte).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "2..12"
+				},
+				{
+					"name": "q",
+					"expression": "2|3|4|5|6|8"
+				},
+				{
+					"name": "n",
+					"expression": "1|2|3|5|7"
+				}
+			],
+			"conditions": ["n<2*q", "gcd(n,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*\\pi/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*R*n*\\pi/q}}",
+							"label": "Multiplication",
+							"message": "La longueur de l'arc est $R\\times\\theta$ : pour trouver un facteur, on divise."
+						},
+						{
+							"answer": "{{eval:n/q}}",
+							"label": "π oublié",
+							"message": "$\\pi$ reste dans le résultat quand tu divises par le rayon."
+						},
+						{
+							"answer": "{{eval:n*\\pi/(2*q)}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{R}}\\times\\theta={{eval:R*n*\\pi/q}}$, donc $\\theta={{eval:R*n*\\pi/q}}\\div{{R}}=\\textcolor{{{color:primary.0}}}{ {{eval:n*\\pi/q}} }$ rad."
+				]
+			},
+			"hint": "La longueur de l'arc est $R\\times\\theta$, avec $\\theta$ en radians. Ici, quel facteur cherches-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"t": "15"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"t": "15"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur de l'arc est $R\\times\\theta$ : pour trouver un facteur, on divise."
+			}
+		},
+		{
+			"description": "Division à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"t": "15"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le rayon par la longueur : c'est la longueur que l'on divise par le rayon."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"R": "6",
+				"t": "15"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{2\\pi}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{32\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur de l'arc est $R\\times\\theta$ : pour trouver un facteur, on divise."
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi$ reste dans le résultat quand tu divises par le rayon."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {
+				"R": "4",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+			}
+		}
+	]
+}

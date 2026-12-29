@@ -1,0 +1,375 @@
+{
+	"id": "6868caaa-7e2b-47ae-8cbb-17915d513323",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Résoudre une inéquation avec des exponentielles : cas 3",
+	"description": "Second membre négatif ou nul.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }> 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\emptyset",
+							"label": "Conclusion inverse",
+							"message": "Une exponentielle est toujours strictement positive : l'inégalité est toujours vraie."
+						},
+						{
+							"answer": "{{if:a>0|]{{eval:-b/a}};+\\infty[|]-\\infty;{{eval:-b/a}}[}}",
+							"label": "Signe de l'exposant",
+							"message": "L'exposant peut être négatif : l'exponentielle, elle, reste positive."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"L'inégalité est vraie pour tout réel $x$ : $S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Quelles valeurs une exponentielle peut-elle prendre ?"
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }\\leqslant 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Conclusion inverse",
+							"message": "Une exponentielle est toujours strictement positive : l'inégalité est jamais vraie."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:-b/a}}]|[{{eval:-b/a}};+\\infty[}}",
+							"label": "Signe de l'exposant",
+							"message": "L'exposant peut être négatif : l'exponentielle, elle, reste positive."
+						},
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "Exposant nul",
+							"message": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Elle n'est jamais négative ni nulle : $S=\\emptyset$."
+				]
+			},
+			"hint": "Quelles valeurs une exponentielle peut-elle prendre ?"
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }\\geqslant -{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\emptyset",
+							"label": "Conclusion inverse",
+							"message": "Une exponentielle est toujours strictement positive : l'inégalité est toujours vraie."
+						},
+						{
+							"answer": "{{if:a>0|[{{eval:(-k-b)/a}};+\\infty[|]-\\infty;{{eval:(-k-b)/a}}]}}",
+							"label": "Exponentielle oubliée",
+							"message": "C'est l'exponentielle qu'on compare à $-{{k}}$, pas l'exposant."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Elle est donc toujours plus grande que $-{{k}}$ : $S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Quelles valeurs une exponentielle peut-elle prendre ?"
+		},
+		{
+			"statement": "$${{m}}\\mathrm{e}^{ {{a}}x }+{{p}}< {{q}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+m*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Conclusion inverse",
+							"message": "Une exponentielle est toujours strictement positive : l'inégalité est jamais vraie."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;0[|]0;+\\infty[}}",
+							"label": "Exponentielle comparée à 1",
+							"message": "L'inéquation donne $\\mathrm{e}^{ {{a}}x }<{{eval:-k}}$, pas $\\mathrm{e}^{ {{a}}x }<1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inéquation donne ${{m}}\\mathrm{e}^{ {{a}}x }<{{eval:-m*k}}$, soit $\\mathrm{e}^{ {{a}}x }<{{eval:-k}}$.",
+					"Une exponentielle est toujours strictement positive. $S=\\emptyset$."
+				]
+			},
+			"hint": "Quelles valeurs une exponentielle peut-elle prendre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours strictement positive : l'inégalité est toujours vraie."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"answers": ["]\\frac{5}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant peut être négatif : l'exponentielle, elle, reste positive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours strictement positive : l'inégalité est jamais vraie."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["]-\\infty;-\\frac{4}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant peut être négatif : l'exponentielle, elle, reste positive."
+			}
+		},
+		{
+			"description": "Exposant nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\left\\{ -\\frac{4}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours strictement positive : l'inégalité est toujours vraie."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exponentielle qu'on compare à $-3$, pas l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours strictement positive : l'inégalité est jamais vraie."
+			}
+		},
+		{
+			"description": "Exponentielle comparée à 1",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inéquation donne $\\mathrm{e}^{ 2x }<-2$, pas $\\mathrm{e}^{ 2x }<1$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

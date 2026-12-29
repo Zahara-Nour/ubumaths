@@ -1,0 +1,296 @@
+{
+	"id": "738486df-af69-4a77-a282-8886bfbc2b3e",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > suites d'intégrales",
+		"point": "TSPE-491"
+	},
+	"title": "Trouver le sens de variation d'une suite d'intégrales : cas 1",
+	"description": "L'entier n est dans la fonction.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ x^n }{ x+{{c}} }\\,\\mathrm{d}x$.\n\nQuel est le sens de variation de cette suite ?\n\n```choix\n- $(I_n)$ est décroissante\n- $(I_n)$ est croissante\n- $(I_n)$ n'est ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Croissante",
+							"message": "Entre $0$ et $1$, $x^{n+1}\\leqslant x^n$ : les puissances de $x$ diminuent quand $n$ augmente."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "La fonction à intégrer dans $I_{n+1}-I_n$ garde un signe constant entre les bornes : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I_{n+1}-I_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ x^n(x-1) }{ x+{{c}} }\\,\\mathrm{d}x$.",
+					"Entre $0$ et $1$, $x-1\\leqslant0$ : la différence est négative, donc $(I_n)$ est décroissante."
+				]
+			},
+			"hint": "Écris $I_{n+1}-I_n$ comme une seule intégrale, puis cherche le signe de la fonction à intégrer."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_{ 1 }^{ {{b}} }x^n\\mathrm{e}^{ -x }\\,\\mathrm{d}x$.\n\nQuel est le sens de variation de cette suite ?\n\n```choix\n- $(I_n)$ est croissante\n- $(I_n)$ est décroissante\n- $(I_n)$ n'est ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Regarde les bornes : pour $x\\geqslant1$, $x^{n+1}\\geqslant x^n$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "La fonction à intégrer dans $I_{n+1}-I_n$ garde un signe constant entre les bornes : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I_{n+1}-I_n=\\displaystyle\\int_{ 1 }^{ {{b}} }x^n(x-1)\\mathrm{e}^{ -x }\\,\\mathrm{d}x$.",
+					"Entre $1$ et ${{b}}$, $x-1\\geqslant0$ : la différence est positive, donc $(I_n)$ est croissante."
+				]
+			},
+			"hint": "Écris $I_{n+1}-I_n$ comme une seule intégrale, puis cherche le signe de la fonction à intégrer."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ {{b}} }\\mathrm{e}^{ -nx }\\,\\mathrm{d}x$.\n\nQuel est le sens de variation de cette suite ?\n\n```choix\n- $(I_n)$ est décroissante\n- $(I_n)$ est croissante\n- $(I_n)$ n'est ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Croissante",
+							"message": "Pour $x\\geqslant0$, $\\mathrm{e}^{ -(n+1)x }\\leqslant \\mathrm{e}^{ -nx }$ : l'exposant diminue quand $n$ augmente."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "La fonction à intégrer dans $I_{n+1}-I_n$ garde un signe constant entre les bornes : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I_{n+1}-I_n=\\displaystyle\\int_{ 0 }^{ {{b}} }\\mathrm{e}^{ -nx }\\left(\\mathrm{e}^{ -x }-1\\right)\\,\\mathrm{d}x$.",
+					"Pour $x\\geqslant0$, $\\mathrm{e}^{ -x }\\leqslant1$ : la différence est négative, donc $(I_n)$ est décroissante."
+				]
+			},
+			"hint": "Écris $I_{n+1}-I_n$ comme une seule intégrale, puis cherche le signe de la fonction à intégrer."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_{ -1 }^{ 0 }{{if:k==1||{{if:k==-1|-|{{k}}}}}}x^n\\,\\mathrm{d}x$.\n\nQuel est le sens de variation de cette suite ?\n\n```choix\n- $(I_n)$ n'est ni croissante, ni décroissante\n- $(I_n)$ est croissante\n- $(I_n)$ est décroissante\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Croissante",
+							"message": "Calcule $I_0$, $I_1$ et $I_2$ : le signe de $x^n$ dépend de la parité de $n$ quand $x$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Décroissante",
+							"message": "Calcule $I_0$, $I_1$ et $I_2$ : le signe de $x^n$ dépend de la parité de $n$ quand $x$ est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I_0={{k}}$, $I_1={{eval:-k/2}}$ et $I_2={{eval:k/3}}$.",
+					"$I_1<I_0$, mais $I_2>I_1$ : la suite n'est ni croissante, ni décroissante."
+				]
+			},
+			"hint": "Ici, $x$ est négatif : quel est le signe de $x^n$ ? Calcule les premiers termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $0$ et $1$, $x^{n+1}\\leqslant x^n$ : les puissances de $x$ diminuent quand $n$ augmente."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction à intégrer dans $I_{n + 1} - I_n$ garde un signe constant entre les bornes : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les bornes : pour $x\\geqslant1$, $x^{n+1}\\geqslant x^n$."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction à intégrer dans $I_{n + 1} - I_n$ garde un signe constant entre les bornes : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x\\geqslant0$, $\\mathrm{e}^{ -(n+1)x }\\leqslant \\mathrm{e}^{ -nx }$ : l'exposant diminue quand $n$ augmente."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction à intégrer dans $I_{n + 1} - I_n$ garde un signe constant entre les bornes : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $I_0$, $I_1$ et $I_2$ : le signe de $x^n$ dépend de la parité de $n$ quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $I_0$, $I_1$ et $I_2$ : le signe de $x^n$ dépend de la parité de $n$ quand $x$ est négatif."
+			}
+		}
+	]
+}

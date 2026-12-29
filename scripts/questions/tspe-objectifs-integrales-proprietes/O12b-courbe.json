@@ -1,0 +1,329 @@
+{
+	"id": "b3dd9a6d-a99f-43cd-bf95-d22c7dd97fc9",
+	"rangement": {
+		"noeud": "Intégration > Fonction intégrale > dérivée d'une fonction intégrale",
+		"point": "TSPE-476"
+	},
+	"title": "Trouver les variations d'une fonction définie par une intégrale : cas 2",
+	"description": "Le signe de f se lit sur sa courbe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue sur $\\left[{{eval:r-1}}\\,;{{eval:r+3}}\\right]$. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:r-2}} ; {{eval:r+4}}\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{s}}*(x-({{r}}))*({{eval:r+4}}-x) sur [{{eval:r-1}} ; {{eval:r+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe {{if:s>0|en dessous puis au-dessus|au-dessus puis en dessous}} de l'axe des abscisses, qu'elle coupe en x = {{r}}, avec un sommet d'abscisse {{eval:r+2}}.\n```\n\nOn pose $F(x)=\\displaystyle\\int_{ {{eval:r-1}} }^{ x }f(t)\\,\\mathrm{d}t$ pour tout $x$ de cet intervalle.\n\n$F$ est croissante sur $?$\n\n$F$ est décroissante sur $?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-3..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|[{{r}};{{eval:r+3}}]|[{{eval:r-1}};{{r}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|[{{eval:r-1}};{{r}}]|[{{r}};{{eval:r+3}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+						},
+						{
+							"answer": "{{if:s>0|[{{eval:r-1}};{{eval:r+2}}]|[{{eval:r+2}};{{eval:r+3}}]}}",
+							"label": "Variations de f",
+							"message": "Tu as lu les variations de $f$. Ce sont les signes de $f(x)$ qui donnent les variations de $F$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:s>0|[{{eval:r-1}};{{r}}]|[{{r}};{{eval:r+3}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|[{{r}};{{eval:r+3}}]|[{{eval:r-1}};{{r}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+						},
+						{
+							"answer": "{{if:s>0|[{{eval:r+2}};{{eval:r+3}}]|[{{eval:r-1}};{{eval:r+2}}]}}",
+							"label": "Variations de f",
+							"message": "Tu as lu les variations de $f$. Ce sont les signes de $f(x)$ qui donnent les variations de $F$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f$. La courbe de $f$ coupe l'axe des abscisses en ${{r}}$ : elle est {{if:s>0|en dessous avant, au-dessus après|au-dessus avant, en dessous après}}.",
+					"$F$ est croissante sur ${{if:s>0|[{{r}};{{eval:r+3}}]|[{{eval:r-1}};{{r}}]}}$ et décroissante sur ${{if:s>0|[{{eval:r-1}};{{r}}]|[{{r}};{{eval:r+3}}]}}$."
+				]
+			},
+			"hint": "$F'=f$ : pour connaître les variations de $F$, étudie le **signe** de $f$."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^2/3+1) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole tournée vers le {{if:s>0|haut|bas}}, de sommet ({{h}} ; {{s}}), qui ne coupe pas l'axe des abscisses.\n```\n\nOn pose $F(x)=\\displaystyle\\int_{ {{eval:h-3}} }^{ x }f(t)\\,\\mathrm{d}t$ pour tout $x$ de cet intervalle.\n\nQuelle phrase est vraie ?\n\n```choix\n- $F$ est {{if:s>0|croissante|décroissante}} sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$\n- $F$ est {{if:s>0|décroissante|croissante}} sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$\n- $F$ est décroissante, puis croissante\n- $F$ est croissante, puis décroissante\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses : $F'(x)$ est {{if:s>0|positif|négatif}}."
+						},
+						{
+							"answer": "2",
+							"label": "Variations de f",
+							"message": "$F$ ne change jamais de sens : $f(x)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+						},
+						{
+							"answer": "3",
+							"label": "Variations de f",
+							"message": "$F$ ne change jamais de sens : $f(x)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f$. La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses.",
+					"$F$ est donc {{if:s>0|croissante|décroissante}} sur tout l'intervalle, même si $f$ change de sens de variation."
+				]
+			},
+			"hint": "$F'=f$ : pour connaître les variations de $F$, étudie le **signe** de $f$."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{s}}*(4*exp(-(x-({{h}}))^2/2)+1) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe en forme de cloche {{if:s>0|vers le haut|vers le bas}}, de sommet ({{h}} ; {{eval:5*s}}), qui ne coupe pas l'axe des abscisses.\n```\n\nOn pose $F(x)=\\displaystyle\\int_{ {{eval:h-3}} }^{ x }f(t)\\,\\mathrm{d}t$ pour tout $x$ de cet intervalle.\n\nQuelle phrase est vraie ?\n\n```choix\n- $F$ est {{if:s>0|croissante|décroissante}} sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$\n- $F$ est {{if:s>0|décroissante|croissante}} sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$\n- $F$ est décroissante, puis croissante\n- $F$ est croissante, puis décroissante\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses : $F'(x)$ est {{if:s>0|positif|négatif}}."
+						},
+						{
+							"answer": "2",
+							"label": "Variations de f",
+							"message": "$F$ ne change jamais de sens : $f(x)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+						},
+						{
+							"answer": "3",
+							"label": "Variations de f",
+							"message": "$F$ ne change jamais de sens : $f(x)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f$. La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses.",
+					"$F$ est donc {{if:s>0|croissante|décroissante}} sur tout l'intervalle, même si $f$ change de sens de variation."
+				]
+			},
+			"hint": "$F'=f$ : pour connaître les variations de $F$, étudie le **signe** de $f$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "0"
+			},
+			"answers": ["[0;3]", "[-1;0]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "0"
+			},
+			"answers": ["[-1;0]", "[-1;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+			}
+		},
+		{
+			"description": "Variations de f (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "0"
+			},
+			"answers": ["[-1;2]", "[-1;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les variations de $f$. Ce sont les signes de $f\\left( x \\right)$ qui donnent les variations de $F$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "0"
+			},
+			"answers": ["[0;3]", "[0;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où $f$ est positive, décroissante là où $f$ est négative."
+			}
+		},
+		{
+			"description": "Variations de f (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "0"
+			},
+			"answers": ["[0;3]", "[2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les variations de $f$. Ce sont les signes de $f\\left( x \\right)$ qui donnent les variations de $F$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de $f$ est toujours au-dessus de l'axe des abscisses : $F'\\left( x \\right)$ est positif."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ ne change jamais de sens : $f\\left( x \\right)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ ne change jamais de sens : $f\\left( x \\right)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de $f$ est toujours au-dessus de l'axe des abscisses : $F'\\left( x \\right)$ est positif."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ ne change jamais de sens : $f\\left( x \\right)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ ne change jamais de sens : $f\\left( x \\right)$ garde le même signe. Tu as sans doute lu les variations de $f$."
+			}
+		}
+	]
+}

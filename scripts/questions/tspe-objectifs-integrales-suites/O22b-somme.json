@@ -1,0 +1,278 @@
+{
+	"id": "3f16326d-6328-400d-b7a7-039492389449",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > suites d'intégrales",
+		"point": "TSPE-491"
+	},
+	"title": "Trouver une relation entre deux termes d'une suite d'intégrales : cas 2",
+	"description": "Relation obtenue en ajoutant les intégrales.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $J_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{k}}x^n }{ 1+x }\\,\\mathrm{d}x$.\n\n$J_n+J_{n+1}=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}} }{ n+1 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{k}} }{ n+2 }",
+							"label": "Rang décalé",
+							"message": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+						},
+						{
+							"answer": "\\dfrac{ {{k}} }{ n }",
+							"label": "Rang décalé",
+							"message": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "n oublié",
+							"message": "La somme se simplifie : il reste une intégrale à calculer, qui dépend de $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J_n+J_{n+1}=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{k}}x^n(1+x) }{ 1+x }\\,\\mathrm{d}x=\\displaystyle\\int_{ 0 }^{ 1 }{{k}}x^n\\,\\mathrm{d}x$.",
+					"Donc $J_n+J_{n+1}=\\dfrac{ {{k}} }{n+1}$."
+				]
+			},
+			"hint": "Par linéarité, écris cette somme comme une seule intégrale et mets la fonction au même dénominateur. Un facteur se simplifie."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $J_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ x^n }{ x+{{c}} }\\,\\mathrm{d}x$.\n\n$J_{n+1}+{{c}}J_n=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ 1 }{ n+1 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 1 }{ n+2 }",
+							"label": "Rang décalé",
+							"message": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+						},
+						{
+							"answer": "\\dfrac{ {{c}} }{ n+1 }",
+							"label": "Facteur en trop",
+							"message": "${{c}}$ se simplifie avec le dénominateur : vérifie ta factorisation."
+						},
+						{
+							"answer": "1",
+							"label": "n oublié",
+							"message": "La somme se simplifie : il reste une intégrale à calculer, qui dépend de $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J_{n+1}+{{c}}J_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ x^n(x+{{c}}) }{ x+{{c}} }\\,\\mathrm{d}x=\\displaystyle\\int_{ 0 }^{ 1 }x^n\\,\\mathrm{d}x$.",
+					"Donc $J_{n+1}+{{c}}J_n=\\dfrac{1}{n+1}$."
+				]
+			},
+			"hint": "Par linéarité, écris cette somme comme une seule intégrale et mets la fonction au même dénominateur. Un facteur se simplifie."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $J_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{k}}x^n }{ 1+x^2 }\\,\\mathrm{d}x$.\n\n$J_n+J_{n+2}=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}} }{ n+1 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{k}} }{ n+3 }",
+							"label": "Rang décalé",
+							"message": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+						},
+						{
+							"answer": "\\dfrac{ {{k}} }{ n+2 }",
+							"label": "Rang décalé",
+							"message": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "n oublié",
+							"message": "La somme se simplifie : il reste une intégrale à calculer, qui dépend de $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J_n+J_{n+2}=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{k}}x^n(1+x^2) }{ 1+x^2 }\\,\\mathrm{d}x=\\displaystyle\\int_{ 0 }^{ 1 }{{k}}x^n\\,\\mathrm{d}x$.",
+					"Donc $J_n+J_{n+2}=\\dfrac{ {{k}} }{n+1}$."
+				]
+			},
+			"hint": "Par linéarité, écris cette somme comme une seule intégrale et mets la fonction au même dénominateur. Un facteur se simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\dfrac{ 3 }{ n+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\dfrac{ 3 }{ n+2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\dfrac{ 3 }{ n }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme se simplifie : il reste une intégrale à calculer, qui dépend de $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ 1 }{ n+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ 1 }{ n+2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+			}
+		},
+		{
+			"description": "Facteur en trop",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ 2 }{ n+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ se simplifie avec le dénominateur : vérifie ta factorisation."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme se simplifie : il reste une intégrale à calculer, qui dépend de $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\dfrac{ 2 }{ n+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\dfrac{ 2 }{ n+3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\dfrac{ 2 }{ n+2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant après simplification, puis la primitive : on divise par le nouvel exposant."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme se simplifie : il reste une intégrale à calculer, qui dépend de $n$."
+			}
+		}
+	]
+}

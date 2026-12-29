@@ -1,0 +1,238 @@
+{
+	"id": "3ea87cc2-648b-436b-98bb-9b24dc679f54",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Calculer l'intégrale d'un produit comme xeˣ ou x cos x : cas 1",
+	"description": "Fonction affine fois une exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ 1 }\\left({{eval:a}}x{{b;+}}\\right)\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|1"
+				}
+			],
+			"conditions": [
+				"a+b != 0",
+				"((a+b)/k-a/k^2) != 0",
+				"abs(((a+b)/k-a/k^2)) != 1",
+				"(b/k-a/k^2) != 0",
+				"a/2+b != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a+b)/k-a/k^2)}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-1*(b/k-a/k^2);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((a+b)/k+a/k^2)}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-1*(b/k+a/k^2);+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+						},
+						{
+							"answer": "{{eval:(a+b)/k}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-b/k;+}}",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "{{eval:(a/2+b)/k}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}",
+							"label": "Produit des primitives",
+							"message": "Une primitive d'un produit n'est pas le produit des primitives."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$, donc $u'(x)={{a}}$ et $v(x)={{if:k>0|{{if:k==1||\\dfrac{1}{ {{k}} }}}|-{{if:k==-1||\\dfrac{1}{ {{eval:-k}} }}}}}\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$.",
+					"L'intégrale cherchée est égale à $\\left[{{if:k>0|{{if:k==1||\\dfrac{1}{ {{k}} }}}|-{{if:k==-1||\\dfrac{1}{ {{eval:-k}} }}}}}\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }\\right]_{ 0 }^{ 1 }-\\displaystyle\\int_{ 0 }^{ 1 }{{if:k>0||\\left(}}{{if:a/k==1||{{if:a/k==-1|-|{{eval:a/k}}}}}}\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }{{if:k>0||\\right)}}\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{eval:((a+b)/k-a/k^2)}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-1*(b/k-a/k^2);+}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ 1 }\\left({{eval:a}}x{{b;+}}\\right)\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "-1|2|-2"
+				}
+			],
+			"conditions": [
+				"a+b != 0",
+				"((a+b)/k-a/k^2) != 0",
+				"abs(((a+b)/k-a/k^2)) != 1",
+				"(b/k-a/k^2) != 0",
+				"a/2+b != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a+b)/k-a/k^2)}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-1*(b/k-a/k^2);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((a+b)/k+a/k^2)}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-1*(b/k+a/k^2);+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+						},
+						{
+							"answer": "{{eval:(a+b)/k}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-b/k;+}}",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "{{eval:(a/2+b)/k}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}",
+							"label": "Produit des primitives",
+							"message": "Une primitive d'un produit n'est pas le produit des primitives."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$, donc $u'(x)={{a}}$ et $v(x)={{if:k>0|{{if:k==1||\\dfrac{1}{ {{k}} }}}|-{{if:k==-1||\\dfrac{1}{ {{eval:-k}} }}}}}\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }$.",
+					"L'intégrale cherchée est égale à $\\left[{{if:k>0|{{if:k==1||\\dfrac{1}{ {{k}} }}}|-{{if:k==-1||\\dfrac{1}{ {{eval:-k}} }}}}}\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }\\right]_{ 0 }^{ 1 }-\\displaystyle\\int_{ 0 }^{ 1 }{{if:k>0||\\left(}}{{if:a/k==1||{{if:a/k==-1|-|{{eval:a/k}}}}}}\\mathrm{e}^{ {{if:k==1||{{if:k==-1|-|{{k}}}}}}x }{{if:k>0||\\right)}}\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{eval:((a+b)/k-a/k^2)}}{{if:k==1|\\mathrm{e}|{{if:k==0|1|\\mathrm{e}^{ {{k}} }}}}}{{eval:-1*(b/k-a/k^2);+}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["3\\mathrm{e}-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["7\\mathrm{e}-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["5\\mathrm{e}-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Produit des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["4\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive d'un produit n'est pas le produit des primitives."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["3\\mathrm{e}^{ 2 }-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["4\\mathrm{e}^{ 2 }-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{7}{2}\\mathrm{e}^{ 2 }-\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Produit des primitives",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["3\\mathrm{e}^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive d'un produit n'est pas le produit des primitives."
+			}
+		}
+	]
+}

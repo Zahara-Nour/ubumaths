@@ -95,6 +95,10 @@ de la bibliothèque d'origine ; écrire la destination du retour dans l'adresse 
 
 **Fichier** : `src/lib/components/MySelect.svelte` (construit sur Bits UI `Select`, SSR-compatible, touch-friendly 44 px).
 
+**Libellés longs** : une option passe sur deux lignes et sa hauteur suit (`min-h-9`). Le champ fermé,
+lui, garde une hauteur fixe : si le libellé choisi peut être long, donner un `triggerClass` en
+`min-h-9 … py-1.5 text-left` (exemple : « Créer depuis un modèle », page Cours d’une classe).
+
 ### Props
 
 | Prop                                                                         | Type                                                     | Défaut                                         | Notes                                           |

@@ -1,0 +1,209 @@
+{
+	"id": "60e688f5-1f13-4f59-b6c2-60c251f5d923",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Calculer la longueur d'un arc de cercle : cas 2",
+	"description": "Angle en degrés, à convertir d'abord.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "```figure\nfenetre: -3.9 ; 3.9 ; -3.6 ; 3.6\ntaille: moyenne\ndescription: Cercle de centre O ; l'arc AB est tracé en couleur, l'angle AOB et le rayon sont indiqués.\n---\nO = point(0, 0, etiquette=\"bas-gauche\")\nA = point(3, 0, etiquette=\"droite\")\nB = point(3*cos(({{d}})), 3*sin(({{d}})), visible=faux)\ncercle(O, rayon=3, couleur=\"gris\")\nsegment(O, A)\nsegment(O, B)\narc(O, rayon=3, debut=0, fin={{d}}, couleur=\"rouge\", epaisseur=4)\ntexte(3.5*cos(({{d}})), 3.4*sin(({{d}})), \"B\")\nangle(A, O, B)\ntexte(1.15*cos(({{d}})/2), 1.05*sin(({{d}})/2), \"{{d}}°\")\ntexte(1.6, -0.4, \"{{R}} cm\")\n```\n\nL'angle $\\widehat{AOB}$ mesure ${{d}}^\\circ$ et le rayon du cercle est ${{R}}$ cm. L'arc rouge a pour longueur $?~\\unit{cm}$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "2..12"
+				},
+				{
+					"name": "d",
+					"expression": "30|36|45|60|72|90|108|120|135|144|150"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R*d*\\pi/180}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*d}}",
+							"label": "Angle laissé en degrés",
+							"message": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+						},
+						{
+							"answer": "{{eval:R*d/180}}",
+							"label": "π oublié",
+							"message": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+						},
+						{
+							"answer": "{{eval:R*d*\\pi/90}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit d'abord l'angle en radians : ${{d}}^\\circ={{eval:d*\\pi/180}}$ rad.",
+					"${{R}}\\times{{eval:d*\\pi/180}}=\\textcolor{{{color:primary.0}}}{ {{eval:R*d*\\pi/180}} }$ cm."
+				]
+			},
+			"hint": "Convertis d'abord l'angle en radians."
+		},
+		{
+			"statement": "Sur un cercle de rayon ${{R}}$ cm, un angle au centre de ${{d}}^\\circ$ intercepte un arc de longueur $?~\\unit{cm}$ (arrondie au dixième).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "5..20"
+				},
+				{
+					"name": "d",
+					"expression": "25|35|40|50|55|70|80|100|110|130|160|200|220"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R*d*\\pi/180;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*d}}",
+							"label": "Angle laissé en degrés",
+							"message": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+						},
+						{
+							"answer": "{{eval:R*d/180;a1}}",
+							"label": "π oublié",
+							"message": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+						},
+						{
+							"answer": "{{eval:2*R*d*\\pi/180;a1}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit d'abord l'angle en radians : ${{d}}^\\circ={{eval:d*\\pi/180}}$ rad.",
+					"${{R}}\\times{{eval:d*\\pi/180}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:R*d*\\pi/180;a1}} }$ cm."
+				]
+			},
+			"hint": "Convertis d'abord l'angle en radians."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "5",
+				"d": "72"
+			},
+			"answers": ["2\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle laissé en degrés",
+			"variationIndex": 0,
+			"variables": {
+				"R": "5",
+				"d": "72"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 0,
+			"variables": {
+				"R": "5",
+				"d": "72"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"R": "5",
+				"d": "72"
+			},
+			"answers": ["4\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "8",
+				"d": "50"
+			},
+			"answers": ["7.0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle laissé en degrés",
+			"variationIndex": 1,
+			"variables": {
+				"R": "8",
+				"d": "50"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 1,
+			"variables": {
+				"R": "8",
+				"d": "50"
+			},
+			"answers": ["2.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {
+				"R": "8",
+				"d": "50"
+			},
+			"answers": ["14.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'angle par le rayon, pas par le diamètre : la longueur de l'arc est $R\\times\\theta$."
+			}
+		}
+	]
+}

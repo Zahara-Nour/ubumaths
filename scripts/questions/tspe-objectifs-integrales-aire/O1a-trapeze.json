@@ -1,0 +1,248 @@
+{
+	"id": "bc4350df-49f6-4397-a31f-a708babc3857",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TSPE-475"
+	},
+	"title": "Calculer une intégrale à partir de l'aire d'une figure : cas 1",
+	"description": "Fonction affine positive : l'aire d'un trapèze.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est affine sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$. Voici sa courbe dans un repère orthonormé.\n\n```courbe\nx: {{eval:a-1}} ; {{eval:a+L+1}}\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = {{p}}+({{q}}-{{p}})*(x-({{a}}))/{{L}} sur [{{a}} ; {{eval:a+L}}]   bleu   nom=C_f\naire: f ; {{a}} ; {{eval:a+L}}\ntaille: moyenne\ndescription: Segment oblique au-dessus de l'axe des abscisses, du point ({{a}} ; {{p}}) au point ({{eval:a+L}} ; {{q}}), domaine colorié sous le segment.\n```\n\n$\\displaystyle\\int_{ {{a}} }^{ {{eval:a+L}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..2"
+				},
+				{
+					"name": "L",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q)*L/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*L}}",
+							"label": "Hauteur de gauche seule",
+							"message": "Tu as compté un rectangle avec la hauteur de gauche. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+						},
+						{
+							"answer": "{{eval:q*L}}",
+							"label": "Hauteur de droite seule",
+							"message": "Tu as compté un rectangle avec la hauteur de droite. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+						},
+						{
+							"answer": "{{eval:(p+q)*L}}",
+							"label": "Oubli du ½",
+							"message": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive : l'intégrale est l'aire d'un trapèze de bases $f({{a}})={{p}}$ et $f({{eval:a+L}})={{q}}$, et de hauteur ${{L}}$.",
+					"$\\displaystyle\\int_{ {{a}} }^{ {{eval:a+L}} }f(x)\\,\\mathrm{d}x=\\dfrac{({{p}}+{{q}})\\times{{L}}}{2}={{eval:(p+q)*L/2}}$."
+				]
+			},
+			"hint": "La fonction est positive : l'intégrale est l'aire sous la courbe. Quelle figure reconnais-tu ? Attention aux deux hauteurs."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[{{a}}\\,;{{eval:a+L}}\\right]$ par $f(x)={{if:m==1||{{if:m==-1|-|{{m}}}}}}x{{eval:p-m*a;+}}$.\n\n$\\displaystyle\\int_{ {{a}} }^{ {{eval:a+L}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "L",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+m*L"
+				}
+			],
+			"conditions": ["p != m*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q)*L/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*L}}",
+							"label": "Hauteur de gauche seule",
+							"message": "Tu as compté un rectangle avec la hauteur de gauche. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+						},
+						{
+							"answer": "{{eval:q*L}}",
+							"label": "Hauteur de droite seule",
+							"message": "Tu as compté un rectangle avec la hauteur de droite. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+						},
+						{
+							"answer": "{{eval:(p+q)*L}}",
+							"label": "Oubli du ½",
+							"message": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est affine, avec $f({{a}})={{p}}$ et $f({{eval:a+L}})={{q}}$ : elle est positive, et le domaine sous sa courbe est un trapèze.",
+					"$\\displaystyle\\int_{ {{a}} }^{ {{eval:a+L}} }f(x)\\,\\mathrm{d}x=\\dfrac{({{p}}+{{q}})\\times{{L}}}{2}={{eval:(p+q)*L/2}}$."
+				]
+			},
+			"hint": "La courbe est un segment. Calcule les valeurs de $f$ aux deux bornes, puis reconnais la figure sous ce segment."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"L": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\frac{21}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hauteur de gauche seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"L": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un rectangle avec la hauteur de gauche. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+			}
+		},
+		{
+			"description": "Hauteur de droite seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"L": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un rectangle avec la hauteur de droite. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+			}
+		},
+		{
+			"description": "Oubli du ½",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"L": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"L": "2",
+				"m": "3",
+				"p": "4",
+				"q": "10"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hauteur de gauche seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"L": "2",
+				"m": "3",
+				"p": "4",
+				"q": "10"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un rectangle avec la hauteur de gauche. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+			}
+		},
+		{
+			"description": "Hauteur de droite seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"L": "2",
+				"m": "3",
+				"p": "4",
+				"q": "10"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un rectangle avec la hauteur de droite. Le domaine est un trapèze : prends la moyenne des deux hauteurs."
+			}
+		},
+		{
+			"description": "Oubli du ½",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"L": "2",
+				"m": "3",
+				"p": "4",
+				"q": "10"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un trapèze est la somme des deux bases fois la hauteur, **divisée par 2**."
+			}
+		}
+	]
+}

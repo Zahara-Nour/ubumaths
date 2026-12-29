@@ -1,0 +1,565 @@
+{
+	"migration": "supabase/migrations/20261229114449_questions_1spe_objectifs_exponentielle_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "61802d4f-0ba2-462f-9ad6-5c46dd0abb69",
+			"title": "Écrire une seule exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O1a-une-exponentielle-produit.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "7185ed6f-3f53-4f06-bc40-1b7820a7fe76",
+			"title": "Écrire une seule exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O1b-une-exponentielle-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "9c7f5c0c-88fe-409b-89e6-0156ca127247",
+			"title": "Écrire une seule exponentielle : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O1c-une-exponentielle-puissance-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "7173d4eb-f362-4490-b1b9-bc7fdff0ccc1",
+			"title": "Développer avec des exponentielles : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O2a-developper-exponentielle-en-facteur.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "c2a0465d-75e7-4046-b5de-330eede4c05c",
+			"title": "Développer avec des exponentielles : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O2b-developper-carre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "52263566-ba7b-4ec2-b8f9-b837931f45ea",
+			"title": "Développer avec des exponentielles : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O2c-developper-deux-parentheses.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "4aa1e48c-2f70-46f7-a730-0005284e982a",
+			"title": "Compléter une factorisation avec des exponentielles",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O3a-completer-une-factorisation.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "bb542f66-c872-4dc1-a291-5e4ee4856082",
+			"title": "Factoriser avec des exponentielles : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O3b-factoriser-exponentielle-commune.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "3da27026-f448-43d6-aa38-fe9482811156",
+			"title": "Factoriser avec des exponentielles : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O3c-factoriser-deux-exposants.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "9dfb7859-b370-41b1-a07e-95782d678413",
+			"title": "Factoriser avec des exponentielles : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O3d-factoriser-identite-remarquable.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "023fc2b4-dc0d-4bd4-92f5-a915db4e305b",
+			"title": "Juger une égalité avec des exponentielles",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O4a-egalite-vraie-ou-fausse.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "23913418-0bbc-4b87-bc93-6196d8ff6c24",
+			"title": "Cocher les expressions égales : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O4b-expressions-egales-exposant-positif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "031bab02-93fa-44eb-87b1-d99f0f9928b9",
+			"title": "Cocher les expressions égales : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-calculer/O4c-expressions-egales-exposant-negatif.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["1SPE-294"]
+		},
+		{
+			"id": "04fe23c1-4160-45bd-91cf-5b55c2f950ff",
+			"title": "Comparer deux nombres écrits avec des exponentielles",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O5a-comparer-deux-nombres.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "5f2bf5ea-0553-4444-ba65-b536b4edbb5f",
+			"title": "Comparer des exponentielles : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O5b-ranger-quatre-nombres.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "8c18576f-bf5a-48dd-ac1d-24693c740cd1",
+			"title": "Comparer des exponentielles : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O5c-comparer-avec-x-inferieur-a-y.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "8e1dc5b2-8d83-4f29-b75e-3a37cffaa0bc",
+			"title": "Résoudre une équation avec des exponentielles : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O6a-equation-deux-exponentielles.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "8f80ad89-e3ed-447c-86db-eade1a291c2e",
+			"title": "Résoudre une équation avec des exponentielles : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O6b-equation-second-membre-a-ecrire.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "83227a2e-3cf2-49b8-89ca-13b8c9f51d0c",
+			"title": "Résoudre une équation avec des exponentielles : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O6c-equation-second-membre-negatif-ou-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "5d63e503-0d2d-4939-951c-51eaa1961094",
+			"title": "Résoudre une équation avec des exponentielles : cas 4",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O6d-equation-produit-nul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "eddda353-cdb2-4627-80f7-fd6c926d30ae",
+			"title": "Résoudre une inéquation avec des exponentielles : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O7a-inequation-deux-exponentielles.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "446314a5-74be-4406-b5ab-83884250a7ed",
+			"title": "Résoudre une inéquation avec des exponentielles : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O7b-inequation-second-membre-a-ecrire.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "6868caaa-7e2b-47ae-8cbb-17915d513323",
+			"title": "Résoudre une inéquation avec des exponentielles : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O7c-inequation-toujours-ou-jamais-vraie.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-405"]
+		},
+		{
+			"id": "7a21fc52-e31e-412e-9471-be29f1cece20",
+			"title": "Étudier le signe d'une expression avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O8a-signe-affine-fois-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "45cb8c2f-22da-4a25-81e7-517283b1dd7a",
+			"title": "Étudier le signe d'une expression avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O8b-signe-exponentielle-moins-un-nombre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "77435187-e41c-4ea8-91b7-7507cc0e4005",
+			"title": "Étudier le signe d'une expression avec une exponentielle : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-resoudre/O8c-signe-constant.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "818f8206-e8f5-4be9-8c69-7f6bbe81cb61",
+			"title": "Dériver une somme avec une exponentielle",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O10a-deriver-somme.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "4d5d5ae2-a694-4acd-abcf-5e50cd9a7174",
+			"title": "Dériver un produit avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O11a-deriver-affine-fois-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "a4037296-54da-4ba5-9e0f-6c4fc5c299b3",
+			"title": "Dériver un produit avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O11b-deriver-trinome-fois-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "503f838c-8440-4d7f-953b-6c4ae4f59606",
+			"title": "Dériver un quotient avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O12a-deriver-quotient-exponentielle-en-haut.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "a231a21d-644d-44da-8fc6-8eec0b568630",
+			"title": "Dériver un quotient avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O12b-deriver-quotient-exponentielle-en-bas.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "30d3356b-e4d4-4912-af40-f55f2934600e",
+			"title": "Choisir la formule pour dériver avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O13a-formule-somme.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "c0c37dd0-855e-48e5-a530-7c98f623a4fa",
+			"title": "Choisir la formule pour dériver avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O13b-formule-produit.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "c7d60c67-6c72-4d85-9765-bc998b4b9490",
+			"title": "Choisir la formule pour dériver avec une exponentielle : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O13c-formule-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "39020d41-d8bd-40d5-b82f-68daa3ec23c0",
+			"title": "Choisir la formule pour dériver avec une exponentielle : cas 4",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O13d-formule-exponentielle-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "8c3cdf0d-054b-492f-914a-6d8e5728b0bd",
+			"title": "Trouver l'équation d'une tangente avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O14a-tangente-courbe-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "38d724d6-710d-491f-85af-9ed12d52b5d9",
+			"title": "Trouver l'équation d'une tangente avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O14b-tangente-affine-fois-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "16a4b9eb-4f28-4391-99f5-5347aeb343ef",
+			"title": "Dériver une fonction de la forme k e^(ax + b)",
+			"fichier": "1spe-objectifs-exponentielle-deriver/O9a-deriver-exponentielle-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "dérivée",
+			"points": ["1SPE-295"]
+		},
+		{
+			"id": "4b6db4c8-01ca-4a6c-8a1f-d081bbf426f1",
+			"title": "Dresser un tableau de variations avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O15a-tableau-affine-fois-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "ea047286-0961-4cb2-8a1e-5c57fd29b086",
+			"title": "Dresser un tableau de variations avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O15b-tableau-affine-et-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "999394c8-dc33-4f82-ba84-90b2fe7498ac",
+			"title": "Dresser un tableau de variations avec une exponentielle : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O15c-tableau-une-seule-fleche.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "6a1795ff-76e9-4bdd-a129-40658383c681",
+			"title": "Trouver un extremum avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O16a-extremum-sur-R.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "098b7f45-2681-4c4b-a377-b42ffb08190c",
+			"title": "Trouver un extremum avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O16b-extremums-sur-un-intervalle-ferme.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "79434cf6-66c4-437f-8181-f5b52602129d",
+			"title": "Reconnaître une courbe avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O17a-courbe-de-exp-kt.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "courbe",
+			"points": ["1SPE-296"]
+		},
+		{
+			"id": "27e5fed1-028b-4e75-9ae7-f9fa584d4101",
+			"title": "Reconnaître une courbe avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O17b-comparer-deux-courbes.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "courbe",
+			"points": ["1SPE-407"]
+		},
+		{
+			"id": "9c90d69a-f8ef-4cad-904b-6e80a15905df",
+			"title": "Reconnaître une courbe avec une exponentielle : cas 3",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O17c-de-la-courbe-a-l-expression.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "courbe",
+			"points": ["1SPE-296"]
+		},
+		{
+			"id": "b0364d0d-c3f2-43e1-a978-0d4380b8f561",
+			"title": "Établir une inégalité avec une exponentielle",
+			"fichier": "1spe-objectifs-exponentielle-etudier/O18a-etablir-une-inegalite.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "variations",
+			"points": ["1SPE-292"]
+		},
+		{
+			"id": "e5506496-1847-44a8-bf4f-df634e7aac2c",
+			"title": "Reconnaître une suite géométrique écrite avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O19a-suite-geometrique-c-exp-kn.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-293"]
+		},
+		{
+			"id": "9d60f20e-a70b-4364-9a2c-30f7999123ac",
+			"title": "Reconnaître une suite géométrique écrite avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O19b-suite-geometrique-forme-moins-directe.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-293"]
+		},
+		{
+			"id": "bd8e6693-7d00-43a2-a566-6168edfd6aa0",
+			"title": "Associer une situation à son modèle d'évolution",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O20a-associer-situations-et-modeles.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "675d4c51-6671-468e-8767-ef5291797534",
+			"title": "Écrire une fonction exponentielle : trouver C puis k",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O21a-trouver-c-et-k.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "099fc458-3648-4f10-8d5a-6d64999667e4",
+			"title": "Écrire la fonction exponentielle d'une situation : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O21b-facteur-par-unite.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "49e1984a-56a5-4741-b3dd-c091fdc90495",
+			"title": "Écrire la fonction exponentielle d'une situation : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O21c-facteur-sur-plusieurs-unites.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "b7657b8b-cc8a-4c00-be02-5ea97ae074f9",
+			"title": "Calculer une valeur dans une évolution exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O22a-valeur-au-bout-d-une-duree.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "a62e7465-191d-4e1e-b00c-3dbf31b411ce",
+			"title": "Calculer une valeur dans une évolution exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O22b-valeur-avec-duree-a-convertir.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "a8aab24a-7d48-40d7-ab78-d15dfbfbae4a",
+			"title": "Trouver le pourcentage d'une évolution exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O23a-pourcentage-par-unite.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-293"]
+		},
+		{
+			"id": "7c728b46-9d2b-4941-8a26-45ee4adc9022",
+			"title": "Trouver le pourcentage d'une évolution exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O23b-pourcentage-sur-plusieurs-unites.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-293"]
+		},
+		{
+			"id": "19af84ac-7446-4182-8ab8-a298bab6bf55",
+			"title": "Trouver une durée à la calculatrice : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O24a-premiere-duree-entiere.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "b3fe9058-1785-4f33-9ee1-7393457599b6",
+			"title": "Trouver une durée à la calculatrice : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O24b-duree-au-dixieme.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "5024fa0e-72a2-4233-b8cc-7f32a6884c0c",
+			"title": "Étudier une concentration pas à pas",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O25a-etude-guidee-concentration.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "5dc2bfdd-369b-4249-bbeb-885f1eef2f23",
+			"title": "Résoudre un problème avec une exponentielle : cas 1",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O25b-maximum-d-une-concentration.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		},
+		{
+			"id": "7d10cfd1-0078-4364-894a-e325732843d5",
+			"title": "Résoudre un problème avec une exponentielle : cas 2",
+			"fichier": "1spe-objectifs-exponentielle-croissance/O25c-refroidissement.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1SPE-297"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

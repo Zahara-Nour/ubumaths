@@ -1,0 +1,248 @@
+{
+	"id": "76565bc6-eb4c-432f-b371-0fd47507c1f6",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TSPE-479"
+	},
+	"title": "Calculer une intégrale quand la fonction change de signe : cas 1",
+	"description": "Deux triangles de part et d'autre de l'axe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est affine. Voici sa courbe sur $\\left[0\\,;{{eval:c+d}}\\right]$, dans un repère orthonormé.\n\n```courbe\nx: -1 ; {{eval:c+d+1}}\ny: {{eval:-m*max(c,d)-1}} ; {{eval:m*max(c,d)+1}}\ngrille: 1 ; 1\nf(x) = {{eval:s*m}}*(x-{{c}}) sur [0 ; {{eval:c+d}}]   bleu   nom=C_f\naire: f ; 0 ; {{eval:c+d}}\ntaille: moyenne\ndescription: Segment qui coupe l'axe des abscisses en x = {{c}} : un triangle {{if:s>0|en dessous|au-dessus}} de l'axe, puis un triangle {{if:s>0|au-dessus|en dessous}}.\n```\n\n$\\displaystyle\\int_{ 0 }^{ {{eval:c+d}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["c != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*m*(d^2-c^2)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*(d^2+c^2)/2}}",
+							"label": "Aires additionnées",
+							"message": "Tu as additionné les aires. En dessous de l'axe des abscisses, l'aire se retranche."
+						},
+						{
+							"answer": "{{eval:s*m*(c^2-d^2)/2}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : c'est l'aire en dessous de l'axe des abscisses qui se retranche."
+						},
+						{
+							"answer": "{{eval:s*m*(d^2-c^2)}}",
+							"label": "Oubli du ½",
+							"message": "Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $0$ à ${{c}}$, un triangle {{if:s>0|en dessous|au-dessus}} de l'axe, d'aire $\\dfrac{ {{c}}\\times{{eval:m*c}} }{2}={{eval:m*c^2/2}}$. De ${{c}}$ à ${{eval:c+d}}$, un triangle {{if:s>0|au-dessus|en dessous}}, d'aire $\\dfrac{ {{d}}\\times{{eval:m*d}} }{2}={{eval:m*d^2/2}}$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{eval:c+d}} }f(x)\\,\\mathrm{d}x={{if:s>0|{{eval:m*d^2/2}}-{{eval:m*c^2/2}}|{{eval:m*c^2/2}}-{{eval:m*d^2/2}}}}={{eval:s*m*(d^2-c^2)/2}}$."
+				]
+			},
+			"hint": "Au-dessus de l'axe des abscisses, une aire compte positivement ; en dessous, elle compte négativement."
+		},
+		{
+			"statement": "La courbe de la fonction $f$, continue sur $\\left[0\\,;{{eval:L+M}}\\right]$, est formée de deux segments. La voici dans un repère orthonormé.\n\n```courbe\nx: -1 ; {{eval:L+M+1}}\ny: {{eval:-max(h,k)-1}} ; {{eval:max(h,k)+1}}\ngrille: 1 ; 1\nf(x) = {{eval:s*h}}*(1-x/{{L}}) sur [0 ; {{L}}]   bleu   nom=C_f\ng(x) = {{eval:-s*k}}*(x-{{L}})/{{M}} sur [{{L}} ; {{eval:L+M}}]   bleu\naire: f ; 0 ; {{L}}\naire: g ; {{L}} ; {{eval:L+M}}\ntaille: moyenne\ndescription: Ligne brisée du point (0 ; {{eval:s*h}}) au point ({{L}} ; 0), puis au point ({{eval:L+M}} ; {{eval:-s*k}}).\n```\n\n$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "L",
+					"expression": "2..4"
+				},
+				{
+					"name": "M",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["h*L != k*M", "h != k", "3*k*M != h*L", "3*h*L != k*M"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*(h*L-k*M)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(h*L+k*M)/2}}",
+							"label": "Aires additionnées",
+							"message": "Tu as additionné les aires. En dessous de l'axe des abscisses, l'aire se retranche."
+						},
+						{
+							"answer": "{{eval:-s*(h*L-k*M)/2}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : c'est l'aire en dessous de l'axe des abscisses qui se retranche."
+						},
+						{
+							"answer": "{{eval:s*(h*L-k*M)}}",
+							"label": "Oubli du ½",
+							"message": "Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $0$ à ${{L}}$, un triangle {{if:s>0|au-dessus|en dessous}} de l'axe, d'aire $\\dfrac{ {{L}}\\times{{h}} }{2}={{eval:h*L/2}}$. De ${{L}}$ à ${{eval:L+M}}$, un triangle {{if:s>0|en dessous|au-dessus}}, d'aire $\\dfrac{ {{M}}\\times{{k}} }{2}={{eval:k*M/2}}$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x={{if:s>0|{{eval:h*L/2}}-{{eval:k*M/2}}|{{eval:k*M/2}}-{{eval:h*L/2}}}}={{eval:s*(h*L-k*M)/2}}$."
+				]
+			},
+			"hint": "Au-dessus de l'axe des abscisses, une aire compte positivement ; en dessous, elle compte négativement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"m": "2",
+				"c": "3",
+				"d": "1"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aires additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"m": "2",
+				"c": "3",
+				"d": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les aires. En dessous de l'axe des abscisses, l'aire se retranche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"m": "2",
+				"c": "3",
+				"d": "1"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : c'est l'aire en dessous de l'axe des abscisses qui se retranche."
+			}
+		},
+		{
+			"description": "Oubli du ½",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"m": "2",
+				"c": "3",
+				"d": "1"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"h": "2",
+				"k": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aires additionnées",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"h": "2",
+				"k": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les aires. En dessous de l'axe des abscisses, l'aire se retranche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"h": "2",
+				"k": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : c'est l'aire en dessous de l'axe des abscisses qui se retranche."
+			}
+		},
+		{
+			"description": "Oubli du ½",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"h": "2",
+				"k": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux figures sont des triangles : base fois hauteur, **divisé par 2**."
+			}
+		}
+	]
+}

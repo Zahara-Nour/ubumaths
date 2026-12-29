@@ -1,0 +1,236 @@
+{
+	"id": "f19b04e0-0474-4bc9-8dce-fb80e77eebb1",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-306"
+	},
+	"title": "Placer sur le cercle le point associé à un réel : cas 2",
+	"description": "Réel plus grand que π ou plus petit que −π.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Place sur le cercle trigonométrique le point $M$ associé au réel ${{eval:n*\\pi/q}}$.\n\n```trig\npreset: quarters\npoints: I = 0\nplacer: M = {{eval:12*p/q}}*pi/12\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|6"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|5|-1|-2|-5"
+				},
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+2*q*k"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On {{if:k>0|retire|ajoute}} des tours complets ($2\\pi$), qui ramènent au même point : ${{eval:n*\\pi/q}}={{eval:p*\\pi/q}}{{eval:2*k;+}}\\pi$.",
+					"$M$ est donc le point associé à ${{eval:p*\\pi/q}}$.",
+					"```trig\npreset: quarters\npoints: I = 0, M = {{eval:12*p/q}}*pi/12\n```"
+				]
+			},
+			"hint": "Retire ou ajoute des tours complets, $2\\pi$, jusqu'à un réel compris entre $-\\pi$ et $\\pi$."
+		},
+		{
+			"statement": "Place sur le cercle trigonométrique le point $M$ associé au réel ${{eval:n*\\pi/q}}$.\n\n```trig\npreset: quarters\npoints: I = 0\nplacer: M = {{eval:12*p/q}}*pi/12\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|6"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|5|-1|-2|-5"
+				},
+				{
+					"name": "k",
+					"expression": "-1|-2"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+2*q*k"
+				}
+			],
+			"conditions": ["abs(p)<q", "gcd(abs(p),q)=1"],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On {{if:k>0|retire|ajoute}} des tours complets ($2\\pi$), qui ramènent au même point : ${{eval:n*\\pi/q}}={{eval:p*\\pi/q}}{{eval:2*k;+}}\\pi$.",
+					"$M$ est donc le point associé à ${{eval:p*\\pi/q}}$.",
+					"```trig\npreset: quarters\npoints: I = 0, M = {{eval:12*p/q}}*pi/12\n```"
+				]
+			},
+			"hint": "Retire ou ajoute des tours complets, $2\\pi$, jusqu'à un réel compris entre $-\\pi$ et $\\pi$."
+		},
+		{
+			"statement": "Place sur le cercle trigonométrique le point $M$ associé au réel ${{eval:n*\\pi/q}}$.\n\n```trig\npreset: quarters\npoints: I = 0\nplacer: M = {{eval:12*p/q}}*pi/12\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4"
+				},
+				{
+					"name": "p",
+					"expression": "1|3|-1|-3"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|-1|-2"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p+2*q*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On {{if:k>0|retire|ajoute}} des tours complets ($2\\pi$), qui ramènent au même point : ${{eval:n*\\pi/q}}={{eval:p*\\pi/q}}{{eval:2*k;+}}\\pi$.",
+					"$M$ est donc le point associé à ${{eval:p*\\pi/q}}$.",
+					"```trig\npreset: quarters\npoints: I = 0, M = {{eval:12*p/q}}*pi/12\n```"
+				]
+			},
+			"hint": "Retire ou ajoute des tours complets, $2\\pi$, jusqu'à un réel compris entre $-\\pi$ et $\\pi$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "5",
+				"k": "1",
+				"n": "17"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "5",
+				"k": "1",
+				"n": "17"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Point diamétralement opposé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "5",
+				"k": "1",
+				"n": "17"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"k": "-1",
+				"n": "-4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"k": "-1",
+				"n": "-4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Point diamétralement opposé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"k": "-1",
+				"n": "-4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"k": "2",
+				"n": "13"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"k": "2",
+				"n": "13"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Point diamétralement opposé",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"k": "2",
+				"n": "13"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

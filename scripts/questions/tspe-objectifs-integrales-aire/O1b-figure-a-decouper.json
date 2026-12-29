@@ -1,0 +1,334 @@
+{
+	"id": "2a01c24d-e39d-4efe-8dc8-caddc62680d9",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TSPE-475"
+	},
+	"title": "Calculer une intégrale à partir de l'aire d'une figure : cas 2",
+	"description": "Ligne brisée : un rectangle et un triangle, ou un trapèze.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe de la fonction $f$, continue et positive sur $\\left[0\\,;{{eval:L+M}}\\right]$, est formée de deux segments. La voici dans un repère orthonormé.\n\n```courbe\nx: -1 ; {{eval:L+M+1}}\ny: -1 ; {{eval:h+2}}\ngrille: 1 ; 1\nf(x) = {{h}}*x/{{L}} sur [0 ; {{L}}]   bleu   nom=C_f\ng(x) = {{h}} sur [{{L}} ; {{eval:L+M}}]   bleu\naire: f ; 0 ; {{L}}\naire: g ; {{L}} ; {{eval:L+M}}\ntaille: moyenne\ndescription: Une montée depuis l'origine jusqu'au point ({{L}} ; {{h}}), puis un palier ; domaine colorié sous la courbe.\n```\n\n$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1..5"
+				},
+				{
+					"name": "L",
+					"expression": "2..4"
+				},
+				{
+					"name": "M",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*L/2+h*M}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h*(L+M)}}",
+							"label": "Triangle compté comme un rectangle",
+							"message": "À gauche, le domaine est un triangle : son aire est la moitié de celle du rectangle."
+						},
+						{
+							"answer": "{{eval:h*(L+M)/2}}",
+							"label": "Tout divisé par 2",
+							"message": "À droite, le domaine est un rectangle : on ne divise par $2$ que l'aire du triangle."
+						},
+						{
+							"answer": "{{eval:h*M}}",
+							"label": "Triangle oublié",
+							"message": "Tu n'as compté que le rectangle de droite : ajoute l'aire du triangle de gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, un triangle d'aire $\\dfrac{ {{L}}\\times{{h}} }{2}={{eval:h*L/2}}$ ; à droite, un rectangle d'aire ${{M}}\\times{{h}}={{eval:h*M}}$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x={{eval:h*L/2}}+{{eval:h*M}}={{eval:h*L/2+h*M}}$."
+				]
+			},
+			"hint": "Coupe le domaine en deux par un trait vertical, là où la courbe change de direction. Ajoute les deux aires."
+		},
+		{
+			"statement": "La courbe de la fonction $f$, continue et positive sur $\\left[0\\,;{{eval:L+M}}\\right]$, est formée de deux segments. La voici dans un repère orthonormé.\n\n```courbe\nx: -1 ; {{eval:L+M+1}}\ny: -1 ; {{eval:h+2}}\ngrille: 1 ; 1\nf(x) = {{h}} sur [0 ; {{L}}]   bleu   nom=C_f\ng(x) = {{h}}-{{h}}*(x-{{L}})/{{M}} sur [{{L}} ; {{eval:L+M}}]   bleu\naire: f ; 0 ; {{L}}\naire: g ; {{L}} ; {{eval:L+M}}\ntaille: moyenne\ndescription: Un palier à la hauteur {{h}} jusqu'à x = {{L}}, puis une descente jusqu'à l'axe des abscisses ; domaine colorié sous la courbe.\n```\n\n$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "1..5"
+				},
+				{
+					"name": "L",
+					"expression": "1..4"
+				},
+				{
+					"name": "M",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*L+h*M/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h*(L+M)}}",
+							"label": "Triangle compté comme un rectangle",
+							"message": "À droite, le domaine est un triangle : son aire est la moitié de celle du rectangle."
+						},
+						{
+							"answer": "{{eval:h*(L+M)/2}}",
+							"label": "Tout divisé par 2",
+							"message": "À gauche, le domaine est un rectangle : on ne divise par $2$ que l'aire du triangle."
+						},
+						{
+							"answer": "{{eval:h*L}}",
+							"label": "Triangle oublié",
+							"message": "Tu n'as compté que le rectangle de gauche : ajoute l'aire du triangle de droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, un rectangle d'aire ${{L}}\\times{{h}}={{eval:h*L}}$ ; à droite, un triangle d'aire $\\dfrac{ {{M}}\\times{{h}} }{2}={{eval:h*M/2}}$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x={{eval:h*L}}+{{eval:h*M/2}}={{eval:h*L+h*M/2}}$."
+				]
+			},
+			"hint": "Coupe le domaine en deux par un trait vertical, là où la courbe change de direction. Ajoute les deux aires."
+		},
+		{
+			"statement": "La courbe de la fonction $f$, continue et positive sur $\\left[0\\,;{{eval:L+M}}\\right]$, est formée de deux segments. La voici dans un repère orthonormé.\n\n```courbe\nx: -1 ; {{eval:L+M+1}}\ny: -1 ; {{eval:h+2}}\ngrille: 1 ; 1\nf(x) = {{p}} sur [0 ; {{L}}]   bleu   nom=C_f\ng(x) = {{p}}+({{h}}-{{p}})*(x-{{L}})/{{M}} sur [{{L}} ; {{eval:L+M}}]   bleu\naire: f ; 0 ; {{L}}\naire: g ; {{L}} ; {{eval:L+M}}\ntaille: moyenne\ndescription: Un palier à la hauteur {{p}} jusqu'à x = {{L}}, puis une montée jusqu'au point ({{eval:L+M}} ; {{h}}) ; domaine colorié sous la courbe.\n```\n\n$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "h",
+					"expression": "3..6"
+				},
+				{
+					"name": "L",
+					"expression": "1..4"
+				},
+				{
+					"name": "M",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["p < h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*L+(p+h)*M/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*(L+M)}}",
+							"label": "Tout en rectangle",
+							"message": "Tu as gardé la hauteur ${{p}}$ partout, mais la courbe monte à partir de ${{L}}$."
+						},
+						{
+							"answer": "{{eval:p*L+h*M}}",
+							"label": "Hauteur de droite seule",
+							"message": "À droite, le domaine est un trapèze : prends la moyenne de ses deux hauteurs, ${{p}}$ et ${{h}}$."
+						},
+						{
+							"answer": "{{eval:p*L+(h-p)*M/2}}",
+							"label": "Rectangle sous le triangle oublié",
+							"message": "À droite, tu n'as compté que le triangle du haut : il reste un rectangle de hauteur ${{p}}$ en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, un rectangle d'aire ${{L}}\\times{{p}}={{eval:p*L}}$ ; à droite, un trapèze d'aire $\\dfrac{({{p}}+{{h}})\\times{{M}}}{2}={{eval:(p+h)*M/2}}$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{eval:L+M}} }f(x)\\,\\mathrm{d}x={{eval:p*L}}+{{eval:(p+h)*M/2}}={{eval:p*L+(p+h)*M/2}}$."
+				]
+			},
+			"hint": "Coupe le domaine en deux par un trait vertical, là où la courbe change de direction. Ajoute les deux aires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"L": "2",
+				"M": "4"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Triangle compté comme un rectangle",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"L": "2",
+				"M": "4"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, le domaine est un triangle : son aire est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Tout divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"L": "2",
+				"M": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À droite, le domaine est un rectangle : on ne divise par $2$ que l'aire du triangle."
+			}
+		},
+		{
+			"description": "Triangle oublié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"L": "2",
+				"M": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que le rectangle de droite : ajoute l'aire du triangle de gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Triangle compté comme un rectangle",
+			"variationIndex": 1,
+			"variables": {
+				"h": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À droite, le domaine est un triangle : son aire est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Tout divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"h": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, le domaine est un rectangle : on ne divise par $2$ que l'aire du triangle."
+			}
+		},
+		{
+			"description": "Triangle oublié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "4",
+				"L": "3",
+				"M": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que le rectangle de gauche : ajoute l'aire du triangle de droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "4",
+				"L": "2",
+				"M": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout en rectangle",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "4",
+				"L": "2",
+				"M": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé la hauteur $1$ partout, mais la courbe monte à partir de $2$."
+			}
+		},
+		{
+			"description": "Hauteur de droite seule",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "4",
+				"L": "2",
+				"M": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À droite, le domaine est un trapèze : prends la moyenne de ses deux hauteurs, $1$ et $4$."
+			}
+		},
+		{
+			"description": "Rectangle sous le triangle oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "4",
+				"L": "2",
+				"M": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À droite, tu n'as compté que le triangle du haut : il reste un rectangle de hauteur $1$ en dessous."
+			}
+		}
+	]
+}

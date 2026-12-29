@@ -1,0 +1,224 @@
+{
+	"id": "38d724d6-710d-491f-85af-9ed12d52b5d9",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Trouver l'équation d'une tangente avec une exponentielle : cas 2",
+	"description": "Produit, au point d'abscisse 0.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{a}}x{{b;+}})\\mathrm{e}^{ {{k}}x }$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $0$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["abs(a+b*k) > 1", "abs(a+b) > 1", "a*k != a+b*k", "a+b*k != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*k}}x{{eval:b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}x{{eval:b;+}}",
+							"label": "k oublié",
+							"message": "La dérivée de $\\mathrm{e}^{ {{k}}x }$ est ${{k}}\\mathrm{e}^{ {{k}}x }$ : n'oublie pas le ${{k}}$."
+						},
+						{
+							"answer": "{{eval:a*k}}x{{eval:b;+}}",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{eval:b}}x{{eval:a+b*k;+}}",
+							"label": "Valeurs échangées",
+							"message": "$f(a)$ et $f'(a)$ sont échangés dans l'équation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }+({{a}}x{{b;+}})\\times{{k;()}}\\mathrm{e}^{ {{k}}x }$, et $\\mathrm{e}^{0}=1$.",
+					"$f'(0)={{a}}{{if:b*k>0|+|-}}{{eval:abs(b*k)}}={{eval:a+b*k}}$ et $f(0)={{b}}$.",
+					"$y={{eval:a+b*k}}x{{eval:b;+}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{b}}-{{a}}x)\\mathrm{e}^{ x }$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $0$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["abs(b-a) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-a}}x{{eval:b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}x{{eval:b;+}}",
+							"label": "Signe de u'",
+							"message": "La dérivée de ${{b}}-{{a}}x$ est $-{{a}}$."
+						},
+						{
+							"answer": "{{eval:-a}}x{{eval:b;+}}",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{eval:b}}x{{eval:b-a;+}}",
+							"label": "Valeurs échangées",
+							"message": "$f(a)$ et $f'(a)$ sont échangés dans l'équation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-{{a}}\\mathrm{e}^{ x }+({{b}}-{{a}}x)\\mathrm{e}^{ x }$, et $\\mathrm{e}^{0}=1$.",
+					"$f'(0)=-{{a}}+{{b}}={{eval:b-a}}$ et $f(0)={{b}}$.",
+					"$y={{eval:b-a}}x{{eval:b;+}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "-4"
+			},
+			"answers": ["-10x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "-4"
+			},
+			"answers": ["5x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{ -4x }$ est $-4\\mathrm{e}^{ -4x }$ : n'oublie pas le $-4$."
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "-4"
+			},
+			"answers": ["-8x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Valeurs échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "-4"
+			},
+			"answers": ["3x-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( a \\right)$ et $f'\\left( a \\right)$ sont échangés dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-3x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de u'",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["7x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $2 - 5 x$ est $-5$."
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-5x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Valeurs échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["2x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( a \\right)$ et $f'\\left( a \\right)$ sont échangés dans l'équation."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

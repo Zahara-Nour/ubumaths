@@ -1,0 +1,287 @@
+{
+	"id": "5e9591f6-baaa-4ec5-8be9-b20d208a5569",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Lire un cosinus et un sinus sur le cercle : cas 2",
+	"description": "Réel à repérer d'abord sur un cercle gradué en radians.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le cercle trigonométrique est gradué en radians, tous les $0{,}5$, à partir du point marqué $0$. Un carreau du quadrillage mesure $0{,}1$.\n\n```figure\nfenetre: -1.35 ; 1.35 ; -1.35 ; 1.35\naxes: oui\ngrille: 0.1\ngraduations: 0.5 ; 0.5\ntaille: grande\ndescription: Cercle trigonométrique sur un quadrillage de pas 0,1, gradué en radians tous les 0,5, de 0 à 6.\n---\nO = point(0, 0, visible=faux)\ncercle(O, rayon=1, couleur=\"bleu\", epaisseur=2)\nP0 = point(0.960, 0.000, visible=faux)\nQ0 = point(1.050, 0.000, visible=faux)\nsegment(P0, Q0, couleur=\"noir\", epaisseur=2)\ntexte(1.180, 0.070, \"0\", couleur=\"rouge\")\nP1 = point(0.842, 0.460, visible=faux)\nQ1 = point(0.921, 0.503, visible=faux)\nsegment(P1, Q1, couleur=\"noir\", epaisseur=2)\nP2 = point(0.519, 0.808, visible=faux)\nQ2 = point(0.567, 0.884, visible=faux)\nsegment(P2, Q2, couleur=\"noir\", epaisseur=2)\ntexte(0.627, 0.976, \"1\", couleur=\"rouge\")\nP3 = point(0.068, 0.958, visible=faux)\nQ3 = point(0.074, 1.047, visible=faux)\nsegment(P3, Q3, couleur=\"noir\", epaisseur=2)\nP4 = point(-0.400, 0.873, visible=faux)\nQ4 = point(-0.437, 0.955, visible=faux)\nsegment(P4, Q4, couleur=\"noir\", epaisseur=2)\ntexte(-0.483, 1.055, \"2\", couleur=\"rouge\")\nP5 = point(-0.769, 0.575, visible=faux)\nQ5 = point(-0.841, 0.628, visible=faux)\nsegment(P5, Q5, couleur=\"noir\", epaisseur=2)\nP6 = point(-0.950, 0.135, visible=faux)\nQ6 = point(-1.039, 0.148, visible=faux)\nsegment(P6, Q6, couleur=\"noir\", epaisseur=2)\ntexte(-1.148, 0.164, \"3\", couleur=\"rouge\")\nP7 = point(-0.899, -0.337, visible=faux)\nQ7 = point(-0.983, -0.368, visible=faux)\nsegment(P7, Q7, couleur=\"noir\", epaisseur=2)\nP8 = point(-0.627, -0.727, visible=faux)\nQ8 = point(-0.686, -0.795, visible=faux)\nsegment(P8, Q8, couleur=\"noir\", epaisseur=2)\ntexte(-0.758, -0.878, \"4\", couleur=\"rouge\")\nP9 = point(-0.202, -0.938, visible=faux)\nQ9 = point(-0.221, -1.026, visible=faux)\nsegment(P9, Q9, couleur=\"noir\", epaisseur=2)\nP10 = point(0.272, -0.921, visible=faux)\nQ10 = point(0.298, -1.007, visible=faux)\nsegment(P10, Q10, couleur=\"noir\", epaisseur=2)\ntexte(0.329, -1.112, \"5\", couleur=\"rouge\")\nP11 = point(0.680, -0.677, visible=faux)\nQ11 = point(0.744, -0.741, visible=faux)\nsegment(P11, Q11, couleur=\"noir\", epaisseur=2)\nP12 = point(0.922, -0.268, visible=faux)\nQ12 = point(1.008, -0.293, visible=faux)\nsegment(P12, Q12, couleur=\"noir\", epaisseur=2)\ntexte(1.114, -0.324, \"6\", couleur=\"rouge\")\n```\n\nPar lecture graphique, à un dixième près : $\\cos {{eval:n;d}}\\approx?$ et $\\sin {{eval:n;d}}\\approx?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1|2|3|4|5|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(cos(n)))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-cos(n)))/100;d}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe : le cosinus est positif à droite de l'axe des ordonnées, négatif à gauche."
+						},
+						{
+							"answer": "{{eval:round(100*(sin(n)))/100;d}}",
+							"label": "Sinus à la place",
+							"message": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+						},
+						{
+							"answer": "{{eval:round(100*(cos((n)*\\pi/180)))/100;d}}",
+							"label": "Degrés",
+							"message": "Tu as pris ${{eval:n;d}}$ degrés : ici, ${{eval:n;d}}$ est un réel, à repérer sur la graduation rouge du cercle."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"tolerance": 0.06,
+						"mode": "absolute"
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(100*(sin(n)))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-sin(n)))/100;d}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe : le sinus est positif au-dessus de l'axe des abscisses, négatif en dessous."
+						},
+						{
+							"answer": "{{eval:round(100*(cos(n)))/100;d}}",
+							"label": "Cosinus à la place",
+							"message": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"tolerance": 0.06,
+						"mode": "absolute"
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On repère le point $M$ associé à ${{eval:n;d}}$ sur la graduation du cercle.",
+					"Son abscisse donne $\\cos {{eval:n;d}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(100*(cos(n)))/100;d}} }$, son ordonnée donne $\\sin {{eval:n;d}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(100*(sin(n)))/100;d}} }$."
+				]
+			},
+			"hint": "Repère d'abord le réel sur la graduation du cercle. Le cosinus se lit sur l'axe des abscisses, le sinus sur l'axe des ordonnées."
+		},
+		{
+			"statement": "Le cercle trigonométrique est gradué en radians, tous les $0{,}5$, à partir du point marqué $0$. Un carreau du quadrillage mesure $0{,}1$.\n\n```figure\nfenetre: -1.35 ; 1.35 ; -1.35 ; 1.35\naxes: oui\ngrille: 0.1\ngraduations: 0.5 ; 0.5\ntaille: grande\ndescription: Cercle trigonométrique sur un quadrillage de pas 0,1, gradué en radians tous les 0,5, de 0 à 6.\n---\nO = point(0, 0, visible=faux)\ncercle(O, rayon=1, couleur=\"bleu\", epaisseur=2)\nP0 = point(0.960, 0.000, visible=faux)\nQ0 = point(1.050, 0.000, visible=faux)\nsegment(P0, Q0, couleur=\"noir\", epaisseur=2)\ntexte(1.180, 0.070, \"0\", couleur=\"rouge\")\nP1 = point(0.842, 0.460, visible=faux)\nQ1 = point(0.921, 0.503, visible=faux)\nsegment(P1, Q1, couleur=\"noir\", epaisseur=2)\nP2 = point(0.519, 0.808, visible=faux)\nQ2 = point(0.567, 0.884, visible=faux)\nsegment(P2, Q2, couleur=\"noir\", epaisseur=2)\ntexte(0.627, 0.976, \"1\", couleur=\"rouge\")\nP3 = point(0.068, 0.958, visible=faux)\nQ3 = point(0.074, 1.047, visible=faux)\nsegment(P3, Q3, couleur=\"noir\", epaisseur=2)\nP4 = point(-0.400, 0.873, visible=faux)\nQ4 = point(-0.437, 0.955, visible=faux)\nsegment(P4, Q4, couleur=\"noir\", epaisseur=2)\ntexte(-0.483, 1.055, \"2\", couleur=\"rouge\")\nP5 = point(-0.769, 0.575, visible=faux)\nQ5 = point(-0.841, 0.628, visible=faux)\nsegment(P5, Q5, couleur=\"noir\", epaisseur=2)\nP6 = point(-0.950, 0.135, visible=faux)\nQ6 = point(-1.039, 0.148, visible=faux)\nsegment(P6, Q6, couleur=\"noir\", epaisseur=2)\ntexte(-1.148, 0.164, \"3\", couleur=\"rouge\")\nP7 = point(-0.899, -0.337, visible=faux)\nQ7 = point(-0.983, -0.368, visible=faux)\nsegment(P7, Q7, couleur=\"noir\", epaisseur=2)\nP8 = point(-0.627, -0.727, visible=faux)\nQ8 = point(-0.686, -0.795, visible=faux)\nsegment(P8, Q8, couleur=\"noir\", epaisseur=2)\ntexte(-0.758, -0.878, \"4\", couleur=\"rouge\")\nP9 = point(-0.202, -0.938, visible=faux)\nQ9 = point(-0.221, -1.026, visible=faux)\nsegment(P9, Q9, couleur=\"noir\", epaisseur=2)\nP10 = point(0.272, -0.921, visible=faux)\nQ10 = point(0.298, -1.007, visible=faux)\nsegment(P10, Q10, couleur=\"noir\", epaisseur=2)\ntexte(0.329, -1.112, \"5\", couleur=\"rouge\")\nP11 = point(0.680, -0.677, visible=faux)\nQ11 = point(0.744, -0.741, visible=faux)\nsegment(P11, Q11, couleur=\"noir\", epaisseur=2)\nP12 = point(0.922, -0.268, visible=faux)\nQ12 = point(1.008, -0.293, visible=faux)\nsegment(P12, Q12, couleur=\"noir\", epaisseur=2)\ntexte(1.114, -0.324, \"6\", couleur=\"rouge\")\n```\n\nPar lecture graphique, à un dixième près : $\\cos {{eval:n/2;d}}\\approx?$ et $\\sin {{eval:n/2;d}}\\approx?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1|3|5|7|9|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(cos(n/2)))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-cos(n/2)))/100;d}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe : le cosinus est positif à droite de l'axe des ordonnées, négatif à gauche."
+						},
+						{
+							"answer": "{{eval:round(100*(sin(n/2)))/100;d}}",
+							"label": "Sinus à la place",
+							"message": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+						},
+						{
+							"answer": "{{eval:round(100*(cos((n/2)*\\pi/180)))/100;d}}",
+							"label": "Degrés",
+							"message": "Tu as pris ${{eval:n/2;d}}$ degrés : ici, ${{eval:n/2;d}}$ est un réel, à repérer sur la graduation rouge du cercle."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"tolerance": 0.06,
+						"mode": "absolute"
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(100*(sin(n/2)))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(-sin(n/2)))/100;d}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe : le sinus est positif au-dessus de l'axe des abscisses, négatif en dessous."
+						},
+						{
+							"answer": "{{eval:round(100*(cos(n/2)))/100;d}}",
+							"label": "Cosinus à la place",
+							"message": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"tolerance": 0.06,
+						"mode": "absolute"
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On repère le point $M$ associé à ${{eval:n/2;d}}$ sur la graduation du cercle.",
+					"Son abscisse donne $\\cos {{eval:n/2;d}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(100*(cos(n/2)))/100;d}} }$, son ordonnée donne $\\sin {{eval:n/2;d}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(100*(sin(n/2)))/100;d}} }$."
+				]
+			},
+			"hint": "Repère d'abord le réel sur la graduation du cercle. Le cosinus se lit sur l'axe des abscisses, le sinus sur l'axe des ordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["-0.42", "0.91"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0.42", "0.91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus est positif à droite de l'axe des ordonnées, négatif à gauche."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0.91", "0.91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+			}
+		},
+		{
+			"description": "Degrés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["1", "0.91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $2$ degrés : ici, $2$ est un réel, à repérer sur la graduation rouge du cercle."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["-0.42", "-0.91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le sinus est positif au-dessus de l'axe des abscisses, négatif en dessous."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["-0.42", "-0.42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["-0.21", "-0.98"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["0.21", "-0.98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus est positif à droite de l'axe des ordonnées, négatif à gauche."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["-0.98", "-0.98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+			}
+		},
+		{
+			"description": "Degrés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["1", "-0.98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $4.5$ degrés : ici, $4.5$ est un réel, à repérer sur la graduation rouge du cercle."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["-0.21", "0.98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le sinus est positif au-dessus de l'axe des abscisses, négatif en dessous."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["-0.21", "-0.21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+			}
+		}
+	]
+}

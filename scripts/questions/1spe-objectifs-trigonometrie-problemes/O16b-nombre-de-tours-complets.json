@@ -1,0 +1,211 @@
+{
+	"id": "dcab60a3-af96-4c61-ada2-f20718f16b16",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Trouver de combien un objet a tourné : cas 2",
+	"description": "Trouver le nombre de tours complets.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une roue de brouette a un rayon de ${{R}}$ cm. Quand on pousse la brouette sur ${{m}}$ m, la roue fait $?$ tours complets.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "15..20"
+				},
+				{
+					"name": "m",
+					"expression": "10|20|30|50|80"
+				}
+			],
+			"conditions": [
+				"(100*m)/(2*\\pi*R)-floor((100*m)/(2*\\pi*R))>0.05",
+				"(100*m)/(2*\\pi*R)-floor((100*m)/(2*\\pi*R))<0.95"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((100*m)/(2*\\pi*R))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((100*m)/(\\pi*R))}}",
+							"label": "Un tour = πR",
+							"message": "La longueur d'un tour est $2\\pi R$, pas $\\pi R$."
+						},
+						{
+							"answer": "{{eval:floor((100*m)/(2*\\pi*R))+1}}",
+							"label": "Arrondi au-dessus",
+							"message": "Le dernier tour n'est pas terminé : on ne compte que les tours complets."
+						},
+						{
+							"answer": "{{eval:floor((100*m)/R)}}",
+							"label": "Division par le rayon",
+							"message": "Tu as divisé par le rayon : divise par la longueur d'un tour, $2\\pi R$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ m, c'est ${{eval:100*m}}$ cm. Un tour fait $2\\pi\\times{{R}}\\approx{{eval:2*\\pi*R;a1}}$ cm.",
+					"$\\dfrac{ {{eval:(100*m)}} }{ 2\\pi\\times{{R}} }\\approx{{eval:(100*m)/(2*\\pi*R);a2}}$ : il y a $\\textcolor{{{color:primary.0}}}{ {{eval:floor((100*m)/(2*\\pi*R))}} }$ tours complets."
+				]
+			},
+			"hint": "Calcule la longueur d'un tour. Combien de fois tient-elle dans la distance ?"
+		},
+		{
+			"statement": "On enroule une corde de ${{m}}$ m autour d'un tambour de rayon ${{R}}$ cm. La corde fait $?$ tours complets autour du tambour.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "8..14"
+				},
+				{
+					"name": "m",
+					"expression": "6|8|10|12|15"
+				}
+			],
+			"conditions": [
+				"(100*m)/(2*\\pi*R)-floor((100*m)/(2*\\pi*R))>0.05",
+				"(100*m)/(2*\\pi*R)-floor((100*m)/(2*\\pi*R))<0.95"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((100*m)/(2*\\pi*R))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((100*m)/(\\pi*R))}}",
+							"label": "Un tour = πR",
+							"message": "La longueur d'un tour est $2\\pi R$, pas $\\pi R$."
+						},
+						{
+							"answer": "{{eval:floor((100*m)/(2*\\pi*R))+1}}",
+							"label": "Arrondi au-dessus",
+							"message": "Le dernier tour n'est pas terminé : on ne compte que les tours complets."
+						},
+						{
+							"answer": "{{eval:floor((100*m)/R)}}",
+							"label": "Division par le rayon",
+							"message": "Tu as divisé par le rayon : divise par la longueur d'un tour, $2\\pi R$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ m, c'est ${{eval:100*m}}$ cm. Un tour fait $2\\pi\\times{{R}}\\approx{{eval:2*\\pi*R;a1}}$ cm.",
+					"$\\dfrac{ {{eval:(100*m)}} }{ 2\\pi\\times{{R}} }\\approx{{eval:(100*m)/(2*\\pi*R);a2}}$ : il y a $\\textcolor{{{color:primary.0}}}{ {{eval:floor((100*m)/(2*\\pi*R))}} }$ tours complets."
+				]
+			},
+			"hint": "Calcule la longueur d'un tour. Combien de fois tient-elle dans la distance ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "18",
+				"m": "30"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour = πR",
+			"variationIndex": 0,
+			"variables": {
+				"R": "18",
+				"m": "30"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur d'un tour est $2 \\pi R$, pas $\\pi R$."
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"R": "18",
+				"m": "30"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier tour n'est pas terminé : on ne compte que les tours complets."
+			}
+		},
+		{
+			"description": "Division par le rayon",
+			"variationIndex": 0,
+			"variables": {
+				"R": "18",
+				"m": "30"
+			},
+			"answers": ["166"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le rayon : divise par la longueur d'un tour, $2 \\pi R$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "10",
+				"m": "8"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour = πR",
+			"variationIndex": 1,
+			"variables": {
+				"R": "10",
+				"m": "8"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur d'un tour est $2 \\pi R$, pas $\\pi R$."
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"R": "10",
+				"m": "8"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier tour n'est pas terminé : on ne compte que les tours complets."
+			}
+		},
+		{
+			"description": "Division par le rayon",
+			"variationIndex": 1,
+			"variables": {
+				"R": "10",
+				"m": "8"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le rayon : divise par la longueur d'un tour, $2 \\pi R$."
+			}
+		}
+	]
+}

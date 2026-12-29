@@ -1,0 +1,289 @@
+{
+	"id": "e745707b-97d8-4853-b97c-ca14295ef211",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Calculer l'intégrale d'une fonction qui contient ln x : cas 2",
+	"description": "xⁿ ln x.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }x^{ {{n}} }\\ln x\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{n}}\\mathrm{e}^{ {{eval:n+1}} }+1 }{ {{eval:(n+1)^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:n+2}}\\mathrm{e}^{ {{eval:n+1}} }-1 }{ {{eval:(n+1)^2}} }",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+						},
+						{
+							"answer": "\\dfrac{ \\mathrm{e}^{ {{eval:n+1}} } }{ {{eval:n+1}} }",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "\\dfrac{ {{n}}\\mathrm{e}^{ {{eval:n+1}} } }{ {{eval:(n+1)^2}} }",
+							"label": "Valeur en 1 oubliée",
+							"message": "Il faut retrancher la valeur en $1$ de la seconde primitive : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)=\\ln x$ et $v'(x)=x^{ {{n}} }$, donc $u'(x)=\\dfrac{1}{x}$ et $v(x)=\\dfrac{ x^{ {{eval:n+1}} } }{ {{eval:n+1}} }$.",
+					"L'intégrale cherchée est égale à $\\left[\\dfrac{ x^{ {{eval:n+1}} }\\ln x }{ {{eval:n+1}} }\\right]_{ 1 }^{ \\mathrm{e} }-\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }\\dfrac{ x^{ {{n}} } }{ {{eval:n+1}} }\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve $\\dfrac{ {{n}}\\mathrm{e}^{ {{eval:n+1}} }+1 }{ {{eval:(n+1)^2}} }$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive de $\\ln$, mais on connaît sa dérivée. Quelle méthode permet de dériver un facteur du produit ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{m}} }{{eval:2*c}}x\\ln x\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*m^2}}\\ln({{m}}){{eval:-c*(m^2-1)/2;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*m^2}}\\ln({{m}}){{eval:c*(m^2-1)/2;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+						},
+						{
+							"answer": "{{eval:c*m^2}}\\ln({{m}})",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "{{eval:c*m^2}}\\ln({{m}}){{eval:-c*m^2/2;+}}",
+							"label": "Valeur en 1 oubliée",
+							"message": "Il faut retrancher la valeur en $1$ de la seconde primitive : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)=\\ln x$ et $v'(x)={{eval:2*c}}x$, donc $u'(x)=\\dfrac{1}{x}$ et $v(x)={{if:c==1||{{if:c==-1|-|{{c}}}}}}x^2$.",
+					"L'intégrale cherchée est égale à $\\left[{{if:c==1||{{if:c==-1|-|{{c}}}}}}x^2\\ln x\\right]_{ 1 }^{ {{m}} }-\\displaystyle\\int_{ 1 }^{ {{m}} }{{if:c==1||{{if:c==-1|-|{{c}}}}}}x\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{eval:c*m^2}}\\ln({{m}}){{eval:-c*(m^2-1)/2;+}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive de $\\ln$, mais on connaît sa dérivée. Quelle méthode permet de dériver un facteur du produit ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{m}} }\\dfrac{ \\ln x }{ x^2 }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-1/m}}-\\dfrac{ \\ln({{m}}) }{ {{m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/m-1}}-\\dfrac{ \\ln({{m}}) }{ {{m}} }",
+							"label": "Signe",
+							"message": "Vérifie les signes : $v(x)=-\\dfrac{1}{x}$, donc la seconde intégrale s'ajoute."
+						},
+						{
+							"answer": "-\\dfrac{ \\ln({{m}}) }{ {{m}} }",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à ajouter la seconde intégrale."
+						},
+						{
+							"answer": "-\\dfrac{ 1 }{ {{m}} }-\\dfrac{ \\ln({{m}}) }{ {{m}} }",
+							"label": "Valeur en 1 oubliée",
+							"message": "Il faut retrancher la valeur en $1$ de la seconde primitive : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)=\\ln x$ et $v'(x)=\\dfrac{1}{x^2}$, donc $u'(x)=\\dfrac{1}{x}$ et $v(x)=-\\dfrac{1}{x}$.",
+					"L'intégrale cherchée est égale à $\\left[-\\dfrac{\\ln x}{x}\\right]_{ 1 }^{ {{m}} }+\\displaystyle\\int_{ 1 }^{ {{m}} }\\dfrac{1}{x^2}\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{eval:1-1/m}}-\\dfrac{ \\ln({{m}}) }{ {{m}} }$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive de $\\ln$, mais on connaît sa dérivée. Quelle méthode permet de dériver un facteur du produit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ 2\\mathrm{e}^{ 3 }+1 }{ 9 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ 4\\mathrm{e}^{ 3 }-1 }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ 3 } }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Valeur en 1 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ 2\\mathrm{e}^{ 3 } }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retrancher la valeur en $1$ de la seconde primitive : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["18\\ln(3)-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["18\\ln(3)+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["18\\ln(3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Valeur en 1 oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3"
+			},
+			"answers": ["18\\ln(3)-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retrancher la valeur en $1$ de la seconde primitive : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\frac{2}{3}-\\dfrac{ \\ln(3) }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["-\\frac{2}{3}-\\dfrac{ \\ln(3) }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : $v(x)=-\\dfrac{1}{x}$, donc la seconde intégrale s'ajoute."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["-\\dfrac{ \\ln(3) }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à ajouter la seconde intégrale."
+			}
+		},
+		{
+			"description": "Valeur en 1 oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["-\\dfrac{ 1 }{ 3 }-\\dfrac{ \\ln(3) }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retrancher la valeur en $1$ de la seconde primitive : elle n'est pas nulle."
+			}
+		}
+	]
+}

@@ -1,0 +1,241 @@
+{
+	"id": "8a3d462e-1f2d-4205-88d6-b0827c2cd19f",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Choisir entre une primitive directe et une intégration par parties : cas 1",
+	"description": "Une intégration par parties convient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 0 }^{ 1 }{{if:a==1||{{if:a==-1|-|{{a}}}}}}x\\mathrm{e}^{ {{k}}x }\\,\\mathrm{d}x$.\n\nQuelle démarche est la plus directe ?\n\n```choix\n- intégrer par parties\n- reconnaître une forme composée, comme $u'\\mathrm{e}^u$, $u'\\cos u$ ou $u'u$\n- développer, puis prendre une primitive de chaque terme\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Forme composée",
+							"message": "La dérivée de ${{k}}x$ est ${{k}}$ : le facteur $x$ est en trop, ce n'est pas la forme $u'\\mathrm{e}^u$."
+						},
+						{
+							"answer": "2",
+							"label": "Développer",
+							"message": "Il n'y a rien à développer : ce n'est pas un produit de polynômes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce n'est pas la forme $u'\\mathrm{e}^u$ : la dérivée de ${{k}}x$ est une constante, pas un multiple de $x$.",
+					"En dérivant $x$, on obtient $1$ : l'intégration par parties fait disparaître le facteur $x$."
+				]
+			},
+			"hint": "Cherche d'abord si un facteur est, à une constante près, la dérivée de ce qui est à l'intérieur de l'autre. Sinon, regarde si l'on peut développer."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 0 }^{ \\pi }\\left(x{{b;+}}\\right){{if:s>0|\\cos x|\\sin x}}\\,\\mathrm{d}x$.\n\nQuelle démarche est la plus directe ?\n\n```choix\n- intégrer par parties\n- reconnaître une forme composée, comme $u'\\mathrm{e}^u$, $u'\\cos u$ ou $u'u$\n- développer, puis prendre une primitive de chaque terme\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Forme composée",
+							"message": "À l'intérieur de {{if:s>0|$\\cos$|$\\sin$}}, il n'y a que $x$, de dérivée $1$ : le facteur $x{{b;+}}$ est en trop."
+						},
+						{
+							"answer": "2",
+							"label": "Développer",
+							"message": "Développer laisse un terme en $x{{if:s>0|\\cos x|\\sin x}}$, dont on ne connaît pas de primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce n'est pas une forme composée : à l'intérieur de {{if:s>0|$\\cos$|$\\sin$}}, il n'y a que $x$.",
+					"En dérivant $x{{b;+}}$, on obtient $1$ : l'intégration par parties fait disparaître ce facteur."
+				]
+			},
+			"hint": "Cherche d'abord si un facteur est, à une constante près, la dérivée de ce qui est à l'intérieur de l'autre. Sinon, regarde si l'on peut développer."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }x^{ {{n}} }\\ln x\\,\\mathrm{d}x$.\n\nQuelle démarche est la plus directe ?\n\n```choix\n- intégrer par parties\n- reconnaître une forme composée, comme $u'\\mathrm{e}^u$, $u'\\cos u$ ou $u'u$\n- développer, puis prendre une primitive de chaque terme\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Forme composée",
+							"message": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$, et le facteur est $x^{ {{n}} }$ : ce n'est pas la forme $u'u$."
+						},
+						{
+							"answer": "2",
+							"label": "Développer",
+							"message": "Il n'y a rien à développer : ce n'est pas un produit de polynômes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $\\ln x$ est $\\dfrac{1}{x}$, pas $x^{ {{n}} }$ : ce n'est pas la forme $u'u$.",
+					"En dérivant $\\ln x$, on obtient $\\dfrac{1}{x}$ : après une intégration par parties, il ne reste qu'une puissance de $x$."
+				]
+			},
+			"hint": "Cherche d'abord si un facteur est, à une constante près, la dérivée de ce qui est à l'intérieur de l'autre. Sinon, regarde si l'on peut développer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme composée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $2 x$ est $2$ : le facteur $x$ est en trop, ce n'est pas la forme $u'\\mathrm{e}^u$."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a rien à développer : ce n'est pas un produit de polynômes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme composée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À l'intérieur de $\\cos$, il n'y a que $x$, de dérivée $1$ : le facteur $x + 2$ est en trop."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développer laisse un terme en $x\\cos x$, dont on ne connaît pas de primitive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme composée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$, et le facteur est $x^2$ : ce n'est pas la forme $u' u$."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a rien à développer : ce n'est pas un produit de polynômes."
+			}
+		}
+	]
+}

@@ -1,6 +1,7 @@
 {
+	"id": "906ec68a-66d3-4516-b696-6347288d126b",
 	"rangement": {
-		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
 		"point": "TSPE-530"
 	},
 	"title": "Choisir la démarche pour un écart à l'espérance : cas 1",

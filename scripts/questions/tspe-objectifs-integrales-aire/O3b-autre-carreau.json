@@ -1,0 +1,192 @@
+{
+	"id": "912a0792-1e83-4339-b0a4-afac89e19a9c",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TSPE-485"
+	},
+	"title": "Estimer une intégrale avec un quadrillage : cas 2",
+	"description": "Un carreau ne vaut pas une unité d'aire.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue et positive sur $\\left[0\\,;4\\right]$ ; le domaine sous la courbe est colorié.\n\n```courbe\nx: -0.5 ; 4.5\ny: -1 ; 11\ngrille: 1 ; 2\nf(x) = {{if:k==0|4*sqrt(x)+2|{{if:k==1|10*exp(-x/2)|8-(x-2)^2}}}} sur [0 ; 4]   bleu   nom=C_f\naire: f ; 0 ; 4\ntaille: moyenne\ndescription: {{if:k==0|Courbe croissante, de plus en plus aplatie|{{if:k==1|Courbe décroissante, de plus en plus aplatie|Arc de parabole tourné vers le bas}}}}, au-dessus d'un quadrillage au pas de 1 en abscisse et de 2 en ordonnée, domaine colorié sous la courbe.\n```\n\nLaquelle de ces valeurs est la meilleure estimation de $\\displaystyle\\int_{ 0 }^{ 4 }f(x)\\,\\mathrm{d}x$ ?\n\n```choix\n- ${{if:k==0|29|{{if:k==1|17|27}}}}$\n- ${{if:k==0|15|{{if:k==1|9|13}}}}$\n- ${{if:k==0|40|{{if:k==1|28|36}}}}$\n- ${{if:k==0|60|{{if:k==1|40|48}}}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carreaux comptés pour 1",
+							"message": "C'est le nombre de carreaux. Regarde les graduations : un carreau ne vaut pas $1$ unité d'aire."
+						},
+						{
+							"answer": "2",
+							"label": "Trop grand",
+							"message": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carreau mesure $1$ en abscisse et $2$ en ordonnée : il vaut $2$ unités d'aire.",
+					"On compte environ ${{if:k==0|14{,}5|{{if:k==1|8{,}5|13{,}5}}}}$ carreaux, donc $\\displaystyle\\int_{ 0 }^{ 4 }f(x)\\,\\mathrm{d}x\\approx2\\times{{if:k==0|14{,}5|{{if:k==1|8{,}5|13{,}5}}}}={{if:k==0|29|{{if:k==1|17|27}}}}$."
+				]
+			},
+			"hint": "Regarde les graduations des deux axes : combien vaut un carreau, en unités d'aire ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue et positive sur $\\left[0\\,;2\\right]$ ; le domaine sous la courbe est colorié.\n\n```courbe\nx: -0.25 ; 2.25\ny: -0.5 ; 5.5\ngrille: 0.5 ; 1\nf(x) = {{if:k==0|2*sqrt(2*x)+1|{{if:k==1|5*exp(-x)|4-2*(x-1)^2}}}} sur [0 ; 2]   bleu   nom=C_f\naire: f ; 0 ; 2\ntaille: moyenne\ndescription: {{if:k==0|Courbe croissante, de plus en plus aplatie|{{if:k==1|Courbe décroissante, de plus en plus aplatie|Arc de parabole tourné vers le bas}}}}, au-dessus d'un quadrillage au pas de 0,5 en abscisse et de 1 en ordonnée, domaine colorié sous la courbe.\n```\n\nLaquelle de ces valeurs est la meilleure estimation de $\\displaystyle\\int_{ 0 }^{ 2 }f(x)\\,\\mathrm{d}x$ ?\n\n```choix\n- ${{if:k==0|7|{{if:k==1|4|7}}}}$\n- ${{if:k==0|15|{{if:k==1|9|13}}}}$\n- ${{if:k==0|10|{{if:k==1|7|9}}}}$\n- ${{if:k==0|20|{{if:k==1|13|18}}}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carreaux comptés pour 1",
+							"message": "C'est le nombre de carreaux. Regarde les graduations : un carreau ne vaut pas $1$ unité d'aire."
+						},
+						{
+							"answer": "2",
+							"label": "Trop grand",
+							"message": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carreau mesure $0{,}5$ en abscisse et $1$ en ordonnée : il vaut $0{,}5$ unité d'aire.",
+					"On compte environ ${{if:k==0|14|{{if:k==1|8|14}}}}$ carreaux, donc $\\displaystyle\\int_{ 0 }^{ 2 }f(x)\\,\\mathrm{d}x\\approx0{,}5\\times{{if:k==0|14|{{if:k==1|8|14}}}}={{if:k==0|7|{{if:k==1|4|7}}}}$."
+				]
+			},
+			"hint": "Regarde les graduations des deux axes : combien vaut un carreau, en unités d'aire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés pour 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de carreaux. Regarde les graduations : un carreau ne vaut pas $1$ unité d'aire."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carreaux comptés pour 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de carreaux. Regarde les graduations : un carreau ne vaut pas $1$ unité d'aire."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+			}
+		}
+	]
+}

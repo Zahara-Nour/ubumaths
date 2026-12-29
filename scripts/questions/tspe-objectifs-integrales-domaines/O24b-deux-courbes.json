@@ -1,0 +1,248 @@
+{
+	"id": "1a23a1c7-c09b-4c26-98b4-e038f43cab01",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TSPE-475"
+	},
+	"title": "Écrire une aire avec des intégrales : cas 2",
+	"description": "Deux courbes qui se croisent.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les courbes de deux fonctions $f$ et $g$ continues sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\n```courbe\nx: {{eval:a-1}} ; {{eval:b+1}}\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = 4-({{s}})*(x-({{c}})) sur [{{a}} ; {{b}}]   bleu   nom=C_f\ng(x) = 4+({{s}})*((x-({{c}}))+(x-({{c}}))^2/4) sur [{{a}} ; {{b}}]   rouge   nom=C_g\naire: f ; g ; {{a}} ; {{b}}\ntaille: moyenne\ndescription: Les deux courbes se croisent en x = {{c}} ; la courbe de f est {{if:s>0|au-dessus avant, en dessous après|en dessous avant, au-dessus après}} ; domaine colorié entre les courbes.\n```\n\nQuelle expression donne l'aire du domaine colorié, en unités d'aire ?\n\n```choix\n- $\\displaystyle\\int_{ {{a}} }^{ {{c}} }{{if:s>0|\\left(f(x)-g(x)\\right)|\\left(g(x)-f(x)\\right)}}\\,\\mathrm{d}x$ $+\\displaystyle\\int_{ {{c}} }^{ {{b}} }{{if:s>0|\\left(g(x)-f(x)\\right)|\\left(f(x)-g(x)\\right)}}\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left(f(x)-g(x)\\right)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{c}} }{{if:s>0|\\left(g(x)-f(x)\\right)|\\left(f(x)-g(x)\\right)}}\\,\\mathrm{d}x$ $+\\displaystyle\\int_{ {{c}} }^{ {{b}} }{{if:s>0|\\left(f(x)-g(x)\\right)|\\left(g(x)-f(x)\\right)}}\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left(f(x)+g(x)\\right)\\,\\mathrm{d}x$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "c",
+					"expression": "-2..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-2"
+				},
+				{
+					"name": "b",
+					"expression": "eval:c+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule intégrale",
+							"message": "Les courbes se croisent : après le croisement, la différence change de signe et se retranche au lieu de s'ajouter."
+						},
+						{
+							"answer": "2",
+							"label": "Signes échangés",
+							"message": "Vérifie les signes : cette expression est négative, et une aire est positive."
+						},
+						{
+							"answer": "3",
+							"label": "Somme",
+							"message": "Entre deux courbes, on retranche : l'aire est celle sous la courbe du dessus moins celle sous la courbe du dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a}}$ à ${{c}}$, la courbe de ${{if:s>0|f|g}}$ est au-dessus ; de ${{c}}$ à ${{b}}$, c'est celle de ${{if:s>0|g|f}}$.",
+					"Sur chaque intervalle, on intègre la fonction du dessus moins celle du dessous, puis on ajoute."
+				]
+			},
+			"hint": "Une aire est positive : à chaque morceau, on retranche la fonction dont la courbe est en dessous. Où les courbes se croisent-elles ?"
+		},
+		{
+			"statement": "Voici les courbes de deux fonctions $f$ et $g$ continues sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\n```courbe\nx: {{eval:a-1}} ; {{eval:b+1}}\ny: -2 ; 9\ngrille: 1 ; 1\nf(x) = 4+({{s}})*(x-({{c}}))*(x-({{d}}))/1.5 sur [{{a}} ; {{b}}]   bleu   nom=C_f\ng(x) = 4 sur [{{a}} ; {{b}}]   rouge   nom=C_g\naire: f ; g ; {{a}} ; {{b}}\ntaille: moyenne\ndescription: Une parabole et une droite horizontale qui se croisent en x = {{c}} et en x = {{d}} ; entre ces deux points, la courbe de f est {{if:s>0|en dessous|au-dessus}} ; domaine colorié entre les courbes.\n```\n\nQuelle expression donne l'aire du domaine colorié, en unités d'aire ?\n\n```choix\n- $\\displaystyle\\int_{ {{a}} }^{ {{c}} }{{if:s>0|\\left(f(x)-g(x)\\right)|\\left(g(x)-f(x)\\right)}}\\,\\mathrm{d}x$ $+\\displaystyle\\int_{ {{c}} }^{ {{d}} }{{if:s>0|\\left(g(x)-f(x)\\right)|\\left(f(x)-g(x)\\right)}}\\,\\mathrm{d}x$ $+\\displaystyle\\int_{ {{d}} }^{ {{b}} }{{if:s>0|\\left(f(x)-g(x)\\right)|\\left(g(x)-f(x)\\right)}}\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{b}} }{{if:s>0|\\left(f(x)-g(x)\\right)|\\left(g(x)-f(x)\\right)}}\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{c}} }{{if:s>0|\\left(g(x)-f(x)\\right)|\\left(f(x)-g(x)\\right)}}\\,\\mathrm{d}x$ $+\\displaystyle\\int_{ {{c}} }^{ {{d}} }{{if:s>0|\\left(f(x)-g(x)\\right)|\\left(g(x)-f(x)\\right)}}\\,\\mathrm{d}x$ $+\\displaystyle\\int_{ {{d}} }^{ {{b}} }{{if:s>0|\\left(g(x)-f(x)\\right)|\\left(f(x)-g(x)\\right)}}\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{c}} }^{ {{d}} }{{if:s>0|\\left(g(x)-f(x)\\right)|\\left(f(x)-g(x)\\right)}}\\,\\mathrm{d}x$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "c",
+					"expression": "-3..2"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:c+4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule intégrale",
+							"message": "Les courbes se croisent : après le croisement, la différence change de signe et se retranche au lieu de s'ajouter."
+						},
+						{
+							"answer": "2",
+							"label": "Signes échangés",
+							"message": "Vérifie les signes : cette expression est négative, et une aire est positive."
+						},
+						{
+							"answer": "3",
+							"label": "Morceaux oubliés",
+							"message": "Le domaine colorié a trois morceaux : il en manque deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre ${{c}}$ et ${{d}}$, la courbe de ${{if:s>0|g|f}}$ est au-dessus ; ailleurs, c'est celle de ${{if:s>0|f|g}}$.",
+					"Sur chaque intervalle, on intègre la fonction du dessus moins celle du dessous, puis on ajoute."
+				]
+			},
+			"hint": "Une aire est positive : à chaque morceau, on retranche la fonction dont la courbe est en dessous. Où les courbes se croisent-elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"c": "1",
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule intégrale",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"c": "1",
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les courbes se croisent : après le croisement, la différence change de signe et se retranche au lieu de s'ajouter."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"c": "1",
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : cette expression est négative, et une aire est positive."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"c": "1",
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux courbes, on retranche : l'aire est celle sous la courbe du dessus moins celle sous la courbe du dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule intégrale",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les courbes se croisent : après le croisement, la différence change de signe et se retranche au lieu de s'ajouter."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : cette expression est négative, et une aire est positive."
+			}
+		},
+		{
+			"description": "Morceaux oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le domaine colorié a trois morceaux : il en manque deux."
+			}
+		}
+	]
+}

@@ -1,0 +1,302 @@
+{
+	"id": "2308ef46-575e-4f6f-8840-a2117cf568ca",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-306"
+	},
+	"title": "Lire le réel associé à un point du cercle : cas 2",
+	"description": "Réponse dans [0 ; 2π[.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le réel de $\\left[0\\,;2\\pi\\right[$ associé au point $M$ du cercle trigonométrique est $?$.\n\n```trig\npreset: all\nlabels: false\npoints: M = {{p}}*pi/{{q}}\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|6"
+				},
+				{
+					"name": "p",
+					"expression": "4|5|7|11"
+				}
+			],
+			"conditions": ["p>q", "p<2*q", "gcd(p,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*\\pi/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p-2*q)*\\pi/q}}",
+							"label": "Autre intervalle",
+							"message": "Ce réel est bien associé à $M$, mais il n'est pas dans $\\left[0\\,;2\\pi\\right[$ : il est négatif."
+						},
+						{
+							"answer": "{{eval:(2*q-p)*\\pi/q}}",
+							"label": "Symétrique (axe des abscisses)",
+							"message": "C'est le réel du point symétrique par rapport à l'axe des abscisses : vérifie le sens de rotation."
+						},
+						{
+							"answer": "{{eval:(p-q)*\\pi/q}}",
+							"label": "Point opposé",
+							"message": "C'est le réel du point diamétralement opposé : pars bien de $I$, à droite du cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $I$ et on tourne dans le sens direct, sans dépasser un tour.",
+					"```trig\npreset: custom\nangles: {{p}}*pi/{{q}}\nmesures: 0-2pi\n```",
+					"$M$ est associé à $\\textcolor{{{color:primary.0}}}{ {{eval:p*\\pi/q}} }$."
+				]
+			},
+			"hint": "Pars de $I$, à droite du cercle. Le sens direct est le sens inverse des aiguilles d'une montre."
+		},
+		{
+			"statement": "Le réel de $\\left[0\\,;2\\pi\\right[$ associé au point $M$ du cercle trigonométrique est $?$.\n\n```trig\npreset: all\nlabels: false\npoints: M = {{p}}*pi/{{q}}\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4"
+				},
+				{
+					"name": "p",
+					"expression": "5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*\\pi/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p-2*q)*\\pi/q}}",
+							"label": "Autre intervalle",
+							"message": "Ce réel est bien associé à $M$, mais il n'est pas dans $\\left[0\\,;2\\pi\\right[$ : il est négatif."
+						},
+						{
+							"answer": "{{eval:(2*q-p)*\\pi/q}}",
+							"label": "Symétrique (axe des abscisses)",
+							"message": "C'est le réel du point symétrique par rapport à l'axe des abscisses : vérifie le sens de rotation."
+						},
+						{
+							"answer": "{{eval:(p-q)*\\pi/q}}",
+							"label": "Point opposé",
+							"message": "C'est le réel du point diamétralement opposé : pars bien de $I$, à droite du cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $I$ et on tourne dans le sens direct, sans dépasser un tour.",
+					"```trig\npreset: custom\nangles: {{p}}*pi/{{q}}\nmesures: 0-2pi\n```",
+					"$M$ est associé à $\\textcolor{{{color:primary.0}}}{ {{eval:p*\\pi/q}} }$."
+				]
+			},
+			"hint": "Pars de $I$, à droite du cercle. Le sens direct est le sens inverse des aiguilles d'une montre."
+		},
+		{
+			"statement": "Le réel de $\\left[0\\,;2\\pi\\right[$ associé au point $M$ du cercle trigonométrique est $?$.\n\n```trig\npreset: all\nlabels: false\npoints: M = {{p}}*pi/{{q}}\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|6"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|3|5"
+				}
+			],
+			"conditions": ["p<q", "gcd(p,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*\\pi/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p-2*q)*\\pi/q}}",
+							"label": "Autre intervalle",
+							"message": "Ce réel est bien associé à $M$, mais il n'est pas dans $\\left[0\\,;2\\pi\\right[$ : il est négatif."
+						},
+						{
+							"answer": "{{eval:(2*q-p)*\\pi/q}}",
+							"label": "Symétrique (axe des abscisses)",
+							"message": "C'est le réel du point symétrique par rapport à l'axe des abscisses : vérifie le sens de rotation."
+						},
+						{
+							"answer": "{{eval:(p-q)*\\pi/q}}",
+							"label": "Point opposé",
+							"message": "C'est le réel du point diamétralement opposé : pars bien de $I$, à droite du cercle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $I$ et on tourne dans le sens direct, sans dépasser un tour.",
+					"```trig\npreset: custom\nangles: {{p}}*pi/{{q}}\nmesures: 0-2pi\n```",
+					"$M$ est associé à $\\textcolor{{{color:primary.0}}}{ {{eval:p*\\pi/q}} }$."
+				]
+			},
+			"hint": "Pars de $I$, à droite du cercle. Le sens direct est le sens inverse des aiguilles d'une montre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11"
+			},
+			"answers": ["\\frac{11\\pi}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11"
+			},
+			"answers": ["-\\frac{\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel est bien associé à $M$, mais il n'est pas dans $\\left[0\\,;2\\pi\\right[$ : il est négatif."
+			}
+		},
+		{
+			"description": "Symétrique (axe des abscisses)",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11"
+			},
+			"answers": ["\\frac{\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le réel du point symétrique par rapport à l'axe des abscisses : vérifie le sens de rotation."
+			}
+		},
+		{
+			"description": "Point opposé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "6",
+				"p": "11"
+			},
+			"answers": ["\\frac{5\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le réel du point diamétralement opposé : pars bien de $I$, à droite du cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5"
+			},
+			"answers": ["\\frac{5\\pi}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5"
+			},
+			"answers": ["-\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel est bien associé à $M$, mais il n'est pas dans $\\left[0\\,;2\\pi\\right[$ : il est négatif."
+			}
+		},
+		{
+			"description": "Symétrique (axe des abscisses)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5"
+			},
+			"answers": ["\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le réel du point symétrique par rapport à l'axe des abscisses : vérifie le sens de rotation."
+			}
+		},
+		{
+			"description": "Point opposé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "5"
+			},
+			"answers": ["\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le réel du point diamétralement opposé : pars bien de $I$, à droite du cercle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["-\\frac{5\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel est bien associé à $M$, mais il n'est pas dans $\\left[0\\,;2\\pi\\right[$ : il est négatif."
+			}
+		},
+		{
+			"description": "Symétrique (axe des abscisses)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{5\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le réel du point symétrique par rapport à l'axe des abscisses : vérifie le sens de rotation."
+			}
+		},
+		{
+			"description": "Point opposé",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["-\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le réel du point diamétralement opposé : pars bien de $I$, à droite du cercle."
+			}
+		}
+	]
+}

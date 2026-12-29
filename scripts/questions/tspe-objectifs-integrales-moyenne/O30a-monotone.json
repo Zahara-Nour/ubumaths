@@ -1,0 +1,407 @@
+{
+	"id": "577feaad-78cc-46c5-869f-a721ac42b282",
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TSPE-609"
+	},
+	"title": "Encadrer une valeur moyenne : cas 1",
+	"description": "Fonction monotone donnée par son expression.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie par $f(x)=\\dfrac{ {{k}} }{ x^2+{{c}} }$ est monotone sur $\\left[{{a}}\\,;{{b}}\\right]$. On note $\\mu$ la valeur moyenne de $f$ sur cet intervalle.\n\nEn encadrant $f$ par ses valeurs extrêmes, on obtient :\n\n$?\\leqslant\\mu\\leqslant ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "a",
+					"expression": "0..2"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["b-a >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/(b^2+c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/(a^2+c)}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+						},
+						{
+							"answer": "{{eval:k*(b-a)/(b^2+c)}}",
+							"label": "Intégrale encadrée",
+							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k/(a^2+c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/(b^2+c)}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+						},
+						{
+							"answer": "{{eval:k*(b-a)/(a^2+c)}}",
+							"label": "Intégrale encadrée",
+							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est décroissante : ses valeurs extrêmes sont atteintes aux bornes de l'intervalle.",
+					"Donc ${{eval:k/(b^2+c)}}\\leqslant\\mu\\leqslant {{eval:k/(a^2+c)}}$."
+				]
+			},
+			"hint": "La valeur moyenne est comprise entre la plus petite et la plus grande valeur de $f$ sur l'intervalle. Où sont-elles atteintes ?"
+		},
+		{
+			"statement": "La fonction $f$ définie par $f(x)=\\sqrt{x{{c;+}}}$ est monotone sur $\\left[{{eval:p^2-c}}\\,;{{eval:q^2-c}}\\right]$. On note $\\mu$ la valeur moyenne de $f$ sur cet intervalle.\n\nEn encadrant $f$ par ses valeurs extrêmes, on obtient :\n\n$?\\leqslant\\mu\\leqslant ?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p < q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+						},
+						{
+							"answer": "{{eval:p*(q^2-p^2)}}",
+							"label": "Intégrale encadrée",
+							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+						},
+						{
+							"answer": "{{eval:q*(q^2-p^2)}}",
+							"label": "Intégrale encadrée",
+							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est croissante : ses valeurs extrêmes sont atteintes aux bornes de l'intervalle.",
+					"Donc ${{p}}\\leqslant\\mu\\leqslant {{q}}$."
+				]
+			},
+			"hint": "La valeur moyenne est comprise entre la plus petite et la plus grande valeur de $f$ sur l'intervalle. Où sont-elles atteintes ?"
+		},
+		{
+			"statement": "La fonction $f$ définie par $f(x)={{k}}\\mathrm{e}^{ -x }$ est monotone sur $\\left[{{a}}\\,;{{b}}\\right]$. On note $\\mu$ la valeur moyenne de $f$ sur cet intervalle.\n\nEn encadrant $f$ par ses valeurs extrêmes, on obtient :\n\n$?\\leqslant\\mu\\leqslant ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["b-a >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\mathrm{e}^{ -{{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\mathrm{e}^{ -{{a}} }",
+							"label": "Côtés échangés",
+							"message": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+						},
+						{
+							"answer": "{{eval:k*(b-a)}}\\mathrm{e}^{ -{{b}} }",
+							"label": "Intégrale encadrée",
+							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}\\mathrm{e}^{ -{{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\mathrm{e}^{ -{{b}} }",
+							"label": "Côtés échangés",
+							"message": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+						},
+						{
+							"answer": "{{eval:k*(b-a)}}\\mathrm{e}^{ -{{a}} }",
+							"label": "Intégrale encadrée",
+							"message": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est décroissante : ses valeurs extrêmes sont atteintes aux bornes de l'intervalle.",
+					"Donc ${{k}}\\mathrm{e}^{ -{{b}} }\\leqslant\\mu\\leqslant {{k}}\\mathrm{e}^{ -{{a}} }$."
+				]
+			},
+			"hint": "La valeur moyenne est comprise entre la plus petite et la plus grande valeur de $f$ sur l'intervalle. Où sont-elles atteintes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"c": "2",
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"c": "2",
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+			}
+		},
+		{
+			"description": "Intégrale encadrée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"c": "2",
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"c": "2",
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+			}
+		},
+		{
+			"description": "Intégrale encadrée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"c": "2",
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"c": "2"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"c": "2"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+			}
+		},
+		{
+			"description": "Intégrale encadrée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"c": "2"
+			},
+			"answers": ["8", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"c": "2"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+			}
+		},
+		{
+			"description": "Intégrale encadrée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"c": "2"
+			},
+			"answers": ["1", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["2\\mathrm{e}^{ -3 }", "2\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["2\\mathrm{e}^{ -1 }", "2\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+			}
+		},
+		{
+			"description": "Intégrale encadrée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["4\\mathrm{e}^{ -3 }", "2\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["2\\mathrm{e}^{ -3 }", "2\\mathrm{e}^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre côté : la plus petite valeur se met à gauche, la plus grande à droite."
+			}
+		},
+		{
+			"description": "Intégrale encadrée (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["2\\mathrm{e}^{ -3 }", "4\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'intégrale. La valeur moyenne, elle, est comprise entre les valeurs extrêmes de $f$."
+			}
+		}
+	]
+}

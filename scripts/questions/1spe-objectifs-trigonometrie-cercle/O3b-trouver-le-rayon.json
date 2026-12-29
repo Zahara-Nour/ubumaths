@@ -1,0 +1,305 @@
+{
+	"id": "47555d6e-779a-453d-8ca5-64484268bda7",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 2",
+	"description": "Trouver le rayon, angle en radians ou en degrés.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un angle au centre de ${{eval:t/10;d}}$ rad intercepte un arc de longueur ${{eval:R*t/10;d}}$ cm. Le rayon du cercle est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "3..15"
+				},
+				{
+					"name": "t",
+					"expression": "4|6|8|12|15|16|18|22|24|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*t*t/100;d}}",
+							"label": "Multiplication",
+							"message": "La longueur de l'arc est $R\\times\\theta$ : pour trouver un facteur, on divise."
+						},
+						{
+							"answer": "{{eval:1/R}}",
+							"label": "Division à l'envers",
+							"message": "Tu as divisé l'angle par la longueur : c'est la longueur que l'on divise par l'angle."
+						},
+						{
+							"answer": "{{eval:2*R}}",
+							"label": "Diamètre",
+							"message": "C'est le diamètre : on demande le rayon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$R\\times{{eval:t/10;d}}={{eval:R*t/10;d}}$, donc $R=\\dfrac{ {{eval:R*t/10;d}} }{ {{eval:t/10;d}} }=\\textcolor{{{color:primary.0}}}{ {{R}} }$ cm."
+				]
+			},
+			"hint": "La longueur de l'arc est $R\\times\\theta$, avec $\\theta$ en radians. Ici, quel facteur cherches-tu ?"
+		},
+		{
+			"statement": "Un angle au centre de ${{eval:n*\\pi/q}}$ rad intercepte un arc de longueur ${{eval:R*n*\\pi/q}}$ cm. Le rayon du cercle est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "3..15"
+				},
+				{
+					"name": "q",
+					"expression": "2|3|4|5|6"
+				},
+				{
+					"name": "n",
+					"expression": "1|2|3|5|7"
+				}
+			],
+			"conditions": ["n<2*q", "gcd(n,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/R}}",
+							"label": "Division à l'envers",
+							"message": "Tu as divisé l'angle par la longueur : c'est la longueur que l'on divise par l'angle."
+						},
+						{
+							"answer": "{{eval:2*R}}",
+							"label": "Diamètre",
+							"message": "C'est le diamètre : on demande le rayon."
+						},
+						{
+							"answer": "{{eval:R*n/q}}",
+							"label": "Division par π seulement",
+							"message": "Divise la longueur par l'angle entier, pas seulement par $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$R\\times{{eval:n*\\pi/q}}={{eval:R*n*\\pi/q}}$, donc $R={{eval:R*n*\\pi/q}}\\div{{eval:n*\\pi/q}}=\\textcolor{{{color:primary.0}}}{ {{R}} }$ cm."
+				]
+			},
+			"hint": "La longueur de l'arc est $R\\times\\theta$, avec $\\theta$ en radians. Ici, quel facteur cherches-tu ?"
+		},
+		{
+			"statement": "Un angle au centre de ${{d}}^\\circ$ intercepte un arc de longueur ${{eval:R*d*\\pi/180}}$ cm. Le rayon du cercle est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "3..15"
+				},
+				{
+					"name": "d",
+					"expression": "20|30|36|40|45|60|72|90|120|135|150"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*\\pi/180}}",
+							"label": "Angle laissé en degrés",
+							"message": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+						},
+						{
+							"answer": "{{eval:2*R}}",
+							"label": "Diamètre",
+							"message": "C'est le diamètre : on demande le rayon."
+						},
+						{
+							"answer": "{{eval:R*d/180}}",
+							"label": "Division par π seulement",
+							"message": "Divise la longueur par l'angle entier, pas seulement par $\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit d'abord l'angle en radians : ${{d}}^\\circ={{eval:d*\\pi/180}}$ rad.",
+					"$R\\times{{eval:d*\\pi/180}}={{eval:R*d*\\pi/180}}$, donc $R={{eval:R*d*\\pi/180}}\\div{{eval:d*\\pi/180}}=\\textcolor{{{color:primary.0}}}{ {{R}} }$ cm."
+				]
+			},
+			"hint": "Convertis d'abord l'angle en radians, puis utilise : longueur $=R\\times\\theta$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "7",
+				"t": "12"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"R": "7",
+				"t": "12"
+			},
+			"answers": ["10.08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur de l'arc est $R\\times\\theta$ : pour trouver un facteur, on divise."
+			}
+		},
+		{
+			"description": "Division à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"R": "7",
+				"t": "12"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'angle par la longueur : c'est la longueur que l'on divise par l'angle."
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"R": "7",
+				"t": "12"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre : on demande le rayon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "6",
+				"q": "4",
+				"n": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"R": "6",
+				"q": "4",
+				"n": "3"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'angle par la longueur : c'est la longueur que l'on divise par l'angle."
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"R": "6",
+				"q": "4",
+				"n": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre : on demande le rayon."
+			}
+		},
+		{
+			"description": "Division par π seulement",
+			"variationIndex": 1,
+			"variables": {
+				"R": "6",
+				"q": "4",
+				"n": "3"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la longueur par l'angle entier, pas seulement par $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"R": "9",
+				"d": "40"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle laissé en degrés",
+			"variationIndex": 2,
+			"variables": {
+				"R": "9",
+				"d": "40"
+			},
+			"answers": ["\\frac{\\pi}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+			}
+		},
+		{
+			"description": "Diamètre",
+			"variationIndex": 2,
+			"variables": {
+				"R": "9",
+				"d": "40"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre : on demande le rayon."
+			}
+		},
+		{
+			"description": "Division par π seulement",
+			"variationIndex": 2,
+			"variables": {
+				"R": "9",
+				"d": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la longueur par l'angle entier, pas seulement par $\\pi$."
+			}
+		}
+	]
+}

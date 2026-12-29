@@ -1,0 +1,248 @@
+{
+	"id": "aa0ff5f7-2c8c-4efa-9b89-a776a57c860e",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > linéarité",
+		"point": "TSPE-480"
+	},
+	"title": "Calculer l'intégrale d'une somme de fonctions : cas 2",
+	"description": "Fonction plus une constante ou un terme en x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$f$ est une fonction continue sur $\\left[{{a}}\\,;{{b}}\\right]$, avec $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{p}}$.\n\n$\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x){{c;+}}\\right)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..2"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["a != 0", "b-a != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*p+c*(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*p+c}}",
+							"label": "Intégrale de c égale à c",
+							"message": "L'intégrale d'une constante $c$ est $c\\times(b-a)$ : c'est l'aire d'un rectangle."
+						},
+						{
+							"answer": "{{eval:k*(p+c*(b-a))}}",
+							"label": "Coefficient mis en facteur",
+							"message": "Le coefficient ${{k}}$ ne multiplie que $f$, pas la constante."
+						},
+						{
+							"answer": "{{eval:k*p+c*(b+a)}}",
+							"label": "Bornes additionnées",
+							"message": "La largeur de l'intervalle est la différence des bornes, pas leur somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité, $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x){{c;+}}\\right)\\,\\mathrm{d}x$ est égale à ${{k}}\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{b}} }{{c;()}}\\,\\mathrm{d}x$.",
+					"L'intégrale de la constante est ${{c}}\\times{{eval:b-a}}={{eval:c*(b-a)}}$. On obtient ${{eval:k*p}}{{eval:c*(b-a);+}}={{eval:k*p+c*(b-a)}}$."
+				]
+			},
+			"hint": "Sépare en deux intégrales. Quelle aire représente l'intégrale d'une constante ?"
+		},
+		{
+			"statement": "$f$ est une fonction continue sur $\\left[0\\,;{{b}}\\right]$, avec $\\displaystyle\\int_{ 0 }^{ {{b}} }f(x)\\,\\mathrm{d}x={{p}}$.\n\n$\\displaystyle\\int_{ 0 }^{ {{b}} }\\left({{k}}f(x){{eval:2*c;+}}x\\right)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1|3|4"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*p+c*b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*p+2*c*b}}",
+							"label": "Primitive de x oubliée",
+							"message": "Une primitive de $x\\mapsto {{eval:2*c}}x$ est $x\\mapsto {{c}}x^2$ : tu as pris la valeur de la fonction."
+						},
+						{
+							"answer": "{{eval:p+c*b^2}}",
+							"label": "Coefficient de f oublié",
+							"message": "L'intégrale de ${{k}}f$ est ${{k}}$ fois celle de $f$."
+						},
+						{
+							"answer": "{{eval:k*(p+c*b^2)}}",
+							"label": "Coefficient mis en facteur",
+							"message": "Le coefficient ${{k}}$ ne multiplie que $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité, c'est ${{k}}\\displaystyle\\int_{ 0 }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ 0 }^{ {{b}} }{{eval:2*c}}x\\,\\mathrm{d}x$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{b}} }{{eval:2*c}}x\\,\\mathrm{d}x=\\left[{{c}}x^2\\right]_{ 0 }^{ {{b}} }={{eval:c*b^2}}$. On obtient ${{eval:k*p}}{{eval:c*b^2;+}}={{eval:k*p+c*b^2}}$."
+				]
+			},
+			"hint": "Sépare en deux intégrales. La seconde se calcule avec une primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"c": "5"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale de c égale à c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"c": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intégrale d'une constante $c$ est $c\\times(b-a)$ : c'est l'aire d'un rectangle."
+			}
+		},
+		{
+			"description": "Coefficient mis en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"c": "5"
+			},
+			"answers": ["51"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $3$ ne multiplie que $f$, pas la constante."
+			}
+		},
+		{
+			"description": "Bornes additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"p": "2",
+				"k": "3",
+				"c": "5"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La largeur de l'intervalle est la différence des bornes, pas leur somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"p": "4",
+				"k": "2",
+				"c": "-2"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Primitive de x oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"p": "4",
+				"k": "2",
+				"c": "-2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $x\\mapsto -4x$ est $x\\mapsto -2x^2$ : tu as pris la valeur de la fonction."
+			}
+		},
+		{
+			"description": "Coefficient de f oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"p": "4",
+				"k": "2",
+				"c": "-2"
+			},
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intégrale de $2 f$ est $2$ fois celle de $f$."
+			}
+		},
+		{
+			"description": "Coefficient mis en facteur",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"p": "4",
+				"k": "2",
+				"c": "-2"
+			},
+			"answers": ["-28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $2$ ne multiplie que $f$."
+			}
+		}
+	]
+}

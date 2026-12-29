@@ -1,0 +1,241 @@
+{
+	"id": "213d495f-522c-430e-a668-acc36bd404d1",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Trouver la hauteur ou la position d'un point qui tourne : cas 1",
+	"description": "Hauteur, réel donné.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le bas d'une grande roue est à ${{b}}$ m du sol ; son rayon est de ${{R}}$ m, donc son axe est à ${{H}}$ m du sol. On repère les nacelles comme les points d'un cercle trigonométrique : le réel $0$ correspond à la nacelle de droite, à hauteur de l'axe, et la roue tourne dans le sens direct.\n\nLa nacelle associée au réel ${{eval:n*\\pi/12}}$ est à une hauteur de $?~\\unit{m}$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "H",
+					"expression": "eval:R+b"
+				},
+				{
+					"name": "n",
+					"expression": "2|10|-2|-10|14|22"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:H+(R)*sin(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:H+(-R)*sin(n*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+						},
+						{
+							"answer": "{{eval:H+(R)*cos(n*\\pi/12)}}",
+							"label": "Cosinus",
+							"message": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+						},
+						{
+							"answer": "{{eval:R*sin(n*\\pi/12)}}",
+							"label": "Axe oublié",
+							"message": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à ${{H}}$ m du sol."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée du point du cercle trigonométrique associé à ${{eval:n*\\pi/12}}$ est ${{eval:sin(n*\\pi/12)}}$.",
+					"Par rapport à l'axe : ${{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)={{eval:R*sin(n*\\pi/12)}}$ m.",
+					"L'axe est à ${{H}}$ m du sol. La hauteur de la nacelle est donc $\\textcolor{{{color:primary.0}}}{ {{eval:H+(R)*sin(n*\\pi/12)}} }$ m."
+				]
+			},
+			"hint": "La hauteur par rapport à l'axe est ${{R}}\\times\\sin x$. Où est l'axe ?"
+		},
+		{
+			"statement": "Le bas d'une grande roue est à ${{b}}$ m du sol ; son rayon est de ${{R}}$ m, donc son axe est à ${{H}}$ m du sol. On repère les nacelles comme les points d'un cercle trigonométrique : le réel $0$ correspond à la nacelle de droite, à hauteur de l'axe, et la roue tourne dans le sens direct.\n\nLa nacelle associée au réel ${{eval:n*\\pi/12}}$ est à une hauteur de $?~\\unit{m}$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "H",
+					"expression": "eval:R+b"
+				},
+				{
+					"name": "n",
+					"expression": "3|4|8|9|-3|-4|-8|-9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:H+(R)*sin(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:H+(-R)*sin(n*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+						},
+						{
+							"answer": "{{eval:H+(R)*cos(n*\\pi/12)}}",
+							"label": "Cosinus",
+							"message": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+						},
+						{
+							"answer": "{{eval:R*sin(n*\\pi/12)}}",
+							"label": "Axe oublié",
+							"message": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à ${{H}}$ m du sol."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordonnée du point du cercle trigonométrique associé à ${{eval:n*\\pi/12}}$ est ${{eval:sin(n*\\pi/12)}}$.",
+					"Par rapport à l'axe : ${{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)={{eval:R*sin(n*\\pi/12)}}$ m.",
+					"L'axe est à ${{H}}$ m du sol. La hauteur de la nacelle est donc $\\textcolor{{{color:primary.0}}}{ {{eval:H+(R)*sin(n*\\pi/12)}} }$ m."
+				]
+			},
+			"hint": "La hauteur par rapport à l'axe est ${{R}}\\times\\sin x$. Où est l'axe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "10",
+				"H": "33"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "10",
+				"H": "33"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "10",
+				"H": "33"
+			},
+			"answers": ["33-15\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+			}
+		},
+		{
+			"description": "Axe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "10",
+				"H": "33"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à $33$ m du sol."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "-4",
+				"H": "33"
+			},
+			"answers": ["33-15\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "-4",
+				"H": "33"
+			},
+			"answers": ["33+15\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "-4",
+				"H": "33"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+			}
+		},
+		{
+			"description": "Axe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"R": "30",
+				"b": "3",
+				"n": "-4",
+				"H": "33"
+			},
+			"answers": ["-15\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à $33$ m du sol."
+			}
+		}
+	]
+}

@@ -1,0 +1,261 @@
+{
+	"id": "1da062d9-0564-4237-998a-301ca2172d14",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > suites d'intégrales",
+		"point": "TSPE-491"
+	},
+	"title": "Trouver la limite d'une suite d'intégrales : cas 1",
+	"description": "Encadrement de la fonction donné.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n\\geqslant0$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{k}}x^n }{ 1+x }\\,\\mathrm{d}x$.\n\nOn admet que, pour tout $x$ de $\\left[0\\,;1\\right]$, $0\\leqslant\\dfrac{ {{k}}x^n }{ 1+x }\\leqslant{{k}}x^n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}I_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Limite de k",
+							"message": "Entre $0$ et $1$, l'intégrale de $x^n$ n'est pas $1$ : calcule-la en fonction de $n$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "$I_n$ est encadrée par deux suites qui ont une limite finie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 0 }^{ 1 }x^n\\,\\mathrm{d}x=\\dfrac{1}{n+1}$. En intégrant, $0\\leqslant I_n\\leqslant\\dfrac{ {{k}} }{n+1}$.",
+					"$\\dfrac{ {{k}} }{n+1}$ tend vers $0$ : d'après le théorème des gendarmes, $I_n$ tend vers $0$."
+				]
+			},
+			"hint": "Intègre l'encadrement entre $0$ et $1$. Vers quoi tendent les deux suites qui encadrent $I_n$ ?"
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant0$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{k}} }{ 1+x^n }\\,\\mathrm{d}x$.\n\nOn admet que, pour tout $x$ de $\\left[0\\,;1\\right]$, ${{k}}-{{k}}x^n\\leqslant\\dfrac{ {{k}} }{ 1+x^n }\\leqslant{{k}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}I_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "C'est l'intégrale de ${{k}}x^n$ qui tend vers $0$. Que devient ${{k}}$ moins cette intégrale ?"
+						},
+						{
+							"answer": "{{eval:k/2}}",
+							"label": "Valeur en x = 1",
+							"message": "Tu as pris la valeur en $x=1$ : c'est l'intégrale entière qu'il faut encadrer."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "$I_n$ est encadrée par deux suites qui ont une limite finie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 0 }^{ 1 }x^n\\,\\mathrm{d}x=\\dfrac{1}{n+1}$. En intégrant, ${{k}}-\\dfrac{ {{k}} }{n+1}\\leqslant I_n\\leqslant{{k}}$.",
+					"Les deux suites tendent vers ${{k}}$ : d'après le théorème des gendarmes, $I_n$ tend vers ${{k}}$."
+				]
+			},
+			"hint": "Intègre l'encadrement entre $0$ et $1$. Vers quoi tendent les deux suites qui encadrent $I_n$ ?"
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant0$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ 1 }\\left({{c}}+x^n\\mathrm{e}^{ -x }\\right)\\,\\mathrm{d}x$.\n\nOn admet que, pour tout $x$ de $\\left[0\\,;1\\right]$, ${{c}}\\leqslant{{c}}+x^n\\mathrm{e}^{ -x }\\leqslant{{c}}+x^n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}I_n=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Seul le terme en $x^n$ a une intégrale qui tend vers $0$. Que devient le terme ${{c}}$ ?"
+						},
+						{
+							"answer": "{{eval:c+1}}",
+							"label": "Intégrale de xⁿ égale à 1",
+							"message": "Entre $0$ et $1$, l'intégrale de $x^n$ n'est pas $1$ : calcule-la en fonction de $n$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "$I_n$ est encadrée par deux suites qui ont une limite finie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 0 }^{ 1 }x^n\\,\\mathrm{d}x=\\dfrac{1}{n+1}$. En intégrant, ${{c}}\\leqslant I_n\\leqslant{{c}}+\\dfrac{1}{n+1}$.",
+					"Les deux suites tendent vers ${{c}}$ : d'après le théorème des gendarmes, $I_n$ tend vers ${{c}}$."
+				]
+			},
+			"hint": "Intègre l'encadrement entre $0$ et $1$. Vers quoi tendent les deux suites qui encadrent $I_n$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $0$ et $1$, l'intégrale de $x^n$ n'est pas $1$ : calcule-la en fonction de $n$."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I_n$ est encadrée par deux suites qui ont une limite finie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale de $3 x^n$ qui tend vers $0$. Que devient $3$ moins cette intégrale ?"
+			}
+		},
+		{
+			"description": "Valeur en x = 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur en $x = 1$ : c'est l'intégrale entière qu'il faut encadrer."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I_n$ est encadrée par deux suites qui ont une limite finie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le terme en $x^n$ a une intégrale qui tend vers $0$. Que devient le terme $2$ ?"
+			}
+		},
+		{
+			"description": "Intégrale de xⁿ égale à 1",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $0$ et $1$, l'intégrale de $x^n$ n'est pas $1$ : calcule-la en fonction de $n$."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I_n$ est encadrée par deux suites qui ont une limite finie."
+			}
+		}
+	]
+}

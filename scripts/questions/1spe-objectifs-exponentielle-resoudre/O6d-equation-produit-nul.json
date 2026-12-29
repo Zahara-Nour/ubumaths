@@ -1,0 +1,376 @@
+{
+	"id": "5d63e503-0d2d-4939-951c-51eaa1961094",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Résoudre une équation avec des exponentielles : cas 4",
+	"description": "Produit nul.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$({{a}}x{{b;+}})\\mathrm{e}^{ {{k}}x }=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} ; 0 \\right\\}",
+							"label": "Exponentielle prise pour nulle en 0",
+							"message": "$\\mathrm{e}^{ {{k}}x }$ ne s'annule jamais : ce facteur ne donne pas de solution."
+						},
+						{
+							"answer": "\\left\\{ {{eval:b/a}} \\right\\}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe de la solution."
+						},
+						{
+							"answer": "\\emptyset",
+							"label": "Aucune solution",
+							"message": "L'autre facteur, ${{a}}x{{b;+}}$, peut s'annuler."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }$ ne s'annule jamais, donc ${{a}}x{{b;+}}=0$.",
+					"$x={{eval:-b/a}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul. Quels facteurs peuvent s'annuler ?"
+		},
+		{
+			"statement": "$$({{a}}x{{b;+}})\\left(\\mathrm{e}^{ {{k}}x }-1\\right)=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:-b/a}} ; 0 \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "Solution oubliée",
+							"message": "$\\mathrm{e}^{ {{k}}x }-1$ peut s'annuler : $\\mathrm{e}^{ {{k}}x }=1$ pour $x=0$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:b/a}} ; 0 \\right\\}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe de la solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}=0$ donne $x={{eval:-b/a}}$.",
+					"$\\mathrm{e}^{ {{k}}x }=1=\\mathrm{e}^{0}$ donne $x=0$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul. Quels facteurs peuvent s'annuler ?"
+		},
+		{
+			"statement": "$$({{a}}x{{b;+}})\\left(\\mathrm{e}^{ {{k}}x }+{{c}}\\right)=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} ; 0 \\right\\}",
+							"label": "Facteur qui ne s'annule pas",
+							"message": "$\\mathrm{e}^{ {{k}}x }+{{c}}$ est strictement positif : il ne s'annule jamais."
+						},
+						{
+							"answer": "\\left\\{ {{eval:b/a}} \\right\\}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe de la solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }+{{c}}>0$ : ce facteur ne s'annule jamais.",
+					"Il reste ${{a}}x{{b;+}}=0$, donc $x={{eval:-b/a}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul. Quels facteurs peuvent s'annuler ?"
+		},
+		{
+			"statement": "$$(x^2-{{eval:m^2}})\\mathrm{e}^{ {{k}}x }=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ -{{m}} ; {{m}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{m}} \\right\\}",
+							"label": "Solution oubliée",
+							"message": "$(-{{m}})^2$ vaut aussi ${{eval:m^2}}$."
+						},
+						{
+							"answer": "\\left\\{ -{{m}} ; 0 ; {{m}} \\right\\}",
+							"label": "Exponentielle prise pour nulle en 0",
+							"message": "$\\mathrm{e}^{ {{k}}x }$ ne s'annule jamais : ce facteur ne donne pas de solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }$ ne s'annule jamais, donc $x^2={{eval:m^2}}$.",
+					"$x=-{{m}}$ ou $x={{m}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul. Quels facteurs peuvent s'annuler ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "3"
+			},
+			"answers": ["\\left\\{ \\frac{3}{2} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle prise pour nulle en 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "3"
+			},
+			"answers": ["\\left\\{ \\frac{3}{2} ; 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 3x }$ ne s'annule jamais : ce facteur ne donne pas de solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "3"
+			},
+			"answers": ["\\left\\{ -\\frac{3}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x - 3 = 0$ : attention au signe de la solution."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "3"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'autre facteur, $2 x - 3$, peut s'annuler."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ -\\frac{4}{3} ; 0 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ -\\frac{4}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 2x }-1$ peut s'annuler : $\\mathrm{e}^{ 2x }=1$ pour $x = 0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\frac{4}{3} ; 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $3 x + 4 = 0$ : attention au signe de la solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "2",
+				"c": "4"
+			},
+			"answers": ["\\left\\{ -\\frac{5}{2} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur qui ne s'annule pas",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "2",
+				"c": "4"
+			},
+			"answers": ["\\left\\{ -\\frac{5}{2} ; 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 2x }+4$ est strictement positif : il ne s'annule jamais."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "2",
+				"c": "4"
+			},
+			"answers": ["\\left\\{ \\frac{5}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x + 5 = 0$ : attention au signe de la solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["\\left\\{ -4 ; 4 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["\\left\\{ 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( -4 \\right)^2$ vaut aussi $16$."
+			}
+		},
+		{
+			"description": "Exponentielle prise pour nulle en 0",
+			"variationIndex": 3,
+			"variables": {
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["\\left\\{ -4 ; 0 ; 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ -2x }$ ne s'annule jamais : ce facteur ne donne pas de solution."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

@@ -1,0 +1,316 @@
+{
+	"id": "99b5f784-ec2c-41aa-a3d2-c955ee0fbd14",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire",
+		"point": "TSPE-492"
+	},
+	"title": "Calculer une grandeur avec une intégrale : cas 1",
+	"description": "Quantité accumulée entre deux instants.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une voiture accélère. À l'instant $t$, en secondes, sa vitesse est $v(t)={{eval:2*k}}t+{{c}}$, en mètres par seconde.\n\nDistance parcourue entre les instants $t={{p}}$ et $t={{q}}$ : $?$ m",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["q-p >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(q^2-p^2)+c*(q-p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k*(q-p)}}",
+							"label": "Variation de la vitesse",
+							"message": "Tu as calculé la variation de la vitesse, ou du débit. Il faut une intégrale entre les deux instants."
+						},
+						{
+							"answer": "{{eval:(2*k*q+c)*(q-p)}}",
+							"label": "Vitesse constante",
+							"message": "Tu as fait comme si la valeur restait constante pendant toute la durée. Elle varie : il faut une intégrale."
+						},
+						{
+							"answer": "{{eval:k*q^2+c*q}}",
+							"label": "Depuis t = 0",
+							"message": "C'est la distance parcourue depuis $t=0$ : retranche celle d'avant $t={{p}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance est l'intégrale de la vitesse entre les deux instants.",
+					"$\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\left({{eval:2*k}}t+{{c}}\\right)\\,\\mathrm{d}t=\\left[{{if:k==1||{{if:k==-1|-|{{k}}}}}}t^2+{{c}}t\\right]_{ {{p}} }^{ {{q}} }={{eval:k*(q^2-p^2)+c*(q-p)}}$ : ${{eval:k*(q^2-p^2)+c*(q-p)}}$ m."
+				]
+			},
+			"hint": "Quelle grandeur obtient-on en ajoutant, instant après instant, de petites quantités « vitesse × durée » ?"
+		},
+		{
+			"statement": "On ferme peu à peu un robinet. À l'instant $t$, en minutes, son débit est $d(t)={{c}}-{{eval:2*k}}t$, en litres par minute.\n\nVolume d'eau écoulé entre les instants $t={{p}}$ et $t={{q}}$ : $?$ L",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "24..40"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*(q-p)-k*(q^2-p^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-2*k*(q-p)}}",
+							"label": "Variation du débit",
+							"message": "Tu as calculé la variation de la vitesse, ou du débit. Il faut une intégrale entre les deux instants."
+						},
+						{
+							"answer": "{{eval:(c-2*k*p)*(q-p)}}",
+							"label": "Débit constant",
+							"message": "Tu as fait comme si la valeur restait constante pendant toute la durée. Elle varie : il faut une intégrale."
+						},
+						{
+							"answer": "{{eval:c*q-k*q^2}}",
+							"label": "Depuis t = 0",
+							"message": "C'est le volume écoulé depuis $t=0$ : retranche celui d'avant $t={{p}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le volume est l'intégrale du débit entre les deux instants.",
+					"$\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\left({{c}}-{{eval:2*k}}t\\right)\\,\\mathrm{d}t=\\left[{{c}}t-{{if:k==1||{{if:k==-1|-|{{k}}}}}}t^2\\right]_{ {{p}} }^{ {{q}} }={{eval:c*(q-p)-k*(q^2-p^2)}}$ : ${{eval:c*(q-p)-k*(q^2-p^2)}}$ L."
+				]
+			},
+			"hint": "Quelle grandeur obtient-on en ajoutant, instant après instant, de petites quantités « vitesse × durée » ?"
+		},
+		{
+			"statement": "Un cycliste freine. À l'instant $t$, en secondes, sa vitesse est $v(t)={{k}}({{T}}-t)^2$, en décimètres par seconde, jusqu'à l'arrêt à l'instant $t={{T}}$.\n\nDistance parcourue entre $t=0$ et l'arrêt : $?$ dm",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3|6"
+				},
+				{
+					"name": "T",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["T != 3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*T^3/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*T^3}}",
+							"label": "Vitesse constante",
+							"message": "Tu as fait comme si la valeur restait constante pendant toute la durée. Elle varie : il faut une intégrale."
+						},
+						{
+							"answer": "{{eval:k*T^2}}",
+							"label": "Variation de la vitesse",
+							"message": "Tu as calculé la variation de la vitesse, ou du débit. Il faut une intégrale entre les deux instants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance est l'intégrale de la vitesse entre $0$ et ${{T}}$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{T}} }{{k}}({{T}}-t)^2\\,\\mathrm{d}t=\\left[-{{if:k/3==1||{{if:k/3==-1|-|{{eval:k/3}}}}}}({{T}}-t)^3\\right]_{ 0 }^{ {{T}} }={{eval:k*T^3/3}}$ : ${{eval:k*T^3/3}}$ dm."
+				]
+			},
+			"hint": "Quelle grandeur obtient-on en ajoutant, instant après instant, de petites quantités « vitesse × durée » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "5",
+				"p": "2",
+				"q": "6"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variation de la vitesse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "5",
+				"p": "2",
+				"q": "6"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la variation de la vitesse, ou du débit. Il faut une intégrale entre les deux instants."
+			}
+		},
+		{
+			"description": "Vitesse constante",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "5",
+				"p": "2",
+				"q": "6"
+			},
+			"answers": ["68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme si la valeur restait constante pendant toute la durée. Elle varie : il faut une intégrale."
+			}
+		},
+		{
+			"description": "Depuis t = 0",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "5",
+				"p": "2",
+				"q": "6"
+			},
+			"answers": ["66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance parcourue depuis $t = 0$ : retranche celle d'avant $t = 2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "30",
+				"p": "1",
+				"q": "4"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variation du débit",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "30",
+				"p": "1",
+				"q": "4"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la variation de la vitesse, ou du débit. Il faut une intégrale entre les deux instants."
+			}
+		},
+		{
+			"description": "Débit constant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "30",
+				"p": "1",
+				"q": "4"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme si la valeur restait constante pendant toute la durée. Elle varie : il faut une intégrale."
+			}
+		},
+		{
+			"description": "Depuis t = 0",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"c": "30",
+				"p": "1",
+				"q": "4"
+			},
+			"answers": ["104"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume écoulé depuis $t = 0$ : retranche celui d'avant $t = 1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"T": "4"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vitesse constante",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"T": "4"
+			},
+			"answers": ["192"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme si la valeur restait constante pendant toute la durée. Elle varie : il faut une intégrale."
+			}
+		},
+		{
+			"description": "Variation de la vitesse",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"T": "4"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la variation de la vitesse, ou du débit. Il faut une intégrale entre les deux instants."
+			}
+		}
+	]
+}

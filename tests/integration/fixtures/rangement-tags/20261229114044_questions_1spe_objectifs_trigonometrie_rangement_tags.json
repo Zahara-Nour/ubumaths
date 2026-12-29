@@ -1,0 +1,385 @@
+{
+	"migration": "supabase/migrations/20261229114044_questions_1spe_objectifs_trigonometrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "7507c749-c42d-476b-a566-0564e53e2879",
+			"title": "Convertir entre degrés et radians : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O1a-degres-vers-radians.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "729b7c7c-3812-4b65-a4a3-7a554290cbc4",
+			"title": "Convertir entre degrés et radians : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O1b-radians-vers-degres.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "e28f7613-6ff4-4cdd-b88c-ece9dadf4548",
+			"title": "Calculer la longueur d'un arc de cercle : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O2a-longueur-d-un-arc-angle-en-radians.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "60e688f5-1f13-4f59-b6c2-60c251f5d923",
+			"title": "Calculer la longueur d'un arc de cercle : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O2b-longueur-d-un-arc-angle-en-degres.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "05564fa6-8728-4da1-a17a-5c436e3477c6",
+			"title": "Calculer la longueur d'un arc de cercle : cas 3",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O2c-arc-entre-deux-points-du-cercle.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "b2bab592-c269-4869-b4df-5cadd34d1a82",
+			"title": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O3a-trouver-l-angle.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "47555d6e-779a-453d-8ca5-64484268bda7",
+			"title": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O3b-trouver-le-rayon.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "25569ded-7270-470b-b834-3f4ac4f76efe",
+			"title": "Placer sur le cercle le point associé à un réel : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O4a-placer-un-reel-proche.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-306"]
+		},
+		{
+			"id": "f19b04e0-0474-4bc9-8dce-fb80e77eebb1",
+			"title": "Placer sur le cercle le point associé à un réel : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O4b-placer-un-reel-de-plus-d-un-demi-tour.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-306"]
+		},
+		{
+			"id": "791c2671-1ae9-451f-8e9a-da70582ec95a",
+			"title": "Lire le réel associé à un point du cercle : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O5a-lire-un-reel-entre-moins-pi-et-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-306"]
+		},
+		{
+			"id": "2308ef46-575e-4f6f-8840-a2117cf568ca",
+			"title": "Lire le réel associé à un point du cercle : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O5b-lire-un-reel-entre-0-et-2-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-306"]
+		},
+		{
+			"id": "8018a5a1-996e-4693-bc48-badf1ff413f3",
+			"title": "Dire si deux réels sont associés au même point : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O6a-comparer-deux-reels.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-304"]
+		},
+		{
+			"id": "3131c34c-0651-4a08-8088-aab81c2fc502",
+			"title": "Dire si deux réels sont associés au même point : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O6b-trouver-les-reels-du-meme-point.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-304"]
+		},
+		{
+			"id": "1e8cd60e-be28-40e3-a8cf-29553a00e057",
+			"title": "Ramener un réel dans un intervalle : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O7a-ramener-entre-moins-pi-et-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-304"]
+		},
+		{
+			"id": "7e017939-7d96-436d-b615-9ca178f67bc7",
+			"title": "Ramener un réel dans un intervalle : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cercle/O7b-ramener-entre-0-et-2-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-304"]
+		},
+		{
+			"id": "9d4805ab-29c4-4c22-a863-913400e1083d",
+			"title": "Donner la valeur exacte de cos x et sin x : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O10a-multiples-de-pi-sur-2.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-410"]
+		},
+		{
+			"id": "9a1d60c6-d528-42e5-9e38-2e1840a0254e",
+			"title": "Donner la valeur exacte de cos x et sin x : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O10b-symetrie-axe-des-ordonnees.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "59718e94-b974-4f78-92cc-b979a4c6b3be",
+			"title": "Donner la valeur exacte de cos x et sin x : cas 3",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O10c-symetrie-axe-des-abscisses.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "2d36ae9a-9869-4554-919d-44c1f3fd6267",
+			"title": "Donner la valeur exacte de cos x et sin x : cas 4",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O10d-symetrie-de-centre-o.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "456502ce-1802-4acd-8ab0-b47d3563ad9a",
+			"title": "Donner cos x et sin x pour un réel de plus d'un tour : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O11a-plusieurs-tours-multiples-de-pi-sur-2.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-410"]
+		},
+		{
+			"id": "415732bc-8d7b-427f-a4a4-b886a44a707b",
+			"title": "Donner cos x et sin x pour un réel de plus d'un tour : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O11b-plusieurs-tours-valeurs-remarquables.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "a7330bce-376f-4e03-baa8-ae5ecc9b5d08",
+			"title": "Trouver le cosinus et le sinus d'un réel associé à x : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O12a-oppose.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "e539bd3c-0874-456a-81dc-3fb8844e4868",
+			"title": "Trouver le cosinus et le sinus d'un réel associé à x : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O12b-pi-moins-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "02713cef-aefb-4192-88eb-8f3ddc0e60e9",
+			"title": "Trouver le cosinus et le sinus d'un réel associé à x : cas 3",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O12c-pi-plus-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "96903018-036e-4a6d-becd-4d8cee79d317",
+			"title": "Trouver le cosinus et le sinus d'un réel associé à x : cas 4",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O12d-symetrie-a-trouver.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "61117acd-2321-4703-beb4-14031ecfa692",
+			"title": "Calculer cos x ou sin x quand on connaît l'autre : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O13a-trouver-cos-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "8d62c5b1-d05f-4153-948c-84f002ff8f72",
+			"title": "Calculer cos x ou sin x quand on connaît l'autre : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O13b-trouver-sin-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "c6160445-80e6-4e75-b09c-cad559191396",
+			"title": "Trouver un réel dont on connaît le cosinus et le sinus : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O14a-reponse-entre-moins-pi-et-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-410"]
+		},
+		{
+			"id": "dd6b8ec6-11b7-457d-9539-33d293837472",
+			"title": "Trouver un réel dont on connaît le cosinus et le sinus : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O14b-reponse-entre-0-et-2-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-410"]
+		},
+		{
+			"id": "64eff843-ffba-4790-95ba-2f3137d2b6cf",
+			"title": "Lire un cosinus et un sinus sur le cercle : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O8a-lire-le-point-est-marque.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "5e9591f6-baaa-4ec5-8be9-b20d208a5569",
+			"title": "Lire un cosinus et un sinus sur le cercle : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O8b-lire-un-reel-a-reperer.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "e07a8faa-f49a-4552-8a2e-3654a521d1e0",
+			"title": "Trouver le signe du cosinus et du sinus : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O9a-signes-reel-avec-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "37278264-89c6-4bb7-9593-f3b217a3a849",
+			"title": "Trouver le signe du cosinus et du sinus : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-cosinus/O9b-signes-reel-sans-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "3cbd6298-0e87-4695-9f17-862624f52906",
+			"title": "Calculer la distance parcourue par un point qui tourne : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O15a-distance-nombre-de-tours.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "d329f644-18fb-47e3-8e59-063ff5661c7b",
+			"title": "Calculer la distance parcourue par un point qui tourne : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O15b-distance-angle-donne.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "54ee3139-d94b-4069-8f16-b1627da0ee36",
+			"title": "Trouver de combien un objet a tourné : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O16a-angle-a-partir-de-la-distance.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "dcab60a3-af96-4c61-ada2-f20718f16b16",
+			"title": "Trouver de combien un objet a tourné : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O16b-nombre-de-tours-complets.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "213d495f-522c-430e-a668-acc36bd404d1",
+			"title": "Trouver la hauteur ou la position d'un point qui tourne : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O17a-hauteur-reel-donne.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "edcf74ae-b445-431d-8ed7-92bd35f76ed8",
+			"title": "Trouver la hauteur ou la position d'un point qui tourne : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O17b-coordonnees-du-point.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "233b3cba-54e0-43c6-833f-6108e2df1676",
+			"title": "Trouver la hauteur ou la position d'un point qui tourne : cas 3",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O17c-hauteur-apres-une-duree.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "c3b9ba7d-bb53-492b-b687-903959c9bf42",
+			"title": "Calculer une longueur exacte avec un angle en radians : cas 1",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O18a-hypotenuse-connue.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "c71ed097-178d-473b-b1d2-380916e1dd00",
+			"title": "Calculer une longueur exacte avec un angle en radians : cas 2",
+			"fichier": "1spe-objectifs-trigonometrie-problemes/O18b-hypotenuse-cherchee.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

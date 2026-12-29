@@ -1,0 +1,302 @@
+{
+	"id": "c7d60c67-6c72-4d85-9765-bc998b4b9490",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Choisir la formule pour dériver avec une exponentielle : cas 3",
+	"description": "Quatre formules au choix.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour dériver $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ x+{{a}} }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "Il y a bien une exponentielle, mais aussi un dénominateur qui contient $x$."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Regarde la dernière opération du calcul de $f(x)$ : ce n'est ni une addition ni une soustraction."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "Un dénominateur contient $x$ : ce n'est pas un simple produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le quotient de $\\mathrm{e}^{ x }$ par $x+{{a}}$, qui contiennent tous les deux $x$.",
+					"On utilise la dérivée d'un quotient $\\dfrac{u}{v}$."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ \\mathrm{e}^{ x }+{{c}} }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "Il y a bien une exponentielle, mais aussi un dénominateur qui contient $x$."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Regarde la dernière opération du calcul de $f(x)$ : ce n'est ni une addition ni une soustraction."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "Un dénominateur contient $x$ : ce n'est pas un simple produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le quotient de ${{a}}x{{b;+}}$ par $\\mathrm{e}^{ x }+{{c}}$, qui contiennent tous les deux $x$.",
+					"On utilise la dérivée d'un quotient $\\dfrac{u}{v}$."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=\\dfrac{ \\mathrm{e}^{ x }-{{a}} }{ \\mathrm{e}^{ x }+{{b}} }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "Il y a bien une exponentielle, mais aussi un dénominateur qui contient $x$."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Regarde la dernière opération du calcul de $f(x)$ : ce n'est ni une addition ni une soustraction."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "Un dénominateur contient $x$ : ce n'est pas un simple produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le quotient de $\\mathrm{e}^{ x }-{{a}}$ par $\\mathrm{e}^{ x }+{{b}}$, qui contiennent tous les deux $x$.",
+					"On utilise la dérivée d'un quotient $\\dfrac{u}{v}$."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a bien une exponentielle, mais aussi un dénominateur qui contient $x$."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la dernière opération du calcul de $f\\left( x \\right)$ : ce n'est ni une addition ni une soustraction."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un dénominateur contient $x$ : ce n'est pas un simple produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a bien une exponentielle, mais aussi un dénominateur qui contient $x$."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la dernière opération du calcul de $f\\left( x \\right)$ : ce n'est ni une addition ni une soustraction."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un dénominateur contient $x$ : ce n'est pas un simple produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a bien une exponentielle, mais aussi un dénominateur qui contient $x$."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la dernière opération du calcul de $f\\left( x \\right)$ : ce n'est ni une addition ni une soustraction."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un dénominateur contient $x$ : ce n'est pas un simple produit."
+			}
+		}
+	]
+}

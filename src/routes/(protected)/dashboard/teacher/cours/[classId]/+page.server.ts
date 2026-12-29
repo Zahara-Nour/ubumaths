@@ -18,7 +18,7 @@ import {
 	ChapterListMismatchError
 } from '#lib/server/chapters.ts';
 import {
-	listChapterTemplates,
+	listAllChapterTemplates,
 	instantiateTemplate,
 	TemplateUnusableError
 } from '#lib/server/chapter-templates.ts';
@@ -53,7 +53,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// Verify class exists
 	const { data: classData, error: classError } = await locals.supabase
 		.from('classes')
-		.select('id, name, is_active')
+		.select('id, name, grade, is_active')
 		.eq('id', classId)
 		.single();
 
@@ -114,8 +114,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		.filter(Boolean);
 
 	// Get available templates (own only)
-	const { data: templates, error: templatesError } = await listChapterTemplates(
-		{ page: 1, limit: 100, grades: undefined },
+	const { data: templates, error: templatesError } = await listAllChapterTemplates(
 		user.id,
 		locals.supabase
 	);

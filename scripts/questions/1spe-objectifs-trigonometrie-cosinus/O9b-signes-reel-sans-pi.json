@@ -1,0 +1,361 @@
+{
+	"id": "37278264-89c6-4bb7-9593-f3b217a3a849",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Trouver le signe du cosinus et du sinus : cas 2",
+	"description": "Réel écrit sans π.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Pour $x={{eval:n/10;d}}$ :\n\n```choix\nmelanger: non\n- $\\cos x>0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x<0$\n- $\\cos x>0$ et $\\sin x<0$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|10|12|-50|-55|-60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe du cosinus",
+							"message": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+						},
+						{
+							"answer": "2",
+							"label": "Deux signes",
+							"message": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du sinus",
+							"message": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est compris entre {{if:n>0|$0$ et $\\dfrac{\\pi}{2}\\approx1{,}57$|$-2\\pi\\approx-6{,}28$ et $-\\dfrac{3\\pi}{2}\\approx-4{,}71$}}.",
+					"Le point associé à $x$ est à droite de l'axe des ordonnées et au-dessus de l'axe des abscisses, donc $\\cos x>0$ et $\\sin x>0$."
+				]
+			},
+			"hint": "Compare $x$ à $\\dfrac{\\pi}{2}\\approx1{,}57$, $\\pi\\approx3{,}14$, $\\dfrac{3\\pi}{2}\\approx4{,}71$ et $2\\pi\\approx6{,}28$, ou à leurs opposés."
+		},
+		{
+			"statement": "Pour $x={{eval:n/10;d}}$ :\n\n```choix\nmelanger: non\n- $\\cos x>0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x<0$\n- $\\cos x>0$ et $\\sin x<0$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|25|30|-32|-40|-45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe du cosinus",
+							"message": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du sinus",
+							"message": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+						},
+						{
+							"answer": "3",
+							"label": "Deux signes",
+							"message": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est compris entre {{if:n>0|$\\dfrac{\\pi}{2}\\approx1{,}57$ et $\\pi\\approx3{,}14$|$-\\dfrac{3\\pi}{2}\\approx-4{,}71$ et $-\\pi\\approx-3{,}14$}}.",
+					"Le point associé à $x$ est à gauche de l'axe des ordonnées et au-dessus de l'axe des abscisses, donc $\\cos x<0$ et $\\sin x>0$."
+				]
+			},
+			"hint": "Compare $x$ à $\\dfrac{\\pi}{2}\\approx1{,}57$, $\\pi\\approx3{,}14$, $\\dfrac{3\\pi}{2}\\approx4{,}71$ et $2\\pi\\approx6{,}28$, ou à leurs opposés."
+		},
+		{
+			"statement": "Pour $x={{eval:n/10;d}}$ :\n\n```choix\nmelanger: non\n- $\\cos x>0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x<0$\n- $\\cos x>0$ et $\\sin x<0$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "35|40|45|-20|-25|-30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Deux signes",
+							"message": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+						},
+						{
+							"answer": "1",
+							"label": "Signe du sinus",
+							"message": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+						},
+						{
+							"answer": "3",
+							"label": "Signe du cosinus",
+							"message": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est compris entre {{if:n>0|$\\pi\\approx3{,}14$ et $\\dfrac{3\\pi}{2}\\approx4{,}71$|$-\\pi\\approx-3{,}14$ et $-\\dfrac{\\pi}{2}\\approx-1{,}57$}}.",
+					"Le point associé à $x$ est à gauche de l'axe des ordonnées et en dessous de l'axe des abscisses, donc $\\cos x<0$ et $\\sin x<0$."
+				]
+			},
+			"hint": "Compare $x$ à $\\dfrac{\\pi}{2}\\approx1{,}57$, $\\pi\\approx3{,}14$, $\\dfrac{3\\pi}{2}\\approx4{,}71$ et $2\\pi\\approx6{,}28$, ou à leurs opposés."
+		},
+		{
+			"statement": "Pour $x={{eval:n/10;d}}$ :\n\n```choix\nmelanger: non\n- $\\cos x>0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x>0$\n- $\\cos x<0$ et $\\sin x<0$\n- $\\cos x>0$ et $\\sin x<0$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "50|55|60|-5|-10|-15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe du sinus",
+							"message": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+						},
+						{
+							"answer": "1",
+							"label": "Deux signes",
+							"message": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du cosinus",
+							"message": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est compris entre {{if:n>0|$\\dfrac{3\\pi}{2}\\approx4{,}71$ et $2\\pi\\approx6{,}28$|$-\\dfrac{\\pi}{2}\\approx-1{,}57$ et $0$}}.",
+					"Le point associé à $x$ est à droite de l'axe des ordonnées et en dessous de l'axe des abscisses, donc $\\cos x>0$ et $\\sin x<0$."
+				]
+			},
+			"hint": "Compare $x$ à $\\dfrac{\\pi}{2}\\approx1{,}57$, $\\pi\\approx3{,}14$, $\\dfrac{3\\pi}{2}\\approx4{,}71$ et $2\\pi\\approx6{,}28$, ou à leurs opposés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Deux signes",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+			}
+		},
+		{
+			"description": "Signe du sinus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Signe du sinus",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Deux signes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux signes",
+			"variationIndex": 2,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+			}
+		},
+		{
+			"description": "Signe du sinus",
+			"variationIndex": 2,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 2,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du sinus",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\sin x$ est faux : regarde si le point est au-dessus ou en dessous de l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Deux signes",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est dans le quart de cercle opposé : reprends le placement du point."
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 3,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $\\cos x$ est faux : regarde si le point est à droite ou à gauche de l'axe des ordonnées."
+			}
+		}
+	]
+}

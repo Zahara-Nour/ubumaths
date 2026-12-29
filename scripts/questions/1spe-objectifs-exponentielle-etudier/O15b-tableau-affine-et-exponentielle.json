@@ -1,0 +1,395 @@
+{
+	"id": "ea047286-0961-4cb2-8a1e-5c57fd29b086",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-292"
+	},
+	"title": "Dresser un tableau de variations avec une exponentielle : cas 2",
+	"description": "Somme d'une expression affine et d'une exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x{{c;+}}{{eval:-a;+}}\\mathrm{e}^{ x }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?0, +inf\n\nsign: f'(x)\n  -inf,0: ?{{if:-(-a)>0|+|-}}\n  0: z\n  0,+inf: ?{{if:-a>0|+|-}}\n\nvariation: f(x)\n  0: ?{{eval:c-a}}, {{if:-a>0|bottom|top}}\n  -inf,0: ?flèche\n  0,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exposant égal à 1",
+							"message": "$\\mathrm{e}^{ x }=1$ donne $x=0$, car $\\mathrm{e}^{0}=1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Exponentielle prise pour 0",
+							"message": "$\\mathrm{e}^{0}=1$ : il reste ${{eval:-a}}$ à ajouter."
+						},
+						{
+							"answer": "0",
+							"label": "Image par la dérivée",
+							"message": "C'est $f'(0)$ : calcule $f(0)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{eval:-a;+}}\\mathrm{e}^{ x }={{a}}\\left(1-\\mathrm{e}^{ x }\\right)$, nul quand $\\mathrm{e}^{ x }=1$, soit $x=0$.",
+					"$f'(x)$ est {{if:-a>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nsign: f'(x)\n  -inf,0: {{if:-(-a)>0|+|-}}\n  0: z\n  0,+inf: {{if:-a>0|+|-}}\n\nvariation: f(x)\n  0: {{eval:c-a}}, {{if:-a>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "$f'(x)=0$ est une équation : isole l'exponentielle, puis écris l'autre membre comme une exponentielle."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x{{c;+}}{{eval:-a;+}}\\mathrm{e}^{ x{{eval:-p;+}} }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: ?{{if:-(-a)>0|+|-}}\n  {{p}}: z\n  {{p}},+inf: ?{{if:-a>0|+|-}}\n\nvariation: f(x)\n  {{p}}: ?{{eval:a*p+c-a}}, {{if:-a>0|bottom|top}}\n  -inf,{{p}}: ?flèche\n  {{p}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["p != -1", "a*p+c-a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p}}",
+							"label": "Signe",
+							"message": "Résous $x{{eval:-p;+}}=0$ : attention au signe."
+						},
+						{
+							"answer": "0",
+							"label": "Exposant oublié",
+							"message": "C'est l'exposant $x{{eval:-p;+}}$ qui doit être nul, pas $x$."
+						},
+						{
+							"answer": "{{eval:p+1}}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : l'exposant doit être nul, pas égal à $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p+c}}",
+							"label": "Exponentielle prise pour 0",
+							"message": "$\\mathrm{e}^{0}=1$ : il reste ${{eval:-a}}$ à ajouter."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\left(1-\\mathrm{e}^{ x{{eval:-p;+}} }\\right)$, nul quand $x{{eval:-p;+}}=0$, soit $x={{p}}$.",
+					"$f'(x)$ est {{if:-a>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:-(-a)>0|+|-}}\n  {{p}}: z\n  {{p}},+inf: {{if:-a>0|+|-}}\n\nvariation: f(x)\n  {{p}}: {{eval:a*p+c-a}}, {{if:-a>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "$f'(x)=0$ est une équation : isole l'exponentielle, puis écris l'autre membre comme une exponentielle."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{if:m==1||{{if:m==-1|-|{{eval:m}}}}}}\\mathrm{e}^{ x }{{if:m>0|-|+}}\\mathrm{e}x{{c;+}}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?1, +inf\n\nsign: f'(x)\n  -inf,1: ?{{if:-(m)>0|+|-}}\n  1: z\n  1,+inf: ?{{if:m>0|+|-}}\n\nvariation: f(x)\n  1: ?{{c}}, {{if:m>0|bottom|top}}\n  -inf,1: ?flèche\n  1,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "1|-1"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exposant nul",
+							"message": "$\\mathrm{e}^{ x }=\\mathrm{e}$ donne $x=1$, car $\\mathrm{e}=\\mathrm{e}^{1}$."
+						},
+						{
+							"answer": "\\mathrm{e}",
+							"label": "Exponentielle oubliée",
+							"message": "$\\mathrm{e}^{ x }=\\mathrm{e}$ donne $x=1$, pas $x=\\mathrm{e}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Image par la dérivée",
+							"message": "C'est $f'(1)$ : calcule $f(1)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{if:m>0||-}}\\mathrm{e}^{ x }{{if:m>0|-|+}}\\mathrm{e}$, nul quand $\\mathrm{e}^{ x }=\\mathrm{e}$, soit $x=1$.",
+					"$f'(x)$ est {{if:m>0|négatif, puis positif|positif, puis négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, 1, +inf\n\nsign: f'(x)\n  -inf,1: {{if:-(m)>0|+|-}}\n  1: z\n  1,+inf: {{if:m>0|+|-}}\n\nvariation: f(x)\n  1: {{c}}, {{if:m>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "$f'(x)=0$ est une équation : isole l'exponentielle, puis écris l'autre membre comme une exponentielle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["0", "+", "-", "↗", "-2", "↘"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant égal à 1 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["1", "+", "-", "↗", "-2", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ x }=1$ donne $x = 0$, car $\\mathrm{e}^{0}=1$."
+			}
+		},
+		{
+			"description": "Exponentielle prise pour 0 (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["0", "+", "-", "↗", "1", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{0}=1$ : il reste $-3$ à ajouter."
+			}
+		},
+		{
+			"description": "Image par la dérivée (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["0", "+", "-", "↗", "0", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( 0 \\right)$ : calcule $f\\left( 0 \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1",
+				"p": "3"
+			},
+			"answers": ["3", "+", "-", "↗", "5", "↘"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1",
+				"p": "3"
+			},
+			"answers": ["-3", "+", "-", "↗", "5", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x - 3 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Exposant oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1",
+				"p": "3"
+			},
+			"answers": ["0", "+", "-", "↗", "5", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant $x - 3$ qui doit être nul, pas $x$."
+			}
+		},
+		{
+			"description": "Exposant égal à 1 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1",
+				"p": "3"
+			},
+			"answers": ["4", "+", "-", "↗", "5", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : l'exposant doit être nul, pas égal à $1$."
+			}
+		},
+		{
+			"description": "Exponentielle prise pour 0 (case 5)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1",
+				"p": "3"
+			},
+			"answers": ["3", "+", "-", "↗", "7", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{0}=1$ : il reste $-2$ à ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"c": "4"
+			},
+			"answers": ["1", "-", "+", "↘", "4", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant nul (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"c": "4"
+			},
+			"answers": ["0", "-", "+", "↘", "4", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ x }=\\mathrm{e}$ donne $x = 1$, car $\\mathrm{e}=\\mathrm{e}^{1}$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"c": "4"
+			},
+			"answers": ["\\mathrm{e}", "-", "+", "↘", "4", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ x }=\\mathrm{e}$ donne $x = 1$, pas $x=\\mathrm{e}$."
+			}
+		},
+		{
+			"description": "Image par la dérivée (case 5)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"c": "4"
+			},
+			"answers": ["1", "-", "+", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( 1 \\right)$ : calcule $f\\left( 1 \\right)$."
+			}
+		}
+	]
+}

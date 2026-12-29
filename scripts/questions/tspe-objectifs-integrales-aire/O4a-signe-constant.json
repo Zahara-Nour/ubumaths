@@ -1,0 +1,269 @@
+{
+	"id": "b5923d5d-9b69-4d19-a878-01e1b6862fdd",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > positivité et inégalités",
+		"point": "TSPE-481"
+	},
+	"title": "Trouver le signe d'une intégrale : cas 1",
+	"description": "Fonction de signe constant, bornes dans l'ordre croissant.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{p}} }^{ {{q}} }\\left({{if:s>0||-}}x^2{{eval:-s*(p+q);+}}x{{eval:s*p*q;+}}\\right)\\,\\mathrm{d}x$. Quel est le signe de $I$ ?\n\n```choix\n- $I{{if:-s>0|>|<}}0$\n- $I{{if:-s>0|<|>}}0$\n- $I=0$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["p < q", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe contraire",
+							"message": "Entre ses racines, un trinôme a le signe contraire de celui de son coefficient dominant."
+						},
+						{
+							"answer": "2",
+							"label": "Nulle",
+							"message": "Une intégrale est nulle si les aires de part et d'autre de l'axe se compensent. Ici, la fonction garde le même signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le trinôme a pour racines ${{p}}$ et ${{q}}$ : entre elles, il est {{if:s>0|négatif|positif}}.",
+					"Les bornes sont dans l'ordre croissant : $I$ a le même signe que la fonction. Donc $I{{if:s>0|<|>}}0$."
+				]
+			},
+			"hint": "Cherche les racines du trinôme : que valent-elles par rapport aux bornes ?"
+		},
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ \\frac{1}{ {{n}} } }^{ 1 }{{if:s>0||(-}}\\ln x{{if:s>0||)}}\\,\\mathrm{d}x$. Quel est le signe de $I$ ?\n\n```choix\n- $I{{if:-s>0|>|<}}0$\n- $I{{if:-s>0|<|>}}0$\n- $I=0$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe contraire",
+							"message": "Sur $\\left]0\\,;1\\right]$, $\\ln x$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Nulle",
+							"message": "Une intégrale est nulle si les aires de part et d'autre de l'axe se compensent. Ici, la fonction garde le même signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ entre $\\dfrac{1}{ {{n}} }$ et $1$, $\\ln x\\leqslant0${{if:s>0||, donc $-\\ln x\\geqslant0$}}.",
+					"Les bornes sont dans l'ordre croissant : $I$ a le même signe que la fonction. Donc $I{{if:s>0|<|>}}0$."
+				]
+			},
+			"hint": "Quel est le signe de $\\ln x$ quand $x$ est entre $0$ et $1$ ?"
+		},
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{eval:-b}} }^{ {{eval:-a}} }{{if:s>0||\\left(-}}\\dfrac{ {{k}} }{x^2}{{if:s>0||\\right)}}\\,\\mathrm{d}x$. Quel est le signe de $I$ ?\n\n```choix\n- $I{{if:s>0|>|<}}0$\n- $I{{if:s>0|<|>}}0$\n- $I=0$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe contraire",
+							"message": "Les bornes sont négatives, mais c'est le signe de la fonction qui compte, et $x^2$ est positif."
+						},
+						{
+							"answer": "2",
+							"label": "Nulle",
+							"message": "Une intégrale est nulle si les aires de part et d'autre de l'axe se compensent. Ici, la fonction garde le même signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout $x$ non nul, $x^2>0$ : la fonction est {{if:s>0|positive|négative}} entre les bornes.",
+					"Les bornes sont dans l'ordre croissant : $I$ a le même signe que la fonction. Donc $I{{if:s>0|>|<}}0$."
+				]
+			},
+			"hint": "Étudie le signe de la fonction entre les deux bornes. Vérifie aussi que les bornes sont dans l'ordre croissant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre ses racines, un trinôme a le signe contraire de celui de son coefficient dominant."
+			}
+		},
+		{
+			"description": "Nulle",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une intégrale est nulle si les aires de part et d'autre de l'axe se compensent. Ici, la fonction garde le même signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur $\\left]0\\,;1\\right]$, $\\ln x$ est négatif."
+			}
+		},
+		{
+			"description": "Nulle",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une intégrale est nulle si les aires de part et d'autre de l'axe se compensent. Ici, la fonction garde le même signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"k": "3",
+				"a": "1",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"k": "3",
+				"a": "1",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont négatives, mais c'est le signe de la fonction qui compte, et $x^2$ est positif."
+			}
+		},
+		{
+			"description": "Nulle",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"k": "3",
+				"a": "1",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une intégrale est nulle si les aires de part et d'autre de l'axe se compensent. Ici, la fonction garde le même signe."
+			}
+		}
+	]
+}

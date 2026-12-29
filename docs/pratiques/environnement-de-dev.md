@@ -673,6 +673,11 @@ _Vérifié le 2026-12-08._
   patch (`pnpm patch mathlive@<version>`, même formule dans les trois fichiers, puis la commande qu'elle affiche).
   Dans les deux cas, `src/lib/utils/__tests__/mathlive-chapeau.test.ts` : ses tests de rendu doivent
   rester verts ; ceux qui lisent la formule dans les fichiers partent avec le patch.
+  Depuis le 2026-12-29, le patch ferme aussi des blocages de lecture corrigés en 0.112.0 et 0.112.1, pas le
+  reste de ces versions (limites de taille abaissées, longues chaînes, exposants imbriqués)
+  (`src/lib/utils/__tests__/mathlive-blocages.test.ts`, même règle). ⚠️ La 0.112 contient tout
+  cela mais retire `mathlive/ssr`, l'entrée Node, `convertLatexToMarkup`,
+  `convertLatexToSpeakableText` et `validateLatex` : y monter est un chantier, pas un changement de version.
 - **Paquets de la config ESLint** (`typescript-eslint`, `eslint-plugin-svelte`, `globals`) : leur
   montée invalide tout le cache ESLint, donc relecture de tout l'arbre à froid en CI (au-delà de 30 min sur #2537 et
   #2577) ; le job Lint a 60 min. `typescript-eslint` n'est plus épinglé depuis la 8.72.1 : le faux

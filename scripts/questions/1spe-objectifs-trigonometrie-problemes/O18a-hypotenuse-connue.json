@@ -1,0 +1,171 @@
+{
+	"id": "c3b9ba7d-bb53-492b-b687-903959c9bf42",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Calculer une longueur exacte avec un angle en radians : cas 1",
+	"description": "Hypoténuse connue.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $B$ et l'angle $\\widehat{BAC}$ mesure $\\dfrac{\\pi}{ {{q}} }$ rad.\n\n```figure\nfenetre: -1 ; 6.4 ; -1 ; {{if:q==3|6.2|{{if:q==4|5.2|4}}}}\ntaille: moyenne\ndescription: Triangle ABC rectangle en B ; l'angle en A est donné en radians.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point({{if:q==3|3|{{if:q==4|4|5}}}}, 0, etiquette=\"bas-droite\")\nC = point({{if:q==3|3|{{if:q==4|4|5}}}}, {{if:q==3|5.196|{{if:q==4|4|2.887}}}}, etiquette=\"haut\")\npolygone(A, B, C)\nangle(C, B, A, marque=\"carre\")\nangle(B, A, C)\ntexte(1.45*cos(90/{{q}}), 1.35*sin(90/{{q}}), \"{{if:q==3|π/3}}{{if:q==4|π/4}}{{if:q==6|π/6}}\")\ntexte({{if:q==3|1.5|{{if:q==4|2|2.5}}}}, -0.45, \"?\")\ntexte({{if:q==3|0.8|{{if:q==4|1.5|2.2}}}}, {{if:q==3|3|{{if:q==4|2.5|1.9}}}}, \"{{L}} cm\")\n```\n\n$AC={{L}}$ cm, donc $AB=?~\\unit{cm}$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|6"
+				},
+				{
+					"name": "L",
+					"expression": "2|4|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*cos(\\pi/q)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*sin(\\pi/q)}}",
+							"label": "Mauvais rapport",
+							"message": "$AB$ est le côté adjacent à l'angle $\\widehat{BAC}$ : utilise le cosinus."
+						},
+						{
+							"answer": "{{eval:L/cos(\\pi/q)}}",
+							"label": "Division au lieu de multiplication",
+							"message": "$[AC]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus petite que ${{L}}$ cm."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AC]$ est l'hypoténuse et $[AB]$ le côté adjacent à l'angle : $\\cos\\left(\\dfrac{\\pi}{ {{q}} }\\right)=\\dfrac{AB}{AC}$.",
+					"$AB={{L}}\\times\\cos\\left(\\dfrac{\\pi}{ {{q}} }\\right)={{L}}\\times{{eval:cos(\\pi/q)}}=\\textcolor{{{color:primary.0}}}{ {{eval:L*cos(\\pi/q)}} }$ cm."
+				]
+			},
+			"hint": "Repère l'hypoténuse, puis le côté cherché : adjacent ou opposé à l'angle ? Ensuite, prends la valeur exacte du cosinus ou du sinus."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $B$ et l'angle $\\widehat{BAC}$ mesure $\\dfrac{\\pi}{ {{q}} }$ rad.\n\n```figure\nfenetre: -1 ; 6.4 ; -1 ; {{if:q==3|6.2|{{if:q==4|5.2|4}}}}\ntaille: moyenne\ndescription: Triangle ABC rectangle en B ; l'angle en A est donné en radians.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point({{if:q==3|3|{{if:q==4|4|5}}}}, 0, etiquette=\"bas-droite\")\nC = point({{if:q==3|3|{{if:q==4|4|5}}}}, {{if:q==3|5.196|{{if:q==4|4|2.887}}}}, etiquette=\"haut\")\npolygone(A, B, C)\nangle(C, B, A, marque=\"carre\")\nangle(B, A, C)\ntexte(1.45*cos(90/{{q}}), 1.35*sin(90/{{q}}), \"{{if:q==3|π/3}}{{if:q==4|π/4}}{{if:q==6|π/6}}\")\ntexte({{if:q==3|3.7|{{if:q==4|4.7|5.7}}}}, {{if:q==3|2.6|{{if:q==4|2|1.45}}}}, \"?\")\ntexte({{if:q==3|0.8|{{if:q==4|1.5|2.2}}}}, {{if:q==3|3|{{if:q==4|2.5|1.9}}}}, \"{{L}} cm\")\n```\n\n$AC={{L}}$ cm, donc $BC=?~\\unit{cm}$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|6"
+				},
+				{
+					"name": "L",
+					"expression": "2|4|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*sin(\\pi/q)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*cos(\\pi/q)}}",
+							"label": "Mauvais rapport",
+							"message": "$BC$ est le côté opposé à l'angle $\\widehat{BAC}$ : utilise le sinus."
+						},
+						{
+							"answer": "{{eval:L/sin(\\pi/q)}}",
+							"label": "Division au lieu de multiplication",
+							"message": "$[AC]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus petite que ${{L}}$ cm."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AC]$ est l'hypoténuse et $[BC]$ le côté opposé à l'angle : $\\sin\\left(\\dfrac{\\pi}{ {{q}} }\\right)=\\dfrac{BC}{AC}$.",
+					"$BC={{L}}\\times\\sin\\left(\\dfrac{\\pi}{ {{q}} }\\right)={{L}}\\times{{eval:sin(\\pi/q)}}=\\textcolor{{{color:primary.0}}}{ {{eval:L*sin(\\pi/q)}} }$ cm."
+				]
+			},
+			"hint": "Repère l'hypoténuse, puis le côté cherché : adjacent ou opposé à l'angle ? Ensuite, prends la valeur exacte du cosinus ou du sinus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"L": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais rapport",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"L": "8"
+			},
+			"answers": ["4\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$AB$ est le côté adjacent à l'angle $\\widehat{BAC}$ : utilise le cosinus."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"L": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left[ AC \\right]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus petite que $8$ cm."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "6",
+				"L": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais rapport",
+			"variationIndex": 1,
+			"variables": {
+				"q": "6",
+				"L": "8"
+			},
+			"answers": ["4\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$BC$ est le côté opposé à l'angle $\\widehat{BAC}$ : utilise le sinus."
+			}
+		},
+		{
+			"description": "Division au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"q": "6",
+				"L": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left[ AC \\right]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus petite que $8$ cm."
+			}
+		}
+	]
+}

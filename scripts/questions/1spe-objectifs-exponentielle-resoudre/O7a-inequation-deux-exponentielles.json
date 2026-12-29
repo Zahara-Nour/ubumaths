@@ -1,0 +1,453 @@
+{
+	"id": "eddda353-cdb2-4627-80f7-fd6c926d30ae",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Résoudre une inéquation avec des exponentielles : cas 1",
+	"description": "Comparer deux exponentielles.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }\\leqslant \\mathrm{e}^{ {{c}}x{{d;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["d != b", "abs(a-c) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a-c>0|]-\\infty;{{eval:(d-b)/(a-c)}}]|[{{eval:(d-b)/(a-c)}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a-c>0|[{{eval:(d-b)/(a-c)}};+\\infty[|]-\\infty;{{eval:(d-b)/(a-c)}}]}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a-c>0|]-\\infty;{{eval:(d-b)/(a-c)}}[|]{{eval:(d-b)/(a-c)}};+\\infty[}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : la borne est comprise."
+						},
+						{
+							"answer": "{{if:a-c>0|]-\\infty;{{eval:(d+b)/(a-c)}}]|[{{eval:(d+b)/(a-c)}};+\\infty[}}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{a}}x{{b;+}}\\leqslant {{c}}x{{d;+}}$.",
+					"${{eval:a-c}}x\\leqslant {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, qui est {{if:a-c>0|positif|négatif}} : $x{{if:a-c>0|\\leqslant|\\geqslant }}{{eval:(d-b)/(a-c)}}$."
+				]
+			},
+			"hint": "L'exponentielle est strictement croissante : les exposants sont dans le même ordre. Attention si tu divises par un nombre négatif."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }> \\mathrm{e}^{ {{c}}x{{d;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["d != b", "abs(a-c) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a-c>0|]{{eval:(d-b)/(a-c)}};+\\infty[|]-\\infty;{{eval:(d-b)/(a-c)}}[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a-c>0|]-\\infty;{{eval:(d-b)/(a-c)}}[|]{{eval:(d-b)/(a-c)}};+\\infty[}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a-c>0|[{{eval:(d-b)/(a-c)}};+\\infty[|]-\\infty;{{eval:(d-b)/(a-c)}}]}}",
+							"label": "Borne",
+							"message": "L'inégalité est stricte : la borne est exclue."
+						},
+						{
+							"answer": "{{if:a-c>0|]{{eval:(d+b)/(a-c)}};+\\infty[|]-\\infty;{{eval:(d+b)/(a-c)}}[}}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{a}}x{{b;+}}> {{c}}x{{d;+}}$.",
+					"${{eval:a-c}}x> {{eval:d-b}}$.",
+					"On divise par ${{eval:a-c}}$, qui est {{if:a-c>0|positif|négatif}} : $x{{if:a-c>0|>|<}}{{eval:(d-b)/(a-c)}}$."
+				]
+			},
+			"hint": "L'exponentielle est strictement croissante : les exposants sont dans le même ordre. Attention si tu divises par un nombre négatif."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }< \\mathrm{e}^{ {{d}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["d != b", "d+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|]-\\infty;{{eval:(d-b)/a}}[|]{{eval:(d-b)/a}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]{{eval:(d-b)/a}};+\\infty[|]-\\infty;{{eval:(d-b)/a}}[}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(d-b)/a}}]|[{{eval:(d-b)/a}};+\\infty[}}",
+							"label": "Borne",
+							"message": "L'inégalité est stricte : la borne est exclue."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(d+b)/a}}[|]{{eval:(d+b)/a}};+\\infty[}}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{a}}x{{b;+}}< {{d}}$.",
+					"${{a}}x< {{eval:d-b}}$.",
+					"On divise par ${{eval:a}}$, qui est {{if:a>0|positif|négatif}} : $x{{if:a>0|<|>}}{{eval:(d-b)/a}}$."
+				]
+			},
+			"hint": "L'exponentielle est strictement croissante : les exposants sont dans le même ordre. Attention si tu divises par un nombre négatif."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }\\geqslant \\mathrm{e}^{ {{d}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["d != b", "d+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|[{{eval:(d-b)/a}};+\\infty[|]-\\infty;{{eval:(d-b)/a}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:(d-b)/a}}]|[{{eval:(d-b)/a}};+\\infty[}}",
+							"label": "Sens",
+							"message": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+						},
+						{
+							"answer": "{{if:a>0|]{{eval:(d-b)/a}};+\\infty[|]-\\infty;{{eval:(d-b)/a}}[}}",
+							"label": "Borne",
+							"message": "L'inégalité est large : la borne est comprise."
+						},
+						{
+							"answer": "{{if:a>0|[{{eval:(d+b)/a}};+\\infty[|]-\\infty;{{eval:(d+b)/a}}]}}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : ${{a}}x{{b;+}}\\geqslant {{d}}$.",
+					"${{a}}x\\geqslant {{eval:d-b}}$.",
+					"On divise par ${{eval:a}}$, qui est {{if:a>0|positif|négatif}} : $x{{if:a>0|\\geqslant|\\leqslant }}{{eval:(d-b)/a}}$."
+				]
+			},
+			"hint": "L'exponentielle est strictement croissante : les exposants sont dans le même ordre. Attention si tu divises par un nombre négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : la borne est comprise."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "2",
+				"d": "7"
+			},
+			"answers": ["]-\\infty;\\frac{8}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $1$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "-4"
+			},
+			"answers": ["]-\\infty;\\frac{7}{3}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "-4"
+			},
+			"answers": ["]\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "-4"
+			},
+			"answers": ["]-\\infty;\\frac{7}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : la borne est exclue."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "-4"
+			},
+			"answers": ["]-\\infty;\\frac{1}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $3$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"d": "4"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"d": "4"
+			},
+			"answers": ["]-\\infty;-1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"d": "4"
+			},
+			"answers": ["[-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : la borne est exclue."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"d": "4"
+			},
+			"answers": ["]-\\frac{5}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $1$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"d": "3"
+			},
+			"answers": ["]-\\infty;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"d": "3"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens : il change seulement quand on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"d": "3"
+			},
+			"answers": ["]-\\infty;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : la borne est comprise."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"d": "3"
+			},
+			"answers": ["]-\\infty;-4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $5$ dans l'autre membre, on change son signe."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

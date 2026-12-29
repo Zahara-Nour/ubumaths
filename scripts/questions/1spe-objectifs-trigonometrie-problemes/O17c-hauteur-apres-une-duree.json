@@ -1,0 +1,286 @@
+{
+	"id": "233b3cba-54e0-43c6-833f-6108e2df1676",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Trouver la hauteur ou la position d'un point qui tourne : cas 3",
+	"description": "Hauteur après une durée.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le bas d'une grande roue est à ${{b}}$ m du sol ; son rayon est de ${{R}}$ m, donc son axe est à ${{H}}$ m du sol. Elle fait un tour en ${{T}}$ min, dans le sens direct.\n\nUne nacelle part de la droite de la roue, à hauteur de l'axe. Après ${{t}}$ min, elle est à une hauteur de $?~\\unit{m}$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "H",
+					"expression": "eval:R+b"
+				},
+				{
+					"name": "T",
+					"expression": "12|24"
+				},
+				{
+					"name": "m",
+					"expression": "2|4|8|10|14|16|20|22"
+				},
+				{
+					"name": "t",
+					"expression": "eval:m*T/24"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:H+(R)*sin(m*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:H+(-R)*sin(m*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+						},
+						{
+							"answer": "{{eval:H+(R)*cos(m*\\pi/12)}}",
+							"label": "Cosinus",
+							"message": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+						},
+						{
+							"answer": "{{eval:R*sin(m*\\pi/12)}}",
+							"label": "Axe oublié",
+							"message": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à ${{H}}$ m du sol."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour.",
+					"Elle tourne donc de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi={{eval:m*\\pi/12}}$ rad.",
+					"Partie du réel $0$, la nacelle est associée au réel ${{eval:m*\\pi/12}}$, d'ordonnée ${{eval:sin(m*\\pi/12)}}$.",
+					"Par rapport à l'axe : ${{R}}\\times\\sin\\left({{eval:m*\\pi/12}}\\right)={{eval:R*sin(m*\\pi/12)}}$ m.",
+					"L'axe est à ${{H}}$ m du sol. La hauteur de la nacelle est donc $\\textcolor{{{color:primary.0}}}{ {{eval:H+(R)*sin(m*\\pi/12)}} }$ m."
+				]
+			},
+			"hint": "De quel angle la roue a-t-elle tourné ? À quel réel est alors associée la nacelle ?"
+		},
+		{
+			"statement": "Le bas d'une grande roue est à ${{b}}$ m du sol ; son rayon est de ${{R}}$ m, donc son axe est à ${{H}}$ m du sol. Elle fait un tour en ${{T}}$ min, dans le sens direct.\n\nUne nacelle part du bas de la roue. Après ${{t}}$ min, elle est à une hauteur de $?~\\unit{m}$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "H",
+					"expression": "eval:R+b"
+				},
+				{
+					"name": "T",
+					"expression": "12|24"
+				},
+				{
+					"name": "m",
+					"expression": "2|4|8|10|14|16|20|22"
+				},
+				{
+					"name": "t",
+					"expression": "eval:m*T/24"
+				},
+				{
+					"name": "n",
+					"expression": "eval:m-6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:H+(R)*sin(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:H+R*sin(m*\\pi/12)}}",
+							"label": "Départ oublié",
+							"message": "La nacelle part du bas, associé à $-\\dfrac{\\pi}{2}$, et non du point associé à $0$."
+						},
+						{
+							"answer": "{{eval:H+(-R)*sin(n*\\pi/12)}}",
+							"label": "Signe",
+							"message": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+						},
+						{
+							"answer": "{{eval:R*sin(n*\\pi/12)}}",
+							"label": "Axe oublié",
+							"message": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à ${{H}}$ m du sol."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour.",
+					"Elle tourne donc de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi={{eval:m*\\pi/12}}$ rad.",
+					"La nacelle part du bas, associé au réel $-\\dfrac{\\pi}{2}$.",
+					"Elle arrive au réel $-\\dfrac{\\pi}{2}+{{eval:m*\\pi/12}}={{eval:n*\\pi/12}}$, d'ordonnée ${{eval:sin(n*\\pi/12)}}$.",
+					"Par rapport à l'axe : ${{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)={{eval:R*sin(n*\\pi/12)}}$ m.",
+					"L'axe est à ${{H}}$ m du sol. La hauteur de la nacelle est donc $\\textcolor{{{color:primary.0}}}{ {{eval:H+(R)*sin(n*\\pi/12)}} }$ m."
+				]
+			},
+			"hint": "De quel angle la roue a-t-elle tourné ? À quel réel est alors associée la nacelle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"b": "4",
+				"T": "12",
+				"m": "4",
+				"H": "24",
+				"t": "2"
+			},
+			"answers": ["24+10\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"b": "4",
+				"T": "12",
+				"m": "4",
+				"H": "24",
+				"t": "2"
+			},
+			"answers": ["24-10\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"b": "4",
+				"T": "12",
+				"m": "4",
+				"H": "24",
+				"t": "2"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur dépend de l'ordonnée du point : c'est le sinus, pas le cosinus."
+			}
+		},
+		{
+			"description": "Axe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"R": "20",
+				"b": "4",
+				"T": "12",
+				"m": "4",
+				"H": "24",
+				"t": "2"
+			},
+			"answers": ["10\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à $24$ m du sol."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"b": "2",
+				"T": "24",
+				"m": "8",
+				"H": "42",
+				"t": "8",
+				"n": "2"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"b": "2",
+				"T": "24",
+				"m": "8",
+				"H": "42",
+				"t": "8",
+				"n": "2"
+			},
+			"answers": ["42+20\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nacelle part du bas, associé à $-\\dfrac{\\pi}{2}$, et non du point associé à $0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"b": "2",
+				"T": "24",
+				"m": "8",
+				"H": "42",
+				"t": "8",
+				"n": "2"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie si la nacelle est au-dessus ou en dessous de l'axe."
+			}
+		},
+		{
+			"description": "Axe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"b": "2",
+				"T": "24",
+				"m": "8",
+				"H": "42",
+				"t": "8",
+				"n": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur par rapport à l'axe : l'axe est lui-même à $42$ m du sol."
+			}
+		}
+	]
+}

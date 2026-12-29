@@ -1,0 +1,390 @@
+{
+	"id": "7d10cfd1-0078-4364-894a-e325732843d5",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Résoudre un problème avec une exponentielle : cas 2",
+	"description": "Température de départ, température à un instant, vitesse au départ.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un plat sort du four. Au bout de $t$ minutes, sa température, en °C, est $T(t)={{A}}+{{b}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$.\n\nPour $t=0$, la température est $?$ °C. Pour $t={{t}}$, elle est d'environ $?$ °C (arrondi au dixième). À l'instant $0$, la vitesse d'évolution $T'(0)$ est $?$ °C par minute.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "18..22"
+				},
+				{
+					"name": "b",
+					"expression": "50|60|80|100|120"
+				},
+				{
+					"name": "r",
+					"expression": "2|4|5|6|8"
+				},
+				{
+					"name": "t",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:A+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{A}}",
+							"label": "Exponentielle prise pour 0",
+							"message": "$\\mathrm{e}^{0}=1$ : il reste ${{b}}$ à ajouter."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Terme oublié",
+							"message": "N'oublie pas ${{A}}$, qui ne dépend pas de $t$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:A+b*exp(-r*t/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(A+b)*exp(-r*t/100);a1}}",
+							"label": "Parenthèses ajoutées",
+							"message": "L'exponentielle ne multiplie que ${{b}}$, pas ${{A}}$."
+						},
+						{
+							"answer": "{{eval:A+b*exp(-r/100);a1}}",
+							"label": "Une seule minute",
+							"message": "Tu as calculé la valeur pour $t=1$ : remplace $t$ par ${{t}}$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:-b*r/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*r/100;d}}",
+							"label": "Signe",
+							"message": "La dérivée de $\\mathrm{e}^{ -{{eval:r/100;d}}t }$ est $-{{eval:r/100;d}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:A+b}}",
+							"label": "Température au lieu de vitesse",
+							"message": "C'est la dérivée qui donne la vitesse : calcule $T'(0)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T(0)={{A}}+{{b}}={{eval:A+b}}$, car $\\mathrm{e}^{0}=1$.",
+					"$T({{t}})={{A}}+{{b}}\\mathrm{e}^{ -{{eval:r*t/100;d}} }\\approx {{eval:A+b*exp(-r*t/100);a1}}$.",
+					"$T'(t)=-{{b}}\\times {{eval:r/100;d}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$, donc $T'(0)={{eval:-b*r/100;d}}$."
+				]
+			},
+			"hint": "Remplace $t$ par sa valeur pour une température. Pour la vitesse, dérive $T$."
+		},
+		{
+			"statement": "Une boisson sort du réfrigérateur. Au bout de $t$ minutes, sa température, en °C, est $T(t)={{A}}-{{b}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$.\n\nPour $t=0$, la température est $?$ °C. Pour $t={{t}}$, elle est d'environ $?$ °C (arrondi au dixième). À l'instant $0$, la vitesse d'évolution $T'(0)$ est $?$ °C par minute.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "20..26"
+				},
+				{
+					"name": "b",
+					"expression": "14|15|16|18"
+				},
+				{
+					"name": "r",
+					"expression": "2|4|5|6|8"
+				},
+				{
+					"name": "t",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:A-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{A}}",
+							"label": "Exponentielle prise pour 0",
+							"message": "$\\mathrm{e}^{0}=1$ : il reste ${{b}}$ à soustraire."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Terme oublié",
+							"message": "N'oublie pas ${{A}}$, qui ne dépend pas de $t$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:A-b*exp(-r*t/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(A-b)*exp(-r*t/100);a1}}",
+							"label": "Parenthèses ajoutées",
+							"message": "L'exponentielle ne multiplie que ${{b}}$, pas ${{A}}$."
+						},
+						{
+							"answer": "{{eval:A-b*exp(-r/100);a1}}",
+							"label": "Une seule minute",
+							"message": "Tu as calculé la valeur pour $t=1$ : remplace $t$ par ${{t}}$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:b*r/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b*r/100;d}}",
+							"label": "Signe",
+							"message": "La dérivée de $\\mathrm{e}^{ -{{eval:r/100;d}}t }$ est $-{{eval:r/100;d}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:A-b}}",
+							"label": "Température au lieu de vitesse",
+							"message": "C'est la dérivée qui donne la vitesse : calcule $T'(0)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T(0)={{A}}-{{b}}={{eval:A-b}}$, car $\\mathrm{e}^{0}=1$.",
+					"$T({{t}})={{A}}-{{b}}\\mathrm{e}^{ -{{eval:r*t/100;d}} }\\approx {{eval:A-b*exp(-r*t/100);a1}}$.",
+					"$T'(t)={{b}}\\times {{eval:r/100;d}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$, donc $T'(0)={{eval:b*r/100;d}}$."
+				]
+			},
+			"hint": "Remplace $t$ par sa valeur pour une température. Pour la vitesse, dérive $T$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"b": "80",
+				"r": "5",
+				"t": "10"
+			},
+			"answers": ["100", "68.5", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle prise pour 0 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"b": "80",
+				"r": "5",
+				"t": "10"
+			},
+			"answers": ["20", "68.5", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{0}=1$ : il reste $80$ à ajouter."
+			}
+		},
+		{
+			"description": "Terme oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"b": "80",
+				"r": "5",
+				"t": "10"
+			},
+			"answers": ["80", "68.5", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $20$, qui ne dépend pas de $t$."
+			}
+		},
+		{
+			"description": "Parenthèses ajoutées (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"b": "80",
+				"r": "5",
+				"t": "10"
+			},
+			"answers": ["100", "60.7", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne multiplie que $80$, pas $20$."
+			}
+		},
+		{
+			"description": "Une seule minute (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"b": "80",
+				"r": "5",
+				"t": "10"
+			},
+			"answers": ["100", "96.1", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur pour $t = 1$ : remplace $t$ par $10$."
+			}
+		},
+		{
+			"description": "Signe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"b": "80",
+				"r": "5",
+				"t": "10"
+			},
+			"answers": ["100", "68.5", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{ -0.05t }$ est $-0.05\\mathrm{e}^{ -0.05t }$ : attention au signe."
+			}
+		},
+		{
+			"description": "Température au lieu de vitesse (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"b": "80",
+				"r": "5",
+				"t": "10"
+			},
+			"answers": ["100", "68.5", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dérivée qui donne la vitesse : calcule $T'(0)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "24",
+				"b": "18",
+				"r": "4",
+				"t": "10"
+			},
+			"answers": ["6", "11.9", "0.72"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle prise pour 0 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "24",
+				"b": "18",
+				"r": "4",
+				"t": "10"
+			},
+			"answers": ["24", "11.9", "0.72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{0}=1$ : il reste $18$ à soustraire."
+			}
+		},
+		{
+			"description": "Terme oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "24",
+				"b": "18",
+				"r": "4",
+				"t": "10"
+			},
+			"answers": ["18", "11.9", "0.72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $24$, qui ne dépend pas de $t$."
+			}
+		},
+		{
+			"description": "Parenthèses ajoutées (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "24",
+				"b": "18",
+				"r": "4",
+				"t": "10"
+			},
+			"answers": ["6", "4.0", "0.72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne multiplie que $18$, pas $24$."
+			}
+		},
+		{
+			"description": "Une seule minute (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "24",
+				"b": "18",
+				"r": "4",
+				"t": "10"
+			},
+			"answers": ["6", "6.7", "0.72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur pour $t = 1$ : remplace $t$ par $10$."
+			}
+		},
+		{
+			"description": "Signe (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "24",
+				"b": "18",
+				"r": "4",
+				"t": "10"
+			},
+			"answers": ["6", "11.9", "-0.72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{ -0.04t }$ est $-0.04\\mathrm{e}^{ -0.04t }$ : attention au signe."
+			}
+		},
+		{
+			"description": "Température au lieu de vitesse (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "24",
+				"b": "18",
+				"r": "4",
+				"t": "10"
+			},
+			"answers": ["6", "11.9", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dérivée qui donne la vitesse : calcule $T'(0)$."
+			}
+		}
+	]
+}

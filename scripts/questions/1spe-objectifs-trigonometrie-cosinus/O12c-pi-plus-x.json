@@ -1,0 +1,271 @@
+{
+	"id": "02713cef-aefb-4192-88eb-8f3ddc0e60e9",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > angles associés",
+		"point": "1SPE-307"
+	},
+	"title": "Trouver le cosinus et le sinus d'un réel associé à x : cas 3",
+	"description": "Réel π + x.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On sait que $\\cos x={{eval:u*({{if:t==1|3/5|{{if:t==2|4/5|{{if:t==3|5/13|{{if:t==4|12/13|{{if:t==5|8/17|7/25}}}}}}}}}})}}$ et $\\sin x={{eval:v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}}$.\n\n$\\cos\\left(\\pi+x\\right)=?$ et $\\sin\\left(\\pi+x\\right)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..6"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				},
+				{
+					"name": "v",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-u*({{if:t==1|3/5|{{if:t==2|4/5|{{if:t==3|5/13|{{if:t==4|12/13|{{if:t==5|8/17|7/25}}}}}}}}}})}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u*({{if:t==1|3/5|{{if:t==2|4/5|{{if:t==3|5/13|{{if:t==4|12/13|{{if:t==5|8/17|7/25}}}}}}}}}})}}",
+							"label": "Signe du cosinus",
+							"message": "Compare les abscisses des deux points : elles sont opposées."
+						},
+						{
+							"answer": "{{eval:-v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}}",
+							"label": "Sinus à la place",
+							"message": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}}",
+							"label": "Signe du sinus",
+							"message": "Compare les ordonnées des deux points : elles sont opposées."
+						},
+						{
+							"answer": "{{eval:-u*({{if:t==1|3/5|{{if:t==2|4/5|{{if:t==3|5/13|{{if:t==4|12/13|{{if:t==5|8/17|7/25}}}}}}}}}})}}",
+							"label": "Cosinus à la place",
+							"message": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points associés à $x$ et à $\\pi+x$ sont symétriques par rapport à $O$.",
+					"$\\cos\\left(\\pi+x\\right)=-\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:-u*({{if:t==1|3/5|{{if:t==2|4/5|{{if:t==3|5/13|{{if:t==4|12/13|{{if:t==5|8/17|7/25}}}}}}}}}})}} }$.",
+					"$\\sin\\left(\\pi+x\\right)=-\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:-v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}} }$."
+				]
+			},
+			"hint": "Dessine un cercle, place un point $M$ associé à $x$, puis le point associé à $\\pi+x$ : quelle symétrie passe de l'un à l'autre ?"
+		},
+		{
+			"statement": "On sait que $\\cos x={{eval:u*{{if:t==1|0.6|{{if:t==2|0.8|{{if:t==3|0.28|0.96}}}}}};d}}$ et $\\sin x={{eval:v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}}$.\n\n$\\cos\\left(\\pi+x\\right)=?$ et $\\sin\\left(\\pi+x\\right)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..4"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				},
+				{
+					"name": "v",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-u*{{if:t==1|0.6|{{if:t==2|0.8|{{if:t==3|0.28|0.96}}}}}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u*{{if:t==1|0.6|{{if:t==2|0.8|{{if:t==3|0.28|0.96}}}}}};d}}",
+							"label": "Signe du cosinus",
+							"message": "Compare les abscisses des deux points : elles sont opposées."
+						},
+						{
+							"answer": "{{eval:-v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}}",
+							"label": "Sinus à la place",
+							"message": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}}",
+							"label": "Signe du sinus",
+							"message": "Compare les ordonnées des deux points : elles sont opposées."
+						},
+						{
+							"answer": "{{eval:-u*{{if:t==1|0.6|{{if:t==2|0.8|{{if:t==3|0.28|0.96}}}}}};d}}",
+							"label": "Cosinus à la place",
+							"message": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points associés à $x$ et à $\\pi+x$ sont symétriques par rapport à $O$.",
+					"$\\cos\\left(\\pi+x\\right)=-\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:-u*{{if:t==1|0.6|{{if:t==2|0.8|{{if:t==3|0.28|0.96}}}}}};d}} }$.",
+					"$\\sin\\left(\\pi+x\\right)=-\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:-v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}} }$."
+				]
+			},
+			"hint": "Dessine un cercle, place un point $M$ associé à $x$, puis le point associé à $\\pi+x$ : quelle symétrie passe de l'un à l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"u": "-1",
+				"v": "1"
+			},
+			"answers": ["\\frac{5}{13}", "-\\frac{12}{13}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"u": "-1",
+				"v": "1"
+			},
+			"answers": ["-\\frac{5}{13}", "-\\frac{12}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les abscisses des deux points : elles sont opposées."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"u": "-1",
+				"v": "1"
+			},
+			"answers": ["-\\frac{12}{13}", "-\\frac{12}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"u": "-1",
+				"v": "1"
+			},
+			"answers": ["\\frac{5}{13}", "\\frac{12}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les ordonnées des deux points : elles sont opposées."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"u": "-1",
+				"v": "1"
+			},
+			"answers": ["\\frac{5}{13}", "\\frac{5}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"u": "1",
+				"v": "-1"
+			},
+			"answers": ["-0.8", "0.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"u": "1",
+				"v": "-1"
+			},
+			"answers": ["0.8", "0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les abscisses des deux points : elles sont opposées."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"u": "1",
+				"v": "-1"
+			},
+			"answers": ["0.6", "0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"u": "1",
+				"v": "-1"
+			},
+			"answers": ["-0.8", "-0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les ordonnées des deux points : elles sont opposées."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"u": "1",
+				"v": "-1"
+			},
+			"answers": ["-0.8", "-0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+			}
+		}
+	]
+}

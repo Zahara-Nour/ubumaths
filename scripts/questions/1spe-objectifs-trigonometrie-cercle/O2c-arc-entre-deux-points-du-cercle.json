@@ -1,0 +1,247 @@
+{
+	"id": "05564fa6-8728-4da1-a17a-5c436e3477c6",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Calculer la longueur d'un arc de cercle : cas 3",
+	"description": "Arc du cercle trigonométrique entre deux points.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Les points $A$ et $B$ du cercle trigonométrique sont associés aux réels ${{eval:a*\\pi/12}}$ et ${{eval:b*\\pi/12}}$.\n\n```trig\npreset: custom\npoints: A = {{a}}*pi/12, B = {{b}}*pi/12\n```\n\nL'arc parcouru de $A$ à $B$ dans le sens direct a pour longueur $?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6|8|9|10"
+				},
+				{
+					"name": "b",
+					"expression": "8|9|10|14|15|16|18|20|21|22"
+				}
+			],
+			"conditions": ["b>a", "b-a!=12"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-a)*\\pi/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(24-(b-a))*\\pi/12}}",
+							"label": "Autre sens",
+							"message": "C'est la longueur de l'arc parcouru dans l'autre sens. Le sens direct est le sens inverse des aiguilles d'une montre."
+						},
+						{
+							"answer": "{{eval:(a+b)*\\pi/12}}",
+							"label": "Somme des réels",
+							"message": "On ne somme pas les deux réels : cherche de combien on tourne pour aller de $A$ à $B$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$ dans le sens direct, on ne passe pas par $I$ : on soustrait les deux réels.",
+					"La longueur de l'arc est ${{eval:b*\\pi/12}}-{{eval:a*\\pi/12}}=\\textcolor{{{color:primary.0}}}{ {{eval:(b-a)*\\pi/12}} }$."
+				]
+			},
+			"hint": "Le cercle a pour rayon $1$ : la longueur d'un arc est la mesure de son angle en radians. Suis l'arc du doigt, de $A$ à $B$, dans le sens inverse des aiguilles d'une montre."
+		},
+		{
+			"statement": "Les points $A$ et $B$ du cercle trigonométrique sont associés aux réels ${{eval:a*\\pi/12}}$ et ${{eval:b*\\pi/12}}$.\n\n```trig\npreset: custom\npoints: A = {{a}}*pi/12, B = {{b}}*pi/12\n```\n\nL'arc parcouru de $A$ à $B$ dans le sens direct a pour longueur $?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "14|15|16|18|20|21|22"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4|6|8|9|10"
+				}
+			],
+			"conditions": ["a-b!=12"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-a+24)*\\pi/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(24-(b-a+24))*\\pi/12}}",
+							"label": "Autre sens",
+							"message": "C'est la longueur de l'arc parcouru dans l'autre sens. Le sens direct est le sens inverse des aiguilles d'une montre."
+						},
+						{
+							"answer": "{{eval:(b-a)*\\pi/12}}",
+							"label": "Soustraction seule",
+							"message": "Une longueur est positive. Ici l'arc passe par $I$ : ajoute un tour, $2\\pi$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$ dans le sens direct, on passe par $I$ : on complète le tour, puis on va de $I$ à $B$.",
+					"De $A$ à $I$ : $2\\pi-{{eval:a*\\pi/12}}={{eval:(24-a)*\\pi/12}}$. De $I$ à $B$ : ${{eval:b*\\pi/12}}$.",
+					"La longueur de l'arc est ${{eval:(24-a)*\\pi/12}}+{{eval:b*\\pi/12}}=\\textcolor{{{color:primary.0}}}{ {{eval:(b-a+24)*\\pi/12}} }$."
+				]
+			},
+			"hint": "Le cercle a pour rayon $1$ : la longueur d'un arc est la mesure de son angle en radians. Suis l'arc du doigt, de $A$ à $B$, dans le sens inverse des aiguilles d'une montre."
+		},
+		{
+			"statement": "Les points $A$ et $B$ du cercle trigonométrique sont associés aux réels ${{eval:a*\\pi/12}}$ et ${{eval:b*\\pi/12}}$.\n\n```trig\npreset: custom\npoints: A = {{a}}*pi/12, B = {{b}}*pi/12\n```\n\nL'arc parcouru de $A$ à $B$ dans le sens direct a pour longueur $?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2|-3|-4|-6|-8|-9|-10"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4|6|8|9|10"
+				}
+			],
+			"conditions": ["b-a!=12", "a+b!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-a)*\\pi/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(24-(b-a))*\\pi/12}}",
+							"label": "Autre sens",
+							"message": "C'est la longueur de l'arc parcouru dans l'autre sens. Le sens direct est le sens inverse des aiguilles d'une montre."
+						},
+						{
+							"answer": "{{eval:(a+b)*\\pi/12}}",
+							"label": "Somme des réels",
+							"message": "On ne somme pas les deux réels : cherche de combien on tourne pour aller de $A$ à $B$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$ dans le sens direct, on passe par $I$.",
+					"De $A$ à $I$ : ${{eval:(-a)*\\pi/12}}$. De $I$ à $B$ : ${{eval:b*\\pi/12}}$.",
+					"La longueur de l'arc est ${{eval:(-a)*\\pi/12}}+{{eval:b*\\pi/12}}=\\textcolor{{{color:primary.0}}}{ {{eval:(b-a)*\\pi/12}} }$."
+				]
+			},
+			"hint": "Le cercle a pour rayon $1$ : la longueur d'un arc est la mesure de son angle en radians. Suis l'arc du doigt, de $A$ à $B$, dans le sens inverse des aiguilles d'une montre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "15"
+			},
+			"answers": ["\\frac{11\\pi}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "15"
+			},
+			"answers": ["\\frac{13\\pi}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur de l'arc parcouru dans l'autre sens. Le sens direct est le sens inverse des aiguilles d'une montre."
+			}
+		},
+		{
+			"description": "Somme des réels",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "15"
+			},
+			"answers": ["\\frac{19\\pi}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne somme pas les deux réels : cherche de combien on tourne pour aller de $A$ à $B$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "3"
+			},
+			"answers": ["\\frac{7\\pi}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "3"
+			},
+			"answers": ["\\frac{17\\pi}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur de l'arc parcouru dans l'autre sens. Le sens direct est le sens inverse des aiguilles d'une montre."
+			}
+		},
+		{
+			"description": "Soustraction seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "3"
+			},
+			"answers": ["-\\frac{17\\pi}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une longueur est positive. Ici l'arc passe par $I$ : ajoute un tour, $2 \\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "3"
+			},
+			"answers": ["\\frac{7\\pi}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "3"
+			},
+			"answers": ["\\frac{17\\pi}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur de l'arc parcouru dans l'autre sens. Le sens direct est le sens inverse des aiguilles d'une montre."
+			}
+		},
+		{
+			"description": "Somme des réels",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "3"
+			},
+			"answers": ["-\\frac{\\pi}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne somme pas les deux réels : cherche de combien on tourne pour aller de $A$ à $B$."
+			}
+		}
+	]
+}

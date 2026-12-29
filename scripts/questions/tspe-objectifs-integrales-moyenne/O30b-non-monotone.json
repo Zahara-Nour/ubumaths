@@ -1,0 +1,259 @@
+{
+	"id": "0793afad-5aac-464b-a94a-1b5a8fed7e09",
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TSPE-609"
+	},
+	"title": "Encadrer une valeur moyenne : cas 2",
+	"description": "Fonction qui n'est pas monotone, donnée par sa courbe ou ses variations.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue sur $\\left[{{eval:h-d}}\\,;{{eval:h+3-d}}\\right]$. Les valeurs à lire sont entières.\n\n```courbe\nx: {{eval:h-d-1}} ; {{eval:h+4-d}}\ny: {{eval:min(vc,min(va,vb))-1}} ; {{eval:max(vc,max(va,vb))+1}}\ngrille: 1 ; 1\nf(x) = {{vc}}-({{s}})*(x-({{h}}))^2 sur [{{eval:h-d}} ; {{eval:h+3-d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole de sommet ({{h}} ; {{vc}}), tournée vers le {{if:s>0|bas|haut}}, tracée du point ({{eval:h-d}} ; {{va}}) au point ({{eval:h+3-d}} ; {{vb}}).\n```\n\nOn note $\\mu$ la valeur moyenne de $f$ sur cet intervalle.\n\nEn encadrant $f$ par ses valeurs extrêmes, on obtient :\n\n$?\\leqslant\\mu\\leqslant ?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "d",
+					"expression": "1|2"
+				},
+				{
+					"name": "vc",
+					"expression": "-3..5"
+				},
+				{
+					"name": "va",
+					"expression": "eval:vc-s*d^2"
+				},
+				{
+					"name": "vb",
+					"expression": "eval:vc-s*(3-d)^2"
+				}
+			],
+			"conditions": ["va != vb"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:min(vc,min(va,vb))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|{{eval:max(va,vb)}}|{{eval:min(va,vb)}}}}",
+							"label": "Valeur à une borne",
+							"message": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:max(vc,max(va,vb))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|{{eval:max(va,vb)}}|{{eval:min(va,vb)}}}}",
+							"label": "Valeur à une borne",
+							"message": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur cet intervalle, la plus petite valeur de $f$ est ${{eval:min(vc,min(va,vb))}}$ et la plus grande est ${{eval:max(vc,max(va,vb))}}$.",
+					"Donc ${{eval:min(vc,min(va,vb))}}\\leqslant\\mu\\leqslant{{eval:max(vc,max(va,vb))}}$."
+				]
+			},
+			"hint": "La valeur moyenne est comprise entre la plus petite et la plus grande valeur de $f$ sur l'intervalle. Où sont-elles atteintes ?"
+		},
+		{
+			"statement": "La fonction $f$, continue sur $\\left[{{a}}\\,;{{b}}\\right]$, est {{if:s>0|croissante|décroissante}} sur $\\left[{{a}}\\,;{{c}}\\right]$, puis {{if:s>0|décroissante|croissante}} sur $\\left[{{c}}\\,;{{b}}\\right]$. De plus, $f({{a}})={{va}}$, $f({{c}})={{vc}}$ et $f({{b}})={{vb}}$. On note $\\mu$ la valeur moyenne de $f$ sur cet intervalle.\n\nEn encadrant $f$ par ses valeurs extrêmes, on obtient :\n\n$?\\leqslant\\mu\\leqslant ?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "a",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "b",
+					"expression": "4..8"
+				},
+				{
+					"name": "vc",
+					"expression": "-5..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "va",
+					"expression": "eval:vc-s*m"
+				},
+				{
+					"name": "vb",
+					"expression": "eval:vc-s*n"
+				}
+			],
+			"conditions": ["va != vb"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:min(vc,min(va,vb))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|{{eval:max(va,vb)}}|{{eval:min(va,vb)}}}}",
+							"label": "Valeur à une borne",
+							"message": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:max(vc,max(va,vb))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|{{eval:max(va,vb)}}|{{eval:min(va,vb)}}}}",
+							"label": "Valeur à une borne",
+							"message": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur cet intervalle, la plus petite valeur de $f$ est ${{eval:min(vc,min(va,vb))}}$ et la plus grande est ${{eval:max(vc,max(va,vb))}}$.",
+					"Donc ${{eval:min(vc,min(va,vb))}}\\leqslant\\mu\\leqslant{{eval:max(vc,max(va,vb))}}$."
+				]
+			},
+			"hint": "La valeur moyenne est comprise entre la plus petite et la plus grande valeur de $f$ sur l'intervalle. Où sont-elles atteintes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "0",
+				"d": "1",
+				"vc": "3",
+				"va": "2",
+				"vb": "-1"
+			},
+			"answers": ["-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur à une borne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "0",
+				"d": "1",
+				"vc": "3",
+				"va": "2",
+				"vb": "-1"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+			}
+		},
+		{
+			"description": "Valeur à une borne (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "0",
+				"d": "1",
+				"vc": "3",
+				"va": "2",
+				"vb": "-1"
+			},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"a": "-2",
+				"c": "1",
+				"b": "4",
+				"vc": "6",
+				"m": "4",
+				"n": "1",
+				"va": "2",
+				"vb": "5"
+			},
+			"answers": ["2", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur à une borne (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"a": "-2",
+				"c": "1",
+				"b": "4",
+				"vc": "6",
+				"m": "4",
+				"n": "1",
+				"va": "2",
+				"vb": "5"
+			},
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+			}
+		},
+		{
+			"description": "Valeur à une borne (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"a": "-2",
+				"c": "1",
+				"b": "4",
+				"vc": "6",
+				"m": "4",
+				"n": "1",
+				"va": "2",
+				"vb": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur à une borne. $f$ n'est pas monotone : cherche ses valeurs extrêmes sur tout l'intervalle."
+			}
+		}
+	]
+}
