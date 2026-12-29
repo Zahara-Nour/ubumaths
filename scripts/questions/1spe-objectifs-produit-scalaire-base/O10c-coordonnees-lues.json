@@ -1,0 +1,359 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-313"
+	},
+	"title": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 3",
+	"description": "Coordonnées lues sur une figure.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le quadrillage porte un repère orthonormé d'origine $O$.\n\n```figure\nfenetre: -3 ; 4 ; -1 ; 5\ntaille: moyenne\ngrille: oui\ndescription: Repère orthonormé d'origine O sur un quadrillage d'unité 1 ; vecteurs AB et AC.\n---\nA = point(-2, 1, etiquette=\"gauche\")\nB = point(3, 2, etiquette=\"droite\")\nC = point(1, 4, etiquette=\"haut\")\nO = point(0, 0, etiquette=\"bas-gauche\")\ni = point(1, 0, visible=faux)\nj = point(0, 1, visible=faux)\nvecteur(O, i, couleur=\"noir\")\nvecteur(O, j, couleur=\"noir\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "18",
+					"expectedErrors": [
+						{
+							"answer": "-18",
+							"label": "Signe",
+							"message": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+						},
+						{
+							"answer": "12",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $\\overrightarrow{AB}\\begin{pmatrix}5\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}3\\\\3\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=5\\times3+1\\times3=\\textcolor{{{color:primary.0}}}{ 18 }$."
+				]
+			},
+			"hint": "Lis les coordonnées de chaque vecteur en comptant les carreaux, avec le signe du déplacement."
+		},
+		{
+			"statement": "Le quadrillage porte un repère orthonormé d'origine $O$.\n\n```figure\nfenetre: -4 ; 5 ; -3 ; 3\ntaille: moyenne\ngrille: oui\ndescription: Repère orthonormé d'origine O sur un quadrillage d'unité 1 ; vecteurs AB et CD.\n---\nA = point(-1, -2, etiquette=\"bas-gauche\")\nB = point(-3, 2, etiquette=\"haut-gauche\")\nC = point(2, -1, etiquette=\"bas-droite\")\nD = point(4, 2, etiquette=\"haut-droite\")\nO = point(0, 0, etiquette=\"bas-gauche\")\ni = point(1, 0, visible=faux)\nj = point(0, 1, visible=faux)\nvecteur(O, i, couleur=\"noir\")\nvecteur(O, j, couleur=\"noir\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "-8",
+							"label": "Signe",
+							"message": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+						},
+						{
+							"answer": "-16",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "2",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $\\overrightarrow{AB}\\begin{pmatrix}-2\\\\4\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}2\\\\3\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=-2\\times2+4\\times3=\\textcolor{{{color:primary.0}}}{ 8 }$."
+				]
+			},
+			"hint": "Lis les coordonnées de chaque vecteur en comptant les carreaux, avec le signe du déplacement."
+		},
+		{
+			"statement": "Le quadrillage porte un repère orthonormé d'origine $O$.\n\n```figure\nfenetre: -4 ; 4 ; -3 ; 4\ntaille: moyenne\ngrille: oui\ndescription: Repère orthonormé d'origine O sur un quadrillage d'unité 1 ; vecteurs AB et CD.\n---\nA = point(3, 3, etiquette=\"haut-droite\")\nB = point(1, -2, etiquette=\"bas\")\nC = point(-3, 1, etiquette=\"gauche\")\nD = point(-1, 3, etiquette=\"haut\")\nO = point(0, 0, etiquette=\"bas-gauche\")\ni = point(1, 0, visible=faux)\nj = point(0, 1, visible=faux)\nvecteur(O, i, couleur=\"noir\")\nvecteur(O, j, couleur=\"noir\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-14",
+					"expectedErrors": [
+						{
+							"answer": "14",
+							"label": "Signe",
+							"message": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+						},
+						{
+							"answer": "6",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $\\overrightarrow{AB}\\begin{pmatrix}-2\\\\-5\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}2\\\\2\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=-2\\times2+(-5)\\times2=\\textcolor{{{color:primary.0}}}{ -14 }$."
+				]
+			},
+			"hint": "Lis les coordonnées de chaque vecteur en comptant les carreaux, avec le signe du déplacement."
+		},
+		{
+			"statement": "Le quadrillage porte un repère orthonormé d'origine $O$.\n\n```figure\nfenetre: -4 ; 5 ; -3 ; 3\ntaille: moyenne\ngrille: oui\ndescription: Repère orthonormé d'origine O sur un quadrillage d'unité 1 ; vecteurs AB et AC.\n---\nA = point(2, -2, etiquette=\"bas-droite\")\nB = point(4, 2, etiquette=\"haut-droite\")\nC = point(-3, -1, etiquette=\"gauche\")\nO = point(0, 0, etiquette=\"bas-gauche\")\ni = point(1, 0, visible=faux)\nj = point(0, 1, visible=faux)\nvecteur(O, i, couleur=\"noir\")\nvecteur(O, j, couleur=\"noir\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(A, C, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-6",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Signe",
+							"message": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+						},
+						{
+							"answer": "-14",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-18",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $\\overrightarrow{AB}\\begin{pmatrix}2\\\\4\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}-5\\\\1\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2\\times(-5)+4\\times1=\\textcolor{{{color:primary.0}}}{ -6 }$."
+				]
+			},
+			"hint": "Lis les coordonnées de chaque vecteur en comptant les carreaux, avec le signe du déplacement."
+		},
+		{
+			"statement": "Le quadrillage porte un repère orthonormé d'origine $O$.\n\n```figure\nfenetre: -4 ; 4 ; -3 ; 4\ntaille: moyenne\ngrille: oui\ndescription: Repère orthonormé d'origine O sur un quadrillage d'unité 1 ; vecteurs AB et CD.\n---\nA = point(-3, 3, etiquette=\"haut-gauche\")\nB = point(1, 1, etiquette=\"haut-droite\")\nC = point(2, 3, etiquette=\"haut-droite\")\nD = point(3, -2, etiquette=\"bas-droite\")\nO = point(0, 0, etiquette=\"bas-gauche\")\ni = point(1, 0, visible=faux)\nj = point(0, 1, visible=faux)\nvecteur(O, i, couleur=\"noir\")\nvecteur(O, j, couleur=\"noir\")\nvecteur(A, B, couleur=\"bleu\")\nvecteur(C, D, couleur=\"rouge\")\n```\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "14",
+					"expectedErrors": [
+						{
+							"answer": "-14",
+							"label": "Signe",
+							"message": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+						},
+						{
+							"answer": "-6",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-22",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $\\overrightarrow{AB}\\begin{pmatrix}4\\\\-2\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}1\\\\-5\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=4\\times1+(-2)\\times(-5)=\\textcolor{{{color:primary.0}}}{ 14 }$."
+				]
+			},
+			"hint": "Lis les coordonnées de chaque vecteur en comptant les carreaux, avec le signe du déplacement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le sens de chaque vecteur : de l'origine vers la pointe de la flèche."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		}
+	]
+}

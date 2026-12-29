@@ -1,0 +1,530 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-313"
+	},
+	"title": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 1",
+	"description": "Deux vecteurs donnés par leurs coordonnées.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}4\\\\5\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "22",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "7",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						},
+						{
+							"answer": "23",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=3\\times4+(-2)\\times5=\\textcolor{{{color:primary.0}}}{ 2 }$."
+				]
+			},
+			"hint": "Multiplie les abscisses entre elles, les ordonnées entre elles, puis ajoute."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}-1\\\\6\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-3\\\\2\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "15",
+					"expectedErrors": [
+						{
+							"answer": "-9",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-20",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						},
+						{
+							"answer": "16",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=-1\\times(-3)+6\\times2=\\textcolor{{{color:primary.0}}}{ 15 }$."
+				]
+			},
+			"hint": "Multiplie les abscisses entre elles, les ordonnées entre elles, puis ajoute."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}5\\\\4\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-2\\\\3\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-22",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "7",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						},
+						{
+							"answer": "23",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=5\\times(-2)+4\\times3=\\textcolor{{{color:primary.0}}}{ 2 }$."
+				]
+			},
+			"hint": "Multiplie les abscisses entre elles, les ordonnées entre elles, puis ajoute."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}-7\\\\2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}3\\\\-4\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-29",
+					"expectedErrors": [
+						{
+							"answer": "-13",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "34",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						},
+						{
+							"answer": "22",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=-7\\times3+2\\times(-4)=\\textcolor{{{color:primary.0}}}{ -29 }$."
+				]
+			},
+			"hint": "Multiplie les abscisses entre elles, les ordonnées entre elles, puis ajoute."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}\\dfrac{1}{2}\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}4\\\\-1\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "\\dfrac{23}{2}",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						},
+						{
+							"answer": "-\\dfrac{25}{2}",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\dfrac{1}{2}\\times4+3\\times(-1)=\\textcolor{{{color:primary.0}}}{ -1 }$."
+				]
+			},
+			"hint": "Multiplie les abscisses entre elles, les ordonnées entre elles, puis ajoute."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}2\\\\-\\dfrac{3}{4}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-5\\\\8\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-16",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "\\dfrac{79}{4}",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						},
+						{
+							"answer": "\\dfrac{49}{4}",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=2\\times(-5)+(-\\dfrac{3}{4})\\times8=\\textcolor{{{color:primary.0}}}{ -16 }$."
+				]
+			},
+			"hint": "Multiplie les abscisses entre elles, les ordonnées entre elles, puis ajoute."
+		},
+		{
+			"statement": "Dans une base orthonormée, on considère $\\vec{u}\\begin{pmatrix}0\\\\-6\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}5\\\\2\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-12",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-30",
+							"label": "Produits croisés",
+							"message": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+						},
+						{
+							"answer": "30",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=0\\times5+(-6)\\times2=\\textcolor{{{color:primary.0}}}{ -12 }$."
+				]
+			},
+			"hint": "Multiplie les abscisses entre elles, les ordonnées entre elles, puis ajoute."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{23}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-\\dfrac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\dfrac{79}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\dfrac{49}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Produits croisés",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie l'abscisse par l'abscisse et l'ordonnée par l'ordonnée."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		}
+	]
+}

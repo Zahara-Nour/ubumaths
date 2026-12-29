@@ -178,3 +178,65 @@ def dans_plan(plan, donnees, description, pq, rs, hint, variables, conditions=()
 
 def polaire(r, t):
     return (r * cos(t * pi / 180), r * sin(t * pi / 180))
+
+
+# Fonctions reprises des générateurs de Tle spé : même question, dans le plan
+
+def reprendre(fichier, noms, espace_noms):
+    """Rend les fonctions `noms` d'un script de Tle, sans « Dans l'espace, » ni « de l'espace »."""
+    import ast
+    import os
+    source = open(os.path.join(os.path.dirname(__file__), fichier), encoding='utf-8').read()
+    arbre = ast.parse(source)
+    garde = [n for n in arbre.body if isinstance(n, ast.FunctionDef) and n.name in noms
+             or isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id in noms for t in n.targets)]
+    code = '\n\n'.join(ast.get_source_segment(source, n) for n in garde)
+    for avant in ("Dans l\\'espace, ", "Dans un repère orthonormé de l\\'espace, "):
+        code = code.replace(avant, '' if avant.startswith("Dans l") else 'Dans un repère orthonormé, ')
+    exec(code, espace_noms)
+    return [espace_noms[n] for n in noms]
+
+
+# Coordonnées du plan
+
+def co(nom, u):
+    """« u de coordonnées (x ; y) » en colonne ; `nom` déjà écrit en LaTeX."""
+    return f'${nom}\\begin{{pmatrix}}{fr(u[0])}\\\\{fr(u[1])}\\end{{pmatrix}}$'
+
+
+def pt(nom, p):
+    return f'${nom}({fr(p[0])}\\,;{fr(p[1])})$'
+
+
+def moins(q, p):
+    return (F(q[0]) - F(p[0]), F(q[1]) - F(p[1]))
+
+
+def dot(u, v):
+    return F(u[0]) * F(v[0]) + F(u[1]) * F(v[1])
+
+
+def produits(u, v):
+    """« 2×3+(-1)×4 »."""
+    return f'{fr(u[0])}\\times{par(v[0])}+{par(u[1])}\\times{par(v[1])}'
+
+
+def carre(u):
+    return dot(u, u)
+
+
+def carres(u):
+    return f'{par(u[0])}^2+{par(u[1])}^2'
+
+
+def liste(points):
+    """« A(…), B(…) et C(…) »."""
+    t = [pt(n, p) for n, p in points.items()]
+    return ', '.join(t[:-1]) + ' et ' + t[-1]
+
+
+def oui_non(enonce, case_calcul, question, oui, juste, etapes, hint, messages=None):
+    """Un calcul à écrire, puis une conclusion à choisir : `oui` = (phrase vraie, phrase fausse)."""
+    m = messages or ('Conclusion inversée', 'Relis ton produit scalaire : que dit-il quand il est nul ? Et quand il ne l\'est pas ?')
+    k = 0 if juste else 1
+    return variation(f'{enonce}\n\n{question}\n\n{choix(oui, melanger=False)}', [], [case_calcul, case(str(k), [err(str(1 - k), *m)])], [*etapes, f'**{oui[k][0].upper() + oui[k][1:]}**.'], hint)

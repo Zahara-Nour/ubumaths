@@ -1,0 +1,562 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-314"
+	},
+	"title": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 1",
+	"description": "Produits scalaires avec les vecteurs de la base.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\left(\\vec{i},\\vec{j}\\right)$ est une base orthonormée. Un vecteur $\\vec{u}$ vérifie $\\vec{u}\\cdot\\vec{i}={{x}}$ et $\\vec{u}\\cdot\\vec{j}={{y}}$.\n\n$\\vec{u}(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["x != y", "x != -y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Coordonnées échangées",
+							"message": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+						},
+						{
+							"answer": "{{eval:-x}}",
+							"label": "Signe",
+							"message": "Aucun signe ne change ici : relis le produit scalaire donné."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x}}",
+							"label": "Coordonnées échangées",
+							"message": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+						},
+						{
+							"answer": "{{eval:-y}}",
+							"label": "Signe",
+							"message": "Aucun signe ne change ici : relis le produit scalaire donné."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{i}$ est l'abscisse de $\\vec{u}$ et $\\vec{u}\\cdot\\vec{j}$ est son ordonnée.",
+					"$\\vec{u}\\left(\\textcolor{{{color:primary.0}}}{ {{x}} }\\,;\\textcolor{{{color:primary.0}}}{ {{y}} }\\right)$."
+				]
+			},
+			"hint": "Si $\\vec{u}(x\\,;y)$, que valent $\\vec{u}\\cdot\\vec{i}$ et $\\vec{u}\\cdot\\vec{j}$ ?"
+		},
+		{
+			"statement": "$\\left(\\vec{i},\\vec{j}\\right)$ est une base orthonormée. Un vecteur $\\vec{u}$ vérifie $\\vec{u}\\cdot\\vec{j}={{y}}$ et $\\vec{u}\\cdot\\vec{i}={{x}}$.\n\n$\\vec{u}(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["x != y", "x != -y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Coordonnées échangées",
+							"message": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+						},
+						{
+							"answer": "{{eval:-x}}",
+							"label": "Signe",
+							"message": "Aucun signe ne change ici : relis le produit scalaire donné."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x}}",
+							"label": "Coordonnées échangées",
+							"message": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+						},
+						{
+							"answer": "{{eval:-y}}",
+							"label": "Signe",
+							"message": "Aucun signe ne change ici : relis le produit scalaire donné."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{i}$ est l'abscisse de $\\vec{u}$ et $\\vec{u}\\cdot\\vec{j}$ est son ordonnée.",
+					"$\\vec{u}\\left(\\textcolor{{{color:primary.0}}}{ {{x}} }\\,;\\textcolor{{{color:primary.0}}}{ {{y}} }\\right)$."
+				]
+			},
+			"hint": "Si $\\vec{u}(x\\,;y)$, que valent $\\vec{u}\\cdot\\vec{i}$ et $\\vec{u}\\cdot\\vec{j}$ ?"
+		},
+		{
+			"statement": "$\\left(\\vec{i},\\vec{j}\\right)$ est une base orthonormée. Un vecteur $\\vec{u}$ vérifie $\\vec{j}\\cdot\\vec{u}={{y}}$ et $\\vec{i}\\cdot\\vec{u}={{x}}$.\n\n$\\vec{u}(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["x != y", "x != -y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Coordonnées échangées",
+							"message": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+						},
+						{
+							"answer": "{{eval:-x}}",
+							"label": "Signe",
+							"message": "Aucun signe ne change ici : relis le produit scalaire donné."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x}}",
+							"label": "Coordonnées échangées",
+							"message": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+						},
+						{
+							"answer": "{{eval:-y}}",
+							"label": "Signe",
+							"message": "Aucun signe ne change ici : relis le produit scalaire donné."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{i}$ est l'abscisse de $\\vec{u}$ et $\\vec{u}\\cdot\\vec{j}$ est son ordonnée.",
+					"$\\vec{u}\\left(\\textcolor{{{color:primary.0}}}{ {{x}} }\\,;\\textcolor{{{color:primary.0}}}{ {{y}} }\\right)$."
+				]
+			},
+			"hint": "Si $\\vec{u}(x\\,;y)$, que valent $\\vec{u}\\cdot\\vec{i}$ et $\\vec{u}\\cdot\\vec{j}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["-5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["-3", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["4", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["-5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["-3", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["4", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["-5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["-3", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"x": "3",
+				"y": "-5"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["4", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire avec $\\vec{i}$ donne l'abscisse, celui avec $\\vec{j}$ donne l'ordonnée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"x": "-4",
+				"y": "7"
+			},
+			"answers": ["-4", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun signe ne change ici : relis le produit scalaire donné."
+			}
+		}
+	]
+}

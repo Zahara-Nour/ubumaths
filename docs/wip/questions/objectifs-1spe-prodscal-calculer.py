@@ -333,7 +333,7 @@ TRI = 'polygone(A, B, C)'
 F0 = figure({**T, 'H': (2, 0)}, [TRI, 'segment(C, H, trait="tirets")', 'angle(C, H, B, marque="carre")', *longueur('A', 'H', '2', {**T, 'H': (2, 0)}, G), *longueur('H', 'B', '4', {**T, 'H': (2, 0)}, G)], 'Triangle ABC avec la hauteur issue de C, de pied H ; AH mesure 2 et HB mesure 4.', centre=G, etiquettes={'H': 'bas'})
 F1 = figure(T, [TRI, 'angle(B, A, C)', 'k = point(1.25, 0.62, visible=faux)', 'texte(k, "61°", dx=0, dy=0, ancre="centre")', *longueur('A', 'B', '6', T, G), *longueur('A', 'C', '4,1', T, G)], 'Triangle ABC ; AB mesure 6, AC mesure 4,1 et l\'angle en A mesure 61 degrés.', centre=G)
 F2 = figure({'A': (-2, -1), 'B': (4, 1), 'C': (0, 3), 'O': (0, 0)}, ['i = point(1, 0, visible=faux)', 'j = point(0, 1, visible=faux)', 'vecteur(O, i, couleur="noir")', 'vecteur(O, j, couleur="noir")', 'vecteur(A, B, couleur="bleu")', 'vecteur(A, C, couleur="rouge")'],
-            'Quadrillage muni d\'un repère orthonormé d\'origine O ; vecteurs AB et AC.', grille=True, etiquettes={'O': 'bas-droite', 'A': 'bas', 'B': 'droite', 'C': 'haut'})
+            'Quadrillage muni d\'un repère orthonormé d\'origine O ; vecteurs AB et AC.', grille=True, etiquettes={'O': 'gauche', 'A': 'bas', 'B': 'droite', 'C': 'haut'})
 F3 = figure(T, [TRI, *longueur('A', 'B', '6', T, G), *longueur('A', 'C', '4', T, G), *longueur('B', 'C', '5', T, G)], 'Triangle ABC ; AB mesure 6, AC mesure 4 et BC mesure 5.', centre=G)
 V6B = [expression('On utilise les données portées sur la figure.\n\n' + x, AB_AC, i, f'${AB_AC}=AB\\times AC\\times\\cos\\widehat{{BAC}}$.' if i == 1 else None) for i, x in enumerate((F0, F1, F2, F3))]
 V6B[2] = expression('Le quadrillage porte un repère orthonormé.\n\n' + F2, AB_AC, 2)
