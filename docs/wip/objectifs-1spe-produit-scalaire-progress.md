@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : proposer les paquets du groupe 2, « Règles de calcul et normes ».
-- **En attente de David** : rien pour l'instant.
+- **Prochaine action** : après validation du groupe 2, proposer les paquets du groupe 3, « Dans une base orthonormée ».
+- **En attente de David** : valider les paquets du groupe 2, « Règles de calcul et normes » (étape 2).
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -114,3 +114,22 @@ repris sont publiés et de niveau 1re spé ; `ba8ae428` sert aussi à une série
    - M'entraîner : `99cc647a`.
    - Me tester, à créer, même question et mêmes quatre choix (projeté, normes et angle, coordonnées, normes seules) :
      données sans figure ; données lues sur une figure.
+
+**Règles de calcul et normes : PROPOSÉ le 2026-12-29, en attente de validation.** 8 modèles à créer. `d520539a` et `74363137`
+servent aussi à une série Préparation de Tle spé : ne pas les modifier.
+
+Proposé en même temps, pour tout le chapitre (groupe 1 compris) : les modèles neufs de « Me tester » servent aussi à
+« M'entraîner » et portent un coup de pouce, comme en trigonométrie de Tle spé ; les modèles publiés qui n'en ont pas
+restent ainsi.
+
+7. Avec les règles de calcul
+   - M'entraîner : `d520539a`, `6ba40e95`.
+   - Me tester, à créer : `u · (a v + b w)` ; `(a u + b v) · (c u + d v)` ; dans une figure, avec la relation de Chasles.
+8. Norme d'une somme ou d'une différence
+   - M'entraîner : `74363137`.
+   - Me tester, à créer : norme de `u + v` ou de `u − v` ; norme de `a u + b v`.
+9. À partir de normes
+   - M'entraîner : `d787d8c0`, `affe59f7`.
+   - Me tester, à créer : avec la norme de `u + v` ; avec celle de `u − v` ; avec les trois longueurs d'un triangle.
+
+Écartés : `1608d73f` et `1ef71e63` (développements), qui mélangent une question de cours et la recherche d'une norme.
