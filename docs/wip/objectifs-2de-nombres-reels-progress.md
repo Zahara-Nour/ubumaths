@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
-- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les deux premiers sont validés, le suivant est « Droite graduée et intervalles ».
-- **En attente de David** : valider les paquets du groupe « Droite graduée et intervalles » (étape 2 ci-dessous).
+- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les trois premiers sont validés, le suivant est « Valeur absolue et distance ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -119,7 +119,7 @@ Un coup de pouce à ajouter : les 7 modèles publiés ci-dessus n'en ont aucun. 
 
 Un coup de pouce à ajouter : `da94a049`, `d7392618`, `b6ece43a`, `30585711`, `d9a627e4`.
 
-**Droite graduée et intervalles : proposé le 2026-12-29, à valider.** 18 modèles à créer.
+**Droite graduée et intervalles : validé par David le 2026-12-29**, coups de pouce compris. 18 modèles à créer.
 
 11. Lire l'abscisse d'un point
     - M'entraîner : `a692569a`.
