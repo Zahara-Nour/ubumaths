@@ -10,7 +10,7 @@ status: modèles écrits, à créer en prod puis à relire
 
 - **État** : 29 objectifs et paquets validés par David le 2026-12-29. 40 modèles neufs écrits (specs vertes, tous
   photographiés sur téléphone, aucun énoncé coupé) ; 37 coups de pouce ajoutés aux 15 modèles publiés
-  (migration `20261229155621`).
+  (migration `20261229155931`).
 - **Prochaine action** : PR mergée → `db:migrate` ; David crée les brouillons (`create-questions --publier`, six dossiers),
   commit des ids, migration de rangement, relecture dans `/dev/modeles` (validation 3).
 - **En attente de David** : rien avant le merge.

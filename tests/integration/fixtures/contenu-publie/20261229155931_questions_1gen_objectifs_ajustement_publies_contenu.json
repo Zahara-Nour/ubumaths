@@ -1,5 +1,5 @@
 {
-	"migration": "supabase/migrations/20261229155621_questions_1gen_objectifs_ajustement_publies_contenu.sql",
+	"migration": "supabase/migrations/20261229155931_questions_1gen_objectifs_ajustement_publies_contenu.sql",
 	"modeles": [
 		{
 			"id": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
@@ -3562,7 +3562,7 @@
 								"```tableau-croise\nlignes: Fille ; Garçon\ncolonnes: Externe ; Demi-pensionnaire\nFille = {{oo}} ; {{on}}\nGarçon = {{no}} ; {{nn}}\ncoin: Sexe \\ Régime\n```"
 							]
 						},
-						"hint": "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que la somme des cases donne $12$."
+						"hint": "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que les quatre cases, sans les totaux, font $12$ en tout."
 					},
 					{
 						"blanks": [
@@ -3770,7 +3770,7 @@
 								"```tableau-croise\nlignes: Majeur ; Mineur\ncolonnes: Oui ; Non\nMajeur = {{oo}} ; {{on}}\nMineur = {{no}} ; {{nn}}\ncoin: Âge \\ Compétition\n```"
 							]
 						},
-						"hint": "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que la somme des cases donne $12$."
+						"hint": "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que les quatre cases, sans les totaux, font $12$ en tout."
 					},
 					{
 						"blanks": [
@@ -3978,7 +3978,7 @@
 								"```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Oui ; Non\nCarte = {{oo}} ; {{on}}\nEspèces = {{no}} ; {{nn}}\ncoin: Paiement \\ Promotion\n```"
 							]
 						},
-						"hint": "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que la somme des cases donne $12$."
+						"hint": "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que les quatre cases, sans les totaux, font $12$ en tout."
 					}
 				],
 				"testSpecs": [

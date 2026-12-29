@@ -8,7 +8,7 @@ from pathlib import Path
 
 PARMI = "Le mot « parmi » dit quel groupe on regarde. Trouve l'effectif de ce groupe dans la ligne ou la colonne Total."
 ENSEMBLE = "On étudie tous les élèves du lycée. Par quel effectif faut-il alors diviser ?"
-BRUTES = "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que la somme des cases donne $12$."
+BRUTES = "Pour chaque case, relis la liste et compte ceux qui ont les deux caractères à la fois. Vérifie ensuite que les quatre cases, sans les totaux, font $12$ en tout."
 MOYEN = "L'abscisse du point moyen est la moyenne des $x_i$, son ordonnée est la moyenne des $y_i$."
 PROPORTION = "Les deux groupes n'ont pas le même effectif. Calcule d'abord l'effectif de chaque groupe, puis la part de ceux qui viennent à vélo."
 NUAGE = "Chaque colonne du tableau donne un point : $x_i$ se lit sur l'axe horizontal, $y_i$ sur l'axe vertical."
