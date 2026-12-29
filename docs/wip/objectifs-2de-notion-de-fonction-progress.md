@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 2, les paquets, groupe par groupe
+status: étape 3, écriture des 56 modèles neufs
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 2. Liste de 26 objectifs en 5 groupes validée par David le 2026-12-29.
-- **Prochaine action** : après validation du groupe 5, étape 3 : écrire les 56 modèles, un dossier par groupe.
-- **En attente de David** : la validation des paquets du groupe 5, « Fonctions en Python ».
+- **État** : étape 3. Liste (26 objectifs, 5 groupes) et paquets des 5 groupes validés par David le 2026-12-29. Aucun modèle écrit.
+- **Prochaine action** : écrire les 56 modèles (13 + 12 + 12 + 11 + 8), un dossier par groupe.
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
@@ -188,7 +188,7 @@ Pas pris : `7c07749c` (3e), oui / non sans calcul demandé ; `2f7df238` et `0f52
     - Me tester, à créer, une seule question, sans étapes : O22a, par le calcul (fonction affine) ; O22b, sur une
       courbe donnée (aire).
 
-**Fonctions en Python : proposé le 2026-12-29, à valider.** 8 modèles à créer. Pour écrire, l'élève tape du vrai code
+**Fonctions en Python : validé par David le 2026-12-29.** 8 modèles à créer. Pour écrire, l'élève tape du vrai code
 (`python-a-ecrire`), jugé sur des essais.
 
 23. Prévoir ce que renvoie l'appel d'une fonction
