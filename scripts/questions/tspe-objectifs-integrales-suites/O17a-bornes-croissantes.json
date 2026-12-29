@@ -1,0 +1,254 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > positivité et inégalités",
+		"point": "TSPE-481"
+	},
+	"title": "Comparer deux intégrales : cas 1",
+	"description": "Bornes dans l'ordre croissant.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{if:s>0|0|1}} }^{ {{if:s>0|1|{{n}}}} }x^{ {{p}} }\\,\\mathrm{d}x$ et $J=\\displaystyle\\int_{ {{if:s>0|0|1}} }^{ {{if:s>0|1|{{n}}}} }x^{ {{q}} }\\,\\mathrm{d}x$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $I{{if:s*(p-q)>0|<|>}}J$\n- $I{{if:s*(p-q)>0|>|<}}J$\n- $I=J$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Compare les fonctions sur l'intervalle donné, pas ailleurs : pour $x$ entre $0$ et $1$, $x^2\\leqslant x$, mais pour $x\\geqslant1$, $x^2\\geqslant x$."
+						},
+						{
+							"answer": "2",
+							"label": "Égales",
+							"message": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|Pour $x$ entre $0$ et $1$|Pour $x$ entre $1$ et ${{n}}$}}, une puissance de $x$ {{if:s>0|diminue|augmente}} quand l'exposant augmente : $x^{ {{p}} }{{if:s*(p-q)>0|\\leqslant |\\geqslant }}x^{ {{q}} }$.",
+					"Les bornes sont dans l'ordre croissant : l'ordre est conservé, donc $I{{if:s*(p-q)>0|<|>}}J$."
+				]
+			},
+			"hint": "Compare d'abord les deux fonctions entre les bornes. Regarde ensuite dans quel ordre sont les bornes."
+		},
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{if:s>0|0|1}} }^{ {{if:s>0|1|{{n}}}} }\\mathrm{e}^{ x^2 }\\,\\mathrm{d}x$ et $J=\\displaystyle\\int_{ {{if:s>0|0|1}} }^{ {{if:s>0|1|{{n}}}} }\\mathrm{e}^{ x }\\,\\mathrm{d}x$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $I{{if:s>0|<|>}}J$\n- $I{{if:s>0|>|<}}J$\n- $I=J$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Compare les fonctions sur l'intervalle donné, pas ailleurs : pour $x$ entre $0$ et $1$, $x^2\\leqslant x$, mais pour $x\\geqslant1$, $x^2\\geqslant x$."
+						},
+						{
+							"answer": "2",
+							"label": "Égales",
+							"message": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|Pour $x$ entre $0$ et $1$|Pour $x$ entre $1$ et ${{n}}$}}, $x^2{{if:s>0|\\leqslant |\\geqslant }}x$. La fonction exponentielle est croissante, donc $\\mathrm{e}^{ x^2 }{{if:s>0|\\leqslant |\\geqslant }}\\mathrm{e}^{ x }$.",
+					"Les bornes sont dans l'ordre croissant : l'ordre est conservé, donc $I{{if:s>0|<|>}}J$."
+				]
+			},
+			"hint": "Compare d'abord les deux fonctions entre les bornes. Regarde ensuite dans quel ordre sont les bornes."
+		},
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{if:s>0|1|\\mathrm{e}}} }^{ {{if:s>0|\\mathrm{e}|\\mathrm{e}^{ 2 }}} }(\\ln x)^2\\,\\mathrm{d}x$ et $J=\\displaystyle\\int_{ {{if:s>0|1|\\mathrm{e}}} }^{ {{if:s>0|\\mathrm{e}|\\mathrm{e}^{ 2 }}} }\\ln x\\,\\mathrm{d}x$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $I{{if:s>0|<|>}}J$\n- $I{{if:s>0|>|<}}J$\n- $I=J$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Regarde où se trouve $\\ln x$ par rapport à $1$ sur cet intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Égales",
+							"message": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre les bornes, $\\ln x$ est {{if:s>0|compris entre $0$ et $1$|supérieur ou égal à $1$}}, donc $(\\ln x)^2{{if:s>0|\\leqslant |\\geqslant }}\\ln x$.",
+					"Les bornes sont dans l'ordre croissant : l'ordre est conservé, donc $I{{if:s>0|<|>}}J$."
+				]
+			},
+			"hint": "Entre quelles valeurs se trouve $\\ln x$ sur cet intervalle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "2",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "2",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les fonctions sur l'intervalle donné, pas ailleurs : pour $x$ entre $0$ et $1$, $x^2\\leqslant x$, mais pour $x\\geqslant1$, $x^2\\geqslant x$."
+			}
+		},
+		{
+			"description": "Égales",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "2",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les fonctions sur l'intervalle donné, pas ailleurs : pour $x$ entre $0$ et $1$, $x^2\\leqslant x$, mais pour $x\\geqslant1$, $x^2\\geqslant x$."
+			}
+		},
+		{
+			"description": "Égales",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde où se trouve $\\ln x$ par rapport à $1$ sur cet intervalle."
+			}
+		},
+		{
+			"description": "Égales",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+			}
+		}
+	]
+}

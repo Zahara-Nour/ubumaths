@@ -1,0 +1,18 @@
+{
+	"Il manque la largeur de l'intervalle : une constante $m$ intégrée de $a$ à $b$ donne $m(b-a)$.": "Il manque la largeur de l'intervalle : une constante $m$ intégrée de $a$ à $b$ donne $m \\left( b - a \\right)$.",
+	"La largeur de l'intervalle est $b-a$, pas $b$.": "La largeur de l'intervalle est $b - a$, pas $b$.",
+	"Dérive ta primitive de $x^{ 3 }$ pour vérifier le facteur.": "Dérive ta primitive de $x^3$ pour vérifier le facteur.",
+	"Vérifie l'intégrale de $x^{ 3 }$ entre $0$ et $1$.": "Vérifie l'intégrale de $x^3$ entre $0$ et $1$.",
+	"Vérifie l'intégrale de $x^{ 2 }$ entre $0$ et $1$.": "Vérifie l'intégrale de $x^2$ entre $0$ et $1$.",
+	"Vérifie l'intégrale de $x^{ 4 }$ entre $0$ et $1$.": "Vérifie l'intégrale de $x^4$ entre $0$ et $1$.",
+	"La fonction à intégrer dans $I_{n+1}-I_n$ garde un signe constant entre les bornes : on peut conclure.": "La fonction à intégrer dans $I_{n + 1} - I_n$ garde un signe constant entre les bornes : on peut conclure.",
+	"D'après la relation de Chasles, $I_{n+1}-I_n$ est l'intégrale de $n$ à $n+1$ : la fonction y est positive.": "D'après la relation de Chasles, $I_{n + 1} - I_n$ est l'intégrale de $n$ à $n + 1$ : la fonction y est positive.",
+	"D'après la relation de Chasles, $I_{n+1}-I_n$ est l'intégrale de $-n-1$ à $-n$ : la fonction y est positive.": "D'après la relation de Chasles, $I_{n + 1} - I_n$ est l'intégrale de $-n - 1$ à $-n$ : la fonction y est positive.",
+	"$x-3$ est négatif quand $x<3$ : regarde ce qui se passe pour les petites valeurs de $n$.": "$x - 3$ est négatif quand $x < 3$ : regarde ce qui se passe pour les petites valeurs de $n$.",
+	"$x-3$ est positif quand $x>3$ : regarde ce qui se passe pour les grandes valeurs de $n$.": "$x - 3$ est positif quand $x > 3$ : regarde ce qui se passe pour les grandes valeurs de $n$.",
+	"C'est l'intégrale de $3x^n$ qui tend vers $0$. Que devient $3$ moins cette intégrale ?": "C'est l'intégrale de $3 x^n$ qui tend vers $0$. Que devient $3$ moins cette intégrale ?",
+	"Tu as pris la valeur en $x=1$ : c'est l'intégrale entière qu'il faut encadrer.": "Tu as pris la valeur en $x = 1$ : c'est l'intégrale entière qu'il faut encadrer.",
+	"On part de $I_{n+1}$ : la dérivée de $x^{n+1}$ est $(n+1)x^n$.": "On part de $I_{n + 1}$ : la dérivée de $x^{n + 1}$ est $\\left( n + 1 \\right) x^n$.",
+	"On part de $I_{n+1}$ : la dérivée de $(\\ln x)^{n+1}$ est $(n+1)\\times\\dfrac{1}{x}\\times(\\ln x)^n$.": "On part de $I_{n + 1}$ : la dérivée de $(\\ln x)^{n+1}$ est $(n+1)\\times\\dfrac{1}{x}\\times(\\ln x)^n$.",
+	"Rang décalé : pour trouver le premier terme cherché, on remplace $n$ par $0$, donc $n+1$ par $1$.": "Rang décalé : pour trouver le premier terme cherché, on remplace $n$ par $0$, donc $n + 1$ par $1$."
+}

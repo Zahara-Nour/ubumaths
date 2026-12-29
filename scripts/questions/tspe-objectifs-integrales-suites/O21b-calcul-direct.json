@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > suites d'intégrales",
+		"point": "TSPE-491"
+	},
+	"title": "Trouver la limite d'une suite d'intégrales : cas 2",
+	"description": "Intégrale qui se calcule en fonction de n.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n\\geqslant1$, on pose $I_n=\\displaystyle\\int_{ 1 }^{ n }\\dfrac{ {{k}} }{ x^2 }\\,\\mathrm{d}x$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}I_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "C'est la limite de la fonction, pas celle de l'intégrale. Calcule $I_n$ en fonction de $n$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "L'intervalle s'agrandit, mais $I_n$ reste bornée. Calcule-la en fonction de $n$."
+						},
+						{
+							"answer": "-{{k}}",
+							"label": "Signe",
+							"message": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$, et la valeur en $1$ se retranche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I_n=\\left[-\\dfrac{ {{k}} }{x}\\right]_{ 1 }^{ n }={{k}}-\\dfrac{ {{k}} }{n}$.",
+					"$\\dfrac{ {{k}} }{n}$ tend vers $0$, donc $I_n$ tend vers ${{k}}$."
+				]
+			},
+			"hint": "On connaît une primitive : calcule $I_n$ en fonction de $n$, puis cherche sa limite."
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant0$, on pose $I_n=\\displaystyle\\int_{ 0 }^{ n }{{k}}\\mathrm{e}^{ -{{a}}x }\\,\\mathrm{d}x$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}I_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["k != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "C'est la limite de la fonction, pas celle de l'intégrale. Calcule $I_n$ en fonction de $n$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "L'intervalle s'agrandit, mais $I_n$ reste bornée. Calcule-la en fonction de $n$."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Facteur oublié",
+							"message": "Dérive ta primitive de $\\mathrm{e}^{ -{{a}}x }$ : le facteur n'est pas le bon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I_n=\\left[-{{eval:k/a}}\\mathrm{e}^{ -{{a}}x }\\right]_{ 0 }^{ n }={{eval:k/a}}-{{eval:k/a}}\\mathrm{e}^{ -{{a}}n }$.",
+					"$\\mathrm{e}^{ -{{a}}n }$ tend vers $0$, donc $I_n$ tend vers ${{eval:k/a}}$."
+				]
+			},
+			"hint": "On connaît une primitive : calcule $I_n$ en fonction de $n$, puis cherche sa limite."
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant1$, on pose $I_n=\\displaystyle\\int_{ 1 }^{ n }\\dfrac{ {{k}} }{ x }\\,\\mathrm{d}x$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}I_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "C'est la limite de la fonction, pas celle de l'intégrale. Calcule $I_n$ en fonction de $n$."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Limite finie",
+							"message": "Une primitive de $\\dfrac{1}{x}$ est $\\ln$ : que vaut la limite de $\\ln n$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I_n=\\left[{{k}}\\ln x\\right]_{ 1 }^{ n }={{k}}\\ln n$.",
+					"$\\ln n$ tend vers $+\\infty$, donc $I_n$ aussi."
+				]
+			},
+			"hint": "On connaît une primitive : calcule $I_n$ en fonction de $n$, puis cherche sa limite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de la fonction, pas celle de l'intégrale. Calcule $I_n$ en fonction de $n$."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle s'agrandit, mais $I_n$ reste bornée. Calcule-la en fonction de $n$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$, et la valeur en $1$ se retranche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de la fonction, pas celle de l'intégrale. Calcule $I_n$ en fonction de $n$."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle s'agrandit, mais $I_n$ reste bornée. Calcule-la en fonction de $n$."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive de $\\mathrm{e}^{ -2x }$ : le facteur n'est pas le bon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de la fonction, pas celle de l'intégrale. Calcule $I_n$ en fonction de $n$."
+			}
+		},
+		{
+			"description": "Limite finie",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $\\dfrac{1}{x}$ est $\\ln$ : que vaut la limite de $\\ln n$ ?"
+			}
+		}
+	]
+}
