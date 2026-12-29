@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-036"
+	},
+	"title": "Retrouver un nombre positif à partir d'une de ses puissances : cas 2",
+	"description": "Équation k × xⁿ = b.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nombre positif $x$ tel que ${{k}}\\times x^{ {{n}} }={{b}}$ est $x\\approx ?$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "30..200"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"abs((b/k)^(1/n)-round((b/k)^(1/n))) > 0.02",
+				"abs(((b/k)^(1/n))-(b^(1/n))) > 0.03",
+				"abs(((b/k)^(1/n))-(b^(1/n)/k)) > 0.03",
+				"abs(((b/k)^(1/n))-(b/k)) > 0.03",
+				"abs((b^(1/n))-(b^(1/n)/k)) > 0.03",
+				"abs((b^(1/n))-(b/k)) > 0.03",
+				"abs((b^(1/n)/k)-(b/k)) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*((b/k)^(1/n)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(b^(1/n)))/100;a2}}",
+							"label": "Facteur oublié",
+							"message": "Divise d'abord par ${{k}}$ : la puissance ne porte que sur $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(b^(1/n)/k))/100;a2}}",
+							"label": "Division en dernier",
+							"message": "Divise d'abord par ${{k}}$ : la puissance ne porte que sur $x$."
+						},
+						{
+							"answer": "{{eval:round(100*(b/k))/100;a2}}",
+							"label": "Puissance oubliée",
+							"message": "C'est la puissance de $x$, pas encore $x$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{k}}$ : $x^{ {{n}} }=\\dfrac{ {{b}} }{ {{k}} }$.",
+					"Donc $x=\\left(\\dfrac{ {{b}} }{ {{k}} }\\right)^{1/{{n}} }\\approx{{eval:round(100*(b/k)^(1/n))/100;a2}}$."
+				]
+			},
+			"hint": "Commence par isoler la puissance."
+		},
+		{
+			"statement": "Le nombre positif $x$ tel que ${{k}}\\times x^{ {{n}} }={{b}}$ est $x=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3|5|6|7"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:k*r^n"
+				}
+			],
+			"conditions": ["b <= 900"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}^{\\frac{1}{ {{n}} }}",
+							"label": "Facteur oublié",
+							"message": "Divise d'abord par ${{k}}$ : la puissance ne porte que sur $x$."
+						},
+						{
+							"answer": "({{eval:b-k}})^{\\frac{1}{ {{n}} }}",
+							"label": "Soustraction",
+							"message": "Le facteur ${{k}}$ multiplie la puissance : on divise, on ne soustrait pas."
+						},
+						{
+							"answer": "{{eval:b/k}}",
+							"label": "Puissance oubliée",
+							"message": "C'est la puissance de $x$, pas encore $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{k}}$ : $x^{ {{n}} }={{eval:b/k}}$.",
+					"${{r}}^{ {{n}} }={{eval:b/k}}$, donc $x={{r}}$."
+				]
+			},
+			"hint": "Commence par isoler la puissance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"b": "60",
+				"n": "3"
+			},
+			"answers": ["2.29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"b": "60",
+				"n": "3"
+			},
+			"answers": ["3.91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise d'abord par $5$ : la puissance ne porte que sur $x$."
+			}
+		},
+		{
+			"description": "Division en dernier",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"b": "60",
+				"n": "3"
+			},
+			"answers": ["0.78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise d'abord par $5$ : la puissance ne porte que sur $x$."
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"b": "60",
+				"n": "3"
+			},
+			"answers": ["12.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la puissance de $x$, pas encore $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"r": "2",
+				"n": "4",
+				"b": "80"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"r": "2",
+				"n": "4",
+				"b": "80"
+			},
+			"answers": ["80^{\\frac{1}{ 4 }}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise d'abord par $5$ : la puissance ne porte que sur $x$."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"r": "2",
+				"n": "4",
+				"b": "80"
+			},
+			"answers": ["(75)^{\\frac{1}{ 4 }}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $5$ multiplie la puissance : on divise, on ne soustrait pas."
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"r": "2",
+				"n": "4",
+				"b": "80"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la puissance de $x$, pas encore $x$."
+			}
+		}
+	]
+}

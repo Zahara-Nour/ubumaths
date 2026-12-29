@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-036"
+	},
+	"title": "Retrouver un nombre positif à partir d'une de ses puissances : cas 1",
+	"description": "Équation xⁿ = b.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nombre positif $x$ tel que $x^{ {{n}} }={{b}}$ est $x\\approx ?$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6..90"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [
+				"abs(b^(1/n)-round(b^(1/n))) > 0.02",
+				"abs((b^(1/n))-(b/n)) > 0.03",
+				"abs((b^(1/n))-(b^0.5)) > 0.03",
+				"abs((b/n)-(b^0.5)) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(b^(1/n)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(b/n))/100;a2}}",
+							"label": "Division par n",
+							"message": "L'exposant ne divise pas ${{b}}$ : cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$."
+						},
+						{
+							"answer": "{{eval:round(100*(b^0.5))/100;a2}}",
+							"label": "Racine carrée",
+							"message": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance ${{n}}$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre positif cherché est $x={{b}}^{1/{{n}} }$.",
+					"À la calculatrice : $x\\approx{{eval:round(100*b^(1/n))/100;a2}}$."
+				]
+			},
+			"hint": "Quel exposant annule l'effet de la puissance ${{n}}$ ?"
+		},
+		{
+			"statement": "Le nombre positif $x$ tel que $x^{ {{n}} }={{b}}$ est $x=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:r^n"
+				}
+			],
+			"conditions": ["b <= 700"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{b}} }{ {{n}} }",
+							"label": "Division par n",
+							"message": "L'exposant ne divise pas ${{b}}$ : cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$."
+						},
+						{
+							"answer": "\\sqrt{ {{b}} }",
+							"label": "Racine carrée",
+							"message": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance ${{n}}$."
+						},
+						{
+							"answer": "{{b}}^{ {{n}} }",
+							"label": "Puissance n-ième",
+							"message": "Tu as élevé à la puissance ${{n}}$ : cherche au contraire le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$.",
+					"${{r}}^{ {{n}} }={{b}}$, donc $x={{r}}$."
+				]
+			},
+			"hint": "Quel nombre positif, élevé à la puissance ${{n}}$, donne ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"n": "5"
+			},
+			"answers": ["2.09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par n",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"n": "5"
+			},
+			"answers": ["8.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne divise pas $40$ : cherche le nombre positif qui, élevé à la puissance $5$, donne $40$."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"n": "5"
+			},
+			"answers": ["6.32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "3",
+				"b": "125"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par n",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "3",
+				"b": "125"
+			},
+			"answers": ["\\frac{ 125 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne divise pas $125$ : cherche le nombre positif qui, élevé à la puissance $3$, donne $125$."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "3",
+				"b": "125"
+			},
+			"answers": ["\\sqrt{ 125 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance $3$."
+			}
+		},
+		{
+			"description": "Puissance n-ième",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "3",
+				"b": "125"
+			},
+			"answers": ["125^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé à la puissance $3$ : cherche au contraire le nombre positif qui, élevé à la puissance $3$, donne $125$."
+			}
+		}
+	]
+}

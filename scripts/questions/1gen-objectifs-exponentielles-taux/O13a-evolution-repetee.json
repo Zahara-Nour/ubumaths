@@ -1,0 +1,249 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > taux d'évolution moyen",
+		"point": "1GEN-037"
+	},
+	"title": "Calculer le taux moyen quand une évolution se répète",
+	"description": "Une évolution répétée, puis une autre.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un loyer augmente de ${{a}}\\,\\%$ par an pendant ${{n}}$ ans, puis baisse de ${{b}}\\,\\%$ l'année suivante.\n\nLe taux d'évolution moyen par an est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "5..20"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"abs((100*(((1+a/100)^n*(1-b/100)^1)^(1/(n+1))-1))-(100*(((1+a/100)*(1-b/100))^(1/2)-1))) > 0.03",
+				"abs((100*(((1+a/100)^n*(1-b/100)^1)^(1/(n+1))-1))-((n*(0+a)+1*(0-b))/(n+1))) > 0.03",
+				"abs((100*(((1+a/100)^n*(1-b/100)^1)^(1/(n+1))-1))-(100*(((1+a/100)^n*(1-b/100)^1)-1))) > 0.03",
+				"abs((100*(((1+a/100)*(1-b/100))^(1/2)-1))-((n*(0+a)+1*(0-b))/(n+1))) > 0.03",
+				"abs((100*(((1+a/100)*(1-b/100))^(1/2)-1))-(100*(((1+a/100)^n*(1-b/100)^1)-1))) > 0.03",
+				"abs(((n*(0+a)+1*(0-b))/(n+1))-(100*(((1+a/100)^n*(1-b/100)^1)-1))) > 0.03",
+				"abs(100*(((1+a/100)^n*(1-b/100)^1)^(1/(n+1))-1)) > 0.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(100*(((1+a/100)^n*(1-b/100)^1)^(1/(n+1))-1)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(100*(((1+a/100)*(1-b/100))^(1/2)-1)))/100;a2}}",
+							"label": "Répétition oubliée",
+							"message": "Il y a plus de deux évolutions : celle qui se répète compte à chaque fois."
+						},
+						{
+							"answer": "{{eval:round(100*((n*(0+a)+1*(0-b))/(n+1)))/100;a2}}",
+							"label": "Moyenne des taux",
+							"message": "Les évolutions se multiplient : on ne fait pas la moyenne des pourcentages."
+						},
+						{
+							"answer": "{{eval:round(100*(100*(((1+a/100)^n*(1-b/100)^1)-1)))/100;a2}}",
+							"label": "Taux global",
+							"message": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient multiplicateur global : ${{eval:1+a/100;d}}^{ {{n}} }\\times{{eval:1-b/100;d}}\\approx{{eval:round(10000*(1+a/100)^n*(1-b/100)^1)/10000;a4}}$.",
+					"Il y a ${{eval:n+1}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*(1+a/100)^n*(1-b/100)^1)/10000;a4}}^{1/{{eval:n+1}} }$.",
+					"À la calculatrice : $t\\approx{{eval:round(100*(100*(((1+a/100)^n*(1-b/100)^1)^(1/(n+1))-1)))/100;a2}}$."
+				]
+			},
+			"hint": "Compte toutes les évolutions, une par période. Par combien multiplie-t-on à chaque fois ?"
+		},
+		{
+			"statement": "Le nombre de visiteurs d'un musée baisse de ${{b}}\\,\\%$ par mois pendant $2$ mois, puis augmente de ${{a}}\\,\\%$ par mois pendant ${{n}}$ mois.\n\nLe taux d'évolution moyen par mois est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..15"
+				},
+				{
+					"name": "b",
+					"expression": "5..20"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"abs((100*(((1-b/100)^2*(1+a/100)^n)^(1/(2+n))-1))-(100*(((1-b/100)*(1+a/100))^(1/2)-1))) > 0.03",
+				"abs((100*(((1-b/100)^2*(1+a/100)^n)^(1/(2+n))-1))-((2*(0-b)+n*(0+a))/(2+n))) > 0.03",
+				"abs((100*(((1-b/100)^2*(1+a/100)^n)^(1/(2+n))-1))-(100*(((1-b/100)^2*(1+a/100)^n)-1))) > 0.03",
+				"abs((100*(((1-b/100)*(1+a/100))^(1/2)-1))-((2*(0-b)+n*(0+a))/(2+n))) > 0.03",
+				"abs((100*(((1-b/100)*(1+a/100))^(1/2)-1))-(100*(((1-b/100)^2*(1+a/100)^n)-1))) > 0.03",
+				"abs(((2*(0-b)+n*(0+a))/(2+n))-(100*(((1-b/100)^2*(1+a/100)^n)-1))) > 0.03",
+				"abs(100*(((1-b/100)^2*(1+a/100)^n)^(1/(2+n))-1)) > 0.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(100*(((1-b/100)^2*(1+a/100)^n)^(1/(2+n))-1)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(100*(((1-b/100)*(1+a/100))^(1/2)-1)))/100;a2}}",
+							"label": "Répétition oubliée",
+							"message": "Il y a plus de deux évolutions : celle qui se répète compte à chaque fois."
+						},
+						{
+							"answer": "{{eval:round(100*((2*(0-b)+n*(0+a))/(2+n)))/100;a2}}",
+							"label": "Moyenne des taux",
+							"message": "Les évolutions se multiplient : on ne fait pas la moyenne des pourcentages."
+						},
+						{
+							"answer": "{{eval:round(100*(100*(((1-b/100)^2*(1+a/100)^n)-1)))/100;a2}}",
+							"label": "Taux global",
+							"message": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient multiplicateur global : ${{eval:1-b/100;d}}^2\\times{{eval:1+a/100;d}}^{ {{n}} }\\approx{{eval:round(10000*(1-b/100)^2*(1+a/100)^n)/10000;a4}}$.",
+					"Il y a ${{eval:2+n}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*(1-b/100)^2*(1+a/100)^n)/10000;a4}}^{1/{{eval:2+n}} }$.",
+					"À la calculatrice : $t\\approx{{eval:round(100*(100*(((1-b/100)^2*(1+a/100)^n)^(1/(2+n))-1)))/100;a2}}$."
+				]
+			},
+			"hint": "Compte toutes les évolutions, une par période. Par combien multiplie-t-on à chaque fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8",
+				"n": "3"
+			},
+			"answers": ["1.59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8",
+				"n": "3"
+			},
+			"answers": ["-1.71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a plus de deux évolutions : celle qui se répète compte à chaque fois."
+			}
+		},
+		{
+			"description": "Moyenne des taux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8",
+				"n": "3"
+			},
+			"answers": ["1.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les évolutions se multiplient : on ne fait pas la moyenne des pourcentages."
+			}
+		},
+		{
+			"description": "Taux global",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8",
+				"n": "3"
+			},
+			"answers": ["6.50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["0.94"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["-3.30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a plus de deux évolutions : celle qui se répète compte à chaque fois."
+			}
+		},
+		{
+			"description": "Moyenne des taux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["1.67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les évolutions se multiplient : on ne fait pas la moyenne des pourcentages."
+			}
+		},
+		{
+			"description": "Taux global",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["5.78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+			}
+		}
+	]
+}

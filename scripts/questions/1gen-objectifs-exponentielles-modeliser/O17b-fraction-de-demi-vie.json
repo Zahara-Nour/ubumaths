@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-032"
+	},
+	"title": "Calculer une valeur à n'importe quel instant d'une évolution exponentielle : cas 2",
+	"description": "Fraction de demi-vie, sans la formule.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un échantillon contient ${{k}}~\\unit{mg}$ d'un produit radioactif de demi-vie ${{d}}$ jours : tous les ${{d}}$ jours, la masse est divisée par $2$.\n\nAu bout de ${{T}}$ jours, il reste environ $?~\\unit{mg}$ (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "200|300|500|800"
+				},
+				{
+					"name": "d",
+					"expression": "4|8|12|20"
+				},
+				{
+					"name": "x",
+					"expression": "1.5|2.5|1.25|2.25|0.5"
+				},
+				{
+					"name": "T",
+					"expression": "eval:d*x"
+				}
+			],
+			"conditions": [
+				"abs((k*0.5^x)-(k*0.5^(floor(x)))) > 1.5",
+				"abs((k*0.5^x)-(k/(2*x))) > 1.5",
+				"abs((k*0.5^x)-(k-(k*0.5^x))) > 1.5",
+				"abs((k*0.5^(floor(x)))-(k/(2*x))) > 1.5",
+				"abs((k*0.5^(floor(x)))-(k-(k*0.5^x))) > 1.5",
+				"abs((k/(2*x))-(k-(k*0.5^x))) > 1.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(k*0.5^x)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(k*0.5^(floor(x)))}}",
+							"label": "Périodes entières seulement",
+							"message": "La dernière période n'est pas finie, mais elle compte : l'exposant n'est pas entier."
+						},
+						{
+							"answer": "{{eval:round(k/(2*x))}}",
+							"label": "Division par le double",
+							"message": "À chaque période, on divise par $2$ ce qui reste : c'est une puissance."
+						},
+						{
+							"answer": "{{eval:round(k-(k*0.5^x))}}",
+							"label": "Masse disparue",
+							"message": "C'est ce qui a disparu : on demande ce qui reste."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{T}}$ jours, il y a $\\dfrac{ {{T}} }{ {{d}} }={{x}}$ périodes de ${{d}}$ jours.",
+					"${{k}}\\times0{,}5^{ {{x}} }\\approx{{eval:round(k*0.5^x)}}$."
+				]
+			},
+			"hint": "Combien de périodes de ${{d}}$ jours cette durée contient-elle ?"
+		},
+		{
+			"statement": "Une culture compte ${{k}}$ bactéries. Leur nombre double toutes les ${{d}}$ heures.\n\nAu bout de ${{T}}$ heures, il y a environ $?$ bactéries (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "100|150|200|300"
+				},
+				{
+					"name": "d",
+					"expression": "4|8|12"
+				},
+				{
+					"name": "x",
+					"expression": "1.5|2.5|1.25|2.25|0.5"
+				},
+				{
+					"name": "T",
+					"expression": "eval:d*x"
+				}
+			],
+			"conditions": [
+				"abs((k*2^x)-(k*2^(floor(x)))) > 1.5",
+				"abs((k*2^x)-(k*2*x)) > 1.5",
+				"abs((k*2^(floor(x)))-(k*2*x)) > 1.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(k*2^x)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(k*2^(floor(x)))}}",
+							"label": "Périodes entières seulement",
+							"message": "La dernière période n'est pas finie, mais elle compte : l'exposant n'est pas entier."
+						},
+						{
+							"answer": "{{eval:round(k*2*x)}}",
+							"label": "Produit au lieu de puissance",
+							"message": "À chaque période, on multiplie par $2$ : c'est une puissance."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{T}}$ heures, il y a $\\dfrac{ {{T}} }{ {{d}} }={{x}}$ périodes de ${{d}}$ heures.",
+					"${{k}}\\times2^{ {{x}} }\\approx{{eval:round(k*2^x)}}$."
+				]
+			},
+			"hint": "Combien de périodes de ${{d}}$ heures cette durée contient-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"d": "8",
+				"x": "2.5",
+				"T": "20"
+			},
+			"answers": ["88"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périodes entières seulement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"d": "8",
+				"x": "2.5",
+				"T": "20"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière période n'est pas finie, mais elle compte : l'exposant n'est pas entier."
+			}
+		},
+		{
+			"description": "Division par le double",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"d": "8",
+				"x": "2.5",
+				"T": "20"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque période, on divise par $2$ ce qui reste : c'est une puissance."
+			}
+		},
+		{
+			"description": "Masse disparue",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"d": "8",
+				"x": "2.5",
+				"T": "20"
+			},
+			"answers": ["412"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui a disparu : on demande ce qui reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "100",
+				"d": "4",
+				"x": "1.5",
+				"T": "6"
+			},
+			"answers": ["283"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périodes entières seulement",
+			"variationIndex": 1,
+			"variables": {
+				"k": "100",
+				"d": "4",
+				"x": "1.5",
+				"T": "6"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière période n'est pas finie, mais elle compte : l'exposant n'est pas entier."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"k": "100",
+				"d": "4",
+				"x": "1.5",
+				"T": "6"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque période, on multiplie par $2$ : c'est une puissance."
+			}
+		}
+	]
+}

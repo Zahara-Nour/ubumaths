@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > taux d'évolution moyen",
+		"point": "1GEN-040"
+	},
+	"title": "Calculer un taux d'évolution moyen entre un départ et une arrivée : cas 1",
+	"description": "Deux valeurs données, hausse ou baisse.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "En ${{n}}$ ans, le nombre d'adhérents d'une association est passé de ${{v}}$ à ${{w}}$.\n\nLe taux d'évolution moyen par an est $t\\approx ?\\,\\%$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..18"
+				},
+				{
+					"name": "v",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "h",
+					"expression": "15|20|30|45|60|80"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "w",
+					"expression": "eval:v*(1+h/100)"
+				}
+			],
+			"conditions": [
+				"abs((100*((1+h/100)^(1/(n))-1))-(100*((1+h/100)-1)/(n))) > 0.03",
+				"abs((100*((1+h/100)^(1/(n))-1))-(100*(1+h/100)^(1/(n)))) > 0.03",
+				"abs((100*((1+h/100)^(1/(n))-1))-(100*((1+h/100)-1))) > 0.03",
+				"abs((100*((1+h/100)-1)/(n))-(100*(1+h/100)^(1/(n)))) > 0.03",
+				"abs((100*((1+h/100)-1)/(n))-(100*((1+h/100)-1))) > 0.03",
+				"abs((100*(1+h/100)^(1/(n)))-(100*((1+h/100)-1))) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(100*((1+h/100)^(1/(n))-1)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(100*((1+h/100)-1)/(n)))/100;a2}}",
+							"label": "Taux global divisé",
+							"message": "Les évolutions successives se multiplient : on ne divise pas le taux global."
+						},
+						{
+							"answer": "{{eval:round(100*(100*(1+h/100)^(1/(n))))/100;a2}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{eval:round(100*(100*((1+h/100)-1)))/100;a2}}",
+							"label": "Taux global",
+							"message": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur global est $\\dfrac{ {{w}} }{ {{v}} }={{eval:1+h/100;d}}$, pour ${{n}}$ évolutions.",
+					"Donc $1+\\dfrac{t}{100}={{eval:1+h/100;d}}^{1/{{eval:n}} }$.",
+					"À la calculatrice : $t\\approx{{eval:round(100*(100*((1+h/100)^(1/(n))-1)))/100;a2}}$."
+				]
+			},
+			"hint": "Cherche le nombre qui, élevé à la puissance ${{n}}$, donne le coefficient multiplicateur global."
+		},
+		{
+			"statement": "En ${{n}}$ mois, le stock d'un magasin est passé de ${{v}}$ à ${{w}}$ articles.\n\nLe taux d'évolution moyen par mois est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..18"
+				},
+				{
+					"name": "v",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "h",
+					"expression": "15|20|30|40|55"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				},
+				{
+					"name": "w",
+					"expression": "eval:v*(1-h/100)"
+				}
+			],
+			"conditions": [
+				"abs((100*((1-h/100)^(1/(n))-1))-(100*((1-h/100)-1)/(n))) > 0.03",
+				"abs((100*((1-h/100)^(1/(n))-1))-(100*(1-h/100)^(1/(n)))) > 0.03",
+				"abs((100*((1-h/100)^(1/(n))-1))-(100*((1-h/100)-1))) > 0.03",
+				"abs((100*((1-h/100)^(1/(n))-1))-(0-(100*((1-h/100)^(1/(n))-1)))) > 0.03",
+				"abs((100*((1-h/100)-1)/(n))-(100*(1-h/100)^(1/(n)))) > 0.03",
+				"abs((100*((1-h/100)-1)/(n))-(100*((1-h/100)-1))) > 0.03",
+				"abs((100*((1-h/100)-1)/(n))-(0-(100*((1-h/100)^(1/(n))-1)))) > 0.03",
+				"abs((100*(1-h/100)^(1/(n)))-(100*((1-h/100)-1))) > 0.03",
+				"abs((100*(1-h/100)^(1/(n)))-(0-(100*((1-h/100)^(1/(n))-1)))) > 0.03",
+				"abs((100*((1-h/100)-1))-(0-(100*((1-h/100)^(1/(n))-1)))) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(100*((1-h/100)^(1/(n))-1)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(100*((1-h/100)-1)/(n)))/100;a2}}",
+							"label": "Taux global divisé",
+							"message": "Les évolutions successives se multiplient : on ne divise pas le taux global."
+						},
+						{
+							"answer": "{{eval:round(100*(100*(1-h/100)^(1/(n))))/100;a2}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{eval:round(100*(100*((1-h/100)-1)))/100;a2}}",
+							"label": "Taux global",
+							"message": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+						},
+						{
+							"answer": "{{eval:round(100*(0-(100*((1-h/100)^(1/(n))-1))))/100;a2}}",
+							"label": "Signe oublié",
+							"message": "La quantité diminue : le taux est négatif."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur global est $\\dfrac{ {{w}} }{ {{v}} }={{eval:1-h/100;d}}$, pour ${{n}}$ évolutions.",
+					"Donc $1+\\dfrac{t}{100}={{eval:1-h/100;d}}^{1/{{eval:n}} }$.",
+					"À la calculatrice : $t\\approx{{eval:round(100*(100*((1-h/100)^(1/(n))-1)))/100;a2}}$."
+				]
+			},
+			"hint": "Cherche le nombre qui, élevé à la puissance ${{n}}$, donne le coefficient multiplicateur global."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"h": "30",
+				"n": "5",
+				"v": "1000",
+				"w": "1300"
+			},
+			"answers": ["5.39"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux global divisé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"h": "30",
+				"n": "5",
+				"v": "1000",
+				"w": "1300"
+			},
+			"answers": ["6.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les évolutions successives se multiplient : on ne divise pas le taux global."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"h": "30",
+				"n": "5",
+				"v": "1000",
+				"w": "1300"
+			},
+			"answers": ["105.39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Taux global",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"h": "30",
+				"n": "5",
+				"v": "1000",
+				"w": "1300"
+			},
+			"answers": ["30.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"h": "40",
+				"n": "4",
+				"v": "1000",
+				"w": "600"
+			},
+			"answers": ["-11.99"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux global divisé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"h": "40",
+				"n": "4",
+				"v": "1000",
+				"w": "600"
+			},
+			"answers": ["-10.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les évolutions successives se multiplient : on ne divise pas le taux global."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"h": "40",
+				"n": "4",
+				"v": "1000",
+				"w": "600"
+			},
+			"answers": ["88.01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Taux global",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"h": "40",
+				"n": "4",
+				"v": "1000",
+				"w": "600"
+			},
+			"answers": ["-40.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'évolution sur toute la durée : on demande le taux moyen."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"h": "40",
+				"n": "4",
+				"v": "1000",
+				"w": "600"
+			},
+			"answers": ["11.99"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité diminue : le taux est négatif."
+			}
+		}
+	]
+}

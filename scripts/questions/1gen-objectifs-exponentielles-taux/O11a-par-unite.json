@@ -1,0 +1,343 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-038"
+	},
+	"title": "Trouver le pourcentage d'une évolution modélisée par une fonction exponentielle : cas 1",
+	"description": "Par unité de temps, hausse ou baisse.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nombre d'abonnés d'une chaîne au bout de $x$ mois est modélisé par $f(x)={{k}}\\times{{eval:1+t/100;d}}^x$.\n\nChaque mois, le nombre d'abonnés :\n\n```choix\nmelanger: non\n- augmente\n- diminue\n```\n\nde $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "3|4|7|12|15|25|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Compare à $1$ le nombre élevé à la puissance $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Écriture décimale",
+							"message": "Écris ce nombre en pourcentage."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1+t/100;d}}=1+{{eval:t/100;d}}$, et ${{eval:t/100;d}}={{t}}\\,\\%$.",
+					"Le nombre d'abonnés augmente de ${{t}}\\,\\%$ par mois."
+				]
+			},
+			"hint": "Pour une unité de temps de plus, par combien multiplie-t-on ? Compare ce nombre à $1$."
+		},
+		{
+			"statement": "La valeur d'une machine, en euros, au bout de $x$ années est modélisée par $f(x)={{k}}\\times{{eval:1-t/100;d}}^x$.\n\nChaque année, la valeur de la machine :\n\n```choix\nmelanger: non\n- augmente\n- diminue\n```\n\nde $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "4|8|12|15|20|30|35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sens",
+							"message": "Compare à $1$ le nombre élevé à la puissance $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100-t}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Écriture décimale",
+							"message": "Écris ce nombre en pourcentage."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:1-t/100;d}}=1-{{eval:t/100;d}}$, et ${{eval:t/100;d}}={{t}}\\,\\%$.",
+					"La valeur diminue de ${{t}}\\,\\%$ par an."
+				]
+			},
+			"hint": "Pour une unité de temps de plus, par combien multiplie-t-on ? Compare ce nombre à $1$."
+		},
+		{
+			"statement": "Le nombre de bactéries d'une culture au bout de $x$ heures est modélisé par $f(x)={{k}}\\times{{q}}^x$.\n\nChaque heure, le nombre de bactéries :\n\n```choix\nmelanger: non\n- augmente\n- diminue\n```\n\nde $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Compare à $1$ le nombre élevé à la puissance $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:100*q-100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*q}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Coefficient recopié",
+							"message": "C'est le nombre par lequel on multiplie, pas un pourcentage."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par ${{q}}$, c'est ajouter ${{eval:q-1}}$ fois la quantité, donc ${{eval:100*q-100}}\\,\\%$.",
+					"Le nombre de bactéries augmente de ${{eval:100*q-100}}\\,\\%$ par heure."
+				]
+			},
+			"hint": "Pour une unité de temps de plus, par combien multiplie-t-on ? Compare ce nombre à $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"t": "7",
+				"k": "500"
+			},
+			"answers": ["0", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"t": "7",
+				"k": "500"
+			},
+			"answers": ["1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à $1$ le nombre élevé à la puissance $x$."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"t": "7",
+				"k": "500"
+			},
+			"answers": ["0", "107"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"t": "7",
+				"k": "500"
+			},
+			"answers": ["0", "0.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"t": "15",
+				"k": "500"
+			},
+			"answers": ["1", "15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"t": "15",
+				"k": "500"
+			},
+			"answers": ["0", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à $1$ le nombre élevé à la puissance $x$."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"t": "15",
+				"k": "500"
+			},
+			"answers": ["1", "85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"t": "15",
+				"k": "500"
+			},
+			"answers": ["1", "0.15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"q": "2",
+				"k": "200"
+			},
+			"answers": ["0", "100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"q": "2",
+				"k": "200"
+			},
+			"answers": ["1", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à $1$ le nombre élevé à la puissance $x$."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"q": "2",
+				"k": "200"
+			},
+			"answers": ["0", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"q": "2",
+				"k": "200"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre par lequel on multiplie, pas un pourcentage."
+			}
+		}
+	]
+}

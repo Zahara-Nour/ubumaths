@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-033"
+	},
+	"title": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 4",
+	"description": "Produit de puissances de même exposant.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6"
+				},
+				{
+					"name": "b",
+					"expression": "3|4|7|10"
+				},
+				{
+					"name": "m",
+					"expression": "0.5|1.5|2.5|3.5|1.2|2.4"
+				}
+			],
+			"conditions": [
+				"a != b",
+				"abs(a*b-1) > 0.1",
+				"abs((a*b)-(a+b)) > 0.1",
+				"abs((a*b)-((a*b)^2)) > 0.1",
+				"abs((a+b)-((a*b)^2)) > 0.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b;d}}^{ {{m}} }",
+					"requiredForm": "power",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b;d}}^{ {{eval:2*m;d}} }",
+							"label": "Exposants ajoutés",
+							"message": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+						},
+						{
+							"answer": "{{eval:a+b;d}}^{ {{m}} }",
+							"label": "Nombres ajoutés",
+							"message": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même exposant : on multiplie les nombres, ${{a}}\\times{{b}}={{eval:a*b;d}}$.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }={{eval:a*b;d}}^{ {{m}} }$."
+				]
+			},
+			"hint": "Les nombres sont différents, mais que remarques-tu sur les exposants ?"
+		},
+		{
+			"statement": "$${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0.5|1.5|2.5"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				},
+				{
+					"name": "m",
+					"expression": "0.5|1.5|2.5|3.5|1.2|2.4"
+				}
+			],
+			"conditions": [
+				"a != b",
+				"abs(a*b-1) > 0.1",
+				"abs((a*b)-(a+b)) > 0.1",
+				"abs((a*b)-((a*b)^2)) > 0.1",
+				"abs((a+b)-((a*b)^2)) > 0.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b;d}}^{ {{m}} }",
+					"requiredForm": "power",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b;d}}^{ {{eval:2*m;d}} }",
+							"label": "Exposants ajoutés",
+							"message": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+						},
+						{
+							"answer": "{{eval:a+b;d}}^{ {{m}} }",
+							"label": "Nombres ajoutés",
+							"message": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même exposant : on multiplie les nombres, ${{a}}\\times{{b}}={{eval:a*b;d}}$.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }={{eval:a*b;d}}^{ {{m}} }$."
+				]
+			},
+			"hint": "Les nombres sont différents, mais que remarques-tu sur les exposants ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "1.5"
+			},
+			"answers": ["6^{ \\frac{3}{2} }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "1.5"
+			},
+			"answers": ["6^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "1.5"
+			},
+			"answers": ["5^{ \\frac{3}{2} }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2.5",
+				"b": "4",
+				"m": "0.5"
+			},
+			"answers": ["10^{ \\frac{1}{2} }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2.5",
+				"b": "4",
+				"m": "0.5"
+			},
+			"answers": ["10^{ 1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2.5",
+				"b": "4",
+				"m": "0.5"
+			},
+			"answers": ["6.5^{ \\frac{1}{2} }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux puissances ont le même exposant : on le garde, et on multiplie les nombres."
+			}
+		}
+	]
+}

@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-042"
+	},
+	"title": "Placer des points de la courbe d'une fonction k × aˣ",
+	"description": "Images à calculer.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)={{k}}\\times1.5^x$.\n\nPlace les points $A$, $B$, $C$ et $D$ de la courbe de $f$ d'abscisses $0$, $1$, $2$ et $3$.\n\n```courbe\nx: -1 ; 4\ny: -{{g}} ; {{eval:g*29}}\ngrille: 1 ; {{g}}\nplacer: A=(0 ; {{eval:k*1.5^0}}) ; B=(1 ; {{eval:k*1.5^1}}) ; C=(2 ; {{eval:k*1.5^2}}) ; D=(3 ; {{eval:k*1.5^3}})\ntaille: moyenne\ndescription: Repère : abscisses de 1 en 1, ordonnées de {{g}} en {{g}}.\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "1|2|5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:8*g"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$f(0)={{eval:k*1.5^0;d}}$, $f(1)={{eval:k*1.5^1;d}}$, $f(2)={{eval:k*1.5^2;d}}$, $f(3)={{eval:k*1.5^3;d}}$.",
+					"On place $A(0\\,;{{eval:k*1.5^0;d}})$, $B(1\\,;{{eval:k*1.5^1;d}})$, $C(2\\,;{{eval:k*1.5^2;d}})$ et $D(3\\,;{{eval:k*1.5^3;d}})$ : la courbe monte de plus en plus vite."
+				]
+			},
+			"hint": "Calcule les images de $0$, $1$, $2$ et $3$ : la puissance d'abord, puis la multiplication."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)={{k}}\\times0.5^x$.\n\nPlace les points $A$, $B$, $C$ et $D$ de la courbe de $f$ d'abscisses $0$, $1$, $2$ et $3$.\n\n```courbe\nx: -1 ; 4\ny: -{{g}} ; {{eval:g*18}}\ngrille: 1 ; {{g}}\nplacer: A=(0 ; {{eval:k*0.5^0}}) ; B=(1 ; {{eval:k*0.5^1}}) ; C=(2 ; {{eval:k*0.5^2}}) ; D=(3 ; {{eval:k*0.5^3}})\ntaille: moyenne\ndescription: Repère : abscisses de 1 en 1, ordonnées de {{g}} en {{g}}.\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "1|2|5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:16*g"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$f(0)={{eval:k*0.5^0;d}}$, $f(1)={{eval:k*0.5^1;d}}$, $f(2)={{eval:k*0.5^2;d}}$, $f(3)={{eval:k*0.5^3;d}}$.",
+					"On place $A(0\\,;{{eval:k*0.5^0;d}})$, $B(1\\,;{{eval:k*0.5^1;d}})$, $C(2\\,;{{eval:k*0.5^2;d}})$ et $D(3\\,;{{eval:k*0.5^3;d}})$ : la courbe descend de moins en moins vite."
+				]
+			},
+			"hint": "Calcule les images de $0$, $1$, $2$ et $3$ : la puissance d'abord, puis la multiplication."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)={{k}}\\times3^x$.\n\nPlace les points $A$, $B$, $C$ et $D$ de la courbe de $f$ d'abscisses $0$, $1$, $2$ et $3$.\n\n```courbe\nx: -1 ; 4\ny: -{{g}} ; {{eval:g*29}}\ngrille: 1 ; {{g}}\nplacer: A=(0 ; {{eval:k*3^0}}) ; B=(1 ; {{eval:k*3^1}}) ; C=(2 ; {{eval:k*3^2}}) ; D=(3 ; {{eval:k*3^3}})\ntaille: moyenne\ndescription: Repère : abscisses de 1 en 1, ordonnées de {{g}} en {{g}}.\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "1|2|5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:g"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$f(0)={{eval:k*3^0;d}}$, $f(1)={{eval:k*3^1;d}}$, $f(2)={{eval:k*3^2;d}}$, $f(3)={{eval:k*3^3;d}}$.",
+					"On place $A(0\\,;{{eval:k*3^0;d}})$, $B(1\\,;{{eval:k*3^1;d}})$, $C(2\\,;{{eval:k*3^2;d}})$ et $D(3\\,;{{eval:k*3^3;d}})$ : la courbe monte de plus en plus vite."
+				]
+			},
+			"hint": "Calcule les images de $0$, $1$, $2$ et $3$ : la puissance d'abord, puis la multiplication."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"k": "8"
+			},
+			"answers": ["0;8", "1;12", "2;18", "3;27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "valeur en 0 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"k": "8"
+			},
+			"answers": ["0;0", "1;12", "2;18", "3;27"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "évolution linéaire",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"k": "8"
+			},
+			"answers": ["0;8", "1;12", "2;16", "3;20"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"k": "16"
+			},
+			"answers": ["0;16", "1;8", "2;4", "3;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "valeur en 0 oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"k": "16"
+			},
+			"answers": ["0;0", "1;8", "2;4", "3;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "évolution linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"k": "16"
+			},
+			"answers": ["0;16", "1;12", "2;8", "3;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"k": "1"
+			},
+			"answers": ["0;1", "1;3", "2;9", "3;27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "valeur en 0 oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"k": "1"
+			},
+			"answers": ["0;0", "1;3", "2;9", "3;27"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "évolution linéaire",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"k": "1"
+			},
+			"answers": ["0;1", "1;3", "2;5", "3;7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Écrire la fonction exponentielle qui modélise une situation : cas 1",
+	"description": "Pourcentage ou facteur par unité de temps.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On injecte ${{k}}~\\unit{mg}$ d'un médicament dans le sang. Cette quantité baisse de ${{p}}\\,\\%$ par heure. On note $f(t)$ la quantité, en milligrammes, au bout de $t$ heures.\n\nEn fonction de $t$ : $f(t)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "k",
+					"expression": "eval:50*m"
+				},
+				{
+					"name": "p",
+					"expression": "8|12|15|18|22|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\times{{eval:1-p/100;d}}^t",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\times{{eval:p/100;d}}^t",
+							"label": "Taux pris pour le coefficient",
+							"message": "C'est seulement la part qui change : que devient la quantité entière ?"
+						},
+						{
+							"answer": "{{k}}-{{eval:k*p/100;d}}t",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+						},
+						{
+							"answer": "{{k}}\\times{{eval:1+p/100;d}}^t",
+							"label": "Sens",
+							"message": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de ${{p}}\\,\\%$, c'est multiplier par ${{eval:1-p/100;d}}$.",
+					"Au départ, $f(0)={{k}}$ : $f(t)={{k}}\\times{{eval:1-p/100;d}}^t$."
+				]
+			},
+			"hint": "Quelle est la quantité de départ ? Par combien est-elle multipliée pour une unité de temps de plus ?"
+		},
+		{
+			"statement": "Une forêt a une surface de ${{k}}$ hectares. Cette surface augmente de ${{p}}\\,\\%$ par an. On note $f(t)$ la surface, en hectares, au bout de $t$ années.\n\nEn fonction de $t$ : $f(t)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "k",
+					"expression": "eval:50*m"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\times{{eval:1+p/100;d}}^t",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\times{{eval:p/100;d}}^t",
+							"label": "Taux pris pour le coefficient",
+							"message": "C'est seulement la part qui change : que devient la quantité entière ?"
+						},
+						{
+							"answer": "{{k}}+{{eval:k*p/100;d}}t",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+						},
+						{
+							"answer": "{{k}}\\times{{eval:1-p/100;d}}^t",
+							"label": "Sens",
+							"message": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{p}}\\,\\%$, c'est multiplier par ${{eval:1+p/100;d}}$.",
+					"Au départ, $f(0)={{k}}$ : $f(t)={{k}}\\times{{eval:1+p/100;d}}^t$."
+				]
+			},
+			"hint": "Quelle est la quantité de départ ? Par combien est-elle multipliée pour une unité de temps de plus ?"
+		},
+		{
+			"statement": "Une culture compte ${{k}}$ bactéries. Leur nombre est multiplié par ${{q}}$ chaque jour. On note $f(t)$ le nombre de bactéries au bout de $t$ jours.\n\nEn fonction de $t$ : $f(t)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "k",
+					"expression": "eval:50*m"
+				},
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\times{{q}}^t",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\times{{q}}t",
+							"label": "Produit au lieu de puissance",
+							"message": "On multiplie par ${{q}}$ chaque jour : c'est une puissance."
+						},
+						{
+							"answer": "{{eval:k*q}}^t",
+							"label": "Produit élevé à la puissance",
+							"message": "Vérifie ta formule au départ : elle doit donner ${{k}}$."
+						},
+						{
+							"answer": "{{q}}^t",
+							"label": "Quantité de départ oubliée",
+							"message": "Vérifie ta formule au départ : elle doit donner ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque jour, on multiplie par ${{q}}$.",
+					"Au départ, $f(0)={{k}}$ : $f(t)={{k}}\\times{{q}}^t$."
+				]
+			},
+			"hint": "Quelle est la quantité de départ ? Par combien est-elle multipliée pour une unité de temps de plus ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "12",
+				"k": "200"
+			},
+			"answers": ["200\\times0.88^t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux pris pour le coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "12",
+				"k": "200"
+			},
+			"answers": ["200\\times0.12^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part qui change : que devient la quantité entière ?"
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "12",
+				"k": "200"
+			},
+			"answers": ["200-24t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "12",
+				"k": "200"
+			},
+			"answers": ["200\\times1.12^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"p": "3",
+				"k": "500"
+			},
+			"answers": ["500\\times1.03^t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux pris pour le coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"p": "3",
+				"k": "500"
+			},
+			"answers": ["500\\times0.03^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part qui change : que devient la quantité entière ?"
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"p": "3",
+				"k": "500"
+			},
+			"answers": ["500+15t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"p": "3",
+				"k": "500"
+			},
+			"answers": ["500\\times0.97^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"q": "3",
+				"k": "200"
+			},
+			"answers": ["200\\times3^t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"q": "3",
+				"k": "200"
+			},
+			"answers": ["200\\times3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $3$ chaque jour : c'est une puissance."
+			}
+		},
+		{
+			"description": "Produit élevé à la puissance",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"q": "3",
+				"k": "200"
+			},
+			"answers": ["600^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule au départ : elle doit donner $200$."
+			}
+		},
+		{
+			"description": "Quantité de départ oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"q": "3",
+				"k": "200"
+			},
+			"answers": ["3^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule au départ : elle doit donner $200$."
+			}
+		}
+	]
+}

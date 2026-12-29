@@ -1,0 +1,245 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-032"
+	},
+	"title": "Calculer une puissance d'exposant non entier : cas 1",
+	"description": "Image par une fonction k × aˣ, exposant décimal.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)={{k}}\\times{{a}}^x$.\n\n$f({{x}})\\approx ?$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1.2|1.4|1.5|2|3"
+				},
+				{
+					"name": "x",
+					"expression": "0.5|1.5|2.5|3.5"
+				}
+			],
+			"conditions": [
+				"abs((k*a^x)-((k*a)^x)) > 0.03",
+				"abs((k*a^x)-(k*a*x)) > 0.03",
+				"abs((k*a^x)-(a^x)) > 0.03",
+				"abs(((k*a)^x)-(k*a*x)) > 0.03",
+				"abs(((k*a)^x)-(a^x)) > 0.03",
+				"abs((k*a*x)-(a^x)) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(k*a^x))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((k*a)^x))/100;a2}}",
+							"label": "Produit avant la puissance",
+							"message": "L'exposant ne porte que sur le nombre juste avant lui : calcule d'abord la puissance."
+						},
+						{
+							"answer": "{{eval:round(100*(k*a*x))/100;a2}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit : utilise la touche de puissance."
+						},
+						{
+							"answer": "{{eval:round(100*(a^x))/100;a2}}",
+							"label": "Premier facteur oublié",
+							"message": "Il manque la multiplication par ${{k}}$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ : $f({{x}})={{k}}\\times{{a}}^{ {{x}} }$.",
+					"À la calculatrice, la puissance d'abord : $f({{x}})\\approx{{eval:round(100*k*a^x)/100;a2}}$."
+				]
+			},
+			"hint": "Remplace $x$, puis tape le calcul en une seule fois : la puissance se calcule avant la multiplication."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)={{k}}\\times{{a}}^x$.\n\n$f({{x}})\\approx ?$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "0.2|0.4|0.5|0.7|0.8"
+				},
+				{
+					"name": "x",
+					"expression": "0.5|1.5|2.5|3.5"
+				}
+			],
+			"conditions": [
+				"abs((k*a^x)-((k*a)^x)) > 0.03",
+				"abs((k*a^x)-(k*a*x)) > 0.03",
+				"abs((k*a^x)-(a^x)) > 0.03",
+				"abs(((k*a)^x)-(k*a*x)) > 0.03",
+				"abs(((k*a)^x)-(a^x)) > 0.03",
+				"abs((k*a*x)-(a^x)) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(k*a^x))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((k*a)^x))/100;a2}}",
+							"label": "Produit avant la puissance",
+							"message": "L'exposant ne porte que sur le nombre juste avant lui : calcule d'abord la puissance."
+						},
+						{
+							"answer": "{{eval:round(100*(k*a*x))/100;a2}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit : utilise la touche de puissance."
+						},
+						{
+							"answer": "{{eval:round(100*(a^x))/100;a2}}",
+							"label": "Premier facteur oublié",
+							"message": "Il manque la multiplication par ${{k}}$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ : $f({{x}})={{k}}\\times{{a}}^{ {{x}} }$.",
+					"À la calculatrice, la puissance d'abord : $f({{x}})\\approx{{eval:round(100*k*a^x)/100;a2}}$."
+				]
+			},
+			"hint": "Remplace $x$, puis tape le calcul en une seule fois : la puissance se calcule avant la multiplication."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"x": "1.5"
+			},
+			"answers": ["14.14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit avant la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"x": "1.5"
+			},
+			"answers": ["31.62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne porte que sur le nombre juste avant lui : calcule d'abord la puissance."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"x": "1.5"
+			},
+			"answers": ["15.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit : utilise la touche de puissance."
+			}
+		},
+		{
+			"description": "Premier facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"x": "1.5"
+			},
+			"answers": ["2.83"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la multiplication par $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"a": "0.5",
+				"x": "2.5"
+			},
+			"answers": ["1.41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit avant la puissance",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"a": "0.5",
+				"x": "2.5"
+			},
+			"answers": ["32.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne porte que sur le nombre juste avant lui : calcule d'abord la puissance."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"a": "0.5",
+				"x": "2.5"
+			},
+			"answers": ["10.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit : utilise la touche de puissance."
+			}
+		},
+		{
+			"description": "Premier facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"a": "0.5",
+				"x": "2.5"
+			},
+			"answers": ["0.18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la multiplication par $8$."
+			}
+		}
+	]
+}

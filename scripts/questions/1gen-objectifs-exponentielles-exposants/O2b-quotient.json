@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-033"
+	},
+	"title": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 2",
+	"description": "Quotient de puissances d'un même nombre.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{p}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "2.5|3.5|4.5|3.2|4.8|6"
+				},
+				{
+					"name": "p",
+					"expression": "0.5|1.5|2|1.2|2.4"
+				}
+			],
+			"conditions": [
+				"m > p+0.1",
+				"abs((m-p)-(m/p)) > 0.05",
+				"abs((m-p)-(m+p)) > 0.05",
+				"abs((m/p)-(m+p)) > 0.05"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m-p;d}} }",
+					"requiredForm": "power",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+p;d}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						},
+						{
+							"answer": "{{a}}^{\\frac{ {{m}} }{ {{p}} }}",
+							"label": "Exposants divisés",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						},
+						{
+							"answer": "1^{ {{eval:m-p;d}} }",
+							"label": "Nombres divisés",
+							"message": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{m}}-{{p}}={{eval:m-p;d}}$.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{p}} } }={{a}}^{ {{eval:m-p;d}} }$."
+				]
+			},
+			"hint": "Que fait-on des exposants quand on divise ?"
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "1.5|2.5|3.5|2.4|3.2|4.8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m-1;d}} }",
+					"requiredForm": "power",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{m}} }",
+							"label": "Exposant 1 oublié",
+							"message": "Un nombre sans exposant a pour exposant $1$ : ne l'oublie pas."
+						},
+						{
+							"answer": "1^{ {{m}} }",
+							"label": "Nombres divisés",
+							"message": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m+1;d}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}={{a}}^1$ : on retire $1$ à l'exposant.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}} }={{a}}^{ {{m}}-1}={{a}}^{ {{eval:m-1;d}} }$."
+				]
+			},
+			"hint": "Quel est l'exposant du dénominateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"m": "3.5",
+				"p": "1.5"
+			},
+			"answers": ["5^{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"m": "3.5",
+				"p": "1.5"
+			},
+			"answers": ["5^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "Exposants divisés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"m": "3.5",
+				"p": "1.5"
+			},
+			"answers": ["5^{\\frac{ \\frac{7}{2} }{ \\frac{3}{2} }}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "Nombres divisés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"m": "3.5",
+				"p": "1.5"
+			},
+			"answers": ["1^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "2.5"
+			},
+			"answers": ["2^{ 1.5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant 1 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "2.5"
+			},
+			"answers": ["2^{ \\frac{5}{2} }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre sans exposant a pour exposant $1$ : ne l'oublie pas."
+			}
+		},
+		{
+			"description": "Nombres divisés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "2.5"
+			},
+			"answers": ["1^{ \\frac{5}{2} }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "2.5"
+			},
+			"answers": ["2^{ 3.5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances d'un même nombre, on soustrait les exposants."
+			}
+		}
+	]
+}

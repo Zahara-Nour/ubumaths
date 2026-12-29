@@ -1,0 +1,143 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-036"
+	},
+	"title": "Calculer une puissance d'exposant 1/n : cas 2",
+	"description": "Valeur arrondie, à la calculatrice.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "${{b}}^{1/{{n}} }\\approx ?$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6..60"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"abs(b^(1/n)-round(b^(1/n))) > 0.02",
+				"abs((b^(1/n))-(b/n)) > 0.03",
+				"abs((b^(1/n))-(b^0.5)) > 0.03",
+				"abs((b/n)-(b^0.5)) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(b^(1/n)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(b/n))/100;a2}}",
+							"label": "Parenthèses oubliées",
+							"message": "Tu as divisé ${{b}}$ par ${{n}}$ : à la calculatrice, mets l'exposant entre parenthèses."
+						},
+						{
+							"answer": "{{eval:round(100*(b^0.5))/100;a2}}",
+							"label": "Racine carrée",
+							"message": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance ${{n}}$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On tape ${{b}}$, la touche de puissance, puis $(1\\div{{n}})$.",
+					"${{b}}^{1/{{n}} }\\approx{{eval:round(100*b^(1/n))/100;a2}}$."
+				]
+			},
+			"hint": "Tout l'exposant se tape entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "20",
+				"n": "3"
+			},
+			"answers": ["2.71"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "20",
+				"n": "3"
+			},
+			"answers": ["6.67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $20$ par $3$ : à la calculatrice, mets l'exposant entre parenthèses."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "20",
+				"n": "3"
+			},
+			"answers": ["4.47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "50",
+				"n": "4"
+			},
+			"answers": ["2.66"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "50",
+				"n": "4"
+			},
+			"answers": ["12.50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $50$ par $4$ : à la calculatrice, mets l'exposant entre parenthèses."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "50",
+				"n": "4"
+			},
+			"answers": ["7.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance $4$."
+			}
+		}
+	]
+}

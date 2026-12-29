@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-059"
+	},
+	"title": "Trouver l'expression d'une fonction exponentielle à partir de sa courbe : cas 1",
+	"description": "Fonction aˣ : lire a.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe représente une fonction $f$ de la forme $f(x)=a^x$.\n\n```courbe\nx: -0.5 ; 4.5\ny: -0.5 ; 8\ngrille: 1 ; 0.5\nf(x) = {{a}}^x sur [0 ; 4]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe croissante d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n```\n\n$a=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1.5|2|2.5|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(a))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(1))/100;d}}",
+							"label": "Point d'abscisse 0",
+							"message": "Toutes ces courbes passent par ce point : lis l'ordonnée du point d'abscisse $1$."
+						},
+						{
+							"answer": "{{eval:round(100*(a^2))/100;d}}",
+							"label": "Point d'abscisse 2",
+							"message": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.2
+					}
+				}
+			],
+			"correction": {
+				"steps": ["$f(1)=a^1=a$ : on lit l'ordonnée du point d'abscisse $1$.", "$a={{a}}$."]
+			},
+			"hint": "Que vaut $a^0$ ? Que vaut $a^1$ ?"
+		},
+		{
+			"statement": "La courbe représente une fonction $f$ de la forme $f(x)=a^x$.\n\n```courbe\nx: -0.5 ; 4.5\ny: -0.1 ; 1.2\ngrille: 1 ; 0.1\nf(x) = {{a}}^x sur [0 ; 4]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe décroissante d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n```\n\n$a=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0.4|0.5|0.6|0.7|0.8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(a))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(1))/100;d}}",
+							"label": "Point d'abscisse 0",
+							"message": "Toutes ces courbes passent par ce point : lis l'ordonnée du point d'abscisse $1$."
+						},
+						{
+							"answer": "{{eval:round(100*(a^2))/100;d}}",
+							"label": "Point d'abscisse 2",
+							"message": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.04
+					}
+				}
+			],
+			"correction": {
+				"steps": ["$f(1)=a^1=a$ : on lit l'ordonnée du point d'abscisse $1$.", "$a={{a}}$."]
+			},
+			"hint": "Que vaut $a^0$ ? Que vaut $a^1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2.5"
+			},
+			"answers": ["2.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point d'abscisse 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes ces courbes passent par ce point : lis l'ordonnée du point d'abscisse $1$."
+			}
+		},
+		{
+			"description": "Point d'abscisse 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2.5"
+			},
+			"answers": ["6.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.7"
+			},
+			"answers": ["0.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point d'abscisse 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes ces courbes passent par ce point : lis l'ordonnée du point d'abscisse $1$."
+			}
+		},
+		{
+			"description": "Point d'abscisse 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.7"
+			},
+			"answers": ["0.49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."
+			}
+		}
+	]
+}
