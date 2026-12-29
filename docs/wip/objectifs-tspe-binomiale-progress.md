@@ -1,22 +1,21 @@
 ---
 title: Objectifs du chapitre « Loi binomiale » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 4 (52 modèles publiés, objectifs à écrire)
+status: en cours, étape 5 (objectifs écrits, séries à retirer)
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 52 modèles neufs (#4793, #4797) sont relus et publiés par David (2026-12-29). Le fichier
-  `scripts/objectifs/chapitres/T_SPE-binomiale.json` est généré : simulation à 0 refus, 25 objectifs.
-- **Prochaine action** : PR du fichier, merge, puis David lance `creer-objectifs-chapitre.ts --fichier … --publier` ;
-  vérifier en base ; ensuite étape 5 (`retirer-series-remplacees.ts`) et étape 6.
-- **En attente de David** : lancer l'écriture des objectifs après le merge, puis l'accord sur le retrait des 9 séries
-  (liste ci-dessous). Section « Les exercices » validée le 2026-12-29.
+- **État** : 52 modèles neufs publiés ; les 25 objectifs sont écrits en prod dans « Les exercices » (David, 2026-12-29,
+  fichier de la #4801).
+- **Prochaine action** : retrait des 9 séries (`retirer-series-remplacees.ts --fichier … --publier`, lancé par David),
+  puis étape 6 : aperçu, `objectifs-lots.md`, journal archivé.
+- **En attente de David** : son accord sur le retrait des 9 séries (liste ci-dessous).
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale-fichier`.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
