@@ -8,16 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 4 ; les 25 modèles neufs sont **publiés** (2026-12-29). Fichier des 21 objectifs écrit
-  (`scripts/objectifs/chapitres/1_GEN-variation-lineaire.json`), simulation : 0 refus.
-- **Prochaine action** : David écrit les objectifs, les vérifier en base ; puis étape 5, retrait des 8 séries Applications
-  et Problèmes (`seriesRemplacees`, déjà ôtées du fichier des séries), avec l'accord de David.
-- **En attente de David** : `creer-objectifs-chapitre.ts --publier`, puis l'accord sur le retrait. Le retrait ne fait
-  sortir du chapitre qu'un modèle : `89594aa7` (motif en triangle ou en carré).
+- **État** : étape 5 ; les 21 objectifs sont **en base** (2026-12-29), vérifiés : 3 groupes de 7, une section, aucun
+  modèle non publié, « conformes au fichier » (#4841).
+- **Prochaine action** : avec l'accord de David, retrait des 8 séries (simulation verte), puis étape 6 (lots, archive).
+- **En attente de David** : accord sur le retrait des 6 séries Applications et des 2 séries Problèmes, puis
+  `retirer-series-remplacees.ts --publier`. Seul modèle qui sort du chapitre : `89594aa7` (motif en triangle ou en carré).
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-variation-lineaire`, branche `feat/objectifs-1gen-variation-lineaire-fichier`.
+- **Worktree** : aucun (retiré après #4841).
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [suites (1re spé)](../archive/wip/objectifs-1spe-suites-progress.md), dont les modèles « Suites arithmétiques » existent déjà.
