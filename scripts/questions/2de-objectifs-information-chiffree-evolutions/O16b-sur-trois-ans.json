@@ -1,0 +1,495 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"title": "Lire un graphique de taux d'évolution : cas 2",
+	"description": "Ce que fait la grandeur sur plusieurs années.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le graphique donne le taux d'évolution annuel du prix du gaz : chaque point compare une année à la précédente.\n\n```courbe\nx: {{eval:Y-1}} ; {{eval:Y+8}}\ny: -4 ; 5\ngrille: 1 ; 0.5\naxes: x = Année ; y = Taux d'évolution (%)\ntaille: grande\ndescription: Taux d'évolution annuel du prix du gaz, en pourcentage, de {{Y}} à {{eval:Y+7}}.\ndonnées: ({{eval:Y+0}} ; {{eval:t0/2;d}}) ; ({{eval:Y+1}} ; {{eval:t1/2;d}}) ; ({{eval:Y+2}} ; {{eval:t2/2;d}}) ; ({{eval:Y+3}} ; {{eval:t3/2;d}}) ; ({{eval:Y+4}} ; {{eval:t4/2;d}}) ; ({{eval:Y+5}} ; {{eval:t5/2;d}}) ; ({{eval:Y+6}} ; {{eval:t6/2;d}}) ; ({{eval:Y+7}} ; {{eval:t7/2;d}})\n```\n\nDe {{eval:Y+k-1}} à {{eval:Y+k+2}}, le prix du gaz :\n\n```choix\nmelanger: non\n- augmente chaque année\n- baisse chaque année\n- augmente, puis baisse\n- baisse, puis augmente\n```",
+			"variables": [
+				{
+					"name": "Y",
+					"expression": "2012..2017"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..2"
+				},
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "u0",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u1",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u2",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u3",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u4",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u5",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u6",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u7",
+					"expression": "-6..8"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:u0+max(0,1-abs(k-0))*((3*w-g)-u0)+max(0,1-abs(k+1-0))*(2*w-u0)+max(0,1-abs(k+2-0))*(w-u0)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:u1+max(0,1-abs(k-1))*((3*w-g)-u1)+max(0,1-abs(k+1-1))*(2*w-u1)+max(0,1-abs(k+2-1))*(w-u1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:u2+max(0,1-abs(k-2))*((3*w-g)-u2)+max(0,1-abs(k+1-2))*(2*w-u2)+max(0,1-abs(k+2-2))*(w-u2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:u3+max(0,1-abs(k-3))*((3*w-g)-u3)+max(0,1-abs(k+1-3))*(2*w-u3)+max(0,1-abs(k+2-3))*(w-u3)"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:u4+max(0,1-abs(k-4))*((3*w-g)-u4)+max(0,1-abs(k+1-4))*(2*w-u4)+max(0,1-abs(k+2-4))*(w-u4)"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:u5+max(0,1-abs(k-5))*((3*w-g)-u5)+max(0,1-abs(k+1-5))*(2*w-u5)+max(0,1-abs(k+2-5))*(w-u5)"
+				},
+				{
+					"name": "t6",
+					"expression": "eval:u6+max(0,1-abs(k-6))*((3*w-g)-u6)+max(0,1-abs(k+1-6))*(2*w-u6)+max(0,1-abs(k+2-6))*(w-u6)"
+				},
+				{
+					"name": "t7",
+					"expression": "eval:u7+max(0,1-abs(k-7))*((3*w-g)-u7)+max(0,1-abs(k+1-7))*(2*w-u7)+max(0,1-abs(k+2-7))*(w-u7)"
+				}
+			],
+			"conditions": ["3*w-g > 2*w"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pente lue au lieu du signe",
+							"message": "Les points descendent, mais ce sont des taux : regarde leur signe, pas leur pente."
+						},
+						{
+							"answer": "2",
+							"label": "Changement de sens inventé",
+							"message": "Les trois taux ont le même signe : le sens ne change pas."
+						},
+						{
+							"answer": "3",
+							"label": "Changement de sens inventé",
+							"message": "Les trois taux ont le même signe : le sens ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les taux des trois années sont ${{eval:(3*w-g)/2;d}}\\,\\%$, ${{eval:2*w/2;d}}\\,\\%$ et ${{eval:w/2;d}}\\,\\%$.",
+					"Ils sont tous positifs : la grandeur augmente chaque année, de moins en moins vite."
+				]
+			},
+			"hint": "Un point donne le taux de l'année, pas la valeur de la grandeur. Que dit le signe du taux ?"
+		},
+		{
+			"statement": "Le graphique donne le taux d'évolution annuel du nombre de visiteurs d'un zoo : chaque point compare une année à la précédente.\n\n```courbe\nx: {{eval:Y-1}} ; {{eval:Y+8}}\ny: -4 ; 5\ngrille: 1 ; 0.5\naxes: x = Année ; y = Taux d'évolution (%)\ntaille: grande\ndescription: Taux d'évolution annuel du nombre de visiteurs, en pourcentage, de {{Y}} à {{eval:Y+7}}.\ndonnées: ({{eval:Y+0}} ; {{eval:t0/2;d}}) ; ({{eval:Y+1}} ; {{eval:t1/2;d}}) ; ({{eval:Y+2}} ; {{eval:t2/2;d}}) ; ({{eval:Y+3}} ; {{eval:t3/2;d}}) ; ({{eval:Y+4}} ; {{eval:t4/2;d}}) ; ({{eval:Y+5}} ; {{eval:t5/2;d}}) ; ({{eval:Y+6}} ; {{eval:t6/2;d}}) ; ({{eval:Y+7}} ; {{eval:t7/2;d}})\n```\n\nDe {{eval:Y+k-1}} à {{eval:Y+k+2}}, le nombre de visiteurs :\n\n```choix\nmelanger: non\n- augmente chaque année\n- baisse chaque année\n- augmente, puis baisse\n- baisse, puis augmente\n```",
+			"variables": [
+				{
+					"name": "Y",
+					"expression": "2012..2017"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..2"
+				},
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "u0",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u1",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u2",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u3",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u4",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u5",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u6",
+					"expression": "-6..8"
+				},
+				{
+					"name": "u7",
+					"expression": "-6..8"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:u0+max(0,1-abs(k-0))*(-(3*w-g)-u0)+max(0,1-abs(k+1-0))*(-2*w-u0)+max(0,1-abs(k+2-0))*(-w-u0)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:u1+max(0,1-abs(k-1))*(-(3*w-g)-u1)+max(0,1-abs(k+1-1))*(-2*w-u1)+max(0,1-abs(k+2-1))*(-w-u1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:u2+max(0,1-abs(k-2))*(-(3*w-g)-u2)+max(0,1-abs(k+1-2))*(-2*w-u2)+max(0,1-abs(k+2-2))*(-w-u2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:u3+max(0,1-abs(k-3))*(-(3*w-g)-u3)+max(0,1-abs(k+1-3))*(-2*w-u3)+max(0,1-abs(k+2-3))*(-w-u3)"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:u4+max(0,1-abs(k-4))*(-(3*w-g)-u4)+max(0,1-abs(k+1-4))*(-2*w-u4)+max(0,1-abs(k+2-4))*(-w-u4)"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:u5+max(0,1-abs(k-5))*(-(3*w-g)-u5)+max(0,1-abs(k+1-5))*(-2*w-u5)+max(0,1-abs(k+2-5))*(-w-u5)"
+				},
+				{
+					"name": "t6",
+					"expression": "eval:u6+max(0,1-abs(k-6))*(-(3*w-g)-u6)+max(0,1-abs(k+1-6))*(-2*w-u6)+max(0,1-abs(k+2-6))*(-w-u6)"
+				},
+				{
+					"name": "t7",
+					"expression": "eval:u7+max(0,1-abs(k-7))*(-(3*w-g)-u7)+max(0,1-abs(k+1-7))*(-2*w-u7)+max(0,1-abs(k+2-7))*(-w-u7)"
+				}
+			],
+			"conditions": ["3*w-g > 2*w"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente lue au lieu du signe",
+							"message": "Les points montent, mais ce sont des taux : regarde leur signe, pas leur pente."
+						},
+						{
+							"answer": "2",
+							"label": "Changement de sens inventé",
+							"message": "Les trois taux ont le même signe : le sens ne change pas."
+						},
+						{
+							"answer": "3",
+							"label": "Changement de sens inventé",
+							"message": "Les trois taux ont le même signe : le sens ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les taux des trois années sont ${{eval:-(3*w-g)/2;d}}\\,\\%$, ${{eval:-2*w/2;d}}\\,\\%$ et ${{eval:-w/2;d}}\\,\\%$.",
+					"Ils sont tous négatifs : la grandeur baisse chaque année, de moins en moins vite."
+				]
+			},
+			"hint": "Un point donne le taux de l'année, pas la valeur de la grandeur. Que dit le signe du taux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "6",
+				"t4": "4",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente lue au lieu du signe",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "6",
+				"t4": "4",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les points descendent, mais ce sont des taux : regarde leur signe, pas leur pente."
+			}
+		},
+		{
+			"description": "Changement de sens inventé",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "6",
+				"t4": "4",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois taux ont le même signe : le sens ne change pas."
+			}
+		},
+		{
+			"description": "Changement de sens inventé",
+			"variationIndex": 0,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "6",
+				"t4": "4",
+				"t5": "2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois taux ont le même signe : le sens ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "-6",
+				"t4": "-4",
+				"t5": "-2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente lue au lieu du signe",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "-6",
+				"t4": "-4",
+				"t5": "-2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les points montent, mais ce sont des taux : regarde leur signe, pas leur pente."
+			}
+		},
+		{
+			"description": "Changement de sens inventé",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "-6",
+				"t4": "-4",
+				"t5": "-2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois taux ont le même signe : le sens ne change pas."
+			}
+		},
+		{
+			"description": "Changement de sens inventé",
+			"variationIndex": 1,
+			"variables": {
+				"Y": "2014",
+				"k": "3",
+				"w": "2",
+				"g": "0",
+				"u0": "2",
+				"u1": "2",
+				"u2": "2",
+				"u3": "2",
+				"u4": "2",
+				"u5": "2",
+				"u6": "2",
+				"u7": "2",
+				"t0": "2",
+				"t1": "2",
+				"t2": "2",
+				"t3": "-6",
+				"t4": "-4",
+				"t5": "-2",
+				"t6": "2",
+				"t7": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois taux ont le même signe : le sens ne change pas."
+			}
+		}
+	]
+}

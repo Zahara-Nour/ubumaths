@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération",
+		"point": "2-501"
+	},
+	"title": "Écrire un pourcentage sous une autre forme : cas 2",
+	"description": "D'un pourcentage à une fraction irréductible.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$ {{p}}\\,\\%=? $$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4|5|8|12|15|16|24|28|35|36|45|48|55|64|65|72|80|84|85|95"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(p,100)"
+				},
+				{
+					"name": "u",
+					"expression": "eval:p/g"
+				},
+				{
+					"name": "v",
+					"expression": "eval:100/g"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{u}} }{ {{v}} }",
+					"requiredForm": {
+						"pattern": "{{u}}/{{v}}"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{ {{p}} }",
+							"label": "Un sur le pourcentage",
+							"message": "Le nombre du pourcentage est un numérateur : le dénominateur est cent."
+						},
+						{
+							"answer": "\\dfrac{ {{p}} }{10}",
+							"label": "Dénominateur dix",
+							"message": "« Pour cent » veut dire « sur cent », pas « sur dix »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$ {{p}}\\,\\%=\\dfrac{ {{p}} }{100}=\\dfrac{ {{u}}\\times{{g}} }{ {{v}}\\times{{g}} }=\\dfrac{ {{u}} }{ {{v}} } $$"
+				]
+			},
+			"hint": "Écris d'abord le pourcentage comme une fraction de dénominateur $100$, puis simplifie."
+		},
+		{
+			"statement": "$$ {{eval:p/10;d}}\\,\\%=? $$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "25|75|125|175|225|375|425|625|675|875"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(p,1000)"
+				},
+				{
+					"name": "u",
+					"expression": "eval:p/g"
+				},
+				{
+					"name": "v",
+					"expression": "eval:1000/g"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{u}} }{ {{v}} }",
+					"requiredForm": {
+						"pattern": "{{u}}/{{v}}"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{p}} }{100}",
+							"label": "Virgule oubliée",
+							"message": "Tu as supprimé la virgule sans changer le dénominateur : multiplie aussi le dénominateur par dix."
+						},
+						{
+							"answer": "\\dfrac{ {{p}} }{10}",
+							"label": "Pourcentage oublié",
+							"message": "Tu as écrit le nombre sans tenir compte du signe « pour cent » : il reste à diviser par cent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le numérateur et le dénominateur par $10$, puis on simplifie.",
+					"$$ {{eval:p/10;d}}\\,\\%=\\dfrac{ {{p}} }{1\\,000}=\\dfrac{ {{u}} }{ {{v}} } $$"
+				]
+			},
+			"hint": "Écris le pourcentage sur $100$, puis multiplie le numérateur et le dénominateur par $10$ pour ne plus avoir de virgule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "35",
+				"g": "5",
+				"u": "7",
+				"v": "20"
+			},
+			"answers": ["\\dfrac{ 7 }{ 20 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un sur le pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"p": "35",
+				"g": "5",
+				"u": "7",
+				"v": "20"
+			},
+			"answers": ["\\dfrac{1}{ 35 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du pourcentage est un numérateur : le dénominateur est cent."
+			}
+		},
+		{
+			"description": "Dénominateur dix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "35",
+				"g": "5",
+				"u": "7",
+				"v": "20"
+			},
+			"answers": ["\\dfrac{ 35 }{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Pour cent » veut dire « sur cent », pas « sur dix »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "125",
+				"g": "125",
+				"u": "1",
+				"v": "8"
+			},
+			"answers": ["\\dfrac{ 1 }{ 8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "125",
+				"g": "125",
+				"u": "1",
+				"v": "8"
+			},
+			"answers": ["\\dfrac{ 125 }{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as supprimé la virgule sans changer le dénominateur : multiplie aussi le dénominateur par dix."
+			}
+		},
+		{
+			"description": "Pourcentage oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "125",
+				"g": "125",
+				"u": "1",
+				"v": "8"
+			},
+			"answers": ["\\dfrac{ 125 }{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le nombre sans tenir compte du signe « pour cent » : il reste à diviser par cent."
+			}
+		}
+	]
+}

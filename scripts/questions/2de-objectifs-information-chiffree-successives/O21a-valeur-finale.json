@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
+	"title": "Calculer l'effet d'une évolution répétée : cas 1",
+	"description": "Valeur après plusieurs hausses de même taux.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un village de ${{V}}$ habitants voit sa population augmenter de ${{t}}\\,\\%$ par an.\n\nAu bout de ${{n}}$ ans, il compte environ $?$ habitants (arrondis à l'unité).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..40"
+				},
+				{
+					"name": "V",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "3|4|5|6|8|10"
+				},
+				{
+					"name": "n",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(V*(1+t/100)^n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*(1+n*t/100);d}}",
+							"label": "Taux multiplié",
+							"message": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "{{eval:V*(1+t/100);d}}",
+							"label": "Une seule évolution",
+							"message": "Tu n'as appliqué la hausse qu'une seule fois."
+						},
+						{
+							"answer": "{{eval:round(V*(1+t/100)^(n-1))}}",
+							"label": "Une évolution oubliée",
+							"message": "Compte les années : il manque une hausse."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque année, on multiplie par ${{eval:1+t/100;d}}$.",
+					"Au bout de ${{n}}$ ans : ${{V}}\\times{{eval:1+t/100;d}}^{ {{n}} }\\approx{{eval:round(V*(1+t/100)^n)}}$."
+				]
+			},
+			"hint": "Répéter une évolution, c'est multiplier plusieurs fois par le même coefficient : quelle puissance apparaît ?"
+		},
+		{
+			"statement": "On place ${{V}}~\\unit{€}$ sur un compte qui rapporte ${{t}}\\,\\%$ par an.\n\nAu bout de ${{n}}$ ans, le compte contient environ $?~\\unit{€}$ (arrondis à l'unité).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..40"
+				},
+				{
+					"name": "V",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "3|4|5|6|8|10"
+				},
+				{
+					"name": "n",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(V*(1+t/100)^n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*(1+n*t/100);d}}",
+							"label": "Taux multiplié",
+							"message": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "{{eval:V*(1+t/100);d}}",
+							"label": "Une seule évolution",
+							"message": "Tu n'as appliqué la hausse qu'une seule fois."
+						},
+						{
+							"answer": "{{eval:round(V*(1+t/100)^(n-1))}}",
+							"label": "Une évolution oubliée",
+							"message": "Compte les années : il manque une hausse."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque année, on multiplie par ${{eval:1+t/100;d}}$.",
+					"Au bout de ${{n}}$ ans : ${{V}}\\times{{eval:1+t/100;d}}^{ {{n}} }\\approx{{eval:round(V*(1+t/100)^n)}}$."
+				]
+			},
+			"hint": "Répéter une évolution, c'est multiplier plusieurs fois par le même coefficient : quelle puissance apparaît ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2680"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Une seule évolution",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué la hausse qu'une seule fois."
+			}
+		},
+		{
+			"description": "Une évolution oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2553"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les années : il manque une hausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2680"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le taux par le nombre d'années : chaque année, le taux s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Une seule évolution",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué la hausse qu'une seule fois."
+			}
+		},
+		{
+			"description": "Une évolution oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"n": "6",
+				"V": "2000"
+			},
+			"answers": ["2553"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les années : il manque une hausse."
+			}
+		}
+	]
+}

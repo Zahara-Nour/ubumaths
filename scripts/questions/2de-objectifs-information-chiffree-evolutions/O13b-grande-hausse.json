@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"title": "Calculer une variation absolue et un taux d'évolution : cas 2",
+	"description": "La valeur fait plus que doubler.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nombre d'abonnés d'une chaîne passe de ${{V}}$ à ${{W}}$.\n\nSon taux d'évolution est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "V",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "110|120|125|140|150|175|180|220|250|300"
+				},
+				{
+					"name": "W",
+					"expression": "eval:V*(100+t)/100"
+				}
+			],
+			"conditions": ["W-V != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+t}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est ce que représente l'arrivée par rapport au départ : le taux ne compte que ce qui a été ajouté."
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Écriture décimale",
+							"message": "C'est le taux en écriture décimale : on attend un pourcentage."
+						},
+						{
+							"answer": "{{eval:W-V}}",
+							"label": "Variation absolue",
+							"message": "C'est la variation absolue : divise-la par la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{W}}-{{V}} }{ {{V}} }=\\dfrac{ {{eval:W-V}} }{ {{V}} }={{eval:t/100;d}}$, soit ${{t}}\\,\\%$.",
+					"Une hausse de plus de $100\\,\\%$ veut dire que la valeur a plus que doublé."
+				]
+			},
+			"hint": "Variation absolue : arrivée moins départ. Taux d'évolution : cette variation, divisée par la valeur de départ."
+		},
+		{
+			"statement": "En dix ans, la production d'une usine a été multipliée par ${{eval:k/10;d}}$.\n\nSon taux d'évolution est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "21..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*k-100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*k}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "Multiplier par un, ce n'est pas augmenter : le taux ne compte que ce qui a été ajouté."
+						},
+						{
+							"answer": "{{eval:(k-10)/10;d}}",
+							"label": "Écriture décimale",
+							"message": "C'est le taux en écriture décimale : on attend un pourcentage."
+						},
+						{
+							"answer": "{{eval:k/10;d}}",
+							"label": "Coefficient recopié",
+							"message": "C'est le coefficient multiplicateur : retire un, puis passe en pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Taux $=$ coefficient $-1$ : ${{eval:k/10;d}}-1={{eval:(k-10)/10;d}}$, soit ${{eval:10*k-100}}\\,\\%$."
+				]
+			},
+			"hint": "Pour une production de départ de $100$, quelle est la production d'arrivée ? Qu'a-t-on ajouté ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "150",
+				"V": "80",
+				"W": "200"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "150",
+				"V": "80",
+				"W": "200"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que représente l'arrivée par rapport au départ : le taux ne compte que ce qui a été ajouté."
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "150",
+				"V": "80",
+				"W": "200"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le taux en écriture décimale : on attend un pourcentage."
+			}
+		},
+		{
+			"description": "Variation absolue",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "150",
+				"V": "80",
+				"W": "200"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variation absolue : divise-la par la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "35"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 1,
+			"variables": {
+				"k": "35"
+			},
+			"answers": ["350"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un, ce n'est pas augmenter : le taux ne compte que ce qui a été ajouté."
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"k": "35"
+			},
+			"answers": ["2.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le taux en écriture décimale : on attend un pourcentage."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "35"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient multiplicateur : retire un, puis passe en pourcentage."
+			}
+		}
+	]
+}

@@ -1,0 +1,227 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération",
+		"point": "2-501"
+	},
+	"title": "Écrire un pourcentage sous une autre forme : cas 1",
+	"description": "D'un pourcentage à un nombre décimal, petits pourcentages compris.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne l'écriture décimale.",
+	"variations": [
+		{
+			"statement": "$$ {{m}}\\,\\%=? $$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/10;d}}",
+							"label": "Virgule mal décalée",
+							"message": "La virgule n'a pas reculé du bon nombre de rangs : on divise par cent, donc de deux rangs."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage se lit « sur cent » : on divise par $100$.",
+					"$$ {{m}}\\,\\%=\\dfrac{ {{m}} }{100}={{eval:m/100;d}} $$"
+				]
+			},
+			"hint": "« Pour cent » veut dire « divisé par cent » : de combien de rangs la virgule recule-t-elle ?"
+		},
+		{
+			"statement": "$$ {{eval:m/10;d}}\\,\\%=? $$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/100;d}}",
+							"label": "Virgule mal décalée",
+							"message": "La virgule n'a pas reculé du bon nombre de rangs : on divise par cent, donc de deux rangs."
+						},
+						{
+							"answer": "{{eval:m/10;d}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage se lit « sur cent » : on divise par $100$.",
+					"$$ {{eval:m/10;d}}\\,\\%=\\dfrac{ {{eval:m/10;d}} }{100}={{eval:m/1000;d}} $$"
+				]
+			},
+			"hint": "« Pour cent » veut dire « divisé par cent » : de combien de rangs la virgule recule-t-elle ?"
+		},
+		{
+			"statement": "$$ {{eval:m/10;d}}\\,\\%=? $$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "101..989"
+				}
+			],
+			"conditions": ["mod(m,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/100;d}}",
+							"label": "Virgule mal décalée",
+							"message": "La virgule n'a pas reculé du bon nombre de rangs : on divise par cent, donc de deux rangs."
+						},
+						{
+							"answer": "{{eval:m/10;d}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage se lit « sur cent » : on divise par $100$.",
+					"$$ {{eval:m/10;d}}\\,\\%=\\dfrac{ {{eval:m/10;d}} }{100}={{eval:m/1000;d}} $$"
+				]
+			},
+			"hint": "« Pour cent » veut dire « divisé par cent » : de combien de rangs la virgule recule-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["0.04"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal décalée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["0.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule n'a pas reculé du bon nombre de rangs : on divise par cent, donc de deux rangs."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["0.005"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal décalée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["0.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule n'a pas reculé du bon nombre de rangs : on divise par cent, donc de deux rangs."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["0.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "125"
+			},
+			"answers": ["0.125"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal décalée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "125"
+			},
+			"answers": ["1.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule n'a pas reculé du bon nombre de rangs : on divise par cent, donc de deux rangs."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "125"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+			}
+		}
+	]
+}

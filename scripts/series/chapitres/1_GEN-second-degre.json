@@ -129,7 +129,7 @@
 					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
 					"quantity": 1,
 					"delay": 0,
-					"variations": [0, 1, 3, 4]
+					"variations": [1, 3, 4]
 				},
 				{
 					"modele": "Extremums lus sur une courbe",
@@ -170,23 +170,23 @@
 					"delay": 0
 				},
 				{
-					"modele": "Variations et extremum d'une fonction du second degré",
-					"templateId": "0113c53d-ee4a-4da9-9327-537461ffdc85",
+					"modele": "Dresser le tableau de variations : cas 2",
+					"templateId": "39f1fec6-f3f3-4d3b-8954-bcb91d90ccfa",
 					"quantity": 1,
 					"delay": 0
 				},
 				{
-					"modele": "Extremum d'une fonction du second degré sur un intervalle",
-					"templateId": "f900ea05-189f-4f48-b891-c815d5447b58",
+					"modele": "Calculer le maximum et le minimum sur un intervalle : cas 1",
+					"templateId": "e2804bba-df2b-4df4-9655-bae1159706b5",
 					"quantity": 1,
-					"delay": 0,
-					"variations": [0, 1]
+					"delay": 0
 				},
 				{
 					"modele": "Problème : aire maximale d'un enclos",
 					"templateId": "fc2ea534-fc93-4564-b957-141019b4cb4b",
 					"quantity": 1,
-					"delay": 0
+					"delay": 0,
+					"variations": [1]
 				},
 				{
 					"modele": "Expression et parabole : vrai ou faux",
@@ -242,13 +242,6 @@
 					"quantity": 2,
 					"delay": 0,
 					"variations": [0, 2]
-				},
-				{
-					"modele": "Vrai ou Faux sur les polynômes du second degré",
-					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [1, 2, 3, 4, 7]
 				},
 				{
 					"modele": "Polynôme s'annulant en deux réels donnés",
@@ -336,13 +329,6 @@
 					"quantity": 1,
 					"delay": 0,
 					"variations": [0, 2]
-				},
-				{
-					"modele": "Vrai ou Faux sur les polynômes du second degré",
-					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1, 2, 3, 4, 7]
 				},
 				{
 					"modele": "Polynôme s'annulant en deux réels donnés",

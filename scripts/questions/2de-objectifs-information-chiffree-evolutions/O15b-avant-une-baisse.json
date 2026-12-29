@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-377"
+	},
+	"title": "Retrouver une valeur de départ : cas 2",
+	"description": "Avant une baisse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Après une remise de ${{t}}\\,\\%$, une console est vendue ${{R}}~\\unit{€}$.\n\nAvant la remise, elle coûtait $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..30"
+				},
+				{
+					"name": "X",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "10|15|20|25|30|40"
+				},
+				{
+					"name": "R",
+					"expression": "eval:X*(100-t)/100"
+				}
+			],
+			"conditions": ["R+t != X"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{X}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*(100+t)/100;d}}",
+							"label": "Taux inverse appliqué",
+							"message": "Le pourcentage se prend sur la valeur de départ, pas sur la valeur d'arrivée : divise par le coefficient."
+						},
+						{
+							"answer": "{{eval:R*(100-t)/100;d}}",
+							"label": "Évolution appliquée deux fois",
+							"message": "Tu as appliqué l'évolution une deuxième fois : on cherche la valeur d'avant."
+						},
+						{
+							"answer": "{{eval:R+t}}",
+							"label": "Pourcentage pris pour une quantité",
+							"message": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La valeur de départ a été multipliée par $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"Valeur de départ : $\\dfrac{ {{R}} }{ {{eval:1-t/100;d}} }={{X}}$."
+				]
+			},
+			"hint": "Appelle $x$ la valeur de départ : par quel nombre l'a-t-on multipliée ?"
+		},
+		{
+			"statement": "En un an, le nombre d'abonnés d'un journal a baissé de ${{t}}\\,\\%$. Il en reste ${{R}}$.\n\nUn an plus tôt, le journal avait $?$ abonnés.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..30"
+				},
+				{
+					"name": "X",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "35|45|55|60|65"
+				},
+				{
+					"name": "R",
+					"expression": "eval:X*(100-t)/100"
+				}
+			],
+			"conditions": ["R+t != X"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{X}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*(100+t)/100;d}}",
+							"label": "Taux inverse appliqué",
+							"message": "Le pourcentage se prend sur la valeur de départ, pas sur la valeur d'arrivée : divise par le coefficient."
+						},
+						{
+							"answer": "{{eval:R*(100-t)/100;d}}",
+							"label": "Évolution appliquée deux fois",
+							"message": "Tu as appliqué l'évolution une deuxième fois : on cherche la valeur d'avant."
+						},
+						{
+							"answer": "{{eval:R+t}}",
+							"label": "Pourcentage pris pour une quantité",
+							"message": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La valeur de départ a été multipliée par $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"Valeur de départ : $\\dfrac{ {{R}} }{ {{eval:1-t/100;d}} }={{X}}$."
+				]
+			},
+			"hint": "Appelle $x$ la valeur de départ : par quel nombre l'a-t-on multipliée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "25",
+				"X": "240",
+				"R": "180"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux inverse appliqué",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "25",
+				"X": "240",
+				"R": "180"
+			},
+			"answers": ["225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la valeur de départ, pas sur la valeur d'arrivée : divise par le coefficient."
+			}
+		},
+		{
+			"description": "Évolution appliquée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "25",
+				"X": "240",
+				"R": "180"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué l'évolution une deuxième fois : on cherche la valeur d'avant."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour une quantité",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "25",
+				"X": "240",
+				"R": "180"
+			},
+			"answers": ["205"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "60",
+				"X": "400",
+				"R": "160"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux inverse appliqué",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "60",
+				"X": "400",
+				"R": "160"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la valeur de départ, pas sur la valeur d'arrivée : divise par le coefficient."
+			}
+		},
+		{
+			"description": "Évolution appliquée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "60",
+				"X": "400",
+				"R": "160"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué l'évolution une deuxième fois : on cherche la valeur d'avant."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour une quantité",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "60",
+				"X": "400",
+				"R": "160"
+			},
+			"answers": ["220"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+			}
+		}
+	]
+}

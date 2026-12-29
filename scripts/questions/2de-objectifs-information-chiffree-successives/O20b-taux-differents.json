@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
+	"title": "Dire si une valeur a augmenté ou baissé : cas 2",
+	"description": "Deux taux différents et trompeurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un prix baisse de ${{a}}\\,\\%$, puis augmente de ${{b}}\\,\\%$.\n\nÀ la fin, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10|20|30|40|50|60"
+				},
+				{
+					"name": "d",
+					"expression": "1..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": ["(100-a)*(100+b) < 9950"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Taux comparés",
+							"message": "Tu as comparé les deux taux : ils ne s'appliquent pas à la même valeur."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité supposée",
+							"message": "Calcule le coefficient global, puis compare-le à un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient global : ${{eval:1-a/100;d}}\\times{{eval:1+b/100;d}}={{eval:(100-a)*(100+b)/10000;d}}$.",
+					"Il est plus petit que $1$ : la valeur est plus petite qu'au départ."
+				]
+			},
+			"hint": "Pars d'une valeur de $100$ et applique les deux évolutions, l'une après l'autre."
+		},
+		{
+			"statement": "Une population augmente de ${{b}}\\,\\%$, puis baisse de ${{a}}\\,\\%$.\n\nÀ la fin, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10|20|30|40|50|60"
+				},
+				{
+					"name": "d",
+					"expression": "1..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": ["(100-a)*(100+b) < 9950"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Taux comparés",
+							"message": "Tu as comparé les deux taux : ils ne s'appliquent pas à la même valeur."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité supposée",
+							"message": "Calcule le coefficient global, puis compare-le à un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient global : ${{eval:1+b/100;d}}\\times{{eval:1-a/100;d}}={{eval:(100+b)*(100-a)/10000;d}}$.",
+					"Il est plus petit que $1$ : la valeur est plus petite qu'au départ."
+				]
+			},
+			"hint": "Pars d'une valeur de $100$ et applique les deux évolutions, l'une après l'autre."
+		},
+		{
+			"statement": "Un prix baisse de ${{a}}\\,\\%$, puis augmente de ${{b}}\\,\\%$.\n\nÀ la fin, la valeur est :\n\n```choix\nmelanger: non\n- plus grande qu'au départ\n- plus petite qu'au départ\n- égale à celle du départ\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|50|60"
+				},
+				{
+					"name": "b",
+					"expression": "eval:100*a/(100-a)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Taux comparés",
+							"message": "Tu as comparé les deux taux : ils ne s'appliquent pas à la même valeur."
+						},
+						{
+							"answer": "1",
+							"label": "Sens faux",
+							"message": "Calcule le coefficient global, puis compare-le à un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient global : ${{eval:1-a/100;d}}\\times{{eval:1+b/100;d}}={{eval:(100-a)*(100+b)/10000;d}}$.",
+					"Il est égal à $1$ : on retrouve la valeur de départ."
+				]
+			},
+			"hint": "Pars d'une valeur de $100$ et applique les deux évolutions, l'une après l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "4",
+				"b": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux comparés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "4",
+				"b": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé les deux taux : ils ne s'appliquent pas à la même valeur."
+			}
+		},
+		{
+			"description": "Égalité supposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "4",
+				"b": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le coefficient global, puis compare-le à un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"d": "4",
+				"b": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux comparés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"d": "4",
+				"b": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé les deux taux : ils ne s'appliquent pas à la même valeur."
+			}
+		},
+		{
+			"description": "Égalité supposée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"d": "4",
+				"b": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le coefficient global, puis compare-le à un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux comparés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé les deux taux : ils ne s'appliquent pas à la même valeur."
+			}
+		},
+		{
+			"description": "Sens faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le coefficient global, puis compare-le à un."
+			}
+		}
+	]
+}

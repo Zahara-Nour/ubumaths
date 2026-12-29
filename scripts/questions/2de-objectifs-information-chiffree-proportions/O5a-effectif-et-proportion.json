@@ -1,0 +1,348 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Comparer la proportion dans deux groupes",
+	"description": "Le plus grand effectif n'a pas la plus grande proportion.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au lycée A, ${{a}}$ élèves sur ${{A}}$ sont internes. Au lycée B, ${{b}}$ élèves sur ${{B}}$ sont internes.\n\nLa proportion d'internes est la plus grande :\n\n```choix\nmelanger: non\n- au lycée A\n- au lycée B\n- nulle part : elle est la même\n```",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "400|500|600"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "A",
+					"expression": "eval:k*B"
+				},
+				{
+					"name": "pb",
+					"expression": "20..40"
+				},
+				{
+					"name": "pa",
+					"expression": "12..35"
+				},
+				{
+					"name": "a",
+					"expression": "eval:A*pa/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:B*pb/100"
+				}
+			],
+			"conditions": ["pa < pb-2", "a > b"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Effectifs comparés",
+							"message": "Tu as comparé les effectifs : les deux groupes n'ont pas la même taille."
+						},
+						{
+							"answer": "2",
+							"label": "Proportions jugées égales",
+							"message": "Calcule les deux proportions : elles sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Groupe A : $\\dfrac{ {{a}} }{ {{A}} }={{eval:a/A;d}}={{pa}}\\,\\%$.",
+					"Groupe B : $\\dfrac{ {{b}} }{ {{B}} }={{eval:b/B;d}}={{pb}}\\,\\%$.",
+					"La proportion est la plus grande dans le groupe B."
+				]
+			},
+			"hint": "Un effectif ne suffit pas : calcule la proportion dans chaque groupe avant de comparer."
+		},
+		{
+			"statement": "La joueuse A marque ${{a}}$ paniers sur ${{A}}$ tirs. La joueuse B marque ${{b}}$ paniers sur ${{B}}$ tirs.\n\nLa plus adroite est :\n\n```choix\nmelanger: non\n- la joueuse A\n- la joueuse B\n- ni l'une ni l'autre : elles sont aussi adroites\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "B",
+					"expression": "eval:k*A"
+				},
+				{
+					"name": "pa",
+					"expression": "44|48|52|56|60|64|68|72|76"
+				},
+				{
+					"name": "pb",
+					"expression": "40|44|48|52|56|60|64|68|72"
+				},
+				{
+					"name": "a",
+					"expression": "eval:A*pa/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:B*pb/100"
+				}
+			],
+			"conditions": ["pb < pa", "b > a", "mod(A*pa,100) == 0", "mod(B*pb,100) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Effectifs comparés",
+							"message": "Tu as comparé les effectifs : les deux groupes n'ont pas la même taille."
+						},
+						{
+							"answer": "2",
+							"label": "Proportions jugées égales",
+							"message": "Calcule les deux proportions : elles sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Groupe A : $\\dfrac{ {{a}} }{ {{A}} }={{eval:a/A;d}}={{pa}}\\,\\%$.",
+					"Groupe B : $\\dfrac{ {{b}} }{ {{B}} }={{eval:b/B;d}}={{pb}}\\,\\%$.",
+					"La proportion est la plus grande dans le groupe A."
+				]
+			},
+			"hint": "Un effectif ne suffit pas : calcule la proportion dans chaque groupe avant de comparer."
+		},
+		{
+			"statement": "Dans la ville A, ${{a}}$ personnes interrogées sur ${{A}}$ prennent le bus. Dans la ville B, ${{b}}$ personnes sur ${{B}}$ prennent le bus.\n\nLa proportion de personnes qui prennent le bus est la plus grande :\n\n```choix\nmelanger: non\n- dans la ville A\n- dans la ville B\n- nulle part : elle est la même\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "200|300|400"
+				},
+				{
+					"name": "B",
+					"expression": "500|600|800"
+				},
+				{
+					"name": "pa",
+					"expression": "12..48"
+				},
+				{
+					"name": "pb",
+					"expression": "eval:pa"
+				},
+				{
+					"name": "a",
+					"expression": "eval:A*pa/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:B*pb/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Effectifs comparés",
+							"message": "Tu as comparé les effectifs : les deux groupes n'ont pas la même taille."
+						},
+						{
+							"answer": "0",
+							"label": "Taille des groupes comparée",
+							"message": "Un groupe plus petit n'a pas forcément une plus grande proportion : calcule-la."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Groupe A : $\\dfrac{ {{a}} }{ {{A}} }={{eval:a/A;d}}={{pa}}\\,\\%$.",
+					"Groupe B : $\\dfrac{ {{b}} }{ {{B}} }={{eval:b/B;d}}={{pb}}\\,\\%$.",
+					"Les deux proportions sont égales."
+				]
+			},
+			"hint": "Un effectif ne suffit pas : calcule la proportion dans chaque groupe avant de comparer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"B": "500",
+				"k": "2",
+				"pb": "30",
+				"pa": "22",
+				"A": "1000",
+				"a": "220",
+				"b": "150"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 0,
+			"variables": {
+				"B": "500",
+				"k": "2",
+				"pb": "30",
+				"pa": "22",
+				"A": "1000",
+				"a": "220",
+				"b": "150"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé les effectifs : les deux groupes n'ont pas la même taille."
+			}
+		},
+		{
+			"description": "Proportions jugées égales",
+			"variationIndex": 0,
+			"variables": {
+				"B": "500",
+				"k": "2",
+				"pb": "30",
+				"pa": "22",
+				"A": "1000",
+				"a": "220",
+				"b": "150"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux proportions : elles sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "25",
+				"k": "2",
+				"pa": "60",
+				"pb": "48",
+				"B": "50",
+				"a": "15",
+				"b": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 1,
+			"variables": {
+				"A": "25",
+				"k": "2",
+				"pa": "60",
+				"pb": "48",
+				"B": "50",
+				"a": "15",
+				"b": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé les effectifs : les deux groupes n'ont pas la même taille."
+			}
+		},
+		{
+			"description": "Proportions jugées égales",
+			"variationIndex": 1,
+			"variables": {
+				"A": "25",
+				"k": "2",
+				"pa": "60",
+				"pb": "48",
+				"B": "50",
+				"a": "15",
+				"b": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux proportions : elles sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "24",
+				"pb": "24",
+				"a": "72",
+				"b": "120"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectifs comparés",
+			"variationIndex": 2,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "24",
+				"pb": "24",
+				"a": "72",
+				"b": "120"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé les effectifs : les deux groupes n'ont pas la même taille."
+			}
+		},
+		{
+			"description": "Taille des groupes comparée",
+			"variationIndex": 2,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "24",
+				"pb": "24",
+				"a": "72",
+				"b": "120"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un groupe plus petit n'a pas forcément une plus grande proportion : calcule-la."
+			}
+		}
+	]
+}
