@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 28 objectifs validée ; étape 2 (paquets) en cours, groupe par groupe.
-- **Prochaine action** : après validation des paquets du groupe 4, proposer ceux de « Inégalité de Bienaymé-Tchebychev ».
-- **En attente de David** : les paquets du groupe « Somme et moyenne d'un échantillon » (étape 2 ci-dessous).
+- **Prochaine action** : après validation des paquets du groupe 5, proposer ceux de « Moyenne d'un échantillon et loi des grands nombres ».
+- **En attente de David** : les paquets du groupe « Inégalité de Bienaymé-Tchebychev » (étape 2 ci-dessous).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
@@ -169,7 +169,7 @@ Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils 
     - Me tester, l'élève trouve lui-même la forme aX + b, tirés de `6f6edeac` : points gagnés et perdus (v1) ; coût avec une
       partie fixe (v2) ; montant qui dépend des échecs, donc a négatif (v3).
 
-**Somme et moyenne d'un échantillon : proposé le 2026-12-29, PAS validé.** 11 modèles neufs.
+**Somme et moyenne d'un échantillon : validé par David le 2026-12-29.** 11 modèles neufs.
 
 16. Espérance de la somme et de la moyenne
     - M'entraîner : `de8fa591` (la somme seule) ; **1 à créer** sur la moyenne, avec coup de pouce.
@@ -186,3 +186,21 @@ Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils 
       diviser σ(M) par 2, 3 ou 10, piège de multiplier par ce même nombre.
 
 Dans aucun paquet : `aced2e6c` (mélange les n° 17 et 18 ; reste dans le Bilan) et `044036b4` (vrai ou faux de cours).
+
+**Inégalité de Bienaymé-Tchebychev : proposé le 2026-12-29, PAS validé.** 12 modèles neufs.
+
+20. Traduire un encadrement par un écart à l'espérance. Aucun modèle existant.
+    - M'entraîner, **1 à créer**, avec coup de pouce.
+    - Me tester, **3 à créer**, même énoncé : X strictement entre deux valeurs, piège de la largeur de l'intervalle ; X en
+      dehors ; X à valeurs entières et bornes comprises (41 ≤ X ≤ 59 veut dire un écart strictement inférieur à 10).
+21. Majorer la probabilité d'un écart
+    - M'entraîner : **1 à créer**, avec coup de pouce (d'après v1, v4 et v5 de `0943e867`).
+    - Me tester : la variance est donnée, piège de δ non mis au carré (tiré de v1) ; l'écart type est donné (tiré de v4).
+22. Minorer la probabilité d'un intervalle centré
+    - M'entraîner : **1 à créer**, avec coup de pouce (d'après v2 et v3 de `0943e867`).
+    - Me tester, un seul modèle : l'intervalle est donné, pièges du contraire oublié et de la largeur (tiré de v3).
+23. Majorer quand il faut d'abord calculer l'espérance et la variance
+    - M'entraîner : **1 à créer**, avec coup de pouce (d'après v6 de `0943e867`).
+    - Me tester : X suit une loi binomiale (**à créer**) ; somme de n variables indépendantes de même loi (tiré de v6).
+
+Dans aucun paquet : `0943e867` (mélange les n° 21 à 23 ; reste dans le Bilan) et `b527b6f1` (vrai ou faux de cours).
