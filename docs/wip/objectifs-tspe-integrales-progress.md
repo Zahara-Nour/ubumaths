@@ -9,12 +9,11 @@ status: étape 4, objectifs à écrire par David
 ## Reprendre ici
 
 - **État** : étape 3 finie, les 60 modèles sont publiés (2026-12-29) ; étape 4 : fichier `T_SPE-integrales.json` des 32
-  objectifs (86 modèles) écrit, simulation sans refus.
-- **Prochaine action** : après l'écriture par David, vérifier en base (32 objectifs, 7 groupes, section « Les exercices », 0 modèle
-  non publié), puis étape 5 (retrait des séries) et étape 6 (finir).
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-integrales.json
---publier` ; dire oui au retrait des dix séries en double (neuf Applications et « Interpréter en contexte · Problèmes » ; aucune
-  n'est rattachée ailleurs ni liée à une classe), puis `retirer-series-remplacees.ts`, même fichier, `--publier`.
+  objectifs mergé (#4824), simulation sans refus. Retrait des dix séries en double : accord de David le 2026-12-29.
+- **Prochaine action** : après les écritures de David, vérifier en base (32 objectifs, 7 groupes, section « Les exercices », 0 modèle
+  non publié, 26 séries restantes), puis étape 6 (finir).
+- **En attente de David** : lancer avec `--publier` `creer-objectifs-chapitre.ts` puis `retirer-series-remplacees.ts`, fichier
+  `scripts/objectifs/chapitres/T_SPE-integrales.json`.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : aucun une fois la PR du fichier mergée.
