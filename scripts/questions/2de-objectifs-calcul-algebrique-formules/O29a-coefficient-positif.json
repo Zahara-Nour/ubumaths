@@ -1,0 +1,117 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": "2-274"
+	},
+	"title": "Exprimer y en fonction de x : cas 1",
+	"description": "Coefficient de y positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Deux nombres $x$ et $y$ vérifient ${{if:a==1||{{a}}}}x+{{b}}y={{c}}$. Exprime $y$ en fonction de $x$.\n\n$y=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b*k"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "k != 1", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a/b}}x+{{k}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}x+{{k}}",
+							"label": "Erreur de signe",
+							"message": "Le terme en $x$ change de membre : son signe change."
+						},
+						{
+							"answer": "{{eval:-a/b}}x+{{c}}",
+							"label": "Un seul terme divisé",
+							"message": "Il faut diviser tout le membre, pas seulement le terme en $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole le terme en $y$ : ${{b}}y=-{{if:a==1||{{a}}}}x+{{c}}$.",
+					"On divise tout par ${{b}}$ : $y={{eval:-a/b}}x+{{k}}$."
+				]
+			},
+			"hint": "Garde seulement le terme en $y$ d'un côté, puis divise tout le reste par son coefficient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "2",
+				"c": "6"
+			},
+			"answers": ["-\\frac{2}{3}x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "2",
+				"c": "6"
+			},
+			"answers": ["\\frac{2}{3}x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $x$ change de membre : son signe change."
+			}
+		},
+		{
+			"description": "Un seul terme divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "2",
+				"c": "6"
+			},
+			"answers": ["-\\frac{2}{3}x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser tout le membre, pas seulement le terme en $x$."
+			}
+		}
+	]
+}

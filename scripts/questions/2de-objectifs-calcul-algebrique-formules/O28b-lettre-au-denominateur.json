@@ -1,0 +1,146 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": "2-273"
+	},
+	"title": "Exprimer une grandeur en fonction des autres : cas 2",
+	"description": "Au dénominateur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On donne la formule $v=\\dfrac{d}{t}$ (toutes les grandeurs sont non nulles). Exprime $t$ en fonction de $d$ et $v$.\n\n$t=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{d}{v}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "dv",
+							"label": "Produit",
+							"message": "Après avoir multiplié les deux membres, il reste une division à faire."
+						},
+						{
+							"answer": "\\frac{v}{d}",
+							"label": "Quotient renversé",
+							"message": "Vérifie avec des nombres simples : le quotient est renversé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par $t$ : $vt=d$.",
+					"On divise les deux membres par $v$ : $t=\\dfrac{d}{v}$."
+				]
+			},
+			"hint": "Multiplie d'abord les deux membres par la grandeur qui est au dénominateur."
+		},
+		{
+			"statement": "On donne la formule $p=\\dfrac{F}{S}$ (toutes les grandeurs sont non nulles). Exprime $S$ en fonction de $F$ et $p$.\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{F}{p}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "pF",
+							"label": "Produit",
+							"message": "Après avoir multiplié les deux membres, il reste une division à faire."
+						},
+						{
+							"answer": "\\frac{p}{F}",
+							"label": "Quotient renversé",
+							"message": "Vérifie avec des nombres simples : le quotient est renversé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par $S$ : $pS=F$.",
+					"On divise les deux membres par $p$ : $S=\\dfrac{F}{p}$."
+				]
+			},
+			"hint": "Multiplie d'abord les deux membres par la grandeur qui est au dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{d}{v}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["dv"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après avoir multiplié les deux membres, il reste une division à faire."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{v}{d}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec des nombres simples : le quotient est renversé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{F}{p}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["pF"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après avoir multiplié les deux membres, il reste une division à faire."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{p}{F}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec des nombres simples : le quotient est renversé."
+			}
+		}
+	]
+}

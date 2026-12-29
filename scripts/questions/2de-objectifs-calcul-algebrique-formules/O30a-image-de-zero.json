@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-275"
+	},
+	"title": "Choisir l'écriture la plus pratique : cas 1",
+	"description": "Calculer f(0).",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, $f(x)={{a}}(x{{eval:-p;+}})(x{{eval:-q;+}})$ (forme factorisée) et $f(x)={{a}}x^2{{eval:-a*(p+q);+}}x{{eval:a*p*q;+}}$ (forme développée).\n\nQuelle forme est la plus pratique pour calculer $f(0)$ ?\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée\n```\n\n$f(0)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["p < q", "p != -q", "p*q != -a*(p+q)", "a*p*q != -a*(p+q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise forme",
+							"message": "Pour $x=0$, une des deux formes donne le résultat sans calcul."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*p*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*q}}",
+							"label": "Coefficient oublié",
+							"message": "N'oublie pas le nombre placé devant les parenthèses."
+						},
+						{
+							"answer": "{{eval:-a*(p+q)}}",
+							"label": "Coefficient de x",
+							"message": "Ce nombre multiplie $x$, qui vaut zéro."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la forme développée, les termes en $x^2$ et en $x$ sont nuls pour $x=0$.",
+					"$f(0)={{eval:a*p*q}}$."
+				]
+			},
+			"hint": "Remplace $x$ par $0$ dans chaque forme : laquelle est immédiate ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["1", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise forme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["0", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 0$, une des deux formes donne le résultat sans calcul."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le nombre placé devant les parenthèses."
+			}
+		},
+		{
+			"description": "Coefficient de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["1", "-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre multiplie $x$, qui vaut zéro."
+			}
+		}
+	]
+}

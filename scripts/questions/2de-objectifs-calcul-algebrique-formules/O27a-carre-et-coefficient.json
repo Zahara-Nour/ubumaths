@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "2-496"
+	},
+	"title": "Calculer une grandeur avec une formule : cas 1",
+	"description": "Un carré et un coefficient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un objet tombe sans vitesse de départ. Au bout de $t$ secondes, il est tombé d'environ $h=5t^2$ mètres.\n\nCalcule $h$, en mètres, pour $t={{t;d}}$.\n\n$h=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "3|4|5|6|7|1.2|1.5|2.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*t^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:25*t^2;d}}",
+							"label": "Produit avant le carré",
+							"message": "Le carré porte seulement sur $t$ : calcule-le avant de multiplier."
+						},
+						{
+							"answer": "{{eval:10*t;d}}",
+							"label": "Double au lieu du carré",
+							"message": "Un carré n'est pas un double : multiplie le nombre par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré : $t^2={{eval:t^2;d}}$.",
+					"$h=5\\times{{eval:t^2;d}}={{eval:5*t^2;d}}$."
+				]
+			},
+			"hint": "Quelle opération faut-il faire en premier ?"
+		},
+		{
+			"statement": "L'aire totale des faces d'un cube d'arête $c$ est $A=6c^2$.\n\nCalcule $A$, en $\\unit{cm^2}$, pour $c={{c;d}}$ (en cm).\n\n$A=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|4|5|6|7|8|1.5|2.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6*c^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:36*c^2;d}}",
+							"label": "Produit avant le carré",
+							"message": "Le carré porte seulement sur $c$ : calcule-le avant de multiplier."
+						},
+						{
+							"answer": "{{eval:12*c;d}}",
+							"label": "Double au lieu du carré",
+							"message": "Un carré n'est pas un double : multiplie le nombre par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré : $c^2={{eval:c^2;d}}$.",
+					"$A=6\\times{{eval:c^2;d}}={{eval:6*c^2;d}}$."
+				]
+			},
+			"hint": "Quelle opération faut-il faire en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit avant le carré",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte seulement sur $t$ : calcule-le avant de multiplier."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est pas un double : multiplie le nombre par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit avant le carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte seulement sur $c$ : calcule-le avant de multiplier."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est pas un double : multiplie le nombre par lui-même."
+			}
+		}
+	]
+}

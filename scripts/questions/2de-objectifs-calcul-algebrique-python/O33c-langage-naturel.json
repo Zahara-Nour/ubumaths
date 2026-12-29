@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "2-219"
+	},
+	"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 3",
+	"description": "En langage naturel, avec la flèche.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On exécute l'algorithme suivant.\n\n```\nx ← {{a}}\ny ← {{b}}\nx ← x + y\ny ← x − y\n```\n\nÀ la fin, $x=?$ et $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de départ",
+							"message": "La troisième ligne change la valeur de `x`."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b}}",
+							"label": "Ancienne valeur de x",
+							"message": "La dernière ligne utilise la nouvelle valeur de `x`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la troisième ligne, `x` vaut ${{eval:a+b}}$.",
+					"`y` prend la valeur ${{eval:a+b}}-{{b}}={{a}}$."
+				]
+			},
+			"hint": "Écris la valeur de chaque variable après chaque ligne."
+		},
+		{
+			"statement": "On exécute l'algorithme suivant.\n\n```\nx ← {{a}}\ny ← x × x\nx ← y − x\ny ← y + x\n```\n\nÀ la fin, $x=?$ et $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de départ",
+							"message": "La troisième ligne change la valeur de `x`."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*a^2-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+a}}",
+							"label": "Ancienne valeur de x",
+							"message": "La dernière ligne utilise la nouvelle valeur de `x`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`y` vaut ${{eval:a^2}}$, puis `x` vaut ${{eval:a^2}}-{{a}}={{eval:a^2-a}}$.",
+					"`y` prend la valeur ${{eval:a^2}}+{{eval:a^2-a}}={{eval:2*a^2-a}}$."
+				]
+			},
+			"hint": "Écris la valeur de chaque variable après chaque ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["13", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La troisième ligne change la valeur de `x`."
+			}
+		},
+		{
+			"description": "Ancienne valeur de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["13", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière ligne utilise la nouvelle valeur de `x`."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["12", "28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La troisième ligne change la valeur de `x`."
+			}
+		},
+		{
+			"description": "Ancienne valeur de x",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["12", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière ligne utilise la nouvelle valeur de `x`."
+			}
+		}
+	]
+}

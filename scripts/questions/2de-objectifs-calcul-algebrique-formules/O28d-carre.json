@@ -1,0 +1,150 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": "2-273"
+	},
+	"title": "Exprimer une grandeur en fonction des autres : cas 4",
+	"description": "Dans un carré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		},
+		"answerAssumptions": {
+			"S": "positive",
+			"A": "positive"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On donne la formule $S=\\pi r^2$, où $r$ est positif. Exprime $r$ en fonction de $S$.\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{\\frac{S}{\\pi}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{S}{\\pi}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\frac{\\sqrt{S}}{\\pi}",
+							"label": "Racine du numérateur seul",
+							"message": "La racine carrée porte sur tout le quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par $\\pi$ : $r^2=\\dfrac{S}{\\pi}$.",
+					"$r$ est positif : $r=\\sqrt{\\dfrac{S}{\\pi}}$."
+				]
+			},
+			"hint": "Isole d'abord le carré. Ensuite, quel nombre positif a ce carré ?"
+		},
+		{
+			"statement": "On donne la formule $A=6c^2$, où $c$ est positif. Exprime $c$ en fonction de $A$.\n\n$c=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{\\frac{A}{6}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{A}{6}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "\\frac{\\sqrt{A}}{6}",
+							"label": "Racine du numérateur seul",
+							"message": "La racine carrée porte sur tout le quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par $6$ : $c^2=\\dfrac{A}{6}$.",
+					"$c$ est positif : $c=\\sqrt{\\dfrac{A}{6}}$."
+				]
+			},
+			"hint": "Isole d'abord le carré. Ensuite, quel nombre positif a ce carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{\\frac{S}{\\pi}}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{S}{\\pi}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Racine du numérateur seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{\\sqrt{S}}{\\pi}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée porte sur tout le quotient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{\\frac{A}{6}}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{A}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Racine du numérateur seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{\\sqrt{A}}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée porte sur tout le quotient."
+			}
+		}
+	]
+}

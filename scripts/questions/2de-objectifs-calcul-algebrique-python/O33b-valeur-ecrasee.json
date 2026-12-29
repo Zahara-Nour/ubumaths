@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "2-225"
+	},
+	"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 2",
+	"description": "Échanger deux variables : réussi ou raté.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\ny = {{b}}\ny = x\nx = y\n```\n\nÀ la fin, $x=?$ et $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Échange supposé",
+							"message": "La troisième ligne a écrasé la valeur de départ de `y` : elle est perdue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Valeur écrasée",
+							"message": "La troisième ligne remplace la valeur de `y`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après `y = x`, les deux variables valent ${{a}}$ : la valeur ${{b}}$ est perdue.",
+					"La dernière ligne ne change rien : `x` et `y` valent ${{a}}$. L'échange est raté."
+				]
+			},
+			"hint": "Écris la valeur de chaque variable après chaque ligne."
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\ny = {{b}}\nt = y\ny = x\nx = t\n```\n\nÀ la fin, $x=?$ et $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Copie oubliée",
+							"message": "La variable `t` a gardé la valeur de départ de `y`."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Valeur écrasée",
+							"message": "La quatrième ligne remplace la valeur de `y`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`t` garde la valeur de départ de `y` : ${{b}}$.",
+					"Puis `y` prend la valeur ${{a}}$ et `x` la valeur de `t`, ${{b}}$. L'échange est réussi."
+				]
+			},
+			"hint": "Écris la valeur de chaque variable après chaque ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Échange supposé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["8", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La troisième ligne a écrasé la valeur de départ de `y` : elle est perdue."
+			}
+		},
+		{
+			"description": "Valeur écrasée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La troisième ligne remplace la valeur de `y`."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["8", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Copie oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable `t` a gardé la valeur de départ de `y`."
+			}
+		},
+		{
+			"description": "Valeur écrasée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quatrième ligne remplace la valeur de `y`."
+			}
+		}
+	]
+}

@@ -1,0 +1,127 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-275"
+	},
+	"title": "Choisir l'écriture la plus pratique : cas 2",
+	"description": "Résoudre f(x) = 0.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, $f(x)={{a}}(x{{eval:-p;+}})(x{{eval:-q;+}})$ (forme factorisée) et $f(x)={{a}}x^2{{eval:-a*(p+q);+}}x{{eval:a*p*q;+}}$ (forme développée).\n\nQuelle forme est la plus pratique pour résoudre $f(x)=0$ ?\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée\n```\n\nL'ensemble des solutions de $f(x)=0$ est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["p < q", "p != -q"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise forme",
+							"message": "Pour résoudre une équation dont le second membre est zéro, on veut un produit."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{p}} ; {{q}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-q}} ; {{eval:-p}} \\}",
+							"label": "Solutions opposées",
+							"message": "Remplace $x$ par ta solution dans la forme factorisée : un facteur doit être nul."
+						},
+						{
+							"answer": "\\{ {{p}} \\}",
+							"label": "Une seule solution",
+							"message": "Un produit est nul si l'un ou l'autre des facteurs est nul : il y a deux solutions."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit est nul si l'un des facteurs est nul : $x{{eval:-p;+}}=0$ ou $x{{eval:-q;+}}=0$.",
+					"$S=\\{ {{p}}\\,;{{q}} \\}$."
+				]
+			},
+			"hint": "Quand un produit est-il nul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["0", "\\{ 1 ; 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise forme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["1", "\\{ 1 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour résoudre une équation dont le second membre est zéro, on veut un produit."
+			}
+		},
+		{
+			"description": "Solutions opposées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["0", "\\{ -3 ; -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par ta solution dans la forme factorisée : un facteur doit être nul."
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["0", "\\{ 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit est nul si l'un ou l'autre des facteurs est nul : il y a deux solutions."
+			}
+		}
+	]
+}

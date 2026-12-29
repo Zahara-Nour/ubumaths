@@ -1,0 +1,62 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "2-414"
+	},
+	"title": "Écrire une suite d'instructions en Python : cas 1",
+	"description": "Traduire un programme de calcul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- lui soustraire ${{a}}$ ;\n- élever le résultat au carré ;\n- ajouter le nombre de départ.\n\nÉcris la fonction `programme(x)` qui renvoie le résultat obtenu en partant du nombre `x`.\n\n```python-a-ecrire\nfonction: programme\ndepart: |\n  def programme(x):\n      ...\n      return ...\nsolution: |\n  def programme(x):\n      y = x - {{a}}\n      y = y ** 2\n      y = y + x\n      return y\nessais: programme(0) ; programme(3) ; programme(-2) ; programme(10)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On garde le nombre de départ dans `x` et on calcule dans `y` : `y = x - {{a}}`, puis `y = y ** 2`.",
+					"Le nombre de départ sert encore : `y = y + x`, puis `return y`."
+				]
+			},
+			"hint": "Écris une instruction par étape. Attention à ne pas perdre le nombre de départ s'il sert encore."
+		},
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- le multiplier par ${{a}}$ ;\n- ajouter ${{b}}$ ;\n- multiplier le résultat par le nombre de départ ;\n- diviser par ${{c}}$.\n\nÉcris la fonction `programme(x)` qui renvoie le résultat obtenu en partant du nombre `x`.\n\n```python-a-ecrire\nfonction: programme\ndepart: |\n  def programme(x):\n      ...\n      return ...\nsolution: |\n  def programme(x):\n      y = {{a}} * x\n      y = y + {{b}}\n      y = y * x\n      y = y / {{c}}\n      return y\nessais: programme(0) ; programme(2) ; programme(-3) ; programme(5)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On garde le nombre de départ dans `x` : `y = {{a}} * x`, puis `y = y + {{b}}`.",
+					"Le nombre de départ sert encore : `y = y * x`, puis `y = y / {{c}}` et `return y`."
+				]
+			},
+			"hint": "Écris une instruction par étape. Attention à ne pas perdre le nombre de départ s'il sert encore."
+		}
+	]
+}
