@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-420"
+	},
+	"title": "Calculer la distance entre deux nombres : cas 1",
+	"description": "Deux nombres de signes contraires.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La distance entre les nombres $-{{a}}$ et ${{b}}$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)+(b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs((a)-(b))}}",
+							"label": "Signes oubliés",
+							"message": "Un des deux nombres est négatif : ils sont de part et d'autre de zéro."
+						},
+						{
+							"answer": "{{eval:-(a)-(b)}}",
+							"label": "Distance négative",
+							"message": "Une distance n'est jamais négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert {{b}}-(-{{a}})\\rvert=\\lvert {{b}}+{{a}}\\rvert={{eval:a+b}}$.",
+					"Les deux nombres sont de part et d'autre de $0$ : leurs distances à $0$ s'ajoutent."
+				]
+			},
+			"hint": "Place les deux nombres de part et d'autre de $0$ ou du même côté : quel écart y a-t-il entre eux ?"
+		},
+		{
+			"statement": "La distance entre les nombres ${{a}}$ et $-{{b}}$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)+(b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs((a)-(b))}}",
+							"label": "Signes oubliés",
+							"message": "Un des deux nombres est négatif : ils sont de part et d'autre de zéro."
+						},
+						{
+							"answer": "{{eval:-(a)-(b)}}",
+							"label": "Distance négative",
+							"message": "Une distance n'est jamais négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert {{a}}-(-{{b}})\\rvert=\\lvert {{a}}+{{b}}\\rvert={{eval:a+b}}$.",
+					"Les deux nombres sont de part et d'autre de $0$ : leurs distances à $0$ s'ajoutent."
+				]
+			},
+			"hint": "Place les deux nombres de part et d'autre de $0$ ou du même côté : quel écart y a-t-il entre eux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux nombres est négatif : ils sont de part et d'autre de zéro."
+			}
+		},
+		{
+			"description": "Distance négative",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une distance n'est jamais négative."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux nombres est négatif : ils sont de part et d'autre de zéro."
+			}
+		},
+		{
+			"description": "Distance négative",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une distance n'est jamais négative."
+			}
+		}
+	]
+}

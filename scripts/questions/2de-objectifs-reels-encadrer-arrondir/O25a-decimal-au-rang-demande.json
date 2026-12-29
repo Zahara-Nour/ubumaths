@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Arrondir un nombre au rang demandé : cas 1",
+	"description": "Nombre décimal, sans retenue.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Arrondis ${{eval:(1000*(u)+(g))/10^4;d}}$ au dixième.\n\n${{eval:(1000*(u)+(g))/10^4;d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "11..499"
+				},
+				{
+					"name": "g",
+					"expression": "1..999"
+				},
+				{
+					"name": "h",
+					"expression": "eval:floor((g)/500)"
+				}
+			],
+			"conditions": ["mod(u,10) != 9", "mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((u)+(h))/10^1;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)+1-(h))/10^1;d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						},
+						{
+							"answer": "{{eval:floor(((u)+(h))/10+0.5)/10^0;d}}",
+							"label": "Mauvais rang",
+							"message": "Relis le rang demandé et compte les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre qui suit le rang demandé est ${{eval:floor(g/100)}}$ : on {{if:h==1|arrondit au-dessus|garde le chiffre du rang demandé}}.",
+					"${{eval:(1000*(u)+(g))/10^4;d}}\\approx {{eval:((u)+(h))/10^1;d}}$."
+				]
+			},
+			"hint": "Repère le chiffre du rang demandé, puis regarde seulement le chiffre qui le suit."
+		},
+		{
+			"statement": "Arrondis ${{eval:(1000*(u)+(g))/10^5;d}}$ au centième.\n\n${{eval:(1000*(u)+(g))/10^5;d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "11..989"
+				},
+				{
+					"name": "g",
+					"expression": "1..999"
+				},
+				{
+					"name": "h",
+					"expression": "eval:floor((g)/500)"
+				}
+			],
+			"conditions": ["mod(u,10) != 9", "mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((u)+(h))/10^2;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)+1-(h))/10^2;d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						},
+						{
+							"answer": "{{eval:floor(((u)+(h))/10+0.5)/10^1;d}}",
+							"label": "Mauvais rang",
+							"message": "Relis le rang demandé et compte les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre qui suit le rang demandé est ${{eval:floor(g/100)}}$ : on {{if:h==1|arrondit au-dessus|garde le chiffre du rang demandé}}.",
+					"${{eval:(1000*(u)+(g))/10^5;d}}\\approx {{eval:((u)+(h))/10^2;d}}$."
+				]
+			},
+			"hint": "Repère le chiffre du rang demandé, puis regarde seulement le chiffre qui le suit."
+		},
+		{
+			"statement": "Arrondis ${{eval:(1000*(u)+(g))/10^6;d}}$ au millième.\n\n${{eval:(1000*(u)+(g))/10^6;d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "11..989"
+				},
+				{
+					"name": "g",
+					"expression": "1..999"
+				},
+				{
+					"name": "h",
+					"expression": "eval:floor((g)/500)"
+				}
+			],
+			"conditions": ["mod(u,10) != 9", "mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((u)+(h))/10^3;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)+1-(h))/10^3;d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						},
+						{
+							"answer": "{{eval:floor(((u)+(h))/10+0.5)/10^2;d}}",
+							"label": "Mauvais rang",
+							"message": "Relis le rang demandé et compte les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre qui suit le rang demandé est ${{eval:floor(g/100)}}$ : on {{if:h==1|arrondit au-dessus|garde le chiffre du rang demandé}}.",
+					"${{eval:(1000*(u)+(g))/10^6;d}}\\approx {{eval:((u)+(h))/10^3;d}}$."
+				]
+			},
+			"hint": "Repère le chiffre du rang demandé, puis regarde seulement le chiffre qui le suit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["23.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["23.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le rang demandé et compte les chiffres après la virgule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["2.38"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["2.37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["2.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le rang demandé et compte les chiffres après la virgule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["0.238"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["0.237"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 2,
+			"variables": {
+				"u": "237",
+				"g": "681",
+				"h": "1"
+			},
+			"answers": ["0.24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le rang demandé et compte les chiffres après la virgule."
+			}
+		}
+	]
+}

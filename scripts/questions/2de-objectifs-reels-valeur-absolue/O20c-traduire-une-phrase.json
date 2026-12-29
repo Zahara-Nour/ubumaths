@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Lire une valeur absolue comme une distance : cas 3",
+	"description": "Traduire une phrase par une inéquation.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La distance entre $x$ et ${{a}}$ est inférieure ou égale à ${{r}}$.\n\nCette phrase se traduit par :\n\n```choix\n- $\\lvert x-{{a}}\\rvert\\leqslant {{r}}$\n- $\\lvert x+{{a}}\\rvert\\leqslant {{r}}$\n- $\\lvert x-{{a}}\\rvert\\geqslant {{r}}$\n- $\\lvert x-{{r}}\\rvert\\leqslant {{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie de quel nombre on mesure la distance : son signe est changé."
+						},
+						{
+							"answer": "2",
+							"label": "Sens de l'inégalité",
+							"message": "Relis la phrase : la distance est-elle plus petite ou plus grande que ce nombre ?"
+						},
+						{
+							"answer": "3",
+							"label": "Nombre et distance échangés",
+							"message": "Tu as échangé le nombre fixe et la distance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance entre $x$ et ${{a}}$ est $\\lvert x-{{a}}\\rvert$.",
+					"Elle est inférieure ou égale à ${{r}}$ : $\\lvert x-{{a}}\\rvert\\leqslant {{r}}$."
+				]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		},
+		{
+			"statement": "La distance entre $x$ et $-{{a}}$ est strictement inférieure à ${{r}}$.\n\nCette phrase se traduit par :\n\n```choix\n- $\\lvert x+{{a}}\\rvert<{{r}}$\n- $\\lvert x-{{a}}\\rvert<{{r}}$\n- $\\lvert x+{{a}}\\rvert>{{r}}$\n- $\\lvert x+{{r}}\\rvert<{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie de quel nombre on mesure la distance : son signe est changé."
+						},
+						{
+							"answer": "2",
+							"label": "Sens de l'inégalité",
+							"message": "Relis la phrase : la distance est-elle plus petite ou plus grande que ce nombre ?"
+						},
+						{
+							"answer": "3",
+							"label": "Nombre et distance échangés",
+							"message": "Tu as échangé le nombre fixe et la distance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance entre $x$ et $-{{a}}$ est $\\lvert x-(-{{a}})\\rvert=\\lvert x+{{a}}\\rvert$.",
+					"Elle est strictement inférieure à ${{r}}$ : $\\lvert x+{{a}}\\rvert<{{r}}$."
+				]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		},
+		{
+			"statement": "Le nombre $x$ est à une distance de $-{{a}}$ d'au plus ${{r}}$.\n\nCette phrase se traduit par :\n\n```choix\n- $\\lvert x+{{a}}\\rvert\\leqslant {{r}}$\n- $\\lvert x-{{a}}\\rvert\\leqslant {{r}}$\n- $\\lvert x+{{a}}\\rvert\\geqslant {{r}}$\n- $\\lvert x+{{r}}\\rvert\\leqslant {{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie de quel nombre on mesure la distance : son signe est changé."
+						},
+						{
+							"answer": "2",
+							"label": "Sens de l'inégalité",
+							"message": "Relis la phrase : la distance est-elle plus petite ou plus grande que ce nombre ?"
+						},
+						{
+							"answer": "3",
+							"label": "Nombre et distance échangés",
+							"message": "Tu as échangé le nombre fixe et la distance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance entre $x$ et $-{{a}}$ est $\\lvert x-(-{{a}})\\rvert=\\lvert x+{{a}}\\rvert$.",
+					"« Au plus ${{r}}$ » veut dire inférieure ou égale à ${{r}}$ : $\\lvert x+{{a}}\\rvert\\leqslant {{r}}$."
+				]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie de quel nombre on mesure la distance : son signe est changé."
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : la distance est-elle plus petite ou plus grande que ce nombre ?"
+			}
+		},
+		{
+			"description": "Nombre et distance échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le nombre fixe et la distance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie de quel nombre on mesure la distance : son signe est changé."
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : la distance est-elle plus petite ou plus grande que ce nombre ?"
+			}
+		},
+		{
+			"description": "Nombre et distance échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le nombre fixe et la distance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie de quel nombre on mesure la distance : son signe est changé."
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : la distance est-elle plus petite ou plus grande que ce nombre ?"
+			}
+		},
+		{
+			"description": "Nombre et distance échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le nombre fixe et la distance."
+			}
+		}
+	]
+}

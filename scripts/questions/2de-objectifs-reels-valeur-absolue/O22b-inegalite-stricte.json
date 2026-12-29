@@ -1,0 +1,114 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Résoudre une inéquation avec une valeur absolue : cas 2",
+	"description": "|x + a| < r.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris l'ensemble des réels $x$ tels que $\\lvert x+{{a}}\\rvert<{{r}}$ sous la forme d'un intervalle.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:-(a)-(r)}};{{eval:(r)-(a)}}[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:-(a)-(r)}};{{eval:(r)-(a)}}]",
+							"label": "Crochets",
+							"message": "Vérifie les crochets : l'inégalité est-elle large ou stricte ?"
+						},
+						{
+							"answer": "]-{{r}};{{r}}[",
+							"label": "Centre oublié",
+							"message": "Ton intervalle est centré en zéro : regarde de quel nombre on mesure la distance."
+						},
+						{
+							"answer": "]{{eval:(a)-(r)}};{{eval:(a)+(r)}}[",
+							"label": "Signe du centre",
+							"message": "Tu as pris le nombre opposé comme centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert x+{{a}}\\rvert=\\lvert x-(-{{a}})\\rvert$ est la distance entre $x$ et $-{{a}}$ : elle est strictement inférieure à ${{r}}$.",
+					"$x$ est entre $-{{a}}-{{r}}$ et $-{{a}}+{{r}}$, bornes exclues : $]{{eval:-a-r}}\\,;\\,{{eval:r-a}}[$."
+				]
+			},
+			"hint": "Lis l'inéquation comme une distance : $x$ est à moins d'une certaine distance de quel nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["]-8;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["[-8;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les crochets : l'inégalité est-elle large ou stricte ?"
+			}
+		},
+		{
+			"description": "Centre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["]-5;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton intervalle est centré en zéro : regarde de quel nombre on mesure la distance."
+			}
+		},
+		{
+			"description": "Signe du centre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["]-2;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le nombre opposé comme centre."
+			}
+		}
+	]
+}

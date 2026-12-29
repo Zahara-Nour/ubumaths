@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > encadrement",
+		"point": "2-253"
+	},
+	"title": "Encadrer un nombre réel par deux décimaux : cas 3",
+	"description": "Racine carrée entre deux entiers consécutifs.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Encadre $\\sqrt{ {{N}} }$ par deux entiers consécutifs, sans la calculatrice.\n\n$?<\\sqrt{ {{N}} }<?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..11"
+				},
+				{
+					"name": "j",
+					"expression": "1..22"
+				},
+				{
+					"name": "N",
+					"expression": "eval:(k)^2+(j)"
+				}
+			],
+			"conditions": ["j <= 2*k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(k)+1}}",
+							"label": "Bornes échangées",
+							"message": "Tu as échangé les bornes : la plus petite va à gauche."
+						},
+						{
+							"answer": "{{eval:(k)^2}}",
+							"label": "Carrés donnés",
+							"message": "Tu as donné les carrés : il reste à prendre leurs racines carrées."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(k)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Bornes échangées",
+							"message": "Tu as échangé les bornes : la plus petite va à gauche."
+						},
+						{
+							"answer": "{{eval:((k)+1)^2}}",
+							"label": "Carrés donnés",
+							"message": "Tu as donné les carrés : il reste à prendre leurs racines carrées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}^2={{eval:k^2}}$ et ${{eval:k+1}}^2={{eval:(k+1)^2}}$ : ${{eval:k^2}}<{{N}}<{{eval:(k+1)^2}}$.",
+					"La racine carrée garde l'ordre des nombres positifs : ${{k}}<\\sqrt{ {{N}} }<{{eval:k+1}}$."
+				]
+			},
+			"hint": "Cherche les deux carrés parfaits qui encadrent le nombre écrit sous la racine."
+		},
+		{
+			"statement": "Encadre $-\\sqrt{ {{N}} }$ par deux entiers consécutifs, sans la calculatrice.\n\n$?<-\\sqrt{ {{N}} }<?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..11"
+				},
+				{
+					"name": "j",
+					"expression": "1..22"
+				},
+				{
+					"name": "N",
+					"expression": "eval:(k)^2+(j)"
+				}
+			],
+			"conditions": ["j <= 2*k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(k)-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(k)}}",
+							"label": "Bornes échangées",
+							"message": "Tu as échangé les bornes : la plus petite va à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-(k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(k)-1}}",
+							"label": "Bornes échangées",
+							"message": "Tu as échangé les bornes : la plus petite va à gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k^2}}<{{N}}<{{eval:(k+1)^2}}$, donc ${{k}}<\\sqrt{ {{N}} }<{{eval:k+1}}$.",
+					"On prend les opposés, et l'ordre change : $-{{eval:k+1}}<-\\sqrt{ {{N}} }<-{{k}}$."
+				]
+			},
+			"hint": "Cherche les deux carrés parfaits qui encadrent le nombre écrit sous la racine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : la plus petite va à gauche."
+			}
+		},
+		{
+			"description": "Carrés donnés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["25", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les carrés : il reste à prendre leurs racines carrées."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : la plus petite va à gauche."
+			}
+		},
+		{
+			"description": "Carrés donnés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["5", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les carrés : il reste à prendre leurs racines carrées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["-6", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["-5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : la plus petite va à gauche."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"j": "5",
+				"N": "30"
+			},
+			"answers": ["-6", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : la plus petite va à gauche."
+			}
+		}
+	]
+}

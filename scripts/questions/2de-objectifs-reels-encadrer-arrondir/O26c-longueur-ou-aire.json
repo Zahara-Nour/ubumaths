@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 3",
+	"description": "Longueur ou aire calculée à partir de mesures.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un rectangle, mesuré à la règle, a pour longueur ${{if:m==0|4{,}2|{{if:m==1|5{,}7|{{if:m==2|8{,}3|{{if:m==3|7{,}4|9{,}2}}}}}}}}$ cm et pour largeur ${{if:m==0|3{,}6|{{if:m==1|2{,}4|{{if:m==2|6{,}1|{{if:m==3|3{,}3|4{,}8}}}}}}}}$ cm.\n\nSon aire, arrondie au nombre de chiffres significatifs adapté, est $?$ cm².",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|15|{{if:m==1|14|{{if:m==2|51|{{if:m==3|24|44}}}}}}}}",
+					"precision": {
+						"type": "significant",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|16|{{if:m==1|16|{{if:m==2|29|{{if:m==3|21|28}}}}}}}}",
+							"label": "Mauvaise opération",
+							"message": "Tu as calculé le périmètre : on demande l'aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie la longueur par la largeur : environ ${{if:m==0|15{,}1|{{if:m==1|13{,}7|{{if:m==2|50{,}6|{{if:m==3|24{,}4|44{,}2}}}}}}}}$ cm².",
+					"La mesure la moins précise a deux chiffres significatifs : $\\mathcal{A}\\approx {{if:m==0|15|{{if:m==1|14|{{if:m==2|51|{{if:m==3|24|44}}}}}}}}$."
+				]
+			},
+			"hint": "Compte les chiffres significatifs de chaque mesure : le résultat en garde autant que la mesure la moins précise."
+		},
+		{
+			"statement": "Dans un triangle rectangle, les côtés de l'angle droit mesurent ${{if:m==0|3{,}4|{{if:m==1|2{,}8|{{if:m==2|4{,}6|1{,}7}}}}}}$ cm et ${{if:m==0|5{,}2|{{if:m==1|6{,}7|{{if:m==2|5{,}9|3{,}8}}}}}}$ cm.\n\nLa longueur de l'hypoténuse, arrondie au nombre de chiffres significatifs adapté, est $?$ cm.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|6.2|{{if:m==1|7.3|{{if:m==2|7.5|4.2}}}}}}",
+					"precision": {
+						"type": "significant",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|8.6|{{if:m==1|9.5|{{if:m==2|11|5.5}}}}}}",
+							"label": "Mauvaise opération",
+							"message": "On n'additionne pas les longueurs : on utilise le théorème de Pythagore."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Pythagore, l'hypoténuse mesure environ ${{if:m==0|6{,}21|{{if:m==1|7{,}26|{{if:m==2|7{,}48|4{,}16}}}}}}$ cm.",
+					"La mesure la moins précise a deux chiffres significatifs : $L\\approx {{if:m==0|6{,}2|{{if:m==1|7{,}3|{{if:m==2|7{,}5|4{,}2}}}}}}$."
+				]
+			},
+			"hint": "Compte les chiffres significatifs de chaque mesure : le résultat en garde autant que la mesure la moins précise."
+		},
+		{
+			"statement": "Un triangle a une base de ${{if:m==0|7{,}2|{{if:m==1|9{,}7|{{if:m==2|8{,}1|5{,}9}}}}}}$ cm et une hauteur de ${{if:m==0|5{,}3|{{if:m==1|4{,}5|{{if:m==2|6{,}8|7{,}3}}}}}}$ cm.\n\nSon aire, arrondie au nombre de chiffres significatifs adapté, est $?$ cm².",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|19|{{if:m==1|22|{{if:m==2|28|22}}}}}}",
+					"precision": {
+						"type": "significant",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|38|{{if:m==1|44|{{if:m==2|55|43}}}}}}",
+							"label": "Mauvaise opération",
+							"message": "Tu as oublié de diviser par deux : c'est l'aire du rectangle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie la base par la hauteur et on divise par $2$ : environ ${{if:m==0|19{,}1|{{if:m==1|21{,}8|{{if:m==2|27{,}5|21{,}5}}}}}}$ cm².",
+					"La mesure la moins précise a deux chiffres significatifs : $\\mathcal{A}\\approx {{if:m==0|19|{{if:m==1|22|{{if:m==2|28|22}}}}}}$."
+				]
+			},
+			"hint": "Compte les chiffres significatifs de chaque mesure : le résultat en garde autant que la mesure la moins précise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre : on demande l'aire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["6.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["8.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les longueurs : on utilise le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par deux : c'est l'aire du rectangle."
+			}
+		}
+	]
+}

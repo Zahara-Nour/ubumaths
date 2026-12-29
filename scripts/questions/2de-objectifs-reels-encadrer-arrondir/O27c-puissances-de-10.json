@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-502"
+	},
+	"title": "Donner un ordre de grandeur : cas 3",
+	"description": "Écritures avec des puissances de 10.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sans calculatrice, un ordre de grandeur de $\\left({{eval:(10*(a)+1)/10;d}}\\times 10^{ {{m}} }\\right)\\times \\left({{eval:(10*(b)-1)/10;d}}\\times 10^{ -{{n}} }\\right)$ est :\n\n```choix\n- ${{eval:a*b}}\\times 10^{ {{eval:m-n}} }$\n- ${{eval:a*b}}\\times 10^{ {{eval:m+n}} }$\n- ${{eval:a*b}}\\times 10^{ -{{eval:m*n}} }$\n- ${{eval:a+b}}\\times 10^{ {{eval:m-n}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|4"
+				},
+				{
+					"name": "b",
+					"expression": "2"
+				},
+				{
+					"name": "m",
+					"expression": "5..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exposants",
+							"message": "Un des exposants est négatif : tiens compte de son signe."
+						},
+						{
+							"answer": "2",
+							"label": "Exposants ou nombres",
+							"message": "Dans un produit, les exposants s'ajoutent, ils ne se multiplient pas."
+						},
+						{
+							"answer": "3",
+							"label": "Nombres",
+							"message": "Vérifie le calcul sur les nombres écrits devant les puissances de dix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times {{b}}={{eval:a*b}}$ et $10^{ {{m}} }\\times 10^{ -{{n}} }=10^{ {{eval:m-n}} }$.",
+					"L'ordre de grandeur est ${{eval:a*b}}\\times 10^{ {{eval:m-n}} }$."
+				]
+			},
+			"hint": "Calcule séparément avec les nombres écrits devant et avec les puissances de $10$."
+		},
+		{
+			"statement": "Sans calculatrice, un ordre de grandeur de $\\dfrac{ {{eval:(10*(b)*(k)+1)/10;d}}\\times 10^{ {{m}} } }{ {{eval:(10*(b)-1)/10;d}}\\times 10^{ {{n}} } }$ est :\n\n```choix\n- ${{k}}\\times 10^{ {{eval:m-n}} }$\n- ${{k}}\\times 10^{ {{eval:m+n}} }$\n- ${{k}}\\times 10^{ {{eval:n-m}} }$\n- ${{eval:b*k-b}}\\times 10^{ {{eval:m-n}} }$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2"
+				},
+				{
+					"name": "k",
+					"expression": "3|4"
+				},
+				{
+					"name": "m",
+					"expression": "6..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exposants",
+							"message": "Dans un quotient, les exposants se soustraient."
+						},
+						{
+							"answer": "2",
+							"label": "Exposants ou nombres",
+							"message": "Soustrais les exposants dans le bon ordre : celui du numérateur d'abord."
+						},
+						{
+							"answer": "3",
+							"label": "Nombres",
+							"message": "Vérifie le calcul sur les nombres écrits devant les puissances de dix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:b*k}} }{ {{b}} }={{k}}$ et $\\dfrac{ 10^{ {{m}} } }{ 10^{ {{n}} } }=10^{ {{eval:m-n}} }$.",
+					"L'ordre de grandeur est ${{k}}\\times 10^{ {{eval:m-n}} }$."
+				]
+			},
+			"hint": "Calcule séparément avec les nombres écrits devant et avec les puissances de $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des exposants est négatif : tiens compte de son signe."
+			}
+		},
+		{
+			"description": "Exposants ou nombres",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit, les exposants s'ajoutent, ils ne se multiplient pas."
+			}
+		},
+		{
+			"description": "Nombres",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"m": "5",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le calcul sur les nombres écrits devant les puissances de dix."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"k": "4",
+				"m": "7",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"k": "4",
+				"m": "7",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient, les exposants se soustraient."
+			}
+		},
+		{
+			"description": "Exposants ou nombres",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"k": "4",
+				"m": "7",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les exposants dans le bon ordre : celui du numérateur d'abord."
+			}
+		},
+		{
+			"description": "Nombres",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"k": "4",
+				"m": "7",
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le calcul sur les nombres écrits devant les puissances de dix."
+			}
+		}
+	]
+}

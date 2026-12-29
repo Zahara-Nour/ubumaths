@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-502"
+	},
+	"title": "Donner un ordre de grandeur : cas 2",
+	"description": "Un quotient.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sans calculatrice, un ordre de grandeur de $\\dfrac{ {{eval:(100*(b)*(k)+(dx))/10;d}} }{ {{eval:(100*(b)-10*(dy))/1000;d}} }$ est :\n\n```choix\n- ${{eval:100*k}}$\n- ${{eval:1000*k}}$\n- ${{eval:10*k}}$\n- ${{eval:10000*k}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "dx",
+					"expression": "3..19"
+				},
+				{
+					"name": "dy",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dix fois trop grand",
+							"message": "Le résultat est dix fois trop grand : vérifie la place de la virgule."
+						},
+						{
+							"answer": "2",
+							"label": "Dix fois trop petit",
+							"message": "Le résultat est dix fois trop petit : vérifie la place de la virgule."
+						},
+						{
+							"answer": "3",
+							"label": "Cent fois trop grand",
+							"message": "Le résultat est cent fois trop grand : vérifie la place de la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace par $\\dfrac{ {{eval:10*b*k}} }{ {{eval:b/10;d}} }$.",
+					"Diviser par ${{eval:b/10;d}}$, c'est diviser par ${{b}}$ puis multiplier par $10$ : ${{eval:100*k}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre proche avec un seul chiffre significatif, puis calcule de tête."
+		},
+		{
+			"statement": "Sans calculatrice, un ordre de grandeur de $\\dfrac{ {{eval:1000*(b)*(k)-10*(dx)}} }{ {{eval:(100*(b)+10*(dy))/10;d}} }$ est :\n\n```choix\n- ${{eval:100*k}}$\n- ${{eval:1000*k}}$\n- ${{eval:10*k}}$\n- ${{eval:10000*k}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "dx",
+					"expression": "3..19"
+				},
+				{
+					"name": "dy",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dix fois trop grand",
+							"message": "Le résultat est dix fois trop grand : vérifie la place de la virgule."
+						},
+						{
+							"answer": "2",
+							"label": "Dix fois trop petit",
+							"message": "Le résultat est dix fois trop petit : vérifie la place de la virgule."
+						},
+						{
+							"answer": "3",
+							"label": "Cent fois trop grand",
+							"message": "Le résultat est cent fois trop grand : vérifie la place de la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace par $\\dfrac{ {{eval:1000*b*k}} }{ {{eval:10*b}} }$.",
+					"$\\dfrac{ {{eval:1000*b*k}} }{ {{eval:10*b}} }={{eval:100*k}}$."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre proche avec un seul chiffre significatif, puis calcule de tête."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dix fois trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est dix fois trop grand : vérifie la place de la virgule."
+			}
+		},
+		{
+			"description": "Dix fois trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est dix fois trop petit : vérifie la place de la virgule."
+			}
+		},
+		{
+			"description": "Cent fois trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est cent fois trop grand : vérifie la place de la virgule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dix fois trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est dix fois trop grand : vérifie la place de la virgule."
+			}
+		},
+		{
+			"description": "Dix fois trop petit",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est dix fois trop petit : vérifie la place de la virgule."
+			}
+		},
+		{
+			"description": "Cent fois trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"dx": "13",
+				"dy": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est cent fois trop grand : vérifie la place de la virgule."
+			}
+		}
+	]
+}

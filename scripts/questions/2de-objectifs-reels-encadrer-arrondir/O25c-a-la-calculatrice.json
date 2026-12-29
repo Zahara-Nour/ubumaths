@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Arrondir un nombre au rang demandé : cas 3",
+	"description": "Racine carrée ou quotient, à la calculatrice.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Arrondis $\\sqrt{ {{N}} }$ au centième, à l'aide de la calculatrice.\n\n$\\sqrt{ {{N}} }\\approx ?$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "5|6|7|10|11|13|14|15|19|21|22|23|29|31|33|35|37|38"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((sqrt(N))*100+0.5)/100;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*floor((sqrt(N))*100)+1-floor((sqrt(N))*100+0.5))/100;d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						},
+						{
+							"answer": "{{eval:floor((sqrt(N))*10+0.5)/10;d}}",
+							"label": "Mauvais rang",
+							"message": "Relis le rang demandé et compte les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La calculatrice affiche ${{eval:floor((sqrt(N))*10^5)/10^5;d}}\\ldots$",
+					"Le chiffre des millièmes est ${{eval:floor((sqrt(N))*1000)-10*floor((sqrt(N))*100)}}$ : $\\sqrt{ {{N}} }\\approx {{eval:floor((sqrt(N))*100+0.5)/100;d}}$."
+				]
+			},
+			"hint": "Calcule à la calculatrice, puis regarde le chiffre des millièmes."
+		},
+		{
+			"statement": "Arrondis $\\dfrac{ {{p}} }{ {{q}} }$ au centième, à l'aide de la calculatrice.\n\n$\\dfrac{ {{p}} }{ {{q}} }\\approx ?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "7|13|17"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|4|5|8|9|10|11|15|16|18|19|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(((p)/(q))*100+0.5)/100;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*floor(((p)/(q))*100)+1-floor(((p)/(q))*100+0.5))/100;d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						},
+						{
+							"answer": "{{eval:floor(((p)/(q))*10+0.5)/10;d}}",
+							"label": "Mauvais rang",
+							"message": "Relis le rang demandé et compte les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La calculatrice affiche ${{eval:floor(((p)/(q))*10^5)/10^5;d}}\\ldots$",
+					"Le chiffre des millièmes est ${{eval:floor(((p)/(q))*1000)-10*floor(((p)/(q))*100)}}$ : $\\dfrac{ {{p}} }{ {{q}} }\\approx {{eval:floor(((p)/(q))*100+0.5)/100;d}}$."
+				]
+			},
+			"hint": "Calcule à la calculatrice, puis regarde le chiffre des millièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "7"
+			},
+			"answers": ["2.65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"N": "7"
+			},
+			"answers": ["2.64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 0,
+			"variables": {
+				"N": "7"
+			},
+			"answers": ["2.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le rang demandé et compte les chiffres après la virgule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"p": "11"
+			},
+			"answers": ["1.57"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"p": "11"
+			},
+			"answers": ["1.58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "Mauvais rang",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"p": "11"
+			},
+			"answers": ["1.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le rang demandé et compte les chiffres après la virgule."
+			}
+		}
+	]
+}

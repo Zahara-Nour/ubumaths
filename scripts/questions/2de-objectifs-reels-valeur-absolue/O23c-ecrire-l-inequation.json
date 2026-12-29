@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Écrire un intervalle à l'aide d'une valeur absolue : cas 2",
+	"description": "Écrire l'inéquation entière ; centre négatif ou décimal.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"form": "off",
+			"signs": "off",
+			"brackets": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'intervalle $[{{eval:-(c)-(r)}}\\,;\\,{{eval:(r)-(c)}}]$ est l'ensemble des solutions d'une inéquation de la forme $\\lvert x-a\\rvert\\leqslant r$. Écris cette inéquation.\n\n$?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\lvert x+{{c}}\\rvert\\leqslant {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "\\lvert x-{{c}}\\rvert\\leqslant {{r}}",
+							"label": "Signe du centre",
+							"message": "Le centre est négatif : soustraire un nombre négatif revient à ajouter son opposé."
+						},
+						{
+							"answer": "\\lvert x+{{c}}\\rvert\\leqslant {{eval:2*(r)}}",
+							"label": "Longueur au lieu du rayon",
+							"message": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Centre : $-{{c}}$ ; rayon : ${{r}}$.",
+					"$\\lvert x-(-{{c}})\\rvert\\leqslant {{r}}$, c'est-à-dire $\\lvert x+{{c}}\\rvert\\leqslant {{r}}$."
+				]
+			},
+			"hint": "Le centre est le milieu des deux bornes ; le rayon est la distance du centre à une borne."
+		},
+		{
+			"statement": "L'intervalle $[{{lo}}\\,;\\,{{hi}}]$ est l'ensemble des solutions d'une inéquation de la forme $\\lvert x-a\\rvert\\leqslant r$. Écris cette inéquation.\n\n$?$",
+			"variables": [
+				{
+					"name": "lo",
+					"expression": "-7..-3"
+				},
+				{
+					"name": "l",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:(lo)+(l)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-(2*(lo)+(l))/2;d"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(l)/2;d"
+				}
+			],
+			"conditions": ["c > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\lvert x+{{c}}\\rvert\\leqslant {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "\\lvert x-{{c}}\\rvert\\leqslant {{r}}",
+							"label": "Signe du centre",
+							"message": "Le centre est négatif : soustraire un nombre négatif revient à ajouter son opposé."
+						},
+						{
+							"answer": "\\lvert x+{{c}}\\rvert\\leqslant {{l}}",
+							"label": "Longueur au lieu du rayon",
+							"message": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Centre : $\\dfrac{ {{lo}}+{{if:hi<0|({{hi}})|{{hi}}}} }{2}=-{{c}}$ ; rayon : $\\dfrac{ {{l}} }{2}={{r}}$.",
+					"$\\lvert x-(-{{c}})\\rvert\\leqslant {{r}}$, c'est-à-dire $\\lvert x+{{c}}\\rvert\\leqslant {{r}}$."
+				]
+			},
+			"hint": "Le centre est le milieu des deux bornes ; le rayon est la distance du centre à une borne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"r": "4"
+			},
+			"answers": ["\\lvert x+1\\rvert\\leqslant 4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du centre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"r": "4"
+			},
+			"answers": ["\\lvert x-1\\rvert\\leqslant 4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est négatif : soustraire un nombre négatif revient à ajouter son opposé."
+			}
+		},
+		{
+			"description": "Longueur au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"r": "4"
+			},
+			"answers": ["\\lvert x+1\\rvert\\leqslant 8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "forme x − (−1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"r": "4"
+			},
+			"answers": ["\\lvert x-(-1)\\rvert\\leqslant 4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"r": "4"
+			},
+			"answers": ["\\lvert -1-x\\rvert\\leqslant 4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "inégalité stricte",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"r": "4"
+			},
+			"answers": ["\\lvert x+1\\rvert<4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "-5",
+				"l": "7",
+				"hi": "2",
+				"c": "1.5",
+				"r": "3.5"
+			},
+			"answers": ["\\lvert x+1.5\\rvert\\leqslant 3.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du centre",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "-5",
+				"l": "7",
+				"hi": "2",
+				"c": "1.5",
+				"r": "3.5"
+			},
+			"answers": ["\\lvert x-1.5\\rvert\\leqslant 3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le centre est négatif : soustraire un nombre négatif revient à ajouter son opposé."
+			}
+		},
+		{
+			"description": "Longueur au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "-5",
+				"l": "7",
+				"hi": "2",
+				"c": "1.5",
+				"r": "3.5"
+			},
+			"answers": ["\\lvert x+1.5\\rvert\\leqslant 7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "virgule",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "-5",
+				"l": "7",
+				"hi": "2",
+				"c": "1.5",
+				"r": "3.5"
+			},
+			"answers": ["\\lvert x+1{,}5\\rvert\\leqslant 3{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "fractions",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "-5",
+				"l": "7",
+				"hi": "2",
+				"c": "1.5",
+				"r": "3.5"
+			},
+			"answers": ["\\lvert x+\\frac{3}{2}\\rvert\\leqslant\\frac{7}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

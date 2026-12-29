@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-420"
+	},
+	"title": "Lire une valeur absolue comme une distance : cas 2",
+	"description": "Écrire la distance entre x et un nombre.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, la distance entre $x$ et $-{{a}}$ est égale à :\n\n```choix\n- $\\lvert x+{{a}}\\rvert$\n- $\\lvert x-{{a}}\\rvert$\n- $x+{{a}}$\n- $\\lvert x\\rvert+{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Soustraire un nombre négatif revient à ajouter son opposé."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de valeur absolue",
+							"message": "Cette expression peut être négative : une distance ne l'est jamais."
+						},
+						{
+							"answer": "3",
+							"label": "Valeur absolue mal placée",
+							"message": "Les barres entourent toute la différence, pas seulement x."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance entre $x$ et $-{{a}}$ est $\\lvert x-(-{{a}})\\rvert$.",
+					"C'est $\\lvert x+{{a}}\\rvert$."
+				]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		},
+		{
+			"statement": "Pour tout réel $x$, la distance entre $x$ et ${{a}}$ est égale à :\n\n```choix\n- $\\lvert x-{{a}}\\rvert$\n- $\\lvert x+{{a}}\\rvert$\n- $x-{{a}}$\n- $\\lvert x\\rvert-{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Une distance est une différence, pas une somme."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de valeur absolue",
+							"message": "Cette expression peut être négative : une distance ne l'est jamais."
+						},
+						{
+							"answer": "3",
+							"label": "Valeur absolue mal placée",
+							"message": "Les barres entourent toute la différence, pas seulement x."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance entre $x$ et $a$ est $\\lvert x-a\\rvert$.",
+					"Ici, c'est $\\lvert x-{{a}}\\rvert$."
+				]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire un nombre négatif revient à ajouter son opposé."
+			}
+		},
+		{
+			"description": "Pas de valeur absolue",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette expression peut être négative : une distance ne l'est jamais."
+			}
+		},
+		{
+			"description": "Valeur absolue mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les barres entourent toute la différence, pas seulement x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une distance est une différence, pas une somme."
+			}
+		},
+		{
+			"description": "Pas de valeur absolue",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette expression peut être négative : une distance ne l'est jamais."
+			}
+		},
+		{
+			"description": "Valeur absolue mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les barres entourent toute la différence, pas seulement x."
+			}
+		}
+	]
+}

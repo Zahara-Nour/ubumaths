@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-420"
+	},
+	"title": "Calculer la distance entre deux nombres : cas 3",
+	"description": "Deux fractions.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La distance entre les nombres $-\\dfrac{1}{ {{m}} }$ et $\\dfrac{1}{ {{n}} }$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["gcd(m,n) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:(m)+(n)}} }{ {{eval:(m)*(n)}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:abs((m)-(n))}} }{ {{eval:(m)*(n)}} }",
+							"label": "Signes oubliés",
+							"message": "Un des deux nombres est négatif : ils sont de part et d'autre de zéro."
+						},
+						{
+							"answer": "-\\frac{ {{eval:(m)+(n)}} }{ {{eval:(m)*(n)}} }",
+							"label": "Distance négative",
+							"message": "Une distance n'est jamais négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert \\dfrac{1}{ {{n}} }+\\dfrac{1}{ {{m}} }\\rvert=\\dfrac{ {{m}} }{ {{eval:m*n}} }+\\dfrac{ {{n}} }{ {{eval:m*n}} }=\\dfrac{ {{eval:m+n}} }{ {{eval:m*n}} }$.",
+					"Les deux nombres sont de part et d'autre de $0$ : leurs distances à $0$ s'ajoutent."
+				]
+			},
+			"hint": "Place les deux nombres de part et d'autre de $0$ ou du même côté : quel écart y a-t-il entre eux ?"
+		},
+		{
+			"statement": "La distance entre les nombres $\\dfrac{ {{p}} }{ {{m}} }$ et $\\dfrac{1}{ {{n}} }$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "eval:(m)-1"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["gcd(m,n) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:(p)*(n)-(m)}} }{ {{eval:(m)*(n)}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:(p)*(n)+(m)}} }{ {{eval:(m)*(n)}} }",
+							"label": "Somme",
+							"message": "Les deux nombres sont positifs : la distance est leur différence, pas leur somme."
+						},
+						{
+							"answer": "-\\frac{ {{eval:(p)*(n)-(m)}} }{ {{eval:(m)*(n)}} }",
+							"label": "Distance négative",
+							"message": "Une distance n'est jamais négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au même dénominateur : $\\dfrac{ {{p}} }{ {{m}} }=\\dfrac{ {{eval:p*n}} }{ {{eval:m*n}} }$ et $\\dfrac{1}{ {{n}} }=\\dfrac{ {{m}} }{ {{eval:m*n}} }$.",
+					"La distance est la différence : $\\dfrac{ {{eval:p*n-m}} }{ {{eval:m*n}} }$."
+				]
+			},
+			"hint": "Place les deux nombres de part et d'autre de $0$ ou du même côté : quel écart y a-t-il entre eux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"n": "3"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"n": "3"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux nombres est négatif : ils sont de part et d'autre de zéro."
+			}
+		},
+		{
+			"description": "Distance négative",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"n": "3"
+			},
+			"answers": ["-\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une distance n'est jamais négative."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"p": "3",
+				"n": "3"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"p": "3",
+				"n": "3"
+			},
+			"answers": ["\\frac{13}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont positifs : la distance est leur différence, pas leur somme."
+			}
+		},
+		{
+			"description": "Distance négative",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"p": "3",
+				"n": "3"
+			},
+			"answers": ["-\\frac{5}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une distance n'est jamais négative."
+			}
+		}
+	]
+}

@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Arrondir un nombre au rang demandé : cas 2",
+	"description": "Nombre décimal, avec retenue.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Arrondis ${{eval:(100*(u)-(z))/10^4;d}}$ au centième.\n\n${{eval:(100*(u)-(z))/10^4;d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..60"
+				},
+				{
+					"name": "u",
+					"expression": "eval:10*(v)"
+				},
+				{
+					"name": "z",
+					"expression": "3..48"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u)/10^2;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)-1)/10^2;d}}",
+							"label": "Retenue oubliée",
+							"message": "Le chiffre qui suit est supérieur ou égal à cinq : on arrondit au-dessus, avec une retenue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre du rang demandé est $9$ et le suivant est ${{eval:floor((100-z)/10)}}$ : on arrondit au-dessus, avec une retenue.",
+					"${{eval:(100*(u)-(z))/10^4;d}}\\approx {{eval:floor((v)/10)}}{,}{{eval:mod(v,10)}}0$. On écrit les zéros : ils montrent le rang de l'arrondi."
+				]
+			},
+			"hint": "Quand le chiffre du rang demandé est $9$ et qu'on arrondit au-dessus, il y a une retenue."
+		},
+		{
+			"statement": "Arrondis ${{eval:(100*(u)-(z))/10^3;d}}$ au dixième.\n\n${{eval:(100*(u)-(z))/10^3;d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..60"
+				},
+				{
+					"name": "u",
+					"expression": "eval:10*(v)"
+				},
+				{
+					"name": "z",
+					"expression": "3..48"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u)/10^1;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)-1)/10^1;d}}",
+							"label": "Retenue oubliée",
+							"message": "Le chiffre qui suit est supérieur ou égal à cinq : on arrondit au-dessus, avec une retenue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre du rang demandé est $9$ et le suivant est ${{eval:floor((100-z)/10)}}$ : on arrondit au-dessus, avec une retenue.",
+					"${{eval:(100*(u)-(z))/10^3;d}}\\approx {{v}}{,}0$. On écrit les zéros : ils montrent le rang de l'arrondi."
+				]
+			},
+			"hint": "Quand le chiffre du rang demandé est $9$ et qu'on arrondit au-dessus, il y a une retenue."
+		},
+		{
+			"statement": "Arrondis ${{eval:(100*(u)-(z))/10^2;d}}$ à l'unité.\n\n${{eval:(100*(u)-(z))/10^2;d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..30"
+				},
+				{
+					"name": "u",
+					"expression": "eval:10*(v)"
+				},
+				{
+					"name": "z",
+					"expression": "3..48"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u)/10^0;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)-1)/10^0;d}}",
+							"label": "Retenue oubliée",
+							"message": "Le chiffre qui suit est supérieur ou égal à cinq : on arrondit au-dessus, avec une retenue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chiffre du rang demandé est $9$ et le suivant est ${{eval:floor((100-z)/10)}}$ : on arrondit au-dessus, avec une retenue.",
+					"${{eval:(100*(u)-(z))/10^2;d}}\\approx {{u}}$."
+				]
+			},
+			"hint": "Quand le chiffre du rang demandé est $9$ et qu'on arrondit au-dessus, il y a une retenue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"v": "30",
+				"u": "300",
+				"z": "4"
+			},
+			"answers": ["3{,}00"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"v": "30",
+				"u": "300",
+				"z": "4"
+			},
+			"answers": ["2.99"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre qui suit est supérieur ou égal à cinq : on arrondit au-dessus, avec une retenue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "5",
+				"u": "50",
+				"z": "4"
+			},
+			"answers": ["5{,}0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"v": "5",
+				"u": "50",
+				"z": "4"
+			},
+			"answers": ["4.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre qui suit est supérieur ou égal à cinq : on arrondit au-dessus, avec une retenue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"v": "13",
+				"u": "130",
+				"z": "4"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Retenue oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"v": "13",
+				"u": "130",
+				"z": "4"
+			},
+			"answers": ["129"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chiffre qui suit est supérieur ou égal à cinq : on arrondit au-dessus, avec une retenue."
+			}
+		}
+	]
+}

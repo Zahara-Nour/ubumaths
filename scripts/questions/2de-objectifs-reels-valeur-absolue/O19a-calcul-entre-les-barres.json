@@ -1,0 +1,356 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-245"
+	},
+	"title": "Calculer une valeur absolue : cas 1",
+	"description": "Un calcul entre les barres.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\lvert {{a}}-{{b}}\\rvert=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "l",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(l)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(l)}}",
+							"label": "Signe gardé",
+							"message": "Une valeur absolue n'est jamais négative."
+						},
+						{
+							"answer": "{{eval:(a)+(b)}}",
+							"label": "Barres mises sur chaque nombre",
+							"message": "On calcule d'abord entre les barres : ne rends pas positif chaque nombre séparément."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["${{a}}-{{b}}=-{{l}}$, qui est négatif.", "$\\lvert -{{l}}\\rvert={{l}}$."]
+			},
+			"hint": "Calcule d'abord ce qu'il y a entre les barres. Si le résultat est négatif, prends son opposé."
+		},
+		{
+			"statement": "$$\\lvert -{{a}}-{{b}}\\rvert=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "l",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(l)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)+(b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(a)-(b)}}",
+							"label": "Signe gardé",
+							"message": "Une valeur absolue n'est jamais négative."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "Erreur de calcul",
+							"message": "On part d'un nombre négatif et on soustrait encore : on s'éloigne de zéro."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}-{{b}}=-{{eval:a+b}}$, qui est négatif.",
+					"$\\lvert -{{eval:a+b}}\\rvert={{eval:a+b}}$."
+				]
+			},
+			"hint": "Calcule d'abord ce qu'il y a entre les barres. Si le résultat est négatif, prends son opposé."
+		},
+		{
+			"statement": "$$\\lvert {{a}}-{{b}}\\times {{c}}\\rvert=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["a < b*c", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b)*(c)-(a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)-(b)*(c)}}",
+							"label": "Signe gardé",
+							"message": "Une valeur absolue n'est jamais négative."
+						},
+						{
+							"answer": "{{eval:abs((a)-(b))*(c)}}",
+							"label": "Priorité oubliée",
+							"message": "La multiplication se fait avant la soustraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}-{{b}}\\times {{c}}={{a}}-{{eval:b*c}}={{eval:a-b*c}}$, qui est négatif.",
+					"$\\lvert {{eval:a-b*c}}\\rvert={{eval:b*c-a}}$."
+				]
+			},
+			"hint": "Calcule d'abord ce qu'il y a entre les barres. Si le résultat est négatif, prends son opposé."
+		},
+		{
+			"statement": "$$\\lvert {{a}}-{{b}}\\rvert-\\lvert -{{c}}\\rvert=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(l)"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["l != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(l)-(c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(l)-(c)}}",
+							"label": "Première valeur absolue négative",
+							"message": "Une valeur absolue n'est jamais négative : reprends la première."
+						},
+						{
+							"answer": "{{eval:(l)+(c)}}",
+							"label": "Signe de la seconde",
+							"message": "La seconde valeur absolue est soustraite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert {{a}}-{{b}}\\rvert=\\lvert -{{l}}\\rvert={{l}}$ et $\\lvert -{{c}}\\rvert={{c}}$.",
+					"${{l}}-{{c}}={{eval:l-c}}$."
+				]
+			},
+			"hint": "Calcule séparément chaque valeur absolue, puis la différence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative."
+			}
+		},
+		{
+			"description": "Barres mises sur chaque nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On calcule d'abord entre les barres : ne rends pas positif chaque nombre séparément."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe gardé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur de calcul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part d'un nombre négatif et on soustrait encore : on s'éloigne de zéro."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe gardé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative."
+			}
+		},
+		{
+			"description": "Priorité oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication se fait avant la soustraction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première valeur absolue négative",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8",
+				"c": "2"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative : reprends la première."
+			}
+		},
+		{
+			"description": "Signe de la seconde",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"l": "5",
+				"b": "8",
+				"c": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde valeur absolue est soustraite."
+			}
+		}
+	]
+}
