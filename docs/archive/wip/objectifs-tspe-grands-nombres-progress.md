@@ -1,21 +1,20 @@
 ---
 title: Objectifs du chapitre « Loi des grands nombres » (Tle spé)
 date: 2026-12-29
-status: en cours
+status: terminé le 2026-12-29 ; 28 objectifs en base, 74 modèles neufs, 9 séries retirées
 ---
 
 # Objectifs du chapitre « Dompter le hasard à grande échelle : la loi des grands nombres » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 4 finies : les 28 objectifs sont en prod (écrits par David le 2026-12-29), vérifiés en base (6 groupes, section « Les exercices », 92 modèles tous publiés, « conformes au fichier »). Étape 5 préparée : simulation du retrait sans refus ; les 9 séries ne servent que dans ce modèle de chapitre (ni copie de classe, ni évaluation, ni devoir, ni séance).
-- **Prochaine action** : accord de David reçu → ôter les 9 séries de `scripts/series/chapitres/T_SPE-grands-nombres.json` (worktree, PR), simuler `creer-series-chapitre.ts`, donner à David la commande `retirer-series-remplacees.ts --fichier … --publier`, vérifier en base ; puis étape 6 (`objectifs-lots.md`, archivage).
-- **En attente de David** : son accord pour retirer du modèle de chapitre les 9 séries « Applications » et « Problèmes » (`seriesRemplacees`).
+- **État** : terminé. 74 modèles neufs publiés (PR #4813, #4817), 28 objectifs écrits (PR #4822), 9 séries retirées
+  (PR #4831), 19 restent, vérifié en base le 2026-12-29. Modèle de chapitre en brouillon, aucune classe liée.
+- **Pas vu** : l'aperçu du chapitre à l'écran.
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
-- **Worktree** : aucun (retiré au merge de #4822) ; en rouvrir un pour l'étape 5.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29, lecture seule)
 

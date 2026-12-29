@@ -1,24 +1,21 @@
 ---
 title: Objectifs du chapitre « La trigonométrie » (1re spé)
 date: 2026-12-29
-status: étape 3, liste et paquets validés, 42 modèles à écrire
+status: fini, 18 objectifs en base, 5 séries retirées (2026-12-29)
 ---
 
 # Objectifs du chapitre « Prolonger la notion d'angle : la trigonométrie » (1re spé)
 
 ## Reprendre ici
 
-- **État** : 18 objectifs et trois groupes de paquets validés (2026-12-29) ; 42 modèles neufs écrits (15 + 18 + 9),
-  specs, formules, figures et simulation vertes, tous vus au format iPhone (une image par variation).
-- **Prochaine action** : 18 objectifs en prod (relus conformes le 2026-12-29, #4827). Étape 5 : avec l'accord de David, remplir
-  `seriesRemplacees` avec `2e371d7e`, `bcdb73df`, `7ee3575d`, `f837c143`, `d9b73fd1` (tous leurs modèles sont dans les objectifs),
-  les ôter de `scripts/series/chapitres/1_SPE-trigonometrie.json`, PR, puis il lance `retirer-series-remplacees.ts --publier`.
-- **En attente de David** : son accord sur le retrait de ces cinq séries.
+- **État** : fini le 2026-12-29. 18 objectifs et 65 modèles en prod (42 neufs, #4815, #4818, #4827) ; cinq séries en
+  double retirées du chapitre (#4832), 13 restent.
+- **Prochaine action** : aucune.
+- **Pas vu à l'écran** : l'aperçu du chapitre en prod (connexion nécessaire) ; aucune réponse tapée dans l'appli.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie` à rouvrir pour l'étape 5.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 

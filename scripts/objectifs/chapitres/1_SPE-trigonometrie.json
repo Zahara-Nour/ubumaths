@@ -4,7 +4,28 @@
 		"id": "fe5096cf-8370-41c8-bb80-0e95e7dbdb06"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "2e371d7e-4cba-4f6e-93e1-b060904397d1",
+			"titre": "1ère Spé · Radians et longueur d'arc · Applications"
+		},
+		{
+			"id": "bcdb73df-18a8-4ac9-8538-c3616cc48391",
+			"titre": "1ère Spé · Image d'un réel sur le cercle · Applications"
+		},
+		{
+			"id": "7ee3575d-ef0a-414d-bb10-df6f3385ab93",
+			"titre": "1ère Spé · Cosinus et sinus d'un réel · Applications"
+		},
+		{
+			"id": "f837c143-7b58-4be7-b270-0a1e383a7ca0",
+			"titre": "1ère Spé · Angles associés · Applications"
+		},
+		{
+			"id": "d9b73fd1-ddf2-453a-9321-bddbd5fbded5",
+			"titre": "1ère Spé · Trigonométrie en situation · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Convertir un angle de degrés en radians ou de radians en degrés",
