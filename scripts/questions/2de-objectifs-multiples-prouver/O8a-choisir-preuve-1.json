@@ -1,0 +1,333 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Choisir comment prouver qu'un nombre est un multiple, ou non : cas 1",
+	"description": "« Pour tout », vraie.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la proposition : « Pour tout entier $n$, ${{eval:d*p}}n+{{eval:d*q}}$ est un multiple de ${{d}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, la bonne méthode est de :\n\n```choix\nmelanger: non\n- mettre un nombre en facteur\n- poser une division euclidienne\n- donner un contre-exemple\n- vérifier sur trois exemples\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Division",
+							"message": "Une division ne traite qu'une seule valeur de la lettre."
+						},
+						{
+							"answer": "2",
+							"label": "Contre-exemple",
+							"message": "La proposition est vraie : elle n'a pas de contre-exemple."
+						},
+						{
+							"answer": "3",
+							"label": "Trois exemples",
+							"message": "Trois exemples ne disent rien de tous les autres entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut une preuve qui marche pour tous les entiers : on factorise.",
+					"${{eval:d*p}}n+{{eval:d*q}}={{d}}({{p}}n+{{q}})$, et ${{p}}n+{{q}}$ est un entier."
+				]
+			},
+			"hint": "La proposition parle-t-elle de deux nombres précis, ou de tous les entiers ? Est-elle vraie pour $n=0$ et pour $n=1$ ?"
+		},
+		{
+			"statement": "On considère la proposition : « Pour tout entier $n$, $(n+{{a}})+({{eval:d-1}}n+{{eval:d*q-a}})$ est un multiple de ${{d}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, la bonne méthode est de :\n\n```choix\nmelanger: non\n- mettre un nombre en facteur\n- poser une division euclidienne\n- donner un contre-exemple\n- vérifier sur trois exemples\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..7"
+				},
+				{
+					"name": "q",
+					"expression": "3..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Division",
+							"message": "Une division ne traite qu'une seule valeur de la lettre."
+						},
+						{
+							"answer": "2",
+							"label": "Contre-exemple",
+							"message": "La proposition est vraie : elle n'a pas de contre-exemple."
+						},
+						{
+							"answer": "3",
+							"label": "Trois exemples",
+							"message": "Trois exemples ne disent rien de tous les autres entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut une preuve qui marche pour tous les entiers : on réduit, puis on factorise.",
+					"La somme vaut ${{d}}n+{{eval:d*q}}={{d}}(n+{{q}})$, et $n+{{q}}$ est un entier."
+				]
+			},
+			"hint": "La proposition parle-t-elle de deux nombres précis, ou de tous les entiers ? Est-elle vraie pour $n=0$ et pour $n=1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une division ne traite qu'une seule valeur de la lettre."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois exemples ne disent rien de tous les autres entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"p": "2",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"p": "2",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une division ne traite qu'une seule valeur de la lettre."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"p": "2",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"p": "2",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois exemples ne disent rien de tous les autres entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une division ne traite qu'une seule valeur de la lettre."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois exemples ne disent rien de tous les autres entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une division ne traite qu'une seule valeur de la lettre."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est vraie : elle n'a pas de contre-exemple."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "3",
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois exemples ne disent rien de tous les autres entiers."
+			}
+		}
+	]
+}

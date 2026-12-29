@@ -1,0 +1,357 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Choisir comment prouver qu'un nombre est un multiple, ou non : cas 3",
+	"description": "Deux nombres donnés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la proposition : « ${{N}}$ est un multiple de ${{d}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, la bonne méthode est de :\n\n```choix\nmelanger: non\n- mettre un nombre en facteur\n- poser une division euclidienne\n- donner un contre-exemple\n- vérifier sur trois exemples\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "7|11|13|17"
+				},
+				{
+					"name": "q",
+					"expression": "21..55"
+				},
+				{
+					"name": "r",
+					"expression": "0|0|2|5"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N < 1000"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Factoriser",
+							"message": "Il n'y a pas de lettre : la division donne directement la réponse."
+						},
+						{
+							"answer": "2",
+							"label": "Contre-exemple",
+							"message": "La proposition parle de deux nombres précis, pas de tous les entiers."
+						},
+						{
+							"answer": "3",
+							"label": "Trois exemples",
+							"message": "La proposition parle de deux nombres précis : il n'y a pas d'exemple à choisir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose la division euclidienne de ${{N}}$ par ${{d}}$ : ${{N}}={{d}}\\times{{q}}+{{r}}$.",
+					"Le reste est {{if:r==0|nul : la proposition est vraie|non nul : la proposition est fausse}}."
+				]
+			},
+			"hint": "La proposition parle-t-elle de deux nombres précis, ou de tous les entiers ? Est-elle vraie pour $n=0$ et pour $n=1$ ?"
+		},
+		{
+			"statement": "On considère la proposition : « ${{d}}$ est un diviseur de ${{N}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, la bonne méthode est de :\n\n```choix\nmelanger: non\n- mettre un nombre en facteur\n- poser une division euclidienne\n- donner un contre-exemple\n- vérifier sur trois exemples\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "7|11|13|17"
+				},
+				{
+					"name": "q",
+					"expression": "21..55"
+				},
+				{
+					"name": "r",
+					"expression": "0|0|3|6"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N < 1000"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Factoriser",
+							"message": "Il n'y a pas de lettre : la division donne directement la réponse."
+						},
+						{
+							"answer": "2",
+							"label": "Contre-exemple",
+							"message": "La proposition parle de deux nombres précis, pas de tous les entiers."
+						},
+						{
+							"answer": "3",
+							"label": "Trois exemples",
+							"message": "La proposition parle de deux nombres précis : il n'y a pas d'exemple à choisir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose la division euclidienne de ${{N}}$ par ${{d}}$ : ${{N}}={{d}}\\times{{q}}+{{r}}$.",
+					"Le reste est {{if:r==0|nul : la proposition est vraie|non nul : la proposition est fausse}}."
+				]
+			},
+			"hint": "La proposition parle-t-elle de deux nombres précis, ou de tous les entiers ? Est-elle vraie pour $n=0$ et pour $n=1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "13",
+				"q": "30",
+				"r": "5",
+				"N": "395"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 0,
+			"variables": {
+				"d": "13",
+				"q": "30",
+				"r": "5",
+				"N": "395"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de lettre : la division donne directement la réponse."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"d": "13",
+				"q": "30",
+				"r": "5",
+				"N": "395"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis, pas de tous les entiers."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 0,
+			"variables": {
+				"d": "13",
+				"q": "30",
+				"r": "5",
+				"N": "395"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis : il n'y a pas d'exemple à choisir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "25",
+				"r": "0",
+				"N": "175"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "25",
+				"r": "0",
+				"N": "175"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de lettre : la division donne directement la réponse."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "25",
+				"r": "0",
+				"N": "175"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis, pas de tous les entiers."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "25",
+				"r": "0",
+				"N": "175"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis : il n'y a pas d'exemple à choisir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"q": "24",
+				"r": "0",
+				"N": "312"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"q": "24",
+				"r": "0",
+				"N": "312"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de lettre : la division donne directement la réponse."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"q": "24",
+				"r": "0",
+				"N": "312"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis, pas de tous les entiers."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"q": "24",
+				"r": "0",
+				"N": "312"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis : il n'y a pas d'exemple à choisir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "26",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "26",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de lettre : la division donne directement la réponse."
+			}
+		},
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "26",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis, pas de tous les entiers."
+			}
+		},
+		{
+			"description": "Trois exemples",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "26",
+				"r": "6",
+				"N": "188"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition parle de deux nombres précis : il n'y a pas d'exemple à choisir."
+			}
+		}
+	]
+}

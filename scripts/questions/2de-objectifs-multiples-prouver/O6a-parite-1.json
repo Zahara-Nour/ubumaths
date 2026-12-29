@@ -1,0 +1,361 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > pair ou impair",
+		"point": "2-419"
+	},
+	"title": "Expression paire ou impaire : cas 1",
+	"description": "Entier quelconque.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$n$ désigne un entier.\n\nL'expression ${{eval:2*u}}n+{{eval:2*v}}$ est :\n\n```choix\nmelanger: non\n- toujours paire\n- toujours impaire\n- paire ou impaire, selon $n$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Toujours impaire",
+							"message": "Les deux termes sont pairs : leur somme est paire."
+						},
+						{
+							"answer": "2",
+							"label": "Selon n",
+							"message": "Le coefficient de la lettre est pair : ce terme est toujours pair, il ne change pas la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*u}}n=2\\times{{u}}n$ est toujours pair.",
+					"${{eval:2*v}}$ est pair aussi : la somme est toujours paire."
+				]
+			},
+			"hint": "Essaie avec $n=0$ puis avec $n=1$, et demande-toi si le terme en $n$ est toujours pair."
+		},
+		{
+			"statement": "$n$ désigne un entier.\n\nL'expression ${{eval:2*u}}n+{{eval:2*v+1}}$ est :\n\n```choix\nmelanger: non\n- toujours paire\n- toujours impaire\n- paire ou impaire, selon $n$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Toujours paire",
+							"message": "Le premier terme est pair, le second est impair : leur somme est impaire."
+						},
+						{
+							"answer": "2",
+							"label": "Selon n",
+							"message": "Le coefficient de la lettre est pair : ce terme est toujours pair, il ne change pas la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*u}}n=2\\times{{u}}n$ est toujours pair.",
+					"${{eval:2*v+1}}$ est impair : la somme est toujours impaire."
+				]
+			},
+			"hint": "Essaie avec $n=0$ puis avec $n=1$, et demande-toi si le terme en $n$ est toujours pair."
+		},
+		{
+			"statement": "$n$ désigne un entier.\n\nL'expression ${{eval:2*u+1}}n+{{v}}$ est :\n\n```choix\nmelanger: non\n- toujours paire\n- toujours impaire\n- paire ou impaire, selon $n$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "v",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Toujours paire",
+							"message": "Essaie deux entiers qui se suivent : la parité change."
+						},
+						{
+							"answer": "1",
+							"label": "Toujours impaire",
+							"message": "Essaie deux entiers qui se suivent : la parité change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $n=0$, l'expression vaut ${{v}}$ ; pour $n=1$, elle vaut ${{eval:2*u+1+v}}$.",
+					"L'un est pair, l'autre impair : cela dépend de $n$."
+				]
+			},
+			"hint": "Essaie avec $n=0$ puis avec $n=1$, et demande-toi si le terme en $n$ est toujours pair."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes sont pairs : leur somme est paire."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de la lettre est pair : ce terme est toujours pair, il ne change pas la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"v": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"v": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes sont pairs : leur somme est paire."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"v": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de la lettre est pair : ce terme est toujours pair, il ne change pas la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est pair, le second est impair : leur somme est impaire."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de la lettre est pair : ce terme est toujours pair, il ne change pas la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est pair, le second est impair : leur somme est impaire."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de la lettre est pair : ce terme est toujours pair, il ne change pas la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"v": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"v": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie deux entiers qui se suivent : la parité change."
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 2,
+			"variables": {
+				"u": "1",
+				"v": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie deux entiers qui se suivent : la parité change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie deux entiers qui se suivent : la parité change."
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie deux entiers qui se suivent : la parité change."
+			}
+		}
+	]
+}

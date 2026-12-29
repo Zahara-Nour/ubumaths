@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Montrer qu'une expression est un multiple : cas 2",
+	"description": "Une somme à réduire d'abord.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$n$ désigne un entier. Complète pour montrer que $({{a}}n+{{b}})+({{eval:d*p-a}}n+{{eval:d*q-b}})$ est un multiple de ${{d}}$.\n\n$({{a}}n+{{b}})+({{eval:d*p-a}}n+{{eval:d*q-b}})={{d}}\\times\\left(?\\right)$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..7"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1", "a < d*p-1", "b < d*q", "mod(a,d) != 0", "mod(b,d) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}n+{{q}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{p}}n+{{eval:d*q}}",
+							"label": "Constante non divisée",
+							"message": "Tu n'as pas divisé le nombre seul par le facteur commun."
+						},
+						{
+							"answer": "{{eval:d*p}}n+{{q}}",
+							"label": "Coefficient non divisé",
+							"message": "Tu n'as pas divisé le coefficient de la lettre par le facteur commun."
+						},
+						{
+							"answer": "{{eval:d*p}}n+{{eval:d*q}}",
+							"label": "Rien divisé",
+							"message": "Tu as recopié l'expression sans la diviser par le facteur commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On réduit d'abord : $({{a}}n+{{b}})+({{eval:d*p-a}}n+{{eval:d*q-b}})={{eval:d*p}}n+{{eval:d*q}}$.",
+					"On met ${{d}}$ en facteur : ${{eval:d*p}}n+{{eval:d*q}}={{d}}\\times\\left(\\textcolor{{{color:primary.0}}}{ {{p}}n+{{q}} }\\right)$.",
+					"${{p}}n+{{q}}$ est un entier, donc l'expression est un multiple de ${{d}}$."
+				]
+			},
+			"hint": "Réduis d'abord la somme, puis mets ${{d}}$ en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "2",
+				"q": "5",
+				"a": "3",
+				"b": "3"
+			},
+			"answers": ["2n+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante non divisée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "2",
+				"q": "5",
+				"a": "3",
+				"b": "3"
+			},
+			"answers": ["2n+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le nombre seul par le facteur commun."
+			}
+		},
+		{
+			"description": "Coefficient non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "2",
+				"q": "5",
+				"a": "3",
+				"b": "3"
+			},
+			"answers": ["10n+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le coefficient de la lettre par le facteur commun."
+			}
+		},
+		{
+			"description": "Rien divisé",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"p": "2",
+				"q": "5",
+				"a": "3",
+				"b": "3"
+			},
+			"answers": ["10n+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression sans la diviser par le facteur commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"p": "4",
+				"q": "3",
+				"a": "5",
+				"b": "19"
+			},
+			"answers": ["4n+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante non divisée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"p": "4",
+				"q": "3",
+				"a": "5",
+				"b": "19"
+			},
+			"answers": ["4n+21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le nombre seul par le facteur commun."
+			}
+		},
+		{
+			"description": "Coefficient non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"p": "4",
+				"q": "3",
+				"a": "5",
+				"b": "19"
+			},
+			"answers": ["28n+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le coefficient de la lettre par le facteur commun."
+			}
+		},
+		{
+			"description": "Rien divisé",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"p": "4",
+				"q": "3",
+				"a": "5",
+				"b": "19"
+			},
+			"answers": ["28n+21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression sans la diviser par le facteur commun."
+			}
+		}
+	]
+}
