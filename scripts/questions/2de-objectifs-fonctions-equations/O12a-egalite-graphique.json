@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -71,14 +71,14 @@
 			"correction": {
 				"steps": [
 					"Les solutions sont les abscisses des points communs aux deux courbes.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g\npoints: A({{p}} ; {{eval:a*(p)+b}}), B({{q}} ; {{eval:a*(q)+b}})\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b+5*c,a*hi+b+5*c,a*(lo+hi)/2+b-5*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\npoints: A({{p}} ; {{eval:a*(p)+b}}), B({{q}} ; {{eval:a*(q)+b}})\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
 					"Les courbes se coupent en des points d'abscisses ${{p}}$, ${{q}}$ : $S=\\{ {{p}} ; {{q}} \\}$."
 				]
 			},
 			"hint": "Où les deux courbes se coupent-elles ? Lis les abscisses."
 		},
 		{
-			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b-6*c,a*hi+b+6*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b-6*c,a*hi+b+6*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -90,23 +90,15 @@
 				},
 				{
 					"name": "p",
-					"expression": "-3..-1"
-				},
-				{
-					"name": "d",
-					"expression": "1|2"
-				},
-				{
-					"name": "h",
-					"expression": "1|2"
+					"expression": "-4..0"
 				},
 				{
 					"name": "q",
-					"expression": "eval:p+d"
+					"expression": "eval:p+2"
 				},
 				{
 					"name": "r",
-					"expression": "eval:q+h"
+					"expression": "eval:p+4"
 				},
 				{
 					"name": "c",
@@ -114,11 +106,11 @@
 				},
 				{
 					"name": "lo",
-					"expression": "eval:p-1"
+					"expression": "eval:p-0.5"
 				},
 				{
 					"name": "hi",
-					"expression": "eval:r+1"
+					"expression": "eval:r+0.5"
 				}
 			],
 			"conditions": [],
@@ -138,7 +130,7 @@
 			"correction": {
 				"steps": [
 					"Les solutions sont les abscisses des points communs aux deux courbes.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo}} ; {{hi}}]   rouge   nom=C_g\npoints: A({{p}} ; {{eval:a*(p)+b}}), B({{q}} ; {{eval:a*(q)+b}}), C({{r}} ; {{eval:a*(r)+b}})\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,a*lo+b,a*hi+b,a*lo+b-6*c,a*hi+b+6*c)-1;d}} ; {{eval:max(1,a*lo+b,a*hi+b,a*lo+b-6*c,a*hi+b+6*c)+1;d}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{lo;d}} ; {{hi;d}}]   rouge   nom=C_g\npoints: A({{p}} ; {{eval:a*(p)+b}}), B({{q}} ; {{eval:a*(q)+b}}), C({{r}} ; {{eval:a*(r)+b}})\ntaille: moyenne\ndescription: Deux courbes C_f et C_g tracées dans le même repère.\n```",
 					"Les courbes se coupent en des points d'abscisses ${{p}}$, ${{q}}$, ${{r}}$ : $S=\\{ {{p}} ; {{q}} ; {{r}} \\}$."
 				]
 			},
@@ -209,15 +201,13 @@
 				"a": "1",
 				"b": "0",
 				"p": "-2",
-				"d": "2",
-				"h": "1",
 				"c": "0.5",
 				"q": "0",
-				"r": "1",
-				"lo": "-3",
-				"hi": "2"
+				"r": "2",
+				"lo": "-2.5",
+				"hi": "2.5"
 			},
-			"answers": ["\\{ -2 ; 0 ; 1 \\}"],
+			"answers": ["\\{ -2 ; 0 ; 2 \\}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -229,15 +219,13 @@
 				"a": "1",
 				"b": "0",
 				"p": "-2",
-				"d": "2",
-				"h": "1",
 				"c": "0.5",
 				"q": "0",
-				"r": "1",
-				"lo": "-3",
-				"hi": "2"
+				"r": "2",
+				"lo": "-2.5",
+				"hi": "2.5"
 			},
-			"answers": ["\\{ -2 ; 1 \\}"],
+			"answers": ["\\{ -2 ; 2 \\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Les courbes se coupent plusieurs fois : il manque une solution."

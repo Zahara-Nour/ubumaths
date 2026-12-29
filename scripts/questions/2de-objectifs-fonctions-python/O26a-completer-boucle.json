@@ -26,12 +26,12 @@
 			"hint": "Suis la boucle à la main sur le premier essai : que doit-elle faire à chaque tour ?"
 		},
 		{
-			"statement": "On place $200~\\unit{€}$ dans une tirelire, puis on ajoute $15~\\unit{€}$ par semaine. La fonction `semaines(objectif)` doit renvoyer le nombre de semaines nécessaires pour avoir au moins `objectif` euros.\n\nComplète-la.\n\n```python-a-ecrire\nfonction: semaines\ndepart: |\n  def semaines(objectif):\n      s = 200\n      n = 0\n      while ...:\n          s = ...\n          n = ...\n      return n\nsolution: |\n  def semaines(objectif):\n      s = 200\n      n = 0\n      while s < objectif:\n          s = s + 15\n          n = n + 1\n      return n\nessais: semaines(200) ; semaines(215) ; semaines(220) ; semaines(500)\nexiger: boucle\n```",
+			"statement": "On place $200~\\unit{€}$ dans une tirelire, puis on ajoute $15~\\unit{€}$ par semaine. La fonction `semaines(total)` doit renvoyer le nombre de semaines nécessaires pour avoir au moins `total` euros.\n\nComplète-la.\n\n```python-a-ecrire\nfonction: semaines\ndepart: |\n  def semaines(total):\n      s = 200\n      n = 0\n      while ...:\n          s = ...\n          n = ...\n      return n\nsolution: |\n  def semaines(total):\n      s = 200\n      n = 0\n      while s < total:\n          s = s + 15\n          n = n + 1\n      return n\nessais: semaines(200) ; semaines(215) ; semaines(220) ; semaines(500)\nexiger: boucle\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On continue tant que la somme est plus petite que l'objectif : `while s < objectif`. À chaque tour, `s` augmente de $15$ et `n` de $1$."
+					"On continue tant que la somme est plus petite que `total` : `while s < total`. À chaque tour, `s` augmente de $15$ et `n` de $1$."
 				]
 			},
 			"hint": "Suis la boucle à la main sur le premier essai : que doit-elle faire à chaque tour ?"

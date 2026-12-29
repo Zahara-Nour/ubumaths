@@ -82,7 +82,8 @@
 			"correction": {
 				"steps": [
 					"$f({{n}})={{eval:a*(n)^2+b*(n)+c}}$ et $f({{m}})={{eval:a*(m)^2+b*(m)+c}}$ : ces deux points sont sur la courbe.",
-					"Pour les autres, l'image de l'abscisse n'est pas l'ordonnée : $f({{y}})={{eval:a*(y)^2+b*(y)+c}}$, $f({{q}})={{eval:a*(q)^2+b*(q)+c}}$, $f({{eval:-m}})={{eval:a*(-m)^2+b*(-m)+c}}$."
+					"Pour les autres, l'image de l'abscisse n'est pas l'ordonnée.",
+					"$f({{y}})={{eval:a*(y)^2+b*(y)+c}}$ ; $f({{q}})={{eval:a*(q)^2+b*(q)+c}}$ ; $f({{eval:-m}})={{eval:a*(-m)^2+b*(-m)+c}}$"
 				]
 			},
 			"hint": "Pour chaque point, calcule l'image de l'abscisse et compare-la à l'ordonnée."

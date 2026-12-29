@@ -32,7 +32,7 @@
 			"conditions": ["p != q", "p != -q"],
 			"blanks": [
 				{
-					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:-p}} ; {{eval:-q}} \\}",
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:min(-p,-q)}} ; {{eval:max(-p,-q)}} \\}",
 					"expectedErrors": [
 						{
 							"answer": "\\mathbb{R}\\setminus\\{ {{p}} ; {{q}} \\}",
@@ -45,7 +45,7 @@
 							"message": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
 						},
 						{
-							"answer": "\\{ {{eval:-p}} ; {{eval:-q}} \\}",
+							"answer": "\\{ {{eval:min(-p,-q)}} ; {{eval:max(-p,-q)}} \\}",
 							"label": "Valeurs interdites données",
 							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
 						}
@@ -57,7 +57,7 @@
 				"steps": [
 					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
 					"$x{{p;+}}=0$ pour $x={{eval:-p}}$ ; $x{{q;+}}=0$ pour $x={{eval:-q}}$.",
-					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{eval:-p}} ; {{eval:-q}} \\}$"
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{eval:min(-p,-q)}} ; {{eval:max(-p,-q)}} \\}$"
 				]
 			},
 			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
@@ -134,7 +134,7 @@
 			"conditions": ["r != -q", "r != q"],
 			"blanks": [
 				{
-					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{r}} ; {{eval:-q}} \\}",
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:min(r,-q)}} ; {{eval:max(r,-q)}} \\}",
 					"expectedErrors": [
 						{
 							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-r}} ; {{q}} \\}",
@@ -147,7 +147,7 @@
 							"message": "Un produit est nul dès que l'un des facteurs est nul : il manque une valeur interdite."
 						},
 						{
-							"answer": "\\{ {{r}} ; {{eval:-q}} \\}",
+							"answer": "\\{ {{eval:min(r,-q)}} ; {{eval:max(r,-q)}} \\}",
 							"label": "Valeurs interdites données",
 							"message": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."
 						}
@@ -159,7 +159,7 @@
 				"steps": [
 					"Un quotient existe si son dénominateur n'est pas nul : on cherche les valeurs interdites.",
 					"${{a}}x{{b;+}}=0$ pour $x={{r}}$ ; $x{{q;+}}=0$ pour $x={{eval:-q}}$.",
-					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{r}} ; {{eval:-q}} \\}$"
+					"$\\mathcal{D}_f=\\mathbb{R}\\setminus\\{ {{eval:min(r,-q)}} ; {{eval:max(r,-q)}} \\}$"
 				]
 			},
 			"hint": "Pour quelles valeurs de $x$ le dénominateur est-il égal à $0$ ?"
@@ -282,7 +282,7 @@
 				"q": "4",
 				"b": "-6"
 			},
-			"answers": ["\\mathbb{R}\\setminus\\{ 3 ; -4 \\}"],
+			"answers": ["\\mathbb{R}\\setminus\\{ -4 ; 3 \\}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -329,7 +329,7 @@
 				"q": "4",
 				"b": "-6"
 			},
-			"answers": ["\\{ 3 ; -4 \\}"],
+			"answers": ["\\{ -4 ; 3 \\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné les valeurs interdites : l'ensemble de définition, ce sont toutes les autres."

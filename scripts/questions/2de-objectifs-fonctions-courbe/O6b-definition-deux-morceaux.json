@@ -71,7 +71,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"Un intervalle par morceau : $\\mathcal{D}_f=[{{a}};{{b}}]\\cup]{{c}};{{s}}[$."
+					"Un intervalle par morceau : $\\mathcal{D}_f=\\left[{{a}}\\,;{{b}}\\right]\\cup\\left]{{c}}\\,;{{s}}\\right[$."
 				]
 			},
 			"hint": "Chaque morceau donne un intervalle ; réunis-les avec $\\cup$."
@@ -134,7 +134,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"Un intervalle par morceau : $\\mathcal{D}_f=[{{a}};{{b}}]\\cup[{{c}};{{s}}]$."
+					"Un intervalle par morceau : $\\mathcal{D}_f=\\left[{{a}}\\,;{{b}}\\right]\\cup\\left[{{c}}\\,;{{s}}\\right]$."
 				]
 			},
 			"hint": "Chaque morceau donne un intervalle ; réunis-les avec $\\cup$."
@@ -197,7 +197,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"Un intervalle par morceau : $\\mathcal{D}_f=]{{a}};{{b}}[\\cup[{{c}};{{s}}]$."
+					"Un intervalle par morceau : $\\mathcal{D}_f=\\left]{{a}}\\,;{{b}}\\right[\\cup\\left[{{c}}\\,;{{s}}\\right]$."
 				]
 			},
 			"hint": "Chaque morceau donne un intervalle ; réunis-les avec $\\cup$."
@@ -260,7 +260,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"Un intervalle par morceau : $\\mathcal{D}_f=]{{a}};{{b}}]\\cup[{{c}};{{s}}[$."
+					"Un intervalle par morceau : $\\mathcal{D}_f=\\left]{{a}}\\,;{{b}}\\right]\\cup\\left[{{c}}\\,;{{s}}\\right[$."
 				]
 			},
 			"hint": "Chaque morceau donne un intervalle ; réunis-les avec $\\cup$."

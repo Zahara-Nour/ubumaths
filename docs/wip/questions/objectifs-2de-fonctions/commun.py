@@ -48,8 +48,28 @@ def courbe(x, y, corps, description, grille='1 ; 1', taille='moyenne', axes=None
             + f'{corps}\ntaille: {taille}\ndescription: {description}\n```')
 
 
+_INTERVALLE = re.compile(r'(?<!left)(?<!right)([\[\]])((?:\{\{.*?\}\}|[^\[\];$])+);((?:\{\{.*?\}\}|[^\[\]$])+)([\[\]])')
+
+
+def _joli(etape):
+    """`S=]-1;2[` se lit mal (le « - » passe pour une soustraction) : délimiteurs `\\left`, `\\right` dans les corrigés."""
+    if '```' in etape:
+        return etape
+    return re.sub(r'\$[^$]+\$', lambda m: _INTERVALLE.sub(r'\\left\1\2\\,;\3\\right\4', m.group()), etape)
+
+
+def variation(enonce, variables, cases, etapes, *reste):
+    return _suites.variation(enonce, variables, cases, [_joli(e) for e in etapes], *reste)
+
+
 SIGNES = ['<', '\\leqslant ', '>', '\\geqslant ']
 
 
 def ensemble(*valeurs):
     return '\\{ ' + ' ; '.join(valeurs) + ' \\}'
+
+
+def fenetre_y(base, bas, haut, marge='1'):
+    """Fenêtre en y serrée autour de `base + c*écart`, l'écart allant de `bas` à `haut` ; l'axe des abscisses y est."""
+    return (f'{{{{eval:min(-{marge},{base}+min(({bas})*c,({haut})*c)-{marge});d}}}} ; '
+            f'{{{{eval:max({marge},{base}+max(({bas})*c,({haut})*c)+{marge});d}}}}')

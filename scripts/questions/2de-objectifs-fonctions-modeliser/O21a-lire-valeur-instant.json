@@ -45,7 +45,7 @@
 					"expression": "eval:m+w*w/2"
 				}
 			],
-			"conditions": ["h != w", "abs(u) != w", "y != n"],
+			"conditions": ["h != w", "abs(u) != w", "y != n", "n != 0"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{y}}",
@@ -108,7 +108,7 @@
 					"expression": "eval:m-w*w/2"
 				}
 			],
-			"conditions": ["h != w", "abs(u) != w", "y != n"],
+			"conditions": ["h != w", "abs(u) != w", "y != n", "n != 0"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{y}}",

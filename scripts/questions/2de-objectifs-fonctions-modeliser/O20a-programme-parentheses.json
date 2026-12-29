@@ -111,7 +111,7 @@
 					"expression": "2..5"
 				}
 			],
-			"conditions": [],
+			"conditions": ["a != c", "b != c", "a != b"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{b}}({{c}}x+{{a}})",

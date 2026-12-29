@@ -67,7 +67,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=[{{a}};{{b}}]$."
+					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=\\left[{{a}}\\,;{{b}}\\right]$."
 				]
 			},
 			"hint": "Quelles sont les abscisses des points de la courbe ? Regarde les extrémités."
@@ -126,7 +126,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=[{{a}};{{b}}[$."
+					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=\\left[{{a}}\\,;{{b}}\\right[$."
 				]
 			},
 			"hint": "Quelles sont les abscisses des points de la courbe ? Regarde les extrémités."
@@ -185,7 +185,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=]{{a}};{{b}}]$."
+					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=\\left]{{a}}\\,;{{b}}\\right]$."
 				]
 			},
 			"hint": "Quelles sont les abscisses des points de la courbe ? Regarde les extrémités."
@@ -244,7 +244,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=]{{a}};{{b}}[$."
+					"La courbe va de l'abscisse ${{a}}$ à l'abscisse ${{b}}$ : $\\mathcal{D}_f=\\left]{{a}}\\,;{{b}}\\right[$."
 				]
 			},
 			"hint": "Quelles sont les abscisses des points de la courbe ? Regarde les extrémités."

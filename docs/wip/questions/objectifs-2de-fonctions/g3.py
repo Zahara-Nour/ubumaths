@@ -9,14 +9,18 @@ import sys
 from commun import *  # noqa: F403
 
 modele = groupe(sys.argv[1], EQ, N)
-DOM = ' définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$'
-DEUX = 'Les courbes $' + CF + '$ et $' + CG + '$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo}}\\,;{{hi}}\\right]$'
+DOM = ' définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$'
+DEUX = 'Les courbes $' + CF + '$ et $' + CG + '$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$'
 LIGNE = '({{a}})*x+({{b}})'
 AB = [var('a', '1|-1'), var('b', '-2..2')]
-XK = '{{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}'
-YK = '{{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}'
-YG = '{{eval:min(-1,a*lo+b-6,a*hi+b-6)}} ; {{eval:max(1,a*lo+b+6,a*hi+b+6)}}'
-SUR = ' sur [{{lo}} ; {{hi}}]'
+XK = '{{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}'
+YK = fenetre_y('k', -4, 6)
+BORDS = 'a*lo+b,a*hi+b,a*lo+b+%d*c,a*hi+b+%d*c,a*(lo+hi)/2+b-5*c'
+YG = '{{eval:min(-1,%s)-1;d}} ; {{eval:max(1,%s)+1;d}}' % ((BORDS % (5, 5),) * 2)
+SUR = ' sur [{{lo;d}} ; {{hi;d}}]'
+
+
+YCUB = '{{eval:min(-1,%s)-1;d}} ; {{eval:max(1,%s)+1;d}}' % (('a*lo+b,a*hi+b,a*lo+b-6*c,a*hi+b+6*c',) * 2)
 
 
 def dessin(ecart, y, ligne, corrige='', description='Deux courbes C_f et C_g tracées dans le même repère.'):
@@ -31,27 +35,27 @@ FIN12 = '\n\nRésous graphiquement l\'équation $f(x)=g(x)$. (Écris $\\varnothi
 H12 = 'Où les deux courbes se coupent-elles ? Lis les abscisses.'
 
 
-def egal(ecart, solutions, variables, valeurs_erreurs, conditions=None):
+def egal(ecart, solutions, variables, valeurs_erreurs, conditions=None, y=YG):
     juste = ensemble(*solutions) if solutions else VIDE
     points = '\npoints: ' + ', '.join(f'{n}({x} ; {{{{eval:a*({x[2:-2]})+b}}}})' for n, x in zip('ABC', solutions)) if solutions else ''
     fin = f'Les courbes se coupent en des points d\'abscisses {", ".join("$" + s + "$" for s in solutions)} : $S={juste}$.' if len(solutions) > 1 else (
         f'Les courbes se coupent en un seul point, d\'abscisse ${solutions[0]}$ : $S={juste}$.' if solutions else 'Les courbes ne se coupent pas : l\'équation n\'a pas de solution, $S=\\varnothing$.')
-    return variation(DEUX + '.\n\n' + dessin(ecart, YG, LIGNE) + FIN12, AB + variables, [ens(juste, valeurs_erreurs)], ['Les solutions sont les abscisses des points communs aux deux courbes.', dessin(ecart, YG, LIGNE, points or ' '), fin], H12, conditions)
+    return variation(DEUX + '.\n\n' + dessin(ecart, y, LIGNE) + FIN12, AB + variables, [ens(juste, valeurs_erreurs)], ['Les solutions sont les abscisses des points communs aux deux courbes.', dessin(ecart, y, LIGNE, points or ' '), fin], H12, conditions)
 
 
 ORDO = 'Tu as lu les ordonnées des points d\'intersection : les solutions sont leurs abscisses.'
 PAR = '({{c}})*(x-({{p}}))*(x-({{q}}))'
 VPAR = [var('p', '-4..0'), var('d', '2..4'), var('q', 'eval:p+d'), var('c', '1|-1')]
 V2 = VPAR + [var('lo', 'eval:p-1'), var('hi', 'eval:q+1')]
-VCUB = [var('p', '-3..-1'), var('d', '1|2'), var('h', '1|2'), var('q', 'eval:p+d'), var('r', 'eval:q+h'), var('c', '0.5|-0.5'), var('lo', 'eval:p-1'), var('hi', 'eval:r+1')]
+VCUB = [var('p', '-4..0'), var('q', 'eval:p+2'), var('r', 'eval:p+4'), var('c', '0.5|-0.5'), var('lo', 'eval:p-0.5'), var('hi', 'eval:r+0.5')]
 CUB = '({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}}))'
 VBORD = [var('p', '-3..1'), var('q', 'eval:p+3'), var('c', '1|-1'), var('lo', 'eval:p-1'), var('hi', 'eval:p+2')]
 VVIDE = [var('m', '-2..2'), var('t', '1|2'), var('c', '1|-1'), var('lo', 'eval:m-2'), var('hi', 'eval:m+2')]
 LOIN = '({{c}})*((x-({{m}}))^2+{{t}})'
 modele('O12a-egalite-graphique', 'Équation f(x) = g(x), lue sur les courbes : cas 1', 'Deux ou trois solutions.', '2-338',
        [egal(PAR, ['{{p}}', '{{q}}'], V2, [err(ensemble('{{eval:a*p+b}}', '{{eval:a*q+b}}'), 'Ordonnées', ORDO), err('\\{ {{p}} \\}', 'Une solution oubliée', 'Les courbes se coupent plusieurs fois : il manque une solution.')], ['abs(a*p+b-p)+abs(a*q+b-q) != 0', 'abs(a*p+b-q)+abs(a*q+b-p) != 0']),
-        egal(CUB, ['{{p}}', '{{q}}', '{{r}}'], VCUB, [err(ensemble('{{p}}', '{{r}}'), 'Une solution oubliée', 'Les courbes se coupent plusieurs fois : il manque une solution.')])],
-       [{'a': 1, 'b': 1, 'p': -2, 'd': 3, 'c': 1}, {'a': 1, 'b': 0, 'p': -2, 'd': 2, 'h': 1, 'c': 0.5}], delay=60)
+        egal(CUB, ['{{p}}', '{{q}}', '{{r}}'], VCUB, [err(ensemble('{{p}}', '{{r}}'), 'Une solution oubliée', 'Les courbes se coupent plusieurs fois : il manque une solution.')], y=YCUB)],
+       [{'a': 1, 'b': 1, 'p': -2, 'd': 3, 'c': 1}, {'a': 1, 'b': 0, 'p': -2, 'c': 0.5}], delay=60)
 modele('O12b-egalite-graphique', 'Équation f(x) = g(x), lue sur les courbes : cas 2', 'Une seule solution ou aucune.', '2-338',
        [egal(PAR, ['{{p}}'], VBORD, [err('\\{ {{eval:a*p+b}} \\}', 'Ordonnée', 'Tu as lu l\'ordonnée du point d\'intersection : la solution est son abscisse.')], ['a*p+b != p']),
         egal(LOIN, [], VVIDE, [err('\\{ 0 \\}', '0 pour « aucune »', '« Aucune solution » s\'écrit $\\varnothing$ : ta réponse veut dire que $0$ est solution.')])],

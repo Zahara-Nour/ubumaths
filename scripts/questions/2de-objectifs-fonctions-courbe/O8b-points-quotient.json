@@ -62,8 +62,9 @@
 			],
 			"correction": {
 				"steps": [
-					"$f({{eval:u-c}})=\\dfrac{ {{k}} }{ {{u}} }={{eval:k/u}}$ et $f({{eval:-v-c}})=\\dfrac{ {{k}} }{ {{eval:-v}} }={{eval:-k/v}}$ : ces deux points sont sur la courbe.",
-					"Pour les autres, l'image de l'abscisse n'est pas l'ordonnée, ou n'existe pas."
+					"$f({{eval:u-c}})=\\dfrac{ {{k}} }{ {{u}} }={{eval:k/u}}$",
+					"$f({{eval:-v-c}})=\\dfrac{ {{k}} }{ {{eval:-v}} }={{eval:-k/v}}$",
+					"Ces deux points sont sur la courbe. Pour les autres, l'image de l'abscisse n'est pas l'ordonnée, ou n'existe pas."
 				]
 			},
 			"hint": "Pour chaque point, calcule l'image de l'abscisse et compare-la à l'ordonnée."
@@ -117,8 +118,9 @@
 			],
 			"correction": {
 				"steps": [
-					"$f({{u}})=\\dfrac{ {{k}} }{ {{u}} }{{c;+}}={{eval:k/u+c}}$ et $f({{eval:-v}})=\\dfrac{ {{k}} }{ {{eval:-v}} }{{c;+}}={{eval:c-k/v}}$ : ces deux points sont sur la courbe.",
-					"Pour les autres, l'image de l'abscisse n'est pas l'ordonnée, ou n'existe pas."
+					"$f({{u}})=\\dfrac{ {{k}} }{ {{u}} }{{c;+}}={{eval:k/u+c}}$",
+					"$f({{eval:-v}})=\\dfrac{ {{k}} }{ {{eval:-v}} }{{c;+}}={{eval:c-k/v}}$",
+					"Ces deux points sont sur la courbe. Pour les autres, l'image de l'abscisse n'est pas l'ordonnée, ou n'existe pas."
 				]
 			},
 			"hint": "Pour chaque point, calcule l'image de l'abscisse et compare-la à l'ordonnée."

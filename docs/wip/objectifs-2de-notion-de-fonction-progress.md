@@ -1,17 +1,20 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 3, écriture des 56 modèles neufs
+status: étape 3, 56 modèles neufs écrits, brouillons à créer en prod
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 3. Liste (26 objectifs, 5 groupes) et paquets des 5 groupes validés par David le 2026-12-29. Aucun modèle écrit.
-- **Prochaine action** : écrire les 56 modèles (13 + 12 + 12 + 11 + 8), un dossier par groupe.
-- **En attente de David** : rien pour l'instant.
-- **Pièges** : aucun pour l'instant.
+- **État** : étape 3. Liste (26 objectifs, 5 groupes) et paquets validés par David le 2026-12-29. Les 56 modèles sont écrits,
+  specs vertes, vus à l'écran en base locale (énoncé et corrigé de chaque variation). Rien en prod.
+- **Prochaine action** : PR des 56 modèles mergée → ouvrir un worktree de suite, puis David crée les brouillons en prod
+  (`create-questions --dir <chemin absolu> --publier`, un dossier par groupe), ids commités, migration de rangement.
+- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
+- **Pièges** : les JSON sortent de `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` (`essai.sh` génère et vérifie) ;
+  les régénérer **efface les ids** : après la création en prod, retoucher en gardant l'`id`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
 Démarche : skill `/objectifs-chapitre`.

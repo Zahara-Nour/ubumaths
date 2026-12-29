@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole.\n```\n\n$f({{n}})=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: {{eval:min(-1,k+min((0)*c,(4)*c)-1);d}} ; {{eval:max(1,k+max((0)*c,(4)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole.\n```\n\n$f({{n}})=?$",
 			"variables": [
 				{
 					"name": "h",
@@ -83,7 +83,7 @@
 			"hint": "Pars de l'abscisse ${{n}}$, rejoins la courbe, puis lis l'ordonnée du point."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: {{eval:k-5}} ; {{eval:k+5}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-3*(x-({{h}}))) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui change deux fois de sens.\n```\n\n$f({{n}})=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: {{eval:min(-1,k+min((-2)*c,(2)*c)-1);d}} ; {{eval:max(1,k+max((-2)*c,(2)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-3*(x-({{h}}))) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui change deux fois de sens.\n```\n\n$f({{n}})=?$",
 			"variables": [
 				{
 					"name": "h",

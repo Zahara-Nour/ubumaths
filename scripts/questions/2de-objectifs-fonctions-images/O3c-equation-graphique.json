@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:p-2}} ; {{eval:q+2}}\ny: {{eval:min(-1,k-7)}} ; {{eval:max(1,k+7)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:p-1}} ; {{eval:q+1}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:p-2}} ; {{eval:q+2}}\ny: {{eval:min(-1,k+min((-d*d/4)*c,(d+1)*c)-1);d}} ; {{eval:max(1,k+max((-d*d/4)*c,(d+1)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:p-1}} ; {{eval:q+1}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "p",
@@ -59,33 +59,25 @@
 			"correction": {
 				"steps": [
 					"Deux points de la courbe ont pour ordonnée ${{k}}$ ; leurs abscisses sont ${{p}}$ et ${{q}}$.",
-					"```courbe\nx: {{eval:p-2}} ; {{eval:q+2}}\ny: {{eval:min(-1,k-7)}} ; {{eval:max(1,k+7)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:p-1}} ; {{eval:q+1}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{p}} ; {{k}}), B({{q}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
+					"```courbe\nx: {{eval:p-2}} ; {{eval:q+2}}\ny: {{eval:min(-1,k+min((-d*d/4)*c,(d+1)*c)-1);d}} ; {{eval:max(1,k+max((-d*d/4)*c,(d+1)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:p-1}} ; {{eval:q+1}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{p}} ; {{k}}), B({{q}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
 				]
 			},
 			"hint": "Trace dans ta tête la droite horizontale à la hauteur ${{k}}$ : quels points de la courbe rencontre-t-elle ?"
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:p-1}} ; {{eval:r+1}}\ny: {{eval:min(-1,k-5)}} ; {{eval:max(1,k+5)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{eval:p-0.5;d}} ; {{eval:r+0.5;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:p-1}} ; {{eval:r+1}}\ny: {{eval:min(-1,k+min((-7)*c,(7)*c)-1);d}} ; {{eval:max(1,k+max((-7)*c,(7)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{eval:p-0.5;d}} ; {{eval:r+0.5;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "p",
-					"expression": "-3..-1"
-				},
-				{
-					"name": "d",
-					"expression": "1|2"
-				},
-				{
-					"name": "g",
-					"expression": "1|2"
+					"expression": "-4..0"
 				},
 				{
 					"name": "q",
-					"expression": "eval:p+d"
+					"expression": "eval:p+2"
 				},
 				{
 					"name": "r",
-					"expression": "eval:q+g"
+					"expression": "eval:p+4"
 				},
 				{
 					"name": "c",
@@ -93,7 +85,7 @@
 				},
 				{
 					"name": "k",
-					"expression": "-2..2"
+					"expression": "-3..3"
 				}
 			],
 			"conditions": [],
@@ -118,13 +110,13 @@
 			"correction": {
 				"steps": [
 					"Trois points de la courbe ont pour ordonnée ${{k}}$ ; leurs abscisses sont ${{p}}$, ${{q}}$ et ${{r}}$.",
-					"```courbe\nx: {{eval:p-1}} ; {{eval:r+1}}\ny: {{eval:min(-1,k-5)}} ; {{eval:max(1,k+5)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{eval:p-0.5;d}} ; {{eval:r+0.5;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{p}} ; {{k}}), B({{q}} ; {{k}}), C({{r}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
+					"```courbe\nx: {{eval:p-1}} ; {{eval:r+1}}\ny: {{eval:min(-1,k+min((-7)*c,(7)*c)-1);d}} ; {{eval:max(1,k+max((-7)*c,(7)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{eval:p-0.5;d}} ; {{eval:r+0.5;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{p}} ; {{k}}), B({{q}} ; {{k}}), C({{r}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
 				]
 			},
 			"hint": "Trace dans ta tête la droite horizontale à la hauteur ${{k}}$ : quels points de la courbe rencontre-t-elle ?"
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k-10)}} ; {{eval:max(1,k+10)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k+min((0)*c,(7)*c)-1);d}} ; {{eval:max(1,k+max((0)*c,(7)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "h",
@@ -161,13 +153,13 @@
 			"correction": {
 				"steps": [
 					"Un seul point de la courbe a pour ordonnée ${{k}}$ ; son abscisse est ${{h}}$.",
-					"```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k-10)}} ; {{eval:max(1,k+10)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{h}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
+					"```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k+min((0)*c,(7)*c)-1);d}} ; {{eval:max(1,k+max((0)*c,(7)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{h}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
 				]
 			},
 			"hint": "Trace dans ta tête la droite horizontale à la hauteur ${{k}}$ : quels points de la courbe rencontre-t-elle ?"
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k-10)}} ; {{eval:max(1,k+10)}}\ngrille: 1 ; 1\nf(x) = {{eval:k+c*t}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k+min((0)*c,(7)*c)-1);d}} ; {{eval:max(1,k+max((0)*c,(7)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{eval:k+c*t}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "h",
@@ -208,13 +200,13 @@
 			"correction": {
 				"steps": [
 					"Aucun point de la courbe n'a pour ordonnée ${{k}}$.",
-					"```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k-10)}} ; {{eval:max(1,k+10)}}\ngrille: 1 ; 1\nf(x) = {{eval:k+c*t}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
+					"```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{eval:min(-1,k+min((0)*c,(7)*c)-1);d}} ; {{eval:max(1,k+max((0)*c,(7)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{eval:k+c*t}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
 				]
 			},
 			"hint": "Trace dans ta tête la droite horizontale à la hauteur ${{k}}$ : quels points de la courbe rencontre-t-elle ?"
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-1}} ; {{eval:h+4}}\ny: {{eval:min(-1,m-10)}} ; {{eval:max(1,m+10)}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{h}}))^2 sur [{{h}} ; {{eval:h+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$.\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-1}} ; {{eval:h+4}}\ny: {{eval:min(-1,m+min((0)*c,(9)*c)-1);d}} ; {{eval:max(1,m+max((0)*c,(9)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{h}}))^2 sur [{{h}} ; {{eval:h+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'équation $f(x)={{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "h",
@@ -263,7 +255,7 @@
 			"correction": {
 				"steps": [
 					"Un seul point de la courbe a pour ordonnée ${{k}}$ ; son abscisse est ${{n}}$.",
-					"```courbe\nx: {{eval:h-1}} ; {{eval:h+4}}\ny: {{eval:min(-1,m-10)}} ; {{eval:max(1,m+10)}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{h}}))^2 sur [{{h}} ; {{eval:h+3}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{n}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
+					"```courbe\nx: {{eval:h-1}} ; {{eval:h+4}}\ny: {{eval:min(-1,m+min((0)*c,(9)*c)-1);d}} ; {{eval:max(1,m+max((0)*c,(9)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{h}}))^2 sur [{{h}} ; {{eval:h+3}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{n}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de f et droite horizontale d'ordonnée {{k}}.\n```"
 				]
 			},
 			"hint": "Trace dans ta tête la droite horizontale à la hauteur ${{k}}$ : quels points de la courbe rencontre-t-elle ?"
@@ -322,14 +314,12 @@
 			"variationIndex": 1,
 			"variables": {
 				"p": "-2",
-				"d": "1",
-				"g": "2",
 				"c": "0.5",
 				"k": "1",
-				"q": "-1",
-				"r": "1"
+				"q": "0",
+				"r": "2"
 			},
-			"answers": ["\\{ -2 ; -1 ; 1 \\}"],
+			"answers": ["\\{ -2 ; 0 ; 2 \\}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -339,14 +329,12 @@
 			"variationIndex": 1,
 			"variables": {
 				"p": "-2",
-				"d": "1",
-				"g": "2",
 				"c": "0.5",
 				"k": "1",
-				"q": "-1",
-				"r": "1"
+				"q": "0",
+				"r": "2"
 			},
-			"answers": ["\\{ -2 ; 1 \\}"],
+			"answers": ["\\{ -2 ; 2 \\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La courbe passe trois fois à cette hauteur : il en manque un."
@@ -357,12 +345,10 @@
 			"variationIndex": 1,
 			"variables": {
 				"p": "-2",
-				"d": "1",
-				"g": "2",
 				"c": "0.5",
 				"k": "1",
-				"q": "-1",
-				"r": "1"
+				"q": "0",
+				"r": "2"
 			},
 			"answers": ["\\{ 1 \\}"],
 			"expected": {

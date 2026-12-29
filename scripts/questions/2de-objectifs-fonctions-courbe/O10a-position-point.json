@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})=({{n}})^2{{b;+}}\\times({{n}}){{c;+}}={{w}}$.",
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})={{if:n<0|({{n}})|{{n}}}}^2{{b;+}}\\times{{if:n<0|({{n}})| {{n}}}}{{c;+}}={{w}}$.",
 					"L'ordonnée de $M$, ${{y}}$, est plus grande que ${{w}}$ : $M$ est au-dessus de $\\mathcal{C}_f$."
 				]
 			},
@@ -115,7 +115,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})=({{n}})^2{{b;+}}\\times({{n}}){{c;+}}={{w}}$.",
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})={{if:n<0|({{n}})|{{n}}}}^2{{b;+}}\\times{{if:n<0|({{n}})| {{n}}}}{{c;+}}={{w}}$.",
 					"L'ordonnée de $M$, ${{y}}$, est égale à ${{w}}$ : $M$ est sur $\\mathcal{C}_f$."
 				]
 			},
@@ -169,7 +169,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})=({{n}})^2{{b;+}}\\times({{n}}){{c;+}}={{w}}$.",
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée $f({{n}})={{if:n<0|({{n}})|{{n}}}}^2{{b;+}}\\times{{if:n<0|({{n}})| {{n}}}}{{c;+}}={{w}}$.",
 					"L'ordonnée de $M$, ${{y}}$, est plus petite que ${{w}}$ : $M$ est en dessous de $\\mathcal{C}_f$."
 				]
 			},

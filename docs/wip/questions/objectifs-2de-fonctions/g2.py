@@ -60,7 +60,7 @@ def sans_fin(g, vers):
 
 POLE = variation(LA + '. Elle ne coupe jamais la droite en pointillés, et ses deux branches continuent sans fin.\n\n'
                  + courbe('{{eval:a-5}} ; {{eval:a+5}}', '{{eval:m-5}} ; {{eval:m+5}}', 'f(x) = ({{c}})/(x-({{a}}))+({{m}})   bleu   nom=C_f\nasymptotes: x={{a}}', 'Courbe d\'une fonction f en deux branches, de part et d\'autre d\'une droite verticale en pointillés.')
-                 + '\n\nL\'ensemble de définition de $f$ est $\\mathcal{D}_f=?$.', [var('a', '-3..3'), var('m', '-3..3'), var('c', '1|2;±')],
+                 + '\n\nL\'ensemble de définition de $f$ est $\\mathcal{D}_f=?$.', [var('a', '-3..3!0'), var('m', '-3..3'), var('c', '1|2;±')],
                  [ens(']-\\infty;{{a}}[\\cup]{{a}};+\\infty[', [err('\\mathbb{R}', 'Valeur exclue oubliée', 'La courbe a-t-elle un point sur la droite en pointillés ?'), err('\\mathbb{R}\\setminus\\{ {{m}} \\}', 'Ordonnées au lieu des abscisses', AXE)])],
                  ['Tous les nombres sont des abscisses de points de la courbe, sauf ${{a}}$.', '$\\mathcal{D}_f=]-\\infty;{{a}}[\\cup]{{a}};+\\infty[$, c\'est-à-dire $\\mathbb{R}\\setminus\\{ {{a}} \\}$.'], 'Quelle est la seule abscisse sans point de la courbe ?', ['a != m'])
 POLE['variables'][2]['expression'] = '1|2|-1|-2'
@@ -96,10 +96,10 @@ modele('O7a-definition-quotient-affine', 'Valeurs interdites d\'un quotient : ca
        [{'a': 3, 'r': 2, 'k': 5}, {'a': 2, 'b': 3, 'k': 5}], delay=60)
 UNE = 'Un produit est nul dès que l\'un des facteurs est nul : il manque une valeur interdite.'
 modele('O7b-definition-quotient-produit', 'Valeurs interdites d\'un quotient : cas 2', 'Dénominateur produit de deux facteurs.', '2-326',
-       [q7('{{k}}', '(x{{p;+}})(x{{q;+}})', [var('k', '2..9'), var('p', '1..9;±'), var('q', '1..9;±')], ['{{eval:-p}}', '{{eval:-q}}'],
+       [q7('{{k}}', '(x{{p;+}})(x{{q;+}})', [var('k', '2..9'), var('p', '1..9;±'), var('q', '1..9;±')], ['{{eval:min(-p,-q)}}', '{{eval:max(-p,-q)}}'],
            [err(prive('{{p}}', '{{q}}'), 'Signes', SIG), err(prive('{{eval:-p}}'), 'Une seule valeur', UNE)], '$x{{p;+}}=0$ pour $x={{eval:-p}}$ ; $x{{q;+}}=0$ pour $x={{eval:-q}}$.', ['p != q', 'p != -q']),
         q7('x{{k;+}}', 'x(x{{q;+}})', [var('k', '1..9;±'), var('q', '1..9;±')], ['0', '{{eval:-q}}'], [err(prive('{{eval:-q}}'), 'Facteur x oublié', UNE), ZERO_N], '$x=0$, ou bien $x{{q;+}}=0$, c\'est-à-dire $x={{eval:-q}}$.', ['k != q']),
-        q7('{{k}}', '({{a}}x{{b;+}})(x{{q;+}})', [var('k', '2..9'), var('a', '2..5'), var('r', '-5..5!0'), var('b', 'eval:-a*r'), var('q', '1..9;±')], ['{{r}}', '{{eval:-q}}'],
+        q7('{{k}}', '({{a}}x{{b;+}})(x{{q;+}})', [var('k', '2..9'), var('a', '2..5'), var('r', '-5..5!0'), var('b', 'eval:-a*r'), var('q', '1..9;±')], ['{{eval:min(r,-q)}}', '{{eval:max(r,-q)}}'],
            [err(prive('{{eval:-r}}', '{{q}}'), 'Signes', SIG), err(prive('{{eval:-q}}'), 'Une seule valeur', UNE)], '${{a}}x{{b;+}}=0$ pour $x={{r}}$ ; $x{{q;+}}=0$ pour $x={{eval:-q}}$.', ['r != -q', 'r != q'])],
        [{'k': 3, 'p': 2, 'q': -5}, {'k': 2, 'q': -5}, {'k': 3, 'a': 2, 'r': 3, 'q': 4}], delay=75)
 TOUT = 'Un carré n\'est jamais négatif : le dénominateur peut-il être nul ?'
@@ -128,7 +128,7 @@ modele('O8a-points-second-degre', 'Repérer les points de la courbe d\'une fonct
        [cocher(DEFC % '{{a}}x^2{{b;+}}x{{c;+}}' + ' ' + C8, [point('{{n}}', '{{eval:%s}}' % f2('n')), point('{{m}}', '{{eval:%s}}' % f2('m')), point('{{y}}', '{{p}}'), point('{{q}}', '{{eval:-a*q^2+b*q+c}}'), point('{{eval:-m}}', '{{eval:%s}}' % f2('m'))],
                [ECH, ('Carré négatif', 'Le carré d\'un nombre négatif est positif : recalcule cette image.'), ('Abscisses opposées', 'Deux abscisses opposées n\'ont pas toujours la même image : recalcule.')],
                [var('a', '2..3;±'), var('b', '2..5;±'), var('c', '1..6;±'), var('n', '-4..-1'), var('q', '-4..-1'), var('m', '1..4'), var('p', '1..3'), var('y', 'eval:' + f2('p'))],
-               ['$f({{n}})={{eval:%s}}$ et $f({{m}})={{eval:%s}}$ : ces deux points sont sur la courbe.' % (f2('n'), f2('m')), 'Pour les autres, l\'image de l\'abscisse n\'est pas l\'ordonnée : $f({{y}})={{eval:%s}}$, $f({{q}})={{eval:%s}}$, $f({{eval:-m}})={{eval:%s}}$.' % (f2('y'), f2('q'), f2('-m'))],
+               ['$f({{n}})={{eval:%s}}$ et $f({{m}})={{eval:%s}}$ : ces deux points sont sur la courbe.' % (f2('n'), f2('m')), 'Pour les autres, l\'image de l\'abscisse n\'est pas l\'ordonnée.', '$f({{y}})={{eval:%s}}$ ; $f({{q}})={{eval:%s}}$ ; $f({{eval:-m}})={{eval:%s}}$' % (f2('y'), f2('q'), f2('-m'))],
                H8, ['q != n', 'q != -m', 'n != -m', 'p != m', '%s != p' % f2('y'), 'abs(y) < 13'])],
        [{'a': 2, 'b': -3, 'c': 1, 'n': -1, 'q': -2, 'm': 3, 'p': 2}], noeud=COURBE, delay=90)
 PASDEF = ('Valeur interdite', 'Pour cette abscisse, le dénominateur vaut $0$ : il n\'y a pas de point.')
@@ -136,12 +136,12 @@ modele('O8b-points-quotient', 'Repérer les points de la courbe d\'une fonction 
        [cocher(DEFC % '\\dfrac{ {{k}} }{x{{c;+}}}' + ' ' + C8, [point('{{eval:u-c}}', '{{eval:k/u}}'), point('{{eval:-v-c}}', '{{eval:-k/v}}'), point('{{eval:k/v}}', '{{eval:v-c}}'), point('{{w}}', '{{eval:k/w}}'), point('{{eval:-c}}', '0')],
                [ECH, ('Terme oublié', 'Au dénominateur, il y a $x{{c;+}}$ et pas seulement $x$.'), PASDEF],
                [var('k', '12|24|36'), var('c', '1..5;±'), var('u', '1|2|3|4|6'), var('v', '1|2|3|4|6'), var('w', '1|2|3|4|6')],
-               ['$f({{eval:u-c}})=\\dfrac{ {{k}} }{ {{u}} }={{eval:k/u}}$ et $f({{eval:-v-c}})=\\dfrac{ {{k}} }{ {{eval:-v}} }={{eval:-k/v}}$ : ces deux points sont sur la courbe.', 'Pour les autres, l\'image de l\'abscisse n\'est pas l\'ordonnée, ou n\'existe pas.'],
+               ['$f({{eval:u-c}})=\\dfrac{ {{k}} }{ {{u}} }={{eval:k/u}}$', '$f({{eval:-v-c}})=\\dfrac{ {{k}} }{ {{eval:-v}} }={{eval:-k/v}}$', 'Ces deux points sont sur la courbe. Pour les autres, l\'image de l\'abscisse n\'est pas l\'ordonnée, ou n\'existe pas.'],
                H8, ['w+c != 0', '(k/v+c)*(v-c) != k', 'u != v']),
         cocher(DEFC % '\\dfrac{ {{k}} }{x}{{c;+}}' + ' ' + C8, [point('{{u}}', '{{eval:k/u+c}}'), point('{{eval:-v}}', '{{eval:c-k/v}}'), point('{{eval:k/v+c}}', '{{v}}'), point('{{w}}', '{{eval:k/w}}'), point('0', '{{c}}')],
                [ECH, ('Terme oublié', 'Après la division, il reste à ajouter ${{c}}$.'), PASDEF],
                [var('k', '12|24|36'), var('c', '1..5;±'), var('u', '1|2|3|4|6'), var('v', '1|2|3|4|6'), var('w', '1|2|3|4|6')],
-               ['$f({{u}})=\\dfrac{ {{k}} }{ {{u}} }{{c;+}}={{eval:k/u+c}}$ et $f({{eval:-v}})=\\dfrac{ {{k}} }{ {{eval:-v}} }{{c;+}}={{eval:c-k/v}}$ : ces deux points sont sur la courbe.', 'Pour les autres, l\'image de l\'abscisse n\'est pas l\'ordonnée, ou n\'existe pas.'],
+               ['$f({{u}})=\\dfrac{ {{k}} }{ {{u}} }{{c;+}}={{eval:k/u+c}}$', '$f({{eval:-v}})=\\dfrac{ {{k}} }{ {{eval:-v}} }{{c;+}}={{eval:c-k/v}}$', 'Ces deux points sont sur la courbe. Pour les autres, l\'image de l\'abscisse n\'est pas l\'ordonnée, ou n\'existe pas.'],
                H8, ['k+c*(k/v+c) != v*(k/v+c)', 'u != v'])],
        [{'k': 12, 'c': 1, 'u': 2, 'v': 3, 'w': 4}, {'k': 12, 'c': 1, 'u': 2, 'v': 3, 'w': 4}], noeud=COURBE, delay=90)
 
@@ -197,7 +197,7 @@ def place(formule, calcul, valeur, variables, r):
                'Quel point de la courbe a la même abscisse que $M$ ? Compare les ordonnées.', ['w < -3'])
 
 
-A10 = ('x^2{{b;+}}x{{c;+}}', '({{n}})^2{{b;+}}\\times({{n}}){{c;+}}', 'n^2+b*n+c', [var('b', '2..6;±'), var('c', '-12..-1'), var('n', '-4..4!0')])
+A10 = ('x^2{{b;+}}x{{c;+}}', '{{if:n<0|({{n}})|{{n}}}}^2{{b;+}}\\times{{if:n<0|({{n}})| {{n}}}}{{c;+}}', 'n^2+b*n+c', [var('b', '2..6;±'), var('c', '-12..-1'), var('n', '-4..4!0')])
 B10 = ('{{c}}-x^2', '{{c}}-({{n}})^2', 'c-n^2', [var('c', '1..9'), var('n', '-6..-3')])
 modele('O10a-position-point', 'Placer un point par rapport à une courbe, par le calcul', 'Courbe qui n\'est pas une droite, ordonnées négatives.', '2-331',
        [place(*x, r) for x in (A10, B10) for r in range(3)], [{'b': 2, 'c': -8, 'n': -2, 't': 2}] * 3 + [{'c': 5, 'n': -4, 't': 2}] * 3, noeud=COURBE, delay=60)

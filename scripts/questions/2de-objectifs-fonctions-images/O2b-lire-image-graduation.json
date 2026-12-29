@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: -12 ; 12\ngrille: 1 ; 2\nf(x) = 2*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole ; axe des ordonnées gradué de 2 en 2.\n```\n\n$f({{n}})=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: {{eval:min(-2,2*k+min((0)*c,(8)*c)-2);d}} ; {{eval:max(2,2*k+max((0)*c,(8)*c)+2);d}}\ngrille: 1 ; 2\nf(x) = 2*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole ; axe des ordonnées gradué de 2 en 2.\n```\n\n$f({{n}})=?$",
 			"variables": [
 				{
 					"name": "h",
@@ -76,7 +76,7 @@
 			"hint": "Pars de l'abscisse ${{n}}$, rejoins la courbe, puis lis l'ordonnée du point."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: -3 ; 3\ngrille: 1 ; 0.5\nf(x) = 0.5*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole ; axe des ordonnées gradué de 0,5 en 0,5.\n```\n\n$f({{n}})=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: {{eval:min(-0.5,k/2+min((0)*c,(2)*c)-0.5);d}} ; {{eval:max(0.5,k/2+max((0)*c,(2)*c)+0.5);d}}\ngrille: 1 ; 0.5\nf(x) = 0.5*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole ; axe des ordonnées gradué de 0,5 en 0,5.\n```\n\n$f({{n}})=?$",
 			"variables": [
 				{
 					"name": "h",

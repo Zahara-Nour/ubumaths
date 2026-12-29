@@ -89,7 +89,7 @@ modele('O20a-programme-parentheses', 'Traduire un programme de calcul par une fo
        [programme(['ajouter ${{a}}$', 'multiplier le résultat par ${{b}}$'], '{{b}}(x+{{a}})', [err('x+{{eval:a*b}}', 'Seul le nombre ajouté multiplié', PARENT), err('{{b}}x+{{a}}', 'Seul x multiplié', PARENT)], MUL, ['On obtient $x+{{a}}$, puis on multiplie toute la parenthèse par ${{b}}$.', '$f(x)={{b}}(x+{{a}})={{b}}x+{{eval:a*b}}$']),
         programme(['soustraire ${{a}}$', 'multiplier le résultat par ${{b}}$'], '{{b}}(x-{{a}})', [err('x-{{eval:a*b}}', 'Seul le nombre soustrait multiplié', PARENT), err('{{b}}x-{{a}}', 'Seul x multiplié', PARENT)], MUL, ['On obtient $x-{{a}}$, puis on multiplie toute la parenthèse par ${{b}}$.', '$f(x)={{b}}(x-{{a}})={{b}}x-{{eval:a*b}}$']),
         programme(['le multiplier par ${{c}}$', 'ajouter ${{a}}$', 'multiplier le résultat par ${{b}}$'], '{{b}}({{c}}x+{{a}})', [err('{{c}}x+{{eval:a*b}}', 'Seul le nombre ajouté multiplié', PARENT), err('{{eval:b*c}}x+{{a}}', 'Seul le terme en x multiplié', PARENT)], MUL + [var('c', '2..5')],
-                  ['On obtient ${{c}}x$, puis ${{c}}x+{{a}}$, puis on multiplie toute la parenthèse par ${{b}}$.', '$f(x)={{b}}({{c}}x+{{a}})={{eval:b*c}}x+{{eval:a*b}}$'])],
+                  ['On obtient ${{c}}x$, puis ${{c}}x+{{a}}$, puis on multiplie toute la parenthèse par ${{b}}$.', '$f(x)={{b}}({{c}}x+{{a}})={{eval:b*c}}x+{{eval:a*b}}$'], ['a != c', 'b != c', 'a != b'])],
        [{'a': 4, 'b': 3}, {'a': 4, 'b': 3}, {'a': 4, 'b': 3, 'c': 5}], options=LIBRE, delay=60)
 modele('O20b-programme-carre', 'Traduire un programme de calcul par une fonction : cas 2', 'Avec un carré.', '2-495',
        [programme(['ajouter ${{a}}$', 'élever le résultat au carré'], '(x+{{a}})^2', [err('x^2+{{a}}', 'Seul x au carré', 'C\'est tout le résultat précédent qu\'on élève au carré.'), err('x^2+{{eval:a^2}}', 'Carré d\'une somme', 'Le carré d\'une somme n\'est pas la somme des carrés.')], MUL[:1], ['On obtient $x+{{a}}$, puis on élève toute la parenthèse au carré.', '$f(x)=(x+{{a}})^2$']),
@@ -115,7 +115,7 @@ def lire(s, signe):
                      s[5] + [var('h', '4|6'), var('w', '2|4'), var('u', '2|4|-2|-4'), var('n', 'eval:h+u'), var('y', f'eval:m{signe}u*u/2'), var('v', f'eval:m{signe}w*w/2')],
                      [case('{{y}}', [err('{{n}}', 'Temps recopié', 'Lis la réponse sur l\'axe vertical.')]), case('{{eval:h-w}}', [err('{{eval:h+w}}', 'Deuxième instant', 'La courbe atteint cette valeur une première fois plus tôt.')])],
                      [f'Le point d\'abscisse ${{{{n}}}}$ a pour ordonnée ${{{{y}}}}$ : ${nom}({{{{n}}}})={{{{y}}}}$.', f'Deux points ont pour ordonnée ${{{{v}}}}$, aux abscisses ${{{{eval:h-w}}}}$ et ${{{{eval:h+w}}}}$. Le premier instant est ${{{{eval:h-w}}}}~\\unit{{h}}$.'],
-                     H21, ['h != w', 'abs(u) != w', 'y != n'])
+                     H21, ['h != w', 'abs(u) != w', 'y != n', 'n != 0'])
 
 
 modele('O21a-lire-valeur-instant', 'Interpréter la courbe d\'une situation : cas 1', 'Une valeur, puis un instant.', '2-495',
@@ -131,7 +131,7 @@ def duree(s, signe, haut):
     return variation(situation(s) + f'\n\nEntre $t=0$ et $t=10$, la {grandeur} est {sens} ${{{{v}}}}~{unite}$ pendant $?~\\unit{{h}}$ en tout.', s[5] + [var('h', '4|5|6'), var('w', '2|4'), var('v', f'eval:m{signe}w*w/2')],
                      [case(juste, [err(faux, 'Moments où c\'est faux', f'La {grandeur} doit être {sens} ${{{{v}}}}$ : regarde l\'autre partie de la courbe.'), err('{{v}}', 'Seuil recopié', 'On cherche une durée, sur l\'axe horizontal.')])],
                      [f'La {grandeur} vaut ${{{{v}}}}$ aux instants ${{{{eval:h-w}}}}$ et ${{{{eval:h+w}}}}$ ; elle est {sens} ${{{{v}}}}$ ' + ('entre ces deux instants.' if milieu else 'avant le premier et après le second.'), fin],
-                     'Repère les instants où la courbe est à la hauteur ${{v}}$.', ['v != 10-2*w', 'v != 2*w'])
+                     'Repère les instants où la courbe est à la hauteur ${{v}}$.', ['v != 10-2*w', 'v != 2*w', 'h != w', 'h+w != 10'])
 
 
 modele('O21b-duree-seuil', 'Interpréter la courbe d\'une situation : cas 2', 'Durée au-dessus ou en dessous d\'un seuil.', '2-495',

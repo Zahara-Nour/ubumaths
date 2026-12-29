@@ -34,19 +34,19 @@ def image(dessin, variables, autres, conditions=None, attendu=case):
 
 VOISIN = err('{{z}}', 'Point voisin', 'Tu as lu un point voisin : pars bien de l\'abscisse ${{n}}$.')
 modele('O2a-lire-image', 'Lire une image sur une courbe : cas 1', 'Axes gradués de 1 en 1.', '2-491',
-       [image(courbe('{{eval:h-3}} ; {{eval:h+3}}', '-6 ; 6', 'f(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f, en forme de parabole.'),
+       [image(courbe('{{eval:h-3}} ; {{eval:h+3}}', fenetre_y('k', 0, 4), 'f(x) = {{k}}+({{c}})*(x-({{h}}))^2 sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f, en forme de parabole.'),
               [var('h', '-2..2'), var('k', '-2..2'), var('c', '1|-1'), var('u', '-2..1'), var('n', 'eval:h+u'), var('y', 'eval:k+c*u*u'), var('z', 'eval:k+c*(u+1)*(u+1)')],
               [VOISIN], ['z != y', 'z != n', 'z != -y']),
-        image(courbe('{{eval:h-3}} ; {{eval:h+3}}', '{{eval:k-5}} ; {{eval:k+5}}', 'f(x) = {{k}}+({{c}})*((x-({{h}}))^3-3*(x-({{h}}))) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f qui change deux fois de sens.'),
+        image(courbe('{{eval:h-3}} ; {{eval:h+3}}', fenetre_y('k', -2, 2), 'f(x) = {{k}}+({{c}})*((x-({{h}}))^3-3*(x-({{h}}))) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f qui change deux fois de sens.'),
               [var('h', '-1..1'), var('k', '-2..2'), var('c', '1|-1'), var('u', '-2..1'), var('n', 'eval:h+u'), var('y', 'eval:k+c*(u*u*u-3*u)'), var('z', 'eval:k+c*((u+1)*(u+1)*(u+1)-3*(u+1))')],
               [VOISIN], ['z != y', 'z != n', 'z != -y'])],
        [{'h': 1, 'k': 1, 'c': -1, 'u': -2}, {'h': 0, 'k': 1, 'c': 1, 'u': -2}], delay=30)
 CAR = 'Regarde les nombres écrits sur l\'axe des ordonnées : un carreau ne vaut pas $1$.'
 modele('O2b-lire-image-graduation', 'Lire une image sur une courbe : cas 2', 'Axes gradués de 2 en 2, puis de 0,5 en 0,5.', '2-491',
-       [image(courbe('{{eval:h-3}} ; {{eval:h+3}}', '-12 ; 12', 'f(x) = 2*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f, en forme de parabole ; axe des ordonnées gradué de 2 en 2.', '1 ; 2'),
+       [image(courbe('{{eval:h-3}} ; {{eval:h+3}}', fenetre_y('2*k', 0, 8, '2'), 'f(x) = 2*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f, en forme de parabole ; axe des ordonnées gradué de 2 en 2.', '1 ; 2'),
               [var('h', '-2..2'), var('k', '-2..2'), var('c', '1|-1'), var('u', '-2..2'), var('n', 'eval:h+u'), var('w', 'eval:k+c*u*u'), var('y', 'eval:2*w')],
               [err('{{w}}', 'Carreaux comptés', CAR)], ['w != 0', 'w != n']),
-        image(courbe('{{eval:h-3}} ; {{eval:h+3}}', '-3 ; 3', 'f(x) = 0.5*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f, en forme de parabole ; axe des ordonnées gradué de 0,5 en 0,5.', '1 ; 0.5'),
+        image(courbe('{{eval:h-3}} ; {{eval:h+3}}', fenetre_y('k/2', 0, 2, '0.5'), 'f(x) = 0.5*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f', 'Courbe d\'une fonction f, en forme de parabole ; axe des ordonnées gradué de 0,5 en 0,5.', '1 ; 0.5'),
               [var('h', '-2..2'), var('k', '-2..2'), var('c', '1|-1'), var('u', '-2..2'), var('n', 'eval:h+u'), var('w', 'eval:k+c*u*u'), var('y', 'eval:w/2')],
               [err('{{w}}', 'Carreaux comptés', CAR)], ['w != 0', 'w != n'], deci)],
        [{'h': 1, 'k': 1, 'c': -1, 'u': -2}, {'h': 1, 'k': 1, 'c': -1, 'u': -2}], delay=40)
@@ -54,7 +54,7 @@ modele('O2b-lire-image-graduation', 'Lire une image sur une courbe : cas 2', 'Ax
 # --- Objectif 3 : lire des antécédents ----------------------------------------------------------------------
 H3 = 'Trace dans ta tête la droite horizontale à la hauteur ${{k}}$ : quels points de la courbe rencontre-t-elle ?'
 ANT = 'L\'ensemble des antécédents de ${{k}}$ par $f$ est $?$. (Écris $\\varnothing$ s\'il n\'y en a aucun.)'
-RES = 'Résous graphiquement l\'équation $f(x)={{k}}$.\n\n$S=?$'
+RES = 'Résous graphiquement l\'équation $f(x)={{k}}$. (Écris $\\varnothing$ s\'il n\'y a aucune solution.)\n\n$S=?$'
 KREC = err('\\{ {{k}} \\}', 'k recopié', '${{k}}$ est une ordonnée : ce qu\'on cherche, ce sont des abscisses.')
 DROITE_K = 'f(x) = %s   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé'
 
@@ -67,24 +67,24 @@ def anteced(fenetre, formule, sur, points, attendu, erreurs, variables, etape, f
 
 
 def familles(fin):
-    deux = anteced(('{{eval:p-2}} ; {{eval:q+2}}', '{{eval:min(-1,k-7)}} ; {{eval:max(1,k+7)}}'), '{{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))', '[{{eval:p-1}} ; {{eval:q+1}}]', 'A({{p}} ; {{k}}), B({{q}} ; {{k}})',
+    deux = anteced(('{{eval:p-2}} ; {{eval:q+2}}', fenetre_y('k', '-d*d/4', 'd+1')), '{{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))', '[{{eval:p-1}} ; {{eval:q+1}}]', 'A({{p}} ; {{k}}), B({{q}} ; {{k}})',
                    ensemble('{{p}}', '{{q}}'), [err('\\{ {{p}} \\}', 'Un seul trouvé', 'La courbe passe plusieurs fois à cette hauteur : il en manque.'), KREC],
                    [var('p', '-4..0'), var('d', '2..4'), var('q', 'eval:p+d'), var('c', '1|-1'), var('k', '-3..3')], 'Deux points de la courbe ont pour ordonnée ${{k}}$ ; leurs abscisses sont ${{p}}$ et ${{q}}$.', fin, ['k != p'])
-    trois = anteced(('{{eval:p-1}} ; {{eval:r+1}}', '{{eval:min(-1,k-5)}} ; {{eval:max(1,k+5)}}'), '{{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}}))', '[{{eval:p-0.5;d}} ; {{eval:r+0.5;d}}]', 'A({{p}} ; {{k}}), B({{q}} ; {{k}}), C({{r}} ; {{k}})',
+    trois = anteced(('{{eval:p-1}} ; {{eval:r+1}}', fenetre_y('k', -7, 7)), '{{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}}))', '[{{eval:p-0.5;d}} ; {{eval:r+0.5;d}}]', 'A({{p}} ; {{k}}), B({{q}} ; {{k}}), C({{r}} ; {{k}})',
                     ensemble('{{p}}', '{{q}}', '{{r}}'), [err(ensemble('{{p}}', '{{r}}'), 'Celui du milieu oublié', 'La courbe passe trois fois à cette hauteur : il en manque un.'), KREC],
-                    [var('p', '-3..-1'), var('d', '1|2'), var('g', '1|2'), var('q', 'eval:p+d'), var('r', 'eval:q+g'), var('c', '0.5|-0.5'), var('k', '-2..2')], 'Trois points de la courbe ont pour ordonnée ${{k}}$ ; leurs abscisses sont ${{p}}$, ${{q}}$ et ${{r}}$.', fin)
-    F1 = ('{{eval:h-4}} ; {{eval:h+4}}', '{{eval:min(-1,k-10)}} ; {{eval:max(1,k+10)}}')
-    un = anteced(F1, '{{k}}+({{c}})*(x-({{h}}))^2', '[{{eval:h-3}} ; {{eval:h+3}}]', 'A({{h}} ; {{k}})', '\\{ {{h}} \\}', [KREC, err(VIDE, 'Aucun', 'La courbe touche la hauteur ${{k}}$ en un point : il y en a un.')],
+                    [var('p', '-4..0'), var('q', 'eval:p+2'), var('r', 'eval:p+4'), var('c', '0.5|-0.5'), var('k', '-3..3')], 'Trois points de la courbe ont pour ordonnée ${{k}}$ ; leurs abscisses sont ${{p}}$, ${{q}}$ et ${{r}}$.', fin)
+    F1 = ('{{eval:h-4}} ; {{eval:h+4}}', fenetre_y('k', 0, 7))
+    un = anteced(F1, '{{k}}+({{c}})*(x-({{h}}))^2', '[{{eval:h-2}} ; {{eval:h+2}}]', 'A({{h}} ; {{k}})', '\\{ {{h}} \\}', [KREC, err(VIDE, 'Aucun', 'La courbe touche la hauteur ${{k}}$ en un point : il y en a un.')],
                  [var('h', '-3..3'), var('c', '1|-1'), var('k', '-3..3')], 'Un seul point de la courbe a pour ordonnée ${{k}}$ ; son abscisse est ${{h}}$.', fin, ['h != k'])
     aucun = anteced(F1, '{{eval:k+c*t}}+({{c}})*(x-({{h}}))^2', '[{{eval:h-2}} ; {{eval:h+2}}]', '', VIDE, [KREC, err('\\{ 0 \\}', '0 pour « aucun »', '« Aucun » s\'écrit $\\varnothing$ : ta réponse veut dire que $0$ convient.')],
                     [var('h', '-3..3'), var('c', '1|-1'), var('k', '-3..3!0'), var('t', '1..3')], 'Aucun point de la courbe n\'a pour ordonnée ${{k}}$.', fin)
-    demi = anteced(('{{eval:h-1}} ; {{eval:h+4}}', '{{eval:min(-1,m-10)}} ; {{eval:max(1,m+10)}}'), '{{m}}+({{c}})*(x-({{h}}))^2', '[{{h}} ; {{eval:h+3}}]', 'A({{n}} ; {{k}})', '\\{ {{n}} \\}',
+    demi = anteced(('{{eval:h-1}} ; {{eval:h+4}}', fenetre_y('m', 0, 9)), '{{m}}+({{c}})*(x-({{h}}))^2', '[{{h}} ; {{eval:h+3}}]', 'A({{n}} ; {{k}})', '\\{ {{n}} \\}',
                    [KREC, err('\\{ {{h}} \\}', 'Extrémité de la courbe', 'Tu as pris le bout de la courbe : cherche le point d\'ordonnée ${{k}}$.')],
                    [var('h', '-3..1'), var('m', '-2..2'), var('c', '1|-1'), var('u', '1|2'), var('n', 'eval:h+u'), var('k', 'eval:m+c*u*u')], 'Un seul point de la courbe a pour ordonnée ${{k}}$ ; son abscisse est ${{n}}$.', fin, ['k != n', 'k != h'])
     return deux, trois, un, aucun, demi
 
 
-J3 = [{'p': -2, 'd': 3, 'c': 1, 'k': 2}, {'p': -2, 'd': 1, 'g': 2, 'c': 0.5, 'k': 1}, {'h': 1, 'c': -1, 'k': 3}, {'h': 1, 'c': -1, 'k': 3, 't': 2}, {'h': -1, 'm': 1, 'c': 1, 'u': 2}]
+J3 = [{'p': -2, 'd': 3, 'c': 1, 'k': 2}, {'p': -2, 'c': 0.5, 'k': 1}, {'h': 1, 'c': -1, 'k': 3}, {'h': 1, 'c': -1, 'k': 3, 't': 2}, {'h': -1, 'm': 1, 'c': 1, 'u': 2}]
 DE, TR, UN, AU, DM = familles(ANT)
 modele('O3a-lire-antecedents', 'Lire les antécédents d\'un nombre sur une courbe : cas 1', 'Deux ou trois antécédents.', '2-492', [DE, TR], J3[:2], delay=45)
 modele('O3b-lire-antecedents', 'Lire les antécédents d\'un nombre sur une courbe : cas 2', 'Un seul antécédent, ou aucun.', '2-492', [UN, AU, DM], J3[2:], delay=45)
@@ -121,9 +121,9 @@ FN = DEFF % '{{a}}x{{b;+}}' + '\n\nSous forme développée et réduite, $f(%s)=?
 V4D = [var('a', '2..7;±'), var('b', '1..9;±')]
 modele('O4d-image-n-plus-un', 'Calculer f(n + 1) pour une fonction affine', 'f(n + 1), f(n − 1) et f(2n).', None,
        [variation(FN % 'n+1', V4D, [strict('{{a}}n{{eval:a+b;+}}', [err('{{a}}n{{eval:b+1;+}}', 'f(n) + 1', 'Tu as ajouté $1$ au résultat : c\'est $x$ qu\'il faut remplacer.'), err('{{eval:a+1}}n{{b;+}}', 'Coefficient augmenté', 'Le nombre ${{a}}$ multiplie toute la parenthèse.')])],
-                  ['$f(n+1)={{a}}(n+1){{b;+}}={{a}}n{{a;+}}{{b;+}}={{a}}n{{eval:a+b;+}}$'], H4D, ['a+b != 0', 'b+1 != 0', 'a+1 != 0', 'a != 1']),
+                  ['$f(n+1)={{a}}(n+1){{b;+}}$', '$f(n+1)={{a}}n{{a;+}}{{b;+}}={{a}}n{{eval:a+b;+}}$'], H4D, ['a+b != 0', 'b+1 != 0', 'a+1 != 0', 'a != 1']),
         variation(FN % 'n-1', V4D, [strict('{{a}}n{{eval:b-a;+}}', [err('{{a}}n{{eval:b-1;+}}', 'f(n) − 1', 'Tu as retiré $1$ au résultat : c\'est $x$ qu\'il faut remplacer.'), err('{{a}}n{{eval:a+b;+}}', 'Signe', 'Vérifie le signe du produit ${{a}}\\times(-1)$.')])],
-                  ['$f(n-1)={{a}}(n-1){{b;+}}={{a}}n{{eval:-a;+}}{{b;+}}={{a}}n{{eval:b-a;+}}$'], H4D, ['a+b != 0', 'b-a != 0', 'b-1 != 0']),
+                  ['$f(n-1)={{a}}(n-1){{b;+}}$', '$f(n-1)={{a}}n{{eval:-a;+}}{{b;+}}={{a}}n{{eval:b-a;+}}$'], H4D, ['a+b != 0', 'b-a != 0', 'b-1 != 0']),
         variation(FN % '2n', V4D, [strict('{{eval:2*a}}n{{b;+}}', [err('{{eval:2*a}}n{{eval:2*b;+}}', '2f(n)', 'Seul $x$ est remplacé : le terme ${{b}}$ ne double pas.'), err('{{eval:a+2}}n{{b;+}}', 'Somme au lieu du produit', 'On multiplie ${{a}}$ par $2$, on ne l\'ajoute pas.')])],
                   ['$f(2n)={{a}}\\times 2n{{b;+}}={{eval:2*a}}n{{b;+}}$'], 'Remplace $x$ par $2n$ : seul le terme en $x$ change.', ['a != 2', 'a+2 != 0'])],
        [{'a': 3, 'b': 2}, {'a': 3, 'b': 2}, {'a': 3, 'b': 4}], delay=60)

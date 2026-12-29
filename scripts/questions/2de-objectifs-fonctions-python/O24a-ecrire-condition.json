@@ -39,7 +39,7 @@
 			"hint": "Écris la condition du premier cas ; `else` s'occupe de tous les autres."
 		},
 		{
-			"statement": "La fonction $f$ est définie par $f(x)=x^2$ si $x$ est négatif, et $f(x)=3x$ si $x$ est positif ou nul.\n\nÉcris la fonction Python `f(x)` qui renvoie $f(x)$.\n\n```python-a-ecrire\nfonction: f\ndepart: |\n  def f(x):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def f(x):\n      if x < 0:\n          return x ** 2\n      else:\n          return 3 * x\nessais: f(-4) ; f(-1) ; f(0) ; f(5)\n```",
+			"statement": "La fonction $f$ est définie par $f(x)=x^2$ si $x$ est strictement négatif, et $f(x)=3x$ si $x$ est positif ou nul.\n\nÉcris la fonction Python `f(x)` qui renvoie $f(x)$.\n\n```python-a-ecrire\nfonction: f\ndepart: |\n  def f(x):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def f(x):\n      if x < 0:\n          return x ** 2\n      else:\n          return 3 * x\nessais: f(-4) ; f(-1) ; f(0) ; f(5)\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {

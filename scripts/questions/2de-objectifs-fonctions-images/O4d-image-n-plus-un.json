@@ -44,7 +44,10 @@
 				}
 			],
 			"correction": {
-				"steps": ["$f(n+1)={{a}}(n+1){{b;+}}={{a}}n{{a;+}}{{b;+}}={{a}}n{{eval:a+b;+}}$"]
+				"steps": [
+					"$f(n+1)={{a}}(n+1){{b;+}}$",
+					"$f(n+1)={{a}}n{{a;+}}{{b;+}}={{a}}n{{eval:a+b;+}}$"
+				]
 			},
 			"hint": "Remplace $x$ par toute la parenthèse, puis développe."
 		},
@@ -79,7 +82,10 @@
 				}
 			],
 			"correction": {
-				"steps": ["$f(n-1)={{a}}(n-1){{b;+}}={{a}}n{{eval:-a;+}}{{b;+}}={{a}}n{{eval:b-a;+}}$"]
+				"steps": [
+					"$f(n-1)={{a}}(n-1){{b;+}}$",
+					"$f(n-1)={{a}}n{{eval:-a;+}}{{b;+}}={{a}}n{{eval:b-a;+}}$"
+				]
 			},
 			"hint": "Remplace $x$ par toute la parenthèse, puis développe."
 		},

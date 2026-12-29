@@ -51,7 +51,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe continue sans fin vers la droite : $\\mathcal{D}_f=[{{a}};+\\infty[$."
+					"La courbe continue sans fin vers la droite : $\\mathcal{D}_f=\\left[{{a}}\\,;+\\infty\\right[$."
 				]
 			},
 			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
@@ -94,7 +94,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe continue sans fin vers la droite : $\\mathcal{D}_f=]{{a}};+\\infty[$."
+					"La courbe continue sans fin vers la droite : $\\mathcal{D}_f=\\left]{{a}}\\,;+\\infty\\right[$."
 				]
 			},
 			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
@@ -137,7 +137,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe continue sans fin vers la gauche : $\\mathcal{D}_f=]-\\infty;{{a}}]$."
+					"La courbe continue sans fin vers la gauche : $\\mathcal{D}_f=\\left]-\\infty\\,;{{a}}\\right]$."
 				]
 			},
 			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
@@ -180,7 +180,7 @@
 			"correction": {
 				"steps": [
 					"On lit les abscisses des points de la courbe. Disque plein : borne comprise. Disque vide : borne exclue.",
-					"La courbe continue sans fin vers la gauche : $\\mathcal{D}_f=]-\\infty;{{a}}[$."
+					"La courbe continue sans fin vers la gauche : $\\mathcal{D}_f=\\left]-\\infty\\,;{{a}}\\right[$."
 				]
 			},
 			"hint": "La courbe a une seule extrémité : quelle est son abscisse ? Et de l'autre côté ?"
@@ -190,7 +190,7 @@
 			"variables": [
 				{
 					"name": "a",
-					"expression": "-3..3"
+					"expression": "-3..3!0"
 				},
 				{
 					"name": "m",
@@ -223,7 +223,7 @@
 			"correction": {
 				"steps": [
 					"Tous les nombres sont des abscisses de points de la courbe, sauf ${{a}}$.",
-					"$\\mathcal{D}_f=]-\\infty;{{a}}[\\cup]{{a}};+\\infty[$, c'est-à-dire $\\mathbb{R}\\setminus\\{ {{a}} \\}$."
+					"$\\mathcal{D}_f=\\left]-\\infty\\,;{{a}}\\right[\\cup\\left]{{a}}\\,;+\\infty\\right[$, c'est-à-dire $\\mathbb{R}\\setminus\\{ {{a}} \\}$."
 				]
 			},
 			"hint": "Quelle est la seule abscisse sans point de la courbe ?"

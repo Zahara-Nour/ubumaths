@@ -51,7 +51,7 @@
 			"correction": {
 				"steps": [
 					"L'aire vaut ${{v}}$ pour $x={{p}}$ et $x={{eval:s-p}}$.",
-					"Elle est d'au moins ${{v}}$ quand la courbe est au-dessus de cette hauteur, bornes comprises : $[{{p}};{{eval:s-p}}]$."
+					"Elle est d'au moins ${{v}}$ quand la courbe est au-dessus de cette hauteur, bornes comprises : $\\left[{{p}}\\,;{{eval:s-p}}\\right]$."
 				]
 			},
 			"hint": "Repère la hauteur ${{v}}$ sur l'axe vertical, puis les abscisses des points de la courbe."
@@ -94,7 +94,7 @@
 			"correction": {
 				"steps": [
 					"L'aire vaut ${{v}}$ pour $x={{p}}$ et $x={{eval:s-p}}$.",
-					"Elle est d'au plus ${{v}}$ quand la courbe est en dessous de cette hauteur, bornes comprises : $]0;{{p}}]\\cup[{{eval:s-p}};{{s}}[$."
+					"Elle est d'au plus ${{v}}$ quand la courbe est en dessous de cette hauteur, bornes comprises : $\\left]0\\,;{{p}}\\right]\\cup\\left[{{eval:s-p}}\\,;{{s}}\\right[$."
 				]
 			},
 			"hint": "Repère la hauteur ${{v}}$ sur l'axe vertical, puis les abscisses des points de la courbe."

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)<{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)<{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -67,14 +67,14 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement en dessous de la droite d'équation $y={{k}}$.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{q}}[   vert\nt(x) = 0 sur ]{{p}} ; {{q}}[   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=]{{p}};{{q}}[$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{q}}[   vert\nt(x) = 0 sur ]{{p}} ; {{q}}[   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left]{{p}}\\,;{{q}}\\right[$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -127,14 +127,14 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés en dessous de la droite d'équation $y={{k}}$, points communs compris.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{p}} ; {{q}}]   vert\nt(x) = 0 sur [{{p}} ; {{q}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=[{{p}};{{q}}]$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{p}} ; {{q}}]   vert\nt(x) = 0 sur [{{p}} ; {{q}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left[{{p}}\\,;{{q}}\\right]$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)>{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)>{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -187,14 +187,14 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement au-dessus de la droite d'équation $y={{k}}$.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{q}}[   vert\nt(x) = 0 sur ]{{p}} ; {{q}}[   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=]{{p}};{{q}}[$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{q}}[   vert\nt(x) = 0 sur ]{{p}} ; {{q}}[   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left]{{p}}\\,;{{q}}\\right[$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -247,14 +247,14 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés au-dessus de la droite d'équation $y={{k}}$, points communs compris.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{p}} ; {{q}}]   vert\nt(x) = 0 sur [{{p}} ; {{q}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=[{{p}};{{q}}]$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{p}} ; {{q}}]   vert\nt(x) = 0 sur [{{p}} ; {{q}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left[{{p}}\\,;{{q}}\\right]$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)<{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)<{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -303,14 +303,14 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement en dessous de la droite d'équation $y={{k}}$.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{hi}}]   vert\nt(x) = 0 sur ]{{p}} ; {{hi}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=]{{p}};{{hi}}]$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{hi}}]   vert\nt(x) = 0 sur ]{{p}} ; {{hi}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left]{{p}}\\,;{{hi}}\\right]$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\leqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -359,14 +359,14 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés en dessous de la droite d'équation $y={{k}}$, points communs compris.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{p}}]   vert\nt(x) = 0 sur [{{lo}} ; {{p}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=[{{lo}};{{p}}]$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{p}}]   vert\nt(x) = 0 sur [{{lo}} ; {{p}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left[{{lo}}\\,;{{p}}\\right]$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)>{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)>{{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -415,14 +415,14 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés strictement au-dessus de la droite d'équation $y={{k}}$.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{hi}}]   vert\nt(x) = 0 sur ]{{p}} ; {{hi}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=]{{p}};{{hi}}]$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur ]{{p}} ; {{hi}}]   vert\nt(x) = 0 sur ]{{p}} ; {{hi}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left]{{p}}\\,;{{hi}}\\right]$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."
 		},
 		{
-			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo}}\\,;{{hi}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{lo;d}}\\,;{{hi;d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nRésous graphiquement l'inéquation $f(x)\\geqslant {{k}}$. (Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -471,8 +471,8 @@
 			"correction": {
 				"steps": [
 					"On garde les abscisses des points de $\\mathcal{C}_f$ situés au-dessus de la droite d'équation $y={{k}}$, points communs compris.",
-					"```courbe\nx: {{eval:min(-1,lo-1)}} ; {{eval:max(1,hi+1)}}\ny: {{eval:min(-1,k-6)}} ; {{eval:max(1,k+6)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{hi}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{p}}]   vert\nt(x) = 0 sur [{{lo}} ; {{p}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
-					"$S=[{{lo}};{{p}}]$"
+					"```courbe\nx: {{eval:min(-1,round(lo-0.75))}} ; {{eval:max(1,round(hi+0.75))}}\ny: {{eval:min(-1,k+min((-4)*c,(6)*c)-1);d}} ; {{eval:max(1,k+max((-4)*c,(6)*c)+1);d}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo;d}} ; {{hi;d}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{lo}} ; {{p}}]   vert\nt(x) = 0 sur [{{lo}} ; {{p}}]   vert\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"$S=\\left[{{lo}}\\,;{{p}}\\right]$"
 				]
 			},
 			"hint": "Repère les points de $\\mathcal{C}_f$ qui conviennent, puis lis leurs abscisses."

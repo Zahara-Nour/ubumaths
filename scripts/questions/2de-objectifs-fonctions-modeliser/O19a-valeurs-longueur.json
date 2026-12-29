@@ -43,7 +43,7 @@
 			"correction": {
 				"steps": [
 					"Si $M$ est en $A$, $x=0$. Si $M$ est en $B$, $x={{l}}$.",
-					"Donc $x$ prend toutes les valeurs de $[0;{{l}}]$."
+					"Donc $x$ prend toutes les valeurs de $\\left[0\\,;{{l}}\\right]$."
 				]
 			},
 			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
@@ -82,7 +82,7 @@
 			"correction": {
 				"steps": [
 					"Les deux dimensions font ensemble ${{s}}~\\unit{cm}$ : l'autre mesure ${{s}}-x$.",
-					"Il faut $x>0$ et ${{s}}-x>0$ : $x$ est dans $]0;{{s}}[$."
+					"Il faut $x>0$ et ${{s}}-x>0$ : $x$ est dans $\\left]0\\,;{{s}}\\right[$."
 				]
 			},
 			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
@@ -121,7 +121,7 @@
 			"correction": {
 				"steps": [
 					"Sur chaque côté, on enlève deux fois $x$ : il reste ${{c}}-2x$.",
-					"Il faut $x>0$ et ${{c}}-2x>0$, donc $x<{{m}}$ : $x$ est dans $]0;{{m}}[$."
+					"Il faut $x>0$ et ${{c}}-2x>0$, donc $x<{{m}}$ : $x$ est dans $\\left]0\\,;{{m}}\\right[$."
 				]
 			},
 			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"

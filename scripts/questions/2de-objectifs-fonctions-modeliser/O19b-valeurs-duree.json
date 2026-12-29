@@ -51,7 +51,7 @@
 			"correction": {
 				"steps": [
 					"La vidange dure $\\dfrac{ {{V}} }{ {{r}} }={{T}}$ minutes.",
-					"Donc $t$ prend toutes les valeurs de $[0;{{T}}]$."
+					"Donc $t$ prend toutes les valeurs de $\\left[0\\,;{{T}}\\right]$."
 				]
 			},
 			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"
@@ -102,7 +102,7 @@
 			"correction": {
 				"steps": [
 					"Il reste ${{C}}-{{d}}={{eval:r*T}}$ litres à verser, en $\\dfrac{ {{eval:r*T}} }{ {{r}} }={{T}}$ minutes.",
-					"Donc $t$ prend toutes les valeurs de $[0;{{T}}]$."
+					"Donc $t$ prend toutes les valeurs de $\\left[0\\,;{{T}}\\right]$."
 				]
 			},
 			"hint": "Quelle est la plus petite valeur possible ? Et la plus grande ?"

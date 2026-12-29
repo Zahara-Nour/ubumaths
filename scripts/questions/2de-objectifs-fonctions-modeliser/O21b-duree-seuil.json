@@ -33,7 +33,7 @@
 					"expression": "eval:m+w*w/2"
 				}
 			],
-			"conditions": ["v != 10-2*w", "v != 2*w"],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:10-2*w}}",
@@ -79,7 +79,7 @@
 					"expression": "eval:m+w*w/2"
 				}
 			],
-			"conditions": ["v != 10-2*w", "v != 2*w"],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:2*w}}",
@@ -125,7 +125,7 @@
 					"expression": "eval:m-w*w/2"
 				}
 			],
-			"conditions": ["v != 10-2*w", "v != 2*w"],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:2*w}}",
@@ -171,7 +171,7 @@
 					"expression": "eval:m-w*w/2"
 				}
 			],
-			"conditions": ["v != 10-2*w", "v != 2*w"],
+			"conditions": ["v != 10-2*w", "v != 2*w", "h != w", "h+w != 10"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:10-2*w}}",
