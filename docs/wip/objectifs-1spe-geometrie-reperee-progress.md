@@ -8,10 +8,10 @@ status: étape 1 validée, étape 2 en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 22 objectifs et paquets du groupe 1 (13 modèles) validés par David le 2026-12-29 ;
-  paquets du groupe 2 proposés.
+- **État** : relevé en prod fait ; liste de 22 objectifs et paquets des groupes 1 et 2 (13 et 8 modèles) validés par David le 2026-12-29 ;
+  paquets du groupe 3 proposés.
 - **Prochaine action** : les deux paquets de chaque objectif, groupe par groupe (étape 2).
-- **En attente de David** : valider les paquets du groupe 2 (projeté orthogonal et distance).
+- **En attente de David** : valider les paquets du groupe 3 (équations de cercles).
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
@@ -105,7 +105,7 @@ vecteur normal. La tangente a déjà des modèles dans le chapitre (`9901905a` v
 
 `ecb6c280` n'est dans aucun paquet : question de cours, elle reste dans la série Cours.
 
-**Projeté orthogonal et distance : proposé le 2026-12-29, à valider.** 8 modèles à créer. `e0f35980` sert aussi en Tle spé ;
+**Projeté orthogonal et distance : validé par David le 2026-12-29.** 8 modèles à créer. `e0f35980` sert aussi en Tle spé ;
 question de cours, il n'est dans aucun paquet.
 
 7. Projeté orthogonal ou non
@@ -122,3 +122,32 @@ question de cours, il n'est dans aucun paquet.
 10. Symétrique d'un point par rapport à une droite
     - M'entraîner, à créer : un modèle guidé (le projeté H, puis H milieu de [MM′]).
     - Me tester, à créer : un modèle.
+
+**Équations de cercles : proposé le 2026-12-29, à valider.** 13 modèles à créer. Les modèles repris ne servent que dans ce
+chapitre.
+
+11. Équation avec le centre et le rayon
+    - M'entraîner : `3a6583b5`.
+    - Me tester, à créer : rayon entier ou décimal ; rayon avec une racine carrée.
+12. Équation avec le centre et un point, ou un diamètre
+    - M'entraîner : `9982b4f8`, `a6d7b414`.
+    - Me tester, à créer : centre et point ; diamètre.
+13. Lire le centre et le rayon
+    - M'entraîner : `72ae4d67`.
+    - Me tester, à créer : un modèle, dont une coordonnée du centre nulle et un rayon avec une racine carrée.
+14. Centre et rayon depuis l'équation développée
+    - M'entraîner : `fbdb68f9`, `60a428b9`.
+    - Me tester, à créer : équation complète ; équation où un terme manque (pas de x, pas de y ou pas de constante).
+15. Cercle, point ou ensemble vide
+    - M'entraîner : `d7ad48d8`.
+    - Me tester, à créer : un modèle à trois choix (cercle ; un seul point ; ensemble vide) ; « coche toutes les équations
+      de cercles », avec des équations comme x² − y² = 4 ou x² + 2y² = 9 parmi les choix.
+16. Sur le cercle, à l'intérieur ou à l'extérieur
+    - M'entraîner : `1602c40d`.
+    - Me tester, à créer : un modèle à trois choix, avec l'équation du cercle ou avec son centre et son rayon.
+17. Tangente à un cercle en un point
+    - M'entraîner, à créer : un modèle guidé (le rayon donne un vecteur normal, puis l'équation).
+    - Me tester, à créer : centre donné ; cercle donné par son équation.
+
+`47d451b4` et `8162b904` ne sont dans aucun paquet : questions de cours. `c244ebc1` (la route tangente au rond-point)
+attend l'objectif 21.
