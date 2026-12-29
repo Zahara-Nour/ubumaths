@@ -9,8 +9,8 @@ status: étape 2, les paquets, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 26 objectifs en 5 groupes validée par David le 2026-12-29.
-- **Prochaine action** : après validation du groupe 3, proposer le groupe 4 (paquets déjà en brouillon plus bas).
-- **En attente de David** : la validation des paquets du groupe 3, « Équations et inéquations ».
+- **Prochaine action** : après validation du groupe 4, proposer le groupe 5 (paquets déjà en brouillon plus bas).
+- **En attente de David** : la validation des paquets du groupe 4, « Modéliser par une fonction ».
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
@@ -145,7 +145,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 Pas pris : `7c07749c` (3e), oui / non sans calcul demandé ; `2f7df238` et `0f524b2e` (T_SPE), notation A² et accolades.
 
-**Équations et inéquations : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+**Équations et inéquations : validé par David le 2026-12-29.** 12 modèles à créer.
 
 12. Résoudre graphiquement f(x) = g(x)
     - M'entraîner : `406fd9a8`, O12a, O12b.
@@ -168,14 +168,28 @@ Pas pris : `7c07749c` (3e), oui / non sans calcul demandé ; `2f7df238` et `0f52
     - Me tester, à créer, mêmes choix partout : O17a, on n'a que la courbe ; O17b, on veut la valeur exacte et
       l'équation se résout ; O17c, on veut une valeur approchée et on ne sait pas résoudre.
 
-### Brouillon des groupes 4 et 5 (pas encore proposé à David)
+**Modéliser par une fonction : proposé le 2026-12-29, à valider.** 11 modèles à créer.
 
-18. Exprimer une grandeur : `cb545bd7` et `2c7c2bc1` (4e) ; O18a, affine ; O18b, aire à périmètre fixé ; O18c, aire
-    par soustraction.
-19. Valeurs possibles de la variable : O19a, une longueur dans une figure ; O19b, une autre grandeur (temps, nombre).
-20. Programme de calcul : `e75e03f3`, `15dd2a0f` (4e) ; O20a, parenthèses ; O20b, avec un carré.
-21. Interpréter une courbe : `1101af87`, `4e2defd2` (3e) ; O21a, valeur et instant ; O21b, durée au-dessus d'un seuil.
-22. Problème : `2067e731`, `2d014bcb` ; O22a, affine ; O22b, aire.
+18. Exprimer une grandeur en fonction d'une autre
+    - M'entraîner : `2c7c2bc1`, `cb545bd7` (4e), O18a à O18c.
+    - Me tester, à créer : O18a, une part fixe et une part variable, qui augmente ou diminue ; O18b, l'aire d'un
+      rectangle dont on connaît le périmètre ; O18c, une aire obtenue par soustraction.
+19. Dire quelles valeurs la variable peut prendre
+    - M'entraîner : O19a, O19b (aucun modèle existant ne pose cette seule question).
+    - Me tester, à créer : O19a, une longueur dans une figure ; O19b, une durée (réservoir qui se vide).
+20. Traduire un programme de calcul par une fonction
+    - M'entraîner : `e75e03f3`, `15dd2a0f` (4e), O20a, O20b.
+    - Me tester, à créer : O20a, ajouter puis multiplier (parenthèses) ; O20b, avec un carré.
+21. Interpréter la courbe d'une situation concrète
+    - M'entraîner : `4e2defd2` (3e), `1101af87`, O21a, O21b.
+    - Me tester, à créer : O21a, lire une valeur et un instant ; O21b, une durée au-dessus ou en dessous d'un seuil.
+22. Résoudre un problème concret avec une fonction
+    - M'entraîner : `2d014bcb`, `2067e731`, O22a, O22b.
+    - Me tester, à créer, une seule question, sans étapes : O22a, par le calcul (fonction affine) ; O22b, sur une
+      courbe donnée (aire).
+
+### Brouillon du groupe 5 (pas encore proposé à David)
+
 23. Appel Python : `8d46dd50`, `da04078f` ; O23a, plusieurs arguments ; O23b, appels combinés, f(f(2)).
 24. Écrire : `c84a1b13` dans les deux, `6afa0305` ; O24a, avec `if` / `else`.
 25. Comprendre : `e4784c78` ; O25a, condition ; O25b, `for` ; O25c, `while`.
