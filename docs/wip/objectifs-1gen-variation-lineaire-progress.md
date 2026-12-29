@@ -10,9 +10,9 @@ status: en cours
 
 - **État** : étape 3 ; 25 modèles neufs en prod, **en brouillon**, rangés et tagués (#4835, migration `20261229154520`
   appliquée le 2026-12-29). Fichiers : `scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`.
-- **Prochaine action** : corriger selon la relecture (worktree neuf), simuler `publier-lot.ts` par dossier, David publie ;
-  puis étape 4 (`scripts/objectifs/chapitres/1_GEN-variation-lineaire.json`).
-- **En attente de David** : relecture des 25 brouillons dans `/dev/modeles` (essayer au doigt : placer, tracer, associer).
+- **Prochaine action** : relecture validée par David le 2026-12-29, simulation de publication verte (25/25) ; après la
+  publication, étape 4 (`scripts/objectifs/chapitres/1_GEN-variation-lineaire.json`).
+- **En attente de David** : lancer `publier-lot.ts --publier` sur les trois dossiers.
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
