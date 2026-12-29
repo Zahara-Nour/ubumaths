@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : après validation du groupe 3, proposer les paquets du groupe 4, « Orthogonalité ».
-- **En attente de David** : valider les paquets du groupe 3, « Dans une base orthonormée » (étape 2).
+- **Prochaine action** : après validation du groupe 4, proposer les paquets du groupe 5, « Angles, longueurs et aires ».
+- **En attente de David** : valider les paquets du groupe 4, « Orthogonalité » (étape 2).
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -134,7 +134,7 @@ restent ainsi.
 
 Écartés : `1608d73f` et `1ef71e63` (développements), qui mélangent une question de cours et la recherche d'une norme.
 
-**Dans une base orthonormée : PROPOSÉ le 2026-12-29, en attente de validation.** 7 modèles à créer. `fe407c88` sert aussi à une
+**Dans une base orthonormée : validé par David le 2026-12-29.** 7 modèles à créer. `fe407c88` sert aussi à une
 série Préparation de Tle spé : ne pas le modifier.
 
 10. Produit scalaire avec des coordonnées
@@ -148,3 +148,22 @@ série Préparation de Tle spé : ne pas le modifier.
     - Me tester, à créer : produits scalaires avec `i` et `j` ; produits scalaires avec un multiple ou une somme de `i` et `j`.
 
 Écarté : `cf08f061` (norme d'un vecteur), modèle de 2de, déjà dans la série Préparation du chapitre.
+
+**Orthogonalité : PROPOSÉ le 2026-12-29, en attente de validation.** 11 modèles à créer. `f2cc01fc` sert aussi à une série
+Préparation de Tle spé : ne pas le modifier.
+
+13. Dire si deux vecteurs sont orthogonaux
+    - M'entraîner : `f2cc01fc`.
+    - Me tester, à créer, calculer le produit scalaire puis conclure : avec des coordonnées ; sans repère, avec des normes.
+14. Trouver une coordonnée inconnue
+    - M'entraîner : `2bfbf2fc`.
+    - Me tester, à créer : l'inconnue dans un seul vecteur ; dans les deux vecteurs ; dans les coordonnées d'un point.
+15. Dire si deux droites sont perpendiculaires
+    - M'entraîner : `042b5afc`, `6058963e`.
+    - Me tester, à créer : avec les coordonnées de quatre points ; dans une figure sans repère (carré, rectangle).
+16. Dire si un triangle est rectangle, et en quel sommet
+    - M'entraîner, à créer : un modèle pas à pas.
+    - Me tester, à créer : un seul modèle, mêmes choix (rectangle en A, en B, en C, non rectangle).
+17. Remettre dans l'ordre la démonstration d'une orthogonalité
+    - M'entraîner : `31af88ed`.
+    - Me tester, à créer : avec des coordonnées ; avec la relation de Chasles.
