@@ -9,7 +9,7 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : liste de 23 objectifs validée par David le 2026-12-29 (étape 1).
-- **Prochaine action** : paquets validés pour « Proportions » ; proposer ceux de « Comparer deux quantités ».
+- **Prochaine action** : paquets validés pour les groupes 1 et 2 ; proposer ceux de « Évolutions ».
 - **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
@@ -120,3 +120,22 @@ Sans `2` dans leurs niveaux : `ade95ae4`, `46ee9412`, `dfc918af` (5e), `c8d4c7e8
 
 Écartés, car un paquet prend un modèle avec toutes ses variations : `23751c95` (v7 et v8 ne sont pas des proportions),
 `5b3bef9f` (mêle 2 et 3), `526af634` (mêle 2, 3, 4 et 6 ; reste dans la série Méthodes).
+
+**Comparer deux quantités : validé par David le 2026-12-29.** 5 modèles à créer.
+
+7. Par la différence
+   - M'entraîner : `5ffcde13`, `9660771f`, et les deux modèles neufs.
+   - Me tester : `5ffcde13` ; à créer : deux nombres écrits en fractions (signe de la différence) ; deux expressions avec x
+     (x² + 9 et 6x, « cela dépend de x »).
+8. Par le rapport
+   - M'entraîner : `313ae1a2`, `d8b9e814`, et le modèle neuf.
+   - Me tester : `313ae1a2` ; à créer : deux nombres en notation scientifique.
+9. Choisir différence ou rapport
+   - M'entraîner : `b752e9ac`, et le modèle neuf.
+   - Me tester, à créer : associer quatre questions chiffrées à « différence » ou « rapport », une seule bonne réponse.
+10. Dire ce que signifie une différence ou un rapport
+    - M'entraîner : `52516a54`, `1d25a492`, et le modèle neuf.
+    - Me tester : `52516a54`, `1d25a492` ; à créer : rapport de deux quantités au même moment (0,8 : 20 % de moins).
+
+Écarté : `3326ea25` (une seule variation sur six sert ici). `b752e9ac` : pour 7/9 et 5/6, seule « la différence » est comptée
+juste, alors que le rapport marche aussi.
