@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (14 objectifs). Étape 2 : paquets du groupe « Probabilités conditionnelles » proposés, **pas
-  encore validés**.
-- **Prochaine action** : après l'accord de David, les paquets du groupe « Arbres pondérés ».
-- **En attente de David** : valider ou corriger les paquets des objectifs 1 à 4.
+- **État** : étape 1 validée (14 objectifs). Étape 2 : groupe 1 validé (rien à créer) ; paquets du
+  groupe « Arbres pondérés » proposés, **pas encore validés**.
+- **Prochaine action** : après l'accord de David, les paquets du groupe « Indépendance et répétitions » (le n° 11 est à créer).
+- **En attente de David** : valider ou corriger les paquets des objectifs 5 à 8.
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance`.
@@ -64,7 +64,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 
 (ids courts)
 
-**Probabilités conditionnelles : PROPOSITION du 2026-12-29, à valider.** Les mêmes paquets que les n° 1 à 4 de la 1re spé, rien à
+**Probabilités conditionnelles : validé par David le 2026-12-29.** Les mêmes paquets que les n° 1 à 4 de la 1re spé, rien à
 créer. Les modèles marqués * ont les niveaux `2` et `1_SPE`, sans `1_GEN` ; pris tels quels, sans modifier le modèle.
 
 1. Quelle probabilité décrit une phrase ou un pourcentage
@@ -81,3 +81,21 @@ créer. Les modèles marqués * ont les niveaux `2` et `1_SPE`, sans `1_GEN` ; p
    - Me tester : choisir le bon quotient, `77dbd7ee`* ; énoncé en pourcentages, `cd9bec57`*.
 
 Dans aucun paquet : `289a085b` (mélange les n° 3 et 4) et `cf548ea1` (P(A) et P(A et B) dans un tableau, programme de 2de).
+
+**Arbres pondérés : PROPOSITION du 2026-12-29, à valider.** Rien à créer. Même convention : * = sans `1_GEN`, pris tel quel.
+
+5. Construire un arbre pondéré à partir d'un énoncé
+   - M'entraîner : `1317fe6f`, `9d7c4d98`, `b28f4a68`, `6dd2f133` (corrige P(D) ou P(M), pas l'arbre).
+   - Me tester : que mettre au premier niveau, `1317fe6f` ; compléter les pondérations, `4bea8daf`* (données directes) et
+     `73bd7b5d`* (une donnée porte sur le contraire).
+6. Évènement au bout de plusieurs branches
+   - M'entraîner : `1cfc575d` (un seul chemin), `ca014a7e`*, `5ba712bc`.
+   - Me tester : deux branches de départ, `d9644b58`* ; trois branches de départ, `65523dd1`*.
+7. A sachant B quand l'arbre donne B sachant A
+   - M'entraîner : `209861fb`, `69a05f98`.
+   - Me tester : sachant B, `3de32945`* ; sachant le contraire de B, `3443eeb2`*.
+8. Problème concret
+   - M'entraîner et me tester : `2c116f4d` (données directes), `a9c71276` (dépistage), `201e64fd`* (P(A et B) donnée ou demandée).
+
+Dans aucun paquet : `57847ca4` (sa v3 parle de « partition de l'univers », hors programme ici) et `d7507e78` (mélange lecture d'une
+branche et branches à retrouver).
