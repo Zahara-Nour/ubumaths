@@ -8,20 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; 25 modèles neufs créés en prod **en brouillon** le 2026-12-29 (`id` dans les fichiers de
-  `scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`), migration de rangement
-  `20261229154520` testée en local, PR ouverte.
-- **Prochaine action** : merger la PR, `migration list --linked`, `db:migrate`, donner les adresses de relecture ; après
-  la publication par David, étape 4 (fichier des objectifs).
-- **En attente de David** : relecture dans `/dev/modeles` (essayer au doigt : placer, tracer, associer), une fois la
-  migration passée.
-- **À inscrire au registre des écarts** (registre pris par une autre session le 2026-12-29) : `sonde-courbes.ts` ne lit que
-  les avertissements du parseur ; « termes hors de la fenêtre » vient du dessin (`courbe-scene.ts`), l'élève le voit, la
-  sonde dit « 0 problème ».
+- **État** : étape 3 ; 25 modèles neufs en prod, **en brouillon**, rangés et tagués (#4835, migration `20261229154520`
+  appliquée le 2026-12-29). Fichiers : `scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`.
+- **Prochaine action** : corriger selon la relecture (worktree neuf), simuler `publier-lot.ts` par dossier, David publie ;
+  puis étape 4 (`scripts/objectifs/chapitres/1_GEN-variation-lineaire.json`).
+- **En attente de David** : relecture des 25 brouillons dans `/dev/modeles` (essayer au doigt : placer, tracer, associer).
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-variation-lineaire`, branche `feat/objectifs-1gen-variation-lineaire`.
+- **Worktree** : aucun (retiré après #4835).
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [suites (1re spé)](../archive/wip/objectifs-1spe-suites-progress.md), dont les modèles « Suites arithmétiques » existent déjà.
