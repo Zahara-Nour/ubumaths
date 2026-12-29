@@ -28,7 +28,7 @@ modele('O15a-situations', 'Repérer les évolutions linéaires parmi des situati
 
 
 def releve(*couples):
-    return ' ; '.join('en ${%d}$ : ${{eval:%s}}$' % c for c in couples)
+    return ', '.join('${{eval:%s}}$ en ${%d}$' % (v, an) for an, v in couples)
 
 
 modele('O15b-releves', 'Repérer les évolutions linéaires parmi des relevés', 'Relevés réguliers ou non.', '1GEN-017',
@@ -185,12 +185,12 @@ modele('O20b-seuil-graphique', 'Lire un seuil sur un graphique', 'Droite ou nuag
        [seuil_droite('{{a}}*x+{{b}}', '\\geqslant ', V20 + [var('b', '1..5'), var('s', 'eval:a*c+b')], ['s <= 11'], 'La droite bleue monte : à partir de là, elle est au-dessus du seuil. $f(x)\\geqslant {{s}}$ pour $x\\geqslant {{c}}$.'),
         seuil_droite('-{{a}}*x+{{b}}', '\\leqslant ', V20 + [var('b', '7..12'), var('s', 'eval:b-a*c')], ['s >= 1'], 'La droite bleue descend : à partir de là, elle est au-dessous du seuil. $f(x)\\leqslant {{s}}$ pour $x\\geqslant {{c}}$.'),
         variation('Le nuage de points représente une suite arithmétique $u$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n'
-                  + courbe(F20, 'u(n) = {{b}}+{{a}}*n pour n de 0 à 8   bleu\ng(x) = {{s}}   rouge   pointillé', 'Nuage de points alignés, de (0 ; {{b}}) à (8 ; {{eval:b+8*a}}), et droite horizontale à la hauteur {{s}}.')
-                  + '\n\nLe plus petit entier $n$ tel que $u(n)>{{s}}$ est $?$.', V20 + [var('b', '1..4'), var('s', 'eval:a*c+b')],
+                  + courbe(('-1 ; 7', '-1 ; 17'), 'u(n) = {{b}}+{{a}}*n pour n de 0 à 6   bleu\ng(x) = {{s}}   rouge   pointillé', 'Nuage de points alignés, de (0 ; {{b}}) à (6 ; {{eval:b+6*a}}), et droite horizontale à la hauteur {{s}}.')
+                  + '\n\nLe plus petit entier $n$ tel que $u(n)>{{s}}$ est $?$.', [var('a', '1|2'), var('c', '2..4'), var('b', '1..4'), var('s', 'eval:a*c+b')],
                   [case('{{eval:c+1}}', [err('{{c}}', 'Seuil atteint, pas dépassé', 'Pour cet entier, $u(n)$ est égal au seuil : il ne le dépasse pas.'), err('{{s}}', 'Seuil recopié', LX), err('{{b}}', 'Valeur en 0', LN)])],
                   ['Le point d\'abscisse ${{c}}$ est sur la droite rouge : $u({{c}})={{s}}$, le seuil n\'est pas dépassé.', 'Le suivant est au-dessus : $u({{eval:c+1}})={{eval:s+a}}$. Le plus petit entier est ${{eval:c+1}}$.'],
-                  'Cherche le premier point situé au-dessus de la droite rouge.', ['s <= 11', 's != c', 's != c+1', 'b != c', 'b != c+1', 'b != s'])],
-       [{'a': 1, 'c': 5, 'b': 3}, {'a': 2, 'c': 4, 'b': 10}, {'a': 1, 'c': 5, 'b': 3}], noeud=SEUIL, delay=45)
+                  'Cherche le premier point situé au-dessus de la droite rouge.', ['s != c', 's != c+1', 'b != c', 'b != c+1', 'b != s'])],
+       [{'a': 1, 'c': 5, 'b': 3}, {'a': 2, 'c': 4, 'b': 10}, {'a': 2, 'c': 3, 'b': 1}], noeud=SEUIL, delay=45)
 
 # --- Objectif 21 : deux évolutions égales ----------------------------------------------------------------------------
 H21 = 'Écris les deux quantités en fonction de la même inconnue, puis cherche quand elles sont égales.'

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici cinq relevés. Coche ceux qui peuvent venir d'une évolution linéaire.\n\n```choix\nplusieurs: oui\n- en ${2020}$ : ${{eval:a}}$ ; en ${2021}$ : ${{eval:a-r}}$ ; en ${2022}$ : ${{eval:a-2*r}}$ ; en ${2023}$ : ${{eval:a-3*r}}$\n- en ${2018}$ : ${{eval:b}}$ ; en ${2020}$ : ${{eval:b+2*s}}$ ; en ${2021}$ : ${{eval:b+3*s}}$ ; en ${2025}$ : ${{eval:b+7*s}}$\n- en ${2018}$ : ${{eval:b}}$ ; en ${2019}$ : ${{eval:b+s}}$ ; en ${2021}$ : ${{eval:b+2*s}}$ ; en ${2025}$ : ${{eval:b+3*s}}$\n- en ${2020}$ : ${{eval:c}}$ ; en ${2021}$ : ${{eval:2*c}}$ ; en ${2022}$ : ${{eval:4*c}}$ ; en ${2023}$ : ${{eval:8*c}}$\n- en ${2020}$ : ${{eval:b}}$ ; en ${2021}$ : ${{eval:b+s}}$ ; en ${2022}$ : ${{eval:b+3*s}}$ ; en ${2023}$ : ${{eval:b+6*s}}$\n```",
+			"statement": "Voici cinq relevés. Coche ceux qui peuvent venir d'une évolution linéaire.\n\n```choix\nplusieurs: oui\n- ${{eval:a}}$ en ${2020}$, ${{eval:a-r}}$ en ${2021}$, ${{eval:a-2*r}}$ en ${2022}$, ${{eval:a-3*r}}$ en ${2023}$\n- ${{eval:b}}$ en ${2018}$, ${{eval:b+2*s}}$ en ${2020}$, ${{eval:b+3*s}}$ en ${2021}$, ${{eval:b+7*s}}$ en ${2025}$\n- ${{eval:b}}$ en ${2018}$, ${{eval:b+s}}$ en ${2019}$, ${{eval:b+2*s}}$ en ${2021}$, ${{eval:b+3*s}}$ en ${2025}$\n- ${{eval:c}}$ en ${2020}$, ${{eval:2*c}}$ en ${2021}$, ${{eval:4*c}}$ en ${2022}$, ${{eval:8*c}}$ en ${2023}$\n- ${{eval:b}}$ en ${2020}$, ${{eval:b+s}}$ en ${2021}$, ${{eval:b+3*s}}$ en ${2022}$, ${{eval:b+6*s}}$ en ${2023}$\n```",
 			"variables": [
 				{
 					"name": "a",

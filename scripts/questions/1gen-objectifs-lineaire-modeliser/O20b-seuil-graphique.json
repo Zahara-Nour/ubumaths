@@ -116,7 +116,7 @@
 			"hint": "Repère le point d'intersection, puis lis son abscisse."
 		},
 		{
-			"statement": "Le nuage de points représente une suite arithmétique $u$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n```courbe\nx: -1 ; 9\ny: -1 ; 13\ngrille: 1 ; 1\nu(n) = {{b}}+{{a}}*n pour n de 0 à 8   bleu\ng(x) = {{s}}   rouge   pointillé\ntaille: moyenne\ndescription: Nuage de points alignés, de (0 ; {{b}}) à (8 ; {{eval:b+8*a}}), et droite horizontale à la hauteur {{s}}.\n```\n\nLe plus petit entier $n$ tel que $u(n)>{{s}}$ est $?$.",
+			"statement": "Le nuage de points représente une suite arithmétique $u$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 17\ngrille: 1 ; 1\nu(n) = {{b}}+{{a}}*n pour n de 0 à 6   bleu\ng(x) = {{s}}   rouge   pointillé\ntaille: moyenne\ndescription: Nuage de points alignés, de (0 ; {{b}}) à (6 ; {{eval:b+6*a}}), et droite horizontale à la hauteur {{s}}.\n```\n\nLe plus petit entier $n$ tel que $u(n)>{{s}}$ est $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -124,7 +124,7 @@
 				},
 				{
 					"name": "c",
-					"expression": "2..6"
+					"expression": "2..4"
 				},
 				{
 					"name": "b",
@@ -135,7 +135,7 @@
 					"expression": "eval:a*c+b"
 				}
 			],
-			"conditions": ["s <= 11", "s != c", "s != c+1", "b != c", "b != c+1", "b != s"],
+			"conditions": ["s != c", "s != c+1", "b != c", "b != c+1", "b != s"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:c+1}}",
@@ -290,12 +290,12 @@
 			"description": "juste",
 			"variationIndex": 2,
 			"variables": {
-				"a": "1",
-				"c": "5",
-				"b": "3",
-				"s": "8"
+				"a": "2",
+				"c": "3",
+				"b": "1",
+				"s": "7"
 			},
-			"answers": ["6"],
+			"answers": ["4"],
 			"expected": {
 				"status": "correct"
 			}
@@ -304,12 +304,12 @@
 			"description": "Seuil atteint, pas dépassé",
 			"variationIndex": 2,
 			"variables": {
-				"a": "1",
-				"c": "5",
-				"b": "3",
-				"s": "8"
+				"a": "2",
+				"c": "3",
+				"b": "1",
+				"s": "7"
 			},
-			"answers": ["5"],
+			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Pour cet entier, $u\\left( n \\right)$ est égal au seuil : il ne le dépasse pas."
@@ -319,12 +319,12 @@
 			"description": "Seuil recopié",
 			"variationIndex": 2,
 			"variables": {
-				"a": "1",
-				"c": "5",
-				"b": "3",
-				"s": "8"
+				"a": "2",
+				"c": "3",
+				"b": "1",
+				"s": "7"
 			},
-			"answers": ["8"],
+			"answers": ["7"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as recopié le seuil : lis l'abscisse, pas l'ordonnée."
@@ -334,12 +334,12 @@
 			"description": "Valeur en 0",
 			"variationIndex": 2,
 			"variables": {
-				"a": "1",
-				"c": "5",
-				"b": "3",
-				"s": "8"
+				"a": "2",
+				"c": "3",
+				"b": "1",
+				"s": "7"
 			},
-			"answers": ["3"],
+			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu la valeur en $0$ : cherche où le seuil est atteint."
