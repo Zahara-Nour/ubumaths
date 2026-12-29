@@ -12,7 +12,7 @@ status: étape 1, liste proposée
 - **Prochaine action** : après la validation, étape 2, paquets du premier groupe.
 - **En attente de David** : validation de la liste (étape 1).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
-  sur place ; 9 des modèles de Méthodes, de Cours ou de Problèmes n'ont que le niveau `T_COMP`, le dire en les prenant.
+  sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
