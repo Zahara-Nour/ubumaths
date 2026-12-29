@@ -1,0 +1,723 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir le nombre de succès sur plusieurs essais : la loi binomiale",
+		"id": "9af1f828-c0f4-4127-b89d-5efc607403e6"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "51a5b1d2-9fd8-4dcb-ba28-9e434f04de72",
+			"titre": "Term Spé · Épreuves indépendantes · Applications"
+		},
+		{
+			"id": "a11fe194-cc31-4ffc-aef0-9cdbc6ecb3e1",
+			"titre": "Term Spé · Épreuves indépendantes · Problèmes"
+		},
+		{
+			"id": "e87cebbf-81c0-467b-ab34-610b086e5440",
+			"titre": "Term Spé · Épreuves quelconques · Applications"
+		},
+		{
+			"id": "efb0b273-1ad8-42d4-8ff4-606b2933a07b",
+			"titre": "Term Spé · Épreuves quelconques · Problèmes"
+		},
+		{
+			"id": "89c6a72c-de95-49d5-9c3e-1b3e18c26e79",
+			"titre": "Term Spé · Schéma de Bernoulli · Applications"
+		},
+		{
+			"id": "515c2e8c-7677-4c57-a37b-f710debd1846",
+			"titre": "Term Spé · Loi binomiale · Applications"
+		},
+		{
+			"id": "d61b93c7-6e40-4615-9f60-ca880f7e0bae",
+			"titre": "Term Spé · Loi binomiale · Problèmes"
+		},
+		{
+			"id": "aac64602-b515-45df-995d-527e687728a8",
+			"titre": "Term Spé · Seuil, comparaison, intervalle · Applications"
+		},
+		{
+			"id": "ec3fb64a-a071-4ee9-973c-95f040934fb2",
+			"titre": "Term Spé · Seuil, comparaison, intervalle · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Reconnaître une succession d'épreuves indépendantes",
+			"group_name": "Successions d'épreuves indépendantes",
+			"entrainer": [
+				{
+					"templateId": "303aeac2-268d-4654-9b9a-702068a38562",
+					"modele": "Modéliser par des épreuves indépendantes"
+				},
+				{
+					"templateId": "eb12ac14-2618-43aa-995f-491d56a57406",
+					"modele": "Arbre d'une succession : chemins, indépendance"
+				},
+				{
+					"templateId": "d5491ef9-823b-4144-affa-6643356fe8be",
+					"modele": "Épreuves indépendantes : vrai ou faux ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9a3a524b-a492-4727-ab30-70a05a8603da",
+					"modele": "Reconnaître des épreuves indépendantes : cas 1"
+				},
+				{
+					"templateId": "8f21362d-df4b-49eb-96e7-4da225a78c28",
+					"modele": "Reconnaître des épreuves indépendantes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une issue d'une succession d'épreuves et compter toutes les issues",
+			"group_name": "Successions d'épreuves indépendantes",
+			"entrainer": [
+				{
+					"templateId": "bd9b293f-ddc3-465c-8d9d-3451a897b656",
+					"modele": "Univers d'une succession d'épreuves"
+				},
+				{
+					"templateId": "21822e75-6946-4fd5-a2df-4b2227f511d6",
+					"modele": "Cours : éléments et cardinal d'un produit cartésien"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2568ec77-a142-48ce-923e-fc6403cb34a2",
+					"modele": "Issues d'une succession d'épreuves : cas 1"
+				},
+				{
+					"templateId": "b6df13de-9a96-4612-a0b9-f9fc6f9cb468",
+					"modele": "Issues d'une succession d'épreuves : cas 2"
+				},
+				{
+					"templateId": "dae1702b-2be8-4509-a7d7-30280d9ba35c",
+					"modele": "Issues d'une succession d'épreuves : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compléter l'arbre d'une succession d'épreuves indépendantes",
+			"group_name": "Successions d'épreuves indépendantes",
+			"entrainer": [
+				{
+					"templateId": "4c79583b-c4b9-4ca3-8323-ffc843c2222f",
+					"modele": "Arbre d'une épreuve répétée trois fois"
+				},
+				{
+					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+					"modele": "Arbre de trois épreuves de Bernoulli"
+				},
+				{
+					"templateId": "061072e1-bbbb-4792-b485-90351b74c01e",
+					"modele": "Compléter l'arbre d'épreuves indépendantes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "061072e1-bbbb-4792-b485-90351b74c01e",
+					"modele": "Compléter l'arbre d'épreuves indépendantes"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'une issue dans une succession d'épreuves indépendantes",
+			"group_name": "Successions d'épreuves indépendantes",
+			"entrainer": [
+				{
+					"templateId": "7e357962-aa93-43cd-a3d5-3c0020f0020b",
+					"modele": "Probabilité d'une issue (x₁, …, xₙ)"
+				},
+				{
+					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+					"modele": "Répéter une épreuve de Bernoulli"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b278031a-1ab9-448b-9703-476462bf4733",
+					"modele": "Probabilité d'une issue, épreuves indépendantes : cas 1"
+				},
+				{
+					"templateId": "991f71d7-bb9a-467e-b626-125bfdfa883b",
+					"modele": "Probabilité d'une issue, épreuves indépendantes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'un évènement formé de plusieurs issues, comme « exactement un » ou « au moins un »",
+			"group_name": "Successions d'épreuves indépendantes",
+			"entrainer": [
+				{
+					"templateId": "e82450c7-fbb5-47e4-8a97-7762b8e1c3e6",
+					"modele": "Calculer en utilisant l'indépendance"
+				},
+				{
+					"templateId": "b535b8fd-1ae5-414d-b20d-964936a307f2",
+					"modele": "Succession de plusieurs épreuves indépendantes"
+				},
+				{
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"modele": "Deux épreuves indépendantes : « au moins une fois »"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cfa45942-ad26-4402-b8c1-6849cbe82f16",
+					"modele": "Évènement et épreuves indépendantes : cas 1"
+				},
+				{
+					"templateId": "22ed9bcd-21d0-4767-8e7a-7ae0a2f1a831",
+					"modele": "Évènement et épreuves indépendantes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Représenter par un arbre deux ou trois épreuves dont les probabilités changent",
+			"group_name": "Deux ou trois épreuves quelconques",
+			"entrainer": [
+				{
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?"
+				},
+				{
+					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+					"modele": "Construire un arbre pondéré à partir d'un énoncé"
+				},
+				{
+					"templateId": "883c9922-023c-47ee-acef-e112a13ae955",
+					"modele": "Compléter l'arbre de trois épreuves"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f22df68b-128b-46f1-88ed-6b09d68b4aad",
+					"modele": "Compléter l'arbre d'épreuves qui ne sont pas indépendantes : cas 1"
+				},
+				{
+					"templateId": "b34c3447-ef16-40c9-baeb-81c12c23eb61",
+					"modele": "Compléter l'arbre d'épreuves qui ne sont pas indépendantes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'une issue quand les épreuves ne sont pas indépendantes (tirages sans remise)",
+			"group_name": "Deux ou trois épreuves quelconques",
+			"entrainer": [
+				{
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?"
+				},
+				{
+					"templateId": "ea48f760-341d-431b-89aa-49c1798de4d8",
+					"modele": "Calculer avec des probabilités conditionnelles"
+				},
+				{
+					"templateId": "5925e666-75c5-45a7-91d8-dd92f9853ead",
+					"modele": "Deux ou trois tirages sans remise"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a425c3b4-9e13-4aee-ae1c-c22a007f01ae",
+					"modele": "Probabilité d'une issue, épreuves qui ne sont pas indépendantes : cas 1"
+				},
+				{
+					"templateId": "0c962657-f31e-4d84-9af8-e50d118bb8e7",
+					"modele": "Probabilité d'une issue, épreuves qui ne sont pas indépendantes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'un évènement qui apparait au bout de plusieurs branches d'un arbre",
+			"group_name": "Deux ou trois épreuves quelconques",
+			"entrainer": [
+				{
+					"templateId": "3dd0575e-60d7-4a87-8f55-f2854f7a7ec7",
+					"modele": "Méthode : quel calcul pour une succession d'épreuves ?"
+				},
+				{
+					"templateId": "ca014a7e-30c1-4d41-a2bd-416fb698186c",
+					"modele": "Méthode : quand utiliser les probabilités totales ?"
+				},
+				{
+					"templateId": "57847ca4-227f-4296-ac4f-8acf8af7b1d4",
+					"modele": "Méthode : quels chemins additionner ?"
+				},
+				{
+					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+					"modele": "Formule des probabilités totales"
+				},
+				{
+					"templateId": "ecf4d46b-02d5-4fd1-86db-eac7b017a257",
+					"modele": "Probabilités totales"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "556eba1f-a5c7-45ea-acb7-b7b638f6a4af",
+					"modele": "Probabilités totales : cas 1"
+				},
+				{
+					"templateId": "8f8bb740-a03e-4958-bd88-e61fc3cc4a97",
+					"modele": "Probabilités totales : cas 2"
+				},
+				{
+					"templateId": "85914bd0-695f-4d4d-91b8-74f5fa1fed65",
+					"modele": "Probabilités totales : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de A sachant B quand l'arbre donne celle de B sachant A",
+			"group_name": "Deux ou trois épreuves quelconques",
+			"entrainer": [
+				{
+					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+					"modele": "Probabilité « inverse » à partir d'un arbre"
+				},
+				{
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?"
+				},
+				{
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"modele": "Test de dépistage"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7273068d-e6fc-426f-98c3-09b279430f86",
+					"modele": "Remonter un arbre à trois branches"
+				},
+				{
+					"templateId": "f0239d72-c259-4d13-b18a-b703d78c07ea",
+					"modele": "Remonter un arbre : une donnée sur le contraire"
+				}
+			]
+		},
+		{
+			"content": "Donner la loi d'une variable aléatoire de Bernoulli",
+			"group_name": "Loi de Bernoulli et loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "ef34cc66-8aac-4e06-8cb0-d6c4acf93997",
+					"modele": "Cours : loi de Bernoulli"
+				},
+				{
+					"templateId": "77498f1b-3625-4701-aa9c-f6132eb3b4ba",
+					"modele": "Loi de Bernoulli : identifier la loi"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1978aebc-8080-4720-a8be-d69cfc7a7a61",
+					"modele": "Donner la loi d'une variable de Bernoulli"
+				}
+			]
+		},
+		{
+			"content": "Dire si une expérience est un schéma de Bernoulli",
+			"group_name": "Loi de Bernoulli et loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "c9413261-fa4f-4ab0-89b6-71443901ea3c",
+					"modele": "Cours : qu'est-ce qu'un schéma de Bernoulli ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5c7519bf-10ec-4c6f-9834-2d8ab15ec489",
+					"modele": "Schéma de Bernoulli ou non : cas 1"
+				},
+				{
+					"templateId": "4c370b7c-070d-4ef8-bf67-dd9c14f9f76a",
+					"modele": "Schéma de Bernoulli ou non : cas 2"
+				},
+				{
+					"templateId": "b0d0ef53-efd8-4892-b956-47fff1c92c25",
+					"modele": "Schéma de Bernoulli ou non : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si une variable aléatoire suit une loi binomiale, et donner n et p",
+			"group_name": "Loi de Bernoulli et loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "9fa1b0e9-82b4-487d-a97b-cc7c16d29a76",
+					"modele": "La loi binomiale B(n ; p) : ce que compte X"
+				},
+				{
+					"templateId": "50fec39e-6250-4f7c-a9a6-e5fc691bd687",
+					"modele": "Méthode : justifier qu'une variable suit une loi binomiale (étapes)"
+				},
+				{
+					"templateId": "30b597c3-a350-4027-8c6f-b6678ab0868f",
+					"modele": "Loi binomiale ou non : identifier la loi"
+				},
+				{
+					"templateId": "4ff9d049-afd9-4fd2-be40-f8e242923af4",
+					"modele": "Loi binomiale : identifier les paramètres n et p"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a125d2bd-c969-4c9d-b54d-2e951822a0da",
+					"modele": "Donner les paramètres d'une loi binomiale : cas 1"
+				},
+				{
+					"templateId": "7284b1b3-eda0-4a12-a431-67fbee6ed73d",
+					"modele": "Donner les paramètres d'une loi binomiale : cas 2"
+				},
+				{
+					"templateId": "7f589107-8991-42b8-940a-6d8b0e1f9fe1",
+					"modele": "Dire si une variable suit une loi binomiale"
+				}
+			]
+		},
+		{
+			"content": "Compter les chemins qui donnent k succès dans un arbre",
+			"group_name": "Loi de Bernoulli et loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "4d0ee639-65e2-4253-b958-1807e1f05889",
+					"modele": "L'arbre d'un schéma de Bernoulli"
+				},
+				{
+					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
+					"modele": "Coefficients binomiaux : chemins à k succès"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "24c08ff5-4234-491d-b452-be1318888790",
+					"modele": "Compter les chemins qui ont un nombre de succès donné"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'obtenir exactement k succès",
+			"group_name": "Loi de Bernoulli et loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "e56be9b5-5189-48a6-aca9-4f7781ddcc51",
+					"modele": "Expression de la loi binomiale"
+				},
+				{
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"modele": "Probabilités d'une répétition (n ⩽ 4)"
+				},
+				{
+					"templateId": "a95a9c0d-0d5d-4a5a-ab50-294e12bb7f47",
+					"modele": "Loi binomiale : P(X = k), P(X = 0), P(X ⩾ 1) à la main (n ⩽ 5)"
+				},
+				{
+					"templateId": "a3aa8f4a-f957-4f15-b78a-355f4976832d",
+					"modele": "Loi binomiale : P(X = k), P(X ⩾ 1) à la calculatrice"
+				},
+				{
+					"templateId": "bacd052e-9780-4f1d-9f6a-2e97733168a9",
+					"modele": "Diagramme en bâtons d'une loi binomiale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "067df4b5-82db-4629-a723-0f24a6372f0f",
+					"modele": "Calculer la probabilité d'avoir exactement k succès : cas 1"
+				},
+				{
+					"templateId": "3c80bd46-d11f-4c83-b52b-3f3099124270",
+					"modele": "Calculer la probabilité d'avoir exactement k succès : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'obtenir au moins un succès",
+			"group_name": "Loi de Bernoulli et loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"modele": "Probabilités d'une répétition (n ⩽ 4)"
+				},
+				{
+					"templateId": "a95a9c0d-0d5d-4a5a-ab50-294e12bb7f47",
+					"modele": "Loi binomiale : P(X = k), P(X = 0), P(X ⩾ 1) à la main (n ⩽ 5)"
+				},
+				{
+					"templateId": "a3aa8f4a-f957-4f15-b78a-355f4976832d",
+					"modele": "Loi binomiale : P(X = k), P(X ⩾ 1) à la calculatrice"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fc407a50-e96d-4c0c-809d-3e9c5b85c325",
+					"modele": "Calculer la probabilité d'avoir au moins un succès : cas 1"
+				},
+				{
+					"templateId": "3f020576-8149-4cc6-bfd6-990b18b0c034",
+					"modele": "Calculer la probabilité d'avoir au moins un succès : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Traduire une phrase comme « plus de 3 succès » par une notation comme P(X > 3)",
+			"group_name": "Probabilités cumulées",
+			"entrainer": [
+				{
+					"templateId": "3bd19f82-85f7-4828-8cac-2a2281642f86",
+					"modele": "De la phrase à la notation"
+				},
+				{
+					"templateId": "9c04693a-33f3-4c4c-bf1a-ff801b8b15c4",
+					"modele": "De la notation à la phrase"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "45981bfb-bc53-4ba7-b1c3-4a24299b60d6",
+					"modele": "De la phrase à la notation : cas 1"
+				},
+				{
+					"templateId": "bb974bc5-6336-4875-a21f-5697fe77b0dc",
+					"modele": "De la phrase à la notation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(X ≤ k) avec une loi binomiale",
+			"group_name": "Probabilités cumulées",
+			"entrainer": [
+				{
+					"templateId": "1220760b-e49c-41d5-a0d6-87ab59addbe0",
+					"modele": "Loi binomiale : du vocabulaire à P(X ⩽ k)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bcaeb7a6-77dc-4817-a3d0-37e018b53535",
+					"modele": "Calculer P(X ⩽ k) à la calculatrice : cas 1"
+				},
+				{
+					"templateId": "a5cf16f8-9fc2-40a6-b899-0618f3a8742c",
+					"modele": "Calculer P(X ⩽ k) à la calculatrice : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(X > k) ou P(X ≥ k) avec une loi binomiale",
+			"group_name": "Probabilités cumulées",
+			"entrainer": [
+				{
+					"templateId": "796e5353-a1d9-437f-a12a-86aead6be279",
+					"modele": "Probabilités cumulées d'une loi binomiale : vrai ou faux ?"
+				},
+				{
+					"templateId": "f7aa89d4-5796-4782-a1df-853104293678",
+					"modele": "Méthode : quel calcul pour cette probabilité binomiale ?"
+				},
+				{
+					"templateId": "f0c8c1fc-d499-4358-aee2-3becbc099f37",
+					"modele": "Loi binomiale : P(X > k) avec une table"
+				},
+				{
+					"templateId": "1220760b-e49c-41d5-a0d6-87ab59addbe0",
+					"modele": "Loi binomiale : du vocabulaire à P(X ⩽ k)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8195c7ab-892a-492a-a15a-9159af12f867",
+					"modele": "Calculer P(X > k) ou P(X ⩾ k) à la calculatrice : cas 1"
+				},
+				{
+					"templateId": "c4f411f5-0e66-4e52-af22-a328e9bd0bf8",
+					"modele": "Calculer P(X > k) ou P(X ⩾ k) à la calculatrice : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer P(a ≤ X ≤ b) avec une loi binomiale",
+			"group_name": "Probabilités cumulées",
+			"entrainer": [
+				{
+					"templateId": "4943ca05-f96a-43cf-ab60-a89f56e88ea7",
+					"modele": "Loi binomiale : P(X = k) avec une table"
+				},
+				{
+					"templateId": "7a58b19e-e3bf-4803-884c-0e0918b8cb6a",
+					"modele": "Loi binomiale : P(a ⩽ X ⩽ b) avec une table"
+				},
+				{
+					"templateId": "1220760b-e49c-41d5-a0d6-87ab59addbe0",
+					"modele": "Loi binomiale : du vocabulaire à P(X ⩽ k)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3740a4fb-7b0a-4c60-b5af-08083e4e5c45",
+					"modele": "Calculer la probabilité d'être entre deux valeurs : cas 1"
+				},
+				{
+					"templateId": "76a86ffc-8e9f-4bc7-b93c-95fa04a794c0",
+					"modele": "Calculer la probabilité d'être entre deux valeurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le plus petit k pour lequel P(X ≤ k) atteint une valeur donnée",
+			"group_name": "Seuils, comparaisons et problèmes",
+			"entrainer": [
+				{
+					"templateId": "9c6e9e04-dcf7-45d8-bd8b-c592917b76aa",
+					"modele": "Méthode : un intervalle pour X avec la table des probabilités cumulées (étapes)"
+				},
+				{
+					"templateId": "72bd0a54-aade-474b-bec1-1032f44e3b4e",
+					"modele": "Méthode : seuil ou intervalle, quelle démarche pour une loi binomiale ?"
+				},
+				{
+					"templateId": "6c80b4ec-541d-47dc-a652-13b51f9b8b9b",
+					"modele": "Loi binomiale : seuil et intervalle avec une table"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e8694f14-7909-46dc-a340-c6934c7c3f1e",
+					"modele": "Trouver le plus petit entier qui atteint un seuil : cas 1"
+				},
+				{
+					"templateId": "0ceeb367-072f-4dcb-b8fa-8dc6b6147509",
+					"modele": "Trouver le plus petit entier qui atteint un seuil : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver un intervalle qui contient X avec une probabilité donnée",
+			"group_name": "Seuils, comparaisons et problèmes",
+			"entrainer": [
+				{
+					"templateId": "9c6e9e04-dcf7-45d8-bd8b-c592917b76aa",
+					"modele": "Méthode : un intervalle pour X avec la table des probabilités cumulées (étapes)"
+				},
+				{
+					"templateId": "72bd0a54-aade-474b-bec1-1032f44e3b4e",
+					"modele": "Méthode : seuil ou intervalle, quelle démarche pour une loi binomiale ?"
+				},
+				{
+					"templateId": "6c80b4ec-541d-47dc-a652-13b51f9b8b9b",
+					"modele": "Loi binomiale : seuil et intervalle avec une table"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8d9d2c8f-3fd9-4af1-b322-1d2c2532e245",
+					"modele": "Trouver des valeurs qui encadrent X avec une probabilité donnée : cas 1"
+				},
+				{
+					"templateId": "0accc508-c95d-43b1-bcd7-eed297b01a64",
+					"modele": "Trouver des valeurs qui encadrent X avec une probabilité donnée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver combien d'épreuves il faut pour avoir au moins un succès avec une probabilité donnée",
+			"group_name": "Seuils, comparaisons et problèmes",
+			"entrainer": [
+				{
+					"templateId": "72bd0a54-aade-474b-bec1-1032f44e3b4e",
+					"modele": "Méthode : seuil ou intervalle, quelle démarche pour une loi binomiale ?"
+				},
+				{
+					"templateId": "4ee9a359-c6b1-43af-9082-24cc6cdc8c53",
+					"modele": "Seuil par la loi binomiale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dc8174d3-b161-4004-950f-4438a94f6347",
+					"modele": "Trouver le nombre d'épreuves : cas 1"
+				},
+				{
+					"templateId": "0777f9ef-63f3-4291-80c5-465599a65eed",
+					"modele": "Trouver le nombre d'épreuves : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer les chances de réussite dans deux situations",
+			"group_name": "Seuils, comparaisons et problèmes",
+			"entrainer": [
+				{
+					"templateId": "4ee9a359-c6b1-43af-9082-24cc6cdc8c53",
+					"modele": "Seuil par la loi binomiale"
+				},
+				{
+					"templateId": "6167c3f3-08ec-43bf-89af-7f4e81267a77",
+					"modele": "Problème : comparer deux probabilités de nombres de succès"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8ca24c22-13de-4896-9db5-15457c2fcefb",
+					"modele": "Comparer les chances dans deux situations : cas 1"
+				},
+				{
+					"templateId": "451e1e97-6b97-4564-8de0-7e1640623572",
+					"modele": "Comparer les chances dans deux situations : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la valeur qui rend une probabilité la plus grande possible",
+			"group_name": "Seuils, comparaisons et problèmes",
+			"entrainer": [
+				{
+					"templateId": "2bee1278-507d-45c8-8927-235698c70980",
+					"modele": "Rendre une probabilité la plus grande possible : entraînement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "54de2690-255e-481e-8106-91dedb82d06f",
+					"modele": "Rendre une probabilité la plus grande possible : cas 1"
+				},
+				{
+					"templateId": "6dd093da-eb50-499f-b17f-5d13dc62cccc",
+					"modele": "Rendre une probabilité la plus grande possible : cas 2"
+				},
+				{
+					"templateId": "9af6793c-129a-4c2c-b467-fbfe1bd534ba",
+					"modele": "Rendre une probabilité la plus grande possible : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une loi binomiale (stock, places d'avion, test d'une pièce)",
+			"group_name": "Seuils, comparaisons et problèmes",
+			"entrainer": [
+				{
+					"templateId": "ac0b2c8f-79a1-48a3-9915-997edbdfdc5f",
+					"modele": "Problème : surréservation, stock, test d'une pièce avec une table"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "84edae7b-d0d3-4cab-9dd1-54875628bc3a",
+					"modele": "Résoudre un problème avec une loi binomiale : cas 1"
+				},
+				{
+					"templateId": "45d7126c-19f4-464b-a5c5-c22543b12955",
+					"modele": "Résoudre un problème avec une loi binomiale : cas 2"
+				},
+				{
+					"templateId": "6c7e406a-cdcb-4b3d-9f7b-f4abfbd71c57",
+					"modele": "Résoudre un problème avec une loi binomiale : cas 3"
+				}
+			]
+		}
+	]
+}
