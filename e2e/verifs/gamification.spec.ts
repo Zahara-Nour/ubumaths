@@ -321,9 +321,17 @@ test.describe('retour après une longue absence', () => {
 		// La connexion arrive sur le tableau de bord : on coupe ces requêtes pour que la
 		// PREMIÈRE page vue de l'élève soit une page qui n'est pas le tableau de bord.
 		const isDashboard = (url: URL) => url.pathname.startsWith('/dashboard');
-		const cut = (route: Route) => route.abort();
+		const cut = (route: Route) => route.abort('aborted');
 		await page.route(isDashboard, cut);
+		// Données coupées, SvelteKit les redemande puis charge vraiment `/dashboard` : cette dernière
+		// requête doit être coupée aussi avant de lever la coupure, sinon elle note la visite
+		// (nuit du 2026-12-29).
+		const landingCut = page.waitForEvent('requestfailed', {
+			predicate: (request) => request.isNavigationRequest() && isDashboard(new URL(request.url())),
+			timeout: 30_000
+		});
 		await loginWithoutLanding(page, E15);
+		await landingCut;
 		await page.unroute(isDashboard, cut);
 		// Connecté, mais aucune page vue : la connexion elle-même n'a rien noté
 		expect((await visitRow(E15.id)).last_visit_date).not.toBe(today);
