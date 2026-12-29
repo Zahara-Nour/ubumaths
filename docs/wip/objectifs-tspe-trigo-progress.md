@@ -8,15 +8,14 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 ## Reprendre ici
 
-- **État** : les 25 objectifs sont écrits en prod (2026-12-29), vérifiés en base : 4 groupes, section « Les exercices », 0
-  modèle non publié, simulation « conformes ».
-- **Prochaine action** : après le retrait par David, vérifier en base (13 séries rattachées), regarder l'aperçu à l'écran,
-  puis étape 6 (`objectifs-lots.md`, journal archivé).
-- **En attente de David** : retrait des six séries (`retirer-series-remplacees.ts --publier`, accord donné le 2026-12-29).
-  Ensuite : ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
+- **État** : chapitre fait (2026-12-29) : 25 objectifs, six séries retirées, 13 restent ; vérifié en base (#4807, #4811, #4812).
+- **Prochaine action** : selon la réponse de David ci-dessous, lot de coups de pouce par `migration-contenu.ts`, ou rien ;
+  puis archiver ce journal.
+- **En attente de David** : ajouter ou non un coup de pouce aux 22 modèles publiés de « M'entraîner » qui n'en ont pas (80
+  variations). Les chapitres voisins ne l'ont pas fait. À regarder par lui : l'aperçu du chapitre (Chrome non connecté).
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
-- **Worktree** : aucun (retiré après #4811) ; en ouvrir un pour l'étape 5.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
