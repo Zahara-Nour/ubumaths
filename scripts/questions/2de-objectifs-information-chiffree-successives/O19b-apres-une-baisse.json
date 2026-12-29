@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-379"
+	},
+	"title": "Calculer un taux d'évolution réciproque : cas 2",
+	"description": "Revenir au départ après une baisse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les ventes d'un magasin ont baissé de ${{t}}\\,\\%$. On cherche l'évolution qui les ramène à leur valeur de départ.\n\nTaux d'évolution réciproque : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "20|50|60|75|80|90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10000/(100-t)-100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Même taux",
+							"message": "Le même taux ne ramène pas au départ : il se prend cette fois sur la valeur qui a changé."
+						},
+						{
+							"answer": "{{eval:10000/(100-t);d}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est le coefficient réciproque, en pourcentage : il reste à lui retirer cent."
+						},
+						{
+							"answer": "{{eval:100-10000/(100-t);d}}",
+							"label": "Signe inversé",
+							"message": "Pour revenir au départ, il faut une évolution dans l'autre sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'évolution multiplie par ${{eval:(100-t)/100;d}}$.",
+					"Au retour, on multiplie par $\\dfrac{1}{ {{eval:(100-t)/100;d}} }={{eval:100/(100-t);d}}$.",
+					"On retire $1$, puis on passe en pourcentage. Le taux réciproque est ${{eval:10000/(100-t)-100;d}}\\,\\%$."
+				]
+			},
+			"hint": "L'évolution réciproque ramène au départ : par quel nombre faut-il multiplier pour annuler le premier coefficient ?"
+		},
+		{
+			"statement": "Le débit d'une rivière a baissé de ${{t}}\\,\\%$. On cherche l'évolution qui le ramène à sa valeur de départ.\n\nTaux d'évolution réciproque (arrondi au dixième) : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|15|25|30|35|40|45|55|70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(10000/(100-t)-100))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Même taux",
+							"message": "Le même taux ne ramène pas au départ : il se prend cette fois sur la valeur qui a changé."
+						},
+						{
+							"answer": "{{eval:100+round(10*(10000/(100-t)-100))/10;d}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est le coefficient réciproque, en pourcentage : il reste à lui retirer cent."
+						},
+						{
+							"answer": "{{eval:-round(10*(10000/(100-t)-100))/10;d}}",
+							"label": "Signe inversé",
+							"message": "Pour revenir au départ, il faut une évolution dans l'autre sens."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'évolution multiplie par ${{eval:(100-t)/100;d}}$.",
+					"Au retour, on multiplie par $\\dfrac{1}{ {{eval:(100-t)/100;d}} }\\approx{{eval:round(100000/(100-t))/1000;d}}$.",
+					"On retire $1$, puis on passe en pourcentage. Le taux réciproque est environ ${{eval:round(10*(10000/(100-t)-100))/10;d}}\\,\\%$."
+				]
+			},
+			"hint": "L'évolution réciproque ramène au départ : par quel nombre faut-il multiplier pour annuler le premier coefficient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "60"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même taux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "60"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même taux ne ramène pas au départ : il se prend cette fois sur la valeur qui a changé."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "60"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient réciproque, en pourcentage : il reste à lui retirer cent."
+			}
+		},
+		{
+			"description": "Signe inversé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "60"
+			},
+			"answers": ["-150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir au départ, il faut une évolution dans l'autre sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "30"
+			},
+			"answers": ["42.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même taux",
+			"variationIndex": 1,
+			"variables": {
+				"t": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même taux ne ramène pas au départ : il se prend cette fois sur la valeur qui a changé."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 1,
+			"variables": {
+				"t": "30"
+			},
+			"answers": ["142.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient réciproque, en pourcentage : il reste à lui retirer cent."
+			}
+		},
+		{
+			"description": "Signe inversé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "30"
+			},
+			"answers": ["-42.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir au départ, il faut une évolution dans l'autre sens."
+			}
+		}
+	]
+}

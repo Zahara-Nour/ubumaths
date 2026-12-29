@@ -1,0 +1,227 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération",
+		"point": "2-501"
+	},
+	"title": "Écrire une proportion en pourcentage : cas 1",
+	"description": "D'un nombre décimal à un pourcentage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "$$ {{eval:m/100;d}}=?\\,\\% $$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*m}}",
+							"label": "Virgule mal décalée",
+							"message": "La virgule n'a pas avancé du bon nombre de rangs : passer en pourcentage, c'est multiplier par cent."
+						},
+						{
+							"answer": "{{eval:m/100;d}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage est une proportion écrite sur $100$ : on multiplie par $100$.",
+					"$$ {{eval:m/100;d}}=\\dfrac{ {{m}} }{100}={{m}}\\,\\% $$"
+				]
+			},
+			"hint": "Un pourcentage est un nombre de centièmes : combien y a-t-il de centièmes dans ce nombre ?"
+		},
+		{
+			"statement": "$$ {{eval:m/1000;d}}=?\\,\\% $$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "101..995"
+				}
+			],
+			"conditions": ["mod(m,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Virgule mal décalée",
+							"message": "La virgule n'a pas avancé du bon nombre de rangs : passer en pourcentage, c'est multiplier par cent."
+						},
+						{
+							"answer": "{{eval:m/1000;d}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage est une proportion écrite sur $100$ : on multiplie par $100$.",
+					"$$ {{eval:m/1000;d}}=\\dfrac{ {{eval:m/10;d}} }{100}={{eval:m/10;d}}\\,\\% $$"
+				]
+			},
+			"hint": "Un pourcentage est un nombre de centièmes : combien y a-t-il de centièmes dans ce nombre ?"
+		},
+		{
+			"statement": "$$ {{eval:m/10;d}}=?\\,\\% $$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Virgule mal décalée",
+							"message": "La virgule n'a pas avancé du bon nombre de rangs : passer en pourcentage, c'est multiplier par cent."
+						},
+						{
+							"answer": "{{eval:m/10;d}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage est une proportion écrite sur $100$ : on multiplie par $100$.",
+					"$$ {{eval:m/10;d}}=\\dfrac{ {{eval:10*m}} }{100}={{eval:10*m}}\\,\\% $$"
+				]
+			},
+			"hint": "Un pourcentage est un nombre de centièmes : combien y a-t-il de centièmes dans ce nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal décalée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule n'a pas avancé du bon nombre de rangs : passer en pourcentage, c'est multiplier par cent."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7"
+			},
+			"answers": ["0.07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "375"
+			},
+			"answers": ["37.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal décalée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "375"
+			},
+			"answers": ["375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule n'a pas avancé du bon nombre de rangs : passer en pourcentage, c'est multiplier par cent."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "375"
+			},
+			"answers": ["0.375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal décalée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule n'a pas avancé du bon nombre de rangs : passer en pourcentage, c'est multiplier par cent."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["0.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : le signe « pour cent » veut dire « divisé par cent »."
+			}
+		}
+	]
+}

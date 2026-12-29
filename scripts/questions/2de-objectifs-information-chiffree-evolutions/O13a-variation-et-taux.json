@@ -1,0 +1,329 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"title": "Calculer une variation absolue et un taux d'évolution : cas 1",
+	"description": "Entre deux valeurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le prix d'un manteau passe de ${{V}}~\\unit{€}$ à ${{W}}~\\unit{€}$.\n\nVariation absolue : $?~\\unit{€}$\n\nTaux d'évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "V",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "10|15|20|25|30|35|40|45"
+				},
+				{
+					"name": "W",
+					"expression": "eval:V*(100-t)/100"
+				}
+			],
+			"conditions": ["V-W != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:W-V}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V-W}}",
+							"label": "Signe oublié",
+							"message": "La valeur baisse : la variation est négative."
+						},
+						{
+							"answer": "-{{t}}",
+							"label": "Taux donné",
+							"message": "C'est le taux d'évolution : la variation absolue est une différence."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Signe oublié",
+							"message": "La valeur baisse : le taux d'évolution est négatif."
+						},
+						{
+							"answer": "-\\dfrac{ {{eval:100*(V-W)}} }{ {{W}} }",
+							"label": "Division par la valeur d'arrivée",
+							"message": "Tu as divisé par la valeur d'arrivée : on compare toujours à la valeur de départ."
+						},
+						{
+							"answer": "{{eval:-t/100;d}}",
+							"label": "Écriture décimale",
+							"message": "C'est le taux en écriture décimale : on attend un pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Variation absolue : ${{W}}-{{V}}={{eval:W-V}}$ euros.",
+					"Taux d'évolution : $\\dfrac{ {{eval:W-V}} }{ {{V}} }={{eval:-t/100;d}}$, soit $-{{t}}\\,\\%$."
+				]
+			},
+			"hint": "Variation absolue : arrivée moins départ. Taux d'évolution : cette variation, divisée par la valeur de départ."
+		},
+		{
+			"statement": "Le nombre d'adhérents d'un club passe de ${{V}}$ à ${{W}}$.\n\nVariation absolue : $?~\\text{adhérents}$\n\nTaux d'évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "V",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "3..18"
+				},
+				{
+					"name": "W",
+					"expression": "eval:V*(100-t)/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:W-V}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V-W}}",
+							"label": "Signe oublié",
+							"message": "La valeur baisse : la variation est négative."
+						},
+						{
+							"answer": "-{{t}}",
+							"label": "Taux donné",
+							"message": "C'est le taux d'évolution : la variation absolue est une différence."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Signe oublié",
+							"message": "La valeur baisse : le taux d'évolution est négatif."
+						},
+						{
+							"answer": "-\\dfrac{ {{eval:100*(V-W)}} }{ {{W}} }",
+							"label": "Division par la valeur d'arrivée",
+							"message": "Tu as divisé par la valeur d'arrivée : on compare toujours à la valeur de départ."
+						},
+						{
+							"answer": "{{eval:-t/100;d}}",
+							"label": "Écriture décimale",
+							"message": "C'est le taux en écriture décimale : on attend un pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Variation absolue : ${{W}}-{{V}}={{eval:W-V}}$ adhérents.",
+					"Taux d'évolution : $\\dfrac{ {{eval:W-V}} }{ {{V}} }={{eval:-t/100;d}}$, soit $-{{t}}\\,\\%$."
+				]
+			},
+			"hint": "Variation absolue : arrivée moins départ. Taux d'évolution : cette variation, divisée par la valeur de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"t": "25",
+				"V": "120",
+				"W": "90"
+			},
+			"answers": ["-30", "-25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"t": "25",
+				"V": "120",
+				"W": "90"
+			},
+			"answers": ["30", "-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur baisse : la variation est négative."
+			}
+		},
+		{
+			"description": "Taux donné",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"t": "25",
+				"V": "120",
+				"W": "90"
+			},
+			"answers": ["-25", "-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le taux d'évolution : la variation absolue est une différence."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"t": "25",
+				"V": "120",
+				"W": "90"
+			},
+			"answers": ["-30", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur baisse : le taux d'évolution est négatif."
+			}
+		},
+		{
+			"description": "Division par la valeur d'arrivée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"t": "25",
+				"V": "120",
+				"W": "90"
+			},
+			"answers": ["-30", "-\\dfrac{ 3000 }{ 90 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la valeur d'arrivée : on compare toujours à la valeur de départ."
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"t": "25",
+				"V": "120",
+				"W": "90"
+			},
+			"answers": ["-30", "-0.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le taux en écriture décimale : on attend un pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"V": "400",
+				"W": "376"
+			},
+			"answers": ["-24", "-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"V": "400",
+				"W": "376"
+			},
+			"answers": ["24", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur baisse : la variation est négative."
+			}
+		},
+		{
+			"description": "Taux donné",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"V": "400",
+				"W": "376"
+			},
+			"answers": ["-6", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le taux d'évolution : la variation absolue est une différence."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"V": "400",
+				"W": "376"
+			},
+			"answers": ["-24", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur baisse : le taux d'évolution est négatif."
+			}
+		},
+		{
+			"description": "Division par la valeur d'arrivée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"V": "400",
+				"W": "376"
+			},
+			"answers": ["-24", "-\\dfrac{ 2400 }{ 376 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la valeur d'arrivée : on compare toujours à la valeur de départ."
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"V": "400",
+				"W": "376"
+			},
+			"answers": ["-24", "-0.06"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le taux en écriture décimale : on attend un pourcentage."
+			}
+		}
+	]
+}

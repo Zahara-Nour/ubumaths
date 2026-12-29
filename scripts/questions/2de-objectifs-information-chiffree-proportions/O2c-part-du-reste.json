@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Calculer une proportion en pourcentage : cas 3",
+	"description": "Part du reste parmi trois catégories.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un club compte ${{N}}$ adhérents : ${{n1}}$ font du judo, ${{n2}}$ du karaté, et les autres de l'aïkido.\n\nL'aïkido représente $?\\,\\%$ des adhérents.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "p1",
+					"expression": "10|15|20|25|30|35|40"
+				},
+				{
+					"name": "p2",
+					"expression": "10|15|20|25|30|35|40"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:m*p1/5"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:m*p2/5"
+				}
+			],
+			"conditions": ["N != 100", "p1 != p2", "(100-p1-p2) - (p1+p2) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100-p1-p2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p1+p2}}",
+							"label": "Judo et karaté",
+							"message": "C'est la part du judo et du karaté ensemble : on cherche celle des autres."
+						},
+						{
+							"answer": "{{eval:N-n1-n2}}",
+							"label": "Effectif",
+							"message": "C'est le nombre d'adhérents qui font de l'aïkido : on attend un pourcentage."
+						},
+						{
+							"answer": "{{eval:100-p1}}",
+							"label": "Karaté oublié",
+							"message": "Tu n'as retiré que le judo : retire aussi le karaté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aïkido : ${{N}}-{{n1}}-{{n2}}={{eval:N-n1-n2}}$ adhérents.",
+					"La proportion est $\\dfrac{ {{eval:N-n1-n2}} }{ {{N}} }={{eval:(100-p1-p2)/100;d}}={{eval:100-p1-p2}}\\,\\%$."
+				]
+			},
+			"hint": "Toutes les parts ensemble font $100\\,\\%$. Écris d'abord en pourcentage les parts que tu connais."
+		},
+		{
+			"statement": "Une famille dépense ${{p}}\\,\\%$ de son budget pour le loyer, $\\dfrac{1}{ {{b}} }$ pour l'alimentation, et le reste pour ses autres dépenses.\n\nLes autres dépenses représentent $?\\,\\%$ du budget.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "22..38"
+				},
+				{
+					"name": "b",
+					"expression": "4|5|10"
+				},
+				{
+					"name": "f",
+					"expression": "eval:100/b"
+				}
+			],
+			"conditions": ["(b) - (f) != 0", "(100-p-f) - (p+f) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100-p-f}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+f}}",
+							"label": "Loyer et alimentation",
+							"message": "C'est la part du loyer et de l'alimentation ensemble : on cherche celle du reste."
+						},
+						{
+							"answer": "{{eval:100-p-b}}",
+							"label": "Dénominateur pris pour un pourcentage",
+							"message": "Le dénominateur n'est pas un pourcentage : écris d'abord la fraction en pourcentage."
+						},
+						{
+							"answer": "{{eval:100-p}}",
+							"label": "Alimentation oubliée",
+							"message": "Tu n'as retiré que le loyer : retire aussi l'alimentation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Alimentation : $\\dfrac{1}{ {{b}} }={{eval:1/b;d}}={{f}}\\,\\%$.",
+					"Autres dépenses : $100-{{p}}-{{f}}={{eval:100-p-f}}$, soit ${{eval:100-p-f}}\\,\\%$."
+				]
+			},
+			"hint": "Toutes les parts ensemble font $100\\,\\%$. Écris d'abord en pourcentage les parts que tu connais."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "9",
+				"p1": "25",
+				"p2": "40",
+				"N": "180",
+				"n1": "45",
+				"n2": "72"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Judo et karaté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "9",
+				"p1": "25",
+				"p2": "40",
+				"N": "180",
+				"n1": "45",
+				"n2": "72"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part du judo et du karaté ensemble : on cherche celle des autres."
+			}
+		},
+		{
+			"description": "Effectif",
+			"variationIndex": 0,
+			"variables": {
+				"m": "9",
+				"p1": "25",
+				"p2": "40",
+				"N": "180",
+				"n1": "45",
+				"n2": "72"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'adhérents qui font de l'aïkido : on attend un pourcentage."
+			}
+		},
+		{
+			"description": "Karaté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "9",
+				"p1": "25",
+				"p2": "40",
+				"N": "180",
+				"n1": "45",
+				"n2": "72"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré que le judo : retire aussi le karaté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "30",
+				"b": "4",
+				"f": "25"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loyer et alimentation",
+			"variationIndex": 1,
+			"variables": {
+				"p": "30",
+				"b": "4",
+				"f": "25"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part du loyer et de l'alimentation ensemble : on cherche celle du reste."
+			}
+		},
+		{
+			"description": "Dénominateur pris pour un pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"p": "30",
+				"b": "4",
+				"f": "25"
+			},
+			"answers": ["66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur n'est pas un pourcentage : écris d'abord la fraction en pourcentage."
+			}
+		},
+		{
+			"description": "Alimentation oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "30",
+				"b": "4",
+				"f": "25"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré que le loyer : retire aussi l'alimentation."
+			}
+		}
+	]
+}

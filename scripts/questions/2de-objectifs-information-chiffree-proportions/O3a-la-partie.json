@@ -1,0 +1,354 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Calculer une partie d'un tout : cas 1",
+	"description": "Proportion en pourcentage ou en fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un lycée compte ${{N}}$ élèves ; ${{p}}\\,\\%$ d'entre eux sont internes.\n\nIl y a $?$ élèves internes.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20..60"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "p",
+					"expression": "15|20|25|30|35|40|45"
+				},
+				{
+					"name": "R",
+					"expression": "eval:N*p/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-R}}",
+							"label": "Les autres",
+							"message": "Tu as calculé l'effectif des autres : relis la phrase à compléter."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Pourcentage recopié",
+							"message": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+						},
+						{
+							"answer": "{{eval:N-p}}",
+							"label": "Pourcentage retiré",
+							"message": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le tout par la proportion : ${{N}}\\times\\dfrac{ {{p}} }{100}={{N}}\\times{{eval:p/100;d}}={{R}}$."
+				]
+			},
+			"hint": "Prendre une proportion d'une quantité : par quel nombre multiplie-t-on cette quantité ?"
+		},
+		{
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ des ${{N}}$ spectateurs d'un match ont un abonnement.\n\n$?$ spectateurs ont un abonnement.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5|6|8"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "30..90"
+				},
+				{
+					"name": "N",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "R",
+					"expression": "eval:a*m"
+				}
+			],
+			"conditions": ["a < b", "gcd(a,b) == 1", "(N-R) - (m) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-R}}",
+							"label": "Les autres",
+							"message": "Tu as calculé l'effectif des autres : relis la phrase à compléter."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Numérateur oublié",
+							"message": "Tu as calculé une seule part : relis le numérateur."
+						},
+						{
+							"answer": "{{eval:N*a}}",
+							"label": "Dénominateur oublié",
+							"message": "La partie ne peut pas être plus grande que le tout : utilise aussi le dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le tout par la proportion : ${{N}}\\times\\dfrac{ {{a}} }{ {{b}} }={{m}}\\times{{a}}={{R}}$."
+				]
+			},
+			"hint": "Prendre une proportion d'une quantité : par quel nombre multiplie-t-on cette quantité ?"
+		},
+		{
+			"statement": "Un verger compte ${{N}}$ arbres ; ${{p}}\\,\\%$ d'entre eux sont malades.\n\nIl y a $?$ arbres malades.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "N",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "R",
+					"expression": "eval:m*p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*R}}",
+							"label": "Virgule mal placée",
+							"message": "Écris le pourcentage sous la forme d'un nombre décimal : il y a des centièmes, pas des dixièmes."
+						},
+						{
+							"answer": "{{eval:N-R}}",
+							"label": "Les autres",
+							"message": "Tu as calculé l'effectif des autres : relis la phrase à compléter."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Pourcentage recopié",
+							"message": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le tout par la proportion : ${{N}}\\times\\dfrac{ {{p}} }{100}={{N}}\\times{{eval:p/100;d}}={{R}}$."
+				]
+			},
+			"hint": "Prendre une proportion d'une quantité : par quel nombre multiplie-t-on cette quantité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "35",
+				"N": "800",
+				"R": "280"
+			},
+			"answers": ["280"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "35",
+				"N": "800",
+				"R": "280"
+			},
+			"answers": ["520"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'effectif des autres : relis la phrase à compléter."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "35",
+				"N": "800",
+				"R": "280"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+			}
+		},
+		{
+			"description": "Pourcentage retiré",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "35",
+				"N": "800",
+				"R": "280"
+			},
+			"answers": ["765"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"N": "320",
+				"R": "120"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"N": "320",
+				"R": "120"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'effectif des autres : relis la phrase à compléter."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"N": "320",
+				"R": "120"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une seule part : relis le numérateur."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"N": "320",
+				"R": "120"
+			},
+			"answers": ["960"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La partie ne peut pas être plus grande que le tout : utilise aussi le dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "4",
+				"N": "600",
+				"R": "24"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "4",
+				"N": "600",
+				"R": "24"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris le pourcentage sous la forme d'un nombre décimal : il y a des centièmes, pas des dixièmes."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "4",
+				"N": "600",
+				"R": "24"
+			},
+			"answers": ["576"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'effectif des autres : relis la phrase à compléter."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"p": "4",
+				"N": "600",
+				"R": "24"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas un effectif : il se prend sur le tout."
+			}
+		}
+	]
+}

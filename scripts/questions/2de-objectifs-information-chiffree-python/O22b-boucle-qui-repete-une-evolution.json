@@ -1,0 +1,330 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle bornée",
+		"point": "2-222"
+	},
+	"title": "Trouver la valeur calculée par une boucle : cas 2",
+	"description": "La boucle répète une évolution en pourcentage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```python\np = {{V}}\nfor k in range(3):\n    p = p * {{eval:1+t/100;d}}\n```\n\nÀ la fin de ce programme, `p` vaut $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "V",
+					"expression": "eval:1000*m"
+				},
+				{
+					"name": "t",
+					"expression": "10|20|30|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:V*(1+t/100)^3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*(1+t/100);d}}",
+							"label": "Un seul tour",
+							"message": "Tu n'as fait qu'un seul tour de boucle."
+						},
+						{
+							"answer": "{{eval:V*(1+3*t/100);d}}",
+							"label": "Taux additionnés",
+							"message": "À chaque tour, on multiplie la nouvelle valeur : les taux ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:V*(1+t/100)^4;d}}",
+							"label": "Un tour de trop",
+							"message": "Compte les tours : le compteur part de zéro et s'arrête juste avant la borne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle fait $3$ tours. À chaque tour, `p` est multiplié par ${{eval:1+t/100;d}}$ : c'est une hausse de ${{t}}\\,\\%$.",
+					"Tour 1 : ${{eval:V*(1+t/100)^0;d}}\\times{{eval:1+t/100;d}}={{eval:V*(1+t/100)^1;d}}$.",
+					"Tour 2 : ${{eval:V*(1+t/100)^1;d}}\\times{{eval:1+t/100;d}}={{eval:V*(1+t/100)^2;d}}$.",
+					"Tour 3 : ${{eval:V*(1+t/100)^2;d}}\\times{{eval:1+t/100;d}}={{eval:V*(1+t/100)^3;d}}$."
+				]
+			},
+			"hint": "Fais un tableau : une ligne par tour, avec la valeur du compteur et celle de la variable à la fin du tour."
+		},
+		{
+			"statement": "```python\np = {{V}}\nfor k in range(2):\n    p = p * {{eval:1-t/100;d}}\n```\n\nÀ la fin de ce programme, `p` vaut $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "V",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "10|20|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:V*(1-t/100)^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*(1-t/100);d}}",
+							"label": "Un seul tour",
+							"message": "Tu n'as fait qu'un seul tour de boucle."
+						},
+						{
+							"answer": "{{eval:V*(1-2*t/100);d}}",
+							"label": "Taux additionnés",
+							"message": "À chaque tour, on multiplie la nouvelle valeur : les taux ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:V*(1-t/100)^3;d}}",
+							"label": "Un tour de trop",
+							"message": "Compte les tours : le compteur part de zéro et s'arrête juste avant la borne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle fait $2$ tours. À chaque tour, `p` est multiplié par ${{eval:1-t/100;d}}$ : c'est une baisse de ${{t}}\\,\\%$.",
+					"Tour 1 : ${{eval:V*(1-t/100)^0;d}}\\times{{eval:1-t/100;d}}={{eval:V*(1-t/100)^1;d}}$.",
+					"Tour 2 : ${{eval:V*(1-t/100)^1;d}}\\times{{eval:1-t/100;d}}={{eval:V*(1-t/100)^2;d}}$."
+				]
+			},
+			"hint": "Fais un tableau : une ligne par tour, avec la valeur du compteur et celle de la variable à la fin du tour."
+		},
+		{
+			"statement": "```python\np = {{V}}\nfor k in range(3):\n    p = p * {{eval:1-t/100;d}}\n```\n\nÀ la fin de ce programme, `p` vaut $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "V",
+					"expression": "eval:1000*m"
+				},
+				{
+					"name": "t",
+					"expression": "10|20|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:V*(1-t/100)^3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*(1-t/100);d}}",
+							"label": "Un seul tour",
+							"message": "Tu n'as fait qu'un seul tour de boucle."
+						},
+						{
+							"answer": "{{eval:V*(1-3*t/100);d}}",
+							"label": "Taux additionnés",
+							"message": "À chaque tour, on multiplie la nouvelle valeur : les taux ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:V*(1-t/100)^4;d}}",
+							"label": "Un tour de trop",
+							"message": "Compte les tours : le compteur part de zéro et s'arrête juste avant la borne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle fait $3$ tours. À chaque tour, `p` est multiplié par ${{eval:1-t/100;d}}$ : c'est une baisse de ${{t}}\\,\\%$.",
+					"Tour 1 : ${{eval:V*(1-t/100)^0;d}}\\times{{eval:1-t/100;d}}={{eval:V*(1-t/100)^1;d}}$.",
+					"Tour 2 : ${{eval:V*(1-t/100)^1;d}}\\times{{eval:1-t/100;d}}={{eval:V*(1-t/100)^2;d}}$.",
+					"Tour 3 : ${{eval:V*(1-t/100)^2;d}}\\times{{eval:1-t/100;d}}={{eval:V*(1-t/100)^3;d}}$."
+				]
+			},
+			"hint": "Fais un tableau : une ligne par tour, avec la valeur du compteur et celle de la variable à la fin du tour."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"t": "10",
+				"V": "2000"
+			},
+			"answers": ["2662"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul tour",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"t": "10",
+				"V": "2000"
+			},
+			"answers": ["2200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as fait qu'un seul tour de boucle."
+			}
+		},
+		{
+			"description": "Taux additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"t": "10",
+				"V": "2000"
+			},
+			"answers": ["2600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque tour, on multiplie la nouvelle valeur : les taux ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"t": "10",
+				"V": "2000"
+			},
+			"answers": ["2928.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les tours : le compteur part de zéro et s'arrête juste avant la borne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "20",
+				"V": "400"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul tour",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "20",
+				"V": "400"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as fait qu'un seul tour de boucle."
+			}
+		},
+		{
+			"description": "Taux additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "20",
+				"V": "400"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque tour, on multiplie la nouvelle valeur : les taux ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "20",
+				"V": "400"
+			},
+			"answers": ["204.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les tours : le compteur part de zéro et s'arrête juste avant la borne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "10",
+				"V": "3000"
+			},
+			"answers": ["2187"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul tour",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "10",
+				"V": "3000"
+			},
+			"answers": ["2700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as fait qu'un seul tour de boucle."
+			}
+		},
+		{
+			"description": "Taux additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "10",
+				"V": "3000"
+			},
+			"answers": ["2100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque tour, on multiplie la nouvelle valeur : les taux ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "10",
+				"V": "3000"
+			},
+			"answers": ["1968.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les tours : le compteur part de zéro et s'arrête juste avant la borne."
+			}
+		}
+	]
+}

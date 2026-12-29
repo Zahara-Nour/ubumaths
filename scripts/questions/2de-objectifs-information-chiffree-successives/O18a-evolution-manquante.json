@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-368"
+	},
+	"title": "Retrouver une évolution quand on connaît l'évolution globale",
+	"description": "La seconde ou la première évolution est à retrouver.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un prix augmente de ${{a}}\\,\\%$, puis change une seconde fois. En tout, il a {{if:g>0|augmenté|baissé}} de ${{eval:abs(g);d}}\\,\\%$.\n\nTaux de la seconde évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|25|50|60"
+				},
+				{
+					"name": "b",
+					"expression": "-40|-30|-20|-12|-10|10|20|30|40"
+				},
+				{
+					"name": "g",
+					"expression": "eval:a+b+a*b/100"
+				}
+			],
+			"conditions": ["g != 0", "mod(a*b,100) == 0", "g-a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g-a;d}}",
+							"label": "Taux soustraits",
+							"message": "On ne soustrait pas les taux : ce sont les coefficients qui se multiplient."
+						},
+						{
+							"answer": "{{eval:100+b}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est le coefficient cherché, en pourcentage : il reste à lui retirer cent."
+						},
+						{
+							"answer": "{{eval:-b}}",
+							"label": "Signe inversé",
+							"message": "Compare le coefficient trouvé à un : au-dessus c'est une hausse, en dessous une baisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $c$ tel que ${{eval:1+a/100;d}}\\times c={{eval:1+g/100;d}}$.",
+					"$c=\\dfrac{ {{eval:1+g/100;d}} }{ {{eval:1+a/100;d}} }={{eval:1+b/100;d}}$, soit un taux de ${{b}}\\,\\%$."
+				]
+			},
+			"hint": "Premier coefficient $\\times$ second coefficient $=$ coefficient global. Lequel des trois cherches-tu ?"
+		},
+		{
+			"statement": "Une population change une première fois, puis baisse de ${{b}}\\,\\%$. En tout, elle a {{if:g>0|augmenté|baissé}} de ${{eval:abs(g);d}}\\,\\%$.\n\nTaux de la première évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "10|20|40|50"
+				},
+				{
+					"name": "a",
+					"expression": "-30|-20|-10|10|20|30|40|50|60"
+				},
+				{
+					"name": "g",
+					"expression": "eval:a-b-a*b/100"
+				}
+			],
+			"conditions": ["g != 0", "g+b != -a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g+b;d}}",
+							"label": "Taux soustraits",
+							"message": "On ne soustrait pas les taux : ce sont les coefficients qui se multiplient."
+						},
+						{
+							"answer": "{{eval:100+a}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est le coefficient cherché, en pourcentage : il reste à lui retirer cent."
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe inversé",
+							"message": "Compare le coefficient trouvé à un : au-dessus c'est une hausse, en dessous une baisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $c$ tel que $c\\times{{eval:1-b/100;d}}={{eval:1+g/100;d}}$.",
+					"$c=\\dfrac{ {{eval:1+g/100;d}} }{ {{eval:1-b/100;d}} }={{eval:1+a/100;d}}$, soit un taux de ${{a}}\\,\\%$."
+				]
+			},
+			"hint": "Premier coefficient $\\times$ second coefficient $=$ coefficient global. Lequel des trois cherches-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "-12",
+				"g": "10"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "-12",
+				"g": "10"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les taux : ce sont les coefficients qui se multiplient."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "-12",
+				"g": "10"
+			},
+			"answers": ["88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient cherché, en pourcentage : il reste à lui retirer cent."
+			}
+		},
+		{
+			"description": "Signe inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"b": "-12",
+				"g": "10"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le coefficient trouvé à un : au-dessus c'est une hausse, en dessous une baisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20",
+				"a": "40",
+				"g": "12"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20",
+				"a": "40",
+				"g": "12"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les taux : ce sont les coefficients qui se multiplient."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20",
+				"a": "40",
+				"g": "12"
+			},
+			"answers": ["140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient cherché, en pourcentage : il reste à lui retirer cent."
+			}
+		},
+		{
+			"description": "Signe inversé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20",
+				"a": "40",
+				"g": "12"
+			},
+			"answers": ["-40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le coefficient trouvé à un : au-dessus c'est une hausse, en dessous une baisse."
+			}
+		}
+	]
+}

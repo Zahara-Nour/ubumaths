@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
+	"title": "Calculer un taux d'évolution global : cas 2",
+	"description": "Deux ou trois évolutions dans le même sens.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nombre d'abonnés d'une chaîne augmente de ${{a}}\\,\\%$, puis de ${{b}}\\,\\%$.\n\nTaux d'évolution global : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10|20|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15|20|25|30"
+				}
+			],
+			"conditions": ["100*(100+a)*(100+b)/10000-100 != 0", "mod(a*b,50) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(100+a)*(100+b)/10000-100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b;d}}",
+							"label": "Taux additionnés",
+							"message": "On n'additionne pas les taux : la seconde évolution s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "{{eval:100*(100+a)*(100+b)/10000;d}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est le coefficient global écrit en pourcentage : il reste à lui retirer cent."
+						},
+						{
+							"answer": "{{eval:100-100*(100+a)*(100+b)/10000;d}}",
+							"label": "Signe inversé",
+							"message": "Compare le coefficient global à un : au-dessus c'est une hausse, en dessous une baisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les coefficients : ${{eval:1+a/100;d}}\\times{{eval:1+b/100;d}}={{eval:(100+a)*(100+b)/10000;d}}$.",
+					"${{eval:(100+a)*(100+b)/10000;d}}-1={{eval:(100+a)*(100+b)/10000-1;d}}$, soit un taux global de ${{eval:100*(100+a)*(100+b)/10000-100;d}}\\,\\%$."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution. Par quel nombre multiplie-t-on en tout ?"
+		},
+		{
+			"statement": "Pendant les soldes, un prix baisse de ${{a}}\\,\\%$, puis encore de ${{b}}\\,\\%$.\n\nTaux d'évolution global : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "10|20|30"
+				}
+			],
+			"conditions": ["100*(100-a)*(100-b)/10000-100 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(100-a)*(100-b)/10000-100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a-b;d}}",
+							"label": "Taux additionnés",
+							"message": "On n'additionne pas les taux : la seconde évolution s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "{{eval:100*(100-a)*(100-b)/10000;d}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est le coefficient global écrit en pourcentage : il reste à lui retirer cent."
+						},
+						{
+							"answer": "{{eval:100-100*(100-a)*(100-b)/10000;d}}",
+							"label": "Signe inversé",
+							"message": "Compare le coefficient global à un : au-dessus c'est une hausse, en dessous une baisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les coefficients : ${{eval:1-a/100;d}}\\times{{eval:1-b/100;d}}={{eval:(100-a)*(100-b)/10000;d}}$.",
+					"${{eval:(100-a)*(100-b)/10000;d}}-1={{eval:(100-a)*(100-b)/10000-1;d}}$, soit un taux global de ${{eval:100*(100-a)*(100-b)/10000-100;d}}\\,\\%$."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution. Par quel nombre multiplie-t-on en tout ?"
+		},
+		{
+			"statement": "Une population augmente de ${{a}}\\,\\%$, puis de ${{b}}\\,\\%$, puis de ${{c}}\\,\\%$.\n\nTaux d'évolution global : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10|20|50"
+				},
+				{
+					"name": "b",
+					"expression": "10|20"
+				},
+				{
+					"name": "c",
+					"expression": "50|100"
+				}
+			],
+			"conditions": ["100*(100+a)*(100+b)*(100+c)/1000000-100 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*(100+a)*(100+b)*(100+c)/1000000-100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b+c;d}}",
+							"label": "Taux additionnés",
+							"message": "On n'additionne pas les taux : la seconde évolution s'applique à une valeur qui a déjà changé."
+						},
+						{
+							"answer": "{{eval:100*(100+a)*(100+b)*(100+c)/1000000;d}}",
+							"label": "Coefficient lu comme un taux",
+							"message": "C'est le coefficient global écrit en pourcentage : il reste à lui retirer cent."
+						},
+						{
+							"answer": "{{eval:100-100*(100+a)*(100+b)*(100+c)/1000000;d}}",
+							"label": "Signe inversé",
+							"message": "Compare le coefficient global à un : au-dessus c'est une hausse, en dessous une baisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les coefficients : ${{eval:1+a/100;d}}\\times{{eval:1+b/100;d}}\\times{{eval:1+c/100;d}}={{eval:(100+a)*(100+b)*(100+c)/1000000;d}}$.",
+					"${{eval:(100+a)*(100+b)*(100+c)/1000000;d}}-1={{eval:(100+a)*(100+b)*(100+c)/1000000-1;d}}$, soit un taux global de ${{eval:100*(100+a)*(100+b)*(100+c)/1000000-100;d}}\\,\\%$."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution. Par quel nombre multiplie-t-on en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "15"
+			},
+			"answers": ["38"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "15"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les taux : la seconde évolution s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "15"
+			},
+			"answers": ["138"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient global écrit en pourcentage : il reste à lui retirer cent."
+			}
+		},
+		{
+			"description": "Signe inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "15"
+			},
+			"answers": ["-38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le coefficient global à un : au-dessus c'est une hausse, en dessous une baisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "20"
+			},
+			"answers": ["-44"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "20"
+			},
+			"answers": ["-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les taux : la seconde évolution s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "20"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient global écrit en pourcentage : il reste à lui retirer cent."
+			}
+		},
+		{
+			"description": "Signe inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "20"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le coefficient global à un : au-dessus c'est une hausse, en dessous une baisse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "10",
+				"b": "20",
+				"c": "50"
+			},
+			"answers": ["98"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "10",
+				"b": "20",
+				"c": "50"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les taux : la seconde évolution s'applique à une valeur qui a déjà changé."
+			}
+		},
+		{
+			"description": "Coefficient lu comme un taux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "10",
+				"b": "20",
+				"c": "50"
+			},
+			"answers": ["198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient global écrit en pourcentage : il reste à lui retirer cent."
+			}
+		},
+		{
+			"description": "Signe inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "10",
+				"b": "20",
+				"c": "50"
+			},
+			"answers": ["-98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le coefficient global à un : au-dessus c'est une hausse, en dessous une baisse."
+			}
+		}
+	]
+}

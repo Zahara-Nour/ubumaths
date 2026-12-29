@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle bornée",
+		"point": "2-222"
+	},
+	"title": "Trouver la valeur calculée par une boucle : cas 1",
+	"description": "Le calcul utilise le compteur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```python\ns = {{a}}\nfor k in range({{n}}):\n    s = s + k\n```\n\nÀ la fin de ce programme, `s` vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "n",
+					"expression": "4..6"
+				},
+				{
+					"name": "S",
+					"expression": "eval:n*(n-1)/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+S}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+S+n}}",
+							"label": "Borne comprise",
+							"message": "La borne de droite n'est jamais atteinte : le compteur s'arrête juste avant."
+						},
+						{
+							"answer": "{{S}}",
+							"label": "Valeur de départ oubliée",
+							"message": "La variable ne part pas de zéro : relis la première ligne."
+						},
+						{
+							"answer": "{{eval:a+n-1}}",
+							"label": "Dernier tour seulement",
+							"message": "La variable garde sa valeur d'un tour à l'autre : ajoute le compteur à chaque tour."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`k` prend les valeurs de $0$ à ${{eval:n-1}}$ : la borne de droite est exclue.",
+					"Somme de ces valeurs : ${{S}}$. À la fin, `s` vaut ${{a}}+{{S}}={{eval:a+S}}$."
+				]
+			},
+			"hint": "Fais un tableau : une ligne par tour, avec la valeur du compteur et celle de la variable à la fin du tour."
+		},
+		{
+			"statement": "```python\ns = 0\nfor k in range(1, {{n}}):\n    s = s + {{c}} * k\n```\n\nÀ la fin de ce programme, `s` vaut $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "4..6"
+				},
+				{
+					"name": "S",
+					"expression": "eval:n*(n-1)/2"
+				}
+			],
+			"conditions": [
+				"(c*S) - (c*(S+n)) != 0",
+				"(c*S) - (c*(n-1)) != 0",
+				"(c*S) - (S) != 0",
+				"(c*(S+n)) - (c*(n-1)) != 0",
+				"(c*(S+n)) - (S) != 0",
+				"(c*(n-1)) - (S) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*S}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*(S+n)}}",
+							"label": "Borne comprise",
+							"message": "La borne de droite n'est jamais atteinte : le compteur s'arrête juste avant."
+						},
+						{
+							"answer": "{{eval:c*(n-1)}}",
+							"label": "Dernier tour seulement",
+							"message": "La variable garde sa valeur d'un tour à l'autre : ajoute à chaque tour."
+						},
+						{
+							"answer": "{{S}}",
+							"label": "Multiplication oubliée",
+							"message": "À chaque tour, on n'ajoute pas le compteur mais un multiple du compteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`k` prend les valeurs de $1$ à ${{eval:n-1}}$ : la borne de droite est exclue.",
+					"Somme de ces valeurs : ${{S}}$. À la fin, `s` vaut ${{c}}\\times{{S}}={{eval:c*S}}$."
+				]
+			},
+			"hint": "Fais un tableau : une ligne par tour, avec la valeur du compteur et celle de la variable à la fin du tour."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de droite n'est jamais atteinte : le compteur s'arrête juste avant."
+			}
+		},
+		{
+			"description": "Valeur de départ oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable ne part pas de zéro : relis la première ligne."
+			}
+		},
+		{
+			"description": "Dernier tour seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable garde sa valeur d'un tour à l'autre : ajoute le compteur à chaque tour."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de droite n'est jamais atteinte : le compteur s'arrête juste avant."
+			}
+		},
+		{
+			"description": "Dernier tour seulement",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable garde sa valeur d'un tour à l'autre : ajoute à chaque tour."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"n": "5",
+				"S": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque tour, on n'ajoute pas le compteur mais un multiple du compteur."
+			}
+		}
+	]
+}

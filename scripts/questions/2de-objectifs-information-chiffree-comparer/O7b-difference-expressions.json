@@ -1,0 +1,236 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > comparaison et encadrement",
+		"point": "2-264"
+	},
+	"title": "Comparer deux nombres par leur différence : cas 2",
+	"description": "Deux expressions avec x.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, on pose $A=x^2+{{eval:k*k}}$ et $B={{eval:2*k}}x$.\n\n$$A-B=(x-?)^2$$\n\nOn en déduit que, pour tout réel $x$ :\n\n```choix\nmelanger: non\n- $A\\geqslant B$\n- $A\\leqslant B$\n- cela dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*k}}",
+							"label": "Carré recopié",
+							"message": "Développe pour vérifier : le terme constant doit être le carré du nombre cherché."
+						},
+						{
+							"answer": "{{eval:2*k}}",
+							"label": "Double",
+							"message": "Développe pour vérifier : le coefficient de l'inconnue est le double du nombre cherché."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens inversé",
+							"message": "Un carré n'est jamais négatif : quel est donc le signe de la différence ?"
+						},
+						{
+							"answer": "2",
+							"label": "Dépend de x",
+							"message": "Cela ne dépend pas de $x$ : quel est le signe de la différence, quel que soit $x$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A-B=x^2-{{eval:2*k}}x+{{eval:k*k}}=(x-{{k}})^2$.",
+					"Un carré est positif ou nul, donc $A-B\\geqslant0$ : $A\\geqslant B$ pour tout réel $x$."
+				]
+			},
+			"hint": "Reconnais une identité remarquable, puis cherche le signe de la différence."
+		},
+		{
+			"statement": "Pour tout réel $x$, on pose $A=x(x+{{eval:2*k}})$ et $B=(x+{{k}})^2$.\n\n$$A-B=?$$\n\nOn en déduit que, pour tout réel $x$ :\n\n```choix\nmelanger: non\n- $A<B$\n- $A>B$\n- cela dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:k*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*k}}",
+							"label": "Signe oublié",
+							"message": "Mets le second carré développé entre parenthèses : chaque terme change de signe."
+						},
+						{
+							"answer": "-{{k}}",
+							"label": "Carré oublié",
+							"message": "Développe le carré : son terme constant est lui aussi au carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens inversé",
+							"message": "La différence est négative : lequel des deux est le plus petit ?"
+						},
+						{
+							"answer": "2",
+							"label": "Dépend de x",
+							"message": "Cela ne dépend pas de $x$ : quel est le signe de la différence, quel que soit $x$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A=x^2+{{eval:2*k}}x$ et $B=x^2+{{eval:2*k}}x+{{eval:k*k}}$.",
+					"Donc $A-B=-{{eval:k*k}}$.",
+					"La différence est négative, donc $A<B$ pour tout réel $x$."
+				]
+			},
+			"hint": "Développe les deux expressions, puis soustrais."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe pour vérifier : le terme constant doit être le carré du nombre cherché."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe pour vérifier : le coefficient de l'inconnue est le double du nombre cherché."
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : quel est donc le signe de la différence ?"
+			}
+		},
+		{
+			"description": "Dépend de x",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela ne dépend pas de $x$ : quel est le signe de la différence, quel que soit $x$ ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["-16", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets le second carré développé entre parenthèses : chaque terme change de signe."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le carré : son terme constant est lui aussi au carré."
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["-16", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La différence est négative : lequel des deux est le plus petit ?"
+			}
+		},
+		{
+			"description": "Dépend de x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["-16", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela ne dépend pas de $x$ : quel est le signe de la différence, quel que soit $x$ ?"
+			}
+		}
+	]
+}
