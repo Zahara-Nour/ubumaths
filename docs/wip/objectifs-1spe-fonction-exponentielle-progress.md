@@ -11,8 +11,8 @@ status: en cours, étape 2 (paquets)
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
-- **Prochaine action** : après cette validation, paquets du groupe « Croissance et décroissance exponentielles ».
-- **En attente de David** : valider les paquets du groupe « Étudier une fonction » (étape 2).
+- **Prochaine action** : après cette validation, écrire les 62 modèles, groupe par groupe (étape 3).
+- **En attente de David** : valider les paquets du groupe « Croissance et décroissance exponentielles » (étape 2).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
@@ -159,7 +159,7 @@ Niveaux : `37d08368` et `038b23bb` (regrouper avant de résoudre) n'ont que le n
     - Me tester, à créer, « y = ? » seul : courbe de exp au point d'abscisse a (tiré de v2 de `15d3aaa0`) ; (ax + b)e^(kx) au
       point d'abscisse 0 (tiré de v3).
 
-**Étudier une fonction : proposé le 2026-12-29, à valider.** 9 modèles à créer.
+**Étudier une fonction : validé par David le 2026-12-29.** 9 modèles à créer.
 
 15. Tableau de variations
     - M'entraîner : `c7b5130d`, `9a04eb9f`, `7697d86b`, `f61ddbbb`.
@@ -179,3 +179,35 @@ Niveaux : `37d08368` et `038b23bb` (regrouper avant de résoudre) n'ont que le n
     - M'entraîner : `4a1eb1ac`, `3fa3af6c`.
     - Me tester, un seul modèle à créer : e^(x − a) ≥ x + b, étudier la différence, donner son minimum et où il est atteint (même
       forme que `2ba6304c`, objectif 28 de « dérivation »).
+
+**Croissance et décroissance exponentielles : proposé le 2026-12-29, à valider.** 15 modèles à créer (62 en tout).
+
+19. Suite géométrique écrite avec une exponentielle
+    - M'entraîner : `11b3ff17`, `ca8f40c2`.
+    - Me tester, à créer, premier terme et raison exacts : uₙ = C e^(kn) ; forme moins directe, comme e^(2n + 1) ou 5/e^(3n).
+20. Choisir le bon modèle
+    - M'entraîner : `8135e1b0`, `6c83bcee`.
+    - Me tester, un seul modèle à créer : quatre situations à associer à quatre modèles (suite arithmétique, suite géométrique,
+      fonction affine, fonction exponentielle), sur le modèle de l'objectif 27 de « suites ».
+21. Écrire la fonction qui modélise
+    - M'entraîner : `73da0dc4`, et un modèle à créer, avec coup de pouce : C puis k.
+    - Me tester, à créer, sans ln donc avec un facteur donné sous la forme e^… : multiplié ou divisé par e^a à chaque unité de
+      temps ; multiplié ou divisé par e^a toutes les d unités, k = ± a/d.
+22. Calculer une valeur
+    - M'entraîner : `245b4eb1`, `5b1133d4`.
+    - Me tester, à créer : valeur arrondie au bout de t (tiré de v2 de `245b4eb1`) ; durée à convertir dans l'unité de t.
+23. Trouver le pourcentage d'évolution
+    - M'entraîner : `23ba48a4`, `22141fa4`.
+    - Me tester, à créer : hausse ou baisse par unité de temps (tiré de v1 de `22141fa4`, v1 de `05c03d0f`) ; sur une durée de
+      plusieurs unités (tiré de v2 de `5eba6a4c`).
+24. Trouver une durée à la calculatrice
+    - M'entraîner : `5eba6a4c`, `05c03d0f` (tableau de valeurs donné).
+    - Me tester, à créer, sans tableau : première durée entière où le seuil est passé, à la hausse ou à la baisse ; durée au
+      dixième près, comme une demi-vie.
+25. Problème concret
+    - M'entraîner, à créer, avec coup de pouce : concentration at e^(−kt), dériver, signe, maximum ; et les deux modèles neufs
+      de « Me tester ».
+    - Me tester, à créer : instant et valeur du maximum d'une concentration at e^(−kt) ; refroidissement A + B e^(−kt),
+      température de départ, température à l'instant t, vitesse à l'instant 0.
+
+`6c83bcee` n'a que le niveau 1re générale, mais sert déjà dans deux séries du chapitre.
