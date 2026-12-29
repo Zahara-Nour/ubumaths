@@ -4,7 +4,7 @@
 
 - **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
 - **Prochaine action** : les deux paquets, groupe par groupe (étape 2), en commençant par « Ensembles et symboles ».
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : valider les paquets du groupe « Ensembles et symboles » (étape 2 ci-dessous).
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -67,3 +67,32 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 Laissés hors de la liste : |x − a| > r (`37b3a637`), compter les entiers d'un intervalle (`c6634cf8`, possible dans
 « M'entraîner » du n° 15), encadrer entre deux puissances de 10 (`9f01ca57`, « M'entraîner » du n° 27), et les
 démonstrations « 1/3 n'est pas décimal » et « √2 est irrationnel », qui restent dans la série Démonstrations.
+
+## Étape 2 : les deux paquets
+
+Rien n'est découpé sur place : les « Me tester » sont des modèles neufs, à côté. (vN = variation N)
+
+**Ensembles et symboles : proposé le 2026-12-29, à valider.** 10 modèles à créer.
+
+1. Choisir le bon symbole
+   - M'entraîner : `e41081cc`, `c22d387e`, `5062197a`.
+   - Me tester, à créer, mêmes quatre choix (∈, ∉, ⊂, ⊄) : un nombre et un ensemble fini ; un ensemble écrit entre
+     accolades et un ensemble fini (singleton compris) ; deux ensembles de nombres (ℕ et ℤ).
+2. Liste des éléments
+   - M'entraîner : `99af2696`.
+   - Me tester, à créer : entiers entre deux bornes, l'une comprise, l'autre non ; diviseurs d'un entier ; multiples
+     inférieurs à un nombre (0 en est un).
+3. Réunion et intersection
+   - M'entraîner : `9724dc3d`, `0598a535`.
+   - Me tester, à créer, réunion et intersection demandées ensemble : ensembles donnés par leur liste ; ensembles
+     décrits par une phrase.
+4. Ensemble vide
+   - M'entraîner : `e7db99fc`.
+   - Me tester, à créer : cocher les ensembles vides parmi plusieurs ({0} n'en est pas un) ; écrire un ensemble qui peut
+     être vide.
+
+Un coup de pouce à ajouter : les 7 modèles publiés ci-dessus n'en ont aucun. `9724dc3d`, `0598a535`,
+`e7db99fc` et `e41081cc` servent aussi à « Term Spé · Préparation · Ensembles ».
+
+Sans coup de pouce non plus, groupes suivants : `219c9470`, `6c3ee9e6`, `1e9a534f`, `55341e85`, `f4a12cab`, `22b0a9d6`,
+`d540f96e`, `b6ece43a`, `da94a049`, `d7392618`, `30585711`, `d9a627e4`, `939153b6`, `8c31675a`, `98eee50d`.
