@@ -8,12 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; les 33 modèles neufs sont en brouillon en prod et rangés (#4844, migration `20261229190835`
-  appliquée et contrôlée : 20, 5, 6 et 2 modèles sur quatre nœuds, un point chacun).
-- **Relecture** : les 33 modèles validés par David en bloc (2026-12-29, « je valide ») ; aucun verdict noté sur la page.
-- **Prochaine action** : vérifier la publication en base, puis étape 4 (fichier d'objectifs, nouveau worktree).
-- **En attente de David** : lancer `publier-lot.ts --publier` sur les quatre dossiers
-  `scripts/questions/1gen-objectifs-exponentielles-*` (simulation verte : 10, 8, 7 et 8 brouillons).
+- **État** : étape 4 ; les 33 modèles neufs sont publiés (2026-12-29) ; le fichier des 19 objectifs
+  (`scripts/objectifs/chapitres/1_GEN-exponentielles.json`, 52 modèles) passe la simulation.
+- **Prochaine action** : objectifs écrits → les vérifier en base, puis étape 5 (retrait des séries, avec l'accord de David).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier … --publier` depuis le dépôt principal à jour ;
+  ensuite, son accord sur le retrait de 8 séries (7 Applications, 1 Problèmes) ; aucun modèle ne sort du chapitre.
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : aucun (retiré après #4844) ; prochaine PR → nouveau worktree.

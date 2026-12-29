@@ -1,0 +1,567 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Évoluer en continu au même taux : les fonctions exponentielles",
+		"id": "3962d3c0-575d-4db0-af9f-369f490f87f5"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "8b466a06-693f-4db3-8db1-ed800b62c042",
+			"titre": "1ère G · Fonctions aˣ · Définition et propriétés algébriques · Applications"
+		},
+		{
+			"id": "bc7049e4-dabf-4c45-9262-dcac6314e55e",
+			"titre": "1ère G · Fonctions aˣ · Sens de variation et courbe · Applications"
+		},
+		{
+			"id": "6c7b3888-d1b5-4194-b2f3-853baa312535",
+			"titre": "1ère G · Fonctions aˣ · Exposant 1/n · Applications"
+		},
+		{
+			"id": "3f55abc2-7382-4524-86af-b636a3a62d9b",
+			"titre": "1ère G · Fonctions aˣ · Taux d'évolution moyen · Applications"
+		},
+		{
+			"id": "1ef6ee27-840e-4551-8c98-33a3ef5662dd",
+			"titre": "1ère G · Évolution continue · Reconnaître et modéliser · Applications"
+		},
+		{
+			"id": "d530c31f-8e50-44cc-b072-69cdb58a1cdb",
+			"titre": "1ère G · Évolution continue · Reconnaître et modéliser · Problèmes"
+		},
+		{
+			"id": "c119fbcd-1e8f-4d63-816e-7d91728024ac",
+			"titre": "1ère G · Évolution continue · Ordres de grandeur · Applications"
+		},
+		{
+			"id": "dd5dd487-54e0-4a63-8553-7a26e3d95cf3",
+			"titre": "1ère G · Évolution continue · Seuil sur la courbe · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer une puissance dont l'exposant n'est pas entier",
+			"group_name": "Calculer avec des exposants non entiers",
+			"entrainer": [
+				{
+					"templateId": "e4e65a69-2710-45d1-9592-1edd100d9067",
+					"modele": "Calculer une valeur de a^x (exposant non entier)"
+				},
+				{
+					"templateId": "c6e2f05f-db31-445f-9940-d915c8a69bc4",
+					"modele": "Calculer une puissance d'exposant non entier : cas 1"
+				},
+				{
+					"templateId": "228a4c89-4dd1-4114-b4cf-45326a0f6e27",
+					"modele": "Calculer une puissance d'exposant non entier : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c6e2f05f-db31-445f-9940-d915c8a69bc4",
+					"modele": "Calculer une puissance d'exposant non entier : cas 1"
+				},
+				{
+					"templateId": "228a4c89-4dd1-4114-b4cf-45326a0f6e27",
+					"modele": "Calculer une puissance d'exposant non entier : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une expression sous la forme d'une seule puissance",
+			"group_name": "Calculer avec des exposants non entiers",
+			"entrainer": [
+				{
+					"templateId": "67cb7665-bbc1-47d0-a47d-f335281a8306",
+					"modele": "Méthode : quelle règle pour écrire sous une seule puissance (exposants réels) ?"
+				},
+				{
+					"templateId": "60971c9a-82e7-4ed5-a18a-7520b40c38b2",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants réels positifs)"
+				},
+				{
+					"templateId": "ce45a904-8ddc-47c3-9263-cca6376a25c5",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 1"
+				},
+				{
+					"templateId": "3bef25a4-9a3b-4a98-9f1e-db1bcd3bc134",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 2"
+				},
+				{
+					"templateId": "0b3e09bd-a589-4391-8e4f-fbc9c6b89f34",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 3"
+				},
+				{
+					"templateId": "7b5f1137-5eab-4ac7-9a7d-32f2541e558b",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ce45a904-8ddc-47c3-9263-cca6376a25c5",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 1"
+				},
+				{
+					"templateId": "3bef25a4-9a3b-4a98-9f1e-db1bcd3bc134",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 2"
+				},
+				{
+					"templateId": "0b3e09bd-a589-4391-8e4f-fbc9c6b89f34",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 3"
+				},
+				{
+					"templateId": "7b5f1137-5eab-4ac7-9a7d-32f2541e558b",
+					"modele": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Calculer une puissance d'exposant 1/n",
+			"group_name": "Calculer avec des exposants non entiers",
+			"entrainer": [
+				{
+					"templateId": "3a8ef5f7-402f-48a3-9ddc-aca94723bf56",
+					"modele": "Puissance d'exposant 1/n"
+				},
+				{
+					"templateId": "d9ba7504-44fd-4cfe-a13d-e1394bf2460d",
+					"modele": "Calculer une puissance d'exposant 1/n : cas 1"
+				},
+				{
+					"templateId": "f74cf88d-2602-4816-a8c1-a01164a8e14a",
+					"modele": "Calculer une puissance d'exposant 1/n : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9ba7504-44fd-4cfe-a13d-e1394bf2460d",
+					"modele": "Calculer une puissance d'exposant 1/n : cas 1"
+				},
+				{
+					"templateId": "f74cf88d-2602-4816-a8c1-a01164a8e14a",
+					"modele": "Calculer une puissance d'exposant 1/n : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver un nombre positif quand on connaît une de ses puissances",
+			"group_name": "Calculer avec des exposants non entiers",
+			"entrainer": [
+				{
+					"templateId": "3a8ef5f7-402f-48a3-9ddc-aca94723bf56",
+					"modele": "Puissance d'exposant 1/n"
+				},
+				{
+					"templateId": "f2920242-c1de-4f63-a4a3-2dc9d17c2f7f",
+					"modele": "Retrouver un nombre positif à partir d'une de ses puissances : cas 1"
+				},
+				{
+					"templateId": "b092f806-0002-4c2a-a4d8-90a694d34112",
+					"modele": "Retrouver un nombre positif à partir d'une de ses puissances : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f2920242-c1de-4f63-a4a3-2dc9d17c2f7f",
+					"modele": "Retrouver un nombre positif à partir d'une de ses puissances : cas 1"
+				},
+				{
+					"templateId": "b092f806-0002-4c2a-a4d8-90a694d34112",
+					"modele": "Retrouver un nombre positif à partir d'une de ses puissances : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner le sens de variation d'une fonction x ↦ aˣ",
+			"group_name": "Sens de variation et courbe",
+			"entrainer": [
+				{
+					"templateId": "2a9c316a-ee3d-44dc-89be-8b3b5c00ac2c",
+					"modele": "Sens de variation de la fonction x ↦ a^x"
+				},
+				{
+					"templateId": "082c2f48-4b1a-45bd-8e96-94a2bc18bd0a",
+					"modele": "Donner le sens de variation d'une fonction x ↦ aˣ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "082c2f48-4b1a-45bd-8e96-94a2bc18bd0a",
+					"modele": "Donner le sens de variation d'une fonction x ↦ aˣ"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux puissances d'un même nombre",
+			"group_name": "Sens de variation et courbe",
+			"entrainer": [
+				{
+					"templateId": "2a9c316a-ee3d-44dc-89be-8b3b5c00ac2c",
+					"modele": "Sens de variation de la fonction x ↦ a^x"
+				},
+				{
+					"templateId": "d2a9350f-473d-43b1-837e-00beb0365e11",
+					"modele": "Comparer deux puissances d'un même nombre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d2a9350f-473d-43b1-837e-00beb0365e11",
+					"modele": "Comparer deux puissances d'un même nombre"
+				}
+			]
+		},
+		{
+			"content": "Placer des points de la courbe d'une fonction exponentielle",
+			"group_name": "Sens de variation et courbe",
+			"entrainer": [
+				{
+					"templateId": "9ead685c-6032-4b2b-982d-0cadfcdf40b4",
+					"modele": "Placer des points de la courbe d'une fonction exponentielle"
+				},
+				{
+					"templateId": "10bd6969-63e0-4399-bd79-1787f9a0cf47",
+					"modele": "Placer des points de la courbe d'une fonction k × aˣ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "10bd6969-63e0-4399-bd79-1787f9a0cf47",
+					"modele": "Placer des points de la courbe d'une fonction k × aˣ"
+				}
+			]
+		},
+		{
+			"content": "Lire une image ou un antécédent sur la courbe d'une fonction exponentielle",
+			"group_name": "Sens de variation et courbe",
+			"entrainer": [
+				{
+					"templateId": "fc27769e-ad53-4b35-8b97-b0d86acef03a",
+					"modele": "Lire sur la courbe d'une fonction exponentielle"
+				},
+				{
+					"templateId": "0d5d0969-649a-4eb6-b80b-dd5321d35f66",
+					"modele": "Lire une image sur la courbe d'une fonction exponentielle"
+				},
+				{
+					"templateId": "532aa0e2-172e-41b6-86a4-113a626dff04",
+					"modele": "Lire un antécédent sur la courbe d'une fonction exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0d5d0969-649a-4eb6-b80b-dd5321d35f66",
+					"modele": "Lire une image sur la courbe d'une fonction exponentielle"
+				},
+				{
+					"templateId": "532aa0e2-172e-41b6-86a4-113a626dff04",
+					"modele": "Lire un antécédent sur la courbe d'une fonction exponentielle"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la courbe d'une fonction x ↦ aˣ",
+			"group_name": "Sens de variation et courbe",
+			"entrainer": [
+				{
+					"templateId": "065eea60-1d6d-4404-9015-f4624e661ab2",
+					"modele": "Associer une courbe à sa fonction x ↦ a^x"
+				},
+				{
+					"templateId": "4d9252b7-bb1b-41c0-821b-fba876a87462",
+					"modele": "Relier des courbes à des fonctions x ↦ aˣ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4d9252b7-bb1b-41c0-821b-fba876a87462",
+					"modele": "Relier des courbes à des fonctions x ↦ aˣ"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'expression d'une fonction exponentielle à partir de sa courbe",
+			"group_name": "Sens de variation et courbe",
+			"entrainer": [
+				{
+					"templateId": "0105b434-4680-4eef-9185-e19774863bd6",
+					"modele": "Méthode : que lire sur la courbe de x ↦ aˣ ?"
+				},
+				{
+					"templateId": "fc27769e-ad53-4b35-8b97-b0d86acef03a",
+					"modele": "Lire sur la courbe d'une fonction exponentielle"
+				},
+				{
+					"templateId": "8816d22d-b728-422d-b0d8-591337a1aca7",
+					"modele": "Trouver l'expression d'une fonction exponentielle à partir de sa courbe : cas 1"
+				},
+				{
+					"templateId": "63c0e764-1001-4145-904c-88063dd66030",
+					"modele": "Trouver l'expression d'une fonction exponentielle à partir de sa courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8816d22d-b728-422d-b0d8-591337a1aca7",
+					"modele": "Trouver l'expression d'une fonction exponentielle à partir de sa courbe : cas 1"
+				},
+				{
+					"templateId": "63c0e764-1001-4145-904c-88063dd66030",
+					"modele": "Trouver l'expression d'une fonction exponentielle à partir de sa courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver de quel pourcentage évolue une grandeur modélisée par une fonction exponentielle",
+			"group_name": "Taux d'évolution",
+			"entrainer": [
+				{
+					"templateId": "84f9823c-b49b-49f6-bc13-bb1fb275a2fc",
+					"modele": "Passer d'une raison à un pourcentage"
+				},
+				{
+					"templateId": "ee424ba8-912f-47ae-9505-aa6b0e7d9048",
+					"modele": "Trouver le pourcentage d'une évolution modélisée par une fonction exponentielle : cas 1"
+				},
+				{
+					"templateId": "3a8a3675-8fea-42af-a7ec-cca1e3f3c815",
+					"modele": "Trouver le pourcentage d'une évolution modélisée par une fonction exponentielle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ee424ba8-912f-47ae-9505-aa6b0e7d9048",
+					"modele": "Trouver le pourcentage d'une évolution modélisée par une fonction exponentielle : cas 1"
+				},
+				{
+					"templateId": "3a8a3675-8fea-42af-a7ec-cca1e3f3c815",
+					"modele": "Trouver le pourcentage d'une évolution modélisée par une fonction exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer le taux d'évolution moyen entre une valeur de départ et une valeur d'arrivée",
+			"group_name": "Taux d'évolution",
+			"entrainer": [
+				{
+					"templateId": "a2feb844-03c2-46ba-81cb-fcde80a72c45",
+					"modele": "Méthode : quel calcul pour un taux d'évolution moyen ?"
+				},
+				{
+					"templateId": "f84e23a3-36c0-4cb0-801f-3807134f307d",
+					"modele": "Calculer un taux d'évolution moyen"
+				},
+				{
+					"templateId": "8e1305a1-bed1-4713-8498-3aaf139c35ba",
+					"modele": "Calculer un taux d'évolution moyen entre un départ et une arrivée : cas 1"
+				},
+				{
+					"templateId": "2f44c901-d193-417a-9232-cd07b2e2b122",
+					"modele": "Calculer un taux d'évolution moyen entre un départ et une arrivée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8e1305a1-bed1-4713-8498-3aaf139c35ba",
+					"modele": "Calculer un taux d'évolution moyen entre un départ et une arrivée : cas 1"
+				},
+				{
+					"templateId": "2f44c901-d193-417a-9232-cd07b2e2b122",
+					"modele": "Calculer un taux d'évolution moyen entre un départ et une arrivée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer le taux d'évolution moyen de plusieurs évolutions successives",
+			"group_name": "Taux d'évolution",
+			"entrainer": [
+				{
+					"templateId": "a2feb844-03c2-46ba-81cb-fcde80a72c45",
+					"modele": "Méthode : quel calcul pour un taux d'évolution moyen ?"
+				},
+				{
+					"templateId": "a439df84-9d32-4138-bbc1-cf846616e0ca",
+					"modele": "Taux d'évolution moyen de plusieurs évolutions successives"
+				},
+				{
+					"templateId": "4eca1241-cbda-4838-a23c-101bc28c1d7f",
+					"modele": "Calculer le taux moyen quand une évolution se répète"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a439df84-9d32-4138-bbc1-cf846616e0ca",
+					"modele": "Taux d'évolution moyen de plusieurs évolutions successives"
+				},
+				{
+					"templateId": "4eca1241-cbda-4838-a23c-101bc28c1d7f",
+					"modele": "Calculer le taux moyen quand une évolution se répète"
+				}
+			]
+		},
+		{
+			"content": "Passer d'un taux annuel au taux mensuel équivalent, et inversement",
+			"group_name": "Taux d'évolution",
+			"entrainer": [
+				{
+					"templateId": "f84e23a3-36c0-4cb0-801f-3807134f307d",
+					"modele": "Calculer un taux d'évolution moyen"
+				},
+				{
+					"templateId": "9070dc0e-4a7b-4bfa-9ce1-6c5eb648f165",
+					"modele": "Passer d'un taux annuel à un taux mensuel, et inversement : cas 1"
+				},
+				{
+					"templateId": "1ee247ba-d59f-435a-bad7-c850cf2a27dc",
+					"modele": "Passer d'un taux annuel à un taux mensuel, et inversement : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9070dc0e-4a7b-4bfa-9ce1-6c5eb648f165",
+					"modele": "Passer d'un taux annuel à un taux mensuel, et inversement : cas 1"
+				},
+				{
+					"templateId": "1ee247ba-d59f-435a-bad7-c850cf2a27dc",
+					"modele": "Passer d'un taux annuel à un taux mensuel, et inversement : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre une suite géométrique et une fonction exponentielle pour modéliser une situation",
+			"group_name": "Modéliser une évolution continue",
+			"entrainer": [
+				{
+					"templateId": "bfbe4db5-2bdc-4f5d-aacb-dc113cce0362",
+					"modele": "Méthode : suite géométrique ou fonction x ↦ k × aˣ ?"
+				},
+				{
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"modele": "Reconnaître une évolution exponentielle"
+				},
+				{
+					"templateId": "01ab0bbd-8678-4b42-844d-5eb7da753ade",
+					"modele": "Choisir entre une suite géométrique et une fonction exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "01ab0bbd-8678-4b42-844d-5eb7da753ade",
+					"modele": "Choisir entre une suite géométrique et une fonction exponentielle"
+				}
+			]
+		},
+		{
+			"content": "Écrire la fonction exponentielle qui modélise une situation",
+			"group_name": "Modéliser une évolution continue",
+			"entrainer": [
+				{
+					"templateId": "4de7638a-64c5-4e4e-9809-6a222bb903bb",
+					"modele": "Modéliser une évolution par une fonction exponentielle"
+				},
+				{
+					"templateId": "ede627c8-f48c-41ef-b587-a44f9011e8f4",
+					"modele": "Écrire la fonction exponentielle qui modélise une situation : cas 1"
+				},
+				{
+					"templateId": "9034bb2f-b22b-41b7-b0a8-4fed6e2e10aa",
+					"modele": "Écrire la fonction exponentielle qui modélise une situation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ede627c8-f48c-41ef-b587-a44f9011e8f4",
+					"modele": "Écrire la fonction exponentielle qui modélise une situation : cas 1"
+				},
+				{
+					"templateId": "9034bb2f-b22b-41b7-b0a8-4fed6e2e10aa",
+					"modele": "Écrire la fonction exponentielle qui modélise une situation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une valeur à n'importe quel instant d'une évolution exponentielle",
+			"group_name": "Modéliser une évolution continue",
+			"entrainer": [
+				{
+					"templateId": "e4e65a69-2710-45d1-9592-1edd100d9067",
+					"modele": "Calculer une valeur de a^x (exposant non entier)"
+				},
+				{
+					"templateId": "80686924-efc6-4b47-afee-d9a8c31b7866",
+					"modele": "Calculer une valeur à n'importe quel instant d'une évolution exponentielle : cas 1"
+				},
+				{
+					"templateId": "442db15d-0d36-4f44-8f84-f128c545242c",
+					"modele": "Calculer une valeur à n'importe quel instant d'une évolution exponentielle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "80686924-efc6-4b47-afee-d9a8c31b7866",
+					"modele": "Calculer une valeur à n'importe quel instant d'une évolution exponentielle : cas 1"
+				},
+				{
+					"templateId": "442db15d-0d36-4f44-8f84-f128c545242c",
+					"modele": "Calculer une valeur à n'importe quel instant d'une évolution exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Estimer l'ordre de grandeur d'une quantité qui double, ou diminue de moitié, un grand nombre de fois",
+			"group_name": "Modéliser une évolution continue",
+			"entrainer": [
+				{
+					"templateId": "33098914-4128-4c9d-8ef8-36b2eef5c61e",
+					"modele": "Ordre de grandeur d'une évolution exponentielle"
+				},
+				{
+					"templateId": "2aca1b0c-b23e-4817-ba7c-2f1098791659",
+					"modele": "Estimer un ordre de grandeur à partir d'une quantité de départ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "33098914-4128-4c9d-8ef8-36b2eef5c61e",
+					"modele": "Ordre de grandeur d'une évolution exponentielle"
+				},
+				{
+					"templateId": "2aca1b0c-b23e-4817-ba7c-2f1098791659",
+					"modele": "Estimer un ordre de grandeur à partir d'une quantité de départ"
+				}
+			]
+		},
+		{
+			"content": "Lire sur un graphique à partir de quand une évolution exponentielle franchit un seuil",
+			"group_name": "Modéliser une évolution continue",
+			"entrainer": [
+				{
+					"templateId": "34a48107-64c2-49a5-9880-dd4030852c54",
+					"modele": "Méthode : seuil sur la courbe d'une fonction exponentielle (étapes)"
+				},
+				{
+					"templateId": "1a82af47-4609-4627-b1fb-295afa41d32b",
+					"modele": "Problème de seuil d'une évolution exponentielle, sur un graphique"
+				},
+				{
+					"templateId": "093019f9-8769-4e21-906a-80a077d7916a",
+					"modele": "Lire sur un graphique quand une évolution exponentielle franchit un seuil : cas 1"
+				},
+				{
+					"templateId": "d30ce4c2-3b8f-4b83-a209-9cd2aa1d1b19",
+					"modele": "Lire sur un graphique quand une évolution exponentielle franchit un seuil : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "093019f9-8769-4e21-906a-80a077d7916a",
+					"modele": "Lire sur un graphique quand une évolution exponentielle franchit un seuil : cas 1"
+				},
+				{
+					"templateId": "d30ce4c2-3b8f-4b83-a209-9cd2aa1d1b19",
+					"modele": "Lire sur un graphique quand une évolution exponentielle franchit un seuil : cas 2"
+				}
+			]
+		}
+	]
+}
