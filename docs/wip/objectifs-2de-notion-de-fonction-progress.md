@@ -9,8 +9,8 @@ status: étape 2, les paquets, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 26 objectifs en 5 groupes validée par David le 2026-12-29.
-- **Prochaine action** : après validation du groupe 1, proposer les paquets du groupe 2.
-- **En attente de David** : la validation des paquets du groupe 1, « Images et antécédents ».
+- **Prochaine action** : après validation du groupe 2, proposer le groupe 3 (paquets déjà en brouillon plus bas).
+- **En attente de David** : la validation des paquets du groupe 2, « Ensemble de définition et courbe ».
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
@@ -95,7 +95,7 @@ inéquations du premier degré étant au chapitre « équations et inéquations 
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Images et antécédents : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+**Images et antécédents : validé par David le 2026-12-29.** 13 modèles à créer.
 
 1. Traduire f(a) = b
    - M'entraîner : `6897aa8b`, `42c19a19`, O1a.
@@ -119,3 +119,48 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 - Pas pris : `7c7b7593` (3e) mélange images et antécédents, il reste dans le Bilan ; `37f39db3` demande √12, il sert au
   chapitre des fonctions de référence.
 - `af6aa5ef` seulement pour s'entraîner : sa variation 2 développe (n + 1)², or le calcul algébrique vient après.
+
+**Ensemble de définition et courbe : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+
+6. Lire l'ensemble de définition sur une courbe
+   - M'entraîner : `345beb60`, O6a à O6c.
+   - Me tester, à créer, même énoncé : O6a, un seul morceau, bouts pleins ou vides ; O6b, deux morceaux ; O6c, une
+     courbe qui continue sans fin.
+7. Ensemble de définition d'un quotient
+   - M'entraîner : `9723b1e4`, O7a à O7c.
+   - Me tester, à créer, même énoncé : O7a, dénominateur ax + b ; O7b, dénominateur produit de deux facteurs ; O7c,
+     dénominateur x² − a² ou x² + c (deux valeurs interdites ou aucune).
+8. Dire si un point est sur la courbe
+   - M'entraîner : `effef972`, `bcfbf5f8` (fait d'abord calculer l'image), O8a, O8b.
+   - Me tester, à créer, « coche les points de la courbe » : O8a, second degré, abscisses négatives, coordonnées
+     échangées parmi les pièges ; O8b, quotient.
+9. Trouver la coordonnée manquante
+   - M'entraîner : `effef972`, `ddc60d24`, O9a à O9c.
+   - Me tester, à créer : O9a, l'ordonnée ; O9b, l'abscisse ; O9c, les points où la courbe coupe les axes.
+10. Au-dessus ou en dessous d'une courbe
+    - M'entraîner : `effef972`, `0eb2056b`, O10a.
+    - Me tester, à créer : O10a, par le calcul, courbe qui n'est pas une droite, ordonnées négatives comprises.
+11. Couples d'un produit cartésien
+    - M'entraîner et me tester : `db8b5dc8`. Rien à créer.
+
+Pas pris : `7c07749c` (3e), oui / non sans calcul demandé ; `2f7df238` et `0f524b2e` (T_SPE), notation A² et accolades.
+
+### Brouillon des groupes 3 à 5 (pas encore proposé à David)
+
+12. f(x) = g(x) : `406fd9a8` ; O12a, deux ou trois solutions ; O12b, une seule ou aucune.
+13. f(x) < k : `2e6abac2`, `95ee57c8` ; O13a, un intervalle ; O13b, une réunion ; O13c, aucune solution ou toutes.
+14. f(x) < g(x) : `2e6abac2`, `7efd2e76` ; O14a, un intervalle ; O14b, une réunion.
+15. Encadrer une solution : `9f46a440` dans les deux ; O15a, f(x) = k au tableur.
+16. Inéquation au tableau : `6f84bbd9` dans les deux ; O16a, f(x) < k.
+17. Choisir la méthode : `02977291` ; mêmes choix partout : O17a, courbe seule ; O17b, valeur exacte ; O17c, valeur
+    approchée d'une équation qu'on ne sait pas résoudre.
+18. Exprimer une grandeur : `cb545bd7` et `2c7c2bc1` (4e) ; O18a, affine ; O18b, aire à périmètre fixé ; O18c, aire
+    par soustraction.
+19. Valeurs possibles de la variable : O19a, une longueur dans une figure ; O19b, une autre grandeur (temps, nombre).
+20. Programme de calcul : `e75e03f3`, `15dd2a0f` (4e) ; O20a, parenthèses ; O20b, avec un carré.
+21. Interpréter une courbe : `1101af87`, `4e2defd2` (3e) ; O21a, valeur et instant ; O21b, durée au-dessus d'un seuil.
+22. Problème : `2067e731`, `2d014bcb` ; O22a, affine ; O22b, aire.
+23. Appel Python : `8d46dd50`, `da04078f` ; O23a, plusieurs arguments ; O23b, appels combinés, f(f(2)).
+24. Écrire : `c84a1b13` dans les deux, `6afa0305` ; O24a, avec `if` / `else`.
+25. Comprendre : `e4784c78` ; O25a, condition ; O25b, `for` ; O25c, `while`.
+26. Compléter ou modifier : `333c2268`, `5a0a2ea8` ; O26a, compléter ; O26b, corriger une fonction fausse.
