@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": null
+	},
+	"title": "Calculer f(n + 1) pour une fonction affine",
+	"description": "f(n + 1), f(n − 1) et f(2n).",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\nSous forme développée et réduite, $f(n+1)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+b != 0", "b+1 != 0", "a+1 != 0", "a != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}n{{eval:a+b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}n{{eval:b+1;+}}",
+							"label": "f(n) + 1",
+							"message": "Tu as ajouté $1$ au résultat : c'est $x$ qu'il faut remplacer."
+						},
+						{
+							"answer": "{{eval:a+1}}n{{b;+}}",
+							"label": "Coefficient augmenté",
+							"message": "Le nombre ${{a}}$ multiplie toute la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f(n+1)={{a}}(n+1){{b;+}}={{a}}n{{a;+}}{{b;+}}={{a}}n{{eval:a+b;+}}$"]
+			},
+			"hint": "Remplace $x$ par toute la parenthèse, puis développe."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\nSous forme développée et réduite, $f(n-1)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+b != 0", "b-a != 0", "b-1 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}n{{eval:b-a;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}n{{eval:b-1;+}}",
+							"label": "f(n) − 1",
+							"message": "Tu as retiré $1$ au résultat : c'est $x$ qu'il faut remplacer."
+						},
+						{
+							"answer": "{{a}}n{{eval:a+b;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe du produit ${{a}}\\times(-1)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f(n-1)={{a}}(n-1){{b;+}}={{a}}n{{eval:-a;+}}{{b;+}}={{a}}n{{eval:b-a;+}}$"]
+			},
+			"hint": "Remplace $x$ par toute la parenthèse, puis développe."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\nSous forme développée et réduite, $f(2n)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 2", "a+2 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}n{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}n{{eval:2*b;+}}",
+							"label": "2f(n)",
+							"message": "Seul $x$ est remplacé : le terme ${{b}}$ ne double pas."
+						},
+						{
+							"answer": "{{eval:a+2}}n{{b;+}}",
+							"label": "Somme au lieu du produit",
+							"message": "On multiplie ${{a}}$ par $2$, on ne l'ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f(2n)={{a}}\\times 2n{{b;+}}={{eval:2*a}}n{{b;+}}$"]
+			},
+			"hint": "Remplace $x$ par $2n$ : seul le terme en $x$ change."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3n+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "f(n) + 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3n+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $1$ au résultat : c'est $x$ qu'il faut remplacer."
+			}
+		},
+		{
+			"description": "Coefficient augmenté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["4n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $3$ multiplie toute la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3n-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "f(n) − 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré $1$ au résultat : c'est $x$ qu'il faut remplacer."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3n+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit $3\\times(-1)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6n+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2f(n)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6n+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $x$ est remplacé : le terme $4$ ne double pas."
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["5n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie $3$ par $2$, on ne l'ajoute pas."
+			}
+		}
+	]
+}

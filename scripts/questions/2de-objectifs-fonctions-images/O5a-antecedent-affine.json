@@ -1,0 +1,244 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Calculer l'antécédent d'un nombre : fonction affine",
+	"description": "Réponse entière, puis fractionnaire.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\nL'antécédent de ${{k}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*n+b"
+				}
+			],
+			"conditions": [
+				"((k-b)/a) - (a*k+b) != 0",
+				"((k-b)/a) - ((k+b)/a) != 0",
+				"((k-b)/a) - (k-b) != 0",
+				"(a*k+b) - ((k+b)/a) != 0",
+				"(a*k+b) - (k-b) != 0",
+				"((k+b)/a) - (k-b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k+b}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ${{k}}$ : ici, ${{k}}$ est le résultat."
+						},
+						{
+							"answer": "{{eval:(k+b)/a}}",
+							"label": "Terme passé avec le mauvais signe",
+							"message": "Pour isoler le terme en $x$, fais la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:k-b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On résout ${{a}}x{{b;+}}={{k}}$.", "${{a}}x={{eval:k-b}}$, donc $x={{n}}$."]
+			},
+			"hint": "Un antécédent de ${{k}}$ est une solution de l'équation $f(x)={{k}}$."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{a}}x{{b;+}}$.\n\nL'antécédent de ${{k}}$ par $f$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"mod(k-b,a) != 0",
+				"((k-b)/a) - (a*k+b) != 0",
+				"((k-b)/a) - ((k+b)/a) != 0",
+				"((k-b)/a) - (k-b) != 0",
+				"(a*k+b) - ((k+b)/a) != 0",
+				"(a*k+b) - (k-b) != 0",
+				"((k+b)/a) - (k-b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(k-b)/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k+b}}",
+							"label": "Image calculée",
+							"message": "Tu as calculé l'image de ${{k}}$ : ici, ${{k}}$ est le résultat."
+						},
+						{
+							"answer": "{{eval:(k+b)/a}}",
+							"label": "Terme passé avec le mauvais signe",
+							"message": "Pour isoler le terme en $x$, fais la même opération des deux côtés."
+						},
+						{
+							"answer": "{{eval:k-b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{a}}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout ${{a}}x{{b;+}}={{k}}$.",
+					"${{a}}x={{eval:k-b}}$, donc $x={{eval:(k-b)/a}}$."
+				]
+			},
+			"hint": "Un antécédent de ${{k}}$ est une solution de l'équation $f(x)={{k}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"n": "-4",
+				"k": "-7"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"n": "-4",
+				"k": "-7"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $-7$ : ici, $-7$ est le résultat."
+			}
+		},
+		{
+			"description": "Terme passé avec le mauvais signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"n": "-4",
+				"k": "-7"
+			},
+			"answers": ["-\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler le terme en $x$, fais la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"n": "-4",
+				"k": "-7"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image de $1$ : ici, $1$ est le résultat."
+			}
+		},
+		{
+			"description": "Terme passé avec le mauvais signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler le terme en $x$, fais la même opération des deux côtés."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "1"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $4$."
+			}
+		}
+	]
+}

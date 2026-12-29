@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": null
+	},
+	"title": "Calculer une image avec la formule d'une fonction : cas 3",
+	"description": "Quotient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{x{{c;+}}}$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "t",
+					"expression": "eval:a*n+b"
+				},
+				{
+					"name": "s",
+					"expression": "eval:n+c"
+				}
+			],
+			"conditions": [
+				"s != 0",
+				"t != 0",
+				"abs(s) != 1",
+				"abs(s) != abs(t)",
+				"(t/s) - (a*n+b/s) != 0",
+				"(s/t) - (a*n+b/s) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s/t}}",
+							"label": "Quotient renversé",
+							"message": "Le résultat du haut se divise par celui du bas, pas l'inverse."
+						},
+						{
+							"answer": "{{eval:a*n+b/s}}",
+							"label": "Seul le dernier terme divisé",
+							"message": "Tout le numérateur est divisé : calcule-le d'abord en entier."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Numérateur : ${{a}}\\times({{n}}){{b;+}}={{t}}$. Dénominateur : ${{n}}{{c;+}}={{s}}$.",
+					"$f({{n}})=\\dfrac{ {{t}} }{ {{s}} }{{if:gcd(abs(t),abs(s))-min(0,s)>1|={{eval:t/s}}}}$"
+				]
+			},
+			"hint": "Calcule séparément le numérateur et le dénominateur, puis divise."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{t}} }{x^2{{c;+}}}$.\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:n^2+c"
+				},
+				{
+					"name": "r",
+					"expression": "eval:c-n^2"
+				}
+			],
+			"conditions": ["r != 0", "abs(t) != s", "(s/t) - (t/r) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s/t}}",
+							"label": "Quotient renversé",
+							"message": "Le résultat du haut se divise par celui du bas, pas l'inverse."
+						},
+						{
+							"answer": "{{eval:t/r}}",
+							"label": "Carré négatif",
+							"message": "Le carré d'un nombre négatif est positif."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur : $({{n}})^2{{c;+}}={{eval:n^2}}{{c;+}}={{s}}$.",
+					"$f({{n}})=\\dfrac{ {{t}} }{ {{s}} }{{if:gcd(abs(t),abs(s))-min(0,s)>1|={{eval:t/s}}}}$"
+				]
+			},
+			"hint": "Calcule d'abord le dénominateur, avec ${{n}}$ entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5",
+				"n": "-3",
+				"t": "-5",
+				"s": "2"
+			},
+			"answers": ["-\\frac{5}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5",
+				"n": "-3",
+				"t": "-5",
+				"s": "2"
+			},
+			"answers": ["-\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat du haut se divise par celui du bas, pas l'inverse."
+			}
+		},
+		{
+			"description": "Seul le dernier terme divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5",
+				"n": "-3",
+				"t": "-5",
+				"s": "2"
+			},
+			"answers": ["-\\frac{11}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tout le numérateur est divisé : calcule-le d'abord en entier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "6",
+				"c": "5",
+				"n": "-2",
+				"s": "9",
+				"r": "1"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "6",
+				"c": "5",
+				"n": "-2",
+				"s": "9",
+				"r": "1"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat du haut se divise par celui du bas, pas l'inverse."
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 1,
+			"variables": {
+				"t": "6",
+				"c": "5",
+				"n": "-2",
+				"s": "9",
+				"r": "1"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		}
+	]
+}

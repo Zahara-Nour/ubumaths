@@ -1,0 +1,286 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "2-491"
+	},
+	"title": "Lire une image sur une courbe : cas 2",
+	"description": "Axes gradués de 2 en 2, puis de 0,5 en 0,5.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: -12 ; 12\ngrille: 1 ; 2\nf(x) = 2*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole ; axe des ordonnées gradué de 2 en 2.\n```\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "u",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n",
+					"expression": "eval:h+u"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k+c*u*u"
+				},
+				{
+					"name": "y",
+					"expression": "eval:2*w"
+				}
+			],
+			"conditions": ["(y) - (n) != 0", "(y) - (-y) != 0", "(n) - (-y) != 0", "w != 0", "w != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Abscisse recopiée",
+							"message": "Tu as donné l'abscisse du point : l'image est son ordonnée."
+						},
+						{
+							"answer": "{{eval:-y;d}}",
+							"label": "Signe perdu",
+							"message": "Le point est-il au-dessus ou en dessous de l'axe des abscisses ? Vérifie le signe."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Carreaux comptés",
+							"message": "Regarde les nombres écrits sur l'axe des ordonnées : un carreau ne vaut pas $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée ${{y;d}}$ : $f({{n}})={{y;d}}$."
+				]
+			},
+			"hint": "Pars de l'abscisse ${{n}}$, rejoins la courbe, puis lis l'ordonnée du point."
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: -3 ; 3\ngrille: 1 ; 0.5\nf(x) = 0.5*({{k}}+({{c}})*(x-({{h}}))^2) sur [{{eval:h-2}} ; {{eval:h+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, en forme de parabole ; axe des ordonnées gradué de 0,5 en 0,5.\n```\n\n$f({{n}})=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "u",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n",
+					"expression": "eval:h+u"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k+c*u*u"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w/2"
+				}
+			],
+			"conditions": ["(y) - (n) != 0", "(y) - (-y) != 0", "(n) - (-y) != 0", "w != 0", "w != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Abscisse recopiée",
+							"message": "Tu as donné l'abscisse du point : l'image est son ordonnée."
+						},
+						{
+							"answer": "{{eval:-y;d}}",
+							"label": "Signe perdu",
+							"message": "Le point est-il au-dessus ou en dessous de l'axe des abscisses ? Vérifie le signe."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Carreaux comptés",
+							"message": "Regarde les nombres écrits sur l'axe des ordonnées : un carreau ne vaut pas $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{n}}$ a pour ordonnée ${{y;d}}$ : $f({{n}})={{y;d}}$."
+				]
+			},
+			"hint": "Pars de l'abscisse ${{n}}$, rejoins la courbe, puis lis l'ordonnée du point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-6"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Abscisse recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-6"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse du point : l'image est son ordonnée."
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est-il au-dessus ou en dessous de l'axe des abscisses ? Vérifie le signe."
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 0,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-6"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les nombres écrits sur l'axe des ordonnées : un carreau ne vaut pas $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-1.5"
+			},
+			"answers": ["-1.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Abscisse recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-1.5"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse du point : l'image est son ordonnée."
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-1.5"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point est-il au-dessus ou en dessous de l'axe des abscisses ? Vérifie le signe."
+			}
+		},
+		{
+			"description": "Carreaux comptés",
+			"variationIndex": 1,
+			"variables": {
+				"h": "1",
+				"k": "1",
+				"c": "-1",
+				"u": "-2",
+				"n": "-1",
+				"w": "-3",
+				"y": "-1.5"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les nombres écrits sur l'axe des ordonnées : un carreau ne vaut pas $1$."
+			}
+		}
+	]
+}

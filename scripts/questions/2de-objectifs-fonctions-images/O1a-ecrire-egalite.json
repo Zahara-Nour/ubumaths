@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": null
+	},
+	"title": "Écrire une égalité f(a) = b à partir d'une phrase",
+	"description": "Avec « image » et « antécédent ».",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{a}}$ est un antécédent de ${{b}}$ par la fonction $f$.\n\n$f(?)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Après le signe égal, on écrit l'image, pas l'antécédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'antécédent est ${{a}}$, l'image est ${{b}}$.", "Donc $f({{a}})={{b}}$."]
+			},
+			"hint": "Quel est le nombre de départ ? Quel est le résultat ?"
+		},
+		{
+			"statement": "L'image de ${{a}}$ par la fonction $f$ est ${{b}}$.\n\n$f(?)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Après le signe égal, on écrit l'image, pas l'antécédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'image est ${{b}}$ : c'est le résultat.", "Donc $f({{a}})={{b}}$."]
+			},
+			"hint": "Quel est le nombre de départ ? Quel est le résultat ?"
+		},
+		{
+			"statement": "${{b}}$ a pour antécédent ${{a}}$ par la fonction $f$.\n\n$f(?)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Après le signe égal, on écrit l'image, pas l'antécédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'antécédent est ${{a}}$, l'image est ${{b}}$.", "Donc $f({{a}})={{b}}$."]
+			},
+			"hint": "Quel est le nombre de départ ? Quel est le résultat ?"
+		},
+		{
+			"statement": "Par la fonction $f$, ${{a}}$ a pour image ${{b}}$.\n\n$f(?)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["(a) - (b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Image et antécédent échangés",
+							"message": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Image et antécédent échangés",
+							"message": "Après le signe égal, on écrit l'image, pas l'antécédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'image est ${{b}}$ : c'est le résultat.", "Donc $f({{a}})={{b}}$."]
+			},
+			"hint": "Quel est le nombre de départ ? Quel est le résultat ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après le signe égal, on écrit l'image, pas l'antécédent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après le signe égal, on écrit l'image, pas l'antécédent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après le signe égal, on écrit l'image, pas l'antécédent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre les parenthèses, on écrit l'antécédent, pas l'image."
+			}
+		},
+		{
+			"description": "Image et antécédent échangés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après le signe égal, on écrit l'image, pas l'antécédent."
+			}
+		}
+	]
+}
