@@ -8,14 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées (14 objectifs, 3 groupes de paquets). Étape 3 : les 5 modèles neufs sont en brouillon en
-  prod (créés par David le 2026-12-29) ; migration de rangement dans la PR de cette branche.
-- **Prochaine action** : merger, `pnpm db:migrate`, vérifier en prod, donner les adresses de relecture ; puis étape 4, fichier
-  des objectifs `scripts/objectifs/chapitres/1_GEN-independance.json`, généré depuis les paquets ci-dessous.
-- **En attente de David** : relire les 5 brouillons dans `/dev/modeles`, puis les publier.
+- **État** : étapes 1 et 2 validées. Étape 3 : PR #4837 mergée le 2026-12-29, les 5 modèles neufs sont en brouillon en prod,
+  rangés (migration `20261229155943` appliquée et vérifiée), simulation de publication verte. Étape 4 : le fichier
+  `scripts/objectifs/chapitres/1_GEN-independance.json` est généré (14 objectifs, 67 modèles, titres conformes à la base).
+- **Prochaine action** : une fois les 5 modèles publiés, simuler `creer-objectifs-chapitre.ts` (0 refus attendu), PR, puis
+  David lance `--publier`. Ensuite, étape 5 : proposer les séries à retirer.
+- **En attente de David** : relire les 5 brouillons dans `/dev/modeles`, puis les publier (`publier-lot.ts --publier`).
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance`.
+- **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [quantifier le hasard, 1re spé](../archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md).
