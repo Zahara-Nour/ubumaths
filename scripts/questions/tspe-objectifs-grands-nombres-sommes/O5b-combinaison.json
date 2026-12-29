@@ -65,7 +65,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Par indépendance, $V({{a}}X+{{b}}Y)=V({{a}}X)+V({{b}}Y)={{a}}^2V(X)+{{b}}^2V(Y)$.",
+					"Par indépendance, $V({{a}}X+{{b}}Y)=V({{a}}X)+V({{b}}Y)$.",
+					"De plus, $V({{a}}X)={{a}}^2V(X)$ et $V({{b}}Y)={{b}}^2V(Y)$.",
 					"$V({{a}}X+{{b}}Y)={{eval:a^2}}\\times{{u}}+{{eval:b^2}}\\times{{w}}={{eval:a^2*u+b^2*w}}$."
 				]
 			},
@@ -116,7 +117,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Par indépendance, $V({{a}}X-{{b}}Y)=V({{a}}X)+V(-{{b}}Y)={{a}}^2V(X)+(-{{b}})^2V(Y)$.",
+					"Par indépendance, $V({{a}}X-{{b}}Y)=V({{a}}X)+V(-{{b}}Y)$.",
+					"De plus, $V({{a}}X)={{a}}^2V(X)$ et $V(-{{b}}Y)=(-{{b}})^2V(Y)$.",
 					"$V({{a}}X-{{b}}Y)={{eval:a^2}}\\times{{u}}+{{eval:b^2}}\\times{{w}}={{eval:a^2*u+b^2*w}}$."
 				]
 			},

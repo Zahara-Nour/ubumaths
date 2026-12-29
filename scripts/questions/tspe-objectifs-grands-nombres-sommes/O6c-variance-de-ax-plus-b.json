@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un taxi demande $4$ € de prise en charge et $2$ € par kilomètre. La longueur d'une course, en kilomètres, est une variable aléatoire $X$. On connaît $V(X)$. Le prix d'une course est $C=2X+4$.\n\nQuelle propriété donne $V(C)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"statement": "Un taxi demande $4$ € de prise en charge et $2$ € par kilomètre. La longueur d'une course, en kilomètres, est une variable aléatoire $X$. On connaît $V(X)$. Le prix d'une course est $C=2X+4$.\n\nQuelle propriété donne $V(C)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -55,7 +55,7 @@
 			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
 		},
 		{
-			"statement": "Un élève commence avec $20$ points et perd $3$ points par erreur. Son nombre d'erreurs est une variable aléatoire $X$. On connaît $V(X)$. Sa note est $N=20-3X$.\n\nQuelle propriété donne $V(N)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"statement": "Un élève commence avec $20$ points et perd $3$ points par erreur. Son nombre d'erreurs est une variable aléatoire $X$. On connaît $V(X)$. Sa note est $N=20-3X$.\n\nQuelle propriété donne $V(N)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

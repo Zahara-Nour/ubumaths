@@ -48,7 +48,7 @@ H26="Écris que le majorant de l'inégalité de concentration est inférieur ou 
 AD=('Arrondi par défaut',"Cette valeur est trop petite : arrondis à l'entier supérieur.")
 def taille(st,vs,v,dl,errs,et=(),conds=(),r='a/100'):
     x='(%s)/((%s)*(%s)^2)'%(v,r,dl)
-    return V(P(st),vs,B(e(CEIL(x)),(e('floor(%s)'%x),*AD),*[(e(CEIL(a)),l,m) for a,l,m in errs]),list(et)+["On veut $"+fr(d(v),r'n\times'+d(dl)+'^2')+r"\leqslant"+d(r)+r"$, c'est-à-dire $n\geqslant"+fr(d(v),d(r)+r'\times'+d(dl)+'^2')+r"\approx"+d('round(10*(%s))/10'%x)+"$.","Le plus petit entier qui convient est ${{eval:"+CEIL(x)+"}}$."],H26,['floor(%s) != %s'%(x,x)]+list(conds))
+    return V(P(st),vs,B(e(CEIL(x)),(e('floor(%s)'%x),*AD),*[(e(CEIL(a)),l,m) for a,l,m in errs]),list(et)+["On veut $"+fr(d(v),r'n\times'+d(dl)+'^2')+r"\leqslant"+d(r)+"$.",r"Cela revient à $n\geqslant"+fr(d(v),d(r)+r'\times'+d(dl)+'^2')+r"\approx"+d('round(10*(%s))/10'%x)+"$.","Le plus petit entier qui convient est ${{eval:"+CEIL(x)+"}}$."],H26,['floor(%s) != %s'%(x,x)]+list(conds))
 def dd(v,dl,r='a/100'): return ('(%s)/((%s)*(%s))'%(v,r,dl),*D2)
 FIN="L'inégalité de concentration le garantit à partir de $n=?$."
 M(G,'O26a-variance-donnee',T26%1,"La variance est donnée.",CON,'TSPE-533',3,150,[
@@ -73,13 +73,13 @@ H27="Écris que le majorant de l'inégalité de concentration est égal au risqu
 def prec(st,q):
     v='n*a*k^2/10000'
     return V(P(st,IC,q),{**cas('c',[(100,10),(400,20),(900,30),(1600,40),(2500,50)],'n r'),'a':'1|5|10','k':'1..9'},D_('k/10',('k^2/100',*RA),('r*k/10','n oublié',"Divise aussi la variance par ${{n}}$.")),
-      ["On veut $"+fr(d(v),r'{{n}}\times\delta^2')+r"\leqslant"+d('a/100')+r"$, c'est-à-dire $\delta^2\geqslant"+fr(d(v),r'{{n}}\times'+d('a/100'))+"="+d('k^2/100')+"$.",r"Donc $\delta\geqslant\sqrt{ "+d('k^2/100')+" }="+d('k/10')+"$."],H27,[v+' >= 0.2',v+' <= 40'])
+      ["On veut $"+fr(d(v),r'{{n}}\times\delta^2')+r"\leqslant"+d('a/100')+"$.",r"Cela revient à $\delta^2\geqslant"+fr(d(v),r'{{n}}\times'+d('a/100'))+"="+d('k^2/100')+"$.",r"Donc $\delta\geqslant\sqrt{ "+d('k^2/100')+" }="+d('k/10')+"$."],H27,[v+' >= 0.2',v+' <= 40'])
 v27='n*a*k^2/10000'
 g27=lambda x:prec("$M$ est la moyenne d'un échantillon de taille ${{n}}$ d'une loi d'espérance $\\mu$ et de variance $"+d(v27)+"$.",r"$"+MU%(r'\mu',r'\delta')+r"\leqslant"+d('a/100')+r"$ dès que $\delta\geqslant?$.")
 CF=cas('c',[(2,1600,1,10),(2,400,4,10),(5,2500,1,10),(5,1000,10,5),(5,500,5,10),(5,2000,5,5),(2,1280,5,5),(8,1600,1,10),(1,900,1,10),(9,900,1,10),(1,3600,1,5),(8,6400,1,5),(9,360,10,5),(1,180,5,10)],'t n a k')
 def pf(st):
     return V(P(st,IC,r"$P\left(\left|F-"+d('t/10')+r"\right|\geqslant\delta\right)\leqslant"+d('a/100')+r"$ dès que $\delta\geqslant?$."),CF,D_('k/100',('k^2/10000',*RA),(PQ+'/(n*k/100)','Risque oublié',"Le risque $"+d('a/100')+"$ doit intervenir dans le calcul.")),
-      vp+["On veut $"+fr(d(PQ),r'{{n}}\times\delta^2')+r"\leqslant"+d('a/100')+r"$, c'est-à-dire $\delta^2\geqslant"+fr(d(PQ),r'{{n}}\times'+d('a/100'))+"="+d('k^2/10000')+"$.",r"Donc $\delta\geqslant\sqrt{ "+d('k^2/10000')+" }="+d('k/100')+"$."],H27)
+      vp+["On veut $"+fr(d(PQ),r'{{n}}\times\delta^2')+r"\leqslant"+d('a/100')+"$.",r"Cela revient à $\delta^2\geqslant"+fr(d(PQ),r'{{n}}\times'+d('a/100'))+"="+d('k^2/10000')+"$.",r"Donc $\delta\geqslant\sqrt{ "+d('k^2/10000')+" }="+d('k/100')+"$."],H27)
 M(G,'O27a-entrainement',T27+" : entrainement","Variance donnée, puis fréquence de succès.",CON,'TSPE-533',3,150,[g27(0),pf("On lance ${{n}}$ fois une punaise, qui tombe sur la pointe avec la probabilité $"+d('t/10')+"$. $F$ est la fréquence des lancers où elle tombe sur la pointe.")])
 M(G,'O27b-precision',T27,"Précision garantie, la taille et le risque sont donnés.",CON,'TSPE-533',3,150,[
  prec("La longueur d'une vis, en millimètres, a pour variance $"+d(v27)+"$. On mesure ${{n}}$ vis, de façon indépendante. $M$ est la moyenne des longueurs, $\\mu$ l'espérance.",r"La probabilité que $M$ s'écarte de $\mu$ d'au moins $\delta$ est inférieure ou égale à $"+d('a/100')+r"$ dès que $\delta\geqslant?$."),

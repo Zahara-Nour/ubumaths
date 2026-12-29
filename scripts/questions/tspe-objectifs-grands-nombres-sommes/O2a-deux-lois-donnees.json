@@ -66,7 +66,7 @@
 			"correction": {
 				"steps": [
 					"Trois couples de valeurs donnent $2$ : $(0\\,;2)$, $(1\\,;1)$ et $(2\\,;0)$.",
-					"Par indépendance, $P(X+Y=2)={{eval:a/10;d}}\\times{{eval:(10-c-g)/10;d}}+{{eval:b/10;d}}\\times{{eval:g/10;d}}+{{eval:(10-a-b)/10;d}}\\times{{eval:c/10;d}}={{eval:(a*(10-c-g)+b*g+(10-a-b)*c)/100;d}}$."
+					"Les variables sont indépendantes : la probabilité est ${{eval:a/10;d}}\\times{{eval:(10-c-g)/10;d}}+{{eval:b/10;d}}\\times{{eval:g/10;d}}+{{eval:(10-a-b)/10;d}}\\times{{eval:c/10;d}}={{eval:(a*(10-c-g)+b*g+(10-a-b)*c)/100;d}}$."
 				]
 			},
 			"hint": "Quels couples de valeurs de $X$ et de $Y$ donnent cette somme ?"
@@ -117,7 +117,7 @@
 			"correction": {
 				"steps": [
 					"Deux couples de valeurs donnent $2$ : $(1\\,;1)$ et $(2\\,;0)$.",
-					"Par indépendance, $P(X+Y=2)={{eval:a/10;d}}\\times{{eval:g/10;d}}+{{eval:b/10;d}}\\times{{eval:c/10;d}}={{eval:(a*g+b*c)/100;d}}$."
+					"Les variables sont indépendantes : la probabilité est ${{eval:a/10;d}}\\times{{eval:g/10;d}}+{{eval:b/10;d}}\\times{{eval:c/10;d}}={{eval:(a*g+b*c)/100;d}}$."
 				]
 			},
 			"hint": "Quels couples de valeurs de $X$ et de $Y$ donnent cette somme ?"

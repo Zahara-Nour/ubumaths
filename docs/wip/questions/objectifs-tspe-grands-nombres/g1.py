@@ -29,10 +29,10 @@ ind="Deux variables aléatoires **indépendantes** $X$ et $Y$ suivent les lois d
 M(G,'O2a-deux-lois-donnees',T2%1,"Les deux lois sont données par des tableaux.",SOM,'TSPE-518',2,120,[
  V(P(ind,tab('X',px(0,d('a/10'),d('b/10'),d('(10-a-b)/10'))),tab('Y',px(0,d('c/10'),d('g/10'),d('(10-c-g)/10'))),"$P(X+Y=2)=?$"),LOI,
   D_('(a*(10-c-g)+b*g+(10-a-b)*c)/100',('b*g/100','Un seul couple',UNS),('(a*(10-c-g)+b*g)/100','Un couple oublié',UNS),('2',*AD)),
-  ["Trois couples de valeurs donnent $2$ : $(0\\,;2)$, $(1\\,;1)$ et $(2\\,;0)$.",r"Par indépendance, $P(X+Y=2)="+d('a/10')+r"\times"+d('(10-c-g)/10')+"+"+d('b/10')+r"\times"+d('g/10')+"+"+d('(10-a-b)/10')+r"\times"+d('c/10')+"="+d('(a*(10-c-g)+b*g+(10-a-b)*c)/100')+"$."],H2,['a+b <= 9','c+g <= 9']),
+  ["Trois couples de valeurs donnent $2$ : $(0\\,;2)$, $(1\\,;1)$ et $(2\\,;0)$.",r"Les variables sont indépendantes : la probabilité est $"+d('a/10')+r"\times"+d('(10-c-g)/10')+"+"+d('b/10')+r"\times"+d('g/10')+"+"+d('(10-a-b)/10')+r"\times"+d('c/10')+"="+d('(a*(10-c-g)+b*g+(10-a-b)*c)/100')+"$."],H2,['a+b <= 9','c+g <= 9']),
  V(P(ind,tab('X',px(1,d('a/10'),d('b/10'),d('(10-a-b)/10'))),tab('Y',px(0,d('c/10'),d('g/10'),d('(10-c-g)/10'))),"$P(X+Y=2)=?$"),LOI,
   D_('(a*g+b*c)/100',('a*g/100','Un couple oublié',UNS),('b*c/100','Un couple oublié',UNS),('(a+g+b+c)/10',*AD)),
-  ["Deux couples de valeurs donnent $2$ : $(1\\,;1)$ et $(2\\,;0)$.",r"Par indépendance, $P(X+Y=2)="+d('a/10')+r"\times"+d('g/10')+"+"+d('b/10')+r"\times"+d('c/10')+"="+d('(a*g+b*c)/100')+"$."],H2,['a+b <= 9','c+g <= 9'])])
+  ["Deux couples de valeurs donnent $2$ : $(1\\,;1)$ et $(2\\,;0)$.",r"Les variables sont indépendantes : la probabilité est $"+d('a/10')+r"\times"+d('g/10')+"+"+d('b/10')+r"\times"+d('c/10')+"="+d('(a*g+b*c)/100')+"$."],H2,['a+b <= 9','c+g <= 9'])])
 N='min(min(s-1,4),min(8,13-s))'
 M(G,'O2b-lois-a-trouver',T2%2,"Situation concrète, les deux lois sont à trouver.",SOM,'TSPE-518',2,120,[
  V(P(r"On lance un dé équilibré à quatre faces, numérotées de $1$ à $4$, et un dé équilibré à huit faces, numérotées de $1$ à $8$.",r"La probabilité que la somme des deux numéros soit égale à ${{s}}$ est $?$."),{'s':'3..11'},
@@ -47,7 +47,7 @@ CO=('Coefficients oubliés',"Chaque coefficient multiplie l'espérance de sa var
 M(G,'O3a-esperances-donnees',T3%1,"E(X) et E(Y) sont données, un coefficient est parfois négatif.",SOM,'TSPE-519',1,60,[
  V(P(r"Deux variables aléatoires $X$ et $Y$ vérifient $E(X)={{u}}$ et $E(Y)={{w}}$.",r"$E({{a}}X{{b;+}}Y)=?$"),{'u':'1..9;±','w':'1..9;±','a':'2..6','b':'2..6;±'},
   B(e('a*u+b*w'),(e('u+w'),*CO),(e('a*u-b*w'),'Erreur de signe',"Vérifie le signe du second terme."),(e('a^2*u+b^2*w'),'Coefficients au carré',"Les coefficients se mettent au carré pour une variance, pas pour une espérance.")),
-  [r"Par linéarité, $E({{a}}X{{b;+}}Y)={{a}}E(X){{b;+}}E(Y)$.",r"$E({{a}}X{{b;+}}Y)={{a}}\times{{u;()}}{{b;+}}\times{{w;()}}={{eval:a*u+b*w}}$."],"L'espérance est linéaire : que devient-elle pour une somme, et quand on multiplie par un nombre ?"),
+  [r"Par linéarité, $E({{a}}X{{b;+}}Y)={{a}}E(X){{b;+}}E(Y)$.",r"L'espérance cherchée est ${{a}}\times{{u;()}}{{b;+}}\times{{w;()}}={{eval:a*u+b*w}}$."],"L'espérance est linéaire : que devient-elle pour une somme, et quand on multiplie par un nombre ?"),
  V(P(r"Deux variables aléatoires $X$ et $Y$ vérifient $E(X)="+d('u/10')+"$ et $E(Y)="+d('w/10')+"$. On pose $Z={{a}}X-{{b}}Y+{{c}}$.","$E(Z)=?$"),{'u':'11..79','w':'11..79','a':'2..5','b':'2..5','c':'1..9'},
   D_('(a*u-b*w)/10+c',('(a*u-b*w)/10','Constante oubliée',"L'espérance de la constante est cette constante : ne l'oublie pas."),('(a*u+b*w)/10+c','Erreur de signe',"Le coefficient de $Y$ est négatif."),('(u-w)/10+c',*CO)),
   ["Par linéarité, $E(Z)={{a}}E(X)-{{b}}E(Y)+{{c}}$.",r"$E(Z)={{a}}\times"+d('u/10')+r"-{{b}}\times"+d('w/10')+"+{{c}}="+d('(a*u-b*w)/10+c')+"$."],"L'espérance est linéaire. Que vaut l'espérance d'une constante ?",['u != w'])])
@@ -85,24 +85,24 @@ M(G,'O5a-difference',T5%1,"Variance de X − Y.",SOM,'TSPE-527',2,60,[
   ["$X$ et $Y$ sont indépendantes : $V(X-Y)=V(X)+(-1)^2V(Y)$.","$V(X-Y)={{u}}+{{w}}={{eval:u+w}}$."],"Écris $X-Y$ comme $X+(-1)\\times Y$."),
  V(P(r"Deux amies courent un $100$ m, indépendamment l'une de l'autre. Les écarts types de leurs temps $X$ et $Y$, en secondes, sont $"+d('s/10')+"$ et $"+d('t/10')+"$. On note $D=X-Y$ l'écart entre leurs temps.","$V(D)=?$"),{'s':'5..9','t':'2..4'},
   D_('(s^2+t^2)/100',('(s^2-t^2)/100',*SO),('(s+t)/10','Écarts types ajoutés',"Ce sont les variances qui s'ajoutent : mets les écarts types au carré."),('(s-t)/10','Écarts types soustraits',"Passe par les variances, qui s'ajoutent.")),
-  ["Les temps sont indépendants : $V(D)=V(X)+(-1)^2V(Y)=V(X)+V(Y)$.",r"$V(D)="+d('s/10')+"^2+"+d('t/10')+"^2="+d('(s^2+t^2)/100')+"$."],"Calcule d'abord les deux variances. Une différence est aussi une somme : $X+(-1)\\times Y$.")])
+  ["Les temps sont indépendants : $V(D)=V(X)+(-1)^2V(Y)$, c'est-à-dire $V(X)+V(Y)$.",r"$V(D)="+d('s/10')+"^2+"+d('t/10')+"^2="+d('(s^2+t^2)/100')+"$."],"Calcule d'abord les deux variances. Une différence est aussi une somme : $X+(-1)\\times Y$.")])
 M(G,'O5b-combinaison',T5%2,"Variance de aX + bY.",SOM,'TSPE-527',2,75,[
  V(P(i2+r"vérifient $V(X)={{u}}$ et $V(Y)={{w}}$.","$V({{a}}X+{{b}}Y)=?$"),{'u':'2..9','w':'2..9','a':'2..5','b':'2..5'},
   B(e('a^2*u+b^2*w'),(e('a*u+b*w'),'Coefficients non mis au carré',"Pour une variance, chaque coefficient se met au carré."),(e('u+w'),'Coefficients oubliés',"Chaque coefficient compte, et il se met au carré."),(e('(a+b)^2*(u+w)'),'Coefficients ajoutés',"Chaque coefficient ne multiplie que la variance de sa variable.")),
-  ["Par indépendance, $V({{a}}X+{{b}}Y)=V({{a}}X)+V({{b}}Y)={{a}}^2V(X)+{{b}}^2V(Y)$.",r"$V({{a}}X+{{b}}Y)={{eval:a^2}}\times{{u}}+{{eval:b^2}}\times{{w}}={{eval:a^2*u+b^2*w}}$."],"Calcule séparément $V({{a}}X)$ et $V({{b}}Y)$."),
+  ["Par indépendance, $V({{a}}X+{{b}}Y)=V({{a}}X)+V({{b}}Y)$.","De plus, $V({{a}}X)={{a}}^2V(X)$ et $V({{b}}Y)={{b}}^2V(Y)$.",r"$V({{a}}X+{{b}}Y)={{eval:a^2}}\times{{u}}+{{eval:b^2}}\times{{w}}={{eval:a^2*u+b^2*w}}$."],"Calcule séparément $V({{a}}X)$ et $V({{b}}Y)$."),
  V(P(i2+r"vérifient $V(X)={{u}}$ et $V(Y)={{w}}$.","$V({{a}}X-{{b}}Y)=?$"),{'u':'4..9','w':'2..6','a':'3..5','b':'2..3'},
   B(e('a^2*u+b^2*w'),(e('a^2*u-b^2*w'),*SO),(e('a*u-b*w'),"Calcul d'une espérance","C'est la règle de l'espérance, pas celle de la variance."),(e('a*u+b*w'),'Coefficients non mis au carré',"Pour une variance, chaque coefficient se met au carré.")),
-  ["Par indépendance, $V({{a}}X-{{b}}Y)=V({{a}}X)+V(-{{b}}Y)={{a}}^2V(X)+(-{{b}})^2V(Y)$.",r"$V({{a}}X-{{b}}Y)={{eval:a^2}}\times{{u}}+{{eval:b^2}}\times{{w}}={{eval:a^2*u+b^2*w}}$."],"Calcule séparément $V({{a}}X)$ et $V(-{{b}}Y)$.")])
+  ["Par indépendance, $V({{a}}X-{{b}}Y)=V({{a}}X)+V(-{{b}}Y)$.","De plus, $V({{a}}X)={{a}}^2V(X)$ et $V(-{{b}}Y)=(-{{b}})^2V(Y)$.",r"$V({{a}}X-{{b}}Y)={{eval:a^2}}\times{{u}}+{{eval:b^2}}\times{{w}}={{eval:a^2*u+b^2*w}}$."],"Calcule séparément $V({{a}}X)$ et $V(-{{b}}Y)$.")])
 M(G,'O5c-ecart-type',T5%3,"Écart type de X + Y.",SOM,'TSPE-527',2,75,[
  V(P(i2+r"ont pour écarts types $\sigma(X)={{s}}$ et $\sigma(Y)={{t}}$.",r"$\sigma(X+Y)=?$"),cas('c',[(3,4,5),(6,8,10),(5,12,13),(8,15,17),(9,12,15),(12,16,20),(7,24,25)],'s t r'),
   B('{{r}}',(e('s+t'),'Écarts types ajoutés',"Ce sont les variances qui s'ajoutent, pas les écarts types."),(e('r^2'),'Racine oubliée',"C'est la variance de $X+Y$ : l'écart type est sa racine carrée.")),
-  ["Par indépendance, $V(X+Y)=V(X)+V(Y)={{s}}^2+{{t}}^2={{eval:r^2}}$.",r"$\sigma(X+Y)=\sqrt{ {{eval:r^2}} }={{r}}$."],"Passe par les variances."),
+  ["Par indépendance, $V(X+Y)=V(X)+V(Y)$, c'est-à-dire ${{s}}^2+{{t}}^2={{eval:r^2}}$.",r"$\sigma(X+Y)=\sqrt{ {{eval:r^2}} }={{r}}$."],"Passe par les variances."),
  V(P(r"Un trajet se fait en bus, puis en train. La durée du bus a pour variance ${{u}}$, celle du train a pour variance ${{w}}$ (durées en minutes). Ces durées sont indépendantes.",r"L'écart type de la durée totale est $?$ minutes."),cas('c',[(5,11,4),(7,18,5),(12,24,6),(3,6,3),(15,34,7),(20,44,8),(2,7,3)],'u w r'),
   B('{{r}}',(e('r^2'),'Racine oubliée',"C'est la variance de la durée totale : l'écart type est sa racine carrée."),(e('r^2/2'),'Moitié au lieu de la racine',"L'écart type est la racine carrée de la variance, pas sa moitié.")),
   ["Les durées sont indépendantes : la variance du total est ${{u}}+{{w}}={{eval:r^2}}$.",r"L'écart type est $\sqrt{ {{eval:r^2}} }={{r}}$ minutes."],"Calcule d'abord la variance de la durée totale.")])
 # O6 : même énoncé, mêmes choix
 T6="Choisir la propriété à utiliser : cas %d"
-CH=choix(r"$E(aX+bY)=aE(X)+bE(Y)$",r"$V(X+Y)=V(X)+V(Y)$",r"$V(aX+b)=a^2V(X)$","Aucune de ces trois propriétés")
+CH=choix(r"$E(aX+bY)$ $=aE(X)+bE(Y)$",r"$V(X+Y)=V(X)+V(Y)$",r"$V(aX+b)=a^2V(X)$","Aucune de ces trois propriétés")
 H6="Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
 def ch(fich,n,desc,pt,bonne,sits):
     M(G,fich,T6%n,desc,SOM,pt,2,60,[V(P(s,"Quelle propriété donne $"+q+"$ ?",CH),{},Q(bonne,*[('Mauvais choix',m) for m in ms]),st,H6) for s,q,ms,st in sits])

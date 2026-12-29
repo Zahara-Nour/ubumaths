@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On lance un dé rouge et un dé bleu. $X$ est le numéro du dé rouge, $Y$ celui du dé bleu. On connaît $V(X)$ et $V(Y)$. On pose $S=X+Y$.\n\nQuelle propriété donne $V(S)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"statement": "On lance un dé rouge et un dé bleu. $X$ est le numéro du dé rouge, $Y$ celui du dé bleu. On connaît $V(X)$ et $V(Y)$. On pose $S=X+Y$.\n\nQuelle propriété donne $V(S)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -55,7 +55,7 @@
 			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
 		},
 		{
-			"statement": "La durée d'un trajet est $T=X+Y$, où $X$ est la durée en métro et $Y$ la durée à pied. Ces deux durées sont indépendantes. On connaît $V(X)$ et $V(Y)$.\n\nQuelle propriété donne $V(T)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"statement": "La durée d'un trajet est $T=X+Y$, où $X$ est la durée en métro et $Y$ la durée à pied. Ces deux durées sont indépendantes. On connaît $V(X)$ et $V(Y)$.\n\nQuelle propriété donne $V(T)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

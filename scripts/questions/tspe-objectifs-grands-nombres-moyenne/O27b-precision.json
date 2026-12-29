@@ -64,7 +64,8 @@
 			],
 			"correction": {
 				"steps": [
-					"On veut $\\dfrac{ {{eval:n*a*k^2/10000;d}} }{ {{n}}\\times\\delta^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $\\delta^2\\geqslant\\dfrac{ {{eval:n*a*k^2/10000;d}} }{ {{n}}\\times{{eval:a/100;d}} }={{eval:k^2/100;d}}$.",
+					"On veut $\\dfrac{ {{eval:n*a*k^2/10000;d}} }{ {{n}}\\times\\delta^2 }\\leqslant{{eval:a/100;d}}$.",
+					"Cela revient à $\\delta^2\\geqslant\\dfrac{ {{eval:n*a*k^2/10000;d}} }{ {{n}}\\times{{eval:a/100;d}} }={{eval:k^2/100;d}}$.",
 					"Donc $\\delta\\geqslant\\sqrt{ {{eval:k^2/100;d}} }={{eval:k/10;d}}$."
 				]
 			},
@@ -115,7 +116,8 @@
 			"correction": {
 				"steps": [
 					"Chaque épreuve a pour variance $p(1-p)={{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:t*(10-t)/100;d}}$.",
-					"On veut $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times\\delta^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $\\delta^2\\geqslant\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times{{eval:a/100;d}} }={{eval:k^2/10000;d}}$.",
+					"On veut $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times\\delta^2 }\\leqslant{{eval:a/100;d}}$.",
+					"Cela revient à $\\delta^2\\geqslant\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{n}}\\times{{eval:a/100;d}} }={{eval:k^2/10000;d}}$.",
 					"Donc $\\delta\\geqslant\\sqrt{ {{eval:k^2/10000;d}} }={{eval:k/100;d}}$."
 				]
 			},

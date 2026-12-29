@@ -66,7 +66,7 @@
 			"correction": {
 				"steps": [
 					"Par linéarité, $E({{a}}X{{b;+}}Y)={{a}}E(X){{b;+}}E(Y)$.",
-					"$E({{a}}X{{b;+}}Y)={{a}}\\times{{u;()}}{{b;+}}\\times{{w;()}}={{eval:a*u+b*w}}$."
+					"L'espérance cherchée est ${{a}}\\times{{u;()}}{{b;+}}\\times{{w;()}}={{eval:a*u+b*w}}$."
 				]
 			},
 			"hint": "L'espérance est linéaire : que devient-elle pour une somme, et quand on multiplie par un nombre ?"

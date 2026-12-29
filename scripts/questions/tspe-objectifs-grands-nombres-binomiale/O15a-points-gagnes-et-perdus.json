@@ -78,7 +78,7 @@
 			"correction": {
 				"steps": [
 					"Le nombre $X$ de bonnes réponses suit la loi $\\mathcal{B}({{n}}\\,;0{,}25)$ : $E(X)={{eval:n/4}}$ et $V(X)={{eval:n*(1)*(4-(1))/4^2;d}}$.",
-					"$N={{g}}X-{{l}}({{n}}-X)={{eval:g+l}}X-{{eval:l*n}}$, donc $E(N)={{eval:(g+l)*n*(1)/4+(-l*n);d}}$.",
+					"$N={{g}}X-{{if:l==1||{{l}}}}({{n}}-X)={{eval:g+l}}X-{{eval:l*n}}$, donc $E(N)={{eval:(g+l)*n*(1)/4+(-l*n);d}}$.",
 					"$\\sigma(N)={{eval:g+l}}\\,\\sigma(X)\\approx{{eval:abs(g+l)*sqrt(n*(1)*(4-(1))/4^2);a2}}$."
 				]
 			},

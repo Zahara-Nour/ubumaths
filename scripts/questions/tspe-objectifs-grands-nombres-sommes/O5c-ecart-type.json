@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Par indépendance, $V(X+Y)=V(X)+V(Y)={{s}}^2+{{t}}^2={{eval:r^2}}$.",
+					"Par indépendance, $V(X+Y)=V(X)+V(Y)$, c'est-à-dire ${{s}}^2+{{t}}^2={{eval:r^2}}$.",
 					"$\\sigma(X+Y)=\\sqrt{ {{eval:r^2}} }={{r}}$."
 				]
 			},

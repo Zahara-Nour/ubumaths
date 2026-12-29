@@ -66,7 +66,8 @@
 			"correction": {
 				"steps": [
 					"Être proche avec une probabilité d'au moins ${{eval:c/100;d}}$, c'est s'écarter avec une probabilité d'au plus $1-{{eval:c/100;d}}={{eval:1-c/100;d}}$.",
-					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k/10;d}}^2 }\\leqslant{{eval:1-c/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:1-c/100;d}}\\times{{eval:k/10;d}}^2 }\\approx{{eval:round(10*((v)/((1-c/100)*(k/10)^2)))/10;d}}$.",
+					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k/10;d}}^2 }\\leqslant{{eval:1-c/100;d}}$.",
+					"Cela revient à $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:1-c/100;d}}\\times{{eval:k/10;d}}^2 }\\approx{{eval:round(10*((v)/((1-c/100)*(k/10)^2)))/10;d}}$.",
 					"Le plus petit entier qui convient est ${{eval:-floor(-((v)/((1-c/100)*(k/10)^2)))}}$."
 				]
 			},
@@ -117,7 +118,8 @@
 				"steps": [
 					"Être proche avec une probabilité d'au moins ${{eval:c/100;d}}$, c'est s'écarter avec une probabilité d'au plus $1-{{eval:c/100;d}}={{eval:1-c/100;d}}$.",
 					"Chaque épreuve a pour variance $p(1-p)={{eval:t/10;d}}\\times{{eval:1-t/10;d}}={{eval:t*(10-t)/100;d}}$.",
-					"On veut $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ n\\times{{eval:k/100;d}}^2 }\\leqslant{{eval:1-c/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{eval:1-c/100;d}}\\times{{eval:k/100;d}}^2 }\\approx{{eval:round(10*((t*(10-t)/100)/((1-c/100)*(k/100)^2)))/10;d}}$.",
+					"On veut $\\dfrac{ {{eval:t*(10-t)/100;d}} }{ n\\times{{eval:k/100;d}}^2 }\\leqslant{{eval:1-c/100;d}}$.",
+					"Cela revient à $n\\geqslant\\dfrac{ {{eval:t*(10-t)/100;d}} }{ {{eval:1-c/100;d}}\\times{{eval:k/100;d}}^2 }\\approx{{eval:round(10*((t*(10-t)/100)/((1-c/100)*(k/100)^2)))/10;d}}$.",
 					"Le plus petit entier qui convient est ${{eval:-floor(-((t*(10-t)/100)/((1-c/100)*(k/100)^2)))}}$."
 				]
 			},

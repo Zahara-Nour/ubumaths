@@ -68,7 +68,7 @@
 			"correction": {
 				"steps": [
 					"Dé : espérance $3{,}5$. Pièce : ${{a}}$ ou $0$ point, espérance ${{eval:a/2}}$. Donc $E(S)=3{,}5+{{eval:a/2}}={{eval:7/2+a/2;d}}$.",
-					"La variance des points de la pièce est $\\left({{eval:a/2}}\\right)^2={{eval:a^2/4}}$ : chaque valeur est à ${{eval:a/2}}$ de l'espérance.",
+					"La variance des points de la pièce est ${{eval:a/2}}^2={{eval:a^2/4}}$ : chaque valeur est à ${{eval:a/2}}$ de l'espérance.",
 					"Les deux lancers sont indépendants : $\\sigma(S)=\\sqrt{ \\dfrac{ 35 }{ 12 }+{{eval:a^2/4}} }\\approx{{eval:sqrt(35/12+a^2/4);a2}}$."
 				]
 			},

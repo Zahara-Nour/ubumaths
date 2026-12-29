@@ -65,7 +65,8 @@
 			],
 			"correction": {
 				"steps": [
-					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k/10;d}}^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:a/100;d}}\\times{{eval:k/10;d}}^2 }\\approx{{eval:round(10*((v)/((a/100)*(k/10)^2)))/10;d}}$.",
+					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k/10;d}}^2 }\\leqslant{{eval:a/100;d}}$.",
+					"Cela revient à $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:a/100;d}}\\times{{eval:k/10;d}}^2 }\\approx{{eval:round(10*((v)/((a/100)*(k/10)^2)))/10;d}}$.",
 					"Le plus petit entier qui convient est ${{eval:-floor(-((v)/((a/100)*(k/10)^2)))}}$."
 				]
 			},
@@ -112,7 +113,8 @@
 			],
 			"correction": {
 				"steps": [
-					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k;d}}^2 }\\leqslant{{eval:a/100;d}}$, c'est-à-dire $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:a/100;d}}\\times{{eval:k;d}}^2 }\\approx{{eval:round(10*((v)/((a/100)*(k)^2)))/10;d}}$.",
+					"On veut $\\dfrac{ {{eval:v;d}} }{ n\\times{{eval:k;d}}^2 }\\leqslant{{eval:a/100;d}}$.",
+					"Cela revient à $n\\geqslant\\dfrac{ {{eval:v;d}} }{ {{eval:a/100;d}}\\times{{eval:k;d}}^2 }\\approx{{eval:round(10*((v)/((a/100)*(k)^2)))/10;d}}$.",
 					"Le plus petit entier qui convient est ${{eval:-floor(-((v)/((a/100)*(k)^2)))}}$."
 				]
 			},

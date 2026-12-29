@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On lance $10$ fois une pièce. $X$ est le nombre de « pile », $Y$ le nombre de « face ». On connaît $V(X)$ et $V(Y)$. On pose $S=X+Y$.\n\nQuelle propriété donne $V(S)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"statement": "On lance $10$ fois une pièce. $X$ est le nombre de « pile », $Y$ le nombre de « face ». On connaît $V(X)$ et $V(Y)$. On pose $S=X+Y$.\n\nQuelle propriété donne $V(S)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -55,7 +55,7 @@
 			"hint": "Cherche-t-on une espérance ou une variance ? Les variables sont-elles indépendantes ?"
 		},
 		{
-			"statement": "Un client achète $X$ pains et $Y$ gâteaux ; plus il achète de pains, plus il achète de gâteaux. On connaît $V(X)$ et $V(Y)$. Le nombre d'articles est $N=X+Y$.\n\nQuelle propriété donne $V(N)$ ?\n\n```choix\n- $E(aX+bY)=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
+			"statement": "Un client achète $X$ pains et $Y$ gâteaux ; plus il achète de pains, plus il achète de gâteaux. On connaît $V(X)$ et $V(Y)$. Le nombre d'articles est $N=X+Y$.\n\nQuelle propriété donne $V(N)$ ?\n\n```choix\n- $E(aX+bY)$ $=aE(X)+bE(Y)$\n- $V(X+Y)=V(X)+V(Y)$\n- $V(aX+b)=a^2V(X)$\n- Aucune de ces trois propriétés\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

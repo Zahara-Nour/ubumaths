@@ -100,7 +100,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les temps sont indépendants : $V(D)=V(X)+(-1)^2V(Y)=V(X)+V(Y)$.",
+					"Les temps sont indépendants : $V(D)=V(X)+(-1)^2V(Y)$, c'est-à-dire $V(X)+V(Y)$.",
 					"$V(D)={{eval:s/10;d}}^2+{{eval:t/10;d}}^2={{eval:(s^2+t^2)/100;d}}$."
 				]
 			},
