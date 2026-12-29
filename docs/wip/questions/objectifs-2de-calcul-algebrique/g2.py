@@ -76,13 +76,13 @@ SIMPLE = 'Écris ce nombre le plus simplement possible.\n\n'
 R = rac('{{b}}')
 modele('O10b-difference-avec-racine', T10 % 2, 'Carré d\'une différence qui contient une racine carrée.', '2-423',
        [calcul('\\sqrt{\\left(%s\\right)^2}' % dedans, juste, [(faux, 'Racine négative', POSITIVE + ' Vérifie le signe de ta réponse.'), ('{{a}}+' + R, 'Signe changé', 'Cherche le signe de la différence, puis garde-la ou prends son opposé.')], [var('a', '1..5'), var('b', SANS_CARRE)],
-               ['On compare les carrés : ${{a}}^2=%s$ et $\\left(%s\\right)^2={{b}}$, donc $%s$ est %s.' % (ev('a^2'), R, dedans, signe), 'Une racine carrée est positive : le résultat est $%s$.' % juste], H10, [cond], REDUITE, SIMPLE)
+               ['On compare les carrés : ${{a}}^2=%s$ et $\\left(%s\\right)^2={{b}}$, donc $%s$ est %s.' % (ev('a^2'), R, dedans, signe), 'Une racine carrée est positive : le résultat est $%s$.' % juste], H10, [cond], None, SIMPLE)
         for dedans, juste, faux, signe, cond in [('{{a}}-' + R, R + '-{{a}}', '{{a}}-' + R, 'négatif', 'b > a^2'), (R + '-{{a}}', '{{a}}-' + R, R + '-{{a}}', 'négatif', 'b < a^2'), ('{{a}}-' + R, '{{a}}-' + R, R + '-{{a}}', 'positif', 'b < a^2')]],
        [{'a': 1, 'b': 2}, {'a': 3, 'b': 5}, {'a': 3, 'b': 5}], delay=45, noeud=PROPRIETES)
 
 modele('O10c-avec-une-lettre', T10 % 3, 'Carré d\'une expression, signe donné par une condition.', '2-423',
        [calcul('\\sqrt{(%s)^2}' % dedans, juste, [(faux, 'Racine négative', 'Avec cette condition, ta réponse est négative, alors qu\'une racine carrée est positive.')], [var('k', '2..9')],
-               ['Si $x%s$, alors $%s$ est %s.' % (cond, dedans, signe), 'Une racine carrée est positive : le résultat est $%s$.' % juste], H10, avant='On sait que $x%s$. Écris l\'expression sans racine carrée.\n\n' % cond)
+               ['Si $x%s$, alors $%s$ est %s.' % (cond, dedans, signe), 'Une racine carrée est positive : le résultat est $%s$.' % juste], H10, None, {'pattern': 'u'}, 'On sait que $x%s$. Écris l\'expression sans racine carrée.\n\n' % cond)
         for dedans, juste, faux, signe, cond in [('x-{{k}}', '{{k}}-x', 'x-{{k}}', 'négatif', '<{{k}}'), ('{{k}}-x', 'x-{{k}}', '{{k}}-x', 'négatif', '>{{k}}'), ('x+{{k}}', '-x-{{k}}', 'x+{{k}}', 'négatif', '<-{{k}}')]],
        [{'k': 3}] * 3, delay=45, noeud=PROPRIETES)
 
@@ -119,31 +119,32 @@ modele('O12b-terme-sans-racine', T12 % 2, 'Un terme ne se regroupe pas.', '2-271
                ['Les nombres : ${{k}}-{{l}}=%s$.' % ev('k-l'), 'Les racines : ${{a}}%s+{{b}}%s=%s%s$.' % (M, M, ev('a+b'), M), 'Le résultat est $%s+%s%s$.' % (ev('k-l'), ev('a+b'), M)], 'Regroupe d\'un côté les nombres, de l\'autre les racines carrées.', ['k > l'], REDUITE)],
        [{'a': 4, 'b': 2, 'k': 3, 'm': 5}, {'a': 4, 'b': 2, 'k': 7, 'l': 3, 'm': 5}], consigne='Réduis.', delay=60)
 
+# Forme par défaut aux objectifs 10 et 13 : `exactReduced` accepterait l'énoncé recopié.
 # --- Objectif 13 : développer -----------------------------------------------------------------------------------------------------------------
 T13 = 'Développer une expression avec des racines carrées : cas %d'
 DEV = 'Développe et réduis.'
 PAREIL = 'Une racine carrée multipliée par elle-même donne le nombre sous la racine.'
 modele('O13a-simple', T13 % 1, 'Une racine carrée en facteur.', '2-271',
        [calcul('%s\\left({{a}}+%s\\right)' % (M, M), '{{m}}+{{a}}' + M, [(ev('a+1') + M, 'Second produit mal calculé', PAREIL), ('{{a}}%s+%s' % (M, ev('m^2')), 'Carré au lieu du nombre', PAREIL)], [var('a', '2..9'), var('m', PETITS)],
-               ['$%s\\times{{a}}={{a}}%s$ et $%s\\times%s={{m}}$.' % (M, M, M, M), 'Le résultat est ${{m}}+{{a}}%s$.' % M], 'Multiplie chaque terme entre parenthèses par la racine carrée.', None, REDUITE),
+               ['$%s\\times{{a}}={{a}}%s$ et $%s\\times%s={{m}}$.' % (M, M, M, M), 'Le résultat est ${{m}}+{{a}}%s$.' % M], 'Multiplie chaque terme entre parenthèses par la racine carrée.', None),
         calcul('{{k}}%s\\left({{a}}-%s\\right)' % (M, M), '%s%s-%s' % (ev('k*a'), M, ev('k*m')), [('%s%s-{{m}}' % (ev('k*a'), M), 'Nombre oublié', 'Le nombre devant la racine multiplie aussi le second terme.'), ('%s%s+%s' % (ev('k*a'), M, ev('k*m')), 'Erreur de signe', 'Attention au signe du second terme.')], [var('k', '2..5'), var('a', '2..7'), var('m', PETITS)],
-               ['${{k}}%s\\times{{a}}=%s%s$ et ${{k}}%s\\times%s=%s$.' % (M, ev('k*a'), M, M, M, ev('k*m')), 'Le résultat est $%s%s-%s$.' % (ev('k*a'), M, ev('k*m'))], 'Multiplie chaque terme entre parenthèses par le nombre et la racine carrée.', None, REDUITE)],
+               ['${{k}}%s\\times{{a}}=%s%s$ et ${{k}}%s\\times%s=%s$.' % (M, ev('k*a'), M, M, M, ev('k*m')), 'Le résultat est $%s%s-%s$.' % (ev('k*a'), M, ev('k*m'))], 'Multiplie chaque terme entre parenthèses par le nombre et la racine carrée.', None)],
        [{'a': 2, 'm': 3}, {'k': 2, 'a': 5, 'm': 3}], consigne=DEV, delay=60)
 
 DOUBLE = 'Le carré d\'une somme ou d\'une différence contient aussi le double produit.'
 modele('O13b-carre', T13 % 2, 'Carré d\'une somme ou d\'une différence.', '2-271',
        [calcul('\\left({{a}}%s%s\\right)^2' % (s, R), '%s%s%s%s' % (ev('a^2+b'), s, ev('2*a'), R), [(ev('a^2+b'), 'Double produit oublié', DOUBLE), ('%s%s{{a}}%s' % (ev('a^2+b'), s, R), 'Double produit sans le double', 'Le produit des deux termes apparaît deux fois.'), ('%s%s%s%s' % (ev('a^2%sb' % autre), s2, ev('2*a'), R), 'Erreur de signe', m)], [var('a', '2..7'), var('b', SANS_CARRE)],
-               ['Les carrés : ${{a}}^2=%s$ et $\\left(%s\\right)^2={{b}}$. Le double produit : $2\\times{{a}}\\times%s=%s%s$.' % (ev('a^2'), R, R, ev('2*a'), R), '$%s+{{b}}=%s$, donc le résultat est $%s%s%s%s$.' % (ev('a^2'), ev('a^2+b'), ev('a^2+b'), s, ev('2*a'), R)], 'Quelle identité remarquable reconnais-tu ? N\'oublie pas le double produit.', None, REDUITE)
+               ['Les carrés : ${{a}}^2=%s$ et $\\left(%s\\right)^2={{b}}$. Le double produit : $2\\times{{a}}\\times%s=%s%s$.' % (ev('a^2'), R, R, ev('2*a'), R), '$%s+{{b}}=%s$, donc le résultat est $%s%s%s%s$.' % (ev('a^2'), ev('a^2+b'), ev('a^2+b'), s, ev('2*a'), R)], 'Quelle identité remarquable reconnais-tu ? N\'oublie pas le double produit.', None)
         for s, s2, autre, m in [('-', '-', '-', 'Le carré du second terme est positif : on l\'ajoute.'), ('+', '-', '+', 'Tous les termes sont positifs : le double produit s\'ajoute.')]]
        + [calcul('\\left({{a}}-{{k}}%s\\right)^2' % R, '%s-%s%s' % (ev('a^2+k^2*b'), ev('2*a*k'), R), [(ev('a^2+k^2*b'), 'Double produit oublié', DOUBLE), ('%s-%s%s' % (ev('a^2+k*b'), ev('2*a*k'), R), 'Nombre non élevé au carré', NOMBRE)], [var('a', '2..5'), var('k', '2|3'), var('b', PETITS)],
-                 ['Les carrés : ${{a}}^2=%s$ et $\\left({{k}}%s\\right)^2=%s$. Le double produit : $2\\times{{a}}\\times{{k}}%s=%s%s$.' % (ev('a^2'), R, ev('k^2*b'), R, ev('2*a*k'), R), '$%s+%s=%s$, donc le résultat est $%s-%s%s$.' % (ev('a^2'), ev('k^2*b'), ev('a^2+k^2*b'), ev('a^2+k^2*b'), ev('2*a*k'), R)], 'Quelle identité remarquable reconnais-tu ? N\'oublie pas le double produit.', None, REDUITE)],
+                 ['Les carrés : ${{a}}^2=%s$ et $\\left({{k}}%s\\right)^2=%s$. Le double produit : $2\\times{{a}}\\times{{k}}%s=%s%s$.' % (ev('a^2'), R, ev('k^2*b'), R, ev('2*a*k'), R), '$%s+%s=%s$, donc le résultat est $%s-%s%s$.' % (ev('a^2'), ev('k^2*b'), ev('a^2+k^2*b'), ev('a^2+k^2*b'), ev('2*a*k'), R)], 'Quelle identité remarquable reconnais-tu ? N\'oublie pas le double produit.', None)],
        [{'a': 3, 'b': 5}, {'a': 3, 'b': 5}, {'a': 3, 'k': 2, 'b': 5}], consigne=DEV, delay=75)
 
 modele('O13c-deux-parentheses', T13 % 3, 'Produit de deux parenthèses.', '2-271',
        [calcul('\\left({{a}}+%s\\right)\\left({{c}}-%s\\right)' % (R, R), '%s%s%s' % (ev('a*c-b'), ev('c-a', '+'), R), [('%s%s%s' % (ev('a*c+b'), ev('c-a', '+'), R), 'Erreur de signe', 'Le dernier produit est celui de deux racines carrées, dont une est précédée d\'un signe moins.'), (ev('a*c-b'), 'Produits croisés oubliés', 'Il y a quatre produits à calculer : chaque terme de la première parenthèse avec chaque terme de la seconde.')], [var('a', '1..6'), var('c', '1..6'), var('b', SANS_CARRE)],
-               ['Les quatre produits : ${{a}}\\times{{c}}=%s$, $-{{a}}%s$, ${{c}}%s$ et $-{{b}}$.' % (ev('a*c'), R, R), '$%s-{{b}}=%s$, donc le résultat est $%s%s%s$.' % (ev('a*c'), ev('a*c-b'), ev('a*c-b'), ev('c-a', '+'), R)], 'Multiplie chaque terme de la première parenthèse par chaque terme de la seconde.', ['abs(c-a) >= 2', 'a >= 2', 'a*c-b != 0'], REDUITE),
+               ['Les quatre produits : ${{a}}\\times{{c}}=%s$, $-{{a}}%s$, ${{c}}%s$ et $-{{b}}$.' % (ev('a*c'), R, R), '$%s-{{b}}=%s$, donc le résultat est $%s%s%s$.' % (ev('a*c'), ev('a*c-b'), ev('a*c-b'), ev('c-a', '+'), R)], 'Multiplie chaque terme de la première parenthèse par chaque terme de la seconde.', ['abs(c-a) >= 2', 'a >= 2', 'a*c-b != 0']),
         calcul('\\left(%s-{{a}}\\right)\\left(%s+{{a}}\\right)' % (R, R), ev('b-a^2'), [(ev('b^2-a^2'), 'Racine élevée deux fois au carré', 'Le carré d\'une racine carrée est le nombre sous la racine.'), (ev('b+a^2'), 'Erreur de signe', 'C\'est une différence de deux carrés : on soustrait le second.'), (ev('a^2-b'), 'Différence à l\'envers', 'Regarde quel terme est suivi du signe moins.')], [var('a', '2..6'), var('b', SANS_CARRE)],
-               ['C\'est une différence de deux carrés : $\\left(%s\\right)^2-{{a}}^2$.' % R, '${{b}}-%s=%s$.' % (ev('a^2'), ev('b-a^2'))], 'Quelle identité remarquable reconnais-tu ?', None, REDUITE)],
+               ['C\'est une différence de deux carrés : $\\left(%s\\right)^2-{{a}}^2$.' % R, '${{b}}-%s=%s$.' % (ev('a^2'), ev('b-a^2'))], 'Quelle identité remarquable reconnais-tu ?', None)],
        [{'a': 2, 'c': 4, 'b': 3}, {'a': 2, 'b': 7}], consigne=DEV, delay=75)
 
 # --- Objectif 14 : sans racine carrée au dénominateur --------------------------------------------------------------------------------------------

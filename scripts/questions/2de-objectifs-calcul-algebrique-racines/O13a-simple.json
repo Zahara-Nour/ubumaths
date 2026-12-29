@@ -30,7 +30,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{m}}+{{a}}\\sqrt{ {{m}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:a+1}}\\sqrt{ {{m}} }",
@@ -73,7 +72,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:k*a}}\\sqrt{ {{m}} }-{{eval:k*m}}",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:k*a}}\\sqrt{ {{m}} }-{{m}}",

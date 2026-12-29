@@ -34,7 +34,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:a*c-b}}{{eval:c-a;+}}\\sqrt{ {{b}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:a*c+b}}{{eval:c-a;+}}\\sqrt{ {{b}} }",
@@ -73,7 +72,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:b-a^2}}",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:b^2-a^2}}",

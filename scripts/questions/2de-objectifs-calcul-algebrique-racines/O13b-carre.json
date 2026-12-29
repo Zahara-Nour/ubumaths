@@ -30,7 +30,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:a^2+b}}-{{eval:2*a}}\\sqrt{ {{b}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:a^2+b}}",
@@ -74,7 +73,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:a^2+b}}+{{eval:2*a}}\\sqrt{ {{b}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:a^2+b}}",
@@ -122,7 +120,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:a^2+k^2*b}}-{{eval:2*a*k}}\\sqrt{ {{b}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:a^2+k^2*b}}",

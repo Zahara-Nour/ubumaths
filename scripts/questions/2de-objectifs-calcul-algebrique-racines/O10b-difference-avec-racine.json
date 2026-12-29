@@ -29,7 +29,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "\\sqrt{ {{b}} }-{{a}}",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{a}}-\\sqrt{ {{b}} }",
@@ -68,7 +67,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{a}}-\\sqrt{ {{b}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "\\sqrt{ {{b}} }-{{a}}",
@@ -107,7 +105,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "{{a}}-\\sqrt{ {{b}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "\\sqrt{ {{b}} }-{{a}}",
