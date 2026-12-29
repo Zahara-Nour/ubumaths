@@ -1,24 +1,20 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 4, objectifs à écrire par David
+status: terminé le 2026-12-29 ; 32 objectifs en base, 60 modèles neufs, 10 séries retirées
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 3 finie, les 60 modèles sont publiés (2026-12-29) ; étape 4 : fichier `T_SPE-integrales.json` des 32
-  objectifs mergé (#4824), simulation sans refus. Retrait des dix séries en double : accord de David le 2026-12-29.
-- **Prochaine action** : après les écritures de David, vérifier en base (32 objectifs, 7 groupes, section « Les exercices », 0 modèle
-  non publié, 26 séries restantes), puis étape 6 (finir).
-- **En attente de David** : lancer avec `--publier` `creer-objectifs-chapitre.ts` puis `retirer-series-remplacees.ts`, fichier
-  `scripts/objectifs/chapitres/T_SPE-integrales.json`.
+- **État** : terminé. 60 modèles neufs publiés (#4814, #4820), 32 objectifs en 7 groupes écrits (#4824), 10 séries retirées, 26
+  restent, vérifié en base le 2026-12-29. Modèle de chapitre en brouillon, aucune classe liée.
+- **Pas vu** : l'aperçu du chapitre à l'écran.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
-- **Worktree** : aucun une fois la PR du fichier mergée.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
