@@ -8,10 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée (14 objectifs). Étape 2 : groupes 1 et 2 validés (rien à créer) ; paquets du groupe
-  « Indépendance et répétitions » proposés, **pas encore validés**.
-- **Prochaine action** : après l'accord de David, étape 3, écrire les 5 modèles neufs (n° 9 et 14).
-- **En attente de David** : valider ou corriger les paquets des objectifs 9 à 14.
+- **État** : étapes 1 et 2 validées (14 objectifs, 3 groupes de paquets). Étape 3 : les 5 modèles neufs sont écrits dans
+  `scripts/questions/1gen-objectifs-independance/`, simulation prod verte, joués en base locale (11 variations).
+- **Prochaine action** : après la création des brouillons par David, commiter les `id` écrits dans les fichiers, générer la
+  migration de rangement (`migration-rangement.ts`), PR unique (fichiers, ids, migration), `db:migrate`, relecture.
+- **En attente de David** : lancer la création des 5 brouillons en prod (`create-questions.ts --publier`, chemin absolu de ce
+  worktree).
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance`.
@@ -100,7 +102,7 @@ Dans aucun paquet : `289a085b` (mélange les n° 3 et 4) et `cf548ea1` (P(A) et 
 Dans aucun paquet : `57847ca4` (sa v3 parle de « partition de l'univers », hors programme ici) et `d7507e78` (mélange lecture d'une
 branche et branches à retrouver).
 
-**Indépendance et répétitions : PROPOSITION du 2026-12-29, à valider.** 5 à créer. Même convention : * = sans `1_GEN`.
+**Indépendance et répétitions : validé par David le 2026-12-29.** 5 à créer. Même convention : * = sans `1_GEN`.
 
 9. Dire si deux évènements sont indépendants
    - M'entraîner : `3b882e87`, `ebe7e788`, `ab35bb06`*.
@@ -124,3 +126,9 @@ branche et branches à retrouver).
 
 Dans aucun paquet : `303aeac2` (univers noté avec un exposant) et `8f21362d` (arbre de trois épreuves différentes), de Tle spé ;
 `b535b8fd` et `4bd92a32` (approfondissements en 1re spé) ; `fe6f5606`, `2f4f4ae0`, `22332630`, `38fe4cd5` (deux épreuves différentes).
+
+## Étape 3 : les 5 modèles neufs (2026-12-29)
+
+- Écrits par `docs/wip/questions/objectifs-1gen-independance.py`, avec les outils communs de la 1re spé.
+- Vu à l'écran (base locale, format iPhone) : les 11 variations, chacune avec une réponse juste (acceptée) et une erreur prévue
+  (refusée, message affiché). Non vues à l'écran : les étapes détaillées des corrections (relues en texte) et les coups de pouce.

@@ -1,0 +1,342 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1GEN-047"
+	},
+	"title": "Deux évènements sont-ils indépendants : cas 4",
+	"description": "Énoncé en pourcentages : comparer P(B) et la probabilité de B sachant A.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{x}}\\,\\%$ des adhérents d'une médiathèque empruntent des films. Parmi les adhérents de moins de $25$ ans, ${{y}}\\,\\%$ empruntent des films.\n\nOn choisit un adhérent au hasard. On note $J$ l'évènement « il a moins de $25$ ans » et $F$ l'évènement « il emprunte des films ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(F)=?$\n\n$P_J(F)=?$\n\nLes évènements $J$ et $F$ :\n\n```choix\nmelanger: non\n- sont indépendants\n- ne sont pas indépendants\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..60"
+				},
+				{
+					"name": "y",
+					"expression": "20..60"
+				}
+			],
+			"conditions": ["abs(x-y) > 3", "abs(x-y) < 16", "x+y != 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y/100}}",
+							"label": "Probabilité conditionnelle",
+							"message": "Ce pourcentage est pris parmi les moins de 25 ans, pas parmi tous les adhérents."
+						},
+						{
+							"answer": "{{eval:(100-x)/100}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité qu'il n'emprunte pas de films."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x/100}}",
+							"label": "Probabilité sans condition",
+							"message": "Ce pourcentage est pris parmi tous les adhérents : on se limite ici aux moins de 25 ans."
+						},
+						{
+							"answer": "{{eval:x*y/10000}}",
+							"label": "Produit",
+							"message": "Tu as multiplié : le second pourcentage est déjà pris parmi les moins de 25 ans."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise conclusion",
+							"message": "Les deux probabilités sont différentes : savoir que l'adhérent a moins de 25 ans change la probabilité qu'il emprunte des films."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi tous les adhérents : $P(F)={{eval:x/100;d}}$. Parmi les moins de $25$ ans : $P_J(F)={{eval:y/100;d}}$.",
+					"$P_J(F)\\neq P(F)$ : les évènements $J$ et $F$ ne sont pas indépendants."
+				]
+			},
+			"hint": "Le fait de savoir que l'adhérent a moins de $25$ ans change-t-il la probabilité qu'il emprunte des films ?"
+		},
+		{
+			"statement": "${{x}}\\,\\%$ des adhérents d'une médiathèque empruntent des films. Parmi les adhérents de moins de $25$ ans, ${{x}}\\,\\%$ empruntent des films.\n\nOn choisit un adhérent au hasard. On note $J$ l'évènement « il a moins de $25$ ans » et $F$ l'évènement « il emprunte des films ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(F)=?$\n\n$P_J(F)=?$\n\nLes évènements $J$ et $F$ :\n\n```choix\nmelanger: non\n- sont indépendants\n- ne sont pas indépendants\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..60"
+				}
+			],
+			"conditions": ["x != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100-x)/100}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité qu'il n'emprunte pas de films."
+						},
+						{
+							"answer": "{{eval:x*x/10000}}",
+							"label": "Produit",
+							"message": "Tu as multiplié : cette probabilité est donnée directement par l'énoncé."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100-x)/100}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité qu'il n'emprunte pas de films."
+						},
+						{
+							"answer": "{{eval:x*x/10000}}",
+							"label": "Produit",
+							"message": "Tu as multiplié : le second pourcentage est déjà pris parmi les moins de 25 ans."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Les deux probabilités sont égales : savoir que l'adhérent a moins de 25 ans ne change pas la probabilité qu'il emprunte des films."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi tous les adhérents : $P(F)={{eval:x/100;d}}$. Parmi les moins de $25$ ans : $P_J(F)={{eval:x/100;d}}$.",
+					"$P_J(F)=P(F)$ : les évènements $J$ et $F$ sont indépendants."
+				]
+			},
+			"hint": "Le fait de savoir que l'adhérent a moins de $25$ ans change-t-il la probabilité qu'il emprunte des films ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{9}{20}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["0{,}35", "\\frac{9}{20}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité conditionnelle",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["\\frac{9}{20}", "\\frac{9}{20}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage est pris parmi les moins de 25 ans, pas parmi tous les adhérents."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["\\frac{13}{20}", "\\frac{9}{20}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il n'emprunte pas de films."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["\\frac{7}{20}", "0{,}45", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité sans condition",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{7}{20}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage est pris parmi tous les adhérents : on se limite ici aux moins de 25 ans."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{63}{400}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : le second pourcentage est déjà pris parmi les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "45"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{9}{20}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux probabilités sont différentes : savoir que l'adhérent a moins de 25 ans change la probabilité qu'il emprunte des films."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{7}{20}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["0{,}35", "\\frac{7}{20}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["\\frac{13}{20}", "\\frac{7}{20}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il n'emprunte pas de films."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["\\frac{49}{400}", "\\frac{7}{20}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : cette probabilité est donnée directement par l'énoncé."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["\\frac{7}{20}", "0{,}35", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{13}{20}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il n'emprunte pas de films."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{49}{400}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : le second pourcentage est déjà pris parmi les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["\\frac{7}{20}", "\\frac{7}{20}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux probabilités sont égales : savoir que l'adhérent a moins de 25 ans ne change pas la probabilité qu'il emprunte des films."
+			}
+		}
+	]
+}

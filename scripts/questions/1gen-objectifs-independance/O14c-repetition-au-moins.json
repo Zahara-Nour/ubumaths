@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1GEN-046"
+	},
+	"title": "Problème où une épreuve se répète : cas 2",
+	"description": "Au moins un succès ; la probabilité du succès est à trouver.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une canette sur ${{k}}$ est gagnante, au hasard et indépendamment des autres. Lou achète trois canettes. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que Lou ait au moins une canette gagnante est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4|5|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-((k-1)/k)^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((k-1)/k)^3}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de n'avoir aucune canette gagnante : prends le contraire."
+						},
+						{
+							"answer": "{{eval:3/k}}",
+							"label": "Somme des probabilités",
+							"message": "On ne multiplie pas la probabilité par le nombre d'épreuves : passe par l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:1-(1/k)^3}}",
+							"label": "Mauvais contraire",
+							"message": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une canette est perdante avec la probabilité $1-\\dfrac{1}{ {{k}} }={{eval:(k-1)/k}}$.",
+					"Trois perdantes : $\\left({{eval:(k-1)/k}}\\right)^3={{eval:((k-1)/k)^3}}$.",
+					"Au moins une gagnante : $1-{{eval:((k-1)/k)^3}}={{eval:1-((k-1)/k)^3}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire de « au moins une fois » ? Trouve d'abord sa probabilité pour une seule épreuve."
+		},
+		{
+			"statement": "On lance quatre fois un dé équilibré à six faces. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité d'obtenir au moins une fois un nombre supérieur ou égal à ${{t}}$ est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "3|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-((t-1)/6)^4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((t-1)/6)^4}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne jamais y arriver : prends le contraire."
+						},
+						{
+							"answer": "{{eval:4*(7-t)/6}}",
+							"label": "Somme des probabilités",
+							"message": "On ne multiplie pas la probabilité par le nombre d'épreuves : passe par l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:1-((7-t)/6)^4}}",
+							"label": "Mauvais contraire",
+							"message": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À un lancer, ${{eval:t-1}}$ faces sur $6$ ne conviennent pas : la probabilité d'un échec est ${{eval:(t-1)/6}}$.",
+					"Quatre échecs : $\\left({{eval:(t-1)/6}}\\right)^4={{eval:((t-1)/6)^4}}$.",
+					"Au moins un succès : $1-{{eval:((t-1)/6)^4}}={{eval:1-((t-1)/6)^4}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire de « au moins une fois » ? Trouve d'abord sa probabilité pour une seule épreuve."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\frac{61}{125}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0{,}488"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\frac{64}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de n'avoir aucune canette gagnante : prends le contraire."
+			}
+		},
+		{
+			"description": "Somme des probabilités",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne multiplie pas la probabilité par le nombre d'épreuves : passe par l'évènement contraire."
+			}
+		},
+		{
+			"description": "Mauvais contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\frac{124}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["\\frac{65}{81}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["\\frac{16}{81}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne jamais y arriver : prends le contraire."
+			}
+		},
+		{
+			"description": "Somme des probabilités",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne multiplie pas la probabilité par le nombre d'épreuves : passe par l'évènement contraire."
+			}
+		},
+		{
+			"description": "Mauvais contraire",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["\\frac{80}{81}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+			}
+		}
+	]
+}
