@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Trouver la formule d'un motif : nombre d'éléments",
+	"description": "Triangle de Sierpinski, carrés partagés.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On part d'un triangle bleu. À chaque étape, on retire le triangle du milieu de chaque triangle bleu : il en reste trois plus petits.\n\n```figure\nfenetre: -0.5 ; 14.5 ; -1.3 ; 4\ntaille: grande\ndescription: Trois étapes : un triangle plein, puis trois triangles pleins, puis neuf, disposés en un grand triangle.\n---\nAa1 = point(0, 0, visible=faux)\nAa2 = point(4, 0, visible=faux)\nAa3 = point(2, 3.464, visible=faux)\nZAa = polygone(Aa1, Aa2, Aa3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(2, -0.8, \"Étape 0\")\nBa1 = point(5, 0, visible=faux)\nBa2 = point(7, 0, visible=faux)\nBa3 = point(6, 1.732, visible=faux)\nZBa = polygone(Ba1, Ba2, Ba3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nBb1 = point(7, 0, visible=faux)\nBb2 = point(9, 0, visible=faux)\nBb3 = point(8, 1.732, visible=faux)\nZBb = polygone(Bb1, Bb2, Bb3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nBc1 = point(6, 1.732, visible=faux)\nBc2 = point(8, 1.732, visible=faux)\nBc3 = point(7, 3.464, visible=faux)\nZBc = polygone(Bc1, Bc2, Bc3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(7, -0.8, \"Étape 1\")\nCa1 = point(10, 0, visible=faux)\nCa2 = point(11, 0, visible=faux)\nCa3 = point(10.5, 0.866, visible=faux)\nZCa = polygone(Ca1, Ca2, Ca3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCb1 = point(11, 0, visible=faux)\nCb2 = point(12, 0, visible=faux)\nCb3 = point(11.5, 0.866, visible=faux)\nZCb = polygone(Cb1, Cb2, Cb3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCc1 = point(10.5, 0.866, visible=faux)\nCc2 = point(11.5, 0.866, visible=faux)\nCc3 = point(11, 1.732, visible=faux)\nZCc = polygone(Cc1, Cc2, Cc3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCd1 = point(12, 0, visible=faux)\nCd2 = point(13, 0, visible=faux)\nCd3 = point(12.5, 0.866, visible=faux)\nZCd = polygone(Cd1, Cd2, Cd3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCf1 = point(13, 0, visible=faux)\nCf2 = point(14, 0, visible=faux)\nCf3 = point(13.5, 0.866, visible=faux)\nZCf = polygone(Cf1, Cf2, Cf3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCg1 = point(12.5, 0.866, visible=faux)\nCg2 = point(13.5, 0.866, visible=faux)\nCg3 = point(13, 1.732, visible=faux)\nZCg = polygone(Cg1, Cg2, Cg3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCh1 = point(11, 1.732, visible=faux)\nCh2 = point(12, 1.732, visible=faux)\nCh3 = point(11.5, 2.598, visible=faux)\nZCh = polygone(Ch1, Ch2, Ch3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCj1 = point(12, 1.732, visible=faux)\nCj2 = point(13, 1.732, visible=faux)\nCj3 = point(12.5, 2.598, visible=faux)\nZCj = polygone(Cj1, Cj2, Cj3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCk1 = point(11.5, 2.598, visible=faux)\nCk2 = point(12.5, 2.598, visible=faux)\nCk3 = point(12, 3.464, visible=faux)\nZCk = polygone(Ck1, Ck2, Ck3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(12, -0.8, \"Étape 2\")\n```\n\nOn note $u(n)$ le nombre de triangles bleus à l'étape $n$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "3^{n+1}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule sur la première étape dessinée."
+						},
+						{
+							"answer": "3n",
+							"label": "Produit au lieu d'une puissance",
+							"message": "On multiplie par $3$ à chaque étape : c'est une puissance."
+						},
+						{
+							"answer": "2n+1",
+							"label": "Suite arithmétique",
+							"message": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque étape, le nombre de triangles bleus est multiplié par $3$ : $1$, $3$, $9$…",
+					"La suite est géométrique de raison $3$, avec $u(0)=1$ : $u(n)=3^n$."
+				]
+			},
+			"hint": "Compte les triangles bleus des trois étapes : par combien multiplie-t-on ? Vérifie ta formule sur la première étape dessinée."
+		},
+		{
+			"statement": "On part d'un carré. À chaque étape, on coupe chaque carré en quatre carrés égaux.\n\n```figure\nfenetre: -0.5 ; 14.5 ; -1.3 ; 4\ntaille: grande\ndescription: Trois étapes : un carré, puis le même coupé en quatre carrés, puis coupé en seize carrés.\n---\nAa1 = point(0.3, 0, visible=faux)\nAa2 = point(3.7, 0, visible=faux)\nAa3 = point(3.7, 3.4, visible=faux)\nAa4 = point(0.3, 3.4, visible=faux)\nZAa = polygone(Aa1, Aa2, Aa3, Aa4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\ntexte(2, -0.8, \"Étape 1\")\nBa1 = point(5.3, 0, visible=faux)\nBa2 = point(7, 0, visible=faux)\nBa3 = point(7, 1.7, visible=faux)\nBa4 = point(5.3, 1.7, visible=faux)\nZBa = polygone(Ba1, Ba2, Ba3, Ba4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nBb1 = point(5.3, 1.7, visible=faux)\nBb2 = point(7, 1.7, visible=faux)\nBb3 = point(7, 3.4, visible=faux)\nBb4 = point(5.3, 3.4, visible=faux)\nZBb = polygone(Bb1, Bb2, Bb3, Bb4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nBc1 = point(7, 0, visible=faux)\nBc2 = point(8.7, 0, visible=faux)\nBc3 = point(8.7, 1.7, visible=faux)\nBc4 = point(7, 1.7, visible=faux)\nZBc = polygone(Bc1, Bc2, Bc3, Bc4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nBd1 = point(7, 1.7, visible=faux)\nBd2 = point(8.7, 1.7, visible=faux)\nBd3 = point(8.7, 3.4, visible=faux)\nBd4 = point(7, 3.4, visible=faux)\nZBd = polygone(Bd1, Bd2, Bd3, Bd4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\ntexte(7, -0.8, \"Étape 2\")\nCa1 = point(10.3, 0, visible=faux)\nCa2 = point(11.15, 0, visible=faux)\nCa3 = point(11.15, 0.85, visible=faux)\nCa4 = point(10.3, 0.85, visible=faux)\nZCa = polygone(Ca1, Ca2, Ca3, Ca4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCb1 = point(10.3, 0.85, visible=faux)\nCb2 = point(11.15, 0.85, visible=faux)\nCb3 = point(11.15, 1.7, visible=faux)\nCb4 = point(10.3, 1.7, visible=faux)\nZCb = polygone(Cb1, Cb2, Cb3, Cb4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCc1 = point(10.3, 1.7, visible=faux)\nCc2 = point(11.15, 1.7, visible=faux)\nCc3 = point(11.15, 2.55, visible=faux)\nCc4 = point(10.3, 2.55, visible=faux)\nZCc = polygone(Cc1, Cc2, Cc3, Cc4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCd1 = point(10.3, 2.55, visible=faux)\nCd2 = point(11.15, 2.55, visible=faux)\nCd3 = point(11.15, 3.4, visible=faux)\nCd4 = point(10.3, 3.4, visible=faux)\nZCd = polygone(Cd1, Cd2, Cd3, Cd4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCf1 = point(11.15, 0, visible=faux)\nCf2 = point(12, 0, visible=faux)\nCf3 = point(12, 0.85, visible=faux)\nCf4 = point(11.15, 0.85, visible=faux)\nZCf = polygone(Cf1, Cf2, Cf3, Cf4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCg1 = point(11.15, 0.85, visible=faux)\nCg2 = point(12, 0.85, visible=faux)\nCg3 = point(12, 1.7, visible=faux)\nCg4 = point(11.15, 1.7, visible=faux)\nZCg = polygone(Cg1, Cg2, Cg3, Cg4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCh1 = point(11.15, 1.7, visible=faux)\nCh2 = point(12, 1.7, visible=faux)\nCh3 = point(12, 2.55, visible=faux)\nCh4 = point(11.15, 2.55, visible=faux)\nZCh = polygone(Ch1, Ch2, Ch3, Ch4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCj1 = point(11.15, 2.55, visible=faux)\nCj2 = point(12, 2.55, visible=faux)\nCj3 = point(12, 3.4, visible=faux)\nCj4 = point(11.15, 3.4, visible=faux)\nZCj = polygone(Cj1, Cj2, Cj3, Cj4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCk1 = point(12, 0, visible=faux)\nCk2 = point(12.85, 0, visible=faux)\nCk3 = point(12.85, 0.85, visible=faux)\nCk4 = point(12, 0.85, visible=faux)\nZCk = polygone(Ck1, Ck2, Ck3, Ck4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCl1 = point(12, 0.85, visible=faux)\nCl2 = point(12.85, 0.85, visible=faux)\nCl3 = point(12.85, 1.7, visible=faux)\nCl4 = point(12, 1.7, visible=faux)\nZCl = polygone(Cl1, Cl2, Cl3, Cl4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCm1 = point(12, 1.7, visible=faux)\nCm2 = point(12.85, 1.7, visible=faux)\nCm3 = point(12.85, 2.55, visible=faux)\nCm4 = point(12, 2.55, visible=faux)\nZCm = polygone(Cm1, Cm2, Cm3, Cm4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCn1 = point(12, 2.55, visible=faux)\nCn2 = point(12.85, 2.55, visible=faux)\nCn3 = point(12.85, 3.4, visible=faux)\nCn4 = point(12, 3.4, visible=faux)\nZCn = polygone(Cn1, Cn2, Cn3, Cn4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCo1 = point(12.85, 0, visible=faux)\nCo2 = point(13.7, 0, visible=faux)\nCo3 = point(13.7, 0.85, visible=faux)\nCo4 = point(12.85, 0.85, visible=faux)\nZCo = polygone(Co1, Co2, Co3, Co4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCp1 = point(12.85, 0.85, visible=faux)\nCp2 = point(13.7, 0.85, visible=faux)\nCp3 = point(13.7, 1.7, visible=faux)\nCp4 = point(12.85, 1.7, visible=faux)\nZCp = polygone(Cp1, Cp2, Cp3, Cp4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCq1 = point(12.85, 1.7, visible=faux)\nCq2 = point(13.7, 1.7, visible=faux)\nCq3 = point(13.7, 2.55, visible=faux)\nCq4 = point(12.85, 2.55, visible=faux)\nZCq = polygone(Cq1, Cq2, Cq3, Cq4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCr1 = point(12.85, 2.55, visible=faux)\nCr2 = point(13.7, 2.55, visible=faux)\nCr3 = point(13.7, 3.4, visible=faux)\nCr4 = point(12.85, 3.4, visible=faux)\nZCr = polygone(Cr1, Cr2, Cr3, Cr4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\ntexte(12, -0.8, \"Étape 3\")\n```\n\nOn note $u(n)$ le nombre de carrés à l'étape $n$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "4^n",
+							"label": "Rang décalé",
+							"message": "La première étape dessinée est l'étape $1$ : vérifie ta formule avec elle."
+						},
+						{
+							"answer": "4n",
+							"label": "Produit au lieu d'une puissance",
+							"message": "On multiplie par $4$ à chaque étape : c'est une puissance."
+						},
+						{
+							"answer": "3(n-1)+1",
+							"label": "Suite arithmétique",
+							"message": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque étape, le nombre de carrés est multiplié par $4$ : $1$, $4$, $16$…",
+					"La suite est géométrique de raison $4$, avec $u(1)=1$ : $u(n)=4^{n-1}$."
+				]
+			},
+			"hint": "Compte les carrés des trois étapes : par combien multiplie-t-on ? Vérifie ta formule sur la première étape dessinée."
+		},
+		{
+			"statement": "On part d'un triangle bleu. À chaque étape, on retire le triangle du milieu de chaque triangle bleu : il en reste trois plus petits.\n\n```figure\nfenetre: -0.5 ; 14.5 ; -1.3 ; 4\ntaille: grande\ndescription: Trois étapes : un triangle plein, puis trois triangles pleins, puis neuf, disposés en un grand triangle.\n---\nAa1 = point(0, 0, visible=faux)\nAa2 = point(4, 0, visible=faux)\nAa3 = point(2, 3.464, visible=faux)\nZAa = polygone(Aa1, Aa2, Aa3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(2, -0.8, \"Étape 1\")\nBa1 = point(5, 0, visible=faux)\nBa2 = point(7, 0, visible=faux)\nBa3 = point(6, 1.732, visible=faux)\nZBa = polygone(Ba1, Ba2, Ba3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nBb1 = point(7, 0, visible=faux)\nBb2 = point(9, 0, visible=faux)\nBb3 = point(8, 1.732, visible=faux)\nZBb = polygone(Bb1, Bb2, Bb3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nBc1 = point(6, 1.732, visible=faux)\nBc2 = point(8, 1.732, visible=faux)\nBc3 = point(7, 3.464, visible=faux)\nZBc = polygone(Bc1, Bc2, Bc3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(7, -0.8, \"Étape 2\")\nCa1 = point(10, 0, visible=faux)\nCa2 = point(11, 0, visible=faux)\nCa3 = point(10.5, 0.866, visible=faux)\nZCa = polygone(Ca1, Ca2, Ca3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCb1 = point(11, 0, visible=faux)\nCb2 = point(12, 0, visible=faux)\nCb3 = point(11.5, 0.866, visible=faux)\nZCb = polygone(Cb1, Cb2, Cb3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCc1 = point(10.5, 0.866, visible=faux)\nCc2 = point(11.5, 0.866, visible=faux)\nCc3 = point(11, 1.732, visible=faux)\nZCc = polygone(Cc1, Cc2, Cc3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCd1 = point(12, 0, visible=faux)\nCd2 = point(13, 0, visible=faux)\nCd3 = point(12.5, 0.866, visible=faux)\nZCd = polygone(Cd1, Cd2, Cd3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCf1 = point(13, 0, visible=faux)\nCf2 = point(14, 0, visible=faux)\nCf3 = point(13.5, 0.866, visible=faux)\nZCf = polygone(Cf1, Cf2, Cf3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCg1 = point(12.5, 0.866, visible=faux)\nCg2 = point(13.5, 0.866, visible=faux)\nCg3 = point(13, 1.732, visible=faux)\nZCg = polygone(Cg1, Cg2, Cg3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCh1 = point(11, 1.732, visible=faux)\nCh2 = point(12, 1.732, visible=faux)\nCh3 = point(11.5, 2.598, visible=faux)\nZCh = polygone(Ch1, Ch2, Ch3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCj1 = point(12, 1.732, visible=faux)\nCj2 = point(13, 1.732, visible=faux)\nCj3 = point(12.5, 2.598, visible=faux)\nZCj = polygone(Cj1, Cj2, Cj3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCk1 = point(11.5, 2.598, visible=faux)\nCk2 = point(12.5, 2.598, visible=faux)\nCk3 = point(12, 3.464, visible=faux)\nZCk = polygone(Ck1, Ck2, Ck3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(12, -0.8, \"Étape 3\")\n```\n\nOn note $u(n)$ le nombre de triangles bleus à l'étape $n$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "3^n",
+							"label": "Rang décalé",
+							"message": "La première étape dessinée est l'étape $1$ : vérifie ta formule avec elle."
+						},
+						{
+							"answer": "3n",
+							"label": "Produit au lieu d'une puissance",
+							"message": "On multiplie par $3$ à chaque étape : c'est une puissance."
+						},
+						{
+							"answer": "2(n-1)+1",
+							"label": "Suite arithmétique",
+							"message": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque étape, le nombre de triangles bleus est multiplié par $3$ : $1$, $3$, $9$…",
+					"La suite est géométrique de raison $3$, avec $u(1)=1$ : $u(n)=3^{n-1}$."
+				]
+			},
+			"hint": "Compte les triangles bleus des trois étapes : par combien multiplie-t-on ? Vérifie ta formule sur la première étape dessinée."
+		},
+		{
+			"statement": "On part d'un carré. À chaque étape, on coupe chaque carré en quatre carrés égaux.\n\n```figure\nfenetre: -0.5 ; 14.5 ; -1.3 ; 4\ntaille: grande\ndescription: Trois étapes : un carré, puis le même coupé en quatre carrés, puis coupé en seize carrés.\n---\nAa1 = point(0.3, 0, visible=faux)\nAa2 = point(3.7, 0, visible=faux)\nAa3 = point(3.7, 3.4, visible=faux)\nAa4 = point(0.3, 3.4, visible=faux)\nZAa = polygone(Aa1, Aa2, Aa3, Aa4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\ntexte(2, -0.8, \"Étape 0\")\nBa1 = point(5.3, 0, visible=faux)\nBa2 = point(7, 0, visible=faux)\nBa3 = point(7, 1.7, visible=faux)\nBa4 = point(5.3, 1.7, visible=faux)\nZBa = polygone(Ba1, Ba2, Ba3, Ba4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nBb1 = point(5.3, 1.7, visible=faux)\nBb2 = point(7, 1.7, visible=faux)\nBb3 = point(7, 3.4, visible=faux)\nBb4 = point(5.3, 3.4, visible=faux)\nZBb = polygone(Bb1, Bb2, Bb3, Bb4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nBc1 = point(7, 0, visible=faux)\nBc2 = point(8.7, 0, visible=faux)\nBc3 = point(8.7, 1.7, visible=faux)\nBc4 = point(7, 1.7, visible=faux)\nZBc = polygone(Bc1, Bc2, Bc3, Bc4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nBd1 = point(7, 1.7, visible=faux)\nBd2 = point(8.7, 1.7, visible=faux)\nBd3 = point(8.7, 3.4, visible=faux)\nBd4 = point(7, 3.4, visible=faux)\nZBd = polygone(Bd1, Bd2, Bd3, Bd4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\ntexte(7, -0.8, \"Étape 1\")\nCa1 = point(10.3, 0, visible=faux)\nCa2 = point(11.15, 0, visible=faux)\nCa3 = point(11.15, 0.85, visible=faux)\nCa4 = point(10.3, 0.85, visible=faux)\nZCa = polygone(Ca1, Ca2, Ca3, Ca4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCb1 = point(10.3, 0.85, visible=faux)\nCb2 = point(11.15, 0.85, visible=faux)\nCb3 = point(11.15, 1.7, visible=faux)\nCb4 = point(10.3, 1.7, visible=faux)\nZCb = polygone(Cb1, Cb2, Cb3, Cb4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCc1 = point(10.3, 1.7, visible=faux)\nCc2 = point(11.15, 1.7, visible=faux)\nCc3 = point(11.15, 2.55, visible=faux)\nCc4 = point(10.3, 2.55, visible=faux)\nZCc = polygone(Cc1, Cc2, Cc3, Cc4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCd1 = point(10.3, 2.55, visible=faux)\nCd2 = point(11.15, 2.55, visible=faux)\nCd3 = point(11.15, 3.4, visible=faux)\nCd4 = point(10.3, 3.4, visible=faux)\nZCd = polygone(Cd1, Cd2, Cd3, Cd4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCf1 = point(11.15, 0, visible=faux)\nCf2 = point(12, 0, visible=faux)\nCf3 = point(12, 0.85, visible=faux)\nCf4 = point(11.15, 0.85, visible=faux)\nZCf = polygone(Cf1, Cf2, Cf3, Cf4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCg1 = point(11.15, 0.85, visible=faux)\nCg2 = point(12, 0.85, visible=faux)\nCg3 = point(12, 1.7, visible=faux)\nCg4 = point(11.15, 1.7, visible=faux)\nZCg = polygone(Cg1, Cg2, Cg3, Cg4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCh1 = point(11.15, 1.7, visible=faux)\nCh2 = point(12, 1.7, visible=faux)\nCh3 = point(12, 2.55, visible=faux)\nCh4 = point(11.15, 2.55, visible=faux)\nZCh = polygone(Ch1, Ch2, Ch3, Ch4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCj1 = point(11.15, 2.55, visible=faux)\nCj2 = point(12, 2.55, visible=faux)\nCj3 = point(12, 3.4, visible=faux)\nCj4 = point(11.15, 3.4, visible=faux)\nZCj = polygone(Cj1, Cj2, Cj3, Cj4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCk1 = point(12, 0, visible=faux)\nCk2 = point(12.85, 0, visible=faux)\nCk3 = point(12.85, 0.85, visible=faux)\nCk4 = point(12, 0.85, visible=faux)\nZCk = polygone(Ck1, Ck2, Ck3, Ck4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCl1 = point(12, 0.85, visible=faux)\nCl2 = point(12.85, 0.85, visible=faux)\nCl3 = point(12.85, 1.7, visible=faux)\nCl4 = point(12, 1.7, visible=faux)\nZCl = polygone(Cl1, Cl2, Cl3, Cl4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCm1 = point(12, 1.7, visible=faux)\nCm2 = point(12.85, 1.7, visible=faux)\nCm3 = point(12.85, 2.55, visible=faux)\nCm4 = point(12, 2.55, visible=faux)\nZCm = polygone(Cm1, Cm2, Cm3, Cm4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCn1 = point(12, 2.55, visible=faux)\nCn2 = point(12.85, 2.55, visible=faux)\nCn3 = point(12.85, 3.4, visible=faux)\nCn4 = point(12, 3.4, visible=faux)\nZCn = polygone(Cn1, Cn2, Cn3, Cn4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCo1 = point(12.85, 0, visible=faux)\nCo2 = point(13.7, 0, visible=faux)\nCo3 = point(13.7, 0.85, visible=faux)\nCo4 = point(12.85, 0.85, visible=faux)\nZCo = polygone(Co1, Co2, Co3, Co4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCp1 = point(12.85, 0.85, visible=faux)\nCp2 = point(13.7, 0.85, visible=faux)\nCp3 = point(13.7, 1.7, visible=faux)\nCp4 = point(12.85, 1.7, visible=faux)\nZCp = polygone(Cp1, Cp2, Cp3, Cp4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCq1 = point(12.85, 1.7, visible=faux)\nCq2 = point(13.7, 1.7, visible=faux)\nCq3 = point(13.7, 2.55, visible=faux)\nCq4 = point(12.85, 2.55, visible=faux)\nZCq = polygone(Cq1, Cq2, Cq3, Cq4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\nCr1 = point(12.85, 2.55, visible=faux)\nCr2 = point(13.7, 2.55, visible=faux)\nCr3 = point(13.7, 3.4, visible=faux)\nCr4 = point(12.85, 3.4, visible=faux)\nZCr = polygone(Cr1, Cr2, Cr3, Cr4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.25)\ntexte(12, -0.8, \"Étape 2\")\n```\n\nOn note $u(n)$ le nombre de carrés à l'étape $n$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "4^{n+1}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule sur la première étape dessinée."
+						},
+						{
+							"answer": "4n",
+							"label": "Produit au lieu d'une puissance",
+							"message": "On multiplie par $4$ à chaque étape : c'est une puissance."
+						},
+						{
+							"answer": "3n+1",
+							"label": "Suite arithmétique",
+							"message": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque étape, le nombre de carrés est multiplié par $4$ : $1$, $4$, $16$…",
+					"La suite est géométrique de raison $4$, avec $u(0)=1$ : $u(n)=4^n$."
+				]
+			},
+			"hint": "Compte les carrés des trois étapes : par combien multiplie-t-on ? Vérifie ta formule sur la première étape dessinée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une puissance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $3$ à chaque étape : c'est une puissance."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première étape dessinée est l'étape $1$ : vérifie ta formule avec elle."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une puissance",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $4$ à chaque étape : c'est une puissance."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3(n-1)+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première étape dessinée est l'étape $1$ : vérifie ta formule avec elle."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une puissance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $3$ à chaque étape : c'est une puissance."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2(n-1)+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une puissance",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $4$ à chaque étape : c'est une puissance."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la troisième étape : on n'ajoute pas toujours le même nombre."
+			}
+		}
+	]
+}

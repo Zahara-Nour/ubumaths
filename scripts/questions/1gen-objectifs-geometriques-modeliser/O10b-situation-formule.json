@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Traduire une situation par une suite géométrique : cas 2",
+	"description": "Formule explicite, départ au rang 0.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un magazine compte ${{a}}$ abonnés. Leur nombre augmente de ${{t}}\\,\\%$ par an. On note $u(n)$ le nombre d'abonnés au bout de $n$ années.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..90"
+				},
+				{
+					"name": "a",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{eval:1+t/100;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times{{eval:t/100;d}}^n",
+							"label": "Taux pris pour la raison",
+							"message": "C'est seulement la part qui change : que devient la quantité entière ?"
+						},
+						{
+							"answer": "{{a}}+{{eval:a*t/100;d}}n",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+						},
+						{
+							"answer": "{{a}}\\times{{eval:1+t/100;d}}^{n+1}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule avec la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{t}}\\,\\%$, c'est multiplier par ${{eval:1+t/100;d}}$.",
+					"De $u(0)$ à $u(n)$, on multiplie $n$ fois : $u(n)={{a}}\\times{{eval:1+t/100;d}}^n$."
+				]
+			},
+			"hint": "Quelle est la valeur de départ ? Par combien multiplie-t-on pour passer d'une étape à la suivante ?"
+		},
+		{
+			"statement": "Une ruche compte ${{a}}$ abeilles. À cause d'une maladie, leur nombre baisse de ${{t}}\\,\\%$ par semaine. On note $u(n)$ le nombre d'abeilles au bout de $n$ semaines.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..90"
+				},
+				{
+					"name": "a",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "3..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{eval:1-t/100;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times{{eval:t/100;d}}^n",
+							"label": "Taux pris pour la raison",
+							"message": "C'est seulement la part qui change : que devient la quantité entière ?"
+						},
+						{
+							"answer": "{{a}}-{{eval:a*t/100;d}}n",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+						},
+						{
+							"answer": "{{a}}\\times{{eval:1-t/100;d}}^{n+1}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule avec la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de ${{t}}\\,\\%$, c'est multiplier par ${{eval:1-t/100;d}}$.",
+					"De $u(0)$ à $u(n)$, on multiplie $n$ fois : $u(n)={{a}}\\times{{eval:1-t/100;d}}^n$."
+				]
+			},
+			"hint": "Quelle est la valeur de départ ? Par combien multiplie-t-on pour passer d'une étape à la suivante ?"
+		},
+		{
+			"statement": "Un échantillon contient ${{a}}~\\unit{mg}$ d'un produit radioactif. Cette masse est divisée par deux chaque jour. On note $u(n)$ la masse, en milligrammes, au bout de $n$ jours.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..40"
+				},
+				{
+					"name": "a",
+					"expression": "eval:10*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times0.5^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times2^n",
+							"label": "Multiplication au lieu de division",
+							"message": "La masse diminue : on divise par deux."
+						},
+						{
+							"answer": "\\dfrac{ {{a}} }{2n}",
+							"label": "Division par 2n",
+							"message": "On divise par deux chaque jour : c'est une puissance de $2$."
+						},
+						{
+							"answer": "{{a}}-2n",
+							"label": "Soustraction",
+							"message": "On divise par deux, on ne retire pas deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $2$, c'est multiplier par $0{,}5$.",
+					"De $u(0)$ à $u(n)$, on multiplie $n$ fois : $u(n)={{a}}\\times0{,}5^n$."
+				]
+			},
+			"hint": "Quelle est la valeur de départ ? Par combien multiplie-t-on pour passer d'une étape à la suivante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"a": "2000"
+			},
+			"answers": ["2000\\times1.05^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux pris pour la raison",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"a": "2000"
+			},
+			"answers": ["2000\\times0.05^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part qui change : que devient la quantité entière ?"
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"a": "2000"
+			},
+			"answers": ["2000+100n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"t": "5",
+				"a": "2000"
+			},
+			"answers": ["2000\\times1.05^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000\\times0.92^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux pris pour la raison",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000\\times0.08^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part qui change : que devient la quantité entière ?"
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000-160n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000\\times0.92^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"a": "80"
+			},
+			"answers": ["80\\times0.5^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"a": "80"
+			},
+			"answers": ["80\\times2^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse diminue : on divise par deux."
+			}
+		},
+		{
+			"description": "Division par 2n",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"a": "80"
+			},
+			"answers": ["\\dfrac{ 80 }{2n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par deux chaque jour : c'est une puissance de $2$."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"a": "80"
+			},
+			"answers": ["80-2n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par deux, on ne retire pas deux."
+			}
+		}
+	]
+}

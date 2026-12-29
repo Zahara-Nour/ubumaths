@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-044"
+	},
+	"title": "Trouver quand une évolution exponentielle franchit un seuil : cas 2",
+	"description": "Situation qui diminue, sans la formule.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On injecte ${{a}}~\\unit{mg}$ d'un médicament dans le sang. Cette quantité baisse de ${{t}}\\,\\%$ par heure.\n\nElle passe sous ${{s}}~\\unit{mg}$ pour la première fois au bout de $?$ heures.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..16"
+				},
+				{
+					"name": "a",
+					"expression": "eval:50*m"
+				},
+				{
+					"name": "t",
+					"expression": "10|12|15|20|25"
+				},
+				{
+					"name": "N",
+					"expression": "5..10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:10*round(a*(1-t/100)^(N-1)*(2-t/100)/20)"
+				},
+				{
+					"name": "L",
+					"expression": "eval:floor((1-s/a)*100/t)+1"
+				}
+			],
+			"conditions": ["a*(1-t/100)^(N-1) > s", "a*(1-t/100)^(N) < s", "L < N-1", "s >= 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Une étape trop tôt",
+							"message": "À ce moment-là, le seuil n'est pas encore franchi : continue d'une étape."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Une étape trop tard",
+							"message": "Le seuil est déjà franchi une étape plus tôt."
+						},
+						{
+							"answer": "{{eval:L}}",
+							"label": "Pourcentage sur la valeur de départ",
+							"message": "Le pourcentage se prend sur la valeur du moment, pas toujours sur la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ heures : $u(n)={{a}}\\times{{eval:1-t/100;d}}^n$.",
+					"À la calculatrice : $u({{eval:N-1}})\\approx{{eval:round(a*(1-t/100)^(N-1))}}$ et $u({{N}})\\approx{{eval:round(a*(1-t/100)^(N))}}$.",
+					"Donc $u({{eval:N-1}})\\geqslant {{s}}$ et $u({{N}})<{{s}}$. La réponse est ${{N}}$ heures."
+				]
+			},
+			"hint": "Écris $u(n)$ en fonction de $n$, puis calcule les termes à la calculatrice jusqu'à franchir le seuil."
+		},
+		{
+			"statement": "En 2025, une voiture vaut ${{a}}~\\unit{€}$. Elle perd ${{t}}\\,\\%$ de sa valeur chaque année.\n\nElle vaut moins de ${{s}}~\\unit{€}$ pour la première fois en $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..30"
+				},
+				{
+					"name": "a",
+					"expression": "eval:1000*m"
+				},
+				{
+					"name": "t",
+					"expression": "10|12|15|20"
+				},
+				{
+					"name": "N",
+					"expression": "5..10"
+				},
+				{
+					"name": "s",
+					"expression": "eval:10*round(a*(1-t/100)^(N-1)*(2-t/100)/20)"
+				},
+				{
+					"name": "L",
+					"expression": "eval:floor((1-s/a)*100/t)+1"
+				}
+			],
+			"conditions": ["a*(1-t/100)^(N-1) > s", "a*(1-t/100)^(N) < s", "L < N-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2025+N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2025+N-1}}",
+							"label": "Une étape trop tôt",
+							"message": "À ce moment-là, le seuil n'est pas encore franchi : continue d'une étape."
+						},
+						{
+							"answer": "{{eval:2025+N+1}}",
+							"label": "Une étape trop tard",
+							"message": "Le seuil est déjà franchi une étape plus tôt."
+						},
+						{
+							"answer": "{{eval:2025+L}}",
+							"label": "Pourcentage sur la valeur de départ",
+							"message": "Le pourcentage se prend sur la valeur du moment, pas toujours sur la valeur de départ."
+						},
+						{
+							"answer": "{{N}}",
+							"label": "Durée au lieu de l'année",
+							"message": "C'est le nombre d'années écoulées : on demande l'année."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ années : $u(n)={{a}}\\times{{eval:1-t/100;d}}^n$.",
+					"À la calculatrice : $u({{eval:N-1}})\\approx{{eval:round(a*(1-t/100)^(N-1))}}$ et $u({{N}})\\approx{{eval:round(a*(1-t/100)^(N))}}$.",
+					"Donc $u({{eval:N-1}})\\geqslant {{s}}$ et $u({{N}})<{{s}}$. La réponse est l'année $2025+{{N}}={{eval:2025+N}}$."
+				]
+			},
+			"hint": "Écris $u(n)$ en fonction de $n$, puis calcule les termes à la calculatrice jusqu'à franchir le seuil."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "20",
+				"N": "7",
+				"L": "4",
+				"a": "500",
+				"s": "120"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une étape trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "20",
+				"N": "7",
+				"L": "4",
+				"a": "500",
+				"s": "120"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, le seuil n'est pas encore franchi : continue d'une étape."
+			}
+		},
+		{
+			"description": "Une étape trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "20",
+				"N": "7",
+				"L": "4",
+				"a": "500",
+				"s": "120"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi une étape plus tôt."
+			}
+		},
+		{
+			"description": "Pourcentage sur la valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "20",
+				"N": "7",
+				"L": "4",
+				"a": "500",
+				"s": "120"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la valeur du moment, pas toujours sur la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "15",
+				"N": "8",
+				"L": "5",
+				"a": "20000",
+				"s": "5930"
+			},
+			"answers": ["2033"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une étape trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "15",
+				"N": "8",
+				"L": "5",
+				"a": "20000",
+				"s": "5930"
+			},
+			"answers": ["2032"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, le seuil n'est pas encore franchi : continue d'une étape."
+			}
+		},
+		{
+			"description": "Une étape trop tard",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "15",
+				"N": "8",
+				"L": "5",
+				"a": "20000",
+				"s": "5930"
+			},
+			"answers": ["2034"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi une étape plus tôt."
+			}
+		},
+		{
+			"description": "Pourcentage sur la valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "15",
+				"N": "8",
+				"L": "5",
+				"a": "20000",
+				"s": "5930"
+			},
+			"answers": ["2030"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la valeur du moment, pas toujours sur la valeur de départ."
+			}
+		},
+		{
+			"description": "Durée au lieu de l'année",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "15",
+				"N": "8",
+				"L": "5",
+				"a": "20000",
+				"s": "5930"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'années écoulées : on demande l'année."
+			}
+		}
+	]
+}

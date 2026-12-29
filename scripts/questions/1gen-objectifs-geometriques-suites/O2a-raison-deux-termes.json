@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > définition",
+		"point": "1GEN-028"
+	},
+	"title": "Calculer la raison d'une suite géométrique : cas 1",
+	"description": "Deux termes qui se suivent, raison décimale.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est géométrique, avec $u({{p}})={{c}}$ et $u({{eval:p+1}})={{f;d}}$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "1.2|1.25|1.4|1.5|2.5"
+				},
+				{
+					"name": "p",
+					"expression": "0..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..20"
+				},
+				{
+					"name": "c",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/q}}",
+							"label": "Quotient inversé",
+							"message": "Divise un terme par celui qui le précède, pas l'inverse."
+						},
+						{
+							"answer": "{{eval:f-c;d}}",
+							"label": "Écart",
+							"message": "C'est l'écart entre les deux termes : cherche par combien on multiplie."
+						},
+						{
+							"answer": "{{eval:q-1;d}}",
+							"label": "Taux de hausse",
+							"message": "C'est la part ajoutée : la raison donne le terme entier."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est le quotient d'un terme par celui qui le précède : $\\dfrac{ {{f;d}} }{ {{c}} }={{q;d}}$."
+				]
+			},
+			"hint": "Par combien multiplie-t-on le premier de ces deux termes pour obtenir le second ?"
+		},
+		{
+			"statement": "La suite $u$ est géométrique, avec $u({{p}})={{c}}$ et $u({{eval:p+1}})={{f;d}}$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0.2|0.4|0.6|0.75|0.8"
+				},
+				{
+					"name": "p",
+					"expression": "0..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..20"
+				},
+				{
+					"name": "c",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/q}}",
+							"label": "Quotient inversé",
+							"message": "Divise un terme par celui qui le précède, pas l'inverse."
+						},
+						{
+							"answer": "{{eval:f-c;d}}",
+							"label": "Écart",
+							"message": "C'est l'écart entre les deux termes : cherche par combien on multiplie."
+						},
+						{
+							"answer": "{{eval:1-q;d}}",
+							"label": "Taux de baisse",
+							"message": "C'est la part retirée : la raison donne ce qui reste."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est le quotient d'un terme par celui qui le précède : $\\dfrac{ {{f;d}} }{ {{c}} }={{q;d}}$."
+				]
+			},
+			"hint": "Par combien multiplie-t-on le premier de ces deux termes pour obtenir le second ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1.5",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "60"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1.5",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "60"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise un terme par celui qui le précède, pas l'inverse."
+			}
+		},
+		{
+			"description": "Écart",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1.5",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "60"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre les deux termes : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "Taux de hausse",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1.5",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "60"
+			},
+			"answers": ["0.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part ajoutée : la raison donne le terme entier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.8",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "32"
+			},
+			"answers": ["0.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.8",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "32"
+			},
+			"answers": ["\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise un terme par celui qui le précède, pas l'inverse."
+			}
+		},
+		{
+			"description": "Écart",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.8",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "32"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre les deux termes : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "Taux de baisse",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.8",
+				"p": "3",
+				"m": "2",
+				"c": "40",
+				"f": "32"
+			},
+			"answers": ["0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part retirée : la raison donne ce qui reste."
+			}
+		}
+	]
+}

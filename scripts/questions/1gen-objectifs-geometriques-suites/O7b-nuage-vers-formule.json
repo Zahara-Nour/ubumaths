@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1GEN-058"
+	},
+	"title": "Écrire la formule d'une suite géométrique à partir de son nuage de points",
+	"description": "Nuage qui commence au rang 1.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite géométrique $u$ commence au rang $1$. Voici ses premiers termes : le point d'abscisse $n$ a pour ordonnée $u(n)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:9*t}}\ngrille: 1 ; {{t}}\nu(n) = {{t}}*2^(n-1) pour n de 1 à 4   bleu\ntaille: moyenne\ndescription: Nuage de points : (1 ; {{eval:1*t}}), (2 ; {{eval:2*t}}), (3 ; {{eval:4*t}}), (4 ; {{eval:8*t}}).\n```\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}\\times2^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{t}}\\times2^n",
+							"label": "u(1) pris pour u(0)",
+							"message": "Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui."
+						},
+						{
+							"answer": "{{t}}\\times0.5^{n-1}",
+							"label": "Quotient inversé",
+							"message": "Les points montent : la raison est plus grande que $1$."
+						},
+						{
+							"answer": "{{t}}n",
+							"label": "Suite arithmétique",
+							"message": "Les points ne sont pas alignés : on ne rajoute pas toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $u(1)={{t}}$ et $u(2)={{eval:2*t}}$ : la raison est $2$.",
+					"De $u(1)$ à $u(n)$, on multiplie $n-1$ fois par $2$ : $u(n)={{t}}\\times2^{n-1}$."
+				]
+			},
+			"hint": "Lis les deux premiers termes, trouve la raison, puis vérifie ta formule sur le premier point."
+		},
+		{
+			"statement": "La suite géométrique $u$ commence au rang $1$. Voici ses premiers termes : le point d'abscisse $n$ a pour ordonnée $u(n)$.\n\n```courbe\nx: -1 ; 5\ny: {{eval:-t}} ; {{eval:9*t}}\ngrille: 1 ; {{t}}\nu(n) = {{eval:8*t}}*0.5^(n-1) pour n de 1 à 4   bleu\ntaille: moyenne\ndescription: Nuage de points : (1 ; {{eval:8*t}}), (2 ; {{eval:4*t}}), (3 ; {{eval:2*t}}), (4 ; {{eval:1*t}}).\n```\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:8*t}}\\times0.5^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:8*t}}\\times0.5^n",
+							"label": "u(1) pris pour u(0)",
+							"message": "Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui."
+						},
+						{
+							"answer": "{{eval:8*t}}\\times2^{n-1}",
+							"label": "Quotient inversé",
+							"message": "Les points descendent : la raison est plus petite que $1$."
+						},
+						{
+							"answer": "{{eval:8*t}}-{{eval:4*t}}(n-1)",
+							"label": "Suite arithmétique",
+							"message": "Les points ne sont pas alignés : on ne retire pas toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $u(1)={{eval:8*t}}$ et $u(2)={{eval:4*t}}$ : la raison est $0{,}5$.",
+					"De $u(1)$ à $u(n)$, on multiplie $n-1$ fois par $0{,}5$ : $u(n)={{eval:8*t}}\\times0{,}5^{n-1}$."
+				]
+			},
+			"hint": "Lis les deux premiers termes, trouve la raison, puis vérifie ta formule sur le premier point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["5\\times2^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u(1) pris pour u(0)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["5\\times2^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["5\\times0.5^{n-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les points montent : la raison est plus grande que $1$."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["5n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les points ne sont pas alignés : on ne rajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["24\\times0.5^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u(1) pris pour u(0)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["24\\times0.5^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["24\\times2^{n-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les points descendent : la raison est plus petite que $1$."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["24-12(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les points ne sont pas alignés : on ne retire pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "avec u(0) calculé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["48\\times0.5^n"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}
