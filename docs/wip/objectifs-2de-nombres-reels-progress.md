@@ -4,7 +4,7 @@
 
 - **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
 - **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les trois premiers sont validés, le suivant est « Valeur absolue et distance ».
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : valider les paquets du groupe « Valeur absolue et distance » (étape 2 ci-dessous).
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -149,5 +149,30 @@ Un coup de pouce à ajouter : `da94a049`, `d7392618`, `b6ece43a`, `30585711`, `d
 
 Un coup de pouce à ajouter : `8c31675a`, `98eee50d`, `219c9470`, `1e9a534f`, `6c3ee9e6`, `55341e85`.
 
-Sans coup de pouce non plus, groupes suivants : `f4a12cab`, `22b0a9d6`, `d540f96e`, `939153b6`. Modèles publiés de la même
-notion, dans aucune série : `6ece66a6`, `226e5b3b`, `d6a810f4`, `62b99aa7` (valeur absolue, à regarder au groupe 4).
+**Valeur absolue et distance : proposé le 2026-12-29, à valider.** 16 modèles à créer.
+
+18. Distance entre deux nombres
+    - M'entraîner : `a0018475`.
+    - Me tester, à créer, même question : signes contraires ; deux négatifs ; fractions.
+19. Calculer une valeur absolue
+    - M'entraîner : `d540f96e`, `d03e49c0`, `896125d8`, `6ece66a6`.
+    - Me tester, à créer : un calcul entre les barres ; un nombre avec √ ou π.
+20. Lire une valeur absolue comme une distance
+    - M'entraîner : `ee7593cb`, `a0018475`.
+    - Me tester, à créer : |x + a| ou |x − a|, distance entre x et quel nombre ; écrire la distance entre x et un nombre ;
+      traduire une phrase en inéquation.
+21. Nombres à une distance donnée
+    - M'entraîner : `939153b6`, `62b99aa7`.
+    - Me tester, à créer : la question en phrase ; l'équation |x − a| = r, centre négatif compris.
+22. |x − a| ⩽ r
+    - M'entraîner : `f4a12cab`, `87f8412c`, `7af29344` (sa v2 porte sur ⩾).
+    - Me tester, à créer : |x − a| ⩽ r ; |x + a| < r ; représenter les solutions sur une droite graduée.
+23. Intervalle → valeur absolue
+    - M'entraîner : `f4a12cab` (v3) et un modèle neuf avec coup de pouce, centre et rayon d'abord.
+    - Me tester, à créer : donner a et r ; écrire l'inéquation entière, centre négatif ou décimal.
+
+Un coup de pouce à ajouter : `d540f96e`, `6ece66a6`, `939153b6`, `62b99aa7`, `f4a12cab`. Dans aucun paquet : `226e5b3b` (trop
+facile), `d6a810f4` (|x + a| selon le signe, hors programme), `37b3a637`.
+
+Groupe 5, à regarder : `22b0a9d6` sans coup de pouce, et sa v3 est fausse : « mesures à trois chiffres significatifs », mais les
+durées 3,5 h et 4,5 h n'en ont que deux ; les réponses 110, 70 et 90 n'en montrent pas trois. À corriger.
