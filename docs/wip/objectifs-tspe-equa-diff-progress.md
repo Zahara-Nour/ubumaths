@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Équations différentielles » (Tle spé)
 date: 2026-12-29
-status: étape 2, paquets
+status: étape 3, écriture des modèles
 ---
 
 # Objectifs du chapitre « Trouver une fonction à partir de sa vitesse de variation : les équations différentielles » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé fait, liste de 27 objectifs en cinq groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : étape 3, écrire les modèles du premier groupe, une fois le cinquième validé.
-- **En attente de David** : validation des paquets du groupe « Courbes et problèmes », le dernier.
+- **État** : liste (27 objectifs) et paquets des cinq groupes validés par David le 2026-12-29 ; 61 modèles à créer, aucun écrit.
+- **Prochaine action** : étape 3, écrire les 16 modèles du groupe « Trouver une primitive ».
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
@@ -204,7 +204,7 @@ Niveaux : `325e984a` n'a que le niveau Tle complémentaires (déjà dans une sé
 compte « isoler y′ » comme une démarche, ce que « Me tester » ne fait pas. Les autres n'ont que la Tle spé. Tous repris tels quels.
 `7e2d43f5` va des étapes à la conclusion : il sert à l'entraînement de 19, 21 et 22.
 
-**Courbes et problèmes : proposé le 2026-12-29, à valider.** 11 modèles à créer, 61 en tout.
+**Courbes et problèmes : validé par David le 2026-12-29**, reprise de `2595443d` comprise. 11 modèles à créer, 61 en tout.
 
 23. Reconnaître l'allure de la courbe d'une solution
     - M'entraîner : `16974687`, `624bf511`.
