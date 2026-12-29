@@ -8,12 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées (14 objectifs, 3 groupes de paquets). Étape 3 : les 5 modèles neufs sont écrits dans
-  `scripts/questions/1gen-objectifs-independance/`, simulation prod verte, joués en base locale (11 variations).
-- **Prochaine action** : après la création des brouillons par David, commiter les `id` écrits dans les fichiers, générer la
-  migration de rangement (`migration-rangement.ts`), PR unique (fichiers, ids, migration), `db:migrate`, relecture.
-- **En attente de David** : lancer la création des 5 brouillons en prod (`create-questions.ts --publier`, chemin absolu de ce
-  worktree).
+- **État** : étapes 1 et 2 validées (14 objectifs, 3 groupes de paquets). Étape 3 : les 5 modèles neufs sont en brouillon en
+  prod (créés par David le 2026-12-29) ; migration de rangement dans la PR de cette branche.
+- **Prochaine action** : merger, `pnpm db:migrate`, vérifier en prod, donner les adresses de relecture ; puis étape 4, fichier
+  des objectifs `scripts/objectifs/chapitres/1_GEN-independance.json`, généré depuis les paquets ci-dessous.
+- **En attente de David** : relire les 5 brouillons dans `/dev/modeles`, puis les publier.
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance`.

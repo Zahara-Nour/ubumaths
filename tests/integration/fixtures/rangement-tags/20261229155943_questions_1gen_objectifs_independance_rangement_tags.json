@@ -1,0 +1,52 @@
+{
+	"migration": "supabase/migrations/20261229155943_questions_1gen_objectifs_independance_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "414ae307-955a-4f9c-95c9-ca775e19d93e",
+			"title": "Problème : la partie interrompue",
+			"fichier": "O14a-partie-interrompue.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-046"]
+		},
+		{
+			"id": "f2516d85-35eb-4991-a7b4-f5ad7ca7c15b",
+			"title": "Problème où une épreuve se répète : cas 1",
+			"fichier": "O14b-repetition-tous.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-046"]
+		},
+		{
+			"id": "56d06748-25b0-4ce6-bd91-c7b19fe98cdf",
+			"title": "Problème où une épreuve se répète : cas 2",
+			"fichier": "O14c-repetition-au-moins.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-046"]
+		},
+		{
+			"id": "1c14de1c-c007-450a-a688-c53d81e61d4e",
+			"title": "Problème où une épreuve se répète : cas 3",
+			"fichier": "O14d-repetition-exactement.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-046"]
+		},
+		{
+			"id": "2215e194-6e4c-45f2-9b80-87f9cb40c876",
+			"title": "Deux évènements sont-ils indépendants : cas 4",
+			"fichier": "O9e-independants-4.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1GEN-047"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
