@@ -1,0 +1,791 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Ramener l'immense à l'échelle humaine : la fonction logarithme",
+		"id": "2012a7dd-eb5e-4dde-a42c-d2b23acc8e59"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "21b5fcc4-8fd6-4790-b122-5230b2b13157",
+			"titre": "Term Spé · Définition de ln · Applications"
+		},
+		{
+			"id": "b9c000e5-e9aa-434b-a7d7-1b4de03811d5",
+			"titre": "Term Spé · Courbe de ln · Applications"
+		},
+		{
+			"id": "2af71bc7-a296-43fd-adab-538d0e702111",
+			"titre": "Term Spé · Limites de ln · Applications"
+		},
+		{
+			"id": "aa240436-ba50-4d8a-bd31-fb2c87fe965f",
+			"titre": "Term Spé · La fonction logarithme · Croissances comparées · Applications"
+		},
+		{
+			"id": "a25e1409-edef-4d3e-9f68-d50658c71116",
+			"titre": "Term Spé · Propriétés algébriques · Applications"
+		},
+		{
+			"id": "2fc69032-356f-423e-ad04-2934180420df",
+			"titre": "Term Spé · Équations et inéquations · Applications"
+		},
+		{
+			"id": "be9491d7-d253-423f-8fd4-bb5fcd3e0b5a",
+			"titre": "Term Spé · Équations et inéquations · Problèmes"
+		},
+		{
+			"id": "2e30fee7-790b-4904-a92f-3bbb3e09a2c9",
+			"titre": "Term Spé · Seuils · Applications"
+		},
+		{
+			"id": "756d7e9e-8ea4-4940-9c4a-919a0068c18c",
+			"titre": "Term Spé · Seuils · Problèmes"
+		},
+		{
+			"id": "95d8c184-47fd-4915-9da4-f7cbbb0ca749",
+			"titre": "Term Spé · Dérivée de ln · Applications"
+		},
+		{
+			"id": "b77d4016-90b1-44da-a29c-6e18bc796d8b",
+			"titre": "Term Spé · Dérivée de ln u · Applications"
+		},
+		{
+			"id": "83690bc7-7d60-41cc-80c3-f0a52e0bdce8",
+			"titre": "Term Spé · Étudier une fonction avec ln · Applications"
+		},
+		{
+			"id": "d8c07265-a184-4136-b1ad-be8e3188e859",
+			"titre": "Term Spé · Étudier une fonction avec ln · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer la valeur exacte d'une expression qui mélange ln et exponentielle",
+			"group_name": "Calculer avec ln",
+			"entrainer": [
+				{
+					"templateId": "1a57c0a4-8992-4c3f-8ca7-f1a7ce9320dc",
+					"modele": "ln et exp, fonctions réciproques : calculer sans calculatrice"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "630a64b6-0a00-4c47-9d66-077bf7bc80ed",
+					"modele": "Calculer une valeur exacte avec ln et exponentielle : cas 1"
+				},
+				{
+					"templateId": "e2d18503-40ea-473a-9fe1-53c7eb74fad4",
+					"modele": "Calculer une valeur exacte avec ln et exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Exprimer un logarithme en fonction de logarithmes donnés",
+			"group_name": "Calculer avec ln",
+			"entrainer": [
+				{
+					"templateId": "ffd5c051-3db1-416b-9279-ee740ffb8d34",
+					"modele": "Propriétés algébriques du logarithme"
+				},
+				{
+					"templateId": "d895cd63-f60e-4507-93a7-4098d1c2670b",
+					"modele": "Méthode : quelle propriété du logarithme utiliser ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a262ac8c-ac23-4173-893b-bac74bca642a",
+					"modele": "Exprimer un logarithme en fonction d'autres : cas 1"
+				},
+				{
+					"templateId": "8113cf87-653b-4fe8-a691-bfe2a08b7c1d",
+					"modele": "Exprimer un logarithme en fonction d'autres : cas 2"
+				},
+				{
+					"templateId": "ddfd1528-4a99-45e9-b5e5-ee69b1f975ca",
+					"modele": "Exprimer un logarithme en fonction d'autres : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Écrire une expression sous la forme d'un seul logarithme",
+			"group_name": "Calculer avec ln",
+			"entrainer": [
+				{
+					"templateId": "ffd5c051-3db1-416b-9279-ee740ffb8d34",
+					"modele": "Propriétés algébriques du logarithme"
+				},
+				{
+					"templateId": "8351767b-ebfa-4239-885a-7aa62a5e541a",
+					"modele": "Écrire sous la forme d'un seul logarithme : cas 1"
+				},
+				{
+					"templateId": "76b8d363-a004-4057-9efb-e72e02d11b61",
+					"modele": "Écrire sous la forme d'un seul logarithme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8351767b-ebfa-4239-885a-7aa62a5e541a",
+					"modele": "Écrire sous la forme d'un seul logarithme : cas 1"
+				},
+				{
+					"templateId": "76b8d363-a004-4057-9efb-e72e02d11b61",
+					"modele": "Écrire sous la forme d'un seul logarithme : cas 2"
+				},
+				{
+					"templateId": "841bba2a-5213-43aa-916f-93c0ea5a1169",
+					"modele": "Écrire sous la forme d'un seul logarithme : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Transformer une expression qui contient des exponentielles",
+			"group_name": "Calculer avec ln",
+			"entrainer": [
+				{
+					"templateId": "560effd0-8fce-46a7-b59e-bc4988f4f1fc",
+					"modele": "Transformer une écriture exponentielle"
+				},
+				{
+					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+					"modele": "Simplifier une expression exponentielle"
+				},
+				{
+					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
+					"modele": "Développer avec des exponentielles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3b8e5ea0-b32e-4c40-9f55-0564f34a53fa",
+					"modele": "Transformer une expression avec des exponentielles : cas 1"
+				},
+				{
+					"templateId": "0ea4c3dd-001c-4af7-800b-da8ddadae664",
+					"modele": "Transformer une expression avec des exponentielles : cas 2"
+				},
+				{
+					"templateId": "8fde5398-9467-4a7b-927b-a49b7ee2f7b5",
+					"modele": "Transformer une expression avec des exponentielles : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux logarithmes et trouver le signe d'un logarithme",
+			"group_name": "Calculer avec ln",
+			"entrainer": [
+				{
+					"templateId": "86c59a05-936c-41a5-a05e-d85ab56a2bfb",
+					"modele": "Variations de ln : comparer, signe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a165b3c6-889e-4eaf-a604-030464b1c0bf",
+					"modele": "Comparer deux nombres écrits avec ln"
+				},
+				{
+					"templateId": "5e07e8ad-603a-444a-b94d-802822943326",
+					"modele": "Trouver le signe d'un nombre écrit avec ln"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation qui contient une exponentielle",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "66f033c1-32f2-4517-a38c-819fb9b32abe",
+					"modele": "Résoudre une équation avec exp"
+				},
+				{
+					"templateId": "37d08368-655d-4c8f-bdc6-bfef82f86737",
+					"modele": "Résoudre une équation exponentielle après transformation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6899f581-889f-47b2-8b81-09e251e1c282",
+					"modele": "Résoudre une équation avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "fd844501-382a-45cc-9cb5-0143a85e49de",
+					"modele": "Résoudre une équation avec une exponentielle : cas 2"
+				},
+				{
+					"templateId": "39162961-f8de-4e70-8fd8-59d94d485a13",
+					"modele": "Résoudre une équation avec une exponentielle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation qui contient des logarithmes",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "d3301f2d-6293-4766-a789-d432cb11b489",
+					"modele": "Résoudre une équation avec ln"
+				},
+				{
+					"templateId": "6db86c85-bf17-4993-a0eb-8f13a428ce2d",
+					"modele": "Méthode : résoudre une équation avec ln ou exp (étapes)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "91e0d2ba-fca1-4f57-9af8-bc29a9ef755c",
+					"modele": "Résoudre une équation avec des logarithmes : cas 1"
+				},
+				{
+					"templateId": "221032cf-6d7d-43b8-a53a-8ed3dfa87aca",
+					"modele": "Résoudre une équation avec des logarithmes : cas 2"
+				},
+				{
+					"templateId": "c8b5923d-2d4e-4792-93d8-6a0eb1870211",
+					"modele": "Résoudre une équation avec des logarithmes : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation du second degré en eˣ ou en ln x",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "6c5c36d0-38df-47a1-b0a3-25c329d73312",
+					"modele": "Résoudre une équation du second degré en eˣ ou en ln x : pas à pas"
+				},
+				{
+					"templateId": "209b5905-4c57-4c7c-86fc-c35d97a4a8ab",
+					"modele": "Résoudre une équation du second degré en eˣ ou en ln x : cas 1"
+				},
+				{
+					"templateId": "8d15b30d-bcba-4bc0-98a8-e880e4c10c08",
+					"modele": "Résoudre une équation du second degré en eˣ ou en ln x : cas 2"
+				},
+				{
+					"templateId": "c48740cd-1da0-4aec-be47-6c54e59873b4",
+					"modele": "Résoudre une équation du second degré en eˣ ou en ln x : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "209b5905-4c57-4c7c-86fc-c35d97a4a8ab",
+					"modele": "Résoudre une équation du second degré en eˣ ou en ln x : cas 1"
+				},
+				{
+					"templateId": "8d15b30d-bcba-4bc0-98a8-e880e4c10c08",
+					"modele": "Résoudre une équation du second degré en eˣ ou en ln x : cas 2"
+				},
+				{
+					"templateId": "c48740cd-1da0-4aec-be47-6c54e59873b4",
+					"modele": "Résoudre une équation du second degré en eˣ ou en ln x : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation qui contient une exponentielle",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "f0a6ec4e-ca55-4f43-8c4f-d7847e21578c",
+					"modele": "Résoudre une inéquation avec exp"
+				},
+				{
+					"templateId": "14036c68-6854-422b-b06d-3890b3745573",
+					"modele": "Résoudre une inéquation avec ln"
+				},
+				{
+					"templateId": "038b23bb-8213-461f-bab4-92dce61bed35",
+					"modele": "Résoudre une inéquation exponentielle après transformation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a8bcf0ce-acbb-4415-b458-8a9f9b0f24e9",
+					"modele": "Résoudre une inéquation avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "44869432-e888-480b-a2cd-46091940be8a",
+					"modele": "Résoudre une inéquation avec une exponentielle : cas 2"
+				},
+				{
+					"templateId": "0fd649ce-57aa-45d6-84ac-a4bdac4fb36f",
+					"modele": "Résoudre une inéquation avec une exponentielle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation qui contient des logarithmes",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "14036c68-6854-422b-b06d-3890b3745573",
+					"modele": "Résoudre une inéquation avec ln"
+				},
+				{
+					"templateId": "80c48f6c-2d5b-4382-991d-90ecfb213baa",
+					"modele": "Méthode : inéquation avec ln ou exp, le sens change-t-il ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e87fcf36-6e76-419f-ab78-cee1a596b821",
+					"modele": "Résoudre une inéquation avec des logarithmes : cas 1"
+				},
+				{
+					"templateId": "08e981de-3501-47f6-aec9-70649cf91929",
+					"modele": "Résoudre une inéquation avec des logarithmes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le plus petit entier n à partir duquel qⁿ dépasse un seuil ou passe en dessous",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "f1963ef2-4618-4ae7-9491-9955dacd0258",
+					"modele": "Seuil : plus petit entier n tel que qⁿ dépasse une valeur (logarithme)"
+				},
+				{
+					"templateId": "a9e704c1-9d00-4e2e-8b36-7407f9cf692b",
+					"modele": "Méthode : plus petit n tel que qⁿ passe un seuil (étapes)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8f9dfa41-7416-4f76-830d-ed44451eb407",
+					"modele": "Trouver le plus petit entier n avec un seuil : cas 1"
+				},
+				{
+					"templateId": "f2d8be1a-077a-4967-811a-9e75327f1fde",
+					"modele": "Trouver le plus petit entier n avec un seuil : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'ensemble de définition d'une fonction qui contient ln",
+			"group_name": "Courbe et limites",
+			"entrainer": [
+				{
+					"templateId": "a6e58402-43a7-486e-8a78-086112252e04",
+					"modele": "Ensemble de définition d'une fonction avec ln"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "15d8787b-08d5-469f-aa72-4b48185368ec",
+					"modele": "Trouver l'ensemble de définition d'une fonction avec ln : cas 1"
+				},
+				{
+					"templateId": "9c5767dd-5122-490d-aad4-f9bdcbe143cc",
+					"modele": "Trouver l'ensemble de définition d'une fonction avec ln : cas 2"
+				},
+				{
+					"templateId": "e1f204bc-1364-4d85-a195-1ad497983062",
+					"modele": "Trouver l'ensemble de définition d'une fonction avec ln : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la courbe d'une fonction qui contient ln",
+			"group_name": "Courbe et limites",
+			"entrainer": [
+				{
+					"templateId": "74b103a8-2b7e-4647-b056-65a97e598659",
+					"modele": "Reconnaître la courbe de ln"
+				},
+				{
+					"templateId": "490df4cd-26e4-45c1-848c-a0b132c0e0f7",
+					"modele": "Reconnaître une courbe avec ln : de l'expression à la courbe"
+				},
+				{
+					"templateId": "2a99fcc6-6fba-4a29-926a-b29e154c925b",
+					"modele": "Reconnaître une courbe avec ln : de la courbe à l'expression"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "490df4cd-26e4-45c1-848c-a0b132c0e0f7",
+					"modele": "Reconnaître une courbe avec ln : de l'expression à la courbe"
+				},
+				{
+					"templateId": "2a99fcc6-6fba-4a29-926a-b29e154c925b",
+					"modele": "Reconnaître une courbe avec ln : de la courbe à l'expression"
+				}
+			]
+		},
+		{
+			"content": "Passer de la courbe de l'exponentielle à celle de ln",
+			"group_name": "Courbe et limites",
+			"entrainer": [
+				{
+					"templateId": "9ad36217-5f60-45c7-83ce-a1a870adc5da",
+					"modele": "Courbes de ln et exp : symétrie par rapport à y = x"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0da9c6d-9703-467a-b67d-e97a030af94e",
+					"modele": "Passer de la courbe de l'exponentielle à celle de ln : cas 1"
+				},
+				{
+					"templateId": "8fc6d049-9256-4be9-b198-cb38bff67f10",
+					"modele": "Passer de la courbe de l'exponentielle à celle de ln : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction qui contient ln",
+			"group_name": "Courbe et limites",
+			"entrainer": [
+				{
+					"templateId": "99326dee-fede-4759-ae26-788fac2d614f",
+					"modele": "Limite d'une fonction avec ln, sans forme indéterminée"
+				},
+				{
+					"templateId": "a6b6db45-3c42-42a3-b697-5a31f3e7f0cc",
+					"modele": "Limite de b + a ln x en 0"
+				},
+				{
+					"templateId": "e49adb14-031a-4457-b5f4-94e87cfd4092",
+					"modele": "Cours : limites de la fonction logarithme népérien"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5bb28134-b789-45a0-bb4d-f595af559ae8",
+					"modele": "Trouver la limite d'une fonction avec ln : cas 1"
+				},
+				{
+					"templateId": "74dd9b90-5119-4f0d-879b-298bb91247af",
+					"modele": "Trouver la limite d'une fonction avec ln : cas 2"
+				},
+				{
+					"templateId": "f4b4d7cd-61e4-49e1-bebe-eddd59a3554b",
+					"modele": "Trouver la limite d'une fonction avec ln : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction qui mélange ln et puissances de x",
+			"group_name": "Courbe et limites",
+			"entrainer": [
+				{
+					"templateId": "2cef3442-e79c-4be5-b139-dce2d32a9fb0",
+					"modele": "Croissances comparées : logarithme et puissances"
+				},
+				{
+					"templateId": "d4d4ddcc-3ce4-4f10-9f93-dff823c7c9cb",
+					"modele": "Méthode : limite avec ln, quel outil ?"
+				},
+				{
+					"templateId": "9fb99c64-9114-4e51-8ef0-594ae39edb8e",
+					"modele": "Cours : limite par croissances comparées avec ln"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0d88e4f-56c3-48a5-82bf-bd6660cf3e22",
+					"modele": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 1"
+				},
+				{
+					"templateId": "e5f672f9-a2c4-4ae0-b563-f47a89f34812",
+					"modele": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 2"
+				},
+				{
+					"templateId": "d11ec9c8-01a5-4843-967d-bf420555207b",
+					"modele": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dériver une somme, un produit ou un quotient qui contient ln x",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "9de80159-979b-4917-81e4-8e956147dafc",
+					"modele": "Dérivée de la fonction logarithme"
+				},
+				{
+					"templateId": "723779c8-23a5-4768-9648-a19cab5558be",
+					"modele": "Dérivée d'une fonction avec ln"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d69ee6e9-2fed-4bb1-b903-2de902c9b1a9",
+					"modele": "Dériver une fonction qui contient ln x : cas 1"
+				},
+				{
+					"templateId": "f8f3e84a-d5b7-4172-9ce4-634eb3afa7f5",
+					"modele": "Dériver une fonction qui contient ln x : cas 2"
+				},
+				{
+					"templateId": "2b21ecee-6532-412d-be47-02d78dc0565a",
+					"modele": "Dériver une fonction qui contient ln x : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dériver une fonction de la forme ln(u(x))",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "ae42147e-460b-48ee-8330-f999ddc76275",
+					"modele": "Dériver x ↦ ln(u(x))"
+				},
+				{
+					"templateId": "00290647-b4f3-4b3a-a3d4-bb99744e8e4f",
+					"modele": "Méthode : quelle formule pour dériver cette fonction avec ln ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bfcb67fa-a2bd-4590-b0c7-dc4645716aa9",
+					"modele": "Dériver une fonction de la forme ln(u(x)) : cas 1"
+				},
+				{
+					"templateId": "f46fe41a-27f0-405c-8b57-af7d070f8599",
+					"modele": "Dériver une fonction de la forme ln(u(x)) : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation d'une tangente à la courbe d'une fonction qui contient ln",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "8c7f5a60-cccc-4e1e-9087-766f44a21376",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec ln : cas 1"
+				},
+				{
+					"templateId": "4641a239-0ec2-405a-b282-a1fb2444ec3e",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec ln : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8c7f5a60-cccc-4e1e-9087-766f44a21376",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec ln : cas 1"
+				},
+				{
+					"templateId": "4641a239-0ec2-405a-b282-a1fb2444ec3e",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec ln : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations d'une fonction qui contient ln",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "447167a7-cb4e-4e5c-96de-cd9dde2c9c32",
+					"modele": "Méthode : étudier les variations d'une fonction avec ln (étapes)"
+				},
+				{
+					"templateId": "7f13ca89-ad64-4665-9f6b-e11fad8f8b08",
+					"modele": "Intervalle de croissance ou de décroissance d'une fonction avec ln"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3ea9303-ac29-42a2-bd36-885a3db68ef4",
+					"modele": "Dresser le tableau de variations d'une fonction avec ln : cas 1"
+				},
+				{
+					"templateId": "4d583cfa-de80-40ba-9876-b45d8033774e",
+					"modele": "Dresser le tableau de variations d'une fonction avec ln : cas 2"
+				},
+				{
+					"templateId": "151fdfda-f30f-4fca-95bb-daab920da4e6",
+					"modele": "Dresser le tableau de variations d'une fonction avec ln : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations complet d'une fonction qui contient ln, limites comprises",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "7f13ca89-ad64-4665-9f6b-e11fad8f8b08",
+					"modele": "Intervalle de croissance ou de décroissance d'une fonction avec ln"
+				},
+				{
+					"templateId": "056f5460-91f3-4148-b7a1-3300733315aa",
+					"modele": "Dresser le tableau de variations complet d'une fonction avec ln : cas 1"
+				},
+				{
+					"templateId": "4711d0ab-1298-494e-946f-ffae98655f2e",
+					"modele": "Dresser le tableau de variations complet d'une fonction avec ln : cas 2"
+				},
+				{
+					"templateId": "7f3df268-a1d7-4293-9028-1845bf053617",
+					"modele": "Dresser le tableau de variations complet d'une fonction avec ln : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "056f5460-91f3-4148-b7a1-3300733315aa",
+					"modele": "Dresser le tableau de variations complet d'une fonction avec ln : cas 1"
+				},
+				{
+					"templateId": "4711d0ab-1298-494e-946f-ffae98655f2e",
+					"modele": "Dresser le tableau de variations complet d'une fonction avec ln : cas 2"
+				},
+				{
+					"templateId": "7f3df268-a1d7-4293-9028-1845bf053617",
+					"modele": "Dresser le tableau de variations complet d'une fonction avec ln : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Étudier la convexité d'une fonction qui contient ln",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "79653773-2b76-4859-9729-a3fe3ceab827",
+					"modele": "Étudier la convexité d'une fonction avec ln : dérivée seconde"
+				},
+				{
+					"templateId": "6598ba73-1466-4d09-9207-313aa0295985",
+					"modele": "Étudier la convexité d'une fonction avec ln : cas 1"
+				},
+				{
+					"templateId": "b1708009-a3b4-44bf-9a51-3103ca4ff648",
+					"modele": "Étudier la convexité d'une fonction avec ln : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6598ba73-1466-4d09-9207-313aa0295985",
+					"modele": "Étudier la convexité d'une fonction avec ln : cas 1"
+				},
+				{
+					"templateId": "b1708009-a3b4-44bf-9a51-3103ca4ff648",
+					"modele": "Étudier la convexité d'une fonction avec ln : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le nombre de solutions d'une équation f(x) = k quand f contient ln",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
+					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f0d26ea3-eb8b-4440-aefd-6f1e8cb045ea",
+					"modele": "Trouver le nombre de solutions de f(x) = k avec ln : cas 1"
+				},
+				{
+					"templateId": "10d80473-f7a6-4d80-a925-a13c3aaf4871",
+					"modele": "Trouver le nombre de solutions de f(x) = k avec ln : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une durée dans une évolution exponentielle : doublement, demi-vie, seuil",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "28ede1b8-76ec-4343-aab3-cd4f5f8a37a2",
+					"modele": "Problème : demi-vie, doublement (exp et ln)"
+				},
+				{
+					"templateId": "28359b03-ea54-4936-bc9f-333fa53bee45",
+					"modele": "Problème : durée avant de passer un seuil (exp et ln)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "582ace10-235a-44b4-8424-36aace89abe3",
+					"modele": "Trouver une durée dans une évolution exponentielle : cas 1"
+				},
+				{
+					"templateId": "140e6b23-fe81-4fa0-b32f-ea184d3259c4",
+					"modele": "Trouver une durée dans une évolution exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver au bout de combien d'années une évolution à taux fixe dépasse un seuil",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "4f1e938f-b98a-47c3-a5d8-3e7cc7484198",
+					"modele": "Problème : seuil d'une évolution à taux fixe (ln)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "91a6437f-60ed-43ab-ab96-2ed6268e89c6",
+					"modele": "Trouver au bout de combien d'années un seuil est franchi : cas 1"
+				},
+				{
+					"templateId": "245c57b7-6abb-48ba-9785-8e4c66d05eaa",
+					"modele": "Trouver au bout de combien d'années un seuil est franchi : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le maximum ou le minimum d'une grandeur donnée par une fonction qui contient ln",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "58845f60-5fcc-453e-bdb1-d52b5dc0f7a4",
+					"modele": "Problème : optimiser une fonction avec ln"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4156508b-3a8a-4f0e-a44f-8ed34d8fe4ca",
+					"modele": "Trouver le maximum ou le minimum d'une grandeur avec ln : cas 1"
+				},
+				{
+					"templateId": "13c40343-b732-4df2-b000-ef53418d7a0b",
+					"modele": "Trouver le maximum ou le minimum d'une grandeur avec ln : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer avec une échelle logarithmique dont la formule est donnée",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "1cd371e8-c4ff-40d1-941c-7545c1afbf8e",
+					"modele": "Calculer avec une échelle logarithmique : pas à pas"
+				},
+				{
+					"templateId": "1cee4377-70ed-4e2c-82a1-38ce4735876c",
+					"modele": "Calculer avec une échelle logarithmique : cas 1"
+				},
+				{
+					"templateId": "90ef375c-9710-467b-ac9b-6adb691a7d07",
+					"modele": "Calculer avec une échelle logarithmique : cas 2"
+				},
+				{
+					"templateId": "5c029cc7-dd99-4778-817e-029bb7058b59",
+					"modele": "Calculer avec une échelle logarithmique : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1cee4377-70ed-4e2c-82a1-38ce4735876c",
+					"modele": "Calculer avec une échelle logarithmique : cas 1"
+				},
+				{
+					"templateId": "90ef375c-9710-467b-ac9b-6adb691a7d07",
+					"modele": "Calculer avec une échelle logarithmique : cas 2"
+				},
+				{
+					"templateId": "5c029cc7-dd99-4778-817e-029bb7058b59",
+					"modele": "Calculer avec une échelle logarithmique : cas 3"
+				}
+			]
+		}
+	]
+}
