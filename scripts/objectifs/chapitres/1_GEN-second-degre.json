@@ -4,7 +4,40 @@
 		"id": "3c92b11e-8268-4bf6-9442-74ea904980f0"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "95d0f706-64ba-4a20-a754-98ad43659cf3",
+			"titre": "1ère G · Allure de la parabole · Applications"
+		},
+		{
+			"id": "27c4472d-1b43-47f6-93ab-7f234e6ba1da",
+			"titre": "1ère G · Axe de symétrie et sommet · Applications"
+		},
+		{
+			"id": "711dfb86-27be-41d5-9dbe-ba7208af8cd2",
+			"titre": "1ère G · Tableau de variation · Applications"
+		},
+		{
+			"id": "82e52b87-313c-4b65-927a-cd6faac6ec00",
+			"titre": "1ère G · Modéliser par une parabole · Problèmes"
+		},
+		{
+			"id": "730477a9-06c5-4629-809b-6e8e9c0e62f9",
+			"titre": "1ère G · Racines · Applications"
+		},
+		{
+			"id": "0716af89-d99e-4d23-8043-ac0fb9838284",
+			"titre": "1ère G · Signe · Applications"
+		},
+		{
+			"id": "d5caf097-c76f-4062-9ef2-b61878fa60e4",
+			"titre": "1ère G · Signe lu sur une courbe · Applications"
+		},
+		{
+			"id": "2fa02bda-562e-49d3-86d2-8804a8778f0a",
+			"titre": "1ère G · Signe en situation · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Dire si une parabole est tournée vers le haut ou vers le bas à partir de son expression",
