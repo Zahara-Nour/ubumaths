@@ -99,7 +99,7 @@
 			"correction": {
 				"steps": [
 					"Les primitives de $f$ sont les fonctions $x\\mapsto -\\dfrac{ {{a}} }{x}+k$, avec $k$ constante.",
-					"$F(1)=-{{a}}+k={{eval:-a}}+k={{y}}$, donc $k={{eval:y-(-a)}}$.",
+					"$F(1)={{eval:-a}}+k={{y}}$, donc $k={{eval:y-(-a)}}$.",
 					"$F(x)=-\\dfrac{ {{a}} }{x}{{eval:y-(-a);+}}$."
 				]
 			},

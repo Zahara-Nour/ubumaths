@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Si $y={{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$, alors $y'={{eval:k*a}}\\mathrm{e}^{ {{a}}x }$.",
-					"${{a}}y{{eval:-a*m;+}}={{eval:k*a}}\\mathrm{e}^{ {{a}}x }{{eval:a*m;+}}{{eval:-a*m;+}}={{eval:k*a}}\\mathrm{e}^{ {{a}}x }=y'$ : l'égalité est vraie pour tout $x$."
+					"${{a}}y={{eval:k*a}}\\mathrm{e}^{ {{a}}x }{{eval:a*m;+}}$.",
+					"Donc ${{a}}y{{eval:-a*m;+}}={{eval:k*a}}\\mathrm{e}^{ {{a}}x }=y'$ : l'égalité est vraie pour tout $x$."
 				]
 			},
 			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
@@ -102,7 +103,8 @@
 			"correction": {
 				"steps": [
 					"Si $y={{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$, alors $y'={{eval:-k*a}}\\mathrm{e}^{ {{eval:-a}}x }$.",
-					"$y'+{{a}}y={{eval:-k*a}}\\mathrm{e}^{ {{eval:-a}}x }+{{eval:k*a}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:a*m;+}}={{eval:a*m}}$ : l'égalité est vraie pour tout $x$."
+					"${{a}}y={{eval:k*a}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:a*m;+}}$.",
+					"Donc $y'+{{a}}y={{eval:a*m}}$ : l'égalité est vraie pour tout $x$."
 				]
 			},
 			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."

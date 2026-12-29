@@ -149,7 +149,7 @@ M(D,'O7b-condition-en-1',T7%2,"Avec ln x, 1/x ou √x, condition en 1.",NR,'TSPE
  cd('\\dfrac{ {{a}} }{x}{{b;+}}','{{a}}\\ln x{{b;+}}x','1','b',{'a':'2..9','b':'2..9;±','y':'1..9;±'},{'a':3,'b':2,'y':7},
   [('{{a}}\\ln x{{b;+}}x{{eval:y-a-b;+}}','ln 1 = 1',"$\\ln 1=0$, pas $1$ : recalcule la constante.")],['y != a+b','a+b != 0'],R0,det='{{a}}\\ln 1{{b;+}}+k='),
  cd('\\dfrac{ {{a}} }{x^2}','-\\dfrac{ {{a}} }{x}','1','-a',{'a':'2..9','y':'1..9;±'},{'a':4,'y':3},
-  [('\\dfrac{ {{a}} }{x}{{eval:y-a;+}}','Signe',"Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$ : dérive ton résultat, le signe ne va pas.")],['y != a'],R0,det='-{{a}}+k='),
+  [('\\dfrac{ {{a}} }{x}{{eval:y-a;+}}','Signe',"Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$ : dérive ton résultat, le signe ne va pas.")],['y != a'],R0),
  cd('\\dfrac{ {{a}} }{\\sqrt{x}}','{{eval:2*a}}\\sqrt{x}','1','2*a',{'a':'2..6','y':'1..9;±'},{'a':2,'y':1},
   [('{{a}}\\sqrt{x}{{eval:y-a;+}}','2 oublié',"La dérivée de $\\sqrt{x}$ est $\\dfrac{1}{2\\sqrt{x}}$ : une primitive de $\\dfrac{1}{\\sqrt{x}}$ est $2\\sqrt{x}$.")],['y != a'],R0,det='{{eval:2*a}}\\sqrt{1}+k=')])
 M(D,'O7c-condition-en-0',T7%3,"Avec eˣ, sin x ou cos x, condition en 0.",NR,'TSPE-467',2,90,[

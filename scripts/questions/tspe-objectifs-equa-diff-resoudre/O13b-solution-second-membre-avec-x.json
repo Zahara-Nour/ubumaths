@@ -98,7 +98,8 @@
 			"correction": {
 				"steps": [
 					"Si $y={{p}}x{{q;+}}$, alors $y'={{p}}$.",
-					"${{a}}({{p}}x{{q;+}}){{eval:-a*p;+}}x{{eval:p-a*q;+}}={{eval:a*p}}x{{eval:a*q;+}}{{eval:-a*p;+}}x{{eval:p-a*q;+}}={{p}}$ : l'égalité est vraie pour tout $x$."
+					"${{a}}y={{a}}({{p}}x{{q;+}})={{eval:a*p}}x{{eval:a*q;+}}$.",
+					"Donc ${{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}={{p}}=y'$ : l'égalité est vraie pour tout $x$."
 				]
 			},
 			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."

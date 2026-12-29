@@ -50,7 +50,8 @@
 			"correction": {
 				"steps": [
 					"$y(t)={{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }$. On résout ${{n}}\\mathrm{e}^{ -{{eval:k/100;d}}t }={{s}}$.",
-					"$-{{eval:k/100;d}}t=\\ln\\left(\\dfrac{ {{s}} }{ {{n}} }\\right)$, donc $t=\\dfrac{\\ln({{s}}/{{n}})}{-{{eval:k/100;d}}}\\approx{{eval:round(100*ln(n/s)/k)}}$."
+					"$-{{eval:k/100;d}}t=\\ln({{s}}/{{n}})$.",
+					"Donc $t=\\dfrac{\\ln({{s}}/{{n}})}{-{{eval:k/100;d}}}\\approx{{eval:round(100*ln(n/s)/k)}}$."
 				]
 			},
 			"hint": "Exprime d'abord $y(t)$, puis résous l'équation $y(t)={{s}}$ avec le logarithme."
