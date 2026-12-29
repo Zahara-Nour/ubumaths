@@ -75,6 +75,7 @@
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
 	import { ConfirmDialog } from '#lib/components/ui/confirm-dialog/index.ts';
 	import PublicationToggle from './PublicationToggle.svelte';
+	import { describePublication, pendingItems, type BatchItem } from './publish-batch';
 	import { SERIES_TYPE_LABELS } from '#lib/validation/series-type.ts';
 	import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
 	import { enhance } from '#lib/utils/enhance.ts';
@@ -976,6 +977,37 @@
 		confirmerMasquage = true;
 	}
 
+	// ===== Tout publier (chapitre seulement) =====
+
+	/** Ce dont on demande confirmation avant de le publier d'un coup. */
+	let lotAPublier = $state<{ titre: string; items: BatchItem[] } | null>(null);
+	let confirmerPublication = $state(false);
+	let publicationEnCours = $state(false);
+	let formToutPublier: HTMLFormElement | undefined = $state();
+
+	/** Les éléments encore préparés d'une liste (l'ombre d'un glisser n'en est pas un). */
+	function aPublier(ressources: Ressource[]): BatchItem[] {
+		return pendingItems(
+			ressources
+				.filter((r) => !estOmbre(r) && r.id !== SHADOW_PLACEHOLDER_ITEM_ID)
+				.map((r) => ({ ...r, contentType: TYPE_PUBLICATION[r.kind] }))
+		);
+	}
+
+	function demanderPublication(titre: string, items: BatchItem[]) {
+		lotAPublier = { titre, items };
+		confirmerPublication = true;
+	}
+
+	/** Les séries d'un groupe du bloc « Je vérifie », sans celles d'une section masquée. */
+	function seriesDuGroupe(groupe: {
+		series: { ressource: Ressource; masquee: boolean }[];
+	}): Ressource[] {
+		return groupe.series.filter((s) => !s.masquee).map((s) => s.ressource);
+	}
+
+	const groupesVerification = $derived(blocVerification.flatMap((partie) => partie.groups));
+
 	function commencerEdition(section: SectionLocale) {
 		editingSectionId = section.id;
 		editTitle = section.title;
@@ -994,6 +1026,24 @@
 	>
 		Modèle
 	</Badge>
+{/snippet}
+
+<!-- Publier d'un coup ce qui est encore préparé : chapitre seulement, après confirmation. -->
+{#snippet boutonToutPublier(titre: string, ressources: Ressource[])}
+	{@const items = isTemplate ? [] : aPublier(ressources)}
+	{#if items.length > 0}
+		<Button
+			variant="outline"
+			size="sm"
+			class="shrink-0"
+			disabled={busy || publicationEnCours}
+			aria-label="Tout publier ({items.length}) : {titre}"
+			onclick={() => demanderPublication(titre, items)}
+		>
+			<Eye class="mr-1 h-4 w-4" />
+			Tout publier ({items.length})
+		</Button>
+	{/if}
 {/snippet}
 
 <!-- Masquer une section : chapitre seulement, après confirmation. -->
@@ -1306,7 +1356,7 @@
 		{#each sectionsLocales as section (dndKey(section))}
 			<div animate:flip={{ duration: FLIP_MS }}>
 				<Card.Root class={estOmbre(section) ? 'opacity-40' : ''}>
-					<Card.Header class="flex flex-row items-center gap-2 space-y-0">
+					<Card.Header class="flex flex-row flex-wrap items-center gap-2 space-y-0">
 						<GripVertical class="h-4 w-4 shrink-0 cursor-grab text-muted-foreground" />
 
 						{#if editingSectionId === section.id}
@@ -1369,29 +1419,37 @@
 								Section du modèle : son titre suit le modèle. Elle se range
 								(glisser) et se masque, mais ne se renomme ni ne se supprime d'ici.
 							-->
-							<Card.Title class="flex-1 text-lg">{section.title}</Card.Title>
+							<Card.Title class="min-w-24 flex-1 text-lg">{section.title}</Card.Title>
 							{@render marqueModele()}
-							{@render boutonMasquerSection(section)}
+							<!-- Un seul bloc : sur téléphone, les actions passent à la ligne ensemble. -->
+							<div class="ml-auto flex items-center">
+								{@render boutonToutPublier(section.title, section.ressources)}
+								{@render boutonMasquerSection(section)}
+							</div>
 						{:else}
-							<Card.Title class="flex-1 text-lg">{section.title}</Card.Title>
-							<Button
-								variant="ghost"
-								size="icon"
-								aria-label="Renommer la section {section.title}"
-								onclick={() => commencerEdition(section)}
-							>
-								<Pencil class="h-4 w-4" />
-							</Button>
-							<Button
-								variant="ghost"
-								size="icon"
-								disabled={busy}
-								aria-label="Supprimer la section {section.title}"
-								onclick={() => supprimerSection(section.id)}
-							>
-								<Trash2 class="h-4 w-4 text-destructive" />
-							</Button>
-							{@render boutonMasquerSection(section)}
+							<Card.Title class="min-w-24 flex-1 text-lg">{section.title}</Card.Title>
+							<!-- Un seul bloc : sur téléphone, les actions passent à la ligne ensemble. -->
+							<div class="ml-auto flex items-center">
+								{@render boutonToutPublier(section.title, section.ressources)}
+								<Button
+									variant="ghost"
+									size="icon"
+									aria-label="Renommer la section {section.title}"
+									onclick={() => commencerEdition(section)}
+								>
+									<Pencil class="h-4 w-4" />
+								</Button>
+								<Button
+									variant="ghost"
+									size="icon"
+									disabled={busy}
+									aria-label="Supprimer la section {section.title}"
+									onclick={() => supprimerSection(section.id)}
+								>
+									<Trash2 class="h-4 w-4 text-destructive" />
+								</Button>
+								{@render boutonMasquerSection(section)}
+							</div>
 						{/if}
 					</Card.Header>
 
@@ -1413,7 +1471,10 @@
 	-->
 	<Card.Root class="border-dashed">
 		<Card.Header class="space-y-1">
-			<Card.Title class="text-lg">Non classé</Card.Title>
+			<div class="flex flex-wrap items-center gap-2">
+				<Card.Title class="flex-1 text-lg">Non classé</Card.Title>
+				{@render boutonToutPublier('Non classé', nonClassees)}
+			</div>
 			<Card.Description>
 				{#if isTemplate}
 					Ces ressources ne sont dans aucune section du modèle.
@@ -1435,7 +1496,13 @@
 		-->
 		<Card.Root data-zone="bloc-verification">
 			<Card.Header class="space-y-1">
-				<Card.Title class="text-lg">Je vérifie que j’ai compris</Card.Title>
+				<div class="flex flex-wrap items-center gap-2">
+					<Card.Title class="flex-1 text-lg">Je vérifie que j’ai compris</Card.Title>
+					{@render boutonToutPublier(
+						'Je vérifie que j’ai compris',
+						groupesVerification.flatMap(seriesDuGroupe)
+					)}
+				</div>
 				<Card.Description>
 					Les séries qui ont un type, rangées comme les élèves les voient en bas du chapitre : par
 					partie, puis par groupe. Leur type, leur partie et leur groupe se changent sur la page de
@@ -1450,7 +1517,16 @@
 						{/if}
 						{#each partie.groups as groupe (groupe.key)}
 							<div class="space-y-1">
-								<h4 class="text-sm font-medium text-muted-foreground">{groupe.title}</h4>
+								<div class="flex flex-wrap items-center gap-2">
+									<h4 class="flex-1 text-sm font-medium text-muted-foreground">{groupe.title}</h4>
+									<!-- Un seul groupe : le bouton du bloc suffit. -->
+									{#if groupesVerification.length > 1}
+										{@render boutonToutPublier(
+											partie.title ? `${partie.title} · ${groupe.title}` : groupe.title,
+											seriesDuGroupe(groupe)
+										)}
+									{/if}
+								</div>
 								{#each groupe.series as serie (serie.ressource.id)}
 									<div
 										class="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-card px-2 py-1.5"
@@ -1488,6 +1564,29 @@
 	{/if}
 
 	{#if !isTemplate}
+		<ConfirmDialog
+			bind:open={confirmerPublication}
+			title="Tout publier dans « {lotAPublier?.titre ?? ''} » ?"
+			description={lotAPublier ? describePublication(lotAPublier.items) : ''}
+			confirmLabel="Tout publier"
+			variant="default"
+			onConfirm={() => formToutPublier?.requestSubmit()}
+		/>
+		<form
+			bind:this={formToutPublier}
+			method="POST"
+			action="?/publishMany"
+			use:enhance={() => {
+				publicationEnCours = true;
+				return async ({ update }) => {
+					await update();
+					publicationEnCours = false;
+				};
+			}}
+			class="hidden"
+		>
+			<input type="hidden" name="items" value={JSON.stringify(lotAPublier?.items ?? [])} />
+		</form>
 		<ConfirmDialog
 			bind:open={confirmerMasquage}
 			title="Masquer la section « {sectionAMasquer?.title ?? ''} » ?"

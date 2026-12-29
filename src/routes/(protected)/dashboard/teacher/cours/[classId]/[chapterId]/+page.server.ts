@@ -49,12 +49,16 @@ import {
 } from '#lib/server/validation/chapter-sections.ts';
 import {
 	setContentPublication,
-	ChapterExerciseOpenError,
 	setLinkedElementHidden,
 	setChapterSectionHidden,
 	listDistributedWorksheetIds,
 	CHAPTER_CONTENT_TYPES
 } from '#lib/server/chapters-publication.ts';
+import {
+	publicationErrorMessage,
+	publishChapterContents,
+	publishManySchema
+} from '#lib/server/chapters-publication-bulk.ts';
 import { z } from 'zod';
 import {
 	getInstantiationWithStatus,
@@ -80,13 +84,11 @@ import {
 	linkBlocklyExercise,
 	listAvailableBlocklyExercises,
 	listTeacherChapterBlockly,
-	PUBLISH_FAILED_ERROR,
 	unlinkBlocklyExercise
 } from '#lib/server/chapter-blockly.ts';
 import { getTeacherTestMode } from '#lib/server/test-mode.ts';
 import { loadCheckTable } from '#lib/server/chapter-check-table.ts';
 import { loadObjectiveMastery } from '#lib/server/objective-mastery.ts';
-import { UnreleasedAssessmentError } from '#lib/server/journal-assessments.ts';
 
 const logger = createServerLogger(
 	'(protected)/dashboard/teacher/cours/[classId]/[chapterId]/+page.server'
@@ -137,6 +139,16 @@ type ChapterWorksheetRow = ChapterWorksheet & {
 	title: string | null;
 	status: string | null;
 };
+
+/** Le JSON d'un champ de formulaire ; `null` s'il est absent ou illisible (Zod refuse alors). */
+function parseJsonField(value: FormDataEntryValue | null): unknown {
+	if (typeof value !== 'string') return null;
+	try {
+		return JSON.parse(value);
+	} catch {
+		return null;
+	}
+}
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const { user } = await requireRole(locals, 'teacher');
@@ -770,12 +782,7 @@ export const actions: Actions = {
 				// (archivé, masqué, ouverture impossible) dit pourquoi. Fiche sujet d'une évaluation
 				// pas encore passée (L191) : refus dit aussi. Jamais le message brut de Postgres
 				// (revue R5).
-				error:
-					publicationError instanceof ChapterBlocklyError ||
-					publicationError instanceof ChapterExerciseOpenError ||
-					publicationError instanceof UnreleasedAssessmentError
-						? publicationError.message
-						: PUBLISH_FAILED_ERROR,
+				error: publicationErrorMessage(publicationError),
 				action: 'setPublication'
 			});
 		}
@@ -783,6 +790,46 @@ export const actions: Actions = {
 		return {
 			success: true,
 			action: validation.data.published ? 'publish' : 'unpublish'
+		};
+	},
+
+	/**
+	 * « Tout publier » : les éléments encore préparés d'une section, de « Non
+	 * classé » ou du bloc « Je vérifie que j'ai compris ». Un refus n'arrête pas les
+	 * autres : il revient en avertissement, avec le nom de l'élément et la raison.
+	 */
+	publishMany: async ({ request, locals, params }) => {
+		const { user } = await requireRole(locals, 'teacher');
+
+		const chapterIdCheck = uuidSchema.safeParse(params.chapterId);
+		const formData = await request.formData();
+		const validation = publishManySchema.safeParse(parseJsonField(formData.get('items')));
+
+		if (!chapterIdCheck.success || !validation.success) {
+			return fail(400, { error: 'Éléments à publier invalides', action: 'publishMany' });
+		}
+
+		const { publishedCount, refused } = await publishChapterContents(
+			{ chapterId: chapterIdCheck.data, teacherId: user.id, items: validation.data },
+			locals.supabase
+		);
+
+		const labels = new Map(validation.data.map((i) => [i.itemId, i.label]));
+		const reasons = refused.map((r) => `« ${labels.get(r.itemId) ?? ''} » : ${r.message}`);
+		const warning =
+			reasons.length > 0
+				? `Non publié${reasons.length > 1 ? 's' : ''} — ${reasons.join(' ')}`
+				: undefined;
+
+		if (warning && publishedCount === 0) {
+			return fail(409, { error: warning, action: 'publishMany' });
+		}
+
+		return {
+			success: true,
+			action: 'publishMany',
+			publishedCount,
+			...(warning ? { warning } : {})
 		};
 	},
 

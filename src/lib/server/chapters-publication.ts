@@ -44,7 +44,7 @@ const logger = createServerLogger('server/chapters-publication');
 // six types soient couverts (un septième ajouté au type casse ici), et le
 // `as const` conserve les noms de tables comme types littéraux — sans quoi le
 // client Supabase typé n'accepterait plus `from()`.
-const TABLES = {
+export const CHAPTER_CONTENT_TABLES = {
 	document: 'chapter_documents',
 	exercise: 'chapter_exercises',
 	checklist: 'chapter_checklist_items',
@@ -54,7 +54,7 @@ const TABLES = {
 } as const satisfies Record<ChapterContentType, string>;
 
 /** Les types acceptés, pour construire le schéma Zod de l'appelant. */
-export const CHAPTER_CONTENT_TYPES = Object.keys(TABLES) as [
+export const CHAPTER_CONTENT_TYPES = Object.keys(CHAPTER_CONTENT_TABLES) as [
 	ChapterContentType,
 	...ChapterContentType[]
 ];
@@ -143,8 +143,8 @@ export async function setContentPublication(
 	input: SetContentPublicationInput,
 	supabase: SupabaseClient<Database>
 ): Promise<{ data: PublicationResult | null; error: Error | null }> {
-	const table = Object.prototype.hasOwnProperty.call(TABLES, input.contentType)
-		? TABLES[input.contentType]
+	const table = Object.prototype.hasOwnProperty.call(CHAPTER_CONTENT_TABLES, input.contentType)
+		? CHAPTER_CONTENT_TABLES[input.contentType]
 		: undefined;
 
 	if (!table) {
@@ -475,8 +475,8 @@ export async function setLinkedElementHidden(
 	input: { chapterId: string; contentType: ChapterContentType; itemId: string; hidden: boolean },
 	supabase: SupabaseClient<Database>
 ): Promise<{ error: Error | null; notFound?: boolean; sectionHidden?: boolean }> {
-	const table = Object.prototype.hasOwnProperty.call(TABLES, input.contentType)
-		? TABLES[input.contentType]
+	const table = Object.prototype.hasOwnProperty.call(CHAPTER_CONTENT_TABLES, input.contentType)
+		? CHAPTER_CONTENT_TABLES[input.contentType]
 		: undefined;
 
 	if (!table) {

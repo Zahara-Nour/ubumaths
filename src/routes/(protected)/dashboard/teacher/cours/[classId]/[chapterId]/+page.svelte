@@ -92,6 +92,12 @@
 		})
 	);
 
+	/** « Tout publier » : zéro quand tout l'était déjà (autre onglet). */
+	function messagePublicationEnLot(nombre: number): string {
+		if (nombre === 0) return 'Tout était déjà publié';
+		return nombre === 1 ? '1 élément publié' : `${nombre} éléments publiés`;
+	}
+
 	// Handle form results
 	$effect(() => {
 		if (form?.success) {
@@ -120,7 +126,10 @@
 				publish: 'Contenu publié — visible par les élèves',
 				unpublish: 'Contenu retiré — de nouveau préparé'
 			};
-			const message = actionMessages[form.action] || 'Opération réussie';
+			const message =
+				'publishedCount' in form && typeof form.publishedCount === 'number'
+					? messagePublicationEnLot(form.publishedCount)
+					: actionMessages[form.action] || 'Opération réussie';
 
 			// ⚠️ Créé, mais PAS rangé. La ressource existe — la création n'a pas
 			// échoué — seulement elle a atterri en « Non classé » au lieu de la
