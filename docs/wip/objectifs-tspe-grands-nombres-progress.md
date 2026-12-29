@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 28 objectifs validée ; étape 2 (paquets) en cours, groupe par groupe.
-- **Prochaine action** : après validation des paquets du groupe 5, proposer ceux de « Moyenne d'un échantillon et loi des grands nombres ».
-- **En attente de David** : les paquets du groupe « Inégalité de Bienaymé-Tchebychev » (étape 2 ci-dessous).
+- **Prochaine action** : après validation des paquets du groupe 6, étape 3 : écrire les 74 modèles neufs, un dossier par groupe.
+- **En attente de David** : les paquets du dernier groupe, « Moyenne d'un échantillon et loi des grands nombres » (étape 2 ci-dessous).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
@@ -187,7 +187,7 @@ Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils 
 
 Dans aucun paquet : `aced2e6c` (mélange les n° 17 et 18 ; reste dans le Bilan) et `044036b4` (vrai ou faux de cours).
 
-**Inégalité de Bienaymé-Tchebychev : proposé le 2026-12-29, PAS validé.** 12 modèles neufs.
+**Inégalité de Bienaymé-Tchebychev : validé par David le 2026-12-29.** 12 modèles neufs.
 
 20. Traduire un encadrement par un écart à l'espérance. Aucun modèle existant.
     - M'entraîner, **1 à créer**, avec coup de pouce.
@@ -204,3 +204,29 @@ Dans aucun paquet : `aced2e6c` (mélange les n° 17 et 18 ; reste dans le Bilan)
     - Me tester : X suit une loi binomiale (**à créer**) ; somme de n variables indépendantes de même loi (tiré de v6).
 
 Dans aucun paquet : `0943e867` (mélange les n° 21 à 23 ; reste dans le Bilan) et `b527b6f1` (vrai ou faux de cours).
+
+**Moyenne d'un échantillon et loi des grands nombres : proposé le 2026-12-29, PAS validé.** 14 modèles neufs (74 en tout).
+
+24. Majorer la probabilité que la moyenne s'éloigne de l'espérance
+    - M'entraîner : `95f73515` (v2 demande un minorant).
+    - Me tester : la variance est donnée, pièges de n oublié et de δ non mis au carré (tiré de v1) ; fréquence de succès dans
+      une situation concrète, variance p(1 − p) à calculer (**à créer**).
+25. Choisir la démarche
+    - M'entraîner : `b5fdf7c5`.
+    - Me tester, **3 à créer**, même énoncé et mêmes choix : une seule variable ; la moyenne d'un échantillon ; une taille
+      d'échantillon à trouver.
+26. Taille d'échantillon
+    - M'entraîner : `91db0034`, `5d1fe092` (v3 porte sur le n° 27).
+    - Me tester : la variance est donnée, piège de l'arrondi par défaut (tiré de v1 de `91db0034`) ; proportion, variance
+      p(1 − p) à calculer (tiré de v1 de `5d1fe092`) ; la probabilité donnée est celle d'être proche, « au moins 0,95 », piège
+      de 0,95 pris pour le risque (**à créer**).
+27. Précision garantie
+    - M'entraîner : **1 à créer**, avec coup de pouce.
+    - Me tester, un seul modèle : trouver δ, piège de la racine carrée oubliée (tiré de v3 de `5d1fe092`).
+28. Ce que la loi des grands nombres permet d'affirmer
+    - M'entraîner : **1 à créer**, en situation, avec coup de pouce.
+    - Me tester, **3 à créer**, en situation, même énoncé, un par idée fausse : le hasard « se rattrape » après une longue
+      série ; le nombre de succès se rapproche de np (c'est la fréquence qui se rapproche de p) ; la fréquence finit par
+      être égale à p.
+
+Dans aucun paquet : `dc08795e` (deux variations de cours sur trois ; reste dans la série de Cours et le Bilan).
