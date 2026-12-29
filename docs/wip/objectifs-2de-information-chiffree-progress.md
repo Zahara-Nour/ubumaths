@@ -9,7 +9,7 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : liste de 23 objectifs validée par David le 2026-12-29 (étape 1).
-- **Prochaine action** : paquets validés pour les groupes 1 à 3 ; proposer « Évolutions successives et réciproque », puis Python.
+- **Prochaine action** : paquets validés pour les groupes 1 à 4 ; proposer « Répéter un calcul avec Python ».
 - **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
@@ -168,3 +168,25 @@ Sans `2` dans leurs niveaux : `d727be44`, `1cc70556` (4e), `290dcf6f` (3e).
 
 Écartés : `ccb51039`, `76f5f143` (mêlent 12, 13 et 14) ; `8dbdf966`, `2132870c` (mêlent 14 et 15 ; restent dans la série
 Méthodes).
+
+**Évolutions successives et réciproque : validé par David le 2026-12-29.** 9 modèles à créer.
+
+17. Taux global
+    - M'entraîner : `eb0a9cb2`, et les deux modèles neufs.
+    - Me tester, à créer : une hausse et une baisse ; deux ou trois évolutions dans le même sens.
+18. Retrouver l'autre évolution
+    - M'entraîner : `2dec310f`, et le modèle neuf.
+    - Me tester, à créer : retrouver la seconde évolution, ou la première.
+19. Taux réciproque
+    - M'entraîner : `7a763528`, `bbd511cb`, et les deux modèles neufs.
+    - Me tester, à créer : revenir au départ après une hausse ; après une baisse.
+20. A augmenté ou baissé
+    - M'entraîner : `2b2fe947`, et les deux modèles neufs.
+    - Me tester, à créer : même taux à la hausse et à la baisse ; taux différents, où la comparaison des taux trompe
+      (−20 % puis +24 %).
+21. Évolution répétée
+    - M'entraîner : `8b59ca4b`, et les deux modèles neufs.
+    - Me tester, à créer : valeur finale après n hausses ; taux global après n baisses.
+
+Écarté : `36abc642` (v4 porte sur le n° 18, le reste sur le n° 17). `8b59ca4b` et `36abc642` servent aussi à des séries de 1re
+générale : ne pas y toucher.
