@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Fonction exponentielle » (1re spé)
 date: 2026-12-29
-status: en cours, étape 2 (paquets)
+status: en cours, étape 3 (modèles à écrire)
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé)
@@ -11,8 +11,8 @@ status: en cours, étape 2 (paquets)
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
-- **Prochaine action** : après cette validation, écrire les 62 modèles, groupe par groupe (étape 3).
-- **En attente de David** : valider les paquets du groupe « Croissance et décroissance exponentielles » (étape 2).
+- **Prochaine action** : écrire les 62 modèles, groupe par groupe (étape 3), en commençant par « Calculer avec l’exponentielle ».
+- **En attente de David** : rien.
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
@@ -180,7 +180,7 @@ Niveaux : `37d08368` et `038b23bb` (regrouper avant de résoudre) n'ont que le n
     - Me tester, un seul modèle à créer : e^(x − a) ≥ x + b, étudier la différence, donner son minimum et où il est atteint (même
       forme que `2ba6304c`, objectif 28 de « dérivation »).
 
-**Croissance et décroissance exponentielles : proposé le 2026-12-29, à valider.** 15 modèles à créer (62 en tout).
+**Croissance et décroissance exponentielles : validé par David le 2026-12-29.** 15 modèles à créer (62 en tout).
 
 19. Suite géométrique écrite avec une exponentielle
     - M'entraîner : `11b3ff17`, `ca8f40c2`.
