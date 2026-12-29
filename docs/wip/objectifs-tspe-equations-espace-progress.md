@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 56 modèles écrits, contrôlés et vus à l'écran ; PR des fichiers ouverte ; aucun créé en prod.
-- **Prochaine action** : merger la PR, puis création des brouillons par David, puis migration de rangement.
-- **En attente de David** : `create-questions --publier` sur les cinq dossiers, quand la PR est mergée.
+- **État** : 56 brouillons créés en prod par David le 2026-12-29 (ids dans les fichiers) ; migration de rangement écrite et auditée.
+- **Prochaine action** : PR de la migration, merge, `pnpm db:migrate`, puis relecture dans `/dev/modeles`.
+- **En attente de David** : rien.
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-equations-espace`, branche `feat/objectifs-tspe-equations-espace`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-equations-espace`, branche `feat/objectifs-tspe-equations-espace-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [produit scalaire](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
@@ -231,3 +231,6 @@ Contrôles du 2026-12-29 :
 - à l'écran, en base locale : 56 modèles joués, la bonne réponse acceptée et une mauvaise refusée à chaque fois ;
 - les 56 regardés (au moins une variation) ; aucun élément trop large sur les planches. Après les photos, seules des
   tournures et des coupures de ligne ont changé (objectifs 1, 10, 14, 16, 18, 19, 21, 23, 24, 26) ; pas rephotographiées.
+
+Rangement : migration `20261229100731`. Points corrigés avant la PR : objectif 21 sur TSPE-357 et objectif 22 sur TSPE-563
+(ils visaient TSPE-559, la connaissance « orthogonalité d'un plan et d'une droite »). `security-auditor` : rien de bloquant.

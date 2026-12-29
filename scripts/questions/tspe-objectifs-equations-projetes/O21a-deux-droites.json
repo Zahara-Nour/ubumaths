@@ -1,7 +1,8 @@
 {
+	"id": "dd3cc408-6aaa-4060-98c3-3bed9615fec9",
 	"rangement": {
 		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
-		"point": "TSPE-559"
+		"point": "TSPE-357"
 	},
 	"title": "Dire si deux droites données par des représentations sont orthogonales",
 	"description": "Perpendiculaires, orthogonales non sécantes, ou non orthogonales.",
