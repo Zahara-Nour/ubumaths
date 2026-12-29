@@ -9,7 +9,7 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : liste de 23 objectifs validée par David le 2026-12-29 (étape 1).
-- **Prochaine action** : les paquets, groupe par groupe (étape 2), en commençant par « Proportions ».
+- **Prochaine action** : paquets validés pour « Proportions » ; proposer ceux de « Comparer deux quantités ».
 - **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
@@ -89,3 +89,34 @@ Démarche : skill `/objectifs-chapitre`.
 
 Les 21 points sont couverts. Le n° 11 vient du texte du BO : « Les élèves doivent distinguer si un pourcentage exprime
 une proportion ou une évolution ».
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**Proportions : validé par David le 2026-12-29.** 16 modèles à créer.
+
+1. Écrire une proportion sous une autre forme
+   - M'entraîner : les quatre modèles neufs.
+   - Me tester, à créer : décimal → % ; % → décimal (4 %, 0,5 %) ; fraction → % ; % → fraction irréductible.
+2. Calculer une proportion
+   - M'entraîner : `ade95ae4`, `c8d4c7e8`, `46ee9412`, et les trois modèles neufs.
+   - Me tester, à créer : partie et tout donnés, résultat à arrondir ; tout non donné (12 filles et 18 garçons) ; part du
+     reste parmi trois catégories.
+3. Calculer une partie
+   - M'entraîner : `dfc918af`, `7eed695f`, `723c3b0b`, et les deux modèles neufs.
+   - Me tester, à créer : la partie elle-même, proportion en % ou en fraction ; ceux qui n'en font pas partie.
+4. Retrouver le tout
+   - M'entraîner : `39b4823d`, `b193d6e2`, et les trois modèles neufs.
+   - Me tester, à créer : la partie et son % ; l'effectif des autres ; le montant d'une remise et son %.
+5. Comparer des proportions
+   - M'entraîner : `7650255d`, et le modèle neuf.
+   - Me tester : `7650255d` ; à créer : le plus grand effectif n'a pas la plus grande proportion.
+6. Pourcentage de pourcentage
+   - M'entraîner : `11f91d46`, `afbfa8c6`, et les trois modèles neufs.
+   - Me tester, à créer : la proportion dans le tout ; la seconde proportion à retrouver ; un effectif final.
+
+Sans `2` dans leurs niveaux : `ade95ae4`, `46ee9412`, `dfc918af` (5e), `c8d4c7e8`, `7eed695f`, `723c3b0b`, `b193d6e2` (4e).
+
+Écartés, car un paquet prend un modèle avec toutes ses variations : `23751c95` (v7 et v8 ne sont pas des proportions),
+`5b3bef9f` (mêle 2 et 3), `526af634` (mêle 2, 3, 4 et 6 ; reste dans la série Méthodes).
