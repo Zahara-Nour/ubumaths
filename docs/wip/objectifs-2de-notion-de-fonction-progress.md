@@ -9,8 +9,8 @@ status: étape 2, les paquets, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 26 objectifs en 5 groupes validée par David le 2026-12-29.
-- **Prochaine action** : proposer les deux paquets du groupe 1, « Images et antécédents ».
-- **En attente de David** : rien pour l'instant.
+- **Prochaine action** : après validation du groupe 1, proposer les paquets du groupe 2.
+- **En attente de David** : la validation des paquets du groupe 1, « Images et antécédents ».
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
@@ -90,3 +90,32 @@ inéquations du premier degré étant au chapitre « équations et inéquations 
 - Le n° 20 ne vient d'aucun point : le BO dit que les fonctions peuvent être données par un programme de calcul. Aucun
   modèle des séries du chapitre ne le travaille.
 - Le n° 4 comprend f(n + 1).
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Images et antécédents : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+
+1. Traduire f(a) = b
+   - M'entraîner : `6897aa8b`, `42c19a19`, O1a.
+   - Me tester : `42c19a19` (par un point) ; à créer, O1a : « −2 est un antécédent de 5 par f », compléter f(…) = ….
+2. Lire une image sur une courbe
+   - M'entraîner : `cc88ebd3`, O2a, O2b.
+   - Me tester, à créer : O2a, axes gradués de 1 en 1 ; O2b, axes gradués autrement (de 2 en 2, de 0,5 en 0,5).
+3. Lire les antécédents d'un nombre sur une courbe
+   - M'entraîner : `47574c36`, `17809937`, O3a, O3b, O3c.
+   - Me tester, à créer, même énoncé pour O3a et O3b : O3a, deux ou trois antécédents ; O3b, un seul ou aucun ;
+     O3c, « résous graphiquement f(x) = k ».
+4. Calculer une image avec la formule
+   - M'entraîner : `21340b60` (3e), `af6aa5ef`, O4a à O4d.
+   - Me tester, à créer : O4a, ax² + bx + c en un nombre négatif ; O4b, −x² + c ; O4c, un quotient ; O4d, f(n + 1)
+     pour f affine.
+5. Calculer les antécédents d'un nombre avec la formule
+   - M'entraîner : `a5148699`, O5a, O5b, O5c.
+   - Me tester, à créer : O5a, ax + b, réponse entière ou fractionnaire ; O5b, x² + c, deux antécédents, un seul ou
+     aucun. O5c, a(x + b) + c : à créer, « M'entraîner » seulement.
+
+- Pas pris : `7c7b7593` (3e) mélange images et antécédents, il reste dans le Bilan ; `37f39db3` demande √12, il sert au
+  chapitre des fonctions de référence.
+- `af6aa5ef` seulement pour s'entraîner : sa variation 2 développe (n + 1)², or le calcul algébrique vient après.
