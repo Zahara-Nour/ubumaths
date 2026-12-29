@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 2 ; liste de 21 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : après validation du groupe « Suites arithmétiques », les paquets de « Fonctions affines ».
-- **En attente de David** : valider les paquets du groupe « Suites arithmétiques ».
+- **Prochaine action** : proposer les paquets de « Fonctions affines », puis de « Modéliser une évolution linéaire ».
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
@@ -72,7 +72,8 @@ d'équilibre » du BO. La situation « barème de l'impôt » (fonction affine p
 
 ## Étape 2 : les deux paquets
 
-**Suites arithmétiques : proposé le 2026-12-29, à valider.** 7 modèles à créer.
+**Suites arithmétiques : validé par David le 2026-12-29.** 7 modèles à créer, avec la notation u(n) (BO) ; les modèles
+sans `1_GEN` sont pris tels quels.
 
 1. Reconnaître
    - M'entraîner : `61e2ac1f`, `f63408c5`, `d2943133`, `55bb8507`, `86db3cc4`, `2e6b5733`.
