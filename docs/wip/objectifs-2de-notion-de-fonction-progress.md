@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 1, liste proposée, à valider par David
+status: étape 2, les paquets, groupe par groupe
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 1. Liste de 26 objectifs en 5 groupes proposée le 2026-12-29, **pas encore validée**.
-- **Prochaine action** : après validation, l'étape 2 (les deux paquets), groupe par groupe.
-- **En attente de David** : la validation de la liste ci-dessous.
+- **État** : étape 2. Liste de 26 objectifs en 5 groupes validée par David le 2026-12-29.
+- **Prochaine action** : proposer les deux paquets du groupe 1, « Images et antécédents ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
 
@@ -22,7 +22,7 @@ Démarche : skill `/objectifs-chapitre`.
   17 séries, aucun document, aucun objectif.
 - 19 points du programme, tous attendus, aucun approfondissement.
 
-## Étape 1 : la liste (proposée, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Images et antécédents**
 
