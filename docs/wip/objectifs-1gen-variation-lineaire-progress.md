@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 2 ; liste de 21 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : écrire les modèles neufs (25 si le groupe 3 est validé tel quel), un dossier par groupe.
-- **En attente de David** : valider les paquets du groupe « Modéliser une évolution linéaire ».
+- **État** : étape 3 ; liste de 21 objectifs et tous les paquets validés. Rien d'écrit en prod.
+- **Prochaine action** : écrire les 25 modèles neufs, un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
@@ -130,7 +130,7 @@ Niveaux : `61e2ac1f`, `f63408c5`, `d2943133`, `86db3cc4`, `2e6b5733` (déjà dan
 Sans `1_GEN` : `912d267f`, `ddb2bf4e`, `7c0ee046` (2de), `3b107d4d`, `51a8db37`, `bd86ee42` (3e), `f5585668`, `baffdda7`,
 `43dfabd8`.
 
-**Modéliser une évolution linéaire : proposé le 2026-12-29, à valider.** 9 modèles à créer. Les suites géométriques viennent
+**Modéliser une évolution linéaire : validé par David le 2026-12-29.** 9 modèles à créer. Les suites géométriques viennent
 plus tard dans l'année : aucun modèle retenu ne demande de les connaître.
 
 15. Dire si une évolution est linéaire
