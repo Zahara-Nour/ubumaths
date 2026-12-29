@@ -8,15 +8,15 @@ status: étape 3, écriture des modèles
 
 ## Reprendre ici
 
-- **État** : les 61 modèles sont en brouillon en prod, rangés et reliés à leur point (#4804, #4805, migration appliquée le
-  2026-12-29, vérifiée : 61 rangés, 61 tags). Publication simulée sans l'écrire.
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, puis lui donner la commande de
-  publication ; ensuite étape 4 (générer `scripts/objectifs/chapitres/T_SPE-equa-diff.json`) dans un worktree neuf.
-- **En attente de David** : la relecture, <https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~aa4502ec-8825-4779-aaad-9911829c204f>
-  (61 brouillons, aucun autre mêlé).
+- **État** : 61 modèles publiés en prod ; fichier des 27 objectifs (98 modèles) et retrait de 9 séries validés par David le
+  2026-12-29, simulés sans refus.
+- **Prochaine action** : PR mergée → David lance `creer-objectifs-chapitre.ts` puis `retirer-series-remplacees.ts`
+  (`--fichier scripts/objectifs/chapitres/T_SPE-equa-diff.json --publier`) depuis le dépôt principal à jour ; vérifier en base ;
+  étape 6 (aperçu, `objectifs-lots.md`, archivage de ce journal).
+- **En attente de David** : ces deux commandes, une fois la PR mergée.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, branches mergées, worktree retiré : en rouvrir un.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -229,3 +229,18 @@ compte « isoler y′ » comme une démarche, ce que « Me tester » ne fait pas
 
 Niveaux : `2595443d` n'a que le niveau Tle complémentaires (déjà dans une série du chapitre) ; `16974687` et `624bf511` ont les
 deux. Tous repris tels quels.
+
+## Étape 5 : séries retirées (validé par David le 2026-12-29)
+
+Rattachées à ce seul chapitre ; aucune évaluation, aucun devoir, aucun jeu ne les utilise. Tous leurs modèles sont dans au
+moins un objectif et dans un Bilan. Restent 17 séries.
+
+- Notion de primitive · Applications : `8b858e30`
+- Primitives des fonctions de référence · Applications : `78169155`
+- Forme (v′∘u)×u′ · Applications : `21af0551`
+- Notion de solution · Applications : `5c430ec2`
+- y′ = ay · Applications : `0e77542e`
+- y′ = ay + b · Applications : `682a9b2c`
+- y′ = ay + f · Applications : `8a14588b`
+- Allure des courbes · Applications : `b0d49b9f`
+- Modéliser une évolution · Problèmes : `615a5669`

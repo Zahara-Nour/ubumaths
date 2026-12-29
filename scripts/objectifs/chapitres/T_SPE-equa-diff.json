@@ -1,0 +1,735 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver une fonction à partir de sa vitesse de variation : les équations différentielles",
+		"id": "31099b4b-89cc-4bb6-af7d-657a3c614333"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "8b858e30-49f6-419f-8078-ccb570163507",
+			"titre": "Term Spé · Notion de primitive · Applications"
+		},
+		{
+			"id": "78169155-3071-4f32-8656-7c21a4f8bcde",
+			"titre": "Term Spé · Primitives des fonctions de référence · Applications"
+		},
+		{
+			"id": "21af0551-074a-4504-a08f-b8586147efb0",
+			"titre": "Term Spé · Forme (v′∘u)×u′ · Applications"
+		},
+		{
+			"id": "5c430ec2-22e9-4e09-8abe-0906fda28264",
+			"titre": "Term Spé · Notion de solution · Applications"
+		},
+		{
+			"id": "0e77542e-277c-4b57-a6f3-f507d7d0c583",
+			"titre": "Term Spé · y′ = ay · Applications"
+		},
+		{
+			"id": "682a9b2c-e530-4cf7-8cc0-b4a3ee9c2366",
+			"titre": "Term Spé · y′ = ay + b · Applications"
+		},
+		{
+			"id": "8a14588b-ac38-4955-9431-76e5dab8c030",
+			"titre": "Term Spé · y′ = ay + f · Applications"
+		},
+		{
+			"id": "b0d49b9f-4564-4151-8bdf-b1a756fbd0da",
+			"titre": "Term Spé · Allure des courbes · Applications"
+		},
+		{
+			"id": "615a5669-ebb6-4ad3-8f36-9363b4883235",
+			"titre": "Term Spé · Modéliser une évolution · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Vérifier si une fonction est une primitive d'une autre",
+			"group_name": "Trouver une primitive",
+			"entrainer": [
+				{
+					"templateId": "4329e837-f3ca-48e9-9d4b-b1e34418fb2a",
+					"modele": "F est-elle une primitive de f ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c63d01f1-9d18-410e-8462-12c4ee0b87ec",
+					"modele": "Reconnaître une primitive d'une fonction : cas 1"
+				},
+				{
+					"templateId": "9a5ca1c4-4f21-4694-98a6-cab64a185460",
+					"modele": "Reconnaître une primitive d'une fonction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive d'une fonction à partir d'une autre primitive",
+			"group_name": "Trouver une primitive",
+			"entrainer": [
+				{
+					"templateId": "3dbc5a7b-ceea-4ab9-8922-b77ee206f329",
+					"modele": "Deux primitives d'une même fonction diffèrent d'une constante"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "171e0243-cdaf-4191-bd09-4f0416c86b98",
+					"modele": "Trouver une primitive à partir d'une autre primitive"
+				}
+			]
+		},
+		{
+			"content": "Trouver les variations d'une primitive de f à partir de la courbe de f",
+			"group_name": "Trouver une primitive",
+			"entrainer": [
+				{
+					"templateId": "e6f2aed3-617a-445f-9ce0-9aa2690f236f",
+					"modele": "Lien entre une fonction et ses primitives"
+				},
+				{
+					"templateId": "02ee0bb5-ee8f-4a7f-86e9-173b1802f549",
+					"modele": "Trouver les variations d'une primitive à partir d'une courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3204063a-7913-4aba-9632-6ba278f8505c",
+					"modele": "Trouver les variations d'une primitive à partir d'une courbe : cas 1"
+				},
+				{
+					"templateId": "02ee0bb5-ee8f-4a7f-86e9-173b1802f549",
+					"modele": "Trouver les variations d'une primitive à partir d'une courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive d'un polynôme",
+			"group_name": "Trouver une primitive",
+			"entrainer": [
+				{
+					"templateId": "fe25be0a-db90-4052-8f4e-fffcafd763e8",
+					"modele": "Primitive d'un polynôme vérifiant une condition"
+				},
+				{
+					"templateId": "e256f07a-164c-40ae-92ca-313d0146f307",
+					"modele": "Trouver une primitive d'un polynôme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b089cd0e-ab44-4c95-b88a-08efff756bd7",
+					"modele": "Trouver une primitive d'un polynôme : cas 1"
+				},
+				{
+					"templateId": "e256f07a-164c-40ae-92ca-313d0146f307",
+					"modele": "Trouver une primitive d'un polynôme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive d'une fonction qui contient 1/x, 1/xⁿ ou 1/√x",
+			"group_name": "Trouver une primitive",
+			"entrainer": [
+				{
+					"templateId": "d0930e8c-a11b-489e-a931-0a8679cef3c6",
+					"modele": "Primitive de 1/x, eˣ, 1/x² ou 1/√x vérifiant une condition"
+				},
+				{
+					"templateId": "9f47bf89-8973-4047-bf46-3e88b8700dd2",
+					"modele": "Primitive de x ↦ xⁿ"
+				},
+				{
+					"templateId": "10c6d48e-22b6-4e03-90a2-2cc25bf6dc87",
+					"modele": "Primitive de x ↦ 1/√x"
+				},
+				{
+					"templateId": "bc577ba3-01aa-40a0-90e5-6bc0414ad6aa",
+					"modele": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 2"
+				},
+				{
+					"templateId": "6d1ab405-c5e7-42ef-9ec1-4b8a1de20ba5",
+					"modele": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "15145b42-fe6e-447b-87ef-75b15c163c00",
+					"modele": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 1"
+				},
+				{
+					"templateId": "bc577ba3-01aa-40a0-90e5-6bc0414ad6aa",
+					"modele": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 2"
+				},
+				{
+					"templateId": "8d9cbd05-525f-428b-bec7-ba49558987d1",
+					"modele": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 3"
+				},
+				{
+					"templateId": "6d1ab405-c5e7-42ef-9ec1-4b8a1de20ba5",
+					"modele": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive d'une fonction qui contient eˣ, sin x ou cos x",
+			"group_name": "Trouver une primitive",
+			"entrainer": [
+				{
+					"templateId": "b46ed512-5233-415b-9cfa-f5f448f846d4",
+					"modele": "Primitive de la fonction exponentielle"
+				},
+				{
+					"templateId": "31789847-27f2-403f-92ee-cc5d25de4603",
+					"modele": "Primitive de la fonction sinus"
+				},
+				{
+					"templateId": "e002fdd3-82b9-41a2-80a8-439f26ff167a",
+					"modele": "Primitive de la fonction cosinus"
+				},
+				{
+					"templateId": "23402520-cbc3-4d49-b6dc-999e1ff17e3c",
+					"modele": "Primitive de sinus et cosinus vérifiant une condition"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1a6ae53c-c116-4f66-bb93-c43df16746f7",
+					"modele": "Trouver une primitive avec eˣ, sin x ou cos x : cas 1"
+				},
+				{
+					"templateId": "dd0e1201-eec0-4be3-9b15-03917afb18b1",
+					"modele": "Trouver une primitive avec eˣ, sin x ou cos x : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la primitive qui prend une valeur donnée",
+			"group_name": "Trouver une primitive",
+			"entrainer": [
+				{
+					"templateId": "fe25be0a-db90-4052-8f4e-fffcafd763e8",
+					"modele": "Primitive d'un polynôme vérifiant une condition"
+				},
+				{
+					"templateId": "d0930e8c-a11b-489e-a931-0a8679cef3c6",
+					"modele": "Primitive de 1/x, eˣ, 1/x² ou 1/√x vérifiant une condition"
+				},
+				{
+					"templateId": "23402520-cbc3-4d49-b6dc-999e1ff17e3c",
+					"modele": "Primitive de sinus et cosinus vérifiant une condition"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "03d754b3-412d-45dc-bee5-6f74aa618499",
+					"modele": "Trouver la primitive qui prend une valeur donnée : cas 1"
+				},
+				{
+					"templateId": "0865c8cb-0669-4584-aa41-9e81bce184de",
+					"modele": "Trouver la primitive qui prend une valeur donnée : cas 2"
+				},
+				{
+					"templateId": "0511443f-88fb-4078-b1d4-109757143b15",
+					"modele": "Trouver la primitive qui prend une valeur donnée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir la forme à reconnaître pour trouver une primitive",
+			"group_name": "Trouver une primitive d'une fonction composée",
+			"entrainer": [
+				{
+					"templateId": "118082b2-b12d-4fa9-90b0-24e6bd25e319",
+					"modele": "Méthode : quelle forme (v′∘u)×u′ reconnaître ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d3325120-354d-469b-b146-5a847887f808",
+					"modele": "Choisir la forme à reconnaître pour trouver une primitive : cas 1"
+				},
+				{
+					"templateId": "1e51e098-5f59-480c-acc3-11dab2541b0b",
+					"modele": "Choisir la forme à reconnaître pour trouver une primitive : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive de la forme u′uⁿ ou u′/u²",
+			"group_name": "Trouver une primitive d'une fonction composée",
+			"entrainer": [
+				{
+					"templateId": "5439aae4-4660-42ba-9ba8-7271c4ee4fcd",
+					"modele": "Coefficient d'une primitive de la forme 2uu′"
+				},
+				{
+					"templateId": "0cbbbe91-9898-4c47-bc12-85766ed3de9e",
+					"modele": "Primitive de la forme 2uu′"
+				},
+				{
+					"templateId": "e332140f-28aa-4069-bbc2-88ee18c81ea0",
+					"modele": "Coefficient d'une primitive de la forme (v′∘u)×u′"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4539497c-2c95-45c3-971e-4553b6a86125",
+					"modele": "Trouver une primitive de la forme u′uⁿ ou u′/u² : cas 1"
+				},
+				{
+					"templateId": "fee5b427-fb56-4b5d-9590-f0c25815cdc7",
+					"modele": "Trouver une primitive de la forme u′uⁿ ou u′/u² : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive de la forme u′/u ou u′/√u",
+			"group_name": "Trouver une primitive d'une fonction composée",
+			"entrainer": [
+				{
+					"templateId": "11eac96b-ee1d-4a42-ac8f-1dfc48e0e7a6",
+					"modele": "Coefficient d'une primitive de la forme u′/u"
+				},
+				{
+					"templateId": "194a7c10-455e-4b96-b7ae-684909392fb3",
+					"modele": "Primitive de la forme u′/u"
+				},
+				{
+					"templateId": "ed31219e-457b-4e87-8195-3549805a1323",
+					"modele": "Trouver une primitive de la forme u′/u ou u′/√u : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb5143f1-55c9-42a4-b185-1ca7e5d7b1f3",
+					"modele": "Trouver une primitive de la forme u′/u ou u′/√u : cas 1"
+				},
+				{
+					"templateId": "ed31219e-457b-4e87-8195-3549805a1323",
+					"modele": "Trouver une primitive de la forme u′/u ou u′/√u : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive de la forme u′eᵘ",
+			"group_name": "Trouver une primitive d'une fonction composée",
+			"entrainer": [
+				{
+					"templateId": "f01270c2-3c63-45c5-bfbb-8233154fadc6",
+					"modele": "Coefficient d'une primitive de la forme u′eᵘ"
+				},
+				{
+					"templateId": "2d480f3d-2092-4f25-91b5-b92887f7b71b",
+					"modele": "Primitive de la forme u′eᵘ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f55cdb2a-e40b-4686-be73-f2e9bd69cb2a",
+					"modele": "Trouver une primitive de la forme u′eᵘ : cas 1"
+				},
+				{
+					"templateId": "b2df91ff-3c2a-4d9a-93f4-42ea0c55865b",
+					"modele": "Trouver une primitive de la forme u′eᵘ : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une primitive de la forme u′ cos u ou u′ sin u",
+			"group_name": "Trouver une primitive d'une fonction composée",
+			"entrainer": [
+				{
+					"templateId": "264b9c11-e171-4a2c-9b6e-d5151b309e99",
+					"modele": "Primitive de cos(ωx) et sin(ωx)"
+				},
+				{
+					"templateId": "e332140f-28aa-4069-bbc2-88ee18c81ea0",
+					"modele": "Coefficient d'une primitive de la forme (v′∘u)×u′"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f98bcf91-eab3-4510-ae39-68f94869b0cf",
+					"modele": "Trouver une primitive de la forme u′ cos u ou u′ sin u : cas 1"
+				},
+				{
+					"templateId": "fe7f2a35-7287-4ca0-87a3-c1eebc48f63e",
+					"modele": "Trouver une primitive de la forme u′ cos u ou u′ sin u : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Vérifier si une fonction est solution d'une équation différentielle",
+			"group_name": "Résoudre une équation différentielle",
+			"entrainer": [
+				{
+					"templateId": "efb12f4b-8f51-4e22-b6a3-2a5d977583b5",
+					"modele": "Reconnaître une solution d'une équation différentielle"
+				},
+				{
+					"templateId": "233f68c0-f822-4f7b-879f-a9ccb0618ae2",
+					"modele": "Vérifier qu'une fonction est solution : trouver le paramètre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6f54bf2f-d0d9-4b5b-a702-689d3da40484",
+					"modele": "Reconnaître une solution d'une équation différentielle : cas 1"
+				},
+				{
+					"templateId": "375dac14-d92e-4421-b4a6-78e6b78430ce",
+					"modele": "Reconnaître une solution d'une équation différentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation différentielle y′ = f",
+			"group_name": "Résoudre une équation différentielle",
+			"entrainer": [
+				{
+					"templateId": "b822359e-6a1c-418b-b991-95b46a5c5b17",
+					"modele": "Résoudre l'équation y′ = f"
+				},
+				{
+					"templateId": "a2b397e0-4350-484e-8109-021af551e944",
+					"modele": "Résoudre une équation différentielle y′ = f : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ec50cdb1-a4ae-478c-8728-d1fe01ef13de",
+					"modele": "Résoudre une équation différentielle y′ = f : cas 1"
+				},
+				{
+					"templateId": "a2b397e0-4350-484e-8109-021af551e944",
+					"modele": "Résoudre une équation différentielle y′ = f : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation différentielle y′ = ay",
+			"group_name": "Résoudre une équation différentielle",
+			"entrainer": [
+				{
+					"templateId": "25638771-3557-4a38-b033-d86bf4cca814",
+					"modele": "Cours : les solutions de y′ = ay"
+				},
+				{
+					"templateId": "968f4295-08a9-44a4-8327-9087de7efd85",
+					"modele": "Solution de y′ = ay vérifiant une condition initiale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "57bd0ea4-189f-4999-a400-6477100d047d",
+					"modele": "Résoudre une équation différentielle y′ = ay : cas 1"
+				},
+				{
+					"templateId": "78ae392e-2e3b-462c-84d6-99dd4006252d",
+					"modele": "Résoudre une équation différentielle y′ = ay : cas 2"
+				},
+				{
+					"templateId": "6a1090fa-ac43-4bf6-9acf-631e1f1f3aa1",
+					"modele": "Résoudre une équation différentielle y′ = ay : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la solution constante d'une équation différentielle y′ = ay + b",
+			"group_name": "Résoudre une équation différentielle",
+			"entrainer": [
+				{
+					"templateId": "32bb4b83-1323-435e-b21d-4dd722321dd7",
+					"modele": "Solution constante de y′ = ay + b"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "319fdd47-f35d-44d8-9752-6077afb56522",
+					"modele": "Trouver la solution constante de y′ = ay + b : cas 1"
+				},
+				{
+					"templateId": "b6232594-1874-4f4c-9c0d-53d6fb55b1af",
+					"modele": "Trouver la solution constante de y′ = ay + b : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation différentielle y′ = ay + b",
+			"group_name": "Résoudre une équation différentielle",
+			"entrainer": [
+				{
+					"templateId": "c79a1c43-18c6-4ea6-b729-d32819d30419",
+					"modele": "Solutions de l'équation y′ = ay + b"
+				},
+				{
+					"templateId": "2a1413ff-de6d-4380-912f-e8fbd977a8c9",
+					"modele": "Solution de y′ = ay + b vérifiant une condition initiale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "00bfe57e-9393-4d8c-af6d-e9d6ed4c9d22",
+					"modele": "Résoudre une équation différentielle y′ = ay + b : cas 1"
+				},
+				{
+					"templateId": "dfc50175-28d3-4de8-801f-a48046269544",
+					"modele": "Résoudre une équation différentielle y′ = ay + b : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la solution de y′ = ay + b qui vérifie une condition initiale",
+			"group_name": "Résoudre une équation différentielle",
+			"entrainer": [
+				{
+					"templateId": "91ec014d-7be8-410e-8973-d73c99b5692f",
+					"modele": "Méthode : résoudre y′ = ay + b avec une condition initiale, étapes"
+				},
+				{
+					"templateId": "2a1413ff-de6d-4380-912f-e8fbd977a8c9",
+					"modele": "Solution de y′ = ay + b vérifiant une condition initiale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0f8839f1-d62b-41b2-98c9-1fbd407ac39d",
+					"modele": "Trouver la solution de y′ = ay + b avec une condition : cas 1"
+				},
+				{
+					"templateId": "31480eb9-e94f-4528-b1db-5da56c902764",
+					"modele": "Trouver la solution de y′ = ay + b avec une condition : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la démarche pour résoudre une équation différentielle",
+			"group_name": "Résoudre une équation y′ = ay + f",
+			"entrainer": [
+				{
+					"templateId": "325e984a-44e9-4f5d-866b-162f07877b83",
+					"modele": "Méthode : quel type d'équation différentielle, quelle démarche ?"
+				},
+				{
+					"templateId": "7e2d43f5-e6e7-4690-89fb-e35f3a48ade1",
+					"modele": "Méthode : résoudre y′ = ay + f avec une solution particulière"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "00fb3651-8d3d-43ab-8ce5-1823f032c3e7",
+					"modele": "Choisir la démarche pour résoudre une équation différentielle : cas 1"
+				},
+				{
+					"templateId": "774365fb-370a-4ff1-97a9-ed8f9ba3f211",
+					"modele": "Choisir la démarche pour résoudre une équation différentielle : cas 2"
+				},
+				{
+					"templateId": "5c24880a-f89c-4f23-9f2d-d1eeb71cff5e",
+					"modele": "Choisir la démarche pour résoudre une équation différentielle : cas 3"
+				},
+				{
+					"templateId": "472c2093-8828-4c49-af95-6f89a44a15ff",
+					"modele": "Choisir la démarche pour résoudre une équation différentielle : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver une solution particulière de y′ = ay + f dont la forme est donnée",
+			"group_name": "Résoudre une équation y′ = ay + f",
+			"entrainer": [
+				{
+					"templateId": "87a4e46a-a45e-4c7f-b4a9-46ab0e5e0055",
+					"modele": "Solution particulière de y′ = ay + f de forme donnée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "742110de-4457-42bd-92f2-264718f25b71",
+					"modele": "Trouver une solution particulière de forme donnée : cas 1"
+				},
+				{
+					"templateId": "a9d2b09a-0a5e-4dba-9aee-f4b9599d58c0",
+					"modele": "Trouver une solution particulière de forme donnée : cas 2"
+				},
+				{
+					"templateId": "8299e41d-3529-4c45-98df-16a2825b778b",
+					"modele": "Trouver une solution particulière de forme donnée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver toutes les solutions de y′ = ay + f à partir d'une solution particulière",
+			"group_name": "Résoudre une équation y′ = ay + f",
+			"entrainer": [
+				{
+					"templateId": "b562ee4f-4f3f-4cbe-bad3-64765b6c649c",
+					"modele": "Cours : les solutions de y′ = ay + f"
+				},
+				{
+					"templateId": "7e2d43f5-e6e7-4690-89fb-e35f3a48ade1",
+					"modele": "Méthode : résoudre y′ = ay + f avec une solution particulière"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7d9bc829-b30d-4a90-8963-b973979a4dc2",
+					"modele": "Trouver toutes les solutions à partir d'une solution particulière : cas 1"
+				},
+				{
+					"templateId": "66827c8b-be96-48dc-9587-8a5b803cf826",
+					"modele": "Trouver toutes les solutions à partir d'une solution particulière : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la solution de y′ = ay + f qui vérifie une condition initiale",
+			"group_name": "Résoudre une équation y′ = ay + f",
+			"entrainer": [
+				{
+					"templateId": "e02fb162-ca4e-417c-ae37-e39a3798f16c",
+					"modele": "Solution de y′ = ay + f à partir d'une solution particulière"
+				},
+				{
+					"templateId": "7e2d43f5-e6e7-4690-89fb-e35f3a48ade1",
+					"modele": "Méthode : résoudre y′ = ay + f avec une solution particulière"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "46f4d3f9-207d-4360-9c66-efdc85060c53",
+					"modele": "Trouver la solution de y′ = ay + f avec une condition : cas 1"
+				},
+				{
+					"templateId": "9f8c2d33-5fa3-4ca2-ad90-254334124b8e",
+					"modele": "Trouver la solution de y′ = ay + f avec une condition : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître l'allure de la courbe d'une solution de y′ = ay ou de y′ = ay + b",
+			"group_name": "Courbes et problèmes",
+			"entrainer": [
+				{
+					"templateId": "16974687-c9a6-41ca-9faa-c11c7e881a1e",
+					"modele": "Allure des solutions de y′ = ay"
+				},
+				{
+					"templateId": "624bf511-0830-4aa7-91cc-1d016a94df2b",
+					"modele": "Allure des solutions de y′ = ay + b"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "79d39de8-26eb-4e6b-9e97-59b63fdac23f",
+					"modele": "Reconnaître la courbe d'une solution : cas 1"
+				},
+				{
+					"templateId": "d9eef36d-31da-4004-bbfe-3b3fdca37065",
+					"modele": "Reconnaître la courbe d'une solution : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver une équation différentielle à partir de la courbe d'une solution",
+			"group_name": "Courbes et problèmes",
+			"entrainer": [
+				{
+					"templateId": "16974687-c9a6-41ca-9faa-c11c7e881a1e",
+					"modele": "Allure des solutions de y′ = ay"
+				},
+				{
+					"templateId": "624bf511-0830-4aa7-91cc-1d016a94df2b",
+					"modele": "Allure des solutions de y′ = ay + b"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0bc489c3-3f96-4ec9-a4db-a602845135e8",
+					"modele": "Retrouver une équation différentielle à partir d'une courbe : cas 1"
+				},
+				{
+					"templateId": "bc3d4dcb-3365-491d-b3a3-02b908613673",
+					"modele": "Retrouver une équation différentielle à partir d'une courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Traduire une situation par une équation différentielle",
+			"group_name": "Courbes et problèmes",
+			"entrainer": [
+				{
+					"templateId": "10b04a0e-d4e9-48ea-bd72-a15bd3596d7c",
+					"modele": "Traduire une situation par une équation différentielle : cas 1"
+				},
+				{
+					"templateId": "eca33a85-16ca-4e4d-8293-448db0844d75",
+					"modele": "Traduire une situation par une équation différentielle : cas 2"
+				},
+				{
+					"templateId": "3ed2ef72-88a7-48a9-bf6d-29aedf6eaa99",
+					"modele": "Traduire une situation par une équation différentielle : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "10b04a0e-d4e9-48ea-bd72-a15bd3596d7c",
+					"modele": "Traduire une situation par une équation différentielle : cas 1"
+				},
+				{
+					"templateId": "eca33a85-16ca-4e4d-8293-448db0844d75",
+					"modele": "Traduire une situation par une équation différentielle : cas 2"
+				},
+				{
+					"templateId": "3ed2ef72-88a7-48a9-bf6d-29aedf6eaa99",
+					"modele": "Traduire une situation par une équation différentielle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Exprimer en fonction du temps une grandeur qui vérifie une équation différentielle",
+			"group_name": "Courbes et problèmes",
+			"entrainer": [
+				{
+					"templateId": "2595443d-7449-4dd3-984f-ce4b94c187c1",
+					"modele": "Problème : modéliser une évolution par une équation différentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e508a83a-df80-4cf7-ae4e-303fb3eeb8ad",
+					"modele": "Exprimer une grandeur en fonction du temps : cas 1"
+				},
+				{
+					"templateId": "2b8b3b7d-6e89-498d-89d3-83888307e9a6",
+					"modele": "Exprimer une grandeur en fonction du temps : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une durée ou une valeur limite dans une évolution décrite par une équation différentielle",
+			"group_name": "Courbes et problèmes",
+			"entrainer": [
+				{
+					"templateId": "2595443d-7449-4dd3-984f-ce4b94c187c1",
+					"modele": "Problème : modéliser une évolution par une équation différentielle"
+				},
+				{
+					"templateId": "d34dbc36-3734-4770-bf74-6a0c893bbaad",
+					"modele": "Trouver une durée ou une valeur limite : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d34dbc36-3734-4770-bf74-6a0c893bbaad",
+					"modele": "Trouver une durée ou une valeur limite : cas 1"
+				},
+				{
+					"templateId": "5b840e33-3791-4abf-b418-9848bf0d41ff",
+					"modele": "Trouver une durée ou une valeur limite : cas 2"
+				}
+			]
+		}
+	]
+}
