@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2 (paquets) commencée.
-- **Prochaine action** : après validation des paquets de « Variations, maximum et minimum », proposer ceux de « Racines et signe ».
-- **En attente de David** : valider les paquets de « Variations, maximum et minimum » (11 modèles à créer).
+- **Prochaine action** : après validation des paquets de « Racines et signe », proposer ceux de « Problèmes », puis étape 3.
+- **En attente de David** : valider les paquets de « Racines et signe » (4 modèles à créer).
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
@@ -99,7 +99,7 @@ discriminant, ni forme canonique. Écartés pour cela : `d11efc55` (−b/2a), `5
    - Me tester : `4811709b` (forme factorisée, rangé en 1re spé, corrigé par le milieu des racines) ; **2 à créer** :
      ax² + c ; forme développée, corrigée en résolvant f(x) = c.
 
-**Variations, maximum et minimum : proposé le 2026-12-29, à valider.** 11 modèles à créer. Écartés, corrigés par −b/2a
+**Variations, maximum et minimum : validé par David le 2026-12-29.** 11 modèles à créer. Écartés, corrigés par −b/2a
 ou par la dérivée : `1acb6d47`, `0113c53d`, `f900ea05`, `abfd598a`, `75f3e718` ; forme canonique : `bad55d02`, `280940f3`.
 
 6. Lire le maximum ou le minimum sur une parabole
@@ -114,6 +114,35 @@ ou par la dérivée : `1acb6d47`, `0113c53d`, `f900ea05`, `abfd598a`, `75f3e718`
 9. Maximum et minimum sur un intervalle
    - M'entraîner, **1 à créer** : tableau de variations donné.
    - Me tester, **2 à créer**, depuis la forme factorisée : sommet dans l'intervalle ; sommet hors de l'intervalle.
+
+**Racines et signe : proposé le 2026-12-29, à valider.** 4 modèles à créer. 14 modèles repris sont rangés en 1re spé
+seulement (marqués °) : corrections lues, sans discriminant. Écartés : `727e5fda`, `5f62fc66`, `871f2439`, `387f3f10`
+(discriminant) ; `389d8354`, `568c7bee` (forme développée) ; `18e26873` (mêle calcul et lecture graphique).
+
+10. Vérifier qu'un nombre est une racine
+    - M'entraîner : `a0089728`° (oui ou non), `3f082a4a`°.
+    - Me tester : `3f082a4a`° (calculer l'image, puis conclure).
+11. Lire les racines sur une parabole
+    - M'entraîner et Me tester : `eae2ff6a`°.
+12. Racines d'une expression factorisée
+    - M'entraîner : `1b1a6d7b`, `6a01a4af`°.
+    - Me tester : `6a01a4af`° (nombre devant), `0cc05711`° (x en facteur), `d3c75a28`° (coefficient dans une parenthèse).
+13. Écrire l'expression connaissant les racines
+    - M'entraîner : `aab8e41c`, `b9675c75`°, `21832e24`° (racines lues sur la parabole).
+    - Me tester : `cbc2cb44`° (coefficient donné), `fc5fdb76`° (un point donné).
+14. Tableau de signes d'une expression factorisée
+    - M'entraîner : `e34f863d` (les étapes), `82e40d16`.
+    - Me tester : `368d766b`°, `f02e95e1`° (facteur u − x).
+15. Inéquation avec une expression factorisée
+    - M'entraîner : `afe51ac4` ; **1 à créer** : pas à pas (racines, tableau de signes, solutions).
+    - Me tester, **3 à créer**, même énoncé : solutions à l'extérieur, inégalité stricte ; solutions entre les racines,
+      inégalité large ; facteur u − x.
+16. Lire le signe sur une courbe
+    - M'entraîner : `33dffa7a`, `5397c20f`.
+    - Me tester : `ae55173a`° (tableau de signes), `ada3007d`° (f(x) ≥ 0).
+
+Défaut relevé : `e34f863d` (1re générale) propose « son discriminant Δ » comme mauvais choix et en parle dans sa
+correction, alors que la notion n'est pas au programme.
 
 **À traiter à l'étape 5** : le Bilan « La parabole » pose aussi `1acb6d47`, `0113c53d` et `f900ea05`, dont la correction
 est hors programme en 1re générale.
