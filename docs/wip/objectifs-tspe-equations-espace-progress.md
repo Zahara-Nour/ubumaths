@@ -10,7 +10,7 @@ status: en cours
 
 - **État** : liste de 28 objectifs validée.
 - **Prochaine action** : étape 2, les paquets groupe par groupe.
-- **En attente de David** : la validation des paquets du premier groupe.
+- **En attente de David** : la validation des paquets du groupe 2 (plans).
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
@@ -89,7 +89,7 @@ chapitre-là avait laissée à celui-ci.
 
 ## Étape 2 : les deux paquets
 
-**Droites et représentations paramétriques : proposé le 2026-12-29, à valider.** 9 modèles à créer. Les modèles repris ne
+**Droites et représentations paramétriques : validé par David le 2026-12-29.** 9 modèles à créer. Les modèles repris ne
 servent qu'en Tle spé, dans ce chapitre.
 
 1. Écrire une représentation paramétrique
@@ -110,3 +110,31 @@ servent qu'en Tle spé, dans ce chapitre.
 
 `33be404b` a deux variations sur cinq qui relèvent de l'objectif 2 ; il n'est pas découpé. `0003deae` (vecteur directeur
 de (AB)) n'est dans aucun paquet. `bc200726` attend l'objectif 10.
+
+**Plans et équations cartésiennes : proposé le 2026-12-29, à valider.** 15 modèles à créer.
+
+5. Donner un vecteur normal
+   - M'entraîner : `91c7b083`.
+   - Me tester, à créer : lire un vecteur normal, avec une variable absente ou des termes des deux côtés ; « coche tous les
+     vecteurs normaux au plan ».
+6. Équation avec un point et un vecteur normal
+   - M'entraîner, à créer : un modèle guidé.
+   - Me tester, à créer : un point et un vecteur normal donnés ; un vecteur normal et une droite contenue dans le plan.
+7. Équation d'un plan parallèle, orthogonal à une droite ou médiateur
+   - M'entraîner, à créer : un modèle guidé.
+   - Me tester, à créer : plan parallèle à un plan ; plan orthogonal à une droite donnée par une représentation
+     paramétrique ; plan médiateur.
+8. Point d'un plan ou non
+   - M'entraîner : `35697e01`, et un modèle neuf guidé.
+   - Me tester, à créer : « coche tous les points du plan ».
+9. Reconnaître l'ensemble des points
+   - M'entraîner : `86efd357`.
+   - Me tester, à créer : plan ou droite, dont une équation sans z ; plan x = k, y = k ou z = k, parallèle à un plan du
+     repère.
+10. Choisir la démarche
+    - M'entraîner : `424177e5`, `bc200726`.
+    - Me tester, à créer, mêmes quatre choix partout (vecteur directeur lu dans l'énoncé ; vecteur directeur formé avec deux
+      points ; vecteur normal lu dans l'énoncé ; vecteur normal formé avec deux points) : une droite ; un plan.
+
+`d192da3e` n'est dans aucun paquet : deux de ses huit variations sont des approfondissements (trouver un vecteur normal) et
+servent à « Pour aller plus loin ». `8767110f` : partagé avec le chapitre du produit scalaire.
