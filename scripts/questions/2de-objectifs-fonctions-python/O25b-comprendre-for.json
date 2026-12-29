@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > définir une fonction",
+		"point": "2-232"
+	},
+	"title": "Trouver ce que renvoie une fonction Python : cas 2",
+	"description": "Avec une boucle for.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(n):\n    s = {{a}}\n    for i in range(n):\n        s = s + {{r}}\n    return s\n```\n\nL'appel `f({{n}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+n*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+(n-1)*r}}",
+							"label": "Un tour oublié",
+							"message": "Compte les tours de boucle : `range({{n}})` en fait ${{n}}$."
+						},
+						{
+							"answer": "{{eval:a+r}}",
+							"label": "Un seul tour",
+							"message": "Compte les tours de boucle : `range({{n}})` en fait ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`range({{n}})` fait ${{n}}$ tours, et chaque tour ajoute ${{r}}$.",
+					"${{a}}+{{n}}\\times{{r}}={{eval:a+n*r}}$"
+				]
+			},
+			"hint": "Note la valeur de la variable après chaque tour de boucle."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(n):\n    s = 0\n    for i in range(1, n + 1):\n        s = s + {{r}} * i\n    return s\n```\n\nL'appel `f({{n}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*n*(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*n*(n-1)/2}}",
+							"label": "Dernier tour oublié",
+							"message": "La dernière valeur prise par `i` est ${{n}}$, pas ${{eval:n-1}}$."
+						},
+						{
+							"answer": "{{eval:r*n}}",
+							"label": "Dernier terme seul",
+							"message": "Chaque tour ajoute un nombre à `s` : il faut tous les garder."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`i` prend les valeurs de $1$ à ${{n}}$ ; à chaque tour, on ajoute ${{r}}\\times i$.",
+					"${{r}}\\times({{if:n==3|1+2+3|1+2+3+4}})={{eval:r*n*(n+1)/2}}$"
+				]
+			},
+			"hint": "Note la valeur de la variable après chaque tour de boucle."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(n):\n    p = {{a}}\n    for i in range(n):\n        p = 2 * p\n    return p\n```\n\nL'appel `f({{n}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [
+				"(a*2^n) - (a*2^(n-1)) != 0",
+				"(a*2^n) - (2*a*n) != 0",
+				"(a*2^(n-1)) - (2*a*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*2^(n-1)}}",
+							"label": "Un tour oublié",
+							"message": "Compte les tours de boucle : `range({{n}})` en fait ${{n}}$."
+						},
+						{
+							"answer": "{{eval:2*a*n}}",
+							"label": "Multiplication par 2n",
+							"message": "À chaque tour, on double le résultat du tour précédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`range({{n}})` fait ${{n}}$ tours, et chaque tour double `p`.",
+					"${{a}}\\times 2^{{n}}={{eval:a*2^n}}$"
+				]
+			},
+			"hint": "Note la valeur de la variable après chaque tour de boucle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"r": "3",
+				"n": "4"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"r": "3",
+				"n": "4"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les tours de boucle : `range(4)` en fait $4$."
+			}
+		},
+		{
+			"description": "Un seul tour",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"r": "3",
+				"n": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les tours de boucle : `range(4)` en fait $4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"n": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernier tour oublié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"n": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière valeur prise par `i` est $4$, pas $3$."
+			}
+		},
+		{
+			"description": "Dernier terme seul",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"n": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque tour ajoute un nombre à `s` : il faut tous les garder."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les tours de boucle : `range(3)` en fait $3$."
+			}
+		},
+		{
+			"description": "Multiplication par 2n",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque tour, on double le résultat du tour précédent."
+			}
+		}
+	]
+}

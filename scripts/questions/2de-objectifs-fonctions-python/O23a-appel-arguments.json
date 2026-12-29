@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > appeler une fonction",
+		"point": "2-229"
+	},
+	"title": "Prévoir ce que renvoie un appel de fonction : cas 1",
+	"description": "Plusieurs arguments.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(a, b):\n    return {{k}} * a - b\n```\n\nL'appel `f({{u}}, {{v}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "v",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["u != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*u-v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*v-u}}",
+							"label": "Arguments échangés",
+							"message": "Le premier nombre de l'appel va dans le premier paramètre, le deuxième dans le deuxième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`a` vaut ${{u}}$ et `b` vaut ${{v}}$.",
+					"${{k}}\\times{{u}}-{{v}}={{eval:k*u-v}}$"
+				]
+			},
+			"hint": "Quel nombre remplace chaque paramètre ? Suis l'ordre des parenthèses."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef g(y, x):\n    return x - {{k}} * y\n```\n\nL'appel `g({{u}}, {{v}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "v",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["u != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v-k*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u-k*v}}",
+							"label": "Arguments échangés",
+							"message": "Regarde l'ordre des paramètres dans la première ligne : le premier nombre de l'appel va dans le premier paramètre, le deuxième dans le deuxième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier paramètre est `y` : il vaut ${{u}}$. Le second est `x` : il vaut ${{v}}$.",
+					"${{v}}-{{k}}\\times{{u}}={{eval:v-k*u}}$"
+				]
+			},
+			"hint": "Quel nombre remplace chaque paramètre ? Suis l'ordre des parenthèses."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef prix(n, p, r):\n    return n * p - r\n```\n\nL'appel `prix({{u}}, {{v}}, {{k}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "v",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(u*v-k) - (u*(v-k)) != 0",
+				"(u*v-k) - (v*k-u) != 0",
+				"(u*(v-k)) - (v*k-u) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*v-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u*(v-k)}}",
+							"label": "Priorité",
+							"message": "La multiplication se fait avant la soustraction."
+						},
+						{
+							"answer": "{{eval:v*k-u}}",
+							"label": "Arguments échangés",
+							"message": "Le premier nombre de l'appel va dans le premier paramètre, le deuxième dans le deuxième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`n` vaut ${{u}}$, `p` vaut ${{v}}$ et `r` vaut ${{k}}$.",
+					"${{u}}\\times{{v}}-{{k}}={{eval:u*v-k}}$"
+				]
+			},
+			"hint": "Quel nombre remplace chaque paramètre ? Suis l'ordre des parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"v": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arguments échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"v": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier nombre de l'appel va dans le premier paramètre, le deuxième dans le deuxième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"v": "5"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arguments échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"v": "5"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre des paramètres dans la première ligne : le premier nombre de l'appel va dans le premier paramètre, le deuxième dans le deuxième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"v": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Priorité",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"v": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication se fait avant la soustraction."
+			}
+		},
+		{
+			"description": "Arguments échangés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"v": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier nombre de l'appel va dans le premier paramètre, le deuxième dans le deuxième."
+			}
+		}
+	]
+}

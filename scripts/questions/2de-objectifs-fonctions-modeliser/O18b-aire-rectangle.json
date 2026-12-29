@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Exprimer une grandeur en fonction d'une autre : cas 2",
+	"description": "Aire d'un rectangle dont on connaît le périmètre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un rectangle a un périmètre de ${{P}}~\\unit{cm}$. On note $x$ sa largeur, en centimètres, et $A(x)$ son aire, en centimètres carrés.\n\n$A(x)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "P",
+					"expression": "eval:2*s"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x({{s}}-x)",
+					"expectedErrors": [
+						{
+							"answer": "x({{P}}-x)",
+							"label": "Périmètre entier",
+							"message": "Longueur et largeur font ensemble la moitié du périmètre."
+						},
+						{
+							"answer": "x({{P}}-2x)",
+							"label": "Autre côté non divisé",
+							"message": "Il y a deux longueurs : partage ce qui reste en deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux dimensions font ensemble la moitié du périmètre : ${{s}}~\\unit{cm}$. L'autre dimension mesure ${{s}}-x$.",
+					"$A(x)=x({{s}}-x)$"
+				]
+			},
+			"hint": "Exprime d'abord l'autre dimension avec $x$."
+		},
+		{
+			"statement": "Avec une ficelle de ${{P}}~\\unit{cm}$, on forme un rectangle. On note $x$ l'une de ses dimensions, en centimètres, et $A(x)$ son aire, en centimètres carrés.\n\n$A(x)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "P",
+					"expression": "eval:2*s"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x({{s}}-x)",
+					"expectedErrors": [
+						{
+							"answer": "x({{P}}-x)",
+							"label": "Périmètre entier",
+							"message": "Longueur et largeur font ensemble la moitié du périmètre."
+						},
+						{
+							"answer": "x({{P}}-2x)",
+							"label": "Autre côté non divisé",
+							"message": "Il y a deux longueurs : partage ce qui reste en deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux dimensions font ensemble la moitié du périmètre : ${{s}}~\\unit{cm}$. L'autre dimension mesure ${{s}}-x$.",
+					"$A(x)=x({{s}}-x)$"
+				]
+			},
+			"hint": "Exprime d'abord l'autre dimension avec $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["x(9-x)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périmètre entier",
+			"variationIndex": 0,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["x(18-x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Longueur et largeur font ensemble la moitié du périmètre."
+			}
+		},
+		{
+			"description": "Autre côté non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["x(18-2x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux longueurs : partage ce qui reste en deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["x(9-x)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périmètre entier",
+			"variationIndex": 1,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["x(18-x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Longueur et largeur font ensemble la moitié du périmètre."
+			}
+		},
+		{
+			"description": "Autre côté non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"s": "9",
+				"P": "18"
+			},
+			"answers": ["x(18-2x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux longueurs : partage ce qui reste en deux."
+			}
+		}
+	]
+}

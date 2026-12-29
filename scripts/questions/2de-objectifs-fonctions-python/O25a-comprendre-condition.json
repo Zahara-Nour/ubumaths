@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > définir une fonction",
+		"point": "2-232"
+	},
+	"title": "Trouver ce que renvoie une fonction Python : cas 1",
+	"description": "Avec une condition.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(x):\n    if x < {{m}}:\n        return x + {{p}}\n    else:\n        return {{k}} * x\n```\n\nL'appel `f({{u}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..4"
+				},
+				{
+					"name": "u",
+					"expression": "eval:m-t"
+				}
+			],
+			"conditions": ["u+p != k*u", "u > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*u}}",
+							"label": "Mauvaise branche",
+							"message": "Teste la condition avec ${{u}}$ : ce n'est pas cette ligne `return` qui est exécutée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}<{{m}}$ : la condition est vraie, on renvoie `x + {{p}}`.",
+					"${{u}}+{{p}}={{eval:u+p}}$"
+				]
+			},
+			"hint": "La condition est-elle vraie pour ce nombre ? Choisis la bonne ligne `return`."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(x):\n    if x < {{m}}:\n        return x + {{p}}\n    else:\n        return {{k}} * x\n```\n\nL'appel `f({{u}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "u",
+					"expression": "eval:m+t"
+				}
+			],
+			"conditions": ["u+p != k*u"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+p}}",
+							"label": "Mauvaise branche",
+							"message": "Teste la condition avec ${{u}}$ : ce n'est pas cette ligne `return` qui est exécutée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}<{{m}}$ est faux : on passe à `else` et on renvoie `{{k}} * x`.",
+					"${{k}}\\times{{u}}={{eval:k*u}}$"
+				]
+			},
+			"hint": "La condition est-elle vraie pour ce nombre ? Choisis la bonne ligne `return`."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(x):\n    if x >= {{m}}:\n        x = x - {{p}}\n    return {{k}} * x\n```\n\nL'appel `f({{u}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:m+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(u-p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*u}}",
+							"label": "Condition ignorée",
+							"message": "Teste la condition avec ${{u}}$ : la ligne sous le `if` est-elle exécutée ?"
+						},
+						{
+							"answer": "{{eval:u-p}}",
+							"label": "Dernière ligne oubliée",
+							"message": "Après le `if`, il reste une ligne à exécuter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}\\geqslant{{m}}$ : la condition est vraie, `x` devient ${{u}}-{{p}}={{eval:u-p}}$.",
+					"La dernière ligne est toujours exécutée : ${{k}}\\times{{eval:u-p}}={{eval:k*(u-p)}}$."
+				]
+			},
+			"hint": "La condition est-elle vraie pour ce nombre ? Choisis la bonne ligne `return`."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "4",
+				"k": "3",
+				"t": "1",
+				"u": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise branche",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "4",
+				"k": "3",
+				"t": "1",
+				"u": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition avec $4$ : ce n'est pas cette ligne `return` qui est exécutée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "4",
+				"k": "3",
+				"t": "0",
+				"u": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise branche",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "4",
+				"k": "3",
+				"t": "0",
+				"u": "5"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition avec $5$ : ce n'est pas cette ligne `return` qui est exécutée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"p": "3",
+				"k": "2",
+				"t": "0",
+				"u": "7"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition ignorée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"p": "3",
+				"k": "2",
+				"t": "0",
+				"u": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition avec $7$ : la ligne sous le `if` est-elle exécutée ?"
+			}
+		},
+		{
+			"description": "Dernière ligne oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"p": "3",
+				"k": "2",
+				"t": "0",
+				"u": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après le `if`, il reste une ligne à exécuter."
+			}
+		}
+	]
+}

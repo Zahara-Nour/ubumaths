@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Traduire un programme de calcul par une fonction : cas 2",
+	"description": "Avec un carré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- ajouter ${{a}}$ ;\n- élever le résultat au carré.\n\nOn note $f(x)$ le résultat obtenu avec le nombre $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+{{a}})^2",
+					"expectedErrors": [
+						{
+							"answer": "x^2+{{a}}",
+							"label": "Seul x au carré",
+							"message": "C'est tout le résultat précédent qu'on élève au carré."
+						},
+						{
+							"answer": "x^2+{{eval:a^2}}",
+							"label": "Carré d'une somme",
+							"message": "Le carré d'une somme n'est pas la somme des carrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On obtient $x+{{a}}$, puis on élève toute la parenthèse au carré.",
+					"$f(x)=(x+{{a}})^2$"
+				]
+			},
+			"hint": "Écris le résultat de chaque étape, dans l'ordre."
+		},
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- l'élever au carré ;\n- multiplier le résultat par ${{b}}$ ;\n- soustraire ${{a}}$.\n\nOn note $f(x)$ le résultat obtenu avec le nombre $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}x^2-{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "({{b}}x)^2-{{a}}",
+							"label": "Produit au carré",
+							"message": "On élève d'abord $x$ au carré : seul $x$ est au carré."
+						},
+						{
+							"answer": "{{b}}(x^2-{{a}})",
+							"label": "Ordre des étapes",
+							"message": "On multiplie avant de soustraire : seul le carré est multiplié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On obtient $x^2$, puis ${{b}}x^2$, puis on soustrait ${{a}}$.",
+					"$f(x)={{b}}x^2-{{a}}$"
+				]
+			},
+			"hint": "Écris le résultat de chaque étape, dans l'ordre."
+		},
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- soustraire ${{a}}$ ;\n- élever le résultat au carré ;\n- ajouter ${{b}}$.\n\nOn note $f(x)$ le résultat obtenu avec le nombre $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-{{a}})^2+{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "x^2-{{a}}+{{b}}",
+							"label": "Seul x au carré",
+							"message": "C'est tout le résultat précédent qu'on élève au carré."
+						},
+						{
+							"answer": "(x-{{a}}+{{b}})^2",
+							"label": "Ordre des étapes",
+							"message": "On ajoute ${{b}}$ après avoir élevé au carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On obtient $x-{{a}}$, puis $(x-{{a}})^2$, puis on ajoute ${{b}}$.",
+					"$f(x)=(x-{{a}})^2+{{b}}$"
+				]
+			},
+			"hint": "Écris le résultat de chaque étape, dans l'ordre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["(x+4)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seul x au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["x^2+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est tout le résultat précédent qu'on élève au carré."
+			}
+		},
+		{
+			"description": "Carré d'une somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["x^2+16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une somme n'est pas la somme des carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3x^2-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["(3x)^2-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On élève d'abord $x$ au carré : seul $x$ est au carré."
+			}
+		},
+		{
+			"description": "Ordre des étapes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3(x^2-4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie avant de soustraire : seul le carré est multiplié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["(x-4)^2+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seul x au carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["x^2-4+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est tout le résultat précédent qu'on élève au carré."
+			}
+		},
+		{
+			"description": "Ordre des étapes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["(x-4+3)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute $3$ après avoir élevé au carré."
+			}
+		}
+	]
+}

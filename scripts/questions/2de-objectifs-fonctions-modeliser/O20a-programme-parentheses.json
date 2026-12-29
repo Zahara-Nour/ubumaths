@@ -1,0 +1,260 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Traduire un programme de calcul par une fonction : cas 1",
+	"description": "Ajouter ou soustraire, puis multiplier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- ajouter ${{a}}$ ;\n- multiplier le résultat par ${{b}}$.\n\nOn note $f(x)$ le résultat obtenu avec le nombre $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}(x+{{a}})",
+					"expectedErrors": [
+						{
+							"answer": "x+{{eval:a*b}}",
+							"label": "Seul le nombre ajouté multiplié",
+							"message": "On multiplie tout le résultat précédent, pas seulement une partie."
+						},
+						{
+							"answer": "{{b}}x+{{a}}",
+							"label": "Seul x multiplié",
+							"message": "On multiplie tout le résultat précédent, pas seulement une partie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On obtient $x+{{a}}$, puis on multiplie toute la parenthèse par ${{b}}$.",
+					"$f(x)={{b}}(x+{{a}})={{b}}x+{{eval:a*b}}$"
+				]
+			},
+			"hint": "Écris le résultat de chaque étape, dans l'ordre."
+		},
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- soustraire ${{a}}$ ;\n- multiplier le résultat par ${{b}}$.\n\nOn note $f(x)$ le résultat obtenu avec le nombre $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}(x-{{a}})",
+					"expectedErrors": [
+						{
+							"answer": "x-{{eval:a*b}}",
+							"label": "Seul le nombre soustrait multiplié",
+							"message": "On multiplie tout le résultat précédent, pas seulement une partie."
+						},
+						{
+							"answer": "{{b}}x-{{a}}",
+							"label": "Seul x multiplié",
+							"message": "On multiplie tout le résultat précédent, pas seulement une partie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On obtient $x-{{a}}$, puis on multiplie toute la parenthèse par ${{b}}$.",
+					"$f(x)={{b}}(x-{{a}})={{b}}x-{{eval:a*b}}$"
+				]
+			},
+			"hint": "Écris le résultat de chaque étape, dans l'ordre."
+		},
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- le multiplier par ${{c}}$ ;\n- ajouter ${{a}}$ ;\n- multiplier le résultat par ${{b}}$.\n\nOn note $f(x)$ le résultat obtenu avec le nombre $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}({{c}}x+{{a}})",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}x+{{eval:a*b}}",
+							"label": "Seul le nombre ajouté multiplié",
+							"message": "On multiplie tout le résultat précédent, pas seulement une partie."
+						},
+						{
+							"answer": "{{eval:b*c}}x+{{a}}",
+							"label": "Seul le terme en x multiplié",
+							"message": "On multiplie tout le résultat précédent, pas seulement une partie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On obtient ${{c}}x$, puis ${{c}}x+{{a}}$, puis on multiplie toute la parenthèse par ${{b}}$.",
+					"$f(x)={{b}}({{c}}x+{{a}})={{eval:b*c}}x+{{eval:a*b}}$"
+				]
+			},
+			"hint": "Écris le résultat de chaque étape, dans l'ordre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3(x+4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seul le nombre ajouté multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["x+12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie tout le résultat précédent, pas seulement une partie."
+			}
+		},
+		{
+			"description": "Seul x multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie tout le résultat précédent, pas seulement une partie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3(x-4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seul le nombre soustrait multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["x-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie tout le résultat précédent, pas seulement une partie."
+			}
+		},
+		{
+			"description": "Seul x multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie tout le résultat précédent, pas seulement une partie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["3(5x+4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seul le nombre ajouté multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["5x+12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie tout le résultat précédent, pas seulement une partie."
+			}
+		},
+		{
+			"description": "Seul le terme en x multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["15x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie tout le résultat précédent, pas seulement une partie."
+			}
+		}
+	]
+}

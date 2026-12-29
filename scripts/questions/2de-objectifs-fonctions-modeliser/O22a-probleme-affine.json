@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Résoudre un problème avec une fonction : cas 1",
+	"description": "Par le calcul, fonction affine.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une citerne contient ${{V}}~\\unit{L}$ d'eau. Une pompe en retire ${{r}}~\\unit{L}$ par minute. Il reste ${{k}}~\\unit{L}$ d'eau dans la citerne au bout de $?$ minutes.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "12..25"
+				},
+				{
+					"name": "t",
+					"expression": "11..30"
+				},
+				{
+					"name": "k",
+					"expression": "40..90"
+				},
+				{
+					"name": "V",
+					"expression": "eval:r*t+k"
+				}
+			],
+			"conditions": ["(t) - (V-r*k) != 0", "(t) - (r*t) != 0", "(V-r*k) - (r*t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V-r*k}}",
+							"label": "Image calculée",
+							"message": "${{k}}$ est le volume qui reste, pas la durée."
+						},
+						{
+							"answer": "{{eval:r*t}}",
+							"label": "Volume retiré",
+							"message": "Tu as trouvé le volume retiré : en combien de minutes est-il retiré ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ minutes, il reste $f(x)={{V}}-{{r}}x$ litres. On résout ${{V}}-{{r}}x={{k}}$.",
+					"${{r}}x={{V}}-{{k}}={{eval:r*t}}$, donc $x={{t}}$."
+				]
+			},
+			"hint": "Choisis une inconnue, exprime la grandeur en fonction d'elle, puis écris une équation."
+		},
+		{
+			"statement": "Une piscine propose deux tarifs : ${{p}}~\\unit{€}$ par entrée, ou bien une carte à ${{c}}~\\unit{€}$ puis ${{q}}~\\unit{€}$ par entrée. On paie autant avec les deux tarifs pour $?$ entrées.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+d"
+				},
+				{
+					"name": "t",
+					"expression": "6..15"
+				},
+				{
+					"name": "c",
+					"expression": "eval:d*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/(p+q)}}",
+							"label": "Prix ajoutés",
+							"message": "Avec la carte, on économise combien par entrée ?"
+						},
+						{
+							"answer": "{{eval:c/p}}",
+							"label": "Prix réduit oublié",
+							"message": "Avec la carte, chaque entrée coûte encore ${{q}}$ euros."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ entrées, on paie ${{p}}x$ sans la carte et ${{c}}+{{q}}x$ avec. On résout ${{p}}x={{c}}+{{q}}x$.",
+					"${{d}}x={{c}}$, donc $x={{t}}$."
+				]
+			},
+			"hint": "Choisis une inconnue, exprime la grandeur en fonction d'elle, puis écris une équation."
+		},
+		{
+			"statement": "Un club de tennis demande ${{c}}~\\unit{€}$ d'inscription, puis ${{q}}~\\unit{€}$ par cours. Avec ${{B}}~\\unit{€}$, on peut suivre au maximum $?$ cours.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "7..12"
+				},
+				{
+					"name": "t",
+					"expression": "8..20"
+				},
+				{
+					"name": "z",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "25..60"
+				},
+				{
+					"name": "B",
+					"expression": "eval:q*t+z+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t+1}}",
+							"label": "Arrondi au-dessus",
+							"message": "Vérifie : a-t-on assez d'argent pour le dernier cours ?"
+						},
+						{
+							"answer": "{{eval:q*t+z}}",
+							"label": "Somme restante",
+							"message": "Tu as trouvé la somme qui reste pour les cours : combien de cours paie-t-elle ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ cours, on paie $f(x)={{c}}+{{q}}x$ euros. Après l'inscription, il reste ${{B}}-{{c}}={{eval:q*t+z}}$ euros.",
+					"${{q}}\\times{{t}}={{eval:q*t}}$ et ${{q}}\\times{{eval:t+1}}={{eval:q*(t+1)}}$ : on peut suivre ${{t}}$ cours au maximum."
+				]
+			},
+			"hint": "Choisis une inconnue, exprime la grandeur en fonction d'elle, puis écris une équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "15",
+				"t": "20",
+				"k": "60",
+				"V": "360"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "15",
+				"t": "20",
+				"k": "60",
+				"V": "360"
+			},
+			"answers": ["-540"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$60$ est le volume qui reste, pas la durée."
+			}
+		},
+		{
+			"description": "Volume retiré",
+			"variationIndex": 0,
+			"variables": {
+				"r": "15",
+				"t": "20",
+				"k": "60",
+				"V": "360"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le volume retiré : en combien de minutes est-il retiré ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"d": "2",
+				"t": "10",
+				"p": "5",
+				"c": "20"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"d": "2",
+				"t": "10",
+				"p": "5",
+				"c": "20"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec la carte, on économise combien par entrée ?"
+			}
+		},
+		{
+			"description": "Prix réduit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"d": "2",
+				"t": "10",
+				"p": "5",
+				"c": "20"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec la carte, chaque entrée coûte encore $3$ euros."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "9",
+				"t": "12",
+				"z": "4",
+				"c": "40",
+				"B": "152"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 2,
+			"variables": {
+				"q": "9",
+				"t": "12",
+				"z": "4",
+				"c": "40",
+				"B": "152"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : a-t-on assez d'argent pour le dernier cours ?"
+			}
+		},
+		{
+			"description": "Somme restante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "9",
+				"t": "12",
+				"z": "4",
+				"c": "40",
+				"B": "152"
+			},
+			"answers": ["112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la somme qui reste pour les cours : combien de cours paie-t-elle ?"
+			}
+		}
+	]
+}

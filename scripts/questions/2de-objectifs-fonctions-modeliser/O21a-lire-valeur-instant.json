@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Interpréter la courbe d'une situation : cas 1",
+	"description": "Une valeur, puis un instant.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la température $T(t)$, en degrés Celsius, d'une serre $t$ heures après minuit.\n\n```courbe\nx: -1 ; 11\ny: -1 ; {{eval:m+20}}\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Température (°C)\nf(x) = {{m}}+0.5*(x-({{h}}))^2 sur [0 ; 10]   bleu\ntaille: grande\ndescription: Courbe de la température : elle baisse, puis remonte.\n```\n\nAu bout de ${{n}}$ heures, la température est de $?~\\unit{°C}$. Elle vaut ${{v}}~\\unit{°C}$ pour la première fois au bout de $?~\\unit{h}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6|8|10"
+				},
+				{
+					"name": "h",
+					"expression": "4|6"
+				},
+				{
+					"name": "w",
+					"expression": "2|4"
+				},
+				{
+					"name": "u",
+					"expression": "2|4|-2|-4"
+				},
+				{
+					"name": "n",
+					"expression": "eval:h+u"
+				},
+				{
+					"name": "y",
+					"expression": "eval:m+u*u/2"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+w*w/2"
+				}
+			],
+			"conditions": ["h != w", "abs(u) != w", "y != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Temps recopié",
+							"message": "Lis la réponse sur l'axe vertical."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h-w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+w}}",
+							"label": "Deuxième instant",
+							"message": "La courbe atteint cette valeur une première fois plus tôt."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse ${{n}}$ a pour ordonnée ${{y}}$ : $T({{n}})={{y}}$.",
+					"Deux points ont pour ordonnée ${{v}}$, aux abscisses ${{eval:h-w}}$ et ${{eval:h+w}}$. Le premier instant est ${{eval:h-w}}~\\unit{h}$."
+				]
+			},
+			"hint": "Le temps se lit sur l'axe horizontal, l'autre grandeur sur l'axe vertical."
+		},
+		{
+			"statement": "Voici la hauteur d'eau $H(t)$, en centimètres, dans un bassin, $t$ heures après l'ouverture d'une vanne.\n\n```courbe\nx: -1 ; 11\ny: -1 ; {{eval:m+3}}\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Hauteur (cm)\nf(x) = {{m}}-0.5*(x-({{h}}))^2 sur [0 ; 10]   bleu\ntaille: grande\ndescription: Courbe de la hauteur d'eau : elle monte, puis redescend.\n```\n\nAu bout de ${{n}}$ heures, la hauteur est de $?~\\unit{cm}$. Elle vaut ${{v}}~\\unit{cm}$ pour la première fois au bout de $?~\\unit{h}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20|22|24"
+				},
+				{
+					"name": "h",
+					"expression": "4|6"
+				},
+				{
+					"name": "w",
+					"expression": "2|4"
+				},
+				{
+					"name": "u",
+					"expression": "2|4|-2|-4"
+				},
+				{
+					"name": "n",
+					"expression": "eval:h+u"
+				},
+				{
+					"name": "y",
+					"expression": "eval:m-u*u/2"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m-w*w/2"
+				}
+			],
+			"conditions": ["h != w", "abs(u) != w", "y != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Temps recopié",
+							"message": "Lis la réponse sur l'axe vertical."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h-w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+w}}",
+							"label": "Deuxième instant",
+							"message": "La courbe atteint cette valeur une première fois plus tôt."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse ${{n}}$ a pour ordonnée ${{y}}$ : $H({{n}})={{y}}$.",
+					"Deux points ont pour ordonnée ${{v}}$, aux abscisses ${{eval:h-w}}$ et ${{eval:h+w}}$. Le premier instant est ${{eval:h-w}}~\\unit{h}$."
+				]
+			},
+			"hint": "Le temps se lit sur l'axe horizontal, l'autre grandeur sur l'axe vertical."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"h": "6",
+				"w": "2",
+				"u": "4",
+				"n": "10",
+				"y": "16",
+				"v": "10"
+			},
+			"answers": ["16", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Temps recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"h": "6",
+				"w": "2",
+				"u": "4",
+				"n": "10",
+				"y": "16",
+				"v": "10"
+			},
+			"answers": ["10", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la réponse sur l'axe vertical."
+			}
+		},
+		{
+			"description": "Deuxième instant",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"h": "6",
+				"w": "2",
+				"u": "4",
+				"n": "10",
+				"y": "16",
+				"v": "10"
+			},
+			"answers": ["16", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe atteint cette valeur une première fois plus tôt."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"h": "6",
+				"w": "2",
+				"u": "4",
+				"n": "10",
+				"y": "12",
+				"v": "18"
+			},
+			"answers": ["12", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Temps recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"h": "6",
+				"w": "2",
+				"u": "4",
+				"n": "10",
+				"y": "12",
+				"v": "18"
+			},
+			"answers": ["10", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la réponse sur l'axe vertical."
+			}
+		},
+		{
+			"description": "Deuxième instant",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"h": "6",
+				"w": "2",
+				"u": "4",
+				"n": "10",
+				"y": "12",
+				"v": "18"
+			},
+			"answers": ["12", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe atteint cette valeur une première fois plus tôt."
+			}
+		}
+	]
+}

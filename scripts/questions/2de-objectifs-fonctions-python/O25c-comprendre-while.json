@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > définir une fonction",
+		"point": "2-232"
+	},
+	"title": "Trouver ce que renvoie une fonction Python : cas 3",
+	"description": "Avec une boucle while.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(s):\n    x = {{a}}\n    n = 0\n    while x < s:\n        x = x + {{r}}\n        n = n + 1\n    return n\n```\n\nL'appel `f({{M}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a+r*n-t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Un tour oublié",
+							"message": "Après ce nombre de tours, la condition est-elle encore vraie ?"
+						},
+						{
+							"answer": "{{eval:a+n*r}}",
+							"label": "Mauvaise variable",
+							"message": "Regarde la ligne `return` : quelle variable est renvoyée ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` vaut ${{a}}$, puis augmente de ${{r}}$ à chaque tour. Après ${{eval:n-1}}$ tours, `x` vaut ${{eval:a+(n-1)*r}}<{{M}}$ : on continue.",
+					"Après ${{n}}$ tours, `x` vaut ${{eval:a+n*r}}$ : la boucle s'arrête et on renvoie ${{n}}$."
+				]
+			},
+			"hint": "Note les valeurs après chaque tour, et teste la condition avant le tour suivant."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(s):\n    x = {{a}}\n    while x < s:\n        x = 2 * x\n    return x\n```\n\nL'appel `f({{M}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a*2^n-t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*2^(n-1)}}",
+							"label": "Arrêt trop tôt",
+							"message": "Avec cette valeur de `x`, la condition est-elle encore vraie ?"
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Nombre de tours",
+							"message": "Regarde la ligne `return` : quelle variable est renvoyée ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` double à chaque tour, tant qu'il est plus petit que ${{M}}$.",
+					"Il vaut ${{eval:a*2^(n-1)}}$, puis ${{eval:a*2^n}}$ : la boucle s'arrête et on renvoie ${{eval:a*2^n}}$."
+				]
+			},
+			"hint": "Note les valeurs après chaque tour, et teste la condition avant le tour suivant."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef f(x):\n    n = 0\n    while x >= {{r}}:\n        x = x - {{r}}\n        n = n + 1\n    return n\n```\n\nL'appel `f({{M}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "M",
+					"expression": "eval:r*n+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Un tour de trop",
+							"message": "La boucle s'arrête dès que `x` est plus petit que ${{r}}$."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Mauvaise variable",
+							"message": "Regarde la ligne `return` : quelle variable est renvoyée ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque tour retire ${{r}}$ à `x`, tant que `x` vaut au moins ${{r}}$.",
+					"Après ${{n}}$ tours, `x` vaut ${{t}}$ : la boucle s'arrête et on renvoie ${{n}}$."
+				]
+			},
+			"hint": "Note les valeurs après chaque tour, et teste la condition avant le tour suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"n": "3",
+				"t": "1",
+				"M": "13"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"n": "3",
+				"t": "1",
+				"M": "13"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après ce nombre de tours, la condition est-elle encore vraie ?"
+			}
+		},
+		{
+			"description": "Mauvaise variable",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"n": "3",
+				"t": "1",
+				"M": "13"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la ligne `return` : quelle variable est renvoyée ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "3",
+				"t": "1",
+				"M": "23"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrêt trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "3",
+				"t": "1",
+				"M": "23"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur de `x`, la condition est-elle encore vraie ?"
+			}
+		},
+		{
+			"description": "Nombre de tours",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "3",
+				"t": "1",
+				"M": "23"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la ligne `return` : quelle variable est renvoyée ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"n": "4",
+				"t": "2",
+				"M": "22"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"n": "4",
+				"t": "2",
+				"M": "22"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête dès que `x` est plus petit que $5$."
+			}
+		},
+		{
+			"description": "Mauvaise variable",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"n": "4",
+				"t": "2",
+				"M": "22"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la ligne `return` : quelle variable est renvoyée ?"
+			}
+		}
+	]
+}

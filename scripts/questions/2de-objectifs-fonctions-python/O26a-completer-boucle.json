@@ -1,0 +1,49 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > définir une fonction",
+		"point": "2-232"
+	},
+	"title": "Compléter une fonction Python avec une boucle",
+	"description": "Compléter les pointillés.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "La fonction `somme_carres(n)` doit renvoyer la somme $1^2+2^2+\\cdots+n^2$.\n\nComplète-la.\n\n```python-a-ecrire\nfonction: somme_carres\ndepart: |\n  def somme_carres(n):\n      s = 0\n      for k in range(...):\n          s = ...\n      return s\nsolution: |\n  def somme_carres(n):\n      s = 0\n      for k in range(1, n + 1):\n          s = s + k ** 2\n      return s\nessais: somme_carres(1) ; somme_carres(3) ; somme_carres(10)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["`range(1, n + 1)` va de $1$ à $n$. À chaque tour, on ajoute `k ** 2` à `s`."]
+			},
+			"hint": "Suis la boucle à la main sur le premier essai : que doit-elle faire à chaque tour ?"
+		},
+		{
+			"statement": "On place $200~\\unit{€}$ dans une tirelire, puis on ajoute $15~\\unit{€}$ par semaine. La fonction `semaines(objectif)` doit renvoyer le nombre de semaines nécessaires pour avoir au moins `objectif` euros.\n\nComplète-la.\n\n```python-a-ecrire\nfonction: semaines\ndepart: |\n  def semaines(objectif):\n      s = 200\n      n = 0\n      while ...:\n          s = ...\n          n = ...\n      return n\nsolution: |\n  def semaines(objectif):\n      s = 200\n      n = 0\n      while s < objectif:\n          s = s + 15\n          n = n + 1\n      return n\nessais: semaines(200) ; semaines(215) ; semaines(220) ; semaines(500)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On continue tant que la somme est plus petite que l'objectif : `while s < objectif`. À chaque tour, `s` augmente de $15$ et `n` de $1$."
+				]
+			},
+			"hint": "Suis la boucle à la main sur le premier essai : que doit-elle faire à chaque tour ?"
+		},
+		{
+			"statement": "La fonction `puissance(a, n)` doit renvoyer $a^n$ sans utiliser `**`.\n\nComplète-la.\n\n```python-a-ecrire\nfonction: puissance\ndepart: |\n  def puissance(a, n):\n      p = ...\n      for k in range(n):\n          p = ...\n      return p\nsolution: |\n  def puissance(a, n):\n      p = 1\n      for k in range(n):\n          p = p * a\n      return p\nessais: puissance(2, 5) ; puissance(3, 1) ; puissance(7, 0) ; puissance(-2, 3)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["Un produit part de $1$. À chaque tour, on le multiplie par `a`."]
+			},
+			"hint": "Suis la boucle à la main sur le premier essai : que doit-elle faire à chaque tour ?"
+		}
+	]
+}
