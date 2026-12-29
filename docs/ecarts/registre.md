@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V440 · L285 · M85 · C72 · D67 · T63 · E127
+Derniers numéros : V440 · L286 · M85 · C72 · D67 · T63 · E127
 
 ## Écarts
 
@@ -946,3 +946,4 @@ Derniers numéros : V440 · L285 · M85 · C72 · D67 · T63 · E127
 - L284 · bug latent · questions · Outil de contrôle des modèles : sonde-courbes.ts ne lit que les avertissements du parseur. Celui du dessin (« 3 termes de u sont hors de la fenêtre, ils ne sont pas dessinés », courbe-scene.ts) s'affiche en orange sous le graphique de l'élève, et la sonde dit « 0 problème ». Vu le 2026-12-29, lot objectifs-1gen-variation-lineaire (modèle corrigé avant sa création) · preuve : commande `f=scripts/questions/sonde-courbes.ts; test -f "$f" && grep -q "courbe-scene" "$f"` · à faire
 - L285 · bug latent · performance · Vue du prof de la Chatterie d'un élève : computeStudentPointBadges (src/lib/server/srs/curriculum-point-badge.ts) lit les tags par lots de 100 points (une vingtaine de lectures simultanées pour un parcours entier), puis les cartes par lots de 100 modèles. Même forme que V439, corrigé pour l'élève seulement ; durée non mesurée. Piste : une fonction en base comme my_point_badges, pour un élève du prof. Relevé par la revue de V439, 2026-12-29 · preuve : à la main · à faire
 - V440 · bug visible · questions · Modèle publié e34f863d « Méthode : signe de a(x − x1)(x − x2), les étapes » (1re générale) : sa 2e variation propose « son discriminant Δ » comme mauvais choix et en parle dans sa correction, alors que la notion n'est pas au programme de 1re générale. Remplacer ce choix et la phrase. Relevé par objectifs-1gen-second-degre, 2026-12-29 · preuve : commande `f=scripts/questions/1gen-series-second-degre/M3-methode-signe-forme-factorisee-les-etapes.json; test -f "$f" && ! grep -q 'discriminant' "$f"` · à faire
+- L286 · bug latent · tests · Test instable en CI : src/lib/components/atelier/**tests**/remplacer.svelte.test.ts, « B5 : l'atelier ne peut pas être mis de côté → rien n'est chargé » : le bouton « Charger » du dialogue est absent au moment du clic (ligne 408, « reading 'click' » sur undefined). Rouge le 2026-12-29 sur la PR #4853 (shard client 4/4), sans lien avec elle ; vert 3 fois sur 3 en local. Cause probable : choose() rend la main avant l'ouverture du dialogue ; attendre le bouton au lieu de le lire aussitôt. · preuve : à la main · à faire
