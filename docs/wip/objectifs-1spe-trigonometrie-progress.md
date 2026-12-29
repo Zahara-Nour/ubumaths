@@ -8,8 +8,10 @@ status: étape 3, liste et paquets validés, 42 modèles à écrire
 
 ## Reprendre ici
 
-- **État** : 18 objectifs et trois groupes de paquets validés (2026-12-29) ; 42 modèles neufs à écrire (15 + 18 + 9).
-- **Prochaine action** : étape 3, écrire les lots `scripts/questions/1spe-objectifs-trigonometrie-{cercle,cosinus,problemes}`.
+- **État** : 18 objectifs et trois groupes de paquets validés (2026-12-29) ; 42 modèles neufs écrits (15 + 18 + 9),
+  specs, formules, figures et simulation vertes.
+- **Prochaine action** : étape 3, voir à l'écran les lots `scripts/questions/1spe-objectifs-trigonometrie-{cercle,cosinus,problemes}`
+  (générateurs `docs/wip/questions/objectifs-1spe-trigonometrie/g1.py`, `g2.py`, `g3.py`), puis PR.
 - **En attente de David** : rien.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.

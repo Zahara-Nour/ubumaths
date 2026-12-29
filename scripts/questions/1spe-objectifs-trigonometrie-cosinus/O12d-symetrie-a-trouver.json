@@ -1,0 +1,391 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > angles associés",
+		"point": "1SPE-307"
+	},
+	"title": "Trouver le cosinus et le sinus d'un réel associé à x : cas 4",
+	"description": "Symétrie à trouver, valeurs approchées données.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On donne $\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx{{eval:cos(b*\\pi/q);a2}}$ et $\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx{{eval:sin(b*\\pi/q);a2}}$.\n\nSans calculatrice : $\\cos\\left({{eval:(q-b)*\\pi/q}}\\right)\\approx?$ et $\\sin\\left({{eval:(q-b)*\\pi/q}}\\right)\\approx?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "5|7|8|9"
+				},
+				{
+					"name": "b",
+					"expression": "1|2"
+				}
+			],
+			"conditions": ["gcd(b,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-cos(b*\\pi/q);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cos(b*\\pi/q);a2}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe : place les deux points sur le cercle et compare leurs abscisses."
+						},
+						{
+							"answer": "{{eval:-sin(b*\\pi/q);a2}}",
+							"label": "Sinus à la place",
+							"message": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:sin(b*\\pi/q);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-sin(b*\\pi/q);a2}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe : place les deux points sur le cercle et compare leurs ordonnées."
+						},
+						{
+							"answer": "{{eval:cos(b*\\pi/q);a2}}",
+							"label": "Cosinus à la place",
+							"message": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(q-b)*\\pi/q}}=\\pi-{{eval:b*\\pi/q}}$ : les deux points sont symétriques par rapport à l'axe des ordonnées.",
+					"$\\cos\\left({{eval:(q-b)*\\pi/q}}\\right)=-\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-cos(b*\\pi/q);a2}} }$ et $\\sin\\left({{eval:(q-b)*\\pi/q}}\\right)=\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:sin(b*\\pi/q);a2}} }$."
+				]
+			},
+			"hint": "Écris le second réel à l'aide du premier : est-ce $-x$, $\\pi-x$ ou $\\pi+x$ ?"
+		},
+		{
+			"statement": "On donne $\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx{{eval:cos(b*\\pi/q);a2}}$ et $\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx{{eval:sin(b*\\pi/q);a2}}$.\n\nSans calculatrice : $\\cos\\left({{eval:(q+b)*\\pi/q}}\\right)\\approx?$ et $\\sin\\left({{eval:(q+b)*\\pi/q}}\\right)\\approx?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "5|7|8|9"
+				},
+				{
+					"name": "b",
+					"expression": "1|2"
+				}
+			],
+			"conditions": ["gcd(b,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-cos(b*\\pi/q);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cos(b*\\pi/q);a2}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe : place les deux points sur le cercle et compare leurs abscisses."
+						},
+						{
+							"answer": "{{eval:-sin(b*\\pi/q);a2}}",
+							"label": "Sinus à la place",
+							"message": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:-sin(b*\\pi/q);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sin(b*\\pi/q);a2}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe : place les deux points sur le cercle et compare leurs ordonnées."
+						},
+						{
+							"answer": "{{eval:-cos(b*\\pi/q);a2}}",
+							"label": "Cosinus à la place",
+							"message": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(q+b)*\\pi/q}}=\\pi+{{eval:b*\\pi/q}}$ : les deux points sont symétriques par rapport à $O$.",
+					"$\\cos\\left({{eval:(q+b)*\\pi/q}}\\right)=-\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-cos(b*\\pi/q);a2}} }$ et $\\sin\\left({{eval:(q+b)*\\pi/q}}\\right)=-\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-sin(b*\\pi/q);a2}} }$."
+				]
+			},
+			"hint": "Écris le second réel à l'aide du premier : est-ce $-x$, $\\pi-x$ ou $\\pi+x$ ?"
+		},
+		{
+			"statement": "On donne $\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx{{eval:cos(b*\\pi/q);a2}}$ et $\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx{{eval:sin(b*\\pi/q);a2}}$.\n\nSans calculatrice : $\\cos\\left({{eval:(-b)*\\pi/q}}\\right)\\approx?$ et $\\sin\\left({{eval:(-b)*\\pi/q}}\\right)\\approx?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "5|7|8|9"
+				},
+				{
+					"name": "b",
+					"expression": "1|2"
+				}
+			],
+			"conditions": ["gcd(b,q)=1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cos(b*\\pi/q);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-cos(b*\\pi/q);a2}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe : place les deux points sur le cercle et compare leurs abscisses."
+						},
+						{
+							"answer": "{{eval:sin(b*\\pi/q);a2}}",
+							"label": "Sinus à la place",
+							"message": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:-sin(b*\\pi/q);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sin(b*\\pi/q);a2}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe : place les deux points sur le cercle et compare leurs ordonnées."
+						},
+						{
+							"answer": "{{eval:-cos(b*\\pi/q);a2}}",
+							"label": "Cosinus à la place",
+							"message": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(-b)*\\pi/q}}=-{{eval:b*\\pi/q}}$ : les deux points sont symétriques par rapport à l'axe des abscisses.",
+					"$\\cos\\left({{eval:(-b)*\\pi/q}}\\right)=\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:cos(b*\\pi/q);a2}} }$ et $\\sin\\left({{eval:(-b)*\\pi/q}}\\right)=-\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-sin(b*\\pi/q);a2}} }$."
+				]
+			},
+			"hint": "Écris le second réel à l'aide du premier : est-ce $-x$, $\\pi-x$ ou $\\pi+x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"b": "1"
+			},
+			"answers": ["-0.81", "0.59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"b": "1"
+			},
+			"answers": ["0.81", "0.59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : place les deux points sur le cercle et compare leurs abscisses."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"b": "1"
+			},
+			"answers": ["-0.59", "0.59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"b": "1"
+			},
+			"answers": ["-0.81", "-0.59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : place les deux points sur le cercle et compare leurs ordonnées."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"b": "1"
+			},
+			"answers": ["-0.81", "0.81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"b": "2"
+			},
+			"answers": ["-0.62", "-0.78"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"b": "2"
+			},
+			"answers": ["0.62", "-0.78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : place les deux points sur le cercle et compare leurs abscisses."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"b": "2"
+			},
+			"answers": ["-0.78", "-0.78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"b": "2"
+			},
+			"answers": ["-0.62", "0.78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : place les deux points sur le cercle et compare leurs ordonnées."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"b": "2"
+			},
+			"answers": ["-0.62", "-0.62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"b": "1"
+			},
+			"answers": ["0.92", "-0.38"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"b": "1"
+			},
+			"answers": ["-0.92", "-0.38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : place les deux points sur le cercle et compare leurs abscisses."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"b": "1"
+			},
+			"answers": ["0.38", "-0.38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les cosinus en sinus : le cosinus reste l'abscisse."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"b": "1"
+			},
+			"answers": ["0.92", "0.38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : place les deux points sur le cercle et compare leurs ordonnées."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"b": "1"
+			},
+			"answers": ["0.92", "-0.92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La symétrie ne change pas les sinus en cosinus : le sinus reste l'ordonnée."
+			}
+		}
+	]
+}

@@ -1,0 +1,311 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-410"
+	},
+	"title": "Trouver un réel dont on connaît le cosinus et le sinus : cas 1",
+	"description": "Réponse dans ]−π ; π].",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le réel $x$ de $\\left]-\\pi\\,;\\pi\\right]$ tel que $\\cos x={{eval:cos(n*\\pi/12)}}$ et $\\sin x={{eval:sin(n*\\pi/12)}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|4|8|10|-2|-4|-8|-10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*\\pi/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(12-mod(12-(-n),24))*\\pi/12}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe du sinus : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+						},
+						{
+							"answer": "{{eval:(12-mod(12-(12-n),24))*\\pi/12}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe du cosinus : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+						},
+						{
+							"answer": "{{eval:({{if:n>0|n-24|n+24}})*\\pi/12}}",
+							"label": "Autre intervalle",
+							"message": "Ce réel a bien ce cosinus et ce sinus, mais il n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$."
+						},
+						{
+							"answer": "{{eval:(12-mod(12-(6-n),24))*\\pi/12}}",
+							"label": "Cosinus et sinus échangés",
+							"message": "Le cosinus est l'abscisse du point, le sinus est son ordonnée : tu les as échangés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On place le point de coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$ sur le cercle.",
+					"```trig\npreset: custom\nangles: {{n}}*pi/12\nmesures: principales\nprojections: true\n```",
+					"Dans $\\left]-\\pi\\,;\\pi\\right]$, il est associé au réel $\\textcolor{{{color:primary.0}}}{ {{eval:n*\\pi/12}} }$."
+				]
+			},
+			"hint": "Place le point dont l'abscisse est $\\cos x$ et l'ordonnée $\\sin x$. Les signes disent dans quel quart de cercle il se trouve."
+		},
+		{
+			"statement": "Le réel $x$ de $\\left]-\\pi\\,;\\pi\\right]$ tel que $\\cos x={{eval:cos(n*\\pi/12)}}$ et $\\sin x={{eval:sin(n*\\pi/12)}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3|9|-3|-9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*\\pi/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(12-mod(12-(-n),24))*\\pi/12}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe du sinus : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+						},
+						{
+							"answer": "{{eval:(12-mod(12-(12-n),24))*\\pi/12}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe du cosinus : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+						},
+						{
+							"answer": "{{eval:({{if:n>0|n-24|n+24}})*\\pi/12}}",
+							"label": "Autre intervalle",
+							"message": "Ce réel a bien ce cosinus et ce sinus, mais il n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$."
+						},
+						{
+							"answer": "{{eval:(12-mod(12-(6-n),24))*\\pi/12}}",
+							"label": "Cosinus et sinus échangés",
+							"message": "Le cosinus est l'abscisse du point, le sinus est son ordonnée : tu les as échangés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On place le point de coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$ sur le cercle.",
+					"```trig\npreset: custom\nangles: {{n}}*pi/12\nmesures: principales\nprojections: true\n```",
+					"Dans $\\left]-\\pi\\,;\\pi\\right]$, il est associé au réel $\\textcolor{{{color:primary.0}}}{ {{eval:n*\\pi/12}} }$."
+				]
+			},
+			"hint": "Place le point dont l'abscisse est $\\cos x$ et l'ordonnée $\\sin x$. Les signes disent dans quel quart de cercle il se trouve."
+		},
+		{
+			"statement": "Le réel $x$ de $\\left]-\\pi\\,;\\pi\\right]$ tel que $\\cos x={{eval:cos(n*\\pi/12)}}$ et $\\sin x={{eval:sin(n*\\pi/12)}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|-6|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*\\pi/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:({{if:n>0|n-24|n+24}})*\\pi/12}}",
+							"label": "Autre intervalle",
+							"message": "Ce réel a bien ce cosinus et ce sinus, mais il n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$."
+						},
+						{
+							"answer": "{{eval:(12-mod(12-(n+12),24))*\\pi/12}}",
+							"label": "Point opposé",
+							"message": "Vérifie le signe : ce réel est celui du point diamétralement opposé."
+						},
+						{
+							"answer": "{{eval:(12-mod(12-(6-n),24))*\\pi/12}}",
+							"label": "Cosinus et sinus échangés",
+							"message": "Le cosinus est l'abscisse du point, le sinus est son ordonnée : tu les as échangés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On place le point de coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$ sur le cercle.",
+					"```trig\npreset: custom\nangles: {{n}}*pi/12\nmesures: principales\nprojections: true\n```",
+					"Dans $\\left]-\\pi\\,;\\pi\\right]$, il est associé au réel $\\textcolor{{{color:primary.0}}}{ {{eval:n*\\pi/12}} }$."
+				]
+			},
+			"hint": "Place le point dont l'abscisse est $\\cos x$ et l'ordonnée $\\sin x$. Les signes disent dans quel quart de cercle il se trouve."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["-\\frac{5\\pi}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du sinus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["\\frac{5\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du sinus : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["-\\frac{\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+			}
+		},
+		{
+			"description": "Autre intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["\\frac{7\\pi}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel a bien ce cosinus et ce sinus, mais il n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$."
+			}
+		},
+		{
+			"description": "Cosinus et sinus échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-10"
+			},
+			"answers": ["-\\frac{2\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus est l'abscisse du point, le sinus est son ordonnée : tu les as échangés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du sinus",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["-\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du sinus : le point est-il au-dessus ou en dessous de l'axe des abscisses ?"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus : le point est-il à droite ou à gauche de l'axe des ordonnées ?"
+			}
+		},
+		{
+			"description": "Autre intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["-\\frac{5\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel a bien ce cosinus et ce sinus, mais il n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$."
+			}
+		},
+		{
+			"description": "Cosinus et sinus échangés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["-\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus est l'abscisse du point, le sinus est son ordonnée : tu les as échangés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "-6"
+			},
+			"answers": ["-\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"n": "-6"
+			},
+			"answers": ["\\frac{3\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel a bien ce cosinus et ce sinus, mais il n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$."
+			}
+		},
+		{
+			"description": "Point opposé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "-6"
+			},
+			"answers": ["\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : ce réel est celui du point diamétralement opposé."
+			}
+		},
+		{
+			"description": "Cosinus et sinus échangés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "-6"
+			},
+			"answers": ["\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus est l'abscisse du point, le sinus est son ordonnée : tu les as échangés."
+			}
+		}
+	]
+}

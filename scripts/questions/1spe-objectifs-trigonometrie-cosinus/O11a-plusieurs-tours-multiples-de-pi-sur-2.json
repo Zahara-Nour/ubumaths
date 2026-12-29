@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-410"
+	},
+	"title": "Donner cos x et sin x pour un réel de plus d'un tour : cas 1",
+	"description": "Multiple de π/2.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "$\\cos\\left({{eval:n*\\pi/12}}\\right)=?$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "36|48|60|72|84|96|-36|-48|-60|-72|-84"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cos(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-cos(n*\\pi/12)}}",
+							"label": "Signe du cosinus",
+							"message": "Vérifie le signe : le cosinus est positif à droite de l'axe des ordonnées, négatif à gauche."
+						},
+						{
+							"answer": "{{eval:sin(n*\\pi/12)}}",
+							"label": "Sinus à la place",
+							"message": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sin(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cos(n*\\pi/12)}}",
+							"label": "Cosinus à la place",
+							"message": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre pair de fois $\\pi$ fait des tours complets ; un nombre impair ajoute un demi-tour. Le point est donc le même que pour {{if:mod(n,24)==0|$0$|$\\pi$}}.",
+					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
+				]
+			},
+			"hint": "Ce point du cercle est sur un axe : ses coordonnées se lisent sans calcul."
+		},
+		{
+			"statement": "$\\cos\\left({{eval:n*\\pi/12}}\\right)=?$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "30|42|54|66|78|90|-30|-42|-54|-66|-78"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cos(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sin(n*\\pi/12)}}",
+							"label": "Sinus à la place",
+							"message": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sin(n*\\pi/12)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-sin(n*\\pi/12)}}",
+							"label": "Signe du sinus",
+							"message": "Vérifie le signe : le sinus est positif au-dessus de l'axe des abscisses, négatif en dessous."
+						},
+						{
+							"answer": "{{eval:cos(n*\\pi/12)}}",
+							"label": "Cosinus à la place",
+							"message": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En retirant ou en ajoutant des tours complets ($2\\pi$), on obtient le même point que pour {{if:mod(n,24)==6|$\\dfrac{\\pi}{2}$|$-\\dfrac{\\pi}{2}$}}.",
+					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
+				]
+			},
+			"hint": "Ce point du cercle est sur un axe : ses coordonnées se lisent sans calcul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-84"
+			},
+			"answers": ["-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-84"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus est positif à droite de l'axe des ordonnées, négatif à gauche."
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-84"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-84"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["0", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sinus à la place (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le sinus : le cosinus est l'abscisse du point."
+			}
+		},
+		{
+			"description": "Signe du sinus (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le sinus est positif au-dessus de l'axe des abscisses, négatif en dessous."
+			}
+		},
+		{
+			"description": "Cosinus à la place (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le cosinus : le sinus est l'ordonnée du point."
+			}
+		}
+	]
+}
