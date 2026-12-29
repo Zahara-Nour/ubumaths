@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 3, les 60 modèles écrits, brouillons à créer
+status: étape 3, modèles mergés (#4814), brouillons à créer
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
@@ -10,12 +10,14 @@ status: étape 3, les 60 modèles écrits, brouillons à créer
 
 - **État** : 32 objectifs et leurs paquets validés par David (2026-12-29). Les 60 modèles neufs sont écrits, dans sept dossiers
   `scripts/questions/tspe-objectifs-integrales-*` ; simulations vertes.
-- **Prochaine action** : PR des fichiers mergée, ouvrir un worktree neuf, puis donner à David les sept commandes
-  `create-questions --dir <chemin absolu> --publier` ; commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
+- **Prochaine action** : les brouillons créés, commiter les ids écrits dans les fichiers, migration de rangement (PR,
+  `security-auditor`, `db:migrate`), puis relecture de David dans `/dev/modeles`.
+- **En attente de David** : créer les 60 brouillons, une commande par dossier, depuis le dépôt principal :
+  `pnpm tsx scripts/create-questions.ts --dir <worktree>/scripts/questions/tspe-objectifs-integrales-<groupe> --publier`
+  (aire, primitive, proprietes, produit, suites, domaines, moyenne).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
