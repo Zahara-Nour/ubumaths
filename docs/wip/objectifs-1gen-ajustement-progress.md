@@ -21,8 +21,12 @@ status: 40 brouillons rangés en prod, 40 modèles publiés, objectifs à écrir
 - **Validé** : David a validé les 40 brouillons le 2026-12-29 (message, aucun verdict en base) ; `publier-lot` simulé sur
   les six dossiers, 40 passent.
 - **Publiés** : les 40 modèles, par David, le 2026-12-29 (40/40 relus en base).
-- **Prochaine action** : PR de la branche `-ecriture` mergée, David lance `creer-objectifs-chapitre --publier` depuis le
-  dépôt principal ; vérifier en base ; puis validation 4.
+- **PR #4845** (fichier des 29 objectifs, 8 séries ôtées du fichier des séries) : premier passage de CI non mergé, « Type
+  Check » annulé au bout de 15 min, sans rapport établi avec la PR (données seules). Relancée par le push suivant.
+- **Prochaine action** : `gh pr view 4845` ; pas mergée → `pnpm pr:merger 4845` depuis le dépôt principal (retire ce worktree).
+  Mergée → `git pull --rebase`, puis David lance, depuis le dépôt principal, `pnpm tsx
+scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/1_GEN-ajustement.json --publier`.
+  Vérifier en base (29 objectifs, 6 groupes, section « Les exercices »), puis validation 4, puis fin (skill, étape 6).
 - **Pas encore déployé** : la correction du disque rogné sur téléphone (`StatChart.svelte`, #4836) attend un `deploy:prod`.
 - **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé le 2026-12-29 : 0 refus).
 - **À demander à la validation 4** : le fichier retire les 8 séries « Applications ». Les 2 séries « Problèmes » (Comparer
