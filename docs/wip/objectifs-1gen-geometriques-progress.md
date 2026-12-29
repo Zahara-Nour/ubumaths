@@ -8,13 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 4 ; les 28 modèles sont validés et publiés (David, 2026-12-29). `1_GEN-geometriques.json` écrit : 14 objectifs,
-  62 modèles, section « Les exercices », simulation à 0 refus. Rien d'écrit en prod pour les objectifs.
-- **Prochaine action** : accord obtenu → ôter les 6 séries de `scripts/series/chapitres/1_GEN-geometriques.json`, simuler
-  `creer-series-chapitre.ts`, PR, merge ; David lance `creer-objectifs-chapitre.ts --publier` puis
-  `retirer-series-remplacees.ts --publier`.
-- **En attente de David** : l'accord pour retirer les 6 séries Applications et Problèmes (rattachées à ce seul modèle de
-  chapitre, ni classe, ni évaluation).
+- **État** : étapes 4 et 5 ; les 28 modèles sont publiés. `scripts/objectifs/chapitres/1_GEN-geometriques.json` : 14 objectifs,
+  62 modèles, section « Les exercices », simulation à 0 refus. Retrait des 6 séries en double accepté par David
+  (2026-12-29) ; elles sont ôtées du fichier des séries.
+- **Prochaine action** : PR mergée → David lance `creer-objectifs-chapitre.ts --publier` puis
+  `retirer-series-remplacees.ts --publier` ; vérifier en base ; étape 6 (`objectifs-lots.md`, journal archivé).
+- **En attente de David** : ces deux commandes, une fois la PR mergée.
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
