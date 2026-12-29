@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-377"
+	},
+	"title": "Calculer une valeur après une évolution : cas 2",
+	"description": "Baisse en pourcentage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un billet d'avion à ${{V}}~\\unit{€}$ baisse de ${{t}}\\,\\%$.\n\nLe nouveau prix est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "V",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "15|20|25|30|35|40|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:V*(100-t)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*t/100;d}}",
+							"label": "Montant du changement",
+							"message": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+						},
+						{
+							"answer": "{{eval:V-t}}",
+							"label": "Pourcentage pris pour une quantité",
+							"message": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+						},
+						{
+							"answer": "{{eval:V*(100+t)/100;d}}",
+							"label": "Sens inversé",
+							"message": "La valeur baisse : relis l'énoncé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de ${{t}}\\,\\%$, c'est multiplier par $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"${{V}}\\times{{eval:1-t/100;d}}={{eval:V*(100-t)/100;d}}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on la valeur de départ ?"
+		},
+		{
+			"statement": "Un village compte ${{V}}$ habitants. En dix ans, sa population baisse de ${{t}}\\,\\%$.\n\nLe village compte alors $?$ habitants.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..15"
+				},
+				{
+					"name": "V",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:V*(100-t)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*t/100;d}}",
+							"label": "Montant du changement",
+							"message": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+						},
+						{
+							"answer": "{{eval:V-t}}",
+							"label": "Pourcentage pris pour une quantité",
+							"message": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+						},
+						{
+							"answer": "{{eval:V*(10-t)/10}}",
+							"label": "Virgule mal placée",
+							"message": "Écris le pourcentage sous la forme d'un nombre décimal : il y a des centièmes, pas des dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de ${{t}}\\,\\%$, c'est multiplier par $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"${{V}}\\times{{eval:1-t/100;d}}={{eval:V*(100-t)/100;d}}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on la valeur de départ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["156"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Montant du changement",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour une quantité",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["205"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["324"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur baisse : relis l'énoncé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"t": "6",
+				"V": "800"
+			},
+			"answers": ["752"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Montant du changement",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"t": "6",
+				"V": "800"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour une quantité",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"t": "6",
+				"V": "800"
+			},
+			"answers": ["794"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8",
+				"t": "6",
+				"V": "800"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris le pourcentage sous la forme d'un nombre décimal : il y a des centièmes, pas des dixièmes."
+			}
+		}
+	]
+}

@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-365"
+	},
+	"title": "Comparer deux hausses, en euros et en pourcentage",
+	"description": "La plus forte en euros n'est pas la plus forte en pourcentage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'article A passe de ${{a}}~\\unit{€}$ à ${{eval:a*(100+s)/100}}~\\unit{€}$.\n\nL'article B passe de ${{b}}~\\unit{€}$ à ${{eval:b*(100+t)/100}}~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```\n\nLa plus forte hausse en pourcentage est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|40|60|80"
+				},
+				{
+					"name": "s",
+					"expression": "25|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "200|300|400|500"
+				},
+				{
+					"name": "t",
+					"expression": "10|12|15|20"
+				}
+			],
+			"conditions": ["a*s < b*t"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais article",
+							"message": "Compare les deux différences de prix, en euros."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Hausse en euros",
+							"message": "La plus forte hausse en euros n'est pas forcément la plus forte en pourcentage : divise chaque hausse par le prix de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Article A : ${{eval:a*s/100}}~\\unit{€}$ de plus, soit $\\dfrac{ {{eval:a*s/100}} }{ {{a}} }$, donc ${{s}}\\,\\%$.",
+					"Article B : ${{eval:b*t/100}}~\\unit{€}$ de plus, soit $\\dfrac{ {{eval:b*t/100}} }{ {{b}} }$, donc ${{t}}\\,\\%$."
+				]
+			},
+			"hint": "Pour chacun, calcule la hausse en euros, puis divise-la par le prix de départ."
+		},
+		{
+			"statement": "L'article A passe de ${{b}}~\\unit{€}$ à ${{eval:b*(100+t)/100}}~\\unit{€}$.\n\nL'article B passe de ${{a}}~\\unit{€}$ à ${{eval:a*(100+s)/100}}~\\unit{€}$.\n\nLa plus forte hausse en euros est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```\n\nLa plus forte hausse en pourcentage est celle de :\n\n```choix\nmelanger: non\n- l'article A\n- l'article B\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|40|60|80"
+				},
+				{
+					"name": "s",
+					"expression": "25|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "200|300|400|500"
+				},
+				{
+					"name": "t",
+					"expression": "10|12|15|20"
+				}
+			],
+			"conditions": ["a*s < b*t"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais article",
+							"message": "Compare les deux différences de prix, en euros."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Hausse en euros",
+							"message": "La plus forte hausse en euros n'est pas forcément la plus forte en pourcentage : divise chaque hausse par le prix de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Article A : ${{eval:b*t/100}}~\\unit{€}$ de plus, soit $\\dfrac{ {{eval:b*t/100}} }{ {{b}} }$, donc ${{t}}\\,\\%$.",
+					"Article B : ${{eval:a*s/100}}~\\unit{€}$ de plus, soit $\\dfrac{ {{eval:a*s/100}} }{ {{a}} }$, donc ${{s}}\\,\\%$."
+				]
+			},
+			"hint": "Pour chacun, calcule la hausse en euros, puis divise-la par le prix de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"s": "50",
+				"b": "300",
+				"t": "10"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais article",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"s": "50",
+				"b": "300",
+				"t": "10"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux différences de prix, en euros."
+			}
+		},
+		{
+			"description": "Hausse en euros",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"s": "50",
+				"b": "300",
+				"t": "10"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus forte hausse en euros n'est pas forcément la plus forte en pourcentage : divise chaque hausse par le prix de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"s": "50",
+				"b": "300",
+				"t": "10"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais article",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"s": "50",
+				"b": "300",
+				"t": "10"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux différences de prix, en euros."
+			}
+		},
+		{
+			"description": "Hausse en euros",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"s": "50",
+				"b": "300",
+				"t": "10"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus forte hausse en euros n'est pas forcément la plus forte en pourcentage : divise chaque hausse par le prix de départ."
+			}
+		}
+	]
+}

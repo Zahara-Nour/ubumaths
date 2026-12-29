@@ -72,7 +72,7 @@ def _valeur(expression, valeurs):
     e = re.sub(r'\bmod\(', 'mod(', expression).replace('^', '**').replace('||', ' or ').replace('&&', ' and ')
     env = {k: Fraction(str(v)) for k, v in valeurs.items() if re.fullmatch(r'-?\d+(\.\d+)?', str(v))}
     e = re.sub(r'(?<![\w.])(\d+(?:\.\d+)?)', r'Fraction("\1")', e)
-    return eval(e, {'Fraction': Fraction, 'abs': abs, 'min': min, 'max': max, 'round': round, 'gcd': lambda a, b: math.gcd(int(a), int(b)),
+    return eval(e, {'Fraction': Fraction, 'abs': abs, 'min': min, 'max': max, 'round': round, 'floor': math.floor, 'gcd': lambda a, b: math.gcd(int(a), int(b)),
                     'mod': lambda a, b: a % b}, env)
 
 

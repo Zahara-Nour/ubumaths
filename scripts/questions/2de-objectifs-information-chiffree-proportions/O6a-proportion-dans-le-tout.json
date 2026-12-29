@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "2-376"
+	},
+	"title": "Calculer un pourcentage de pourcentage : cas 1",
+	"description": "Proportion d'une partie de partie dans le tout.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une médiathèque, ${{p1}}\\,\\%$ des livres sont des romans, et ${{p2}}\\,\\%$ des romans sont policiers.\n\nLes romans policiers représentent $?\\,\\%$ des livres.",
+			"variables": [
+				{
+					"name": "p1",
+					"expression": "20|30|40|50|60|70|80"
+				},
+				{
+					"name": "p2",
+					"expression": "15|20|25|30|35|40|45|60|70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p1*p2/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p1+p2}}",
+							"label": "Pourcentages additionnés",
+							"message": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+						},
+						{
+							"answer": "{{p2}}",
+							"label": "Second pourcentage recopié",
+							"message": "Tu as recopié la proportion dans la partie : on cherche la proportion dans le tout."
+						},
+						{
+							"answer": "{{eval:p1*p2}}",
+							"label": "Division par cent oubliée",
+							"message": "Une partie ne peut pas dépasser le tout : multiplie les proportions, pas les nombres de pour cent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les proportions : ${{eval:p1/100;d}}\\times{{eval:p2/100;d}}={{eval:p1*p2/10000;d}}$, soit ${{eval:p1*p2/100;d}}\\,\\%$."
+				]
+			},
+			"hint": "Le second pourcentage se prend sur une partie, pas sur le tout. Essaie avec un tout de $100$ ou de $1\\,000$."
+		},
+		{
+			"statement": "Le quart des salariés d'une entreprise sont des cadres, et ${{p2}}\\,\\%$ des cadres travaillent à temps partiel.\n\nLes cadres à temps partiel représentent $?\\,\\%$ des salariés.",
+			"variables": [
+				{
+					"name": "p2",
+					"expression": "12|16|20|24|28|32|36|40|44|48"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p2/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:25+p2}}",
+							"label": "Pourcentages additionnés",
+							"message": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+						},
+						{
+							"answer": "{{p2}}",
+							"label": "Second pourcentage recopié",
+							"message": "Tu as recopié la proportion dans la partie : on cherche la proportion dans le tout."
+						},
+						{
+							"answer": "{{eval:4*p2}}",
+							"label": "Division inversée",
+							"message": "Prendre le quart, c'est diviser par quatre, pas multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend le quart de ${{p2}}\\,\\%$ : ${{eval:p2/100;d}}\\div4={{eval:p2/400;d}}$, soit ${{eval:p2/4}}\\,\\%$."
+				]
+			},
+			"hint": "Le second pourcentage se prend sur une partie, pas sur le tout. Essaie avec un tout de $100$ ou de $1\\,000$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "30"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "30"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+			}
+		},
+		{
+			"description": "Second pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la proportion dans la partie : on cherche la proportion dans le tout."
+			}
+		},
+		{
+			"description": "Division par cent oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p1": "40",
+				"p2": "30"
+			},
+			"answers": ["1200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une partie ne peut pas dépasser le tout : multiplie les proportions, pas les nombres de pour cent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p2": "24"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"p2": "24"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+			}
+		},
+		{
+			"description": "Second pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"p2": "24"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la proportion dans la partie : on cherche la proportion dans le tout."
+			}
+		},
+		{
+			"description": "Division inversée",
+			"variationIndex": 1,
+			"variables": {
+				"p2": "24"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre le quart, c'est diviser par quatre, pas multiplier."
+			}
+		}
+	]
+}

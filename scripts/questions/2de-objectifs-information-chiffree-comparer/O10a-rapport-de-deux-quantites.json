@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > comparaison et encadrement",
+		"point": "2-428"
+	},
+	"title": "Interpréter le rapport de deux quantités",
+	"description": "Écart en pourcentage lu sur un rapport.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Deux villages A et B ont $a$ et $b$ habitants, avec $\\dfrac{a}{b}={{eval:k/100;d}}$.\n\nLe village A a :\n\n```choix\nmelanger: non\n- plus d'habitants que B\n- moins d'habitants que B\n```\n\nL'écart représente $?\\,\\%$ de la population de B.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "55|60|65|70|75|80|85|90|95"
+				}
+			],
+			"conditions": ["k != 150"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Compare le rapport à un : au-dessus, c'est A qui a le plus d'habitants ; en dessous, c'est B."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(k-100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Rapport lu comme un écart",
+							"message": "C'est ce que représente A par rapport à B : on cherche l'écart entre les deux."
+						},
+						{
+							"answer": "{{eval:(100-k)/100;d}}",
+							"label": "Écart en écriture décimale",
+							"message": "C'est l'écart en écriture décimale : on attend un pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a={{eval:k/100;d}}\\times b$ : la population de A représente ${{k}}\\,\\%$ de celle de B.",
+					"${{k}}-100={{eval:k-100}}$ : A a ${{eval:100-k}}\\,\\%$ d'habitants de moins que B."
+				]
+			},
+			"hint": "Si le village B avait $100$ habitants, combien le village A en aurait-il ?"
+		},
+		{
+			"statement": "Deux villages A et B ont $a$ et $b$ habitants, avec $\\dfrac{a}{b}={{eval:k/100;d}}$.\n\nLe village A a :\n\n```choix\nmelanger: non\n- plus d'habitants que B\n- moins d'habitants que B\n```\n\nL'écart représente $?\\,\\%$ de la population de B.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "105|108|110|115|120|125|130|140|160|175|180"
+				}
+			],
+			"conditions": ["k != 150"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Compare le rapport à un : au-dessus, c'est A qui a le plus d'habitants ; en dessous, c'est B."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(k-100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Rapport lu comme un écart",
+							"message": "C'est ce que représente A par rapport à B : on cherche l'écart entre les deux."
+						},
+						{
+							"answer": "{{eval:(k-100)/100;d}}",
+							"label": "Écart en écriture décimale",
+							"message": "C'est l'écart en écriture décimale : on attend un pourcentage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a={{eval:k/100;d}}\\times b$ : la population de A représente ${{k}}\\,\\%$ de celle de B.",
+					"${{k}}-100={{eval:k-100}}$ : A a ${{eval:k-100}}\\,\\%$ d'habitants de plus que B."
+				]
+			},
+			"hint": "Si le village B avait $100$ habitants, combien le village A en aurait-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "80"
+			},
+			"answers": ["1", "20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"k": "80"
+			},
+			"answers": ["0", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le rapport à un : au-dessus, c'est A qui a le plus d'habitants ; en dessous, c'est B."
+			}
+		},
+		{
+			"description": "Rapport lu comme un écart",
+			"variationIndex": 0,
+			"variables": {
+				"k": "80"
+			},
+			"answers": ["1", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que représente A par rapport à B : on cherche l'écart entre les deux."
+			}
+		},
+		{
+			"description": "Écart en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "80"
+			},
+			"answers": ["1", "0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart en écriture décimale : on attend un pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "125"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"k": "125"
+			},
+			"answers": ["1", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le rapport à un : au-dessus, c'est A qui a le plus d'habitants ; en dessous, c'est B."
+			}
+		},
+		{
+			"description": "Rapport lu comme un écart",
+			"variationIndex": 1,
+			"variables": {
+				"k": "125"
+			},
+			"answers": ["0", "125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que représente A par rapport à B : on cherche l'écart entre les deux."
+			}
+		},
+		{
+			"description": "Écart en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"k": "125"
+			},
+			"answers": ["0", "0.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart en écriture décimale : on attend un pourcentage."
+			}
+		}
+	]
+}
