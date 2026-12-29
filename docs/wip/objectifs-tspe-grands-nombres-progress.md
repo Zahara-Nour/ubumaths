@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 4 finies : les 28 objectifs sont en prod (écrits par David le 2026-12-29), vérifiés en base (6 groupes, section « Les exercices », 92 modèles tous publiés, « conformes au fichier »). Étape 5 préparée : simulation du retrait sans refus ; les 9 séries ne servent que dans ce modèle de chapitre (ni copie de classe, ni évaluation, ni devoir, ni séance).
-- **Prochaine action** : accord de David reçu → ôter les 9 séries de `scripts/series/chapitres/T_SPE-grands-nombres.json` (worktree, PR), simuler `creer-series-chapitre.ts`, donner à David la commande `retirer-series-remplacees.ts --fichier … --publier`, vérifier en base ; puis étape 6 (`objectifs-lots.md`, archivage).
-- **En attente de David** : son accord pour retirer du modèle de chapitre les 9 séries « Applications » et « Problèmes » (`seriesRemplacees`).
+- **État** : étapes 1 à 4 finies : les 28 objectifs sont en prod (2026-12-29), vérifiés en base. Étape 5 : retrait des 9 séries remplacées accepté par David (2026-12-29) ; elles sont ôtées de `scripts/series/chapitres/T_SPE-grands-nombres.json` (19 séries restent, simulation bonne).
+- **Prochaine action** : vérifier en base le retrait (9 séries en moins, 19 restantes), puis étape 6 : `objectifs-lots.md`, archivage du journal.
+- **En attente de David** : lancer, dans le dépôt principal, `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_SPE-grands-nombres.json --publier`.
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
-- **Worktree** : aucun (retiré au merge de #4822) ; en rouvrir un pour l'étape 5.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres-series` (retiré au merge).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
