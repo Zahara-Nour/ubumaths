@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 2 ; liste de 14 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : après la validation du groupe 2, écrire les 28 modèles neufs, un dossier par groupe.
-- **En attente de David** : valider les paquets du groupe « Modéliser une évolution exponentielle » (objectifs 8 à 14).
+- **État** : étape 3 ; liste de 14 objectifs et tous les paquets validés. Rien d'écrit en prod.
+- **Prochaine action** : écrire les 28 modèles neufs, un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
@@ -103,7 +103,7 @@ Sans `1_GEN` : `a43de156`, `acdf2fc5` (1re spé).
 Écartés : `4f8f420a` (une variation arithmétique, des raisons négatives dans les choix), `e5bcf304` (v3 sur les termes
 nuls), `fa0fdde8` (deux termes de rangs p et p + 2, raison négative ; non attendu ici).
 
-**Modéliser une évolution exponentielle : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+**Modéliser une évolution exponentielle : validé par David le 2026-12-29.** 12 modèles à créer.
 
 8. Linéaire, exponentielle, ou ni l'une ni l'autre
    - M'entraîner : `bb7ea1ae`, `5dadd081`, `c90fa022`, `70ace26c`, `36ca5001`, `381b8f53`.
