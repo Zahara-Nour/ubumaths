@@ -10,10 +10,10 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 - **État** : les 25 objectifs sont écrits en prod (2026-12-29), vérifiés en base : 4 groupes, section « Les exercices », 0
   modèle non publié, simulation « conformes ».
-- **Prochaine action** : à l'accord de David, mettre les séries dans `seriesRemplacees` et les ôter de
-  `scripts/series/chapitres/T_SPE-trigo.json`, simuler, PR ; puis étape 6.
-- **En attente de David** : accord pour retirer les six séries de l'étape 5. Ensuite : ajouter ou non un coup de pouce aux
-  modèles publiés qui n'en ont pas.
+- **Prochaine action** : après le retrait par David, vérifier en base (13 séries rattachées), regarder l'aperçu à l'écran,
+  puis étape 6 (`objectifs-lots.md`, journal archivé).
+- **En attente de David** : retrait des six séries (`retirer-series-remplacees.ts --publier`, accord donné le 2026-12-29).
+  Ensuite : ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : aucun (retiré après #4811) ; en ouvrir un pour l'étape 5.
@@ -207,7 +207,7 @@ n-ième, « Pour aller plus loin »), `eeb72d3a` (déjà dans un objectif du cha
 Coups de pouce : aucun des modèles publiés des groupes 1 à 3 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
 `139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David avec la relecture.
 
-## Étape 5 : séries à retirer (à proposer à David, rien n'est validé)
+## Étape 5 : séries retirées (validé par David le 2026-12-29)
 
 Modèles de chaque série déjà dans au moins un objectif :
 
