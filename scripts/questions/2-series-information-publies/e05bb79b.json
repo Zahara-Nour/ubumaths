@@ -12,9 +12,9 @@
 					"expectedAnswer": "{{a}}%",
 					"expectedErrors": [
 						{
+							"label": "Coefficient × 100",
 							"answer": "{{eval:100-a}}%",
-							"message": "Tu as écrit le coefficient en pourcentage : c'est ce qui reste. Le pourcentage de diminution est ce qu'on a perdu, (1 − coefficient) × 100.",
-							"label": "Coefficient × 100"
+							"message": "Tu as écrit le coefficient en pourcentage : c'est ce qui reste. Le pourcentage de diminution est ce qu'on a perdu, (1 − coefficient) × 100."
 						}
 					]
 				}
@@ -30,7 +30,8 @@
 				"steps": [
 					"${{eval:1-a/100;d}}=1-\\dfrac{ {{a}} }{100}$ donc le pourcentage de diminution est ${{a}}\\,\\%$."
 				]
-			}
+			},
+			"hint": "Si la valeur de départ est $100$, combien vaut-elle après la multiplication ? Qu'a-t-on enlevé ?"
 		}
 	],
 	"testSpecs": [
@@ -80,16 +81,16 @@
 			"variationIndex": 0
 		},
 		{
-			"description": "Erreur prévue : 66 %",
-			"variationIndex": 0,
-			"variables": {
-				"a": "34"
-			},
 			"answers": ["66\\%"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as écrit le coefficient en pourcentage : c'est ce qui reste. Le pourcentage de diminution est ce qu'on a perdu, (1 − coefficient) × 100."
-			}
+			},
+			"variables": {
+				"a": "34"
+			},
+			"description": "Erreur prévue : 66 %",
+			"variationIndex": 0
 		}
 	]
 }

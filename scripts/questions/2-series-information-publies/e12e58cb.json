@@ -13,19 +13,19 @@
 					"expectedAnswer": "{{eval:1+a/100;d}}",
 					"expectedErrors": [
 						{
+							"label": "Taux seul",
 							"answer": "{{eval:a/100;d}}",
-							"message": "Tu as donné le taux : le coefficient multiplicateur d'une hausse est 1 + taux.",
-							"label": "Taux seul"
+							"message": "Tu as donné le taux : le coefficient multiplicateur d'une hausse est 1 + taux."
 						},
 						{
+							"label": "Pourcentage non divisé",
 							"answer": "{{eval:1+a}}",
-							"message": "Le pourcentage s'écrit sur 100 : 7 %, c'est 0,07, et le coefficient est 1 + 0,07.",
-							"label": "Pourcentage non divisé"
+							"message": "Le pourcentage s'écrit sur 100 : 7 %, c'est 0,07, et le coefficient est 1 + 0,07."
 						},
 						{
+							"label": "Coefficient de baisse",
 							"answer": "{{eval:1-a/100;d}}",
-							"message": "C'est une augmentation : le coefficient est plus grand que 1, on ajoute le taux à 1.",
-							"label": "Coefficient de baisse"
+							"message": "C'est une augmentation : le coefficient est plus grand que 1, on ajoute le taux à 1."
 						}
 					]
 				}
@@ -39,7 +39,8 @@
 			],
 			"correction": {
 				"steps": ["Le coefficient multiplicateur est $1+\\dfrac{ {{a}} }{100}={{eval:1+a/100;d}}$."]
-			}
+			},
+			"hint": "Si la valeur de départ est $100$, combien vaut-elle après l'augmentation ? Par quel nombre l'a-t-on multipliée ?"
 		}
 	],
 	"testSpecs": [
@@ -88,40 +89,40 @@
 			"variationIndex": 0
 		},
 		{
-			"description": "Erreur prévue : 0,07",
-			"variationIndex": 0,
-			"variables": {
-				"a": "7"
-			},
 			"answers": ["0{,}07"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné le taux : le coefficient multiplicateur d'une hausse est 1 + taux."
-			}
-		},
-		{
-			"description": "Erreur prévue : 8",
-			"variationIndex": 0,
+			},
 			"variables": {
 				"a": "7"
 			},
+			"description": "Erreur prévue : 0,07",
+			"variationIndex": 0
+		},
+		{
 			"answers": ["8"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le pourcentage s'écrit sur 100 : 7 %, c'est 0,07, et le coefficient est 1 + 0,07."
-			}
-		},
-		{
-			"description": "Erreur prévue : 0,93",
-			"variationIndex": 0,
+			},
 			"variables": {
 				"a": "7"
 			},
+			"description": "Erreur prévue : 8",
+			"variationIndex": 0
+		},
+		{
 			"answers": ["0{,}93"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est une augmentation : le coefficient est plus grand que 1, on ajoute le taux à 1."
-			}
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "Erreur prévue : 0,93",
+			"variationIndex": 0
 		}
 	]
 }
