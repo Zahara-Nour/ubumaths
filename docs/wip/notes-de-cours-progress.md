@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, après #4780 et la première association en prod._
+_Mis à jour le 2026-12-29, après la mise en ligne de la 0.189.0._
 
-- **État** : #4778 en prod (0.188.0), clé Vercel prise en compte, premier dossier d'élève associé par David sur chiph.re ; #4780 (étapes de partage, nombre d'élèves) mergée, en prod au prochain `deploy:prod`
+- **État** : tout est en prod (0.189.0 : #4778, #4780, #4789), clé Vercel prise en compte, premier dossier d'élève associé par David
 - **Prochaine action** : les deux contrôles de « À vérifier avec le vrai Drive », puis clore le chantier
-- **En attente de David** : ajouter une ligne à une note GoodNotes déjà partagée et le dire ; `deploy:prod` (aide dans la carte, bouton « Notes de cours » et nom de classe cliquable sur « Mes cours »)
+- **En attente de David** : ajouter une ligne à une note GoodNotes déjà partagée et le dire
 - **Pièges** : un dossier tout juste partagé met quelques minutes à apparaître ; la clé est dans `.env.local` du dépôt principal et sur Vercel (fichier JSON du Mac mini supprimé), ne jamais l'afficher ; les connecteurs Google de claude.ai ne sont pas le compte de David
 - **Worktree / branche** : aucun
 
