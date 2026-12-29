@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 28 objectifs validée ; étape 2 (paquets) en cours, groupe par groupe.
-- **Prochaine action** : après validation des paquets du groupe 3, proposer ceux de « Somme et moyenne d'un échantillon ».
-- **En attente de David** : les paquets du groupe « Espérance et variance de la loi binomiale » (étape 2 ci-dessous).
+- **Prochaine action** : après validation des paquets du groupe 4, proposer ceux de « Inégalité de Bienaymé-Tchebychev ».
+- **En attente de David** : les paquets du groupe « Somme et moyenne d'un échantillon » (étape 2 ci-dessous).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
@@ -150,7 +150,7 @@ Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils 
     - Me tester, un par situation, tirés de `067236d7` : gain de n parties (v1) ; score formé de deux hasards différents
       (v2) ; durée de plusieurs allers et retours (v3).
 
-**Espérance et variance de la loi binomiale : proposé le 2026-12-29, PAS validé.** 11 modèles neufs.
+**Espérance et variance de la loi binomiale : validé par David le 2026-12-29**, `4ccf75c2` et `a5fd6528` (pas de niveau `T_SPE`) compris. 11 modèles neufs.
 
 11. Espérance, variance et écart type d'une variable de Bernoulli
     - M'entraîner : `4ccf75c2` (`T_COMP`, 1re techno), `1043c29e`, `a5fd6528` (`T_COMP`).
@@ -168,3 +168,21 @@ Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils 
     - M'entraîner : `6f6edeac` (la forme aX + b y est donnée).
     - Me tester, l'élève trouve lui-même la forme aX + b, tirés de `6f6edeac` : points gagnés et perdus (v1) ; coût avec une
       partie fixe (v2) ; montant qui dépend des échecs, donc a négatif (v3).
+
+**Somme et moyenne d'un échantillon : proposé le 2026-12-29, PAS validé.** 11 modèles neufs.
+
+16. Espérance de la somme et de la moyenne
+    - M'entraîner : `de8fa591` (la somme seule) ; **1 à créer** sur la moyenne, avec coup de pouce.
+    - Me tester, **1 à créer** : situation concrète, E(S) et E(M) demandées, piège de E(M) divisée par n.
+17. Variance et écart type de la somme
+    - M'entraîner : **1 à créer**, avec coup de pouce (d'après v1 de `aced2e6c`).
+    - Me tester : V(S), piège de n² (tiré de v1 de `aced2e6c`) ; σ(S) à partir de σ, piège de nσ (**à créer**).
+18. Variance et écart type de la moyenne
+    - M'entraîner : **1 à créer**, avec coup de pouce (d'après v2 et v3 de `aced2e6c`).
+    - Me tester : V(M) (tiré de v2) ; σ(M), piège de σ/n (tiré de v3).
+19. Taille d'échantillon pour un écart type assez petit. Aucun modèle existant.
+    - M'entraîner, **1 à créer**, avec coup de pouce.
+    - Me tester, **2 à créer** : plus petit n tel que σ(M) soit au plus égal à une valeur ; par combien multiplier n pour
+      diviser σ(M) par 2, 3 ou 10, piège de multiplier par ce même nombre.
+
+Dans aucun paquet : `aced2e6c` (mélange les n° 17 et 18 ; reste dans le Bilan) et `044036b4` (vrai ou faux de cours).
