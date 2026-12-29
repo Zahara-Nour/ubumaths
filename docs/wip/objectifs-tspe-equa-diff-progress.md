@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : relevé fait, liste de 27 objectifs en cinq groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : étape 2, paquets du cinquième groupe, une fois le quatrième validé.
-- **En attente de David** : validation des paquets du groupe « Résoudre une équation y′ = ay + f ».
+- **Prochaine action** : étape 3, écrire les modèles du premier groupe, une fois le cinquième validé.
+- **En attente de David** : validation des paquets du groupe « Courbes et problèmes », le dernier.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
@@ -182,7 +182,7 @@ Niveaux : `233f68c0`, `25638771` et `91ec014d` n'ont que le niveau Tle compléme
 `efb12f4b`, `968f4295`, `32bb4b83`, `c79a1c43` et `2a1413ff` ont les deux niveaux. Tous repris tels quels. La condition initiale
 pour y′ = ay est dans l'objectif 15, car le titre de 18 ne parle que de y′ = ay + b.
 
-**Résoudre une équation y′ = ay + f : proposé le 2026-12-29, à valider.** 11 modèles à créer, 50 en tout.
+**Résoudre une équation y′ = ay + f : validé par David le 2026-12-29**, reprise de `325e984a` comprise. 11 modèles à créer, 50 en tout.
 
 19. Choisir la démarche
     - M'entraîner : `325e984a`, `7e2d43f5`.
@@ -203,3 +203,26 @@ pour y′ = ay est dans l'objectif 15, car le titre de 18 ne parle que de y′ =
 Niveaux : `325e984a` n'a que le niveau Tle complémentaires (déjà dans une série du chapitre) ; il ne parle pas de y′ = ay + f et
 compte « isoler y′ » comme une démarche, ce que « Me tester » ne fait pas. Les autres n'ont que la Tle spé. Tous repris tels quels.
 `7e2d43f5` va des étapes à la conclusion : il sert à l'entraînement de 19, 21 et 22.
+
+**Courbes et problèmes : proposé le 2026-12-29, à valider.** 11 modèles à créer, 61 en tout.
+
+23. Reconnaître l'allure de la courbe d'une solution
+    - M'entraîner : `16974687`, `624bf511`.
+    - Me tester, à créer, équation et f(0) donnés, quatre courbes proposées : y′ = ay ; y′ = ay + b.
+24. Retrouver une équation à partir de la courbe d'une solution
+    - M'entraîner : `16974687`, `624bf511`.
+    - Me tester, à créer, quatre équations proposées : y′ = ay, courbe et tangente en 0 données (a = f′(0)/f(0)) ; y′ = ay + b,
+      asymptote horizontale à lire.
+25. Traduire une situation par une équation (aucun modèle publié)
+    - M'entraîner : les trois modèles neufs de « Me tester », avec le coup de pouce.
+    - Me tester, à créer, compléter y′ = … : vitesse proportionnelle à la quantité (le signe) ; proportionnelle à l'écart avec une
+      valeur fixe, comme un café qui refroidit ; apport constant et perte proportionnelle, comme une perfusion.
+26. Exprimer une grandeur en fonction du temps
+    - M'entraîner : `2595443d`.
+    - Me tester, à créer, équation et valeur initiale données : y′ = ay ; y′ = ay + b.
+27. Durée ou valeur limite
+    - M'entraîner : `2595443d` (valeur limite) ; et le modèle neuf « durée » (aucun modèle du chapitre ne le couvre).
+    - Me tester, à créer, équation et valeur initiale données : durée pour atteindre un seuil, arrondie ; valeur limite.
+
+Niveaux : `2595443d` n'a que le niveau Tle complémentaires (déjà dans une série du chapitre) ; `16974687` et `624bf511` ont les
+deux. Tous repris tels quels.
