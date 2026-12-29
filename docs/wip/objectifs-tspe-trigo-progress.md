@@ -9,14 +9,14 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 ## Reprendre ici
 
 - **État** : 25 objectifs, 60 modèles neufs relus et publiés (2026-12-29). Fichier
-  `scripts/objectifs/chapitres/T_SPE-trigo.json` écrit, simulation verte (25 objectifs, 84 modèles).
+  `scripts/objectifs/chapitres/T_SPE-trigo.json` mergé (#4811), simulation verte (25 objectifs, 84 modèles).
 - **Prochaine action** : après l'écriture par David, vérifier en base (nombre, groupes, ordre, section, 0 non publié) et
   relancer la simulation (« conformes ») ; puis étape 5, les séries en double.
 - **En attente de David** : écriture des objectifs (`creer-objectifs-chapitre.ts --publier`, depuis le dépôt principal).
   Ensuite, une question à la fois : séries à retirer (voir étape 5) ; coup de pouce ou non aux modèles publiés sans.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo-fichier`.
+- **Worktree** : aucun (retiré après #4811) ; en ouvrir un pour l'étape 5.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
