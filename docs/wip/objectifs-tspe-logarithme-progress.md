@@ -1,25 +1,25 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 4 (fichier d'objectifs prêt, publication des modèles par David)
+status: en cours, étape 4 (modèles publiés, écriture des objectifs par David)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 71 brouillons validés en bloc par David le 2026-12-29 (dans la conversation ; aucun verdict en base).
-  `publier-lot.ts` simulé sur les cinq dossiers : 71 passent, 0 refus. Fichier d'objectifs
-  `scripts/objectifs/chapitres/T_SPE-logarithme.json` : 27 objectifs, section « Les exercices », les 71 modèles neufs utilisés.
-- **Prochaine action**, dans l'ordre : David publie les cinq dossiers (`publier-lot.ts --publier`) ; simuler
-  `creer-objectifs-chapitre.ts --fichier …` (0 refus attendu), David lance `--publier` ; vérifier en base ; puis étape 5.
-- **En attente de David** : la publication des 71 modèles ; ensuite l'écriture des objectifs ; ensuite son accord sur le retrait
-  des 13 séries (10 « Applications », 3 « Problèmes » ; liste dans `seriesRemplacees` ; « Pour aller plus loin » reste).
+- **État** : les 71 modèles neufs sont publiés en prod (2026-12-29, validés en bloc par David, sans verdict en base). Fichier
+  `scripts/objectifs/chapitres/T_SPE-logarithme.json` mergé (PR #4802) : 27 objectifs, simulation verte.
+- **Prochaine action** : une fois les objectifs écrits, vérifier en base (nombre, groupes, ordre, section « Les exercices ») et
+  relancer sans `--publier` (« conformes » attendu) ; puis étape 5, retrait des séries.
+- **En attente de David** : lancer, depuis le dépôt principal,
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-logarithme.json --publier` ;
+  ensuite son accord sur le retrait des 13 séries (10 « Applications », 3 « Problèmes » ; « Pour aller plus loin » reste).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON
   ⚠️ `gN.py` efface les `id` : les remettre.
-- **Worktree** : `ubumaths-wt-objectifs-tspe-logarithme`, retiré au merge de la PR du fichier d'objectifs.
+- **Worktree** : aucun, retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
