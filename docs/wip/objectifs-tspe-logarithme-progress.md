@@ -1,25 +1,25 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 3 (brouillons rangés en prod, relecture par David)
+status: en cours, étape 4 (fichier d'objectifs prêt, publication des modèles par David)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 27 objectifs et paquets validés par David le 2026-12-28 ; 71 modèles neufs en prod, en brouillon, rangés et tagués
-  (PR #4794 mergée, migration `20261228212614` appliquée, 71/71 vérifiés). Tous vus en photo ; pas de réponse tapée à l'écran.
-- **Prochaine action** : lire les verdicts dans `question_template_reviews`, corriger les « À revoir » (worktree neuf), simuler
-  `publier-lot.ts` sur les cinq dossiers, David lance `--publier` ; puis étape 4 (fichier d'objectifs).
-- **En attente de David** : relecture des 71 brouillons, tous à
-  `https://www.chiph.re/dev/modeles?noeud=T_SPE~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft`.
+- **État** : les 71 brouillons validés en bloc par David le 2026-12-29 (dans la conversation ; aucun verdict en base).
+  `publier-lot.ts` simulé sur les cinq dossiers : 71 passent, 0 refus. Fichier d'objectifs
+  `scripts/objectifs/chapitres/T_SPE-logarithme.json` : 27 objectifs, section « Les exercices », les 71 modèles neufs utilisés.
+- **Prochaine action**, dans l'ordre : David publie les cinq dossiers (`publier-lot.ts --publier`) ; simuler
+  `creer-objectifs-chapitre.ts --fichier …` (0 refus attendu), David lance `--publier` ; vérifier en base ; puis étape 5.
+- **En attente de David** : la publication des 71 modèles ; ensuite l'écriture des objectifs ; ensuite son accord sur le retrait
+  des 13 séries (10 « Applications », 3 « Problèmes » ; liste dans `seriesRemplacees` ; « Pour aller plus loin » reste).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
-- **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON ⚠️ `gN.py` efface les `id` : les remettre. Dans
-  l'ordre : `python3 g1.py`, `specs.sh calculer`, `python3 msgs.py` (relancer les deux premiers s'il réécrit des messages),
-  `node formules.mjs`, `python3 lire.py` ; `LOGS` = dossier des journaux.
-- **Worktree** : retiré après le merge ; en recréer un sur `origin/main` pour la suite.
+- **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON
+  ⚠️ `gN.py` efface les `id` : les remettre.
+- **Worktree** : `ubumaths-wt-objectifs-tspe-logarithme`, retiré au merge de la PR du fichier d'objectifs.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
