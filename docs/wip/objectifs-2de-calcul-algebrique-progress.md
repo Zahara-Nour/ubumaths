@@ -195,3 +195,29 @@ l'objet du chapitre « nombres réels »).
 
 Dans aucun paquet : `5aeb9eb4` (carte de cours), `f44a9209` et `f5cc8558` (approfondissements), `2aa118c4` (une variation
 sur (a + b + c)²).
+
+**Formules et choix de l'écriture : PROPOSÉ, à valider.** 17 modèles à créer.
+
+26. Valeur d'une expression
+    - M'entraîner : `3c235b93`.
+    - Me tester, à créer : 2x² − 3x + 1 pour x = −3 ; pour une fraction ; pour x = √3.
+27. Grandeur avec une formule
+    - M'entraîner : `c1c9cfc3`.
+    - Me tester, à créer, avec d'autres formules : un carré et un coefficient ; un quotient ; une unité à convertir avant.
+28. Grandeur en fonction des autres
+    - M'entraîner : `ec690625`, `0b4fdef6`.
+    - Me tester, à créer : produit (h dans V = abh) ; lettre au dénominateur (t dans v = d/t) ; somme et produit
+      (b dans P = 2(a + b)) ; carré (r dans S = πr²).
+29. y en fonction de x
+    - M'entraîner : `d7aa3f33`.
+    - Me tester, à créer : 2x + 3y = 6 ; 5x − 2y = 8 (coefficient de y négatif).
+30. Écriture la plus pratique
+    - M'entraîner : `6f01d6c8`, `610a25fb`.
+    - Me tester, à créer, les deux écritures données, choix puis résultat : calculer f(0) ; résoudre f(x) = 0 ; résoudre
+      f(x) = c, où c est le terme constant.
+31. Deux programmes de calcul
+    - M'entraîner : `bfbd40fc` (classé en 3e seulement, déjà dans la série Problèmes de ce chapitre).
+    - Me tester, à créer : programmes toujours égaux ou non, à justifier par les deux expressions ; programmes égaux pour
+      le nombre essayé, mais pas toujours.
+
+Dans aucun paquet : `304f7238` (somme d'inverses, au-delà des « cas simples » du programme).
