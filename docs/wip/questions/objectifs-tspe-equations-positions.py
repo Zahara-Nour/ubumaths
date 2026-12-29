@@ -109,7 +109,7 @@ def guide16(*x):
     i = plus(a, u, t)
     return variation(REPERE.replace(' orthonormé', '') + droites(d, e) + f'\n\nElles sont sécantes en un point $I$.\n\nOn résout le système :\n\n$${systeme_ts(d, e)}$$\n\nOn trouve $t=?$ et $s=?$.\n\nDonc $I(?\\,;\\,?\\,;\\,?)$.', [],
                      [reponse(str(t), (str(s), 'Paramètres échangés', '$t$ est le paramètre de la première droite.'), (str(-t), 'Signe', 'Vérifie cette valeur dans les trois lignes du système.')), reponse(str(s), (str(t), 'Paramètres échangés', '$s$ est le paramètre de la deuxième droite.'), (str(-s), 'Signe', 'Vérifie cette valeur dans les trois lignes du système.')), *coords(i, (plus(a, u, s), *AUTRE), (a, *DEPART), (b, *DEPART))],
-                     [f'Deux lignes donnent $t={COULEUR % fr(t)}$ et $s={COULEUR % fr(s)}$. La troisième ligne est vérifiée.', f'En remplaçant $t$ par ${fr(t)}$ sur $d$ : ${COULEUR % pt("I", i)[1:-1]}$. On retrouve le même point en remplaçant $s$ par ${fr(s)}$ sur $d\'$.'],
+                     [f'Deux lignes donnent $t={COULEUR % fr(t)}$ et $s={COULEUR % fr(s)}$. La troisième ligne est vérifiée.', f'En remplaçant $t$ par ${fr(t)}$ sur $d$ : ${COULEUR % pt("I", i)[1:-1]}$.', f'On retrouve le même point en remplaçant $s$ par ${fr(s)}$ sur $d\'$.'],
                      'Utilise deux lignes pour trouver $t$ et $s$, puis vérifie la troisième. Une ligne qui n\'a qu\'une inconnue se résout tout de suite.')
 
 
@@ -198,7 +198,7 @@ def i18c(forme, points, pq, trois, n):
     t = -F(c) / k
     i = plus(a, u, t)
     return variation(enonce, [], coords(i, (a, 'Point de la droite', f'Ce sont les coordonnées de ${pq[0]}$, qui n\'est pas dans le plan.'), (b, 'Point de la droite', f'Ce sont les coordonnées de ${pq[1]}$, qui n\'est pas dans le plan.'), ((F(1, 2),) * 3, 'Centre du solide', 'Le point cherché n\'est pas le centre du solide : calcule la valeur de $t$.')),
-                     [f'Dans ce repère, {pt(pq[0], a)} et {pt(pq[1], b)}, donc {ve(vec(pq), u)}.', f'$({pq})$ a pour représentation paramétrique ${rep(a, u)}$.', f'On remplace dans l\'équation du plan : ${aff(c, k)}=0$, donc $t={fr(t)}$.', f'Le point cherché est ${COULEUR % pt("I", i)[1:-1]}$.'],
+                     [f'Dans ce repère, {pt(pq[0], a)} et {pt(pq[1], b)}.', f'Donc {ve(vec(pq), u)}.', f'$({pq})$ a pour représentation paramétrique ${rep(a, u)}$.', f'On remplace dans l\'équation du plan : ${aff(c, k)}=0$, donc $t={fr(t)}$.', f'Le point cherché est ${COULEUR % pt("I", i)[1:-1]}$.'],
                      f'Lis les coordonnées de ${pq[0]}$ et de ${pq[1]}$ dans le repère, puis écris une représentation paramétrique de la droite.')
 
 

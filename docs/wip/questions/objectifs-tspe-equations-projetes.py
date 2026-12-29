@@ -23,7 +23,7 @@ def ortho21(m, u, v, t, s, decale=(0, 0, 0)):
     a, b = tuple(map(int, plus(m, u, -t))), tuple(map(int, plus(plus(m, v, -s), decale)))
     x, (p, r) = dot(u, v), position((a, u), (b, v))
     j = 2 if x else 0 if p == 0 else 1
-    pas = [f'Vecteurs directeurs : {ve(U, u)} et {ve(V, v)}. ${U}\\cdot{V}={produits(u, v)}={fr(x)}$.']
+    pas = [f'Vecteurs directeurs : {ve(U, u)} et {ve(V, v)}.', f'${U}\\cdot{V}={produits(u, v)}={fr(x)}$.']
     if j == 0:
         pas += ['Les droites sont orthogonales.', f'On cherche un point commun : $t={fr(r[0])}$ et $s={fr(r[1])}$ donnent le même point {pt("I", m)}.']
     elif j == 1:

@@ -228,7 +228,7 @@ modele('O9b-plan-du-repere', T9 % 2, 'Plan parallèle à un plan du repère.', '
 # --- Objectif 10 : choisir la démarche -------------------------------------------------------------------------------------------------------
 T10 = 'Choisir la démarche pour représenter une droite ou un plan : cas %d'
 E_ = '\\mathcal{E}'
-O10 = [f'un vecteur directeur de ${E_}$, lu dans l\'énoncé', f'un vecteur directeur de ${E_}$, formé avec deux points', f'un vecteur normal à ${E_}$, lu dans l\'énoncé', f'un vecteur normal à ${E_}$, formé avec deux points']
+O10 = [f'un vecteur directeur de ${E_}$ lu dans l\'énoncé', f'un vecteur directeur de ${E_}$ formé avec deux points', f'un vecteur normal à ${E_}$ lu dans l\'énoncé', f'un vecteur normal à ${E_}$ formé avec deux points']
 
 
 def demarche10(donnees, objet, j, raison):

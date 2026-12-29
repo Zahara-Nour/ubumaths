@@ -37,7 +37,7 @@
 			"correction": {
 				"steps": [
 					"Aucune valeur de $t$ ne convient : il n'y a aucun point commun.",
-					"Conclusion : **la droite est strictement parallèle à le plan**."
+					"Conclusion : **la droite est strictement parallèle au plan**."
 				]
 			},
 			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."
@@ -153,7 +153,7 @@
 			"correction": {
 				"steps": [
 					"L'équation devient $4=-1$ : aucune valeur de $t$ ne convient, il n'y a aucun point commun.",
-					"Conclusion : **la droite est strictement parallèle à le plan**."
+					"Conclusion : **la droite est strictement parallèle au plan**."
 				]
 			},
 			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."

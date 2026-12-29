@@ -48,7 +48,7 @@ def plan11(a, b, c, d):
     ab, ac, ad = moins(b, a), moins(c, a), moins(d, a)
     assert not colineaires(ab, ac)
     j = lignes((ab, ac), ad, 'ab')
-    return quel_systeme(REPERE.replace(' orthonormé', '') + f'les points {pt("A", a)}, {pt("B", b)}, {pt("C", c)} et {pt("D", d)}.\n\n$A$, $B$ et $C$ ne sont pas alignés. On cherche si $D$ est dans le plan $(ABC)$ : on cherche des réels $a$ et $b$.', j,
+    return quel_systeme(REPERE.replace(' orthonormé', '') + f'les points {pt("A", a)}, {pt("B", b)}, {pt("C", c)} et {pt("D", d)}.\n\n$A$, $B$ et $C$ ne sont pas alignés. On veut savoir si $D$ est dans le plan $(ABC)$ : les inconnues sont deux réels $a$ et $b$.', j,
                         [(lignes((b, c), d, 'ab'), 'Coordonnées des points', f'Il faut les coordonnées des vecteurs ${vec("AB")}$, ${vec("AC")}$ et ${vec("AD")}$, pas celles des points.'), (lignes((ab, ac), d, 'ab'), 'Point D au lieu du vecteur', f'Au second membre, il faut les coordonnées de ${vec("AD")}$, pas celles de $D$.'),
                          (lignes((ab, ac), (0, 0, 0), 'ab'), 'Second membre nul', f'La combinaison doit donner ${vec("AD")}$, pas le vecteur nul.')],
                         [f'$D$ est dans le plan $(ABC)$ quand il existe $a$ et $b$ tels que ${vec("AD")}=a{vec("AB")}+b{vec("AC")}$.', f'{ve(vec("AB"), ab)}, {ve(vec("AC"), ac)} et {ve(vec("AD"), ad)}.'], f'Deux vecteurs non colinéaires dirigent le plan : ${vec("AB")}$ et ${vec("AC")}$.')
@@ -118,7 +118,7 @@ T14 = 'Interpréter géométriquement les solutions d\'un système : cas %d'
 
 
 def interprete(enonce, options, j, messages, raison, hint):
-    return au_choix(enonce, options, j, messages, [], [raison, f'Conclusion : **{options[j].replace(f"${P}$", "le plan").replace("$d$ et $d'" + "$", "les droites").replace("$d$", "la droite")}**.'], hint)
+    return au_choix(enonce, options, j, messages, [], [raison, f'Conclusion : **{options[j].replace(f"à ${P}$", "au plan").replace(f"${P}$", "le plan").replace("$d$ et $d'" + "$", "les droites").replace("$d$", "la droite")}**.'], hint)
 
 
 O14A = [f'$d$ et ${P}$ ont un seul point commun', f'$d$ est strictement parallèle à ${P}$', f'$d$ est contenue dans ${P}$']
@@ -136,10 +136,10 @@ M14B = {0: ('Sécantes', 'Il faudrait un seul couple solution.'), 1: ('Stricteme
 
 
 def inter_dd(solutions, vecteurs, j, raison):
-    return interprete(f'On cherche les points communs à deux droites $d$ et $d\'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs {vecteurs} colinéaires. Le système d\'inconnues $t$ et $s$ a {solutions}.\n\nOn peut en déduire que :', O14B, j, M14B, raison, 'Compte les points communs, puis regarde les vecteurs directeurs.')
+    return interprete(f'On cherche les points communs à deux droites $d$ et $d\'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs {vecteurs} colinéaires. Le système d\'inconnues $t$ et $s$ {solutions}.\n\nOn peut en déduire que :', O14B, j, M14B, raison, 'Compte les points communs, puis regarde les vecteurs directeurs.')
 
 
-V14B = [inter_dd('un seul couple solution, $(2\\,;\\,-1)$', 'ne sont pas', 0, 'Il y a un seul point commun.'), inter_dd('aucune solution', 'ne sont pas', 3, 'Il n\'y a aucun point commun et les directions sont différentes.'), inter_dd('aucune solution', 'sont', 1, 'Il n\'y a aucun point commun et les droites ont la même direction.'), inter_dd('une infinité de solutions', 'sont', 2, 'Il y a une infinité de points communs.'), inter_dd('un seul couple solution, $(0\\,;\\,0)$', 'ne sont pas', 0, 'Le couple $(0\\,;\\,0)$ est bien une solution : il donne un seul point commun.')]
+V14B = [inter_dd('a un seul couple solution, $(2\\,;\\,-1)$', 'ne sont pas', 0, 'Il y a un seul point commun.'), inter_dd('n\'a aucune solution', 'ne sont pas', 3, 'Il n\'y a aucun point commun et les directions sont différentes.'), inter_dd('n\'a aucune solution', 'sont', 1, 'Il n\'y a aucun point commun et les droites ont la même direction.'), inter_dd('a une infinité de solutions', 'sont', 2, 'Il y a une infinité de points communs.'), inter_dd('a un seul couple solution, $(0\\,;\\,0)$', 'ne sont pas', 0, 'Le couple $(0\\,;\\,0)$ est bien une solution : il donne un seul point commun.')]
 interp('O14b-deux-droites', T14 % 2, 'Deux droites.', 'TSPE-568', V14B, vides(V14B), delay=60)
 O14C = [f'${P}$ et ${Q}$ sont sécants selon une droite', f'${P}$ et ${Q}$ sont strictement parallèles', f'${P}$ et ${Q}$ sont confondus']
 M14C = {0: ('Sécants', 'Il faudrait que les solutions décrivent une droite, avec un seul paramètre.'), 1: ('Strictement parallèles', 'Il faudrait que le système n\'ait aucune solution.'), 2: ('Confondus', 'Il faudrait que tous les points d\'un plan soient aussi dans l\'autre.')}

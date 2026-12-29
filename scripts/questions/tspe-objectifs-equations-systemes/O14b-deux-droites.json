@@ -45,7 +45,7 @@
 			"hint": "Compte les points communs, puis regarde les vecteurs directeurs."
 		},
 		{
-			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs ne sont pas colinéaires. Le système d'inconnues $t$ et $s$ a aucune solution.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
+			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs ne sont pas colinéaires. Le système d'inconnues $t$ et $s$ n'a aucune solution.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -79,7 +79,7 @@
 			"hint": "Compte les points communs, puis regarde les vecteurs directeurs."
 		},
 		{
-			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs sont colinéaires. Le système d'inconnues $t$ et $s$ a aucune solution.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
+			"statement": "On cherche les points communs à deux droites $d$ et $d'$, données par des représentations paramétriques de paramètres $t$ et $s$. Leurs vecteurs directeurs sont colinéaires. Le système d'inconnues $t$ et $s$ n'a aucune solution.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $d'$ sont sécantes\n- $d$ et $d'$ sont strictement parallèles\n- $d$ et $d'$ sont confondues\n- $d$ et $d'$ ne sont pas coplanaires\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
