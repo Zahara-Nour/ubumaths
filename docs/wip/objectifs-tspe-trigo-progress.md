@@ -8,10 +8,15 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 ## Reprendre ici
 
-- **État** : liste de 25 objectifs validée (2026-12-29) ; les quatre groupes de paquets validés, 60 modèles à créer (étape 3). Groupe 1 : 17 modèles écrits, contrôles verts, vus en photo en base locale. Rien en prod.
-- **Prochaine action** : écrire les groupes 2 (`…-trigo-resoudre`), 3 (`…-trigo-etudier`) et 4 (`…-trigo-problemes`), puis une seule PR.
-  Générateurs : `docs/wip/questions/objectifs-tspe-trigo/gN.py`.
-- **En attente de David** : rien pour l'instant ; à lui demander avec la relecture : ajouter ou non un coup de pouce aux modèles publiés qui n'en ont pas.
+- **État** : 25 objectifs et quatre groupes de paquets validés (2026-12-29) ; les 60 modèles neufs sont écrits, contrôles
+  verts, chaque variation photographiée en base locale. Simulation en prod verte (60 à créer, aucun homonyme).
+- **Prochaine action** : après les brouillons, commiter les ids, `migration-rangement.ts`, PR, puis relecture dans
+  `/dev/modeles`. Générateurs : `docs/wip/questions/objectifs-tspe-trigo/gN.py` (ils gardent les ids).
+- **En attente de David** : créer les brouillons en prod (`create-questions --publier`, quatre dossiers
+  `scripts/questions/tspe-objectifs-trigo-{courbes,resoudre,etudier,problemes}`, chemin absolu de ce worktree). À lui dire
+  à la relecture : l'objectif 9 est écrit en phrase à trou (« Les solutions de l'équation … sont les réels x = … + 2kπ et
+  x = … + 2kπ »), car la garde de rédaction refuse « Résous dans ℝ ». À lui demander ensuite : ajouter ou non un coup de
+  pouce aux modèles publiés qui n'en ont pas.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo`.
