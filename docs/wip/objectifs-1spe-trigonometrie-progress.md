@@ -10,14 +10,14 @@ status: étape 3, liste et paquets validés, 42 modèles à écrire
 
 - **État** : 18 objectifs et trois groupes de paquets validés (2026-12-29) ; 42 modèles neufs écrits (15 + 18 + 9),
   specs, formules, figures et simulation vertes, tous vus au format iPhone (une image par variation).
-- **Prochaine action** : fichiers (#4815) et rangement (#4818) mergés ; 42 brouillons rangés en prod, vérifiés le 2026-12-29.
-  Après la relecture : corrections, `publier-lot.ts` (David), puis étape 4 (fichier des objectifs).
-  Générateurs : `docs/wip/questions/objectifs-1spe-trigonometrie/g1.py`, `g2.py`, `g3.py` (puis prettier).
-- **En attente de David** : la relecture dans `/dev/modeles` (`?statut=draft&noeud=1_SPE~<nœud>`, trois nœuds : `97e09917…`,
-  `f7e20059…`, `65d5e095…`). Deux vieux brouillons sans point sur « angles associés » ne sont pas du lot.
+- **Prochaine action** : 42 modèles relus et publiés par David le 2026-12-29. Étape 4 : fichier
+  `scripts/objectifs/chapitres/1_SPE-trigonometrie.json` (18 objectifs, 65 modèles, simulation verte), à mettre en prod.
+  Étape 5 ensuite : proposer le retrait de cinq séries (`2e371d7e`, `bcdb73df`, `7ee3575d`, `f837c143`, `d9b73fd1`), dont tous
+  les modèles sont déjà dans les objectifs ; `seriesRemplacees` reste vide jusqu'à son accord.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier … --publier` après le merge.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
-- **Worktree** : aucun ouvert ; en rouvrir un (`../ubumaths-wt-objectifs-1spe-trigonometrie`) pour la suite.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie` pendant l'étape 4 (branche `…-fichier`), retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
