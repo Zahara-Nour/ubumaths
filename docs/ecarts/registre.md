@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V439 · L284 · M85 · C72 · D67 · T63 · E127
+Derniers numéros : V439 · L285 · M85 · C72 · D67 · T63 · E127
 
 ## Écarts
 
@@ -944,3 +944,4 @@ Derniers numéros : V439 · L284 · M85 · C72 · D67 · T63 · E127
 - V438 · bug visible · ubumark · MathLive 0.111.4 : le temps de rendu double à chaque niveau d'exposants imbriqués (arnog/mathlive#3147, corrigé en 0.112.0, non repris par notre patch) ; sans effet là où les formules sont bornées à 12 niveaux (chat, réponses lues par le prof), les autres affichages ne sont pas bornés · preuve : à la main · à faire
 - V439 · bug visible · performance · Fin d'une série : la page demande les nouvelles des Mathoux (fetchMathouNews → GET /api/student/mathoux → loadMathouCollectionWithNews), qui lit les modèles publiés de tous les points du parcours en 19 lectures simultanées (fetchPublishedTagPages, src/lib/server/mathoux/collection.ts). En prod le 2026-12-29 : 2 à 15 s par lecture selon le passage, 750 ms de calcul en moyenne sur 1 890 appels. La base est saturée au moment où l'élève clique « Retour au chapitre » : vers 16 h 35, environ 11 s de lectures avant l'affichage, contre 1 à 1,5 s hors calcul. Même famille que V317, qui n'a regroupé que les badges. Piste : une seule fonction en base pour les points travaillables, comme my_point_badges ; en second, les lectures en série de student/cours/[chapterId]/+page.server.ts. Signalé par David · preuve : à la main · à faire
 - L284 · bug latent · questions · Outil de contrôle des modèles : sonde-courbes.ts ne lit que les avertissements du parseur. Celui du dessin (« 3 termes de u sont hors de la fenêtre, ils ne sont pas dessinés », courbe-scene.ts) s'affiche en orange sous le graphique de l'élève, et la sonde dit « 0 problème ». Vu le 2026-12-29, lot objectifs-1gen-variation-lineaire (modèle corrigé avant sa création) · preuve : commande `f=scripts/questions/sonde-courbes.ts; test -f "$f" && grep -q "courbe-scene" "$f"` · à faire
+- L285 · bug latent · performance · Vue du prof de la Chatterie d'un élève : computeStudentPointBadges (src/lib/server/srs/curriculum-point-badge.ts) lit les tags par lots de 100 points (une vingtaine de lectures simultanées pour un parcours entier), puis les cartes par lots de 100 modèles. Même forme que V439, corrigé pour l'élève seulement ; durée non mesurée. Piste : une fonction en base comme my_point_badges, pour un élève du prof. Relevé par la revue de V439, 2026-12-29 · preuve : à la main · à faire
