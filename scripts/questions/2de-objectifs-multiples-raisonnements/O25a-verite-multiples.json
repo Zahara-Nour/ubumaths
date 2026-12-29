@@ -1,0 +1,419 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-214"
+	},
+	"title": "Dire si une implication et sa réciproque sont vraies : cas 1",
+	"description": "Multiples.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $n$ un entier naturel. On considère l'implication : « si $n$ est un multiple de ${{A}}$, alors $n$ est un multiple de ${{m}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "A",
+					"expression": "eval:m*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est vraie : si $n={{A}}k$, alors $n={{m}}\\times{{c}}k$.",
+					"La réciproque, « si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{A}}$ », est fausse : ${{m}}$ est un multiple de ${{m}}$, mais pas de ${{A}}$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		},
+		{
+			"statement": "Soit $n$ un entier naturel. On considère l'implication : « si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{A}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "A",
+					"expression": "eval:m*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "1",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "3",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est vraie : échange les deux parties et vérifie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est fausse : ${{m}}$ est un multiple de ${{m}}$, mais pas de ${{A}}$.",
+					"La réciproque, « si $n$ est un multiple de ${{A}}$, alors $n$ est un multiple de ${{m}}$ », est vraie : si $n={{A}}k$, alors $n={{m}}\\times{{c}}k$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		},
+		{
+			"statement": "Soit $n$ un entier naturel. On considère l'implication : « si $n$ est un multiple de ${{m}}$, alors $n+{{A}}$ est un multiple de ${{m}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "A",
+					"expression": "eval:m*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est vraie : échange les deux parties et vérifie."
+						},
+						{
+							"answer": "2",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						},
+						{
+							"answer": "3",
+							"label": "Implication mal jugée",
+							"message": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est vraie : si $n={{m}}k$, alors $n+{{A}}={{m}}(k+{{c}})$.",
+					"La réciproque, « si $n+{{A}}$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{m}}$ », est vraie : si $n+{{A}}={{m}}k$, alors $n={{m}}(k-{{c}})$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		},
+		{
+			"statement": "Soit $n$ un entier naturel. On considère l'implication : « si $n$ est un multiple de ${{a}}$, alors $n$ est un multiple de ${{b}}$ ».\n\nQue peut-on dire de cette implication et de sa réciproque ?\n\n```choix\nmelanger: non\n- L'implication et sa réciproque sont vraies.\n- L'implication est vraie, sa réciproque est fausse.\n- L'implication est fausse, sa réciproque est vraie.\n- L'implication et sa réciproque sont fausses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..10"
+				},
+				{
+					"name": "b",
+					"expression": "4..10"
+				}
+			],
+			"conditions": ["mod(a,b) != 0", "mod(b,a) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "1",
+							"label": "Implication mal jugée",
+							"message": "L'implication est fausse : elle a un contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Réciproque mal jugée",
+							"message": "La réciproque est fausse : elle a un contre-exemple."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'implication est fausse : ${{a}}$ est un multiple de ${{a}}$, mais pas de ${{b}}$.",
+					"La réciproque, « si $n$ est un multiple de ${{b}}$, alors $n$ est un multiple de ${{a}}$ », est fausse : ${{b}}$ est un multiple de ${{b}}$, mais pas de ${{a}}$."
+				]
+			},
+			"hint": "Écris la réciproque. Cherche ensuite un contre-exemple à chacune des deux implications."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"c": "2",
+				"A": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"c": "2",
+				"A": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"c": "2",
+				"A": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"c": "2",
+				"A": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est vraie : échange les deux parties et vérifie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est vraie : échange les deux parties et vérifie."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est vraie : chaque fois que la condition est remplie, la conclusion l'est aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "10",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "10",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Implication mal jugée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "10",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'implication est fausse : elle a un contre-exemple."
+			}
+		},
+		{
+			"description": "Réciproque mal jugée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "10",
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque est fausse : elle a un contre-exemple."
+			}
+		}
+	]
+}

@@ -1,0 +1,353 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > pour tout, il existe",
+		"point": "2-215"
+	},
+	"title": "Traduire entre phrase et proposition : cas 3",
+	"description": "Proposition vers phrase.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle phrase traduit la proposition « pour tout réel $x$, $x^2+{{a}} > 0$ » ?\n\n```choix\n- Le carré d'un réel, augmenté de ${{a}}$, est toujours strictement positif.\n- Au moins un réel a un carré qui, augmenté de ${{a}}$, est strictement positif.\n- Tous les réels sont strictement positifs.\n- Le carré de la somme d'un réel et de ${{a}}$ est toujours strictement positif.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "« Pour tout » parle de tous les réels."
+						},
+						{
+							"answer": "2",
+							"label": "Propriété oubliée",
+							"message": "La propriété porte sur le carré augmenté, pas sur le réel lui-même."
+						},
+						{
+							"answer": "3",
+							"label": "Ordre des opérations",
+							"message": "On calcule d'abord le carré, puis on ajoute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Pour tout » se dit « toujours ». $x^2+{{a}}$ est le carré de $x$, augmenté de ${{a}}$."
+				]
+			},
+			"hint": "« Pour tout » veut dire « toujours » ; « il existe » veut dire « au moins un »."
+		},
+		{
+			"statement": "Quelle phrase traduit la proposition « il existe un entier $n$ tel que $n^2={{a}}n$ » ?\n\n```choix\n- Au moins un entier a un carré égal à ${{a}}$ fois lui-même.\n- Tous les entiers ont un carré égal à ${{a}}$ fois eux-mêmes.\n- Exactement un entier a un carré égal à ${{a}}$ fois lui-même.\n- Le carré d'un entier est toujours un multiple de ${{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pour tout",
+							"message": "« Il existe » ne parle pas de tous les entiers."
+						},
+						{
+							"answer": "2",
+							"label": "Un seul",
+							"message": "« Il existe » veut dire « au moins un » : il peut y en avoir plusieurs."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "Cette phrase dit autre chose, et elle parle de tous les entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Il existe » se dit « au moins un ». Ici, $0$ et ${{a}}$ conviennent : il y en a même deux."
+				]
+			},
+			"hint": "« Pour tout » veut dire « toujours » ; « il existe » veut dire « au moins un »."
+		},
+		{
+			"statement": "Quelle phrase traduit la proposition « pour tout entier $n$, $n(n+1)$ est pair » ?\n\n```choix\n- Le produit de deux entiers consécutifs est toujours pair.\n- Il y a deux entiers consécutifs dont le produit est pair, et cela suffit.\n- La somme de deux entiers consécutifs est toujours paire.\n- Un entier multiplié par lui-même donne toujours un nombre pair.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "« Pour tout » parle de tous les entiers."
+						},
+						{
+							"answer": "2",
+							"label": "Somme",
+							"message": "L'opération est une multiplication."
+						},
+						{
+							"answer": "3",
+							"label": "Carré",
+							"message": "Les deux facteurs sont différents : ils se suivent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$n$ et $n+1$ sont deux entiers consécutifs ; « pour tout » se dit « toujours »."]
+			},
+			"hint": "« Pour tout » veut dire « toujours » ; « il existe » veut dire « au moins un »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Pour tout » parle de tous les réels."
+			}
+		},
+		{
+			"description": "Propriété oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété porte sur le carré augmenté, pas sur le réel lui-même."
+			}
+		},
+		{
+			"description": "Ordre des opérations",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On calcule d'abord le carré, puis on ajoute."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Pour tout » parle de tous les réels."
+			}
+		},
+		{
+			"description": "Propriété oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété porte sur le carré augmenté, pas sur le réel lui-même."
+			}
+		},
+		{
+			"description": "Ordre des opérations",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On calcule d'abord le carré, puis on ajoute."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pour tout",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Il existe » ne parle pas de tous les entiers."
+			}
+		},
+		{
+			"description": "Un seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Il existe » veut dire « au moins un » : il peut y en avoir plusieurs."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette phrase dit autre chose, et elle parle de tous les entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pour tout",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Il existe » ne parle pas de tous les entiers."
+			}
+		},
+		{
+			"description": "Un seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Il existe » veut dire « au moins un » : il peut y en avoir plusieurs."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette phrase dit autre chose, et elle parle de tous les entiers."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Pour tout » parle de tous les entiers."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'opération est une multiplication."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs sont différents : ils se suivent."
+			}
+		}
+	]
+}

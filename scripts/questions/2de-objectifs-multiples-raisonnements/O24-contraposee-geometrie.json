@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-411"
+	},
+	"title": "Trouver la contraposée d'une implication",
+	"description": "Géométrie.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $ABCD$ un quadrilatère. On considère l'implication : « si $ABCD$ est un rectangle, alors ses diagonales ont la même longueur ».\n\nQuelle est sa contraposée ?\n\n```choix\n- Si ses diagonales n'ont pas la même longueur, alors $ABCD$ n'est pas un rectangle.\n- Si ses diagonales ont la même longueur, alors $ABCD$ est un rectangle.\n- Si $ABCD$ n'est pas un rectangle, alors ses diagonales n'ont pas la même longueur.\n- $ABCD$ est un rectangle, et ses diagonales n'ont pas la même longueur.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "C'est la réciproque : tu as échangé les deux parties sans les nier."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ » : on échange les deux parties et on les nie.",
+					"Ici : « si ses diagonales n'ont pas la même longueur, alors $ABCD$ n'est pas un rectangle »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		},
+		{
+			"statement": "Soit $ABC$ un triangle. On considère l'implication : « si $ABC$ est rectangle en $A$, alors $BC^2=AB^2+AC^2$ ».\n\nQuelle est sa contraposée ?\n\n```choix\n- Si $BC^2\\neq AB^2+AC^2$, alors $ABC$ n'est pas rectangle en $A$.\n- Si $BC^2=AB^2+AC^2$, alors $ABC$ est rectangle en $A$.\n- Si $ABC$ n'est pas rectangle en $A$, alors $BC^2\\neq AB^2+AC^2$.\n- $ABC$ est rectangle en $A$, et $BC^2\\neq AB^2+AC^2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "C'est la réciproque : tu as échangé les deux parties sans les nier."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ » : on échange les deux parties et on les nie.",
+					"Ici : « si $BC^2\\neq AB^2+AC^2$, alors $ABC$ n'est pas rectangle en $A$ »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		},
+		{
+			"statement": "Soit $ABCD$ un quadrilatère. On considère l'implication : « si $ABCD$ est un parallélogramme, alors $AB=CD$ ».\n\nQuelle est sa contraposée ?\n\n```choix\n- Si $AB\\neq CD$, alors $ABCD$ n'est pas un parallélogramme.\n- Si $AB=CD$, alors $ABCD$ est un parallélogramme.\n- Si $ABCD$ n'est pas un parallélogramme, alors $AB\\neq CD$.\n- $ABCD$ est un parallélogramme, et $AB\\neq CD$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "C'est la réciproque : tu as échangé les deux parties sans les nier."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ » : on échange les deux parties et on les nie.",
+					"Ici : « si $AB\\neq CD$, alors $ABCD$ n'est pas un parallélogramme »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la réciproque : tu as échangé les deux parties sans les nier."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la réciproque : tu as échangé les deux parties sans les nier."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la réciproque : tu as échangé les deux parties sans les nier."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		}
+	]
+}

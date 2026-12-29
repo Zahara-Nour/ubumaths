@@ -1,0 +1,62 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "2-415"
+	},
+	"title": "Écrire une fonction avec if et else : cas 1",
+	"description": "Un seul seuil.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Au cinéma, le tarif réduit est réservé aux personnes de **moins de** ${{s}}$ ans : il est de ${{p}}~\\unit{€}$. Pour les autres, le tarif est de ${{r}}~\\unit{€}$. La fonction renvoie le tarif d'une personne de `age` ans.\n\nÉcris la fonction `tarif(age)`.\n\n```python-a-ecrire\nfonction: tarif\ndepart: |\n  def tarif(age):\n      ...\nsolution: |\n  def tarif(age):\n      if age < {{s}}:\n          return {{p}}\n      else:\n          return {{r}}\nessais: tarif({{eval:s-5}}) ; tarif({{eval:s-1}}) ; tarif({{s}}) ; tarif({{eval:s+20}})\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "14|16|18|25"
+				},
+				{
+					"name": "p",
+					"expression": "4..6"
+				},
+				{
+					"name": "r",
+					"expression": "8..12"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"« Moins de ${{s}}$ ans » se traduit par `age < {{s}}` : à ${{s}}$ ans exactement, on paie le plein tarif."
+				]
+			},
+			"hint": "Quel tarif paie une personne qui a exactement ${{s}}$ ans ?"
+		},
+		{
+			"statement": "Une boutique en ligne offre la livraison à partir de ${{s}}~\\unit{€}$ d'achats (${{s}}~\\unit{€}$ **compris**). Sinon, la livraison coûte ${{p}}~\\unit{€}$. La fonction renvoie le prix de la livraison pour un montant d'achats de `montant` euros.\n\nÉcris la fonction `livraison(montant)`.\n\n```python-a-ecrire\nfonction: livraison\ndepart: |\n  def livraison(montant):\n      ...\nsolution: |\n  def livraison(montant):\n      if montant >= {{s}}:\n          return 0\n      else:\n          return {{p}}\nessais: livraison({{eval:s-20}}) ; livraison({{eval:s-1}}) ; livraison({{s}}) ; livraison({{eval:s+15}})\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "30|40|50|60"
+				},
+				{
+					"name": "p",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": ["« À partir de ${{s}}$ euros » se traduit par `montant >= {{s}}`."]
+			},
+			"hint": "Combien coûte la livraison pour exactement ${{s}}$ euros d'achats ?"
+		}
+	]
+}

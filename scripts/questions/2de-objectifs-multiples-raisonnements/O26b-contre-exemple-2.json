@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements > contre-exemple",
+		"point": "2-212"
+	},
+	"title": "Donner un contre-exemple : cas 2",
+	"description": "« Si…, alors… » sur des entiers ; l'élève écrit le nombre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La proposition « si un entier $n$ est un multiple de ${{a}}$, alors $n$ est un multiple de ${{b}}$ » est fausse.\n\nUn contre-exemple est $n=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..15"
+				},
+				{
+					"name": "b",
+					"expression": "3..10"
+				}
+			],
+			"conditions": ["mod(a,b) != 0", "mod(b,a) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "range",
+							"min": "1",
+							"max": "1000000",
+							"inclusive": true
+						},
+						{
+							"type": "multiple",
+							"base": "{{a}}"
+						},
+						{
+							"type": "custom",
+							"expression": "answer % {{b}} != 0",
+							"description": "Ce nombre vérifie aussi la conclusion : ce n'est pas un contre-exemple."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est un multiple de ${{a}}$ : la condition est remplie.",
+					"Mais ${{a}}$ n'est pas un multiple de ${{b}}$ : la conclusion est fausse. $n={{a}}$ est un contre-exemple."
+				]
+			},
+			"hint": "Un contre-exemple remplit la condition, mais pas la conclusion."
+		},
+		{
+			"statement": "La proposition « si un entier $n$ est un multiple de ${{a}}$, alors $n$ est impair » est fausse.\n\nUn contre-exemple est $n=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9|11|13|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "range",
+							"min": "1",
+							"max": "1000000",
+							"inclusive": true
+						},
+						{
+							"type": "multiple",
+							"base": "{{a}}"
+						},
+						{
+							"type": "custom",
+							"expression": "answer % 2 == 0",
+							"description": "Ce nombre est impair : la conclusion est vraie pour lui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*a}}={{a}}\\times2$ est un multiple de ${{a}}$ : la condition est remplie.",
+					"Mais ${{eval:2*a}}$ est pair : la conclusion est fausse. $n={{eval:2*a}}$ est un contre-exemple."
+				]
+			},
+			"hint": "Un contre-exemple remplit la condition, mais pas la conclusion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "autre réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "autre réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

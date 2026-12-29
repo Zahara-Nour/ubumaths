@@ -1,0 +1,382 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > pour tout, il existe",
+		"point": "2-412"
+	},
+	"title": "Traduire entre phrase et proposition : cas 2",
+	"description": "Phrase vers « il existe ».",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle proposition traduit la phrase « l'équation $x^2={{a}}$ a au moins une solution réelle » ?\n\n```choix\n- Il existe un réel $x$ tel que $x^2={{a}}$.\n- Pour tout réel $x$, $x^2={{a}}$.\n- $x^2={{a}}$.\n- Il existe un réel $x$ tel que $x={{a}}^2$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pour tout",
+							"message": "La phrase parle d'au moins un nombre, pas de tous."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre non présentée",
+							"message": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "La lettre est bien présentée, mais cette proposition dit autre chose."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle d'au moins un nombre : « il existe ».",
+					"Une solution de l'équation est un réel $x$ tel que $x^2={{a}}$."
+				]
+			},
+			"hint": "La phrase parle-t-elle de tous les nombres, ou d'au moins un ?"
+		},
+		{
+			"statement": "Quelle proposition traduit la phrase « ${{N}}$ est un multiple de ${{m}}$ » ?\n\n```choix\n- Il existe un entier $k$ tel que ${{N}}={{m}}k$.\n- Pour tout entier $k$, ${{N}}={{m}}k$.\n- ${{N}}={{m}}k$.\n- Il existe un entier $k$ tel que ${{m}}={{N}}k$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6..12"
+				},
+				{
+					"name": "q",
+					"expression": "7..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:m*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pour tout",
+							"message": "La phrase parle d'au moins un nombre, pas de tous."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre non présentée",
+							"message": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "La lettre est bien présentée, mais cette proposition dit autre chose."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Être un multiple de ${{m}}$, c'est être égal à ${{m}}$ fois un entier.",
+					"Cet entier existe, c'est ${{q}}$ : « il existe »."
+				]
+			},
+			"hint": "La phrase parle-t-elle de tous les nombres, ou d'au moins un ?"
+		},
+		{
+			"statement": "Quelle proposition traduit la phrase « on peut trouver un entier dont le double est égal au carré » ?\n\n```choix\n- Il existe un entier $n$ tel que $2n=n^2$.\n- Pour tout entier $n$, $2n=n^2$.\n- $2n=n^2$.\n- Il existe un entier $n$ tel que $n=2n^2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pour tout",
+							"message": "La phrase parle d'au moins un nombre, pas de tous."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre non présentée",
+							"message": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "La lettre est bien présentée, mais cette proposition dit autre chose."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle d'au moins un nombre : « il existe ».",
+					"Le double de $n$ s'écrit $2n$, son carré $n^2$."
+				]
+			},
+			"hint": "La phrase parle-t-elle de tous les nombres, ou d'au moins un ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pour tout",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle d'au moins un nombre, pas de tous."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pour tout",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle d'au moins un nombre, pas de tous."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"q": "7",
+				"N": "63"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pour tout",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"q": "7",
+				"N": "63"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle d'au moins un nombre, pas de tous."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"q": "7",
+				"N": "63"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"q": "7",
+				"N": "63"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"q": "15",
+				"N": "90"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pour tout",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"q": "15",
+				"N": "90"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle d'au moins un nombre, pas de tous."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"q": "15",
+				"N": "90"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"q": "15",
+				"N": "90"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pour tout",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle d'au moins un nombre, pas de tous."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		}
+	]
+}

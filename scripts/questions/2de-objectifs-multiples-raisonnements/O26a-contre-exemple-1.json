@@ -1,0 +1,307 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements > contre-exemple",
+		"point": "2-212"
+	},
+	"title": "Donner un contre-exemple : cas 1",
+	"description": "« Pour tout réel x, … » ; l'élève écrit le nombre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La proposition « pour tout réel $x$, $x^2\\geqslant{{a}}x$ » est fausse.\n\nUn contre-exemple est $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "custom",
+							"expression": "answer^2 < {{a}}*answer",
+							"description": "Ce nombre n'est pas un contre-exemple : il vérifie l'inégalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=1$ : $x^2=1$ et ${{a}}x={{a}}$. Or $1 < {{a}}$ : l'inégalité est fausse.",
+					"Tous les réels strictement compris entre $0$ et ${{a}}$ conviennent."
+				]
+			},
+			"hint": "Cherche un nombre pour lequel c'est faux : essaie $0$, $1$, $-1$, $2$…"
+		},
+		{
+			"statement": "La proposition « pour tout réel $x$, $x^2\\geqslant-{{a}}x$ » est fausse.\n\nUn contre-exemple est $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "custom",
+							"expression": "answer^2 < -{{a}}*answer",
+							"description": "Ce nombre n'est pas un contre-exemple : il vérifie l'inégalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=-1$ : $x^2=1$ et $-{{a}}x={{a}}$. Or $1 < {{a}}$ : l'inégalité est fausse.",
+					"Tous les réels strictement compris entre $-{{a}}$ et $0$ conviennent."
+				]
+			},
+			"hint": "Cherche un nombre pour lequel c'est faux : essaie $0$, $1$, $-1$, $2$…"
+		},
+		{
+			"statement": "La proposition « pour tout réel $x$, $(x+{{a}})^2=x^2+{{eval:a^2}}$ » est fausse.\n\nUn contre-exemple est $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "custom",
+							"expression": "answer != 0",
+							"description": "Pour ce nombre, l'égalité est vraie : ce n'est pas un contre-exemple."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=1$ : $(1+{{a}})^2={{eval:(1+a)^2}}$, mais $1^2+{{eval:a^2}}={{eval:1+a^2}}$. L'égalité est fausse.",
+					"Tous les réels différents de $0$ conviennent."
+				]
+			},
+			"hint": "Cherche un nombre pour lequel c'est faux : essaie $0$, $1$, $-1$, $2$…"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "autre réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "autre réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "autre réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "autre réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "pas un contre-exemple",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

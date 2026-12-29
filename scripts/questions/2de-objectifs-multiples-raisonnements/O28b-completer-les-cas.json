@@ -1,0 +1,556 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements > disjonction de cas",
+		"point": "2-216"
+	},
+	"title": "Raisonner par disjonction des cas : cas 2",
+	"description": "Compléter les deux cas.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer que, pour tout entier $n$, $n(n+{{a}})$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n$n(n+{{a}})=2k(2k+{{a}})=2\\times\\left(?\\right)$\n\n**Second cas** : $n$ est impair, $n=2k+1$.\n\n$n(n+{{a}})=(2k+1)(2k+{{eval:a+1}})=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n```choix\n- tout entier est pair ou impair\n- un des deux cas suffit\n- $n$ et $n+{{a}}$ sont tous les deux pairs\n- on a vérifié deux exemples\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|7|9|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "k(2k+{{a}})",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2k(2k+{{a}})",
+							"label": "Rien divisé par 2",
+							"message": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+						},
+						{
+							"answer": "2k+{{a}}",
+							"label": "Facteur k perdu",
+							"message": "Il reste un facteur devant la parenthèse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "(2k+1)(k+{{eval:(a+1)/2}})",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(2k+1)(2k+{{eval:a+1}})",
+							"label": "Rien divisé par 2",
+							"message": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+						},
+						{
+							"answer": "k+{{eval:(a+1)/2}}",
+							"label": "Facteur impair perdu",
+							"message": "Il reste aussi le premier facteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul cas",
+							"message": "Un seul cas ne traite que la moitié des entiers."
+						},
+						{
+							"answer": "2",
+							"label": "Deux facteurs pairs",
+							"message": "Un des deux est pair, l'autre est impair."
+						},
+						{
+							"answer": "3",
+							"label": "Deux exemples",
+							"message": "Avec la lettre, chaque cas traite une infinité d'entiers : ce ne sont pas des exemples."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier cas : $2k(2k+{{a}})=2\\times k(2k+{{a}})$.",
+					"Second cas : $2k+{{eval:a+1}}=2(k+{{eval:(a+1)/2}})$, donc $(2k+1)(2k+{{eval:a+1}})=2\\times(2k+1)(k+{{eval:(a+1)/2}})$.",
+					"Tout entier est pair ou impair : les deux cas couvrent tous les entiers."
+				]
+			},
+			"hint": "Dans chaque produit, un des facteurs contient $2$ : sors ce $2$, et garde tout le reste."
+		},
+		{
+			"statement": "On veut démontrer que, pour tout entier $n$, $n(n-{{a}})$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n$n(n-{{a}})=2k(2k-{{a}})=2\\times\\left(?\\right)$\n\n**Second cas** : $n$ est impair, $n=2k+1$.\n\n$n(n-{{a}})=(2k+1)(2k-{{eval:a-1}})=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n```choix\n- tout entier est pair ou impair\n- un des deux cas suffit\n- $n$ et $n-{{a}}$ sont tous les deux pairs\n- on a vérifié deux exemples\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|7|9|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "k(2k-{{a}})",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2k(2k-{{a}})",
+							"label": "Rien divisé par 2",
+							"message": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+						},
+						{
+							"answer": "2k-{{a}}",
+							"label": "Facteur k perdu",
+							"message": "Il reste un facteur devant la parenthèse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "(2k+1)(k-{{eval:(a-1)/2}})",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(2k+1)(2k-{{eval:a-1}})",
+							"label": "Rien divisé par 2",
+							"message": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+						},
+						{
+							"answer": "k-{{eval:(a-1)/2}}",
+							"label": "Facteur impair perdu",
+							"message": "Il reste aussi le premier facteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul cas",
+							"message": "Un seul cas ne traite que la moitié des entiers."
+						},
+						{
+							"answer": "2",
+							"label": "Deux facteurs pairs",
+							"message": "Un des deux est pair, l'autre est impair."
+						},
+						{
+							"answer": "3",
+							"label": "Deux exemples",
+							"message": "Avec la lettre, chaque cas traite une infinité d'entiers : ce ne sont pas des exemples."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier cas : $2k(2k-{{a}})=2\\times k(2k-{{a}})$.",
+					"Second cas : $2k-{{eval:a-1}}=2(k-{{eval:(a-1)/2}})$, donc $(2k+1)(2k-{{eval:a-1}})=2\\times(2k+1)(k-{{eval:(a-1)/2}})$.",
+					"Tout entier est pair ou impair : les deux cas couvrent tous les entiers."
+				]
+			},
+			"hint": "Dans chaque produit, un des facteurs contient $2$ : sors ce $2$, et garde tout le reste."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["k(2k+9)", "(2k+1)(k+5)", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["2k(2k+9)", "(2k+1)(k+5)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur k perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["2k+9", "(2k+1)(k+5)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un facteur devant la parenthèse."
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["k(2k+9)", "(2k+1)(2k+10)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur impair perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["k(2k+9)", "k+5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste aussi le premier facteur."
+			}
+		},
+		{
+			"description": "Un seul cas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["k(2k+9)", "(2k+1)(k+5)", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul cas ne traite que la moitié des entiers."
+			}
+		},
+		{
+			"description": "Deux facteurs pairs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["k(2k+9)", "(2k+1)(k+5)", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux est pair, l'autre est impair."
+			}
+		},
+		{
+			"description": "Deux exemples",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["k(2k+9)", "(2k+1)(k+5)", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec la lettre, chaque cas traite une infinité d'entiers : ce ne sont pas des exemples."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["k(2k+7)", "(2k+1)(k+4)", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2k(2k+7)", "(2k+1)(k+4)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur k perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2k+7", "(2k+1)(k+4)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un facteur devant la parenthèse."
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["k(2k+7)", "(2k+1)(2k+8)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur impair perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["k(2k+7)", "k+4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste aussi le premier facteur."
+			}
+		},
+		{
+			"description": "Un seul cas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["k(2k+7)", "(2k+1)(k+4)", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul cas ne traite que la moitié des entiers."
+			}
+		},
+		{
+			"description": "Deux facteurs pairs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["k(2k+7)", "(2k+1)(k+4)", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux est pair, l'autre est impair."
+			}
+		},
+		{
+			"description": "Deux exemples",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["k(2k+7)", "(2k+1)(k+4)", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec la lettre, chaque cas traite une infinité d'entiers : ce ne sont pas des exemples."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["k(2k-11)", "(2k+1)(k-5)", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["2k(2k-11)", "(2k+1)(k-5)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur k perdu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["2k-11", "(2k+1)(k-5)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un facteur devant la parenthèse."
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["k(2k-11)", "(2k+1)(2k-10)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur impair perdu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["k(2k-11)", "k-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste aussi le premier facteur."
+			}
+		},
+		{
+			"description": "Un seul cas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["k(2k-11)", "(2k+1)(k-5)", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul cas ne traite que la moitié des entiers."
+			}
+		},
+		{
+			"description": "Deux facteurs pairs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["k(2k-11)", "(2k+1)(k-5)", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux est pair, l'autre est impair."
+			}
+		},
+		{
+			"description": "Deux exemples",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["k(2k-11)", "(2k+1)(k-5)", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec la lettre, chaque cas traite une infinité d'entiers : ce ne sont pas des exemples."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k(2k-5)", "(2k+1)(k-2)", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2k(2k-5)", "(2k+1)(k-2)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur k perdu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2k-5", "(2k+1)(k-2)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un facteur devant la parenthèse."
+			}
+		},
+		{
+			"description": "Rien divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k(2k-5)", "(2k+1)(2k-4)", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans."
+			}
+		},
+		{
+			"description": "Facteur impair perdu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k(2k-5)", "k-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste aussi le premier facteur."
+			}
+		},
+		{
+			"description": "Un seul cas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k(2k-5)", "(2k+1)(k-2)", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul cas ne traite que la moitié des entiers."
+			}
+		},
+		{
+			"description": "Deux facteurs pairs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k(2k-5)", "(2k+1)(k-2)", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des deux est pair, l'autre est impair."
+			}
+		},
+		{
+			"description": "Deux exemples",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k(2k-5)", "(2k+1)(k-2)", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec la lettre, chaque cas traite une infinité d'entiers : ce ne sont pas des exemples."
+			}
+		}
+	]
+}

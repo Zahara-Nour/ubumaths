@@ -1,0 +1,418 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements",
+		"point": "2-212"
+	},
+	"title": "Choisir le raisonnement qui convient : cas 2",
+	"description": "« Pour tout », fausse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la proposition : « Pour tout réel $x$, $x^2\\geqslant{{a}}x$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, il faut :\n\n```choix\nmelanger: non\n- donner un exemple\n- donner un contre-exemple\n- démontrer pour un nombre quelconque\n- vérifier sur quelques valeurs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exemple",
+							"message": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+						},
+						{
+							"answer": "2",
+							"label": "Démonstration générale",
+							"message": "La proposition est fausse : on ne peut pas la démontrer."
+						},
+						{
+							"answer": "3",
+							"label": "Quelques valeurs",
+							"message": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour prouver qu'une proposition « pour tout » est fausse, un contre-exemple suffit.",
+					"Pour $x=1$ : $1$ est plus petit que ${{a}}$."
+				]
+			},
+			"hint": "La proposition parle-t-elle de tous les nombres, ou d'au moins un ? Est-elle vraie ?"
+		},
+		{
+			"statement": "On considère la proposition : « Pour tout réel $x$, $(x+{{a}})^2=x^2+{{eval:a^2}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, il faut :\n\n```choix\nmelanger: non\n- donner un exemple\n- donner un contre-exemple\n- démontrer pour un nombre quelconque\n- vérifier sur quelques valeurs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exemple",
+							"message": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+						},
+						{
+							"answer": "2",
+							"label": "Démonstration générale",
+							"message": "La proposition est fausse : on ne peut pas la démontrer."
+						},
+						{
+							"answer": "3",
+							"label": "Quelques valeurs",
+							"message": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour prouver qu'une proposition « pour tout » est fausse, un contre-exemple suffit.",
+					"Pour $x=1$ : $(1+{{a}})^2={{eval:(1+a)^2}}$, mais $1+{{eval:a^2}}={{eval:1+a^2}}$."
+				]
+			},
+			"hint": "La proposition parle-t-elle de tous les nombres, ou d'au moins un ? Est-elle vraie ?"
+		},
+		{
+			"statement": "On considère la proposition : « Tout multiple de ${{a}}$ est un multiple de ${{eval:2*a}}$. »\n\nPour prouver qu'elle est vraie, ou qu'elle est fausse, il faut :\n\n```choix\nmelanger: non\n- donner un exemple\n- donner un contre-exemple\n- démontrer pour un nombre quelconque\n- vérifier sur quelques valeurs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exemple",
+							"message": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+						},
+						{
+							"answer": "2",
+							"label": "Démonstration générale",
+							"message": "La proposition est fausse : on ne peut pas la démontrer."
+						},
+						{
+							"answer": "3",
+							"label": "Quelques valeurs",
+							"message": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour prouver qu'une proposition qui parle de tous les nombres est fausse, un contre-exemple suffit.",
+					"${{a}}$ est un multiple de ${{a}}$, mais pas de ${{eval:2*a}}$."
+				]
+			},
+			"hint": "La proposition parle-t-elle de tous les nombres, ou d'au moins un ? Est-elle vraie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est fausse : on ne peut pas la démontrer."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est fausse : on ne peut pas la démontrer."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est fausse : on ne peut pas la démontrer."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est fausse : on ne peut pas la démontrer."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est fausse : on ne peut pas la démontrer."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne prouve rien quand la proposition parle de tous les nombres."
+			}
+		},
+		{
+			"description": "Démonstration générale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proposition est fausse : on ne peut pas la démontrer."
+			}
+		},
+		{
+			"description": "Quelques valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il suffit d'une seule valeur, mais bien choisie : celle qui rend la proposition fausse."
+			}
+		}
+	]
+}

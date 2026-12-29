@@ -1,0 +1,351 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "2-221"
+	},
+	"title": "Trouver le résultat d'un programme avec if : cas 1",
+	"description": "if / else, valeur égale au seuil comprise.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{eval:s+(-d)}}\nif x < {{s}}:\n    y = {{a}} * x\nelse:\n    y = x + {{b}}\n```\n\nÀ la fin, $\\mathtt{y}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["(a*(s+(-d))) - (s+(-d)+b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(s+(-d))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s+(-d)+b}}",
+							"label": "Mauvaise branche",
+							"message": "Tu as pris l'autre branche : compare d'abord la variable au seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` vaut ${{eval:s+(-d)}}$ : la condition `x < {{s}}` est **vraie**.",
+					"On exécute donc la ligne qui suit `if` : `y` vaut ${{a}}\\times{{eval:s+(-d)}}={{eval:a*(s+(-d))}}$."
+				]
+			},
+			"hint": "Remplace `x` par sa valeur dans la condition : est-elle vraie ou fausse ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{eval:s+(d)}}\nif x < {{s}}:\n    y = {{a}} * x\nelse:\n    y = x + {{b}}\n```\n\nÀ la fin, $\\mathtt{y}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["(s+(d)+b) - (a*(s+(d))) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s+(d)+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(s+(d))}}",
+							"label": "Mauvaise branche",
+							"message": "Tu as pris l'autre branche : compare d'abord la variable au seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` vaut ${{eval:s+(d)}}$ : la condition `x < {{s}}` est **fausse**.",
+					"On exécute donc la ligne qui suit `else` : `y` vaut ${{eval:s+(d)}}+{{b}}={{eval:s+(d)+b}}$."
+				]
+			},
+			"hint": "Remplace `x` par sa valeur dans la condition : est-elle vraie ou fausse ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{eval:s+(0)}}\nif x < {{s}}:\n    y = {{a}} * x\nelse:\n    y = x + {{b}}\n```\n\nÀ la fin, $\\mathtt{y}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(s+(0)+b) - (a*(s+(0))) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s+(0)+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(s+(0))}}",
+							"label": "Cas d'égalité",
+							"message": "Regarde bien le signe de la condition : la valeur est égale au seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` vaut ${{eval:s+(0)}}$ : la condition `x < {{s}}` est **fausse**.",
+					"On exécute donc la ligne qui suit `else` : `y` vaut ${{eval:s+(0)}}+{{b}}={{eval:s+(0)+b}}$."
+				]
+			},
+			"hint": "Remplace `x` par sa valeur dans la condition : est-elle vraie ou fausse ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{eval:s+(0)}}\nif x >= {{s}}:\n    y = {{a}} * x\nelse:\n    y = x + {{b}}\n```\n\nÀ la fin, $\\mathtt{y}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(a*(s+(0))) - (s+(0)+b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(s+(0))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s+(0)+b}}",
+							"label": "Cas d'égalité",
+							"message": "Regarde bien le signe de la condition : la valeur est égale au seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` vaut ${{eval:s+(0)}}$ : la condition `x >= {{s}}` est **vraie**.",
+					"On exécute donc la ligne qui suit `if` : `y` vaut ${{a}}\\times{{eval:s+(0)}}={{eval:a*(s+(0))}}$."
+				]
+			},
+			"hint": "Remplace `x` par sa valeur dans la condition : est-elle vraie ou fausse ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{eval:s+(0)}}\nif x > {{s}}:\n    y = {{a}} * x\nelse:\n    y = x + {{b}}\n```\n\nÀ la fin, $\\mathtt{y}=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(s+(0)+b) - (a*(s+(0))) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s+(0)+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(s+(0))}}",
+							"label": "Cas d'égalité",
+							"message": "Regarde bien le signe de la condition : la valeur est égale au seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` vaut ${{eval:s+(0)}}$ : la condition `x > {{s}}` est **fausse**.",
+					"On exécute donc la ligne qui suit `else` : `y` vaut ${{eval:s+(0)}}+{{b}}={{eval:s+(0)+b}}$."
+				]
+			},
+			"hint": "Remplace `x` par sa valeur dans la condition : est-elle vraie ou fausse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "11",
+				"a": "3",
+				"b": "8",
+				"d": "1"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise branche",
+			"variationIndex": 0,
+			"variables": {
+				"s": "11",
+				"a": "3",
+				"b": "8",
+				"d": "1"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre branche : compare d'abord la variable au seuil."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "7",
+				"a": "2",
+				"b": "7",
+				"d": "1"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise branche",
+			"variationIndex": 1,
+			"variables": {
+				"s": "7",
+				"a": "2",
+				"b": "7",
+				"d": "1"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre branche : compare d'abord la variable au seuil."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cas d'égalité",
+			"variationIndex": 2,
+			"variables": {
+				"s": "20",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien le signe de la condition : la valeur est égale au seuil."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"s": "7",
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cas d'égalité",
+			"variationIndex": 3,
+			"variables": {
+				"s": "7",
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien le signe de la condition : la valeur est égale au seuil."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"s": "7",
+				"a": "3",
+				"b": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cas d'égalité",
+			"variationIndex": 4,
+			"variables": {
+				"s": "7",
+				"a": "3",
+				"b": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien le signe de la condition : la valeur est égale au seuil."
+			}
+		}
+	]
+}
