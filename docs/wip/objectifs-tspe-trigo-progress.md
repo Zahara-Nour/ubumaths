@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Sinus et cosinus » (Tle spé)
 date: 2026-12-29
-status: étape 2, liste validée, paquets du groupe 1 à valider
+status: étape 2, liste et groupe 1 validés, paquets du groupe 2 à valider
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène périodique : sinus et cosinus » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 25 objectifs validée (2026-12-29) ; paquets du groupe 1 proposés (étape 2). Aucun modèle écrit.
-- **Prochaine action** : après validation du groupe 1, proposer les paquets de « Résoudre une équation ou une inéquation ».
-- **En attente de David** : valider les paquets du groupe « Courbes, parité et période ».
+- **État** : liste de 25 objectifs validée (2026-12-29) ; étape 2 : groupe 1 validé (17 modèles à créer), groupe 2 proposé. Aucun modèle écrit.
+- **Prochaine action** : après validation du groupe 2, proposer les paquets de « Dériver et étudier une fonction ».
+- **En attente de David** : valider les paquets du groupe « Résoudre une équation ou une inéquation ».
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo`.
@@ -89,9 +89,9 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 ## Étape 2 : les deux paquets
 
 (vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**. Les modèles neufs de « Me tester » servent aussi à
-« M'entraîner » dans tout ce groupe, et portent un coup de pouce.
+« M'entraîner » partout, et portent un coup de pouce.
 
-**Courbes, parité et période : proposé le 2026-12-29, PAS encore validé.** 17 modèles à créer.
+**Courbes, parité et période : validé par David le 2026-12-29.** 17 modèles à créer.
 
 1. Du cercle à la courbe
    - M'entraîner : `96b90f36`.
@@ -124,5 +124,35 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 Écartés : `8afc09bc` (question de cours), `68db64b0` et `f96d3e43` (lecture d'une image ou d'un extremum ; le second est à
 revoir pour les objectifs 19 et 23). Tous les modèles repris sont de Tle spé et ne servent qu'aux séries de ce chapitre.
 
-Coups de pouce : aucun des modèles publiés de ce groupe n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
+**Résoudre une équation ou une inéquation : proposé le 2026-12-29, PAS encore validé.** 18 modèles à créer, 35 en tout.
+
+8. Équation cos x = a ou sin x = a sur un intervalle
+   - M'entraîner : `fece187e`, `afd9b3ff`, `99c772c0`, `32696595`.
+   - Me tester, à créer, ]−π ; π] ou [0 ; 2π[, parfois à isoler comme 2 cos x + 1 = 0 : avec cos (tiré de v0, v1 de
+     `fece187e`) ; avec sin (tiré de v0, v1 de `afd9b3ff`) ; cas particuliers, a = 0, 1, −1 ou hors de [−1 ; 1].
+9. Toutes les solutions réelles
+   - M'entraîner : `4314e62e`.
+   - Me tester, à créer, compléter x = … + 2kπ ou x = … + 2kπ : avec cos ; avec sin. Outil : `angleModulo: '2pi'` ; l'énoncé
+     dit dans quel intervalle prendre la première valeur, sinon l'ordre des deux cases est ambigu.
+10. Équation comme cos(2x) = a
+    - M'entraîner : `42f091c1`.
+    - Me tester, à créer : avec cos (tiré de v0, v2) ; avec sin (tiré de v1).
+11. Second degré en cos x ou en sin x (aucun modèle publié)
+    - M'entraîner, à créer : pas à pas, X = cos x ou X = sin x.
+    - Me tester, à créer : deux valeurs de X utilisables ; une valeur de X hors de [−1 ; 1], à écarter.
+12. Inéquation avec cos
+    - M'entraîner : `463f483e`, `9c7fb7cf`, `7d552757`.
+    - Me tester, à créer, a positif ou négatif, large ou strict : solutions en un intervalle, cos x ≥ a ; en deux
+      intervalles, cos x ≤ a.
+13. Inéquation avec sin
+    - M'entraîner : `fccd570b`, `9c7fb7cf`, `7d552757`.
+    - Me tester, à créer : solutions en un intervalle ; en deux intervalles.
+14. Signe d'une expression (aucun modèle publié)
+    - M'entraîner, à créer : pas à pas.
+    - Me tester, à créer : a cos x + b ; a sin x + b ; produit, comme sin x (2 cos x − 1).
+
+`9c7fb7cf` et `7d552757` mêlent cos et sin : ils servent à l'entraînement de 12 et de 13. Tous ces modèles sont de Tle spé et ne
+servent qu'aux séries du chapitre.
+
+Coups de pouce : aucun des modèles publiés des groupes 1 et 2 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
 `139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David en fin d'étape 2.
