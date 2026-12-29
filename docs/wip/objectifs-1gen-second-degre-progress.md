@@ -10,12 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étapes 1 et 2 validées ; étape 3, les 34 modèles sont en brouillon en prod, rangés (PR #4838 mergée,
-  migration `20261229155937` appliquée et contrôlée : 28 sur « parabole », 6 sur « signe », un point chacun).
-- **Prochaine action** : lire les verdicts de David, corriger les « À revoir », simuler `publier-lot.ts` sur les quatre
-  dossiers `scripts/questions/1gen-objectifs-second-degre-*` et lui donner la commande `--publier` ; puis étape 4.
-- **En attente de David** : la relecture des 34 modèles dans `/dev/modeles?statut=draft&noeud=…`, nœuds
-  `0bd9281a-de1a-4990-8386-f01fad5e42c3` (parabole) et `c0113c26-326a-42de-b261-1025cde739e1` (signe).
+- **État** : étapes 1 à 3 finies (34 modèles validés et publiés par David le 2026-12-29) ; étape 4, le fichier
+  `scripts/objectifs/chapitres/1_GEN-second-degre.json` est écrit et simulé (19 objectifs, 71 modèles).
+- **Prochaine action** : David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; puis étape 5 : retrait des 6
+  Applications et des 2 Problèmes, avec son accord, et question des Bilans.
+- **En attente de David** : écrire les objectifs en prod.
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : aucun (retirés après #4838) ; prochaine PR → nouveau worktree.
