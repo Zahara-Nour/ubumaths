@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Fonction exponentielle » (1re spé)
 date: 2026-12-29
-status: en cours, étapes 4 et 5 (objectifs à écrire, séries à retirer)
+status: terminé le 2026-12-29 ; 25 objectifs en base, 62 modèles neufs, 6 séries retirées
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé)
@@ -10,22 +10,17 @@ status: en cours, étapes 4 et 5 (objectifs à écrire, séries à retirer)
 
 _Mis à jour le 2026-12-29._
 
-- **État** : 62 modèles créés, rangés (#4819), relus et **publiés le 2026-12-29**. Fichier des 25 objectifs prêt, simulation
-  sans refus. **Retrait des 6 séries en double accepté par David le 2026-12-29** (5 Applications, « Croissance et décroissance
-  exponentielles · Problèmes ») ; ôtées aussi de `scripts/series/chapitres/1_SPE-fonction-exponentielle.json` (17 restent).
-- **Prochaine action** : vérifier en base après les deux écritures (25 objectifs, 5 groupes, une section, 0 modèle non publié,
-  17 séries), puis étape 6 : `objectifs-lots.md`, archivage de ce journal, message final.
-- **En attente de David** : après le merge, lancer `creer-objectifs-chapitre.ts --publier`, puis
-  `retirer-series-remplacees.ts --publier`.
+- **État** : terminé. 62 modèles neufs publiés (PR #4819), 25 objectifs écrits (PR #4823), 6 séries retirées, 17 restent,
+  vérifié en base le 2026-12-29. Modèle de chapitre en brouillon, aucune classe liée.
+- **Pas vu** : l'aperçu du chapitre à l'écran ; aucune réponse tapée dans les 62 modèles, vus en photo seulement.
 - **Rangement** : équations, inéquations et extremums sous « Fonction exponentielle > variations », tangentes sous « dérivée »
   (le point du programme n'est pas sur les nœuds de « Dérivation » ni sur « équations et inéquations »).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Générateurs** : `docs/wip/questions/objectifs-1spe-exponentielle/g1.py` à `g5.py` réécrivent les fichiers **sans** `id` :
   ne plus les relancer après la création des brouillons.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle-objectifs`.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 

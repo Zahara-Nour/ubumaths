@@ -110,6 +110,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   x = … + 2kπ » (sinus et cosinus de Tle spé).
 - Point isolé d'une courbe : deux morceaux ouverts et `points: A(a ; y)` ; l'intervalle `[a ; a]` est refusé.
 - Réponse à arrondir : finir l'`eval` par `;a3` (3 décimales), sinon la bonne réponse montrée à l'élève est la fraction exacte.
+- `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
+  « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
