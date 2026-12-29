@@ -1,0 +1,215 @@
+{
+	"id": "8d9cbd05-525f-428b-bec7-ba49558987d1",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-603"
+	},
+	"title": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 3",
+	"description": "Terme en 1/√x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}} }{\\sqrt{x}}{{eval:2*b;+}}x$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}\\sqrt{x}{{b;+}}x^2",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{a}} }{\\sqrt{x}}{{eval:2*b;+}}x",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $2\\sqrt{x}$ est $\\dfrac{1}{\\sqrt{x}}$ : une primitive de $\\dfrac{1}{\\sqrt{x}}$ est $2\\sqrt{x}$.",
+					"$F(x)={{eval:2*a}}\\sqrt{x}{{b;+}}x^2$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "La dérivée de $\\sqrt{x}$ est $\\dfrac{1}{2\\sqrt{x}}$ : par quoi faut-il multiplier $\\sqrt{x}$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{c}}-\\dfrac{ {{a}} }{\\sqrt{x}}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}x-{{eval:2*a}}\\sqrt{x}",
+					"answerKind": "primitive",
+					"integrand": "{{c}}-\\dfrac{ {{a}} }{\\sqrt{x}}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $2\\sqrt{x}$ est $\\dfrac{1}{\\sqrt{x}}$ : une primitive de $\\dfrac{1}{\\sqrt{x}}$ est $2\\sqrt{x}$.",
+					"$F(x)={{c}}x-{{eval:2*a}}\\sqrt{x}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "La dérivée de $\\sqrt{x}$ est $\\dfrac{1}{2\\sqrt{x}}$ : par quoi faut-il multiplier $\\sqrt{x}$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{1}{ {{eval:2*k}}\\sqrt{x} }{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{ {{k}} }\\sqrt{x}{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{1}{ {{eval:2*k}}\\sqrt{x} }{{c;+}}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{ {{eval:2*k}}\\sqrt{x} }=\\dfrac{1}{ {{k}} }\\times\\dfrac{1}{2\\sqrt{x}}$, et une primitive de $\\dfrac{1}{2\\sqrt{x}}$ est $\\sqrt{x}$.",
+					"$F(x)=\\dfrac{1}{ {{k}} }\\sqrt{x}{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Fais apparaître $\\dfrac{1}{2\\sqrt{x}}$, la dérivée de $\\sqrt{x}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["6\\sqrt{x}-2x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["3\\sqrt{x}-2x^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["\\frac{3}{2}\\sqrt{x}-2x^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5"
+			},
+			"answers": ["5x-8\\sqrt{x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5"
+			},
+			"answers": ["5x+8\\sqrt{x}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5"
+			},
+			"answers": ["5x-4\\sqrt{x}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{1}{ 2 }\\sqrt{x}+3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "dénominateur gardé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{1}{4}\\sqrt{x}+3x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["2\\sqrt{x}+3x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

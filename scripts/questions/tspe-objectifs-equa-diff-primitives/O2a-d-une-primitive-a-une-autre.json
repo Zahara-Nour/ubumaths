@@ -1,0 +1,305 @@
+{
+	"id": "171e0243-cdaf-4191-bd09-4f0416c86b98",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TSPE-602"
+	},
+	"title": "Trouver une primitive à partir d'une autre primitive",
+	"description": "F donnée, G(a) donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $F$ définie sur $\\mathbb{R}$ par $F(x)=({{a}}x{{b;+}})\\mathrm{e}^{ x }$ est une primitive d'une fonction $f$.\n\n$G$ est la primitive de $f$ sur $\\mathbb{R}$ telle que $G(0)={{y}}$.\n\n$G(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != b", "y != 2*b", "2*y != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}x{{b;+}})\\mathrm{e}^{ x }{{eval:y-(b);+}}",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}x{{b;+}})\\mathrm{e}^{ x }",
+							"label": "G = F",
+							"message": "$F(0)={{eval:b}}$, et pas ${{y}}$ : il faut ajouter une constante à $F$."
+						},
+						{
+							"answer": "({{a}}x{{b;+}})\\mathrm{e}^{ x }{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : $F(0)$ n'est pas nul."
+						},
+						{
+							"answer": "({{a}}x{{b;+}})\\mathrm{e}^{ x }{{eval:(b)-y;+}}",
+							"label": "Différence dans le mauvais sens",
+							"message": "La constante est $G(0)-F(0)$, dans cet ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F$ et $G$ sont deux primitives de $f$ sur un intervalle : $G(x)=F(x)+k$.",
+					"$F(0)=({{a}}\\times0{{b;+}})\\mathrm{e}^{0}={{eval:b}}$ et $G(0)={{y}}$, donc $k={{y}}-{{eval:b;()}}={{eval:y-(b)}}$.",
+					"$G(x)=({{a}}x{{b;+}})\\mathrm{e}^{ x }{{eval:y-(b);+}}$."
+				]
+			},
+			"hint": "Deux primitives d'une même fonction sur un intervalle diffèrent d'une constante : $G(x)=F(x)+k$. Trouve $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "La fonction $F$ définie sur $\\left]0\\,;+\\infty\\right[$ par $F(x)=x\\ln x-x$ est une primitive d'une fonction $f$.\n\n$G$ est la primitive de $f$ sur $\\left]0\\,;+\\infty\\right[$ telle que $G(1)={{y}}$.\n\n$G(x)=?$",
+			"variables": [
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != -1", "y != -2"],
+			"blanks": [
+				{
+					"expectedAnswer": "x\\ln x-x{{eval:y-(-1);+}}",
+					"expectedErrors": [
+						{
+							"answer": "x\\ln x-x",
+							"label": "G = F",
+							"message": "$F(1)={{eval:-1}}$, et pas ${{y}}$ : il faut ajouter une constante à $F$."
+						},
+						{
+							"answer": "x\\ln x-x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : $F(1)$ n'est pas nul."
+						},
+						{
+							"answer": "x\\ln x-x{{eval:(-1)-y;+}}",
+							"label": "Différence dans le mauvais sens",
+							"message": "La constante est $G(1)-F(1)$, dans cet ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F$ et $G$ sont deux primitives de $f$ sur un intervalle : $G(x)=F(x)+k$.",
+					"$F(1)=1\\times\\ln 1-1={{eval:-1}}$ et $G(1)={{y}}$, donc $k={{y}}-{{eval:-1;()}}={{eval:y-(-1)}}$.",
+					"$G(x)=x\\ln x-x{{eval:y-(-1);+}}$."
+				]
+			},
+			"hint": "Deux primitives d'une même fonction sur un intervalle diffèrent d'une constante : $G(x)=F(x)+k$. Trouve $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "La fonction $F$ définie sur $\\mathbb{R}$ par $F(x)={{a}}x\\sin x+{{a}}\\cos x$ est une primitive d'une fonction $f$.\n\n$G$ est la primitive de $f$ sur $\\mathbb{R}$ telle que $G(0)={{y}}$.\n\n$G(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != a", "y != 2*a", "2*y != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x\\sin x+{{a}}\\cos x{{eval:y-(a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x\\sin x+{{a}}\\cos x",
+							"label": "G = F",
+							"message": "$F(0)={{eval:a}}$, et pas ${{y}}$ : il faut ajouter une constante à $F$."
+						},
+						{
+							"answer": "{{a}}x\\sin x+{{a}}\\cos x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : $F(0)$ n'est pas nul."
+						},
+						{
+							"answer": "{{a}}x\\sin x+{{a}}\\cos x{{eval:(a)-y;+}}",
+							"label": "Différence dans le mauvais sens",
+							"message": "La constante est $G(0)-F(0)$, dans cet ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F$ et $G$ sont deux primitives de $f$ sur un intervalle : $G(x)=F(x)+k$.",
+					"$F(0)=0+{{a}}\\cos 0={{eval:a}}$ et $G(0)={{y}}$, donc $k={{y}}-{{eval:a;()}}={{eval:y-(a)}}$.",
+					"$G(x)={{a}}x\\sin x+{{a}}\\cos x{{eval:y-(a);+}}$."
+				]
+			},
+			"hint": "Deux primitives d'une même fonction sur un intervalle diffèrent d'une constante : $G(x)=F(x)+k$. Trouve $k$ avec la valeur donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"y": "3"
+			},
+			"answers": ["(2x-1)\\mathrm{e}^{ x }+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "G = F",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"y": "3"
+			},
+			"answers": ["(2x-1)\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F\\left( 0 \\right) = -1$, et pas $3$ : il faut ajouter une constante à $F$."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"y": "3"
+			},
+			"answers": ["(2x-1)\\mathrm{e}^{ x }+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : $F\\left( 0 \\right)$ n'est pas nul."
+			}
+		},
+		{
+			"description": "Différence dans le mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"y": "3"
+			},
+			"answers": ["(2x-1)\\mathrm{e}^{ x }-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante est $G\\left( 0 \\right) - F\\left( 0 \\right)$, dans cet ordre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"y": "3"
+			},
+			"answers": ["x\\ln x-x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "G = F",
+			"variationIndex": 1,
+			"variables": {
+				"y": "3"
+			},
+			"answers": ["x\\ln x-x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F\\left( 1 \\right) = -1$, et pas $3$ : il faut ajouter une constante à $F$."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 1,
+			"variables": {
+				"y": "3"
+			},
+			"answers": ["x\\ln x-x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : $F\\left( 1 \\right)$ n'est pas nul."
+			}
+		},
+		{
+			"description": "Différence dans le mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"y": "3"
+			},
+			"answers": ["x\\ln x-x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante est $G\\left( 1 \\right) - F\\left( 1 \\right)$, dans cet ordre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "7"
+			},
+			"answers": ["2x\\sin x+2\\cos x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "G = F",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "7"
+			},
+			"answers": ["2x\\sin x+2\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F\\left( 0 \\right) = 2$, et pas $7$ : il faut ajouter une constante à $F$."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "7"
+			},
+			"answers": ["2x\\sin x+2\\cos x+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : $F\\left( 0 \\right)$ n'est pas nul."
+			}
+		},
+		{
+			"description": "Différence dans le mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "7"
+			},
+			"answers": ["2x\\sin x+2\\cos x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante est $G\\left( 0 \\right) - F\\left( 0 \\right)$, dans cet ordre."
+			}
+		}
+	]
+}

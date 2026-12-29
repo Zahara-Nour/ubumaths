@@ -1,0 +1,474 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-367"
+	},
+	"title": "Écrire une équation d'un plan avec un vecteur normal : cas 1",
+	"description": "Un point et un vecteur normal donnés.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le plan $\\mathcal{P}$ passant par $A(1\\,;\\,2\\,;\\,-1)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3x-y+2z+1=0",
+					"expectedErrors": [
+						{
+							"answer": "3x-y+2z-1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3x-y+2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x+2y-z+1=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ a une équation de la forme $3x-y+2z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $3\\times1-2+2\\times(-1)+d=0$, donc $d=1$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 3x-y+2z+1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Un plan de vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a une équation $ax+by+cz+d=0$. On trouve $d$ avec un point du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le plan $\\mathcal{P}$ passant par $A(0\\,;\\,-3\\,;\\,2)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}2\\\\1\\\\4\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x+y+4z-5=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+y+4z+5=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x+y+4z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-3y+2z-5=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ a une équation de la forme $2x+y+4z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2\\times0+(-3)+4\\times2+d=0$, donc $d=-5$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x+y+4z-5=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Un plan de vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a une équation $ax+by+cz+d=0$. On trouve $d$ avec un point du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le plan $\\mathcal{P}$ passant par $A(4\\,;\\,1\\,;\\,3)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}1\\\\0\\\\-2\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x-2z+2=0",
+					"expectedErrors": [
+						{
+							"answer": "x-2z-2=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "x-2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "4x+y+3z+2=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ a une équation de la forme $x-2z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $4-2\\times3+d=0$, donc $d=2$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ x-2z+2=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Un plan de vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a une équation $ax+by+cz+d=0$. On trouve $d$ avec un point du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le plan $\\mathcal{P}$ passant par $A(-2\\,;\\,5\\,;\\,1)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}-1\\\\3\\\\1\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-x+3y+z-18=0",
+					"expectedErrors": [
+						{
+							"answer": "-x+3y+z+18=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "-x+3y+z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-2x+5y+z-18=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ a une équation de la forme $-x+3y+z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $-(-2)+3\\times5+1+d=0$, donc $d=-18$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ -x+3y+z-18=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Un plan de vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a une équation $ax+by+cz+d=0$. On trouve $d$ avec un point du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le plan $\\mathcal{P}$ passant par $A(3\\,;\\,-1\\,;\\,0)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}2\\\\5\\\\-3\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x+5y-3z-1=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+5y-3z+1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x+5y-3z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "3x-y-1=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ a une équation de la forme $2x+5y-3z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2\\times3+5\\times(-1)-3\\times0+d=0$, donc $d=-1$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x+5y-3z-1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Un plan de vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a une équation $ax+by+cz+d=0$. On trouve $d$ avec un point du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le plan $\\mathcal{P}$ passant par $A(1\\,;\\,-2\\,;\\,4)$ et de vecteur normal $\\vec{n}\\begin{pmatrix}0\\\\3\\\\-1\\end{pmatrix}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3y-z+10=0",
+					"expectedErrors": [
+						{
+							"answer": "3y-z-10=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3y-z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x-2y+4z+10=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ a une équation de la forme $3y-z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $3\\times(-2)-4+d=0$, donc $d=10$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 3y-z+10=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Un plan de vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a une équation $ax+by+cz+d=0$. On trouve $d$ avec un point du plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-y+2z+1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-y+2z-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3x-y+2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x+2y-z+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+y+4z-5=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+y+4z+5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2x+y+4z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-3y+2z-5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x-2z+2=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x-2z-2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x-2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4x+y+3z+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-x+3y+z-18=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-x+3y+z+18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-x+3y+z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2x+5y+z-18=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x+5y-3z-1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x+5y-3z+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x+5y-3z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3x-y-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3y-z+10=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3y-z-10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3y-z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["x-2y+4z+10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		}
+	]
+}

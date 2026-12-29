@@ -1,0 +1,190 @@
+{
+	"id": "319fdd47-f35d-44d8-9752-6077afb56522",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-469"
+	},
+	"title": "Trouver la solution constante de y′ = ay + b : cas 1",
+	"description": "Équation y′ = ay + b.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+						},
+						{
+							"answer": "{{eval:-a*m}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par $c$ et $y'$ par $0$ : $0={{a}}c{{eval:-a*m;+}}$.",
+					"${{a}}c={{eval:a*m}}$, donc $c={{m}}$."
+				]
+			},
+			"hint": "Une fonction constante $x\\mapsto c$ a une dérivée nulle : remplace $y$ par $c$ et $y'$ par $0$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{b;+}}$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["mod(b,a) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+						},
+						{
+							"answer": "{{eval:-a/b}}",
+							"label": "Quotient inversé",
+							"message": "On divise par le coefficient de $y$ : c'est ${{a}}$."
+						},
+						{
+							"answer": "{{eval:-b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par $c$ et $y'$ par $0$ : $0={{a}}c{{b;+}}$.",
+					"${{a}}c={{eval:-b}}$, donc $c={{eval:-b/a}}$."
+				]
+			},
+			"hint": "Une fonction constante $x\\mapsto c$ a une dérivée nulle : remplace $y$ par $c$ et $y'$ par $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le coefficient de $y$ : c'est $3$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $3$."
+			}
+		}
+	]
+}

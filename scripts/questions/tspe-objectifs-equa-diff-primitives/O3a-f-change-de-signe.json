@@ -1,0 +1,242 @@
+{
+	"id": "3204063a-7913-4aba-9632-6ba278f8505c",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TSPE-462"
+	},
+	"title": "Trouver les variations d'une primitive à partir d'une courbe : cas 1",
+	"description": "La courbe de f coupe l'axe des abscisses.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:r-3}} ; {{eval:r+7}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*3*(x-({{r}}))*exp(-(x-({{r}}))/2)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe {{if:s>0|en dessous puis au-dessus|au-dessus puis en dessous}} de l'axe des abscisses, qu'elle coupe en x = {{r}}, avec un sommet d'abscisse {{eval:r+2}}.\n```\n\n$F$ est une primitive de $f$ sur $\\mathbb{R}$.\n\n$F$ est croissante sur $?$\n\n$F$ est décroissante sur $?$\n\n$F$ a un {{if:s>0|minimum|maximum}} en $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-3..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où la courbe de $f$ est au-dessus de l'axe des abscisses, décroissante là où elle est en dessous."
+						},
+						{
+							"answer": "{{if:s>0|]-\\infty;{{eval:r+2}}]|[{{eval:r+2}};+\\infty[}}",
+							"label": "Variations de f",
+							"message": "Tu as lu les variations de $f$. Ce sont les signes de $f(x)$ qui donnent les variations de $F$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:s>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où la courbe de $f$ est au-dessus de l'axe des abscisses, décroissante là où elle est en dessous."
+						},
+						{
+							"answer": "{{if:s>0|[{{eval:r+2}};+\\infty[|]-\\infty;{{eval:r+2}}]}}",
+							"label": "Variations de f",
+							"message": "Tu as lu les variations de $f$. Ce sont les signes de $f(x)$ qui donnent les variations de $F$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+2}}",
+							"label": "Extremum de f",
+							"message": "C'est l'abscisse du sommet de la courbe de $f$. $F$ a un extremum là où $f$ s'annule en changeant de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f$. La courbe de $f$ coupe l'axe des abscisses en ${{r}}$ : elle est {{if:s>0|en dessous avant, au-dessus après|au-dessus avant, en dessous après}}.",
+					"$F$ est croissante sur ${{if:s>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}$ et décroissante sur ${{if:s>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}$ : elle a un {{if:s>0|minimum|maximum}} en ${{r}}$."
+				]
+			},
+			"hint": "$F'=f$ : les variations de $F$ se lisent sur le **signe** de $f$, donc sur la position de la courbe par rapport à l'axe des abscisses."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:p-3}} ; {{eval:p+7}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{p}}))*(x-({{eval:p+4}})))   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole tournée vers le {{if:s>0|haut|bas}}, qui coupe l'axe des abscisses en x = {{p}} et en x = {{eval:p+4}}.\n```\n\n$F$ est une primitive de $f$ sur $\\mathbb{R}$.\n\n$F$ est {{if:s>0|décroissante|croissante}} sur $?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-5..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{eval:p+4}}]",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|]-\\infty;{{eval:p+2}}]|]-\\infty;{{eval:p+2}}]}}",
+							"label": "Variations de f",
+							"message": "Tu as lu les variations de $f$. Ce sont les signes de $f(x)$ qui donnent les variations de $F$."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]\\cup[{{eval:p+4}};+\\infty[",
+							"label": "Autres intervalles",
+							"message": "C'est l'autre intervalle : $F$ est croissante là où la courbe de $f$ est au-dessus de l'axe des abscisses, décroissante là où elle est en dessous."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f$. La courbe de $f$ est {{if:s>0|en dessous|au-dessus}} de l'axe des abscisses entre ${{p}}$ et ${{eval:p+4}}$.",
+					"$f(x)$ y est {{if:s>0|négatif|positif}}, donc $F$ est {{if:s>0|décroissante|croissante}} sur $[{{p}};{{eval:p+4}}]$."
+				]
+			},
+			"hint": "$F'=f$ : les variations de $F$ se lisent sur le **signe** de $f$, donc sur la position de la courbe par rapport à l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "-1"
+			},
+			"answers": ["[-1;+\\infty[", "]-\\infty;-1]", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "-1"
+			},
+			"answers": ["]-\\infty;-1]", "]-\\infty;-1]", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où la courbe de $f$ est au-dessus de l'axe des abscisses, décroissante là où elle est en dessous."
+			}
+		},
+		{
+			"description": "Variations de f (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "-1"
+			},
+			"answers": ["]-\\infty;1]", "]-\\infty;-1]", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les variations de $f$. Ce sont les signes de $f\\left( x \\right)$ qui donnent les variations de $F$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "-1"
+			},
+			"answers": ["[-1;+\\infty[", "[-1;+\\infty[", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où la courbe de $f$ est au-dessus de l'axe des abscisses, décroissante là où elle est en dessous."
+			}
+		},
+		{
+			"description": "Variations de f (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "-1"
+			},
+			"answers": ["[-1;+\\infty[", "[1;+\\infty[", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les variations de $f$. Ce sont les signes de $f\\left( x \\right)$ qui donnent les variations de $F$."
+			}
+		},
+		{
+			"description": "Extremum de f (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"r": "-1"
+			},
+			"answers": ["[-1;+\\infty[", "]-\\infty;-1]", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse du sommet de la courbe de $f$. $F$ a un extremum là où $f$ s'annule en changeant de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"p": "-1"
+			},
+			"answers": ["[-1;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"p": "-1"
+			},
+			"answers": ["]-\\infty;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les variations de $f$. Ce sont les signes de $f\\left( x \\right)$ qui donnent les variations de $F$."
+			}
+		},
+		{
+			"description": "Autres intervalles",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"p": "-1"
+			},
+			"answers": ["]-\\infty;-1]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $F$ est croissante là où la courbe de $f$ est au-dessus de l'axe des abscisses, décroissante là où elle est en dessous."
+			}
+		}
+	]
+}

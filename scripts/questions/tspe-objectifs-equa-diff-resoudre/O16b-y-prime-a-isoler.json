@@ -1,0 +1,292 @@
+{
+	"id": "b6232594-1874-4f4c-9c0d-53d6fb55b1af",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-469"
+	},
+	"title": "Trouver la solution constante de y′ = ay + b : cas 2",
+	"description": "Équation écrite autrement.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+						},
+						{
+							"answer": "{{eval:a*m}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par $c$ et $y'$ par $0$ : ${{a}}c={{eval:a*m}}$.",
+					"Donc $c={{m}}$."
+				]
+			},
+			"hint": "Une fonction constante $x\\mapsto c$ a une dérivée nulle : remplace $y$ par $c$ et $y'$ par $0$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'={{a}}y{{eval:-a*m;+}}$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["p != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+						},
+						{
+							"answer": "{{eval:p*m}}",
+							"label": "Coefficient de y′ gardé",
+							"message": "$y'$ vaut $0$ : son coefficient ${{p}}$ ne joue aucun rôle."
+						},
+						{
+							"answer": "{{eval:-a*m}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par $c$ et $y'$ par $0$ : $0={{a}}c{{eval:-a*m;+}}$.",
+					"${{a}}c={{eval:a*m}}$, donc $c={{m}}$."
+				]
+			},
+			"hint": "Une fonction constante $x\\mapsto c$ a une dérivée nulle : remplace $y$ par $c$ et $y'$ par $0$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'{{b;+}}={{a}}y$$\n\nLa fonction constante solution de (E) est $x\\mapsto c$, avec $c=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["mod(b,a) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b/a}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{a}}$."
+						},
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Quotient inversé",
+							"message": "On divise par le coefficient de $y$ : c'est ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par $c$ et $y'$ par $0$ : ${{b}}={{a}}c$.",
+					"Donc $c={{eval:b/a}}$."
+				]
+			},
+			"hint": "Une fonction constante $x\\mapsto c$ a une dérivée nulle : remplace $y$ par $c$ et $y'$ par $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "2",
+				"m": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "2",
+				"m": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+			}
+		},
+		{
+			"description": "Coefficient de y′ gardé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "2",
+				"m": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'$ vaut $0$ : son coefficient $3$ ne joue aucun rôle."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "2",
+				"m": "4"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["-\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on résout l'équation obtenue avec $y'=0$."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le coefficient de $y$ : c'est $2$."
+			}
+		}
+	]
+}

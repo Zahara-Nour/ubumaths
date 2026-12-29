@@ -1,0 +1,317 @@
+{
+	"id": "b089cd0e-ab44-4c95-b88a-08efff756bd7",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-463"
+	},
+	"title": "Trouver une primitive d'un polynôme : cas 1",
+	"description": "Somme de termes.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^2{{b;+}}x{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|5|7"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7|-3|-5|-7"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/3}}x^3{{eval:b/2;+}}x^2{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "{{a}}x^2{{b;+}}x{{c;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $x\\mapsto x^n$ est $x\\mapsto\\dfrac{x^{n+1}}{n+1}$ : on cherche une primitive terme à terme.",
+					"$F(x)={{eval:a/3}}x^3{{eval:b/2;+}}x^2{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Prends une primitive de chaque terme : $x^n$ a pour primitive $\\dfrac{x^{n+1}}{n+1}$. Dérive ton résultat pour vérifier."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^3{{b;+}}x{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|8|12"
+				},
+				{
+					"name": "b",
+					"expression": "3..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/4}}x^4{{eval:b/2;+}}x^2{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "{{a}}x^3{{b;+}}x{{c;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $x\\mapsto x^n$ est $x\\mapsto\\dfrac{x^{n+1}}{n+1}$ : on cherche une primitive terme à terme.",
+					"$F(x)={{eval:a/4}}x^4{{eval:b/2;+}}x^2{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Prends une primitive de chaque terme : $x^n$ a pour primitive $\\dfrac{x^{n+1}}{n+1}$. Dérive ton résultat pour vérifier."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{x^2}{ {{p}} }{{b;+}}x{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8|-4|-6|-8"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{x^3}{ {{eval:3*p}} }{{eval:b/2;+}}x^2{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{x^2}{ {{p}} }{{b;+}}x{{c;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $x\\mapsto x^n$ est $x\\mapsto\\dfrac{x^{n+1}}{n+1}$ : on cherche une primitive terme à terme.",
+					"$F(x)=\\dfrac{x^3}{ {{eval:3*p}} }{{eval:b/2;+}}x^2{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Prends une primitive de chaque terme : $x^n$ a pour primitive $\\dfrac{x^{n+1}}{n+1}$. Dérive ton résultat pour vérifier."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^{ {{n}} }{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..6"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|10"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(n+1)}}x^{ {{eval:n+1}} }{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "{{a}}x^{ {{n}} }{{c;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $x\\mapsto x^n$ est $x\\mapsto\\dfrac{x^{n+1}}{n+1}$ : on cherche une primitive terme à terme.",
+					"$F(x)={{eval:a/(n+1)}}x^{ {{eval:n+1}} }{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Prends une primitive de chaque terme : $x^n$ a pour primitive $\\dfrac{x^{n+1}}{n+1}$. Dérive ton résultat pour vérifier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["\\frac{2}{3}x^3-\\frac{3}{2}x^2+5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["4x-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sans diviser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["2x^3-3x^2+5x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["\\frac{2}{3}x^3-\\frac{3}{2}x^2+5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "-2"
+			},
+			"answers": ["2x^4+\\frac{3}{2}x^2-2x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "-2"
+			},
+			"answers": ["24x^2+3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "divisé par l'ancien exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "-2"
+			},
+			"answers": ["\\frac{8}{3}x^4+3x^2-2x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{x^3}{ 6 }+2x^2+3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un demi oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["\\frac{x^3}{3}+2x^2+3x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["x+4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"a": "10",
+				"c": "-3"
+			},
+			"answers": ["2x^{ 5 }-3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"a": "10",
+				"c": "-3"
+			},
+			"answers": ["40x^3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sans diviser",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"a": "10",
+				"c": "-3"
+			},
+			"answers": ["10x^5-3x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

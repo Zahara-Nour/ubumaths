@@ -1,0 +1,226 @@
+{
+	"id": "0f8839f1-d62b-41b2-98c9-1fbd407ac39d",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-466"
+	},
+	"title": "Trouver la solution de y′ = ay + b avec une condition : cas 1",
+	"description": "Condition en 0.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f(0)={{y}}$ est définie par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["y != m", "y != -m", "abs(y-m) != 1", "abs(y+m) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-m}}\\mathrm{e}^{ {{a}}x }{{m;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{a}}x }{{m;+}}",
+							"label": "C = f(0)",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+						},
+						{
+							"answer": "{{eval:y+m}}\\mathrm{e}^{ {{a}}x }{{eval:-m;+}}",
+							"label": "Signe de la solution constante",
+							"message": "La solution constante de cette équation est ${{m}}$ : vérifie son signe."
+						},
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{a}}x }",
+							"label": "Solution constante oubliée",
+							"message": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }{{m;+}}$.",
+					"$f(0)=C{{m;+}}={{y}}$, donc $C={{eval:y-m}}$.",
+					"$f(x)={{eval:y-m}}\\mathrm{e}^{ {{a}}x }{{m;+}}$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, solution constante comprise. Trouve ensuite $C$ avec la condition."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f(0)={{y}}$ est définie par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["y != m", "y != -m", "abs(y-m) != 1", "abs(y+m) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-m}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}",
+							"label": "C = f(0)",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+						},
+						{
+							"answer": "{{eval:y+m}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:-m;+}}",
+							"label": "Signe de la solution constante",
+							"message": "La solution constante de cette équation est ${{m}}$ : vérifie son signe."
+						},
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{eval:-a}}x }",
+							"label": "Solution constante oubliée",
+							"message": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y{{eval:a*m;+}}$. Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$.",
+					"$f(0)=C{{m;+}}={{y}}$, donc $C={{eval:y-m}}$.",
+					"$f(x)={{eval:y-m}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, solution constante comprise. Trouve ensuite $C$ avec la condition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"y": "7"
+			},
+			"answers": ["4\\mathrm{e}^{ -2x }+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = f(0)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"y": "7"
+			},
+			"answers": ["7\\mathrm{e}^{ -2x }+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+			}
+		},
+		{
+			"description": "Signe de la solution constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"y": "7"
+			},
+			"answers": ["10\\mathrm{e}^{ -2x }-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La solution constante de cette équation est $3$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "Solution constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"y": "7"
+			},
+			"answers": ["7\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"y": "-5"
+			},
+			"answers": ["-7\\mathrm{e}^{ -3x }+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = f(0)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"y": "-5"
+			},
+			"answers": ["-5\\mathrm{e}^{ -3x }+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+			}
+		},
+		{
+			"description": "Signe de la solution constante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"y": "-5"
+			},
+			"answers": ["-3\\mathrm{e}^{ -3x }-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La solution constante de cette équation est $2$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "Solution constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"y": "-5"
+			},
+			"answers": ["-5\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les solutions de $y'=ay$ : il manque la solution constante."
+			}
+		}
+	]
+}

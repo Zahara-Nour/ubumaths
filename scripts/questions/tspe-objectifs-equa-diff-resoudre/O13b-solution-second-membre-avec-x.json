@@ -1,0 +1,389 @@
+{
+	"id": "375dac14-d92e-4421-b4a6-78e6b78430ce",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Reconnaître une solution d'une équation différentielle : cas 2",
+	"description": "Second membre qui contient x, quatre fonctions au choix.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=y+{{c}}\\mathrm{e}^{ x }$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto ({{c}}x{{q;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto {{c}}x\\mathrm{e}^{ x }{{q;+}}$\n- $x\\mapsto (x{{q;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto {{c}}\\mathrm{e}^{ x }$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Constante hors du produit",
+							"message": "$y'={{c}}\\mathrm{e}^{ x }+{{c}}x\\mathrm{e}^{ x }$, mais $y+{{c}}\\mathrm{e}^{ x }$ contient en plus ${{q}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Coefficient oublié",
+							"message": "$y'=y+\\mathrm{e}^{ x }$ : il manque le facteur ${{c}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Terme en x oublié",
+							"message": "$y'=y$ : le terme ${{c}}\\mathrm{e}^{ x }$ manque."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $y=({{c}}x{{q;+}})\\mathrm{e}^{ x }$, alors $y'={{c}}\\mathrm{e}^{ x }+({{c}}x{{q;+}})\\mathrm{e}^{ x }$.",
+					"C'est bien ${{c}}\\mathrm{e}^{ x }+y$ : l'égalité est vraie pour tout $x$."
+				]
+			},
+			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{p}}x{{q;+}}$\n- $x\\mapsto {{p}}x{{eval:-q;+}}$\n- $x\\mapsto {{eval:-p}}x{{q;+}}$\n- $x\\mapsto {{p}}\\mathrm{e}^{ {{a}}x }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["p-a*q != 0", "abs(p-a*q) > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe du nombre",
+							"message": "$y'={{p}}$, mais en remplaçant $y$ dans le second membre, on trouve ${{eval:p-2*a*q}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du coefficient",
+							"message": "$y'={{eval:-p}}$, mais en remplaçant $y$, il reste des $x$ dans le second membre."
+						},
+						{
+							"answer": "3",
+							"label": "Terme en x oublié",
+							"message": "$y'={{a}}y$ : les termes en $x$ de l'équation manquent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $y={{p}}x{{q;+}}$, alors $y'={{p}}$.",
+					"${{a}}y={{a}}({{p}}x{{q;+}})={{eval:a*p}}x{{eval:a*q;+}}$.",
+					"Donc ${{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}={{p}}=y'$ : l'égalité est vraie pour tout $x$."
+				]
+			},
+			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$xy'=y+{{c}}x$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\left]0\\,;+\\infty\\right[$ ?\n\n```choix\n- $x\\mapsto {{c}}x\\ln x$\n- $x\\mapsto {{c}}x\\ln x+{{c}}$\n- $x\\mapsto {{c}}\\ln x$\n- $x\\mapsto {{c}}x+\\ln x$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Constante ajoutée",
+							"message": "$xy'={{c}}x\\ln x+{{c}}x$, mais $y+{{c}}x$ contient en plus ${{c}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Facteur x oublié",
+							"message": "$xy'={{c}}$, mais $y+{{c}}x={{c}}\\ln x+{{c}}x$."
+						},
+						{
+							"answer": "3",
+							"label": "Somme au lieu de produit",
+							"message": "$xy'={{c}}x+1$, mais $y+{{c}}x={{eval:2*c}}x+\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $y={{c}}x\\ln x$, alors $y'={{c}}\\ln x+{{c}}x\\times\\dfrac{1}{x}={{c}}\\ln x+{{c}}$.",
+					"$xy'={{c}}x\\ln x+{{c}}x=y+{{c}}x$ : l'égalité est vraie pour tout $x>0$."
+				]
+			},
+			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=2xy$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ x^2 }$\n- $x\\mapsto \\mathrm{e}^{ x^2 }+{{k}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ 2x }$\n- $x\\mapsto {{k}}x^2$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Constante ajoutée",
+							"message": "$y'=2x\\mathrm{e}^{ x^2 }$, mais $2xy=2x\\mathrm{e}^{ x^2 }+{{eval:2*k}}x$."
+						},
+						{
+							"answer": "2",
+							"label": "Exposant dérivé",
+							"message": "$y'={{eval:2*k}}\\mathrm{e}^{ 2x }=2y$, et non $2xy$."
+						},
+						{
+							"answer": "3",
+							"label": "Exponentielle oubliée",
+							"message": "$y'={{eval:2*k}}x$, mais $2xy={{eval:2*k}}x^3$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $y={{k}}\\mathrm{e}^{ x^2 }$, alors $y'={{k}}\\times2x\\mathrm{e}^{ x^2 }$.",
+					"C'est bien $2xy$ : l'égalité est vraie pour tout $x$."
+				]
+			},
+			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante hors du produit",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=2\\mathrm{e}^{ x }+2x\\mathrm{e}^{ x }$, mais $y+2\\mathrm{e}^{ x }$ contient en plus $3$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=y+\\mathrm{e}^{ x }$ : il manque le facteur $2$."
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=y$ : le terme $2\\mathrm{e}^{ x }$ manque."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=3$, mais en remplaçant $y$ dans le second membre, on trouve $-1$."
+			}
+		},
+		{
+			"description": "Signe du coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=-3$, mais en remplaçant $y$, il reste des $x$ dans le second membre."
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=2y$ : les termes en $x$ de l'équation manquent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante ajoutée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$xy'=2x\\ln x+2x$, mais $y + 2 x$ contient en plus $2$."
+			}
+		},
+		{
+			"description": "Facteur x oublié",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$xy'=2$, mais $y+2x=2\\ln x+2x$."
+			}
+		},
+		{
+			"description": "Somme au lieu de produit",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$xy'=2x+1$, mais $y+2x=4x+\\ln x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante ajoutée",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=2x\\mathrm{e}^{ x^2 }$, mais $2xy=2x\\mathrm{e}^{ x^2 }+6x$."
+			}
+		},
+		{
+			"description": "Exposant dérivé",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=6\\mathrm{e}^{ 2x }=2y$, et non $2 x y$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=6x$, mais $2 x y = 6 x^3$."
+			}
+		}
+	]
+}

@@ -1,0 +1,556 @@
+{
+	"migration": "supabase/migrations/20261229093902_questions_tspe_objectifs_equa_diff_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c63d01f1-9d18-410e-8462-12c4ee0b87ec",
+			"title": "Reconnaître une primitive d'une fonction : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O1a-primitive-produit.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TSPE-462"]
+		},
+		{
+			"id": "9a5ca1c4-4f21-4694-98a6-cab64a185460",
+			"title": "Reconnaître une primitive d'une fonction : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O1b-primitive-composee.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TSPE-462"]
+		},
+		{
+			"id": "171e0243-cdaf-4191-bd09-4f0416c86b98",
+			"title": "Trouver une primitive à partir d'une autre primitive",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O2a-d-une-primitive-a-une-autre.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TSPE-602"]
+		},
+		{
+			"id": "3204063a-7913-4aba-9632-6ba278f8505c",
+			"title": "Trouver les variations d'une primitive à partir d'une courbe : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O3a-f-change-de-signe.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TSPE-462"]
+		},
+		{
+			"id": "02ee0bb5-ee8f-4a7f-86e9-173b1802f549",
+			"title": "Trouver les variations d'une primitive à partir d'une courbe : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O3b-f-garde-le-meme-signe.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TSPE-462"]
+		},
+		{
+			"id": "b089cd0e-ab44-4c95-b88a-08efff756bd7",
+			"title": "Trouver une primitive d'un polynôme : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O4a-somme-de-termes.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-463"]
+		},
+		{
+			"id": "e256f07a-164c-40ae-92ca-313d0146f307",
+			"title": "Trouver une primitive d'un polynôme : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O4b-produit-a-developper.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-463"]
+		},
+		{
+			"id": "15145b42-fe6e-447b-87ef-75b15c163c00",
+			"title": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O5a-un-sur-x.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-467"]
+		},
+		{
+			"id": "bc577ba3-01aa-40a0-90e5-6bc0414ad6aa",
+			"title": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O5b-un-sur-x-puissance-n.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-463"]
+		},
+		{
+			"id": "8d9cbd05-525f-428b-bec7-ba49558987d1",
+			"title": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 3",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O5c-un-sur-racine-de-x.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-603"]
+		},
+		{
+			"id": "6d1ab405-c5e7-42ef-9ec1-4b8a1de20ba5",
+			"title": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 4",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O5d-quotient-a-separer.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-467"]
+		},
+		{
+			"id": "1a6ae53c-c116-4f66-bb93-c43df16746f7",
+			"title": "Trouver une primitive avec eˣ, sin x ou cos x : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O6a-exponentielle.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-604"]
+		},
+		{
+			"id": "dd0e1201-eec0-4be3-9b15-03917afb18b1",
+			"title": "Trouver une primitive avec eˣ, sin x ou cos x : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O6b-sinus-et-cosinus.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-605"]
+		},
+		{
+			"id": "03d754b3-412d-45dc-bee5-6f74aa618499",
+			"title": "Trouver la primitive qui prend une valeur donnée : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O7a-condition-polynome.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-467"]
+		},
+		{
+			"id": "0865c8cb-0669-4584-aa41-9e81bce184de",
+			"title": "Trouver la primitive qui prend une valeur donnée : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O7b-condition-en-1.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-467"]
+		},
+		{
+			"id": "0511443f-88fb-4078-b1d4-109757143b15",
+			"title": "Trouver la primitive qui prend une valeur donnée : cas 3",
+			"fichier": "tspe-objectifs-equa-diff-primitives/O7c-condition-en-0.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-467"]
+		},
+		{
+			"id": "cb5143f1-55c9-42a4-b185-1ca7e5d7b1f3",
+			"title": "Trouver une primitive de la forme u′/u ou u′/√u : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-composees/O10a-u-prime-sur-u.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "ed31219e-457b-4e87-8195-3549805a1323",
+			"title": "Trouver une primitive de la forme u′/u ou u′/√u : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-composees/O10b-u-prime-sur-racine-de-u.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "f55cdb2a-e40b-4686-be73-f2e9bd69cb2a",
+			"title": "Trouver une primitive de la forme u′eᵘ : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-composees/O11a-exponentielle-d-une-fonction-affine.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "b2df91ff-3c2a-4d9a-93f4-42ea0c55865b",
+			"title": "Trouver une primitive de la forme u′eᵘ : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-composees/O11b-exponentielle-d-une-autre-fonction.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "f98bcf91-eab3-4510-ae39-68f94869b0cf",
+			"title": "Trouver une primitive de la forme u′ cos u ou u′ sin u : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-composees/O12a-cos-et-sin-d-une-fonction-affine.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "fe7f2a35-7287-4ca0-87a3-c1eebc48f63e",
+			"title": "Trouver une primitive de la forme u′ cos u ou u′ sin u : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-composees/O12b-cos-et-sin-d-une-autre-fonction.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "d3325120-354d-469b-b146-5a847887f808",
+			"title": "Choisir la forme à reconnaître pour trouver une primitive : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-composees/O8a-quelle-forme-quotient.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "1e51e098-5f59-480c-acc3-11dab2541b0b",
+			"title": "Choisir la forme à reconnaître pour trouver une primitive : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-composees/O8b-quelle-forme-produit.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "4539497c-2c95-45c3-971e-4553b6a86125",
+			"title": "Trouver une primitive de la forme u′uⁿ ou u′/u² : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-composees/O9a-u-prime-u-puissance-n.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "fee5b427-fb56-4b5d-9590-f0c25815cdc7",
+			"title": "Trouver une primitive de la forme u′uⁿ ou u′/u² : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-composees/O9b-u-prime-sur-u-carre.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "6f54bf2f-d0d9-4b5b-a702-689d3da40484",
+			"title": "Reconnaître une solution d'une équation différentielle : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O13a-solution-y-prime-ay-plus-b.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		},
+		{
+			"id": "375dac14-d92e-4421-b4a6-78e6b78430ce",
+			"title": "Reconnaître une solution d'une équation différentielle : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O13b-solution-second-membre-avec-x.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "ec50cdb1-a4ae-478c-8728-d1fe01ef13de",
+			"title": "Résoudre une équation différentielle y′ = f : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O14a-y-prime-egal-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": null,
+			"points": ["TSPE-461"]
+		},
+		{
+			"id": "a2b397e0-4350-484e-8109-021af551e944",
+			"title": "Résoudre une équation différentielle y′ = f : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O14b-y-prime-a-isoler.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": null,
+			"points": ["TSPE-461"]
+		},
+		{
+			"id": "57bd0ea4-189f-4999-a400-6477100d047d",
+			"title": "Résoudre une équation différentielle y′ = ay : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O15a-toutes-les-solutions.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TSPE-464"]
+		},
+		{
+			"id": "78ae392e-2e3b-462c-84d6-99dd4006252d",
+			"title": "Résoudre une équation différentielle y′ = ay : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O15b-y-prime-a-isoler.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TSPE-464"]
+		},
+		{
+			"id": "6a1090fa-ac43-4bf6-9acf-631e1f1f3aa1",
+			"title": "Résoudre une équation différentielle y′ = ay : cas 3",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O15c-avec-une-condition.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TSPE-464"]
+		},
+		{
+			"id": "319fdd47-f35d-44d8-9752-6077afb56522",
+			"title": "Trouver la solution constante de y′ = ay + b : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O16a-solution-constante.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-469"]
+		},
+		{
+			"id": "b6232594-1874-4f4c-9c0d-53d6fb55b1af",
+			"title": "Trouver la solution constante de y′ = ay + b : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O16b-y-prime-a-isoler.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-469"]
+		},
+		{
+			"id": "00bfe57e-9393-4d8c-af6d-e9d6ed4c9d22",
+			"title": "Résoudre une équation différentielle y′ = ay + b : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O17a-toutes-les-solutions.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-607"]
+		},
+		{
+			"id": "dfc50175-28d3-4de8-801f-a48046269544",
+			"title": "Résoudre une équation différentielle y′ = ay + b : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O17b-y-prime-a-isoler.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-607"]
+		},
+		{
+			"id": "0f8839f1-d62b-41b2-98c9-1fbd407ac39d",
+			"title": "Trouver la solution de y′ = ay + b avec une condition : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O18a-condition-en-0.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		},
+		{
+			"id": "31480eb9-e94f-4528-b1db-5da56c902764",
+			"title": "Trouver la solution de y′ = ay + b avec une condition : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-resoudre/O18b-condition-ailleurs.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		},
+		{
+			"id": "00fb3651-8d3d-43ab-8ce5-1823f032c3e7",
+			"title": "Choisir la démarche pour résoudre une équation différentielle : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O19a-equation-y-prime-egal-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": null,
+			"points": ["TSPE-461"]
+		},
+		{
+			"id": "774365fb-370a-4ff1-97a9-ed8f9ba3f211",
+			"title": "Choisir la démarche pour résoudre une équation différentielle : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O19b-equation-y-prime-egal-ay.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TSPE-464"]
+		},
+		{
+			"id": "5c24880a-f89c-4f23-9f2d-d1eeb71cff5e",
+			"title": "Choisir la démarche pour résoudre une équation différentielle : cas 3",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O19c-equation-y-prime-egal-ay-plus-b.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		},
+		{
+			"id": "472c2093-8828-4c49-af95-6f89a44a15ff",
+			"title": "Choisir la démarche pour résoudre une équation différentielle : cas 4",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O19d-equation-y-prime-egal-ay-plus-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "742110de-4457-42bd-92f2-264718f25b71",
+			"title": "Trouver une solution particulière de forme donnée : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O20a-fonction-affine.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "a9d2b09a-0a5e-4dba-9aee-f4b9599d58c0",
+			"title": "Trouver une solution particulière de forme donnée : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O20b-exponentielle-autre-exposant.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "8299e41d-3529-4c45-98df-16a2825b778b",
+			"title": "Trouver une solution particulière de forme donnée : cas 3",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O20c-exponentielle-meme-exposant.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "7d9bc829-b30d-4a90-8963-b973979a4dc2",
+			"title": "Trouver toutes les solutions à partir d'une solution particulière : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O21a-equation-directe.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "66827c8b-be96-48dc-9587-8a5b803cf826",
+			"title": "Trouver toutes les solutions à partir d'une solution particulière : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O21b-y-prime-a-isoler.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "46f4d3f9-207d-4360-9c66-efdc85060c53",
+			"title": "Trouver la solution de y′ = ay + f avec une condition : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O22a-condition-en-0.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "9f8c2d33-5fa3-4ca2-ad90-254334124b8e",
+			"title": "Trouver la solution de y′ = ay + f avec une condition : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-ay-plus-f/O22b-condition-ailleurs.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "79d39de8-26eb-4e6b-9e97-59b63fdac23f",
+			"title": "Reconnaître la courbe d'une solution : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O23a-solution-de-y-prime-ay.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "allure des courbes",
+			"points": ["TSPE-465"]
+		},
+		{
+			"id": "d9eef36d-31da-4004-bbfe-3b3fdca37065",
+			"title": "Reconnaître la courbe d'une solution : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O23b-solution-de-y-prime-ay-plus-b.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "allure des courbes",
+			"points": ["TSPE-465"]
+		},
+		{
+			"id": "0bc489c3-3f96-4ec9-a4db-a602845135e8",
+			"title": "Retrouver une équation différentielle à partir d'une courbe : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O24a-avec-une-tangente.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "allure des courbes",
+			"points": ["TSPE-465"]
+		},
+		{
+			"id": "bc3d4dcb-3365-491d-b3a3-02b908613673",
+			"title": "Retrouver une équation différentielle à partir d'une courbe : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O24b-avec-une-asymptote.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "allure des courbes",
+			"points": ["TSPE-465"]
+		},
+		{
+			"id": "10b04a0e-d4e9-48ea-bd72-a15bd3596d7c",
+			"title": "Traduire une situation par une équation différentielle : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O25a-proportionnelle-a-la-quantite.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TSPE-464"]
+		},
+		{
+			"id": "eca33a85-16ca-4e4d-8293-448db0844d75",
+			"title": "Traduire une situation par une équation différentielle : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O25b-proportionnelle-a-un-ecart.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		},
+		{
+			"id": "3ed2ef72-88a7-48a9-bf6d-29aedf6eaa99",
+			"title": "Traduire une situation par une équation différentielle : cas 3",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O25c-apport-constant-et-perte.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		},
+		{
+			"id": "e508a83a-df80-4cf7-ae4e-303fb3eeb8ad",
+			"title": "Exprimer une grandeur en fonction du temps : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O26a-equation-y-prime-ay.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TSPE-464"]
+		},
+		{
+			"id": "2b8b3b7d-6e89-498d-89d3-83888307e9a6",
+			"title": "Exprimer une grandeur en fonction du temps : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O26b-equation-y-prime-ay-plus-b.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		},
+		{
+			"id": "d34dbc36-3734-4770-bf74-6a0c893bbaad",
+			"title": "Trouver une durée ou une valeur limite : cas 1",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O27a-duree-pour-atteindre-un-seuil.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TSPE-464"]
+		},
+		{
+			"id": "5b840e33-3791-4abf-b418-9848bf0d41ff",
+			"title": "Trouver une durée ou une valeur limite : cas 2",
+			"fichier": "tspe-objectifs-equa-diff-problemes/O27b-valeur-limite.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TSPE-466"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

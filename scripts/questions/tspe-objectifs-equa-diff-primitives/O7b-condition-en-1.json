@@ -1,0 +1,313 @@
+{
+	"id": "0865c8cb-0669-4584-aa41-9e81bce184de",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-467"
+	},
+	"title": "Trouver la primitive qui prend une valeur donnée : cas 2",
+	"description": "Avec ln x, 1/x ou √x, condition en 1.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}} }{x}{{b;+}}$.\n\nLa primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ telle que $F(1)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != b", "y != a+b", "a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\ln x{{b;+}}x{{eval:y-(b);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\ln x{{b;+}}x",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(1)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{a}}\\ln x{{b;+}}x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par $1$ dans toute l'expression."
+						},
+						{
+							"answer": "{{a}}\\ln x{{b;+}}x{{eval:y-a-b;+}}",
+							"label": "ln 1 = 1",
+							"message": "$\\ln 1=0$, pas $1$ : recalcule la constante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}\\ln x{{b;+}}x+k$, avec $k$ constante.",
+					"$F(1)={{a}}\\ln 1{{b;+}}+k={{eval:b}}+k={{y}}$, donc $k={{eval:y-(b)}}$.",
+					"$F(x)={{a}}\\ln x{{b;+}}x{{eval:y-(b);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}} }{x^2}$.\n\nLa primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ telle que $F(1)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != -a", "y != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{ {{a}} }{x}{{eval:y-(-a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "-\\dfrac{ {{a}} }{x}",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(1)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "-\\dfrac{ {{a}} }{x}{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par $1$ dans toute l'expression."
+						},
+						{
+							"answer": "\\dfrac{ {{a}} }{x}{{eval:y-a;+}}",
+							"label": "Signe",
+							"message": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$ : dérive ton résultat, le signe ne va pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto -\\dfrac{ {{a}} }{x}+k$, avec $k$ constante.",
+					"$F(1)={{eval:-a}}+k={{y}}$, donc $k={{eval:y-(-a)}}$.",
+					"$F(x)=-\\dfrac{ {{a}} }{x}{{eval:y-(-a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}} }{\\sqrt{x}}$.\n\nLa primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ telle que $F(1)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != 2*a", "y != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}\\sqrt{x}{{eval:y-(2*a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}\\sqrt{x}",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(1)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{eval:2*a}}\\sqrt{x}{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par $1$ dans toute l'expression."
+						},
+						{
+							"answer": "{{a}}\\sqrt{x}{{eval:y-a;+}}",
+							"label": "2 oublié",
+							"message": "La dérivée de $\\sqrt{x}$ est $\\dfrac{1}{2\\sqrt{x}}$ : une primitive de $\\dfrac{1}{\\sqrt{x}}$ est $2\\sqrt{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{eval:2*a}}\\sqrt{x}+k$, avec $k$ constante.",
+					"$F(1)={{eval:2*a}}\\sqrt{1}+k={{eval:2*a}}+k={{y}}$, donc $k={{eval:y-(2*a)}}$.",
+					"$F(x)={{eval:2*a}}\\sqrt{x}{{eval:y-(2*a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\ln x+2x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\ln x+2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 1 \\right) = 7$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\ln x+2x+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $1$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "ln 1 = 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\ln x+2x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 1=0$, pas $1$ : recalcule la constante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"y": "3"
+			},
+			"answers": ["-\\dfrac{ 4 }{x}+7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"y": "3"
+			},
+			"answers": ["-\\dfrac{ 4 }{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 1 \\right) = 3$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"y": "3"
+			},
+			"answers": ["-\\dfrac{ 4 }{x}+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $1$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"y": "3"
+			},
+			"answers": ["\\dfrac{ 4 }{x}-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$ : dérive ton résultat, le signe ne va pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "1"
+			},
+			"answers": ["4\\sqrt{x}-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "1"
+			},
+			"answers": ["4\\sqrt{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 1 \\right) = 1$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "1"
+			},
+			"answers": ["4\\sqrt{x}+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $1$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"y": "1"
+			},
+			"answers": ["2\\sqrt{x}-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sqrt{x}$ est $\\dfrac{1}{2\\sqrt{x}}$ : une primitive de $\\dfrac{1}{\\sqrt{x}}$ est $2\\sqrt{x}$."
+			}
+		}
+	]
+}

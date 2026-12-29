@@ -1,0 +1,216 @@
+{
+	"id": "57bd0ea4-189f-4999-a400-6477100d047d",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TSPE-464"
+	},
+	"title": "Résoudre une équation différentielle y′ = ay : cas 1",
+	"description": "y′ = ay, toutes les solutions.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }",
+					"answerKind": "solution-ed",
+					"equation": "y'={{a}}y",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une équation $y'=ay$ avec $a={{a}}$ : les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$.",
+					"$f(x)=C\\mathrm{e}^{ {{a}}x }$."
+				]
+			},
+			"hint": "Les solutions de $y'=ay$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$. Repère $a$, avec son signe."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=\\dfrac{y}{ {{k}} }$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ x/{{k}} }",
+					"answerKind": "solution-ed",
+					"equation": "y'=\\dfrac{y}{ {{k}} }",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une équation $y'=ay$ avec $a=\\dfrac{1}{ {{k}} }$ : les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$.",
+					"$f(x)=C\\mathrm{e}^{ x/{{k}} }$."
+				]
+			},
+			"hint": "Les solutions de $y'=ay$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$. Repère $a$, avec son signe."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=-y$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ -x }",
+					"answerKind": "solution-ed",
+					"equation": "y'=-y",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une équation $y'=ay$ avec $a=-1$ : les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$.",
+					"$f(x)=C\\mathrm{e}^{ -x }$."
+				]
+			},
+			"hint": "Les solutions de $y'=ay$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ax}$. Repère $a$, avec son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["C\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["\\mathrm{e}^{ -3x }+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "autre lettre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["k\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ x/2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "inverse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\mathrm{e}^{ x/2 }+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["C\\mathrm{e}^{ -x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["C\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe devant",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["-C\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

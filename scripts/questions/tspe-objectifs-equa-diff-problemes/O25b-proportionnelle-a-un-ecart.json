@@ -1,0 +1,230 @@
+{
+	"id": "eca33a85-16ca-4e4d-8293-448db0844d75",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-466"
+	},
+	"title": "Traduire une situation par une équation différentielle : cas 2",
+	"description": "Vitesse proportionnelle à un écart.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un café à ${{n}}$ °C est posé dans une pièce à ${{T}}$ °C. On note $y(t)$ sa température, en degrés Celsius, au bout de $t$ minutes. Il refroidit : à chaque instant, sa vitesse de refroidissement, en degrés par minute, est égale à ${{eval:k/100;d}}$ fois l'écart entre sa température et celle de la pièce.\n\nComplète l'équation différentielle vérifiée par la fonction $y$ :\n\n$y'=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "70|75|80|85"
+				},
+				{
+					"name": "T",
+					"expression": "18..22"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:k/100;d}}(y-{{T}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/100;d}}(y-{{T}})",
+							"label": "Signe",
+							"message": "Le café est plus chaud que la pièce et il refroidit : $y-{{T}}$ est positif, $y'$ doit être négative."
+						},
+						{
+							"answer": "-{{eval:k/100;d}}y",
+							"label": "Température de la pièce oubliée",
+							"message": "La vitesse est proportionnelle à l'**écart** avec ${{T}}$, pas à la température."
+						},
+						{
+							"answer": "-{{eval:k/100;d}}y-{{T}}",
+							"label": "Parenthèses oubliées",
+							"message": "${{eval:k/100;d}}$ multiplie tout l'écart entre $y$ et ${{T}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart est $y-{{T}}$, positif. Le café refroidit, donc $y'$ est négative.",
+					"On obtient $y'=-{{eval:k/100;d}}(y-{{T}})$."
+				]
+			},
+			"hint": "Écris l'écart avec la température de la pièce, puis cherche le signe de $y'$ : la température augmente-t-elle ou diminue-t-elle ?"
+		},
+		{
+			"statement": "Un jus de fruits à ${{n}}$ °C sort du réfrigérateur, dans une pièce à ${{T}}$ °C. On note $y(t)$ sa température, en degrés Celsius, au bout de $t$ minutes. Il se réchauffe : à chaque instant, sa vitesse de réchauffement, en degrés par minute, est égale à ${{eval:k/100;d}}$ fois l'écart entre la température de la pièce et la sienne.\n\nComplète l'équation différentielle vérifiée par la fonction $y$ :\n\n$y'=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "4..7"
+				},
+				{
+					"name": "T",
+					"expression": "18..24"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:k/100;d}}(y-{{T}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/100;d}}(y-{{T}})",
+							"label": "Signe",
+							"message": "Le jus est plus froid que la pièce et il se réchauffe : $y-{{T}}$ est négatif, $y'$ doit être positive."
+						},
+						{
+							"answer": "-{{eval:k/100;d}}y",
+							"label": "Température de la pièce oubliée",
+							"message": "La vitesse est proportionnelle à l'**écart** avec ${{T}}$, pas à la température."
+						},
+						{
+							"answer": "-{{eval:k/100;d}}y-{{T}}",
+							"label": "Parenthèses oubliées",
+							"message": "${{eval:k/100;d}}$ multiplie tout l'écart entre $y$ et ${{T}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart est ${{T}}-y$, positif. Le jus se réchauffe, donc $y'$ est positive : $y'={{eval:k/100;d}}({{T}}-y)$.",
+					"On obtient $y'=-{{eval:k/100;d}}(y-{{T}})$."
+				]
+			},
+			"hint": "Écris l'écart avec la température de la pièce, puis cherche le signe de $y'$ : la température augmente-t-elle ou diminue-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["-0.05(y-20)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["0.05(y-20)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le café est plus chaud que la pièce et il refroidit : $y - 20$ est positif, $y'$ doit être négative."
+			}
+		},
+		{
+			"description": "Température de la pièce oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["-0.05y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La vitesse est proportionnelle à l'**écart** avec $20$, pas à la température."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["-0.05y-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0.05$ multiplie tout l'écart entre $y$ et $20$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "5",
+				"T": "20"
+			},
+			"answers": ["-0.05(y-20)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "5",
+				"T": "20"
+			},
+			"answers": ["0.05(y-20)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le jus est plus froid que la pièce et il se réchauffe : $y - 20$ est négatif, $y'$ doit être positive."
+			}
+		},
+		{
+			"description": "Température de la pièce oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "5",
+				"T": "20"
+			},
+			"answers": ["-0.05y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La vitesse est proportionnelle à l'**écart** avec $20$, pas à la température."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "5",
+				"T": "20"
+			},
+			"answers": ["-0.05y-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0.05$ multiplie tout l'écart entre $y$ et $20$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,219 @@
+{
+	"id": "e256f07a-164c-40ae-92ca-313d0146f307",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-463"
+	},
+	"title": "Trouver une primitive d'un polynôme : cas 2",
+	"description": "Produit à développer d'abord.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(x{{p;+}})({{q}}x{{r;+}})$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["r+p*q != 0", "abs(r+p*q) != 2", "abs(p*r) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q/3}}x^3{{eval:(r+p*q)/2;+}}x^2{{eval:p*r;+}}x",
+					"answerKind": "primitive",
+					"integrand": "(x{{p;+}})({{q}}x{{r;+}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive d'un produit n'est pas le produit des primitives : on développe d'abord. $f(x)={{q}}x^2{{eval:r+p*q;+}}x{{eval:p*r;+}}$.",
+					"$F(x)={{eval:q/3}}x^3{{eval:(r+p*q)/2;+}}x^2{{eval:p*r;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Développe d'abord : on ne connaît pas de formule pour une primitive d'un produit."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x({{a}}x^2{{b;+}})$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|8"
+				},
+				{
+					"name": "b",
+					"expression": "3..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/4}}x^4{{eval:b/2;+}}x^2",
+					"answerKind": "primitive",
+					"integrand": "x({{a}}x^2{{b;+}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive d'un produit n'est pas le produit des primitives : on développe d'abord. $f(x)={{a}}x^3{{b;+}}x$.",
+					"$F(x)={{eval:a/4}}x^4{{eval:b/2;+}}x^2$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Développe d'abord : on ne connaît pas de formule pour une primitive d'un produit."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{a}}x{{b;+}})^2$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2/3}}x^3{{eval:a*b;+}}x^2{{eval:b^2;+}}x",
+					"answerKind": "primitive",
+					"integrand": "({{a}}x{{b;+}})^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $f(x)={{eval:a^2}}x^2{{eval:2*a*b;+}}x{{eval:b^2;+}}$.",
+					"$F(x)={{eval:a^2/3}}x^3{{eval:a*b;+}}x^2{{eval:b^2;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Développe le carré, puis prends une primitive de chaque terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"r": "-3"
+			},
+			"answers": ["\\frac{2}{3}x^3-\\frac{1}{2}x^2-3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "produit des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"r": "-3"
+			},
+			"answers": ["(\\frac{x^2}{2}+x)(x^2-3x)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"r": "-3"
+			},
+			"answers": ["4x-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["\\frac{3}{4}x^4-\\frac{5}{2}x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "produit des primitives",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["\\frac{x^2}{2}(x^3-5x)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["9x^2-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\frac{4}{3}x^3-6x^2+9x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\frac{(2x-3)^3}{3}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["4(2x-3)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

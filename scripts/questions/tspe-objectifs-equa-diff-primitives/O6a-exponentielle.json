@@ -1,0 +1,219 @@
+{
+	"id": "1a6ae53c-c116-4f66-bb93-c43df16746f7",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-604"
+	},
+	"title": "Trouver une primitive avec eˣ, sin x ou cos x : cas 1",
+	"description": "Terme en eˣ.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{ x }{{eval:2*b;+}}x{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x^2{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "{{a}}\\mathrm{e}^{ x }{{eval:2*b;+}}x{{c;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $\\mathrm{e}^{ x }$ est $\\mathrm{e}^{ x }$, et on cherche une primitive des autres termes.",
+					"$F(x)={{a}}\\mathrm{e}^{ x }{{b;+}}x^2{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "La fonction exponentielle est sa propre dérivée : elle est donc aussi sa propre primitive."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}-{{a}}\\mathrm{e}^{ x }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}x-{{a}}\\mathrm{e}^{ x }",
+					"answerKind": "primitive",
+					"integrand": "{{c}}-{{a}}\\mathrm{e}^{ x }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $\\mathrm{e}^{ x }$ est $\\mathrm{e}^{ x }$, et on cherche une primitive des autres termes.",
+					"$F(x)={{c}}x-{{a}}\\mathrm{e}^{ x }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "La fonction exponentielle est sa propre dérivée : elle est donc aussi sa propre primitive."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ {{k}} }{{eval:3*b;+}}x^2$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ \\mathrm{e}^{ x } }{ {{k}} }{{b;+}}x^3",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ \\mathrm{e}^{ x } }{ {{k}} }{{eval:3*b;+}}x^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $\\mathrm{e}^{ x }$ est $\\mathrm{e}^{ x }$, et on cherche une primitive des autres termes.",
+					"$F(x)=\\dfrac{ \\mathrm{e}^{ x } }{ {{k}} }{{b;+}}x^3$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "La fonction exponentielle est sa propre dérivée : elle est donc aussi sa propre primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-4"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x^2-4x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-4"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "exposant augmenté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-4"
+			},
+			"answers": ["3\\frac{\\mathrm{e}^{ x+1 }}{x+1}+2x^2-4x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["5x-2\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["5x+2\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante gardée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["5-2\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "-2"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ x } }{ 2 }-2x^3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur inversé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "-2"
+			},
+			"answers": ["2\\mathrm{e}^{ x }-2x^3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "-2"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ x } }{ 2 }-12x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

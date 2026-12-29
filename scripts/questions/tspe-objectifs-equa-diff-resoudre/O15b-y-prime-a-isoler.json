@@ -1,0 +1,269 @@
+{
+	"id": "78ae392e-2e3b-462c-84d6-99dd4006252d",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TSPE-464"
+	},
+	"title": "Résoudre une équation différentielle y′ = ay : cas 2",
+	"description": "y′ à isoler d'abord.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y=0$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{eval:-a}}x }",
+					"answerKind": "solution-ed",
+					"equation": "y'+{{a}}y=0",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": ["On isole $y'$ : $y'={{eval:-a}}y$.", "$f(x)=C\\mathrm{e}^{ {{eval:-a}}x }$."]
+			},
+			"hint": "Isole d'abord $y'$ pour écrire l'équation sous la forme $y'=ay$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'+{{q}}y=0$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "q",
+					"expression": "2|3|5|7"
+				}
+			],
+			"conditions": ["p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ -{{q}}x/{{p}} }",
+					"answerKind": "solution-ed",
+					"equation": "{{p}}y'+{{q}}y=0",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'=-\\dfrac{ {{q}} }{ {{p}} }y$.",
+					"$f(x)=C\\mathrm{e}^{ -{{q}}x/{{p}} }$."
+				]
+			},
+			"hint": "Isole d'abord $y'$ pour écrire l'équation sous la forme $y'=ay$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'={{eval:p*a}}y$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }",
+					"answerKind": "solution-ed",
+					"equation": "{{p}}y'={{eval:p*a}}y",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": ["On divise par ${{p}}$ : $y'={{a}}y$.", "$f(x)=C\\mathrm{e}^{ {{a}}x }$."]
+			},
+			"hint": "Isole d'abord $y'$ pour écrire l'équation sous la forme $y'=ay$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{a}}y-y'=0$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }",
+					"answerKind": "solution-ed",
+					"equation": "{{a}}y-y'=0",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": ["On isole $y'$ : $y'={{a}}y$.", "$f(x)=C\\mathrm{e}^{ {{a}}x }$."]
+			},
+			"hint": "Isole d'abord $y'$ pour écrire l'équation sous la forme $y'=ay$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["C\\mathrm{e}^{ -4x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["C\\mathrm{e}^{ 4x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -4x }+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -3x/2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x/2 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "inverse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x/3 }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["C\\mathrm{e}^{ -6x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante ajoutée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3x }+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

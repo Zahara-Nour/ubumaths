@@ -1,0 +1,255 @@
+{
+	"id": "66827c8b-be96-48dc-9587-8a5b803cf826",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Trouver toutes les solutions à partir d'une solution particulière : cas 2",
+	"description": "y′ à isoler d'abord.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*p}}x{{eval:p+a*q;+}}$$\n\nLa fonction $g$ définie sur $\\mathbb{R}$ par $g(x)={{p}}x{{q;+}}$ est solution de (E).\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["p+a*q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{eval:-a}}x }+{{p}}x{{q;+}}",
+					"answerKind": "solution-ed",
+					"equation": "y'+{{a}}y={{eval:a*p}}x{{eval:p+a*q;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y{{eval:a*p;+}}x{{eval:p+a*q;+}}$. L'équation $y'={{eval:-a}}y$ a pour solutions les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }$.",
+					"On leur ajoute $g$ : $f(x)=C\\mathrm{e}^{ {{eval:-a}}x }+{{p}}x{{q;+}}$."
+				]
+			},
+			"hint": "Ajoute à $g$ toutes les solutions de l'équation $y'=ay$ associée. Isole d'abord $y'$ pour lire $a$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'={{eval:p*a}}y+{{eval:p*c}}\\mathrm{e}^{ {{a}}x }$$\n\nLa fonction $g$ définie sur $\\mathbb{R}$ par $g(x)={{c}}x\\mathrm{e}^{ {{a}}x }$ est solution de (E).\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }+{{c}}x\\mathrm{e}^{ {{a}}x }",
+					"answerKind": "solution-ed",
+					"equation": "{{p}}y'={{eval:p*a}}y+{{eval:p*c}}\\mathrm{e}^{ {{a}}x }",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{a}}y+{{c}}\\mathrm{e}^{ {{a}}x }$. L'équation $y'={{a}}y$ a pour solutions les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }$.",
+					"On leur ajoute $g$ : $f(x)=C\\mathrm{e}^{ {{a}}x }+{{c}}x\\mathrm{e}^{ {{a}}x }$."
+				]
+			},
+			"hint": "Ajoute à $g$ toutes les solutions de l'équation $y'=ay$ associée. Isole d'abord $y'$ pour lire $a$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }$$\n\nLa fonction $g$ définie sur $\\mathbb{R}$ par $g(x)={{A}}\\mathrm{e}^{ {{k}}x }$ est solution de (E).\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "A",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{eval:-a}}x }+{{A}}\\mathrm{e}^{ {{k}}x }",
+					"answerKind": "solution-ed",
+					"equation": "y'+{{a}}y={{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y+{{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }$. L'équation $y'={{eval:-a}}y$ a pour solutions les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }$.",
+					"On leur ajoute $g$ : $f(x)=C\\mathrm{e}^{ {{eval:-a}}x }+{{A}}\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "Ajoute à $g$ toutes les solutions de l'équation $y'=ay$ associée. Isole d'abord $y'$ pour lire $a$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }+3x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ 2x }+3x+5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "g oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "g multipliée par C",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["C(\\mathrm{e}^{ -2x }+3x+5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }+5x\\mathrm{e}^{ 3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ 6x }+5x\\mathrm{e}^{ 3x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "g oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4"
+			},
+			"answers": ["C\\mathrm{e}^{ -3x }+4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de l'exposant",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }+4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -3x }+4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

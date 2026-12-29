@@ -1,0 +1,224 @@
+{
+	"id": "5b840e33-3791-4abf-b418-9848bf0d41ff",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-466"
+	},
+	"title": "Trouver une durée ou une valeur limite : cas 2",
+	"description": "Valeur limite.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $y(t)$ la température d'un café, en degrés Celsius, au bout de $t$ minutes. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'=-{{eval:k/100;d}}y+{{eval:k*T/100;d}}$ et que $y(0)={{n}}$.\n\nDe quelle température le café se rapproche-t-il au bout d'un temps très long ?\n\n$?$ °C",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "70|75|80|85"
+				},
+				{
+					"name": "T",
+					"expression": "18..22"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite 0",
+							"message": "L'exponentielle tend vers $0$, mais il reste la solution constante."
+						},
+						{
+							"answer": "{{eval:k*T/100;d}}",
+							"label": "Nombre de l'équation",
+							"message": "C'est le nombre ajouté dans l'équation, pas la limite : cherche la solution constante."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur au départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution constante vérifie $0=-{{eval:k/100;d}}c+{{eval:k*T/100;d}}$, donc $c={{T}}$ : $y(t)=C\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}$.",
+					"Quand $t$ tend vers $+\\infty$, $\\mathrm{e}^{ -{{eval:k/100;d}}t }$ tend vers $0$ : $y(t)$ tend vers ${{T}}$."
+				]
+			},
+			"hint": "Écris la forme de $y(t)$, puis regarde ce que devient l'exponentielle quand $t$ tend vers $+\\infty$."
+		},
+		{
+			"statement": "On note $y(t)$ la quantité de médicament dans le sang d'un patient sous perfusion, en milligrammes, au bout de $t$ heures. On admet que $y$ est solution sur $[0\\,;+\\infty[$ de l'équation différentielle $y'=-{{eval:k/100;d}}y+{{eval:k*T/100;d}}$ et que $y(0)={{n}}$.\n\nDe quelle quantité se rapproche-t-on au bout d'un temps très long ?\n\n$?$ mg",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12|15|21|24"
+				},
+				{
+					"name": "T",
+					"expression": "50|100|200"
+				},
+				{
+					"name": "n",
+					"expression": "10|20|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite 0",
+							"message": "L'exponentielle tend vers $0$, mais il reste la solution constante."
+						},
+						{
+							"answer": "{{eval:k*T/100;d}}",
+							"label": "Nombre de l'équation",
+							"message": "C'est le nombre ajouté dans l'équation, pas la limite : cherche la solution constante."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur au départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution constante vérifie $0=-{{eval:k/100;d}}c+{{eval:k*T/100;d}}$, donc $c={{T}}$ : $y(t)=C\\mathrm{e}^{ -{{eval:k/100;d}}t }+{{T}}$.",
+					"Quand $t$ tend vers $+\\infty$, $\\mathrm{e}^{ -{{eval:k/100;d}}t }$ tend vers $0$ : $y(t)$ tend vers ${{T}}$."
+				]
+			},
+			"hint": "Écris la forme de $y(t)$, puis regarde ce que devient l'exponentielle quand $t$ tend vers $+\\infty$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite 0",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, mais il reste la solution constante."
+			}
+		},
+		{
+			"description": "Nombre de l'équation",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre ajouté dans l'équation, pas la limite : cherche la solution constante."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "80",
+				"T": "20"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite 0",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, mais il reste la solution constante."
+			}
+		},
+		{
+			"description": "Nombre de l'équation",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre ajouté dans l'équation, pas la limite : cherche la solution constante."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"T": "100",
+				"n": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ."
+			}
+		}
+	]
+}

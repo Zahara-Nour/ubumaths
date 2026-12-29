@@ -1,0 +1,208 @@
+{
+	"id": "02ee0bb5-ee8f-4a7f-86e9-173b1802f549",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TSPE-462"
+	},
+	"title": "Trouver les variations d'une primitive à partir d'une courbe : cas 2",
+	"description": "f garde un signe constant mais change de sens.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^2/2+1)   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole tournée vers le {{if:s>0|haut|bas}}, de sommet ({{h}} ; {{s}}), qui ne coupe pas l'axe des abscisses.\n```\n\n$F$ est une primitive de $f$ sur $\\mathbb{R}$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $F$ est {{if:s>0|croissante|décroissante}} sur $\\mathbb{R}$\n- $F$ est {{if:s>0|décroissante|croissante}} sur $\\mathbb{R}$\n- $F$ est décroissante sur $]-\\infty;{{h}}]$ et croissante sur $[{{h}};+\\infty[$\n- $F$ est croissante sur $]-\\infty;{{h}}]$ et décroissante sur $[{{h}};+\\infty[$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses : $F'(x)$ est {{if:s>0|positif|négatif}}."
+						},
+						{
+							"answer": "2",
+							"label": "Variations de f",
+							"message": "Ces variations en deux temps ne sont pas celles de $F$ : $f(x)$ ne change jamais de signe."
+						},
+						{
+							"answer": "3",
+							"label": "Variations de f",
+							"message": "Ces variations en deux temps ne sont pas celles de $F$ : $f(x)$ ne change jamais de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f$. La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses : $f(x)$ est {{if:s>0|positif|négatif}} pour tout $x$.",
+					"$F$ est donc {{if:s>0|croissante|décroissante}} sur $\\mathbb{R}$, même si $f$ change de sens de variation en ${{h}}$."
+				]
+			},
+			"hint": "$F'=f$ : les variations de $F$ se lisent sur le **signe** de $f$, donc sur la position de la courbe par rapport à l'axe des abscisses."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{s}}*(4*exp(-(x-({{h}}))^2/2)+1)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe en forme de cloche {{if:s>0|vers le haut|vers le bas}}, de sommet ({{h}} ; {{eval:5*s}}), qui ne coupe pas l'axe des abscisses.\n```\n\n$F$ est une primitive de $f$ sur $\\mathbb{R}$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $F$ est {{if:s>0|croissante|décroissante}} sur $\\mathbb{R}$\n- $F$ est {{if:s>0|décroissante|croissante}} sur $\\mathbb{R}$\n- $F$ est décroissante sur $]-\\infty;{{h}}]$ et croissante sur $[{{h}};+\\infty[$\n- $F$ est croissante sur $]-\\infty;{{h}}]$ et décroissante sur $[{{h}};+\\infty[$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses : $F'(x)$ est {{if:s>0|positif|négatif}}."
+						},
+						{
+							"answer": "2",
+							"label": "Variations de f",
+							"message": "Ces variations en deux temps ne sont pas celles de $F$ : $f(x)$ ne change jamais de signe."
+						},
+						{
+							"answer": "3",
+							"label": "Variations de f",
+							"message": "Ces variations en deux temps ne sont pas celles de $F$ : $f(x)$ ne change jamais de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f$. La courbe de $f$ est toujours {{if:s>0|au-dessus|en dessous}} de l'axe des abscisses : $f(x)$ est {{if:s>0|positif|négatif}} pour tout $x$.",
+					"$F$ est donc {{if:s>0|croissante|décroissante}} sur $\\mathbb{R}$, même si $f$ change de sens de variation en ${{h}}$."
+				]
+			},
+			"hint": "$F'=f$ : les variations de $F$ se lisent sur le **signe** de $f$, donc sur la position de la courbe par rapport à l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de $f$ est toujours au-dessus de l'axe des abscisses : $F'\\left( x \\right)$ est positif."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces variations en deux temps ne sont pas celles de $F$ : $f\\left( x \\right)$ ne change jamais de signe."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces variations en deux temps ne sont pas celles de $F$ : $f\\left( x \\right)$ ne change jamais de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de $f$ est toujours au-dessus de l'axe des abscisses : $F'\\left( x \\right)$ est positif."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces variations en deux temps ne sont pas celles de $F$ : $f\\left( x \\right)$ ne change jamais de signe."
+			}
+		},
+		{
+			"description": "Variations de f",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces variations en deux temps ne sont pas celles de $F$ : $f\\left( x \\right)$ ne change jamais de signe."
+			}
+		}
+	]
+}

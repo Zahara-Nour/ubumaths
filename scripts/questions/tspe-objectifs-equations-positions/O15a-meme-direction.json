@@ -1,0 +1,469 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-567"
+	},
+	"title": "Trouver la position relative de deux droites : cas 1",
+	"description": "Vecteurs directeurs colinéaires : parallèles ou confondues.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=1+2t\\\\y=-t\\\\z=2+t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=3-4s\\\\y=1+2s\\\\z=-2s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- confondues\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Il faudrait la même direction et un point commun."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait des directions différentes et aucun point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-4\\\\2\\\\-2\\end{pmatrix}$.",
+					"$\\vec{v}=-2\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(3\\,;\\,1\\,;\\,0)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=1$, qui correspond au point $(3\\,;\\,-1\\,;\\,3)$ : ce n'est pas $B$, donc $B$ n'est pas sur $d$.",
+					"Les droites sont **strictement parallèles**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche un point commun avec le système d'inconnues $t$ et $s$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=2+t\\\\y=1+3t\\\\z=-1-2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=4+2s\\\\y=7+6s\\\\z=-5-4s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- confondues\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Compare les vecteurs directeurs, puis cherche un point commun."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait des directions différentes et aucun point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}1\\\\3\\\\-2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}2\\\\6\\\\-4\\end{pmatrix}$.",
+					"$\\vec{v}=2\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(4\\,;\\,7\\,;\\,-5)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=2$, qui correspond au point $(4\\,;\\,7\\,;\\,-5)$ : c'est $B$, donc les droites ont un point commun.",
+					"Les droites sont **confondues**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche un point commun avec le système d'inconnues $t$ et $s$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=-t\\\\y=2+t\\\\z=1+3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=-1+s\\\\y=3-s\\\\z=5-3s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- confondues\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Il faudrait la même direction et un point commun."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait des directions différentes et aucun point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}-1\\\\1\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\-1\\\\-3\\end{pmatrix}$.",
+					"$\\vec{v}=-\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(-1\\,;\\,3\\,;\\,5)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=1$, qui correspond au point $(-1\\,;\\,3\\,;\\,4)$ : ce n'est pas $B$, donc $B$ n'est pas sur $d$.",
+					"Les droites sont **strictement parallèles**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche un point commun avec le système d'inconnues $t$ et $s$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=3+2t\\\\y=-1+2t\\\\z=-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=1-2s\\\\y=-3-2s\\\\z=1+s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- confondues\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Compare les vecteurs directeurs, puis cherche un point commun."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait des directions différentes et aucun point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}2\\\\2\\\\-1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-2\\\\-2\\\\1\\end{pmatrix}$.",
+					"$\\vec{v}=-\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(1\\,;\\,-3\\,;\\,1)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=-1$, qui correspond au point $(1\\,;\\,-3\\,;\\,1)$ : c'est $B$, donc les droites ont un point commun.",
+					"Les droites sont **confondues**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche un point commun avec le système d'inconnues $t$ et $s$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=-1+3t\\\\y=4\\\\z=2-t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=2+6s\\\\y=5\\\\z=1-2s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- confondues\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+						},
+						{
+							"answer": "2",
+							"label": "Confondues",
+							"message": "Il faudrait la même direction et un point commun."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait des directions différentes et aucun point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}3\\\\0\\\\-1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}6\\\\0\\\\-2\\end{pmatrix}$.",
+					"$\\vec{v}=2\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(2\\,;\\,5\\,;\\,1)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=1$, qui correspond au point $(2\\,;\\,4\\,;\\,1)$ : ce n'est pas $B$, donc $B$ n'est pas sur $d$.",
+					"Les droites sont **strictement parallèles**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche un point commun avec le système d'inconnues $t$ et $s$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les droites $d$ et $d'$ de représentations paramétriques :\n\n$$d : \\begin{cases}x=t\\\\y=-2t\\\\z=5+2t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$$d' : \\begin{cases}x=3-3s\\\\y=-6+6s\\\\z=11-6s\\end{cases}\\quad(s\\in\\mathbb{R})$$\n\nCes droites sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- confondues\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Compare les vecteurs directeurs, puis cherche un point commun."
+						},
+						{
+							"answer": "3",
+							"label": "Non coplanaires",
+							"message": "Il faudrait des directions différentes et aucun point commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs : $\\vec{u}\\begin{pmatrix}1\\\\-2\\\\2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-3\\\\6\\\\-6\\end{pmatrix}$.",
+					"$\\vec{v}=-3\\vec{u}$ : les droites ont la même direction.",
+					"Le point $B(3\\,;\\,-6\\,;\\,11)$ de $d'$ est-il sur $d$ ? La ligne de $x$ donne $t=3$, qui correspond au point $(3\\,;\\,-6\\,;\\,11)$ : c'est $B$, donc les droites ont un point commun.",
+					"Les droites sont **confondues**."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche un point commun avec le système d'inconnues $t$ et $s$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait la même direction et un point commun."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait des directions différentes et aucun point commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les vecteurs directeurs, puis cherche un point commun."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait des directions différentes et aucun point commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait la même direction et un point commun."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait des directions différentes et aucun point commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les vecteurs directeurs, puis cherche un point commun."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait des directions différentes et aucun point commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait la même direction et un point commun."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait des directions différentes et aucun point commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois lignes du système : y a-t-il un seul point commun ?"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les vecteurs directeurs, puis cherche un point commun."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait des directions différentes et aucun point commun."
+			}
+		}
+	]
+}

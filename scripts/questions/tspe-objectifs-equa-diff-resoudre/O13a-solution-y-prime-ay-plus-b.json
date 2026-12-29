@@ -1,0 +1,226 @@
+{
+	"id": "6f54bf2f-d0d9-4b5b-a702-689d3da40484",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-466"
+	},
+	"title": "Reconnaître une solution d'une équation différentielle : cas 1",
+	"description": "Équation y′ = ay + b, quatre fonctions au choix.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{eval:-m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{eval:-a*m;+}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de la constante",
+							"message": "$y'={{eval:k*a}}\\mathrm{e}^{ {{a}}x }$, mais ${{a}}y{{eval:-a*m;+}}={{eval:k*a}}\\mathrm{e}^{ {{a}}x }{{eval:-2*a*m;+}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de l'exposant",
+							"message": "$y'={{eval:-k*a}}\\mathrm{e}^{ {{eval:-a}}x }$, mais ${{a}}y{{eval:-a*m;+}}={{eval:k*a}}\\mathrm{e}^{ {{eval:-a}}x }$."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre de l'équation recopié",
+							"message": "$y'={{eval:k*a}}\\mathrm{e}^{ {{a}}x }$, mais ${{a}}y{{eval:-a*m;+}}={{eval:k*a}}\\mathrm{e}^{ {{a}}x }{{eval:-a*a*m-a*m;+}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $y={{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$, alors $y'={{eval:k*a}}\\mathrm{e}^{ {{a}}x }$.",
+					"${{a}}y={{eval:k*a}}\\mathrm{e}^{ {{a}}x }{{eval:a*m;+}}$.",
+					"Donc ${{a}}y{{eval:-a*m;+}}={{eval:k*a}}\\mathrm{e}^{ {{a}}x }=y'$ : l'égalité est vraie pour tout $x$."
+				]
+			},
+			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLaquelle de ces fonctions est solution de (E) sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{a}}x }{{m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:-m;+}}$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:a*m;+}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de l'exposant",
+							"message": "$y'={{eval:k*a}}\\mathrm{e}^{ {{a}}x }$ et $y'+{{a}}y={{eval:2*k*a}}\\mathrm{e}^{ {{a}}x }{{eval:a*m;+}}$ : l'exponentielle ne disparaît pas."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de la constante",
+							"message": "$y'+{{a}}y={{eval:-a*m}}$, et non ${{eval:a*m}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre de l'équation recopié",
+							"message": "$y'+{{a}}y={{eval:a*a*m}}$, et non ${{eval:a*m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $y={{k}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$, alors $y'={{eval:-k*a}}\\mathrm{e}^{ {{eval:-a}}x }$.",
+					"${{a}}y={{eval:k*a}}\\mathrm{e}^{ {{eval:-a}}x }{{eval:a*m;+}}$.",
+					"Donc $y'+{{a}}y={{eval:a*m}}$ : l'égalité est vraie pour tout $x$."
+				]
+			},
+			"hint": "Pour chaque fonction, calcule sa dérivée, puis remplace $y$ et $y'$ dans l'équation : l'égalité doit être vraie pour tout $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=8\\mathrm{e}^{ 2x }$, mais $2y-6=8\\mathrm{e}^{ 2x }-12$."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=-8\\mathrm{e}^{ -2x }$, mais $2y-6=8\\mathrm{e}^{ -2x }$."
+			}
+		},
+		{
+			"description": "Nombre de l'équation recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=8\\mathrm{e}^{ 2x }$, mais $2y-6=8\\mathrm{e}^{ 2x }-18$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'=12\\mathrm{e}^{ 3x }$ et $y'+3y=24\\mathrm{e}^{ 3x }+6$ : l'exponentielle ne disparaît pas."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'+3y=-6$, et non $6$."
+			}
+		},
+		{
+			"description": "Nombre de l'équation recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$y'+3y=18$, et non $6$."
+			}
+		}
+	]
+}

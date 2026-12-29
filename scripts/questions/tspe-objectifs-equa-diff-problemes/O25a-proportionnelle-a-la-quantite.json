@@ -1,0 +1,178 @@
+{
+	"id": "10b04a0e-d4e9-48ea-bd72-a15bd3596d7c",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TSPE-464"
+	},
+	"title": "Traduire une situation par une équation différentielle : cas 1",
+	"description": "Vitesse proportionnelle à la quantité.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $y(t)$ la masse, en grammes, d'une substance radioactive au bout de $t$ années. Au départ, il y en a ${{n}}$ grammes. Cette masse diminue : à chaque instant, sa vitesse de diminution, en grammes par an, est égale à ${{eval:k/100;d}}$ fois la masse présente.\n\nComplète l'équation différentielle vérifiée par la fonction $y$ :\n\n$y'=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "100|200|300|500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:k/100;d}}y",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/100;d}}y",
+							"label": "Signe",
+							"message": "La quantité diminue : $y'$ est négative."
+						},
+						{
+							"answer": "-{{eval:k*n/100;d}}",
+							"label": "Quantité de départ",
+							"message": "« Proportionnelle à la quantité présente » veut dire que ${{eval:k/100;d}}$ multiplie $y$, et pas seulement la quantité de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La masse diminue : $y'$ est négative.",
+					"La vitesse vaut ${{eval:k/100;d}}$ fois la masse présente $y$ : $y'=-{{eval:k/100;d}}y$."
+				]
+			},
+			"hint": "$y'$ est la vitesse de variation : positive si la quantité augmente, négative si elle diminue. Traduis la phrase qui décrit cette vitesse."
+		},
+		{
+			"statement": "On note $y(t)$ le nombre de bactéries, en milliers, dans une culture au bout de $t$ heures. Au départ, il y en a ${{n}}$ milliers. Ce nombre augmente : à chaque instant, sa vitesse d'augmentation, en milliers par heure, est égale à ${{eval:k/100;d}}$ fois le nombre de bactéries présentes.\n\nComplète l'équation différentielle vérifiée par la fonction $y$ :\n\n$y'=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12|15|21|24|32|35"
+				},
+				{
+					"name": "n",
+					"expression": "10|20|30|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/100;d}}y",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:k/100;d}}y",
+							"label": "Signe",
+							"message": "La quantité augmente : $y'$ est positive."
+						},
+						{
+							"answer": "{{eval:k*n/100;d}}",
+							"label": "Quantité de départ",
+							"message": "« Proportionnelle à la quantité présente » veut dire que ${{eval:k/100;d}}$ multiplie $y$, et pas seulement la quantité de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de bactéries augmente : $y'$ est positive.",
+					"La vitesse vaut ${{eval:k/100;d}}$ fois le nombre présent $y$ : $y'={{eval:k/100;d}}y$."
+				]
+			},
+			"hint": "$y'$ est la vitesse de variation : positive si la quantité augmente, négative si elle diminue. Traduis la phrase qui décrit cette vitesse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200"
+			},
+			"answers": ["-0.03y"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200"
+			},
+			"answers": ["0.03y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité diminue : $y'$ est négative."
+			}
+		},
+		{
+			"description": "Quantité de départ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "200"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Proportionnelle à la quantité présente » veut dire que $0.03$ multiplie $y$, et pas seulement la quantité de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "21",
+				"n": "20"
+			},
+			"answers": ["0.21y"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "21",
+				"n": "20"
+			},
+			"answers": ["-0.21y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité augmente : $y'$ est positive."
+			}
+		},
+		{
+			"description": "Quantité de départ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "21",
+				"n": "20"
+			},
+			"answers": ["4.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Proportionnelle à la quantité présente » veut dire que $0.21$ multiplie $y$, et pas seulement la quantité de départ."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

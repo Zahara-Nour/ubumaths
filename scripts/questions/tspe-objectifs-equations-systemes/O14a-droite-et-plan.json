@@ -1,0 +1,367 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-568"
+	},
+	"title": "Interpréter géométriquement les solutions d'un système : cas 1",
+	"description": "Une droite et un plan.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche les points communs à une droite $d$, donnée par une représentation paramétrique de paramètre $t$, et à un plan $\\mathcal{P}$. En remplaçant $x$, $y$ et $z$ dans l'équation de $\\mathcal{P}$, on obtient :\n\n$$0t+3=0$$\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $\\mathcal{P}$ ont un seul point commun\n- $d$ est strictement parallèle à $\\mathcal{P}$\n- $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul point commun",
+							"message": "Il faut une seule valeur de $t$ : compte les solutions."
+						},
+						{
+							"answer": "2",
+							"label": "Contenue dans le plan",
+							"message": "Il faudrait que toutes les valeurs de $t$ conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucune valeur de $t$ ne convient : il n'y a aucun point commun.",
+					"Conclusion : **la droite est strictement parallèle au plan**."
+				]
+			},
+			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."
+		},
+		{
+			"statement": "On cherche les points communs à une droite $d$, donnée par une représentation paramétrique de paramètre $t$, et à un plan $\\mathcal{P}$. En remplaçant $x$, $y$ et $z$ dans l'équation de $\\mathcal{P}$, on obtient :\n\n$$2t-6=0$$\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $\\mathcal{P}$ ont un seul point commun\n- $d$ est strictement parallèle à $\\mathcal{P}$\n- $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèle",
+							"message": "Il faudrait que l'équation n'ait aucune solution."
+						},
+						{
+							"answer": "2",
+							"label": "Contenue dans le plan",
+							"message": "Il faudrait que toutes les valeurs de $t$ conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une seule valeur convient, $t=3$ : elle donne un seul point commun.",
+					"Conclusion : **la droite et le plan ont un seul point commun**."
+				]
+			},
+			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."
+		},
+		{
+			"statement": "On cherche les points communs à une droite $d$, donnée par une représentation paramétrique de paramètre $t$, et à un plan $\\mathcal{P}$. En remplaçant $x$, $y$ et $z$ dans l'équation de $\\mathcal{P}$, on obtient :\n\n$$0t=0$$\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $\\mathcal{P}$ ont un seul point commun\n- $d$ est strictement parallèle à $\\mathcal{P}$\n- $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul point commun",
+							"message": "Il faut une seule valeur de $t$ : compte les solutions."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèle",
+							"message": "Il faudrait que l'équation n'ait aucune solution."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Toutes les valeurs de $t$ conviennent : tous les points de la droite sont dans le plan.",
+					"Conclusion : **la droite est contenue dans le plan**."
+				]
+			},
+			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."
+		},
+		{
+			"statement": "On cherche les points communs à une droite $d$, donnée par une représentation paramétrique de paramètre $t$, et à un plan $\\mathcal{P}$. En remplaçant $x$, $y$ et $z$ dans l'équation de $\\mathcal{P}$, on obtient :\n\n$$5t=0$$\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $\\mathcal{P}$ ont un seul point commun\n- $d$ est strictement parallèle à $\\mathcal{P}$\n- $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèle",
+							"message": "Il faudrait que l'équation n'ait aucune solution."
+						},
+						{
+							"answer": "2",
+							"label": "Contenue dans le plan",
+							"message": "Il faudrait que toutes les valeurs de $t$ conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une seule valeur convient, $t=0$ : elle donne un seul point commun.",
+					"Conclusion : **la droite et le plan ont un seul point commun**."
+				]
+			},
+			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."
+		},
+		{
+			"statement": "On cherche les points communs à une droite $d$, donnée par une représentation paramétrique de paramètre $t$, et à un plan $\\mathcal{P}$. En remplaçant $x$, $y$ et $z$ dans l'équation de $\\mathcal{P}$, on obtient :\n\n$$4+3t=3t-1$$\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $\\mathcal{P}$ ont un seul point commun\n- $d$ est strictement parallèle à $\\mathcal{P}$\n- $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul point commun",
+							"message": "Il faut une seule valeur de $t$ : compte les solutions."
+						},
+						{
+							"answer": "2",
+							"label": "Contenue dans le plan",
+							"message": "Il faudrait que toutes les valeurs de $t$ conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation devient $4=-1$ : aucune valeur de $t$ ne convient, il n'y a aucun point commun.",
+					"Conclusion : **la droite est strictement parallèle au plan**."
+				]
+			},
+			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."
+		},
+		{
+			"statement": "On cherche les points communs à une droite $d$, donnée par une représentation paramétrique de paramètre $t$, et à un plan $\\mathcal{P}$. En remplaçant $x$, $y$ et $z$ dans l'équation de $\\mathcal{P}$, on obtient :\n\n$$2t+5=5+2t$$\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $d$ et $\\mathcal{P}$ ont un seul point commun\n- $d$ est strictement parallèle à $\\mathcal{P}$\n- $d$ est contenue dans $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul point commun",
+							"message": "Il faut une seule valeur de $t$ : compte les solutions."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèle",
+							"message": "Il faudrait que l'équation n'ait aucune solution."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'égalité est vraie pour toutes les valeurs de $t$ : tous les points de la droite sont dans le plan.",
+					"Conclusion : **la droite est contenue dans le plan**."
+				]
+			},
+			"hint": "Combien de valeurs de $t$ conviennent ? Chacune donne un point commun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul point commun",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut une seule valeur de $t$ : compte les solutions."
+			}
+		},
+		{
+			"description": "Contenue dans le plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toutes les valeurs de $t$ conviennent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que l'équation n'ait aucune solution."
+			}
+		},
+		{
+			"description": "Contenue dans le plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toutes les valeurs de $t$ conviennent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul point commun",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut une seule valeur de $t$ : compte les solutions."
+			}
+		},
+		{
+			"description": "Strictement parallèle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que l'équation n'ait aucune solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que l'équation n'ait aucune solution."
+			}
+		},
+		{
+			"description": "Contenue dans le plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toutes les valeurs de $t$ conviennent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul point commun",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut une seule valeur de $t$ : compte les solutions."
+			}
+		},
+		{
+			"description": "Contenue dans le plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toutes les valeurs de $t$ conviennent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul point commun",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut une seule valeur de $t$ : compte les solutions."
+			}
+		},
+		{
+			"description": "Strictement parallèle",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que l'équation n'ait aucune solution."
+			}
+		}
+	]
+}

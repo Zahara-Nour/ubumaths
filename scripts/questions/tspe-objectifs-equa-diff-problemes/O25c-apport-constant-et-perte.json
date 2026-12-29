@@ -1,0 +1,250 @@
+{
+	"id": "3ed2ef72-88a7-48a9-bf6d-29aedf6eaa99",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-466"
+	},
+	"title": "Traduire une situation par une équation différentielle : cas 3",
+	"description": "Apport constant et perte proportionnelle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un patient reçoit un médicament par perfusion, au débit constant de ${{r}}$ mg par heure. On note $y(t)$ la quantité de médicament dans son sang, en milligrammes, au bout de $t$ heures. En même temps, son corps en élimine : à chaque instant, la vitesse d'élimination, en milligrammes par heure, est égale à ${{eval:k/100;d}}$ fois la quantité présente.\n\nComplète l'équation différentielle vérifiée par la fonction $y$ :\n\n$y'=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..30"
+				},
+				{
+					"name": "k",
+					"expression": "12|15|21|24|32|35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}-{{eval:k/100;d}}y",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}+{{eval:k/100;d}}y",
+							"label": "Signe de la perte",
+							"message": "Ce qui est perdu fait diminuer $y$ : ce terme se soustrait."
+						},
+						{
+							"answer": "-{{eval:k/100;d}}y",
+							"label": "Apport oublié",
+							"message": "Il manque l'apport constant de ${{r}}$."
+						},
+						{
+							"answer": "{{r}}-{{eval:k/100;d}}",
+							"label": "Perte constante",
+							"message": "La perte dépend de la quantité présente : ${{eval:k/100;d}}$ multiplie $y$."
+						},
+						{
+							"answer": "{{eval:k/100;d}}y-{{r}}",
+							"label": "Signes échangés",
+							"message": "L'apport fait augmenter $y$, la perte fait diminuer $y$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'apport ajoute ${{r}}$ à chaque unité de temps. La perte retire ${{eval:k/100;d}}y$.",
+					"$y'={{r}}-{{eval:k/100;d}}y$."
+				]
+			},
+			"hint": "Compte ce qui arrive et ce qui part à chaque instant : $y'$ est la différence des deux."
+		},
+		{
+			"statement": "Un bassin reçoit de l'eau au débit constant de ${{r}}$ litres par minute. On note $y(t)$ le volume d'eau dans le bassin, en litres, au bout de $t$ minutes. En même temps, le bassin fuit : à chaque instant, le débit de la fuite, en litres par minute, est égal à ${{eval:k/100;d}}$ fois le volume présent.\n\nComplète l'équation différentielle vérifiée par la fonction $y$ :\n\n$y'=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "5..30"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}-{{eval:k/100;d}}y",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}+{{eval:k/100;d}}y",
+							"label": "Signe de la perte",
+							"message": "Ce qui est perdu fait diminuer $y$ : ce terme se soustrait."
+						},
+						{
+							"answer": "-{{eval:k/100;d}}y",
+							"label": "Apport oublié",
+							"message": "Il manque l'apport constant de ${{r}}$."
+						},
+						{
+							"answer": "{{r}}-{{eval:k/100;d}}",
+							"label": "Perte constante",
+							"message": "La perte dépend de la quantité présente : ${{eval:k/100;d}}$ multiplie $y$."
+						},
+						{
+							"answer": "{{eval:k/100;d}}y-{{r}}",
+							"label": "Signes échangés",
+							"message": "L'apport fait augmenter $y$, la perte fait diminuer $y$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'apport ajoute ${{r}}$ à chaque unité de temps. La perte retire ${{eval:k/100;d}}y$.",
+					"$y'={{r}}-{{eval:k/100;d}}y$."
+				]
+			},
+			"hint": "Compte ce qui arrive et ce qui part à chaque instant : $y'$ est la différence des deux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10",
+				"k": "15"
+			},
+			"answers": ["10-0.15y"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la perte",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10",
+				"k": "15"
+			},
+			"answers": ["10+0.15y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce qui est perdu fait diminuer $y$ : ce terme se soustrait."
+			}
+		},
+		{
+			"description": "Apport oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10",
+				"k": "15"
+			},
+			"answers": ["-0.15y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque l'apport constant de $10$."
+			}
+		},
+		{
+			"description": "Perte constante",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10",
+				"k": "15"
+			},
+			"answers": ["10-0.15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La perte dépend de la quantité présente : $0.15$ multiplie $y$."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"r": "10",
+				"k": "15"
+			},
+			"answers": ["0.15y-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'apport fait augmenter $y$, la perte fait diminuer $y$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "12",
+				"k": "4"
+			},
+			"answers": ["12-0.04y"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la perte",
+			"variationIndex": 1,
+			"variables": {
+				"r": "12",
+				"k": "4"
+			},
+			"answers": ["12+0.04y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce qui est perdu fait diminuer $y$ : ce terme se soustrait."
+			}
+		},
+		{
+			"description": "Apport oublié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "12",
+				"k": "4"
+			},
+			"answers": ["-0.04y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque l'apport constant de $12$."
+			}
+		},
+		{
+			"description": "Perte constante",
+			"variationIndex": 1,
+			"variables": {
+				"r": "12",
+				"k": "4"
+			},
+			"answers": ["12-0.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La perte dépend de la quantité présente : $0.04$ multiplie $y$."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "12",
+				"k": "4"
+			},
+			"answers": ["0.04y-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'apport fait augmenter $y$, la perte fait diminuer $y$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

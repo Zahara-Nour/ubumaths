@@ -1,0 +1,235 @@
+{
+	"id": "a2b397e0-4350-484e-8109-021af551e944",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f",
+		"point": "TSPE-461"
+	},
+	"title": "Résoudre une équation différentielle y′ = f : cas 2",
+	"description": "y′ à isoler d'abord.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'{{eval:-2*p*a;+}}x={{eval:p*b}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x^2{{b;+}}x+C",
+					"answerKind": "solution-ed",
+					"equation": "{{p}}y'{{eval:-2*p*a;+}}x={{eval:p*b}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : ${{p}}y'={{eval:2*p*a}}x{{eval:p*b;+}}$, donc $y'={{eval:2*a}}x{{b;+}}$.",
+					"On prend toutes les primitives : $f(x)={{a}}x^2{{b;+}}x+C$."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Ensuite, trouve toutes les primitives du second membre."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}\\mathrm{e}^{ x }={{b}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}x-{{a}}\\mathrm{e}^{ x }+C",
+					"answerKind": "solution-ed",
+					"equation": "y'+{{a}}\\mathrm{e}^{ x }={{b}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{b}}-{{a}}\\mathrm{e}^{ x }$.",
+					"On prend toutes les primitives : $f(x)={{b}}x-{{a}}\\mathrm{e}^{ x }+C$."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Ensuite, trouve toutes les primitives du second membre."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$xy'={{a}}+{{eval:2*b}}x^2$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\left]0\\,;+\\infty\\right[$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\ln x+{{b}}x^2+C",
+					"answerKind": "solution-ed",
+					"equation": "xy'={{a}}+{{eval:2*b}}x^2",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par $x$, qui n'est pas nul : $y'=\\dfrac{ {{a}} }{x}+{{eval:2*b}}x$.",
+					"On prend toutes les primitives : $f(x)={{a}}\\ln x+{{b}}x^2+C$."
+				]
+			},
+			"hint": "Isole d'abord $y'$. Ensuite, trouve toutes les primitives du second membre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["3x^2-4x+C"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["6x^2-8x+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["-3x^2-4x+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["3x^2-4x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2x-3\\mathrm{e}^{ x }+C"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2x+3\\mathrm{e}^{ x }+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2x-3\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3\\ln x+2x^2+C"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x non divisé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3x+\\frac{4}{3}x^3+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3\\ln x+2x^2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

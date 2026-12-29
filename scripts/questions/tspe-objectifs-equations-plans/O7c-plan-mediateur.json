@@ -1,0 +1,660 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-367"
+	},
+	"title": "Écrire une équation d'un plan sans vecteur normal donné : cas 3",
+	"description": "Plan médiateur d'un segment.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,2\\,;\\,0)$ et $B(3\\,;\\,0\\,;\\,4)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x-2y+4z-10=0",
+					"expectedErrors": [
+						{
+							"answer": "2x-2y+4z+2=0",
+							"label": "Plan passant par A",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "2x-2y+4z-22=0",
+							"label": "Plan passant par B",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "2x-2y+4z+10=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x-2y+4z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2x+y+2z-10=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan médiateur passe par le milieu $I$ de $[AB]$ et il est orthogonal à $(AB)$ : $I(2\\,;\\,1\\,;\\,2)$ et $\\overrightarrow{AB}\\begin{pmatrix}2\\\\-2\\\\4\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $2x-2y+4z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $2\\times2-2\\times1+4\\times2+d=0$, donc $d=-10$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x-2y+4z-10=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe ce plan ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-1\\,;\\,3\\,;\\,2)$ et $B(3\\,;\\,1\\,;\\,0)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x-2y-2z+2=0",
+					"expectedErrors": [
+						{
+							"answer": "4x-2y-2z+14=0",
+							"label": "Plan passant par A",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "4x-2y-2z-10=0",
+							"label": "Plan passant par B",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "4x-2y-2z-2=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x-2y-2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x+2y+z+2=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan médiateur passe par le milieu $I$ de $[AB]$ et il est orthogonal à $(AB)$ : $I(1\\,;\\,2\\,;\\,1)$ et $\\overrightarrow{AB}\\begin{pmatrix}4\\\\-2\\\\-2\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $4x-2y-2z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $4\\times1-2\\times2-2\\times1+d=0$, donc $d=2$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 4x-2y-2z+2=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe ce plan ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(2\\,;\\,-2\\,;\\,1)$ et $B(0\\,;\\,4\\,;\\,3)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2x+6y+2z-8=0",
+					"expectedErrors": [
+						{
+							"answer": "-2x+6y+2z+14=0",
+							"label": "Plan passant par A",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "-2x+6y+2z-30=0",
+							"label": "Plan passant par B",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "-2x+6y+2z+8=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "-2x+6y+2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x+y+2z-8=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan médiateur passe par le milieu $I$ de $[AB]$ et il est orthogonal à $(AB)$ : $I(1\\,;\\,1\\,;\\,2)$ et $\\overrightarrow{AB}\\begin{pmatrix}-2\\\\6\\\\2\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $-2x+6y+2z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $-2\\times1+6\\times1+2\\times2+d=0$, donc $d=-8$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ -2x+6y+2z-8=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe ce plan ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(0\\,;\\,1\\,;\\,-3)$ et $B(4\\,;\\,3\\,;\\,1)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+2y+4z-8=0",
+					"expectedErrors": [
+						{
+							"answer": "4x+2y+4z+10=0",
+							"label": "Plan passant par A",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "4x+2y+4z-26=0",
+							"label": "Plan passant par B",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "4x+2y+4z+8=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x+2y+4z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2x+2y-z-8=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan médiateur passe par le milieu $I$ de $[AB]$ et il est orthogonal à $(AB)$ : $I(2\\,;\\,2\\,;\\,-1)$ et $\\overrightarrow{AB}\\begin{pmatrix}4\\\\2\\\\4\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $4x+2y+4z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $4\\times2+2\\times2+4\\times(-1)+d=0$, donc $d=-8$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 4x+2y+4z-8=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe ce plan ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(5\\,;\\,0\\,;\\,2)$ et $B(1\\,;\\,2\\,;\\,-4)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-4x+2y-6z+4=0",
+					"expectedErrors": [
+						{
+							"answer": "-4x+2y-6z+32=0",
+							"label": "Plan passant par A",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "-4x+2y-6z-24=0",
+							"label": "Plan passant par B",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "-4x+2y-6z-4=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "-4x+2y-6z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "3x+y-z+4=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan médiateur passe par le milieu $I$ de $[AB]$ et il est orthogonal à $(AB)$ : $I(3\\,;\\,1\\,;\\,-1)$ et $\\overrightarrow{AB}\\begin{pmatrix}-4\\\\2\\\\-6\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $-4x+2y-6z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $-4\\times3+2\\times1-6\\times(-1)+d=0$, donc $d=4$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ -4x+2y-6z+4=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe ce plan ? Quel vecteur lui est normal ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-2\\,;\\,-1\\,;\\,1)$ et $B(2\\,;\\,5\\,;\\,3)$.\n\n$\\mathcal{P}$ est le plan médiateur du segment $[AB]$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+6y+2z-16=0",
+					"expectedErrors": [
+						{
+							"answer": "4x+6y+2z+12=0",
+							"label": "Plan passant par A",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+						},
+						{
+							"answer": "4x+6y+2z-44=0",
+							"label": "Plan passant par B",
+							"message": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+						},
+						{
+							"answer": "4x+6y+2z+16=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "4x+6y+2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2y+2z-16=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan médiateur passe par le milieu $I$ de $[AB]$ et il est orthogonal à $(AB)$ : $I(0\\,;\\,2\\,;\\,2)$ et $\\overrightarrow{AB}\\begin{pmatrix}4\\\\6\\\\2\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $4x+6y+2z+d=0$.",
+					"$I$ est dans $\\mathcal{P}$ : $4\\times0+6\\times2+2\\times2+d=0$, donc $d=-16$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 4x+6y+2z-16=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Par quel point de $[AB]$ passe ce plan ? Quel vecteur lui est normal ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-2y+4z-10=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-2y+4z+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Plan passant par B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-2y+4z-22=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-2y+4z+10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x-2y+4z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x+y+2z-10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-2y-2z+2=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-2y-2z+14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Plan passant par B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-2y-2z-10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-2y-2z-2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4x-2y-2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x+2y+z+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2x+6y+2z-8=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2x+6y+2z+14=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Plan passant par B",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2x+6y+2z-30=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2x+6y+2z+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2x+6y+2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["x+y+2z-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4x+2y+4z-8=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4x+2y+4z+10=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Plan passant par B",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4x+2y+4z-26=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4x+2y+4z+8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4x+2y+4z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2x+2y-z-8=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4x+2y-6z+4=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4x+2y-6z+32=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Plan passant par B",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4x+2y-6z-24=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4x+2y-6z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4x+2y-6z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3x+y-z+4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+6y+2z-16=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+6y+2z+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $A$."
+			}
+		},
+		{
+			"description": "Plan passant par B",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+6y+2z-44=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur passe par le milieu du segment, pas par $B$."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+6y+2z+16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4x+6y+2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2y+2z-16=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		}
+	]
+}

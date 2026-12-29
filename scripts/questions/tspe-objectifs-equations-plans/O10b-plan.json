@@ -1,0 +1,311 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-367"
+	},
+	"title": "Choisir la démarche pour représenter une droite ou un plan : cas 2",
+	"description": "Un plan à représenter.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,0\\,;\\,2)$ et $B(3\\,;\\,-1\\,;\\,4)$.\n\n$\\mathcal{E}$ est le plan médiateur de $[AB]$. Pour en écrire une équation cartésienne, on prend un point de $\\mathcal{E}$ et :\n\n```choix\nmelanger: non\n- un vecteur directeur de $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur directeur de $\\mathcal{E}$ formé avec deux points\n- un vecteur normal à $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur normal à $\\mathcal{E}$ formé avec deux points\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise origine du vecteur",
+							"message": "Ce vecteur n'est pas donné : il se calcule avec deux points."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ est normal au plan médiateur : on calcule ses coordonnées.",
+					"On prend donc **un vecteur normal formé avec deux points**."
+				]
+			},
+			"hint": "Une droite se représente avec un vecteur directeur, un plan avec un vecteur normal. Ce vecteur est-il déjà dans l'énoncé ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,0\\,;\\,2)$ et la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=2t\\\\y=5+t\\\\z=1-3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\n$\\mathcal{E}$ est le plan passant par $A$ et orthogonal à $d$. Pour en écrire une équation cartésienne, on prend un point de $\\mathcal{E}$ et :\n\n```choix\nmelanger: non\n- un vecteur directeur de $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur directeur de $\\mathcal{E}$ formé avec deux points\n- un vecteur normal à $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur normal à $\\mathcal{E}$ formé avec deux points\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise origine du vecteur",
+							"message": "Ce vecteur est déjà donné par l'énoncé : il n'y a rien à calculer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $t$ donnent un vecteur directeur de $d$ : il est normal à tout plan orthogonal à $d$.",
+					"On prend donc **un vecteur normal lu dans l'énoncé**."
+				]
+			},
+			"hint": "Une droite se représente avec un vecteur directeur, un plan avec un vecteur normal. Ce vecteur est-il déjà dans l'énoncé ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,0\\,;\\,2)$ et le plan $\\mathcal{Q}$ d'équation $2x-y+4z+1=0$.\n\n$\\mathcal{E}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$. Pour en écrire une équation cartésienne, on prend un point de $\\mathcal{E}$ et :\n\n```choix\nmelanger: non\n- un vecteur directeur de $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur directeur de $\\mathcal{E}$ formé avec deux points\n- un vecteur normal à $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur normal à $\\mathcal{E}$ formé avec deux points\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise origine du vecteur",
+							"message": "Ce vecteur est déjà donné par l'énoncé : il n'y a rien à calculer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de l'équation donnent un vecteur normal à $\\mathcal{Q}$, donc aussi à tout plan parallèle.",
+					"On prend donc **un vecteur normal lu dans l'énoncé**."
+				]
+			},
+			"hint": "Une droite se représente avec un vecteur directeur, un plan avec un vecteur normal. Ce vecteur est-il déjà dans l'énoncé ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,0\\,;\\,2)$, $B(3\\,;\\,-1\\,;\\,4)$ et $C(0\\,;\\,5\\,;\\,1)$.\n\n$\\mathcal{E}$ est le plan passant par $C$ et orthogonal à la droite $(AB)$. Pour en écrire une équation cartésienne, on prend un point de $\\mathcal{E}$ et :\n\n```choix\nmelanger: non\n- un vecteur directeur de $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur directeur de $\\mathcal{E}$ formé avec deux points\n- un vecteur normal à $\\mathcal{E}$ lu dans l'énoncé\n- un vecteur normal à $\\mathcal{E}$ formé avec deux points\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais type de vecteur",
+							"message": "Une équation de plan s'écrit avec un vecteur normal."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise origine du vecteur",
+							"message": "Ce vecteur n'est pas donné : il se calcule avec deux points."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ dirige $(AB)$, donc il est normal au plan : on calcule ses coordonnées.",
+					"On prend donc **un vecteur normal formé avec deux points**."
+				]
+			},
+			"hint": "Une droite se représente avec un vecteur directeur, un plan avec un vecteur normal. Ce vecteur est-il déjà dans l'énoncé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvaise origine du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas donné : il se calcule avec deux points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvaise origine du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est déjà donné par l'énoncé : il n'y a rien à calculer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvaise origine du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est déjà donné par l'énoncé : il n'y a rien à calculer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvais type de vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de plan s'écrit avec un vecteur normal."
+			}
+		},
+		{
+			"description": "Mauvaise origine du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas donné : il se calcule avec deux points."
+			}
+		}
+	]
+}

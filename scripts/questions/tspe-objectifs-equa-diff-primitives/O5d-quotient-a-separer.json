@@ -1,0 +1,222 @@
+{
+	"id": "6d1ab405-c5e7-42ef-9ec1-4b8a1de20ba5",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-467"
+	},
+	"title": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 4",
+	"description": "Quotient à écrire comme une somme.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{eval:2*a}}x^2{{b;+}}x{{c;+}} }{ x }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x^2{{b;+}}x{{c;+}}\\ln x",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{eval:2*a}}x^2{{b;+}}x{{c;+}} }{ x }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive d'un quotient n'est pas le quotient des primitives : on sépare d'abord. $f(x)={{eval:2*a}}x{{b;+}}{{if:c>0|+|-}}\\dfrac{ {{eval:abs(c)}} }{x}$.",
+					"$F(x)={{a}}x^2{{b;+}}x{{c;+}}\\ln x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Sépare d'abord le quotient : $\\dfrac{a+b}{c}=\\dfrac{a}{c}+\\dfrac{b}{c}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}}x{{c;+}} }{ x^2 }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\ln x{{if:c>0|-|+}}\\dfrac{ {{eval:abs(c)}} }{x}",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{a}}x{{c;+}} }{ x^2 }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive d'un quotient n'est pas le quotient des primitives : on sépare d'abord. $f(x)=\\dfrac{ {{a}} }{x}{{if:c>0|+|-}}\\dfrac{ {{eval:abs(c)}} }{x^2}$.",
+					"$F(x)={{a}}\\ln x{{if:c>0|-|+}}\\dfrac{ {{eval:abs(c)}} }{x}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Sépare d'abord le quotient : $\\dfrac{a+b}{c}=\\dfrac{a}{c}+\\dfrac{b}{c}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{eval:2*a}}x^3{{c;+}} }{ x^2 }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x^2{{if:c>0|-|+}}\\dfrac{ {{eval:abs(c)}} }{x}",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{eval:2*a}}x^3{{c;+}} }{ x^2 }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive d'un quotient n'est pas le quotient des primitives : on sépare d'abord. $f(x)={{eval:2*a}}x{{if:c>0|+|-}}\\dfrac{ {{eval:abs(c)}} }{x^2}$.",
+					"$F(x)={{a}}x^2{{if:c>0|-|+}}\\dfrac{ {{eval:abs(c)}} }{x}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Sépare d'abord le quotient : $\\dfrac{a+b}{c}=\\dfrac{a}{c}+\\dfrac{b}{c}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["2x^2-3x+5\\ln x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "quotient des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["(\\frac{4}{3}x^3-\\frac{3}{2}x^2+5x)\\times\\frac{2}{x^2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["2x^2-3x-5\\ln x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["3\\ln x-\\dfrac{ 2 }{x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["3\\ln x+\\frac{2}{x}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "logarithme du dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["(3x+2)\\ln(x^2)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"answers": ["2x^2+\\dfrac{ 3 }{x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"answers": ["2x^2-\\frac{3}{x}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "logarithme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"answers": ["2x^2-3\\ln(x^2)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

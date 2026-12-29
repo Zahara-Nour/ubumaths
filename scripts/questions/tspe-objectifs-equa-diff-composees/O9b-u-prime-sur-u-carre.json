@@ -1,0 +1,284 @@
+{
+	"id": "fee5b427-fb56-4b5d-9590-f0c25815cdc7",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TSPE-468"
+	},
+	"title": "Trouver une primitive de la forme u′uⁿ ou u′/u² : cas 2",
+	"description": "Forme u′/u².",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{eval:k*a}} }{({{a}}x{{b;+}})^2}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{ {{k}} }{ {{a}}x{{b;+}} }",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{eval:k*a}} }{({{a}}x{{b;+}})^2}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)={{a}}x{{b;+}}$, $u'(x)={{a}}$. Une primitive de $\\dfrac{u'}{u^2}$ est $-\\dfrac{1}{u}$ : on ajuste le facteur constant.",
+					"$F(x)=-\\dfrac{ {{k}} }{ {{a}}x{{b;+}} }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u^2}$ : une primitive est $-\\dfrac{1}{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{1}{({{a}}x{{b;+}})^2}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{1}{ {{a}}({{a}}x{{b;+}}) }",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{1}{({{a}}x{{b;+}})^2}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)={{a}}x{{b;+}}$, $u'(x)={{a}}$. Une primitive de $\\dfrac{u'}{u^2}$ est $-\\dfrac{1}{u}$ : on ajuste le facteur constant.",
+					"$F(x)=-\\dfrac{1}{ {{a}}({{a}}x{{b;+}}) }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u^2}$ : une primitive est $-\\dfrac{1}{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ x }{ (x^2+{{m}})^2 }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{1}{2(x^2+{{m}})}",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ x }{ (x^2+{{m}})^2 }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2+{{m}}$, $u'(x)=2x$. Une primitive de $\\dfrac{u'}{u^2}$ est $-\\dfrac{1}{u}$ : on ajuste le facteur constant.",
+					"$F(x)=-\\dfrac{1}{2(x^2+{{m}})}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u^2}$ : une primitive est $-\\dfrac{1}{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ (\\mathrm{e}^{ x }+{{m}})^2 }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{1}{\\mathrm{e}^{ x }+{{m}}}",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ \\mathrm{e}^{ x } }{ (\\mathrm{e}^{ x }+{{m}})^2 }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\mathrm{e}^{ x }+{{m}}$, $u'(x)=\\mathrm{e}^{ x }$. Une primitive de $\\dfrac{u'}{u^2}$ est $-\\dfrac{1}{u}$ : on ajuste le facteur constant.",
+					"$F(x)=-\\dfrac{1}{\\mathrm{e}^{ x }+{{m}}}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u^2}$ : une primitive est $-\\dfrac{1}{u}$. Ajuste ensuite le facteur constant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["-\\dfrac{ 3 }{ 2x+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{2x+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["-\\frac{6}{2x+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "logarithme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["6\\ln((2x+1)^2)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-\\dfrac{1}{ 3(3x+2) }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{1}{3(3x+2)}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-\\frac{1}{3x+2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["-\\dfrac{1}{2(x^2+1)}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{1}{2(x^2+1)}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["-\\frac{1}{x^2+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["-\\dfrac{1}{\\mathrm{e}^{ x }+2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\frac{1}{\\mathrm{e}^{ x }+2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "logarithme",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\ln(\\mathrm{e}^{ x }+2)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,849 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-567"
+	},
+	"title": "Calculer le point d'intersection d'une droite et d'un plan : cas 2",
+	"description": "Droite donnée par deux points.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,2\\,;\\,-1)$ et $B(3\\,;\\,1\\,;\\,0)$, et le plan $\\mathcal{P}$ d'équation $x+y+3z-8=0$.\n\nLa droite $(AB)$ coupe $\\mathcal{P}$ en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "1",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "2",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "-1",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "-1",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}$ dirige $(AB)$, qui a pour représentation paramétrique $\\begin{cases}x=1+2t\\\\y=2-t\\\\z=-1+t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $(1+2t)+(2-t)+3(-1+t)-8=0$.",
+					"On obtient $-8+4t=0$, donc $t=2$.",
+					"En remplaçant $t$ par $2$ dans la représentation : $\\textcolor{{{color:primary.0}}}{ I(5\\,;\\,0\\,;\\,1) }$."
+				]
+			},
+			"hint": "Remplace $x$, $y$ et $z$ par leurs expressions en fonction de $t$ dans l'équation du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-2\\,;\\,-2\\,;\\,1)$ et $B(-1\\,;\\,0\\,;\\,0)$, et le plan $\\mathcal{P}$ d'équation $2x-y+3z+8=0$.\n\nLa droite $(AB)$ coupe $\\mathcal{P}$ en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "-2",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-8",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "-2",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "1",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "-1",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ dirige $(AB)$, qui a pour représentation paramétrique $\\begin{cases}x=-2+t\\\\y=-2+2t\\\\z=1-t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $2(-2+t)-(-2+2t)+3(1-t)+8=0$.",
+					"On obtient $9-3t=0$, donc $t=3$.",
+					"En remplaçant $t$ par $3$ dans la représentation : $\\textcolor{{{color:primary.0}}}{ I(1\\,;\\,4\\,;\\,-2) }$."
+				]
+			},
+			"hint": "Remplace $x$, $y$ et $z$ par leurs expressions en fonction de $t$ dans l'équation du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-1\\,;\\,2\\,;\\,5)$ et $B(1\\,;\\,3\\,;\\,8)$, et le plan $\\mathcal{P}$ d'équation $x+2y-z+3=0$.\n\nLa droite $(AB)$ coupe $\\mathcal{P}$ en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "-1",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "2",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "5",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\1\\\\3\\end{pmatrix}$ dirige $(AB)$, qui a pour représentation paramétrique $\\begin{cases}x=-1+2t\\\\y=2+t\\\\z=5+3t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $(-1+2t)+2(2+t)-(5+3t)+3=0$.",
+					"On obtient $1+t=0$, donc $t=-1$.",
+					"En remplaçant $t$ par $-1$ dans la représentation : $\\textcolor{{{color:primary.0}}}{ I(-3\\,;\\,1\\,;\\,2) }$."
+				]
+			},
+			"hint": "Remplace $x$, $y$ et $z$ par leurs expressions en fonction de $t$ dans l'équation du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(4\\,;\\,-2\\,;\\,8)$ et $B(5\\,;\\,-4\\,;\\,9)$, et le plan $\\mathcal{P}$ d'équation $3x+y+2z-20=0$.\n\nLa droite $(AB)$ coupe $\\mathcal{P}$ en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "4",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "1",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-6",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "-2",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "6",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "8",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "1",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\-2\\\\1\\end{pmatrix}$ dirige $(AB)$, qui a pour représentation paramétrique $\\begin{cases}x=4+t\\\\y=-2-2t\\\\z=8+t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $3(4+t)+(-2-2t)+2(8+t)-20=0$.",
+					"On obtient $6+3t=0$, donc $t=-2$.",
+					"En remplaçant $t$ par $-2$ dans la représentation : $\\textcolor{{{color:primary.0}}}{ I(2\\,;\\,2\\,;\\,6) }$."
+				]
+			},
+			"hint": "Remplace $x$, $y$ et $z$ par leurs expressions en fonction de $t$ dans l'équation du plan."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(2\\,;\\,-7\\,;\\,-1)$ et $B(1\\,;\\,-4\\,;\\,1)$, et le plan $\\mathcal{P}$ d'équation $2x+y+z-2=0$.\n\nLa droite $(AB)$ coupe $\\mathcal{P}$ en un point $I(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "2",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "-1",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "-13",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "-7",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Signe de t",
+							"message": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+						},
+						{
+							"answer": "-1",
+							"label": "Point de paramètre 0",
+							"message": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteur au lieu du point",
+							"message": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}-1\\\\3\\\\2\\end{pmatrix}$ dirige $(AB)$, qui a pour représentation paramétrique $\\begin{cases}x=2-t\\\\y=-7+3t\\\\z=-1+2t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation du plan : $2(2-t)+(-7+3t)+(-1+2t)-2=0$.",
+					"On obtient $-6+3t=0$, donc $t=2$.",
+					"En remplaçant $t$ par $2$ dans la représentation : $\\textcolor{{{color:primary.0}}}{ I(0\\,;\\,-1\\,;\\,3) }$."
+				]
+			},
+			"hint": "Remplace $x$, $y$ et $z$ par leurs expressions en fonction de $t$ dans l'équation du plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-3", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "0", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "0", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "4", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-5", "4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-2", "4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-8", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "4", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3", "1", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "2", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "-6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "-2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "2", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "-13", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "-7", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		},
+		{
+			"description": "Signe de t",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "-1", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous à nouveau l'équation d'inconnue $t$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Point de paramètre 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le point de départ de la représentation. Remplace le paramètre par sa valeur."
+			}
+		},
+		{
+			"description": "Vecteur au lieu du point",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur. Il faut celles du point."
+			}
+		}
+	]
+}
