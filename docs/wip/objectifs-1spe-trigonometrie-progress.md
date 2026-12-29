@@ -10,7 +10,7 @@ status: étape 2, liste validée, paquets à proposer groupe par groupe
 
 - **État** : relevé en prod fait ; liste de 18 objectifs en trois groupes validée le 2026-12-29.
 - **Prochaine action** : étape 2, les deux paquets du groupe « Radians et cercle trigonométrique ».
-- **En attente de David** : rien.
+- **En attente de David** : la validation des paquets du premier groupe.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie`, branche `feat/objectifs-1spe-trigonometrie`.
@@ -68,3 +68,38 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Les valeurs de 0, π/6, π/4, π/3, π/2 seules sont une question de cours : pas d'objectif à part, elles servent dans 10.
 - Au-delà de la lettre du programme : 12 (le programme se limite aux valeurs remarquables de x) et 14.
 - Sans modèle publié repéré : 3, 8, 12, 14, 18.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**. Les modèles neufs de « Me tester » servent aussi à
+« M'entraîner » partout, et portent un coup de pouce.
+
+**Radians et cercle trigonométrique : proposé le 2026-12-29, PAS ENCORE VALIDÉ.** 15 modèles à créer.
+
+1. Convertir degrés et radians
+   - M'entraîner : `3d760445`, `4b3c1d88`.
+   - Me tester, à créer : degrés vers radians (tiré de v0, v2, v4 de `4b3c1d88`) ; radians vers degrés (tiré de v1, v3).
+2. Longueur d'un arc
+   - M'entraîner : `70d5c443`, `ac9b1868`.
+   - Me tester, à créer : angle en radians, rayon quelconque ; angle en degrés, à convertir d'abord ; arc du cercle
+     trigonométrique entre deux points, y compris quand il passe par I (tiré de v1 de `ac9b1868`).
+3. Angle ou rayon à partir d'un arc (aucun modèle publié)
+   - M'entraîner : les deux modèles neufs de « Me tester ».
+   - Me tester, à créer : trouver l'angle ; trouver le rayon, angle en radians ou en degrés.
+4. Placer un point
+   - M'entraîner : `09f75312`, `558c31a7`.
+   - Me tester, à créer : réel de ]−π ; π] (tiré de v0 de `558c31a7`) ; réel hors de cet intervalle (tiré de v1).
+5. Lire le réel associé à un point
+   - M'entraîner : `aad6c700`.
+   - Me tester, à créer : réel de ]−π ; π] (tiré de v0 à v3) ; réel de [0 ; 2π[ (tiré de v6).
+6. Deux réels associés au même point
+   - M'entraîner : `523dd21b`.
+   - Me tester, à créer : deux réels donnés, choisir entre même point, points diamétralement opposés, ni l'un ni l'autre ;
+     un réel donné, trouver parmi plusieurs réels ceux qui ont le même point.
+7. Ramener un réel dans un intervalle
+   - M'entraîner : `f7194c9d`, `6a461989`.
+   - Me tester, à créer, réels positifs ou négatifs : dans ]−π ; π] (tiré de `f7194c9d`) ; dans [0 ; 2π[ (tiré de
+     `6a461989`).
+
+`f7194c9d`, `6a461989` et `aad6c700` servent aussi à une série de préparation de Tle spé : ni découpés ni modifiés. Aucun de
+ces modèles n'est dans un objectif. `34e9cd14`, `eb4f8168`, `b13ea56f` sont gardés pour le groupe « Résoudre un problème ».
