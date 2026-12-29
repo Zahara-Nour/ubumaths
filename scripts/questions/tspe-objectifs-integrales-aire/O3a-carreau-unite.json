@@ -1,0 +1,105 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TSPE-485"
+	},
+	"title": "Estimer une intégrale avec un quadrillage : cas 1",
+	"description": "Un carreau vaut une unité d'aire.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue et positive sur $\\left[0\\,;4\\right]$ ; le domaine sous la courbe est colorié.\n\n```courbe\nx: -0.5 ; 4.5\ny: -0.5 ; 5.5\ngrille: 1 ; 1\nf(x) = {{if:k==0|2*sqrt(x)+1|{{if:k==1|5*exp(-x/2)|4-(x-2)^2/2}}}} sur [0 ; 4]   bleu   nom=C_f\naire: f ; 0 ; 4\ntaille: moyenne\ndescription: {{if:k==0|Courbe croissante, de plus en plus aplatie|{{if:k==1|Courbe décroissante, de plus en plus aplatie|Arc de parabole tourné vers le bas}}}}, au-dessus d'un quadrillage d'un carreau par unité, domaine colorié sous la courbe.\n```\n\nLaquelle de ces valeurs est la meilleure estimation de $\\displaystyle\\int_{ 0 }^{ 4 }f(x)\\,\\mathrm{d}x$ ?\n\n```choix\n- ${{if:k==0|15|{{if:k==1|9|13}}}}$\n- ${{if:k==0|10|{{if:k==1|4|8}}}}$\n- ${{if:k==0|20|{{if:k==1|14|18}}}}$\n- ${{if:k==0|30|{{if:k==1|20|24}}}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Trop petit",
+							"message": "C'est trop peu : les carreaux entiers situés sous la courbe donnent déjà davantage."
+						},
+						{
+							"answer": "2",
+							"label": "Trop grand",
+							"message": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive : l'intégrale est l'aire du domaine colorié. Un carreau mesure $1$ sur $1$ : il vaut $1$ unité d'aire.",
+					"On compte les carreaux entiers, puis on regroupe les morceaux : environ ${{if:k==0|15|{{if:k==1|9|13}}}}$ carreaux, donc $\\displaystyle\\int_{ 0 }^{ 4 }f(x)\\,\\mathrm{d}x\\approx{{if:k==0|15|{{if:k==1|9|13}}}}$."
+				]
+			},
+			"hint": "L'intégrale est l'aire du domaine colorié. Compte les carreaux entiers, puis regroupe les morceaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop peu : les carreaux entiers situés sous la courbe donnent déjà davantage."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop : même en comptant entiers tous les carreaux coupés par la courbe, on n'arrive pas à cette valeur."
+			}
+		}
+	]
+}

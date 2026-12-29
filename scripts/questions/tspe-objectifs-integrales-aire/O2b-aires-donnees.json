@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
+		"point": "TSPE-479"
+	},
+	"title": "Calculer une intégrale quand la fonction change de signe : cas 2",
+	"description": "Trois domaines dont les aires sont données.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$, continue sur $\\left[{{a}}\\,;{{d}}\\right]$, est {{if:s>0|positive|négative}} sur $\\left[{{a}}\\,;{{b}}\\right]$, {{if:s>0|négative|positive}} sur $\\left[{{b}}\\,;{{c}}\\right]$ et {{if:s>0|positive|négative}} sur $\\left[{{c}}\\,;{{d}}\\right]$.\n\nSur ces trois intervalles, dans cet ordre, les aires des domaines compris entre sa courbe et l'axe des abscisses sont ${{p}}$, ${{q}}$ et ${{r}}$ unités d'aire.\n\n$\\displaystyle\\int_{ {{a}} }^{ {{d}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "a",
+					"expression": "-3..0"
+				},
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "6..8"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["p+r != q", "p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*(p-q+r)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+q+r}}",
+							"label": "Aires additionnées",
+							"message": "Tu as additionné les aires. En dessous de l'axe des abscisses, l'aire se retranche."
+						},
+						{
+							"answer": "{{eval:-s*(p-q+r)}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : c'est l'aire en dessous de l'axe des abscisses qui se retranche."
+						},
+						{
+							"answer": "{{eval:s*(p-q-r)}}",
+							"label": "Troisième signe",
+							"message": "Regarde le signe de $f$ sur le troisième intervalle : cette aire ne compte pas comme la deuxième."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une aire compte positivement là où $f$ est positive, négativement là où $f$ est négative.",
+					"$\\displaystyle\\int_{ {{a}} }^{ {{d}} }f(x)\\,\\mathrm{d}x={{if:s>0|{{p}}-{{q}}+{{r}}|-{{p}}+{{q}}-{{r}}}}={{eval:s*(p-q+r)}}$."
+				]
+			},
+			"hint": "Au-dessus de l'axe des abscisses, une aire compte positivement ; en dessous, elle compte négativement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"a": "-1",
+				"b": "2",
+				"c": "4",
+				"d": "6",
+				"p": "3",
+				"q": "5",
+				"r": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aires additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"a": "-1",
+				"b": "2",
+				"c": "4",
+				"d": "6",
+				"p": "3",
+				"q": "5",
+				"r": "1"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les aires. En dessous de l'axe des abscisses, l'aire se retranche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"a": "-1",
+				"b": "2",
+				"c": "4",
+				"d": "6",
+				"p": "3",
+				"q": "5",
+				"r": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : c'est l'aire en dessous de l'axe des abscisses qui se retranche."
+			}
+		},
+		{
+			"description": "Troisième signe",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"a": "-1",
+				"b": "2",
+				"c": "4",
+				"d": "6",
+				"p": "3",
+				"q": "5",
+				"r": "1"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f$ sur le troisième intervalle : cette aire ne compte pas comme la deuxième."
+			}
+		}
+	]
+}
