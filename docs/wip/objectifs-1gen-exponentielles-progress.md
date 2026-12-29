@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 2 ; liste de 19 objectifs validée, paquets des groupes 1 et 2 validés. Rien d'écrit en prod.
+- **État** : étape 2 ; liste de 19 objectifs validée, paquets des groupes 1 à 3 validés. Rien d'écrit en prod.
 - **Prochaine action** : proposer les paquets, groupe par groupe.
-- **En attente de David** : valider les paquets du groupe 3 (taux d'évolution).
+- **En attente de David** : valider les paquets du groupe 4 (modéliser une évolution continue).
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
@@ -124,7 +124,7 @@ Tous les modèles repris ont déjà `1_GEN`.
 
 Tous les modèles repris ont déjà `1_GEN`. Écartés : `f6805041`, `069c1a53` (`T_TECHNO` : sur ℝ, k négatif).
 
-**Taux d'évolution : proposé le 2026-12-29, à valider.** 7 modèles à créer.
+**Taux d'évolution : validé par David le 2026-12-29.** 7 modèles à créer.
 
 11. Pourcentage d'une évolution modélisée par k × aˣ
     - M'entraîner : `84f9823c`, et les deux modèles neufs.
@@ -143,3 +143,28 @@ Tous les modèles repris ont déjà `1_GEN`. Écartés : `f6805041`, `069c1a53` 
 
 Sans `1_GEN` : `84f9823c` (1re spé, sur une suite géométrique, déjà pris par `1gen-geometriques`). Écartés : `a8aab24a`,
 `7c728b46` (1re spé).
+
+**Modéliser une évolution continue : proposé le 2026-12-29, à valider.** 8 modèles à créer (33 en tout).
+
+15. Suite géométrique ou fonction exponentielle
+    - M'entraîner : `bfbe4db5`, `6c83bcee`, et le modèle neuf.
+    - Me tester, à créer : associer quatre situations au modèle qui convient (comme `1gen-variation-lineaire`).
+16. Écrire la fonction
+    - M'entraîner : `4de7638a`, et les deux modèles neufs.
+    - Me tester, à créer : pourcentage ou facteur pour chaque unité de temps ; facteur pour plusieurs unités, comme
+      « divisé par 2 tous les 8 jours » (exposant t/8).
+17. Valeur à n'importe quel instant
+    - M'entraîner : `e4e65a69`, et les deux modèles neufs.
+    - Me tester, à créer, sans donner la formule : durée à convertir, comme « 2 ans et 3 mois » (piège : 2,3) ; fraction
+      de demi-vie.
+18. Ordre de grandeur
+    - M'entraîner : `33098914`, et le modèle neuf.
+    - Me tester : `33098914` (par combien la quantité est multipliée ou divisée) ; à créer : quantité de départ donnée
+      (piège : l'oublier).
+19. Seuil sur un graphique
+    - M'entraîner : `34a48107`, `1a82af47`, et les deux modèles neufs.
+    - Me tester, à créer, sans la droite tracée, hausse ou baisse : seuil donné ; seuil à calculer, comme « a perdu
+      80 % » (piège : prendre 80 % comme seuil).
+
+Tous les modèles repris ont déjà `1_GEN`. `6c83bcee` contient aussi « linéaire ou exponentielle » (chapitre des suites
+géométriques), `1a82af47` une variation sur un nuage de suite. Les modèles de 1re spé sont écartés (nombre e).
