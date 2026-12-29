@@ -1,0 +1,212 @@
+{
+	"id": "980d3352-213a-4baa-95cd-8c85e130a63b",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "1GEN-051"
+	},
+	"title": "Donner le sens de variation d'une fonction affine : cas 2",
+	"description": "Par deux images.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est affine, avec $f({{m}})={{eval:c+h}}$ et $f({{p}})={{c}}$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-6..2"
+				},
+				{
+					"name": "d",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "-9..9"
+				},
+				{
+					"name": "h",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Range les deux nombres dans l'ordre, puis compare leurs images."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction affine garde toujours le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{p}}$ à ${{m}}$, $x$ augmente. L'image passe de ${{c}}$ à ${{eval:c+h}}$ : elle augmente, donc $f$ est croissante."
+				]
+			},
+			"hint": "Quand $x$ augmente, l'image augmente-t-elle ou diminue-t-elle ?"
+		},
+		{
+			"statement": "La fonction $f$ est affine, avec $f({{m}})={{eval:c-h}}$ et $f({{p}})={{c}}$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-6..2"
+				},
+				{
+					"name": "d",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "-9..9"
+				},
+				{
+					"name": "h",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Range les deux nombres dans l'ordre, puis compare leurs images."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction affine garde toujours le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{p}}$ à ${{m}}$, $x$ augmente. L'image passe de ${{c}}$ à ${{eval:c-h}}$ : elle diminue, donc $f$ est décroissante."
+				]
+			},
+			"hint": "Quand $x$ augmente, l'image augmente-t-elle ou diminue-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"d": "5",
+				"c": "1",
+				"h": "4",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"d": "5",
+				"c": "1",
+				"h": "4",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les deux nombres dans l'ordre, puis compare leurs images."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"d": "5",
+				"c": "1",
+				"h": "4",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction affine garde toujours le même sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"d": "5",
+				"c": "1",
+				"h": "4",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"d": "5",
+				"c": "1",
+				"h": "4",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les deux nombres dans l'ordre, puis compare leurs images."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"d": "5",
+				"c": "1",
+				"h": "4",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction affine garde toujours le même sens."
+			}
+		}
+	]
+}

@@ -1,0 +1,238 @@
+{
+	"id": "b22c0b81-44f6-4e40-b38f-6bf9b02e53d5",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques",
+		"point": "1GEN-049"
+	},
+	"title": "Trouver un terme éloigné : cas 2",
+	"description": "Par la relation de récurrence, rang éloigné.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est définie par $u(0)={{a}}$ et, pour tout entier naturel $n$, $u(n+1)=u(n){{r;+}}$.\n\n$u({{k}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..30;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "15..40"
+				}
+			],
+			"conditions": [
+				"(a+(k-1)*r) - (k*r) != 0",
+				"(a+(k-1)*r) - (a-k*r) != 0",
+				"(a+(k-1)*r) - (a+k*r) != 0",
+				"(k*r) - (a-k*r) != 0",
+				"(k*r) - (a+k*r) != 0",
+				"(a-k*r) - (a+k*r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+k*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+(k-1)*r}}",
+							"label": "Nombre de pas",
+							"message": "De $u(0)$ à $u({{k}})$, combien de fois ajoute-t-on la raison ?"
+						},
+						{
+							"answer": "{{eval:k*r}}",
+							"label": "Premier terme oublié",
+							"message": "Tu as oublié de partir de $u(0)$."
+						},
+						{
+							"answer": "{{eval:a-k*r}}",
+							"label": "Signe",
+							"message": "Garde le signe du nombre ajouté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est arithmétique de raison ${{r}}$. De $u(0)$ à $u({{k}})$, on ajoute ${{eval:k}}$ fois la raison.",
+					"$u({{k}})={{a}}+{{k}}\\times{{r;()}}={{eval:a+k*r}}$."
+				]
+			},
+			"hint": "Combien de fois ajoute-t-on ${{r}}$ pour passer de $u(0)$ à $u({{k}})$ ?"
+		},
+		{
+			"statement": "La suite $u$ est définie par $u(1)={{a}}$ et, pour tout entier $n\\geqslant 1$, $u(n+1)=u(n){{r;+}}$.\n\n$u({{k}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..30;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "15..40"
+				}
+			],
+			"conditions": [
+				"(a+(k)*r) - ((k-1)*r) != 0",
+				"(a+(k)*r) - (a-(k-1)*r) != 0",
+				"(a+(k)*r) - (a+(k-1)*r) != 0",
+				"((k-1)*r) - (a-(k-1)*r) != 0",
+				"((k-1)*r) - (a+(k-1)*r) != 0",
+				"(a-(k-1)*r) - (a+(k-1)*r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+(k-1)*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+(k)*r}}",
+							"label": "Nombre de pas",
+							"message": "De $u(1)$ à $u({{k}})$, combien de fois ajoute-t-on la raison ?"
+						},
+						{
+							"answer": "{{eval:(k-1)*r}}",
+							"label": "Premier terme oublié",
+							"message": "Tu as oublié de partir de $u(1)$."
+						},
+						{
+							"answer": "{{eval:a-(k-1)*r}}",
+							"label": "Signe",
+							"message": "Garde le signe du nombre ajouté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est arithmétique de raison ${{r}}$. De $u(1)$ à $u({{k}})$, on ajoute ${{eval:(k-1)}}$ fois la raison.",
+					"$u({{k}})={{a}}+{{eval:k-1}}\\times{{r;()}}={{eval:a+(k-1)*r}}$."
+				]
+			},
+			"hint": "Combien de fois ajoute-t-on ${{r}}$ pour passer de $u(1)$ à $u({{k}})$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["-53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u\\left( 0 \\right)$ à $u\\left( 20 \\right)$, combien de fois ajoute-t-on la raison ?"
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["-60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de partir de $u\\left( 0 \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du nombre ajouté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"r": "4",
+				"k": "16"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"r": "4",
+				"k": "16"
+			},
+			"answers": ["76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u\\left( 1 \\right)$ à $u\\left( 16 \\right)$, combien de fois ajoute-t-on la raison ?"
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"r": "4",
+				"k": "16"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de partir de $u\\left( 1 \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"r": "4",
+				"k": "16"
+			},
+			"answers": ["-48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du nombre ajouté."
+			}
+		}
+	]
+}

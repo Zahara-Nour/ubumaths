@@ -1,0 +1,139 @@
+{
+	"id": "3d80c60b-d8a9-41e6-a595-ba8f9b9fb904",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-017"
+	},
+	"title": "Repérer les évolutions linéaires parmi des relevés",
+	"description": "Relevés réguliers ou non.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici cinq relevés. Coche ceux qui peuvent venir d'une évolution linéaire.\n\n```choix\nplusieurs: oui\n- ${{eval:a}}$ en ${2020}$, ${{eval:a-r}}$ en ${2021}$, ${{eval:a-2*r}}$ en ${2022}$, ${{eval:a-3*r}}$ en ${2023}$\n- ${{eval:b}}$ en ${2018}$, ${{eval:b+2*s}}$ en ${2020}$, ${{eval:b+3*s}}$ en ${2021}$, ${{eval:b+7*s}}$ en ${2025}$\n- ${{eval:b}}$ en ${2018}$, ${{eval:b+s}}$ en ${2019}$, ${{eval:b+2*s}}$ en ${2021}$, ${{eval:b+3*s}}$ en ${2025}$\n- ${{eval:c}}$ en ${2020}$, ${{eval:2*c}}$ en ${2021}$, ${{eval:4*c}}$ en ${2022}$, ${{eval:8*c}}$ en ${2023}$\n- ${{eval:b}}$ en ${2020}$, ${{eval:b+s}}$ en ${2021}$, ${{eval:b+3*s}}$ en ${2022}$, ${{eval:b+6*s}}$ en ${2023}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "60..99"
+				},
+				{
+					"name": "b",
+					"expression": "20..50"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "s",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Dates oubliées",
+							"message": "L'écart est le même, mais pas la durée : regarde les années."
+						},
+						{
+							"answer": "3",
+							"label": "Doublement",
+							"message": "La valeur double : l'écart grandit."
+						},
+						{
+							"answer": "4",
+							"label": "Écarts qui grandissent",
+							"message": "Calcule tous les écarts, pas seulement le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le relevé qui commence par ${{a}}$ baisse de ${{r}}$ chaque année.",
+					"De ${{b}}$ à ${{eval:b+7*s}}$ : ${{eval:2*s}}$ de plus en deux ans, ${{s}}$ en un an, ${{eval:4*s}}$ en quatre ans. C'est toujours ${{s}}$ par an.",
+					"Dans les autres, la hausse par an change."
+				]
+			},
+			"hint": "Pour chaque relevé, calcule la hausse ou la baisse par année."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "80",
+				"b": "30",
+				"c": "6",
+				"r": "5",
+				"s": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dates oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "80",
+				"b": "30",
+				"c": "6",
+				"r": "5",
+				"s": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart est le même, mais pas la durée : regarde les années."
+			}
+		},
+		{
+			"description": "Doublement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "80",
+				"b": "30",
+				"c": "6",
+				"r": "5",
+				"s": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur double : l'écart grandit."
+			}
+		},
+		{
+			"description": "Écarts qui grandissent",
+			"variationIndex": 0,
+			"variables": {
+				"a": "80",
+				"b": "30",
+				"c": "6",
+				"r": "5",
+				"s": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule tous les écarts, pas seulement le premier."
+			}
+		}
+	]
+}

@@ -1,0 +1,190 @@
+{
+	"id": "0ed23c55-e592-42c4-8da5-b79d8a94aa5b",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1GEN-019"
+	},
+	"title": "Représenter quatre termes d'une suite : cas 2",
+	"description": "Relation de récurrence.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est définie par $u(0)={{a}}$ et, pour tout entier naturel $n$, $u(n+1)=u(n){{r;+}}$.\n\nPlace les points $A$, $B$, $C$ et $D$ qui représentent $u(0)$, $u(1)$, $u(2)$ et $u(3)$.\n\n```courbe\nx: -1 ; 5\ny: -10 ; 10\ngrille: 1 ; 1\nplacer: A=(0 ; {{t0}}) ; B=(1 ; {{t1}}) ; C=(2 ; {{t2}}) ; D=(3 ; {{t3}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 : de −1 à 5 en abscisse, de −10 à 10 en ordonnée.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:a+0*r"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:a+1*r"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:a+2*r"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:a+3*r"
+				}
+			],
+			"conditions": ["abs(t0) <= 9", "abs(t1) <= 9", "abs(t2) <= 9", "abs(t3) <= 9"],
+			"correction": {
+				"steps": [
+					"On ajoute ${{r}}$ à chaque fois : $u(0)={{t0}}$, $u(1)={{t1}}$, $u(2)={{t2}}$, $u(3)={{t3}}$.",
+					"Le point d'abscisse $n$ a pour ordonnée $u(n)$ : $A(0\\,;{{t0}})$, $B(1\\,;{{t1}})$, $C(2\\,;{{t2}})$, $D(3\\,;{{t3}})$. Les points sont alignés."
+				]
+			},
+			"hint": "Calcule d'abord les quatre termes. Le rang se lit en abscisse, le terme en ordonnée."
+		},
+		{
+			"statement": "La suite $u$ est définie par $u(1)={{a}}$ et, pour tout entier $n\\geqslant 1$, $u(n+1)=u(n){{r;+}}$.\n\nPlace les points $A$, $B$, $C$ et $D$ qui représentent $u(1)$, $u(2)$, $u(3)$ et $u(4)$.\n\n```courbe\nx: -1 ; 5\ny: -10 ; 10\ngrille: 1 ; 1\nplacer: A=(1 ; {{t0}}) ; B=(2 ; {{t1}}) ; C=(3 ; {{t2}}) ; D=(4 ; {{t3}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 : de −1 à 5 en abscisse, de −10 à 10 en ordonnée.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:a+0*r"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:a+1*r"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:a+2*r"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:a+3*r"
+				}
+			],
+			"conditions": ["abs(t0) <= 9", "abs(t1) <= 9", "abs(t2) <= 9", "abs(t3) <= 9"],
+			"correction": {
+				"steps": [
+					"On ajoute ${{r}}$ à chaque fois : $u(1)={{t0}}$, $u(2)={{t1}}$, $u(3)={{t2}}$, $u(4)={{t3}}$.",
+					"Le point d'abscisse $n$ a pour ordonnée $u(n)$ : $A(1\\,;{{t0}})$, $B(2\\,;{{t1}})$, $C(3\\,;{{t2}})$, $D(4\\,;{{t3}})$. Les points sont alignés."
+				]
+			},
+			"hint": "Calcule d'abord les quatre termes. Le rang se lit en abscisse, le terme en ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"r": "3",
+				"t0": "-5",
+				"t1": "-2",
+				"t2": "1",
+				"t3": "4"
+			},
+			"answers": ["0;-5", "1;-2", "2;1", "3;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"r": "3",
+				"t0": "-5",
+				"t1": "-2",
+				"t2": "1",
+				"t3": "4"
+			},
+			"answers": ["0;-2", "1;1", "2;4", "3;7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "abscisse et ordonnée échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"r": "3",
+				"t0": "-5",
+				"t1": "-2",
+				"t2": "1",
+				"t3": "4"
+			},
+			"answers": ["0;-5", "1;-2", "2;1", "4;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"r": "-4",
+				"t0": "6",
+				"t1": "2",
+				"t2": "-2",
+				"t3": "-6"
+			},
+			"answers": ["1;6", "2;2", "3;-2", "4;-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"r": "-4",
+				"t0": "6",
+				"t1": "2",
+				"t2": "-2",
+				"t3": "-6"
+			},
+			"answers": ["1;2", "2;-2", "3;-6", "4;-10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "abscisse et ordonnée échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"r": "-4",
+				"t0": "6",
+				"t1": "2",
+				"t2": "-2",
+				"t3": "-6"
+			},
+			"answers": ["1;6", "2;2", "3;-2", "-6;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

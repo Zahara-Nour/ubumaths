@@ -1,0 +1,208 @@
+{
+	"id": "9988b39c-bd38-4b76-b7b7-d827d983b14e",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-048"
+	},
+	"title": "Traduire une situation par une suite arithmétique",
+	"description": "Choisir la relation de récurrence.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un club compte ${{a}}$ adhérents. Chaque année, il en gagne ${{r}}$. On note $u(n)$ le nombre d'adhérents au bout de $n$ années.\n\nLa suite $u$ est définie par :\n\n```choix\n- $u(0)={{a}}$ et $u(n+1)=u(n)+{{r}}$\n- $u(0)={{a}}$ et $u(n+1)=u(n)-{{r}}$\n- $u(0)={{r}}$ et $u(n+1)=u(n)+{{a}}$\n- $u(0)={{a}}$ et $u(n+1)={{r}}u(n)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "60..150"
+				},
+				{
+					"name": "r",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+						},
+						{
+							"answer": "2",
+							"label": "Nombres échangés",
+							"message": "Le premier terme est la quantité de départ."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplication",
+							"message": "On ajoute ou on retire une quantité, on ne multiplie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, il y a ${{a}}$ adhérents : $u(0)={{a}}$.",
+					"Chaque année, on ajoute ${{r}}$ : $u(n+1)=u(n)+{{r}}$."
+				]
+			},
+			"hint": "Quelle est la valeur de départ ? Que fait-on pour passer d'une étape à la suivante ?"
+		},
+		{
+			"statement": "Un stock compte ${{a}}$ cartons. Chaque jour, on en livre ${{r}}$ à des clients. On note $u(n)$ le nombre de cartons en stock au bout de $n$ jours.\n\nLa suite $u$ est définie par :\n\n```choix\n- $u(0)={{a}}$ et $u(n+1)=u(n)-{{r}}$\n- $u(0)={{a}}$ et $u(n+1)=u(n)+{{r}}$\n- $u(0)={{r}}$ et $u(n+1)=u(n)-{{a}}$\n- $u(0)={{a}}$ et $u(n+1)={{r}}u(n)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "200..400"
+				},
+				{
+					"name": "r",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+						},
+						{
+							"answer": "2",
+							"label": "Nombres échangés",
+							"message": "Le premier terme est la quantité de départ."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplication",
+							"message": "On ajoute ou on retire une quantité, on ne multiplie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, il y a ${{a}}$ cartons : $u(0)={{a}}$.",
+					"Chaque jour, on retire ${{r}}$ cartons : $u(n+1)=u(n)-{{r}}$."
+				]
+			},
+			"hint": "Quelle est la valeur de départ ? Que fait-on pour passer d'une étape à la suivante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "90",
+				"r": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "90",
+				"r": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "90",
+				"r": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est la quantité de départ."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"a": "90",
+				"r": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute ou on retire une quantité, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "300",
+				"r": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "300",
+				"r": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : la quantité augmente-t-elle ou diminue-t-elle ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "300",
+				"r": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est la quantité de départ."
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"a": "300",
+				"r": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute ou on retire une quantité, on ne multiplie pas."
+			}
+		}
+	]
+}

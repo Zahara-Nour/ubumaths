@@ -1,0 +1,319 @@
+{
+	"id": "c5d51762-f0c7-4714-833c-c53914b4d950",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-048"
+	},
+	"title": "Trouver quand deux évolutions linéaires sont égales",
+	"description": "Deux tarifs, deux réservoirs.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : ${{b}}~\\unit{€}$ d'inscription, puis ${{a}}~\\unit{€}$ par séance.\n- Tarif B : ${{d}}~\\unit{€}$ d'inscription, puis ${{c}}~\\unit{€}$ par séance.\n\nLes deux tarifs sont égaux pour $?$ séances ; le prix est alors de $?$ €.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "d",
+					"expression": "5..20"
+				},
+				{
+					"name": "b",
+					"expression": "eval:d+h*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b+d)/h}}",
+							"label": "Inscriptions ajoutées",
+							"message": "Retranche les deux inscriptions, ne les ajoute pas."
+						},
+						{
+							"answer": "{{eval:h*n}}",
+							"label": "Écart non divisé",
+							"message": "Divise l'écart des inscriptions par l'écart des prix d'une séance."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Inscription oubliée",
+							"message": "Ajoute l'inscription au prix des séances."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Nombre de séances",
+							"message": "C'est le nombre de séances, pas le prix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances : ${{a}}x+{{b}}$ euros avec le tarif A, ${{c}}x+{{d}}$ euros avec le tarif B.",
+					"${{a}}x+{{b}}={{c}}x+{{d}}$ donne ${{h}}x={{eval:h*n}}$, donc $x={{n}}$.",
+					"Le prix est ${{a}}\\times{{n}}+{{b}}={{eval:a*n+b}}$ euros."
+				]
+			},
+			"hint": "Écris les deux quantités en fonction de la même inconnue, puis cherche quand elles sont égales."
+		},
+		{
+			"statement": "Un réservoir A contient ${{b}}~\\unit{L}$ d'eau et se vide de ${{a}}~\\unit{L}$ par minute. Un réservoir B contient ${{d}}~\\unit{L}$ d'eau et se remplit de ${{c}}~\\unit{L}$ par minute.\n\nIls contiennent autant d'eau au bout de $?$ minutes ; chacun contient alors $?$ L.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "n",
+					"expression": "4..12"
+				},
+				{
+					"name": "d",
+					"expression": "10..60"
+				},
+				{
+					"name": "b",
+					"expression": "eval:d+(a+c)*n"
+				}
+			],
+			"conditions": ["a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b-d)/abs(a-c)}}",
+							"label": "Vitesses retranchées",
+							"message": "L'un se vide, l'autre se remplit : l'écart diminue de ${{a}}+{{c}}$ litres par minute."
+						},
+						{
+							"answer": "{{eval:b-d}}",
+							"label": "Écart non divisé",
+							"message": "C'est l'écart de départ, en litres : divise par ce dont il diminue chaque minute."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:d+c*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*n}}",
+							"label": "Contenu de départ oublié",
+							"message": "Ajoute ce que le réservoir B contenait au départ."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Durée",
+							"message": "C'est la durée, pas le volume."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ minutes : ${{b}}-{{a}}x$ litres dans A, ${{d}}+{{c}}x$ litres dans B.",
+					"${{b}}-{{a}}x={{d}}+{{c}}x$ donne ${{eval:a+c}}x={{eval:b-d}}$, donc $x={{n}}$.",
+					"Le volume est ${{d}}+{{c}}\\times{{n}}={{eval:d+c*n}}$ litres."
+				]
+			},
+			"hint": "Écris les deux quantités en fonction de la même inconnue, puis cherche quand elles sont égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"h": "3",
+				"n": "8",
+				"d": "10",
+				"c": "8",
+				"b": "34"
+			},
+			"answers": ["8", "74"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inscriptions ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"h": "3",
+				"n": "8",
+				"d": "10",
+				"c": "8",
+				"b": "34"
+			},
+			"answers": ["\\frac{44}{3}", "74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retranche les deux inscriptions, ne les ajoute pas."
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"h": "3",
+				"n": "8",
+				"d": "10",
+				"c": "8",
+				"b": "34"
+			},
+			"answers": ["24", "74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise l'écart des inscriptions par l'écart des prix d'une séance."
+			}
+		},
+		{
+			"description": "Inscription oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"h": "3",
+				"n": "8",
+				"d": "10",
+				"c": "8",
+				"b": "34"
+			},
+			"answers": ["8", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute l'inscription au prix des séances."
+			}
+		},
+		{
+			"description": "Nombre de séances",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"h": "3",
+				"n": "8",
+				"d": "10",
+				"c": "8",
+				"b": "34"
+			},
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de séances, pas le prix."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "6",
+				"d": "20",
+				"b": "68"
+			},
+			"answers": ["6", "38"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vitesses retranchées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "6",
+				"d": "20",
+				"b": "68"
+			},
+			"answers": ["24", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un se vide, l'autre se remplit : l'écart diminue de $5 + 3$ litres par minute."
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "6",
+				"d": "20",
+				"b": "68"
+			},
+			"answers": ["48", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart de départ, en litres : divise par ce dont il diminue chaque minute."
+			}
+		},
+		{
+			"description": "Contenu de départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "6",
+				"d": "20",
+				"b": "68"
+			},
+			"answers": ["6", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute ce que le réservoir B contenait au départ."
+			}
+		},
+		{
+			"description": "Durée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"n": "6",
+				"d": "20",
+				"b": "68"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée, pas le volume."
+			}
+		}
+	]
+}
