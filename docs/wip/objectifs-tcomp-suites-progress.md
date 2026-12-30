@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 22 objectifs en cinq groupes validée le 2026-12-30.
-- **Prochaine action** : après l'accord de David sur les paquets du groupe 4, proposer ceux du groupe 5.
-- **En attente de David** : la validation des paquets de « Suites uₙ₊₁ = f(uₙ) sur un graphique » (étape 2).
+- **Prochaine action** : après l'accord de David sur les paquets du groupe 5, écrire les 27 modèles neufs (étape 3).
+- **En attente de David** : la validation des paquets de « Étudier une évolution » (étape 2).
 - **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
   positive seulement ; limites en approche intuitive, sans définition.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-suites`, branche `feat/objectifs-tcomp-suites`.
@@ -148,7 +148,7 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
 
 Écartés, a négatif : `54fea1c3`, `1e96b6db`.
 
-**Suites uₙ₊₁ = f(uₙ) sur un graphique : proposé le 2026-12-30, à valider.** 7 modèles à créer. `b8be356c`, `2d84ff69` et
+**Suites uₙ₊₁ = f(uₙ) sur un graphique : validé par David le 2026-12-30.** 7 modèles à créer. `b8be356c`, `2d84ff69` et
 `44924543` viennent du chapitre « continuité » de Tle spé ; chacun demande à la fois le sens de variation et la limite.
 
 14. Construire les premiers termes
@@ -166,3 +166,27 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
     - M'entraîner : les cas 1 et 2 ci-dessous.
     - Me tester, à créer, courbe qui coupe la droite y = x en deux points : cas 1, u₀ donné, que fait la suite ; cas 2, pour
       quels u₀ la suite tend vers +∞ ; cas 3, u₀ à l'un des points d'intersection, suite constante.
+
+**Étudier une évolution : proposé le 2026-12-30, à valider.** 5 modèles à créer.
+
+18. Relation de récurrence
+    - M'entraîner : `651907b3`, `735fa166` (café, loi de Newton).
+    - Me tester : `12fb3b70` (baisse puis ajout), `366f701c` (hausse puis retrait), `1378d2ce` (échanges, total constant) ;
+      niveau Tle spé ; à créer : écart à une valeur fixe multiplié par un nombre (loi de Newton).
+19. Formule explicite
+    - M'entraîner : `45da9678`, `54a012bf` (niveau 1re spé).
+    - Me tester : `d571ea93` (ajout constant), `7873a333` (premier terme u₁) ; niveau 1re spé ; à créer : évolution en
+      pourcentage (a × qⁿ).
+20. Valeur d'équilibre
+    - M'entraîner : `735fa166`, `12a5da18` (Verhulst), `23d42ba1` (emprunt).
+    - Me tester, à créer : baisse en pourcentage puis ajout, relation non donnée ; hausse en pourcentage puis retrait, la
+      valeur de départ qui ne change jamais ; modèle de Verhulst, relation donnée.
+21. Limite d'un total
+    - M'entraîner : `71cf9063`.
+    - Me tester : `3c928c35` (somme non écrite), `849457d7` (deux sommes, rebonds d'une balle). Niveau Tle spé.
+22. Interpréter une limite
+    - M'entraîner : `2be2fa38`, `651907b3`.
+    - Me tester : `99e77d2d` (limite finie), `6ed2dd5b` (limite nulle ou infinie), `87d83948` (comparer la limite à une
+      valeur). Niveau Tle spé.
+
+**Total : 27 modèles à créer** (3, 7, 5, 7, 5).
