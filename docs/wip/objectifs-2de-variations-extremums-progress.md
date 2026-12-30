@@ -10,10 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 42 modèles publiés par David le 2026-12-30 ; fichier des 23 objectifs prêt, simulation verte (68 modèles, 0 refus).
-- **Prochaine action** : une fois la PR du fichier mergée, David écrit les objectifs ; vérifier en base ; puis étape 5, les séries.
-- **En attente de David** : `creer-objectifs-chapitre.ts --publier`, depuis le dépôt principal à jour ; puis son accord sur les
-  séries à retirer.
+- **État** : 42 modèles publiés par David le 2026-12-30 ; fichier des 23 objectifs et retrait des 7 séries dans la PR #4894.
+  Retrait accepté par David le 2026-12-30 : 5 Applications, « Extrémums · Problèmes », « Équations et inéquations · Problèmes ».
+- **Prochaine action** : PR mergée, David écrit les objectifs, puis retire les séries ; vérifier en base ; étape 6.
+- **En attente de David** : `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`, dans cet ordre,
+  depuis le dépôt principal à jour.
 - **Pièges en cours** : une fois les ids écrits, ne plus relancer `g1.py` à `g5.py`. Une plage `a..b;pas` n'est pas comprise par le
   générateur (le pas est ignoré) : écrire la liste `50|100|150`.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums-ecriture`.

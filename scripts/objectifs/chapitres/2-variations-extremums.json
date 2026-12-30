@@ -4,6 +4,36 @@
 		"id": "c7424f00-a538-4254-a08b-74c2fdd5f73d"
 	},
 	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "f8e9214e-aaa0-49de-ade3-f24d19c62440",
+			"titre": "2nde · Sens de variation et tableau de variations · Applications"
+		},
+		{
+			"id": "109232d2-5144-4a3b-a382-1fec63ad8ab4",
+			"titre": "2nde · Extrémums · Applications"
+		},
+		{
+			"id": "ede37150-0fec-457c-82b1-f07d2b0a707a",
+			"titre": "2nde · Extrémums · Problèmes"
+		},
+		{
+			"id": "ec1eee32-11b2-4fa1-b641-6ff9ce8b831c",
+			"titre": "2nde · Coefficient directeur et ordonnée à l'origine · Applications"
+		},
+		{
+			"id": "46c4539c-30e5-4d43-ad92-1bd9474f1975",
+			"titre": "2nde · Sens de variation et signe d'une fonction affine · Applications"
+		},
+		{
+			"id": "2e87a849-70c5-4195-b07e-ae826af03568",
+			"titre": "2nde · Équations et inéquations f(x) = k · Applications"
+		},
+		{
+			"id": "4141e1fc-65db-49ec-ac0f-65364a2002fa",
+			"titre": "2nde · Équations et inéquations f(x) = k · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Lire sur une courbe où une fonction est croissante et où elle est décroissante",
