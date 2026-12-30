@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 en cours : les paquets.
 - **En attente de David** : valider les paquets, un groupe à la fois.
-- **Prochaine action** : paquets des groupes 4 à 6 (groupes 1 à 3 validés).
+- **Prochaine action** : paquets des groupes 5 et 6 (groupes 1 à 4 validés).
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
@@ -175,7 +175,7 @@ Sans `2` dans ses niveaux : `6acde723` (3e).
 Écartés : `7a56029d` (mêle 13, 14 et l'écart interquartile), `d1053c70` (mêle 10, 16, 17 et 18), `77305937` (classes
 d'amplitudes différentes, hors du programme de 2de).
 
-**Moyenne et médiane d'une série regroupée en classes : proposé le 2026-12-30, à valider.** 4 modèles à créer. Quatre modèles
+**Moyenne et médiane d'une série regroupée en classes : validé par David le 2026-12-30.** 4 modèles à créer. Quatre modèles
 publiés à retoucher sans changer les questions, car ils ne servent que dans ce chapitre : un coup de pouce pour `03d8f171`,
 `90e2e7d8`, `b7c71958` et `8d94fd69` ; tableau remis en colonne pour les trois derniers (cinq classes en largeur, coupées sur
 téléphone).
@@ -194,3 +194,30 @@ téléphone).
     - Me tester : `8d94fd69` (classe médiane donnée) ; à créer : classe médiane à trouver d'abord.
 
 Écartés : `87b78c87` (méthodes mêlées), `d1053c70` (mêle 10, 16, 17 et 18).
+
+**Comparer deux séries : proposé le 2026-12-30, à valider.** 10 modèles à créer.
+
+19. Choisir les indicateurs
+    - M'entraîner : `0fee9472`, et les deux modèles neufs.
+    - Me tester, à créer, mêmes choix à chaque question : niveau ou régularité (moyenne ou écart type) ; quel couple quand
+      quelques valeurs sont très grandes.
+20. Avec la moyenne et l'écart type
+    - M'entraîner : `893eb3cd`, et les deux modèles neufs.
+    - Me tester, à créer : choisir la phrase juste sur le niveau et la régularité ; le meilleur est le plus petit (temps de
+      course).
+21. Avec la médiane et l'écart interquartile
+    - M'entraîner : `6b2b7055`, et les deux modèles neufs.
+    - Me tester, à créer : la série la plus dispersée, écarts à calculer (le plus grand Q3 trompe) ; choisir la phrase juste.
+22. Avec les boîtes à moustaches
+    - M'entraîner : `b73677c8`, et les deux modèles neufs.
+    - Me tester, à créer : médiane et écart interquartile lus ; pourcentage d'une série situé par rapport à un repère de
+      l'autre.
+23. Avec les histogrammes ou les polygones
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer : deux histogrammes (la plus dispersée, la plus élevée) ; deux polygones (médianes, pourcentage sous
+      une valeur).
+
+`893eb3cd` a une variation sur trois de l'objectif 9, `6b2b7055` une sur trois de l'objectif 7 : seulement pour s'entraîner.
+
+Écartés : `72351dea` et `983abcaf` (problèmes à plusieurs questions, restent dans leurs séries), `3afa8d97` et `fc2b95ec` (4e,
+sur l'étendue).
