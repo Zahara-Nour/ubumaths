@@ -9,8 +9,8 @@ status: étape 2, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : proposer les paquets de « Calculer avec l'exponentielle ».
-- **En attente de David** : rien.
+- **Prochaine action** : après l'accord sur le groupe 2, proposer « Dériver une fonction composée » (déjà préparé plus bas).
+- **En attente de David** : les paquets de « Calculer avec l'exponentielle ».
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -129,3 +129,43 @@ objectifs de Tle spé, niveau Tle spé seulement : repris tels quels. `072cd561`
    - M'entraîner : `c7aa6bcf`, `2264c9b4`, `d5dc0cd2`.
    - Me tester : `8c483ac4` (grandeur qui se stabilise, exponentielle) ; **à créer** : quotient (coût moyen a + b/x, dilution
      a/(x + b)), sans forme indéterminée. `36f62529` (Tle spé) n'est pas pris : ses v3 et v4 en demandent une.
+
+**Calculer avec l'exponentielle : proposé le 2026-12-30.** 2 modèles à créer. Les « cas N » viennent des objectifs de 1re spé, niveau
+1re spé seulement.
+
+7. Une seule exponentielle
+   - M'entraîner : `a2b4c1dc`, `e6b429b4`, `6137a555`, `bd45ed7f`, `05b7d9fe`, `a4272b10`.
+   - Me tester : `61802d4f` (produit), `7185ed6f` (quotient), `9c7f5c0c` (puissance, inverse).
+8. Développer ou factoriser
+   - M'entraîner : `1bad8cdb`, `a540eb67`, `52263566`, `4aa1e48c`, `9dfb7859`, `560effd0`.
+   - Me tester : `7173d4eb` (développer un produit), `c2a0465d` (développer un carré), `bb542f66` (factoriser, même
+     exponentielle), `3da27026` (factoriser, exposants différents).
+9. Équation
+   - M'entraîner : `6fe11613`, `7179a3b5`, `e572933c`, `9a4592bf`, `a90f018e`, `37d08368`, `02a19b5b` (étapes).
+   - Me tester : `8e1dc5b2` (eᵘ = eᵛ), `8f80ad89` (1, e, 1/e), `83227a2e` (parfois sans solution), `5d63e503` (produit nul) ;
+     **à créer** : regrouper avant de résoudre, produit, quotient ou puissance (tiré de `37d08368`).
+10. Inéquation
+    - M'entraîner : `6a5e58da`, `d73d7929`, `b72f757b`, `038b23bb`, `02a19b5b`.
+    - Me tester : `eddda353` (eᵘ et eᵛ), `446314a5` (1, e, 1/e), `6868caaa` (toujours ou jamais vraie) ; **à créer** :
+      regrouper avant de résoudre (tiré de `038b23bb`).
+
+**Dériver une fonction composée : préparé le 2026-12-30, à proposer.** 8 modèles à créer. Le programme ne demande que f(ax + b), eᵘ et
+u² : `d6f12662`, `7dd11c4a` et les quatre « Choisir la formule… » de Tle spé (√u, uⁿ) ne sont pas pris. `9eec2c3e` a une variation avec
+ln (v4) : pas pris.
+
+11. f(ax + b)
+    - M'entraîner : `8b599a53`.
+    - Me tester, à créer : puissance (ax + b)ⁿ ; racine carrée ou inverse de ax + b.
+12. Exponentielle d'une fonction
+    - M'entraîner : `fda3dc0b`, `48a87e2f` (vrai ou faux).
+    - Me tester : `fd7a0b0f`.
+13. Carré d'une fonction
+    - M'entraîner : `48a87e2f`, et les deux modèles neufs.
+    - Me tester, à créer : u polynôme ; u avec une exponentielle.
+14. Produit ou quotient
+    - M'entraîner : `2f0add65`.
+    - Me tester : `6712f5a5` (produit avec exponentielle), `0bd46999` (produit avec (ax + b)ⁿ), `14b9595c` (quotient).
+15. Choisir la formule
+    - M'entraîner : `1da5e8f9`.
+    - Me tester, à créer, mêmes choix partout (f(ax + b), eᵘ, u², produit, quotient) : f(ax + b) ; eᵘ ; u² ; produit ou
+      quotient. Éviter (ax + b)² et e^(ax + b) : deux formules y conviennent.
