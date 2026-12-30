@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-380"
+	},
+	"title": "Calculer la moyenne de deux groupes réunis",
+	"description": "Deux groupes d'effectifs différents. Seulement pour s'entraîner.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "À un même devoir, les ${{n}}$ élèves d'une classe ont ${{a}}$ de moyenne, et les ${{p}}$ élèves d'une autre ont ${{b}}$ de moyenne.\n\nLa moyenne des deux classes réunies est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "18|20|24|30|32"
+				},
+				{
+					"name": "p",
+					"expression": "10|12|16|20|28|30"
+				},
+				{
+					"name": "a",
+					"expression": "8..15"
+				},
+				{
+					"name": "b",
+					"expression": "8..15"
+				}
+			],
+			"conditions": [
+				"n != p",
+				"a != b",
+				"mod(10*(n*a+p*b),n+p) == 0",
+				"mod(10*(n*b+p*a),n+p) == 0",
+				"((n*a+p*b)/(n+p)) - ((a+b)/2) != 0",
+				"((n*a+p*b)/(n+p)) - ((n*b+p*a)/(n+p)) != 0",
+				"((a+b)/2) - ((n*b+p*a)/(n+p)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n*a+p*b)/(n+p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/2;d}}",
+							"label": "Moyenne des moyennes",
+							"message": "Tu as fait la moyenne des deux moyennes : le groupe le plus nombreux doit compter davantage."
+						},
+						{
+							"answer": "{{eval:(n*b+p*a)/(n+p);d}}",
+							"label": "Effectifs échangés",
+							"message": "Tu as échangé les effectifs : multiplie chaque moyenne par l'effectif de son groupe."
+						},
+						{
+							"answer": "{{eval:(n*a+p*b)/2}}",
+							"label": "Divisé par 2",
+							"message": "Tu as divisé par le nombre de groupes : divise par l'effectif total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sommes : ${{n}}\\times{{a}}={{eval:n*a}}$ et ${{p}}\\times{{b}}={{eval:p*b}}$.",
+					"$\\dfrac{ {{eval:n*a}}+{{eval:p*b}} }{ {{eval:n+p}} }={{eval:(n*a+p*b)/(n+p);d}}$."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : retrouve la somme des valeurs de chacun."
+		},
+		{
+			"statement": "Dans un atelier, ${{n}}$ salariés travaillent en moyenne ${{a}}$ heures par semaine, et les ${{p}}$ autres ${{b}}$ heures en moyenne.\n\nEn moyenne, un salarié de l'atelier travaille $?$ heures par semaine.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|15|20|30"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|20|30"
+				},
+				{
+					"name": "a",
+					"expression": "30..39"
+				},
+				{
+					"name": "b",
+					"expression": "15..29"
+				}
+			],
+			"conditions": [
+				"n != p",
+				"a != b",
+				"mod(10*(n*a+p*b),n+p) == 0",
+				"mod(10*(n*b+p*a),n+p) == 0",
+				"((n*a+p*b)/(n+p)) - ((a+b)/2) != 0",
+				"((n*a+p*b)/(n+p)) - ((n*b+p*a)/(n+p)) != 0",
+				"((a+b)/2) - ((n*b+p*a)/(n+p)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n*a+p*b)/(n+p);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/2;d}}",
+							"label": "Moyenne des moyennes",
+							"message": "Tu as fait la moyenne des deux moyennes : le groupe le plus nombreux doit compter davantage."
+						},
+						{
+							"answer": "{{eval:(n*b+p*a)/(n+p);d}}",
+							"label": "Effectifs échangés",
+							"message": "Tu as échangé les effectifs : multiplie chaque moyenne par l'effectif de son groupe."
+						},
+						{
+							"answer": "{{eval:(n*a+p*b)/2}}",
+							"label": "Divisé par 2",
+							"message": "Tu as divisé par le nombre de groupes : divise par l'effectif total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sommes : ${{n}}\\times{{a}}={{eval:n*a}}$ et ${{p}}\\times{{b}}={{eval:p*b}}$.",
+					"$\\dfrac{ {{eval:n*a}}+{{eval:p*b}} }{ {{eval:n+p}} }={{eval:(n*a+p*b)/(n+p);d}}$."
+				]
+			},
+			"hint": "Les deux groupes n'ont pas le même effectif : retrouve la somme des valeurs de chacun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"p": "10",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne des moyennes",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"p": "10",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des deux moyennes : le groupe le plus nombreux doit compter davantage."
+			}
+		},
+		{
+			"description": "Effectifs échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"p": "10",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les effectifs : multiplie chaque moyenne par l'effectif de son groupe."
+			}
+		},
+		{
+			"description": "Divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"p": "10",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de groupes : divise par l'effectif total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"p": "5",
+				"a": "35",
+				"b": "25"
+			},
+			"answers": ["32.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne des moyennes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"p": "5",
+				"a": "35",
+				"b": "25"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des deux moyennes : le groupe le plus nombreux doit compter davantage."
+			}
+		},
+		{
+			"description": "Effectifs échangés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"p": "5",
+				"a": "35",
+				"b": "25"
+			},
+			"answers": ["27.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les effectifs : multiplie chaque moyenne par l'effectif de son groupe."
+			}
+		},
+		{
+			"description": "Divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "15",
+				"p": "5",
+				"a": "35",
+				"b": "25"
+			},
+			"answers": ["325"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de groupes : divise par l'effectif total."
+			}
+		}
+	]
+}

@@ -1,0 +1,571 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-480"
+	},
+	"title": "Calculer une fréquence cumulée croissante : cas 2",
+	"description": "Les effectifs des classes sont donnés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé la durée, en minutes, des visites d'un musée.\n\n| Classe | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{n5}}$ |\n\nLa fréquence cumulée croissante de la classe $\\left[{{g}}\\,;{{d}}\\right[$ est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "n1",
+					"expression": "6..14"
+				},
+				{
+					"name": "n2",
+					"expression": "6..14"
+				},
+				{
+					"name": "n3",
+					"expression": "6..14"
+				},
+				{
+					"name": "n4",
+					"expression": "6..14"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:50-n1-n2-n3-n4"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "C",
+					"expression": "eval:n1+n2+(k-2)*n3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:(3-k)*n2+(k-2)*n3"
+				},
+				{
+					"name": "g",
+					"expression": "eval:x0+(k-1)*h"
+				},
+				{
+					"name": "d",
+					"expression": "eval:x0+k*h"
+				}
+			],
+			"conditions": [
+				"n5 >= 1",
+				"n5 <= 16",
+				"(2*C) - (C) != 0",
+				"(2*C) - (2*m) != 0",
+				"(2*C) - (100-2*(C-m)) != 0",
+				"(C) - (2*m) != 0",
+				"(C) - (100-2*(C-m)) != 0",
+				"(2*m) - (100-2*(C-m)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*C}}",
+					"expectedErrors": [
+						{
+							"answer": "{{C}}",
+							"label": "Effectif cumulé",
+							"message": "C'est l'effectif cumulé : compare-le à l'effectif total pour avoir un pourcentage."
+						},
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Fréquence de la classe",
+							"message": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+						},
+						{
+							"answer": "{{eval:100-2*(C-m)}}",
+							"label": "Cumul par la fin",
+							"message": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est $50$.",
+					"Effectif cumulé : ${{n1}}+{{n2}}{{if:k==3|+{{n3}}|}}={{C}}$.",
+					"$\\dfrac{ {{C}} }{50}=\\dfrac{ {{eval:2*C}} }{100}$, soit ${{eval:2*C}}\\,\\%$."
+				]
+			},
+			"hint": "Calcule d'abord l'effectif total, puis l'effectif cumulé jusqu'à la classe demandée."
+		},
+		{
+			"statement": "On a relevé la distance, en kilomètres, parcourue en un mois par des coureurs.\n\n| Classe | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{n5}}$ |\n\n$?\\,\\%$ des coureurs ont parcouru moins de ${{d}}~\\unit{km}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "n1",
+					"expression": "3..7"
+				},
+				{
+					"name": "n2",
+					"expression": "3..7"
+				},
+				{
+					"name": "n3",
+					"expression": "3..7"
+				},
+				{
+					"name": "n4",
+					"expression": "3..7"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:25-n1-n2-n3-n4"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "C",
+					"expression": "eval:n1+n2+(k-2)*n3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:(3-k)*n2+(k-2)*n3"
+				},
+				{
+					"name": "g",
+					"expression": "eval:x0+(k-1)*h"
+				},
+				{
+					"name": "d",
+					"expression": "eval:x0+k*h"
+				}
+			],
+			"conditions": [
+				"n5 >= 1",
+				"n5 <= 8",
+				"(4*C) - (C) != 0",
+				"(4*C) - (4*m) != 0",
+				"(4*C) - (100-4*(C-m)) != 0",
+				"(C) - (4*m) != 0",
+				"(C) - (100-4*(C-m)) != 0",
+				"(4*m) - (100-4*(C-m)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*C}}",
+					"expectedErrors": [
+						{
+							"answer": "{{C}}",
+							"label": "Effectif cumulé",
+							"message": "C'est l'effectif cumulé : compare-le à l'effectif total pour avoir un pourcentage."
+						},
+						{
+							"answer": "{{eval:4*m}}",
+							"label": "Fréquence de la classe",
+							"message": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+						},
+						{
+							"answer": "{{eval:100-4*(C-m)}}",
+							"label": "Cumul par la fin",
+							"message": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est $25$.",
+					"Effectif cumulé : ${{n1}}+{{n2}}{{if:k==3|+{{n3}}|}}={{C}}$.",
+					"$\\dfrac{ {{C}} }{25}=\\dfrac{ {{eval:4*C}} }{100}$, soit ${{eval:4*C}}\\,\\%$."
+				]
+			},
+			"hint": "Calcule d'abord l'effectif total, puis l'effectif cumulé jusqu'à la classe demandée."
+		},
+		{
+			"statement": "On a mesuré la taille, en centimètres, de jeunes arbres.\n\n| Classe | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{n5}}$ |\n\nLa fréquence cumulée croissante de la classe $\\left[{{g}}\\,;{{d}}\\right[$ est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "n1",
+					"expression": "2..5"
+				},
+				{
+					"name": "n2",
+					"expression": "2..5"
+				},
+				{
+					"name": "n3",
+					"expression": "2..5"
+				},
+				{
+					"name": "n4",
+					"expression": "2..5"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:20-n1-n2-n3-n4"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "C",
+					"expression": "eval:n1+n2+(k-2)*n3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:(3-k)*n2+(k-2)*n3"
+				},
+				{
+					"name": "g",
+					"expression": "eval:x0+(k-1)*h"
+				},
+				{
+					"name": "d",
+					"expression": "eval:x0+k*h"
+				}
+			],
+			"conditions": [
+				"n5 >= 1",
+				"n5 <= 6",
+				"(5*C) - (C) != 0",
+				"(5*C) - (5*m) != 0",
+				"(5*C) - (100-5*(C-m)) != 0",
+				"(C) - (5*m) != 0",
+				"(C) - (100-5*(C-m)) != 0",
+				"(5*m) - (100-5*(C-m)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*C}}",
+					"expectedErrors": [
+						{
+							"answer": "{{C}}",
+							"label": "Effectif cumulé",
+							"message": "C'est l'effectif cumulé : compare-le à l'effectif total pour avoir un pourcentage."
+						},
+						{
+							"answer": "{{eval:5*m}}",
+							"label": "Fréquence de la classe",
+							"message": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+						},
+						{
+							"answer": "{{eval:100-5*(C-m)}}",
+							"label": "Cumul par la fin",
+							"message": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est $20$.",
+					"Effectif cumulé : ${{n1}}+{{n2}}{{if:k==3|+{{n3}}|}}={{C}}$.",
+					"$\\dfrac{ {{C}} }{20}=\\dfrac{ {{eval:5*C}} }{100}$, soit ${{eval:5*C}}\\,\\%$."
+				]
+			},
+			"hint": "Calcule d'abord l'effectif total, puis l'effectif cumulé jusqu'à la classe demandée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "7",
+				"n2": "12",
+				"n3": "13",
+				"n4": "9",
+				"k": "3",
+				"n5": "9",
+				"C": "32",
+				"m": "13",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif cumulé",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "7",
+				"n2": "12",
+				"n3": "13",
+				"n4": "9",
+				"k": "3",
+				"n5": "9",
+				"C": "32",
+				"m": "13",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif cumulé : compare-le à l'effectif total pour avoir un pourcentage."
+			}
+		},
+		{
+			"description": "Fréquence de la classe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "7",
+				"n2": "12",
+				"n3": "13",
+				"n4": "9",
+				"k": "3",
+				"n5": "9",
+				"C": "32",
+				"m": "13",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+			}
+		},
+		{
+			"description": "Cumul par la fin",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "7",
+				"n2": "12",
+				"n3": "13",
+				"n4": "9",
+				"k": "3",
+				"n5": "9",
+				"C": "32",
+				"m": "13",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "7",
+				"n4": "5",
+				"k": "2",
+				"n5": "3",
+				"C": "10",
+				"m": "6",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif cumulé",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "7",
+				"n4": "5",
+				"k": "2",
+				"n5": "3",
+				"C": "10",
+				"m": "6",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif cumulé : compare-le à l'effectif total pour avoir un pourcentage."
+			}
+		},
+		{
+			"description": "Fréquence de la classe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "7",
+				"n4": "5",
+				"k": "2",
+				"n5": "3",
+				"C": "10",
+				"m": "6",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+			}
+		},
+		{
+			"description": "Cumul par la fin",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "7",
+				"n4": "5",
+				"k": "2",
+				"n5": "3",
+				"C": "10",
+				"m": "6",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "5",
+				"k": "3",
+				"n5": "4",
+				"C": "11",
+				"m": "4",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif cumulé",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "5",
+				"k": "3",
+				"n5": "4",
+				"C": "11",
+				"m": "4",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif cumulé : compare-le à l'effectif total pour avoir un pourcentage."
+			}
+		},
+		{
+			"description": "Fréquence de la classe",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "5",
+				"k": "3",
+				"n5": "4",
+				"C": "11",
+				"m": "4",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+			}
+		},
+		{
+			"description": "Cumul par la fin",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "2",
+				"n2": "5",
+				"n3": "4",
+				"n4": "5",
+				"k": "3",
+				"n5": "4",
+				"C": "11",
+				"m": "4",
+				"g": "20",
+				"d": "30"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+			}
+		}
+	]
+}

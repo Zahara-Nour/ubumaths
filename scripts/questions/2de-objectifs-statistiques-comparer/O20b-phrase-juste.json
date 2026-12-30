@@ -1,0 +1,378 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-382"
+	},
+	"title": "Comparer deux séries avec la moyenne et l'écart type : cas 1",
+	"description": "Choisir la phrase juste sur le niveau et la régularité.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un résumé des notes de deux élèves.\n\n| Élève | Moyenne | Écart type |\n| --- | --- | --- |\n| Lina | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| Marius | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- meilleur niveau : Lina ; notes les plus régulières : Lina\n- meilleur niveau : Lina ; notes les plus régulières : Marius\n- meilleur niveau : Marius ; notes les plus régulières : Lina\n- meilleur niveau : Marius ; notes les plus régulières : Marius\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0|1"
+				},
+				{
+					"name": "r",
+					"expression": "0|1"
+				},
+				{
+					"name": "ma",
+					"expression": "10..15"
+				},
+				{
+					"name": "dm",
+					"expression": "1..3"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:ma+(2*u-1)*dm"
+				},
+				{
+					"name": "sa",
+					"expression": "15..45"
+				},
+				{
+					"name": "ds",
+					"expression": "6..12"
+				},
+				{
+					"name": "sb",
+					"expression": "eval:sa+(1-2*r)*ds"
+				}
+			],
+			"conditions": ["sb >= 8", "mb > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+1-r}}",
+							"label": "Régularité échangée",
+							"message": "Le plus régulier est celui dont l'écart type est le plus petit."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+r}}",
+							"label": "Niveau échangé",
+							"message": "Le meilleur niveau correspond à la moyenne la plus haute."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+1-r}}",
+							"label": "Tout échangé",
+							"message": "Le meilleur niveau correspond à la moyenne la plus haute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Niveau : {{if:u==0|Lina|Marius}} a la moyenne la plus haute.",
+					"Régularité : {{if:r==0|Lina|Marius}} a le plus petit écart type."
+				]
+			},
+			"hint": "Compare d'abord les moyennes, puis les écarts types : que veut dire un petit écart type ?"
+		},
+		{
+			"statement": "Voici un résumé des points marqués à chaque match par deux équipes.\n\n| Équipe | Moyenne | Écart type |\n| --- | --- | --- |\n| l'équipe A | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| l'équipe B | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus de points en moyenne : l'équipe A ; la plus régulière : l'équipe A\n- le plus de points en moyenne : l'équipe A ; la plus régulière : l'équipe B\n- le plus de points en moyenne : l'équipe B ; la plus régulière : l'équipe A\n- le plus de points en moyenne : l'équipe B ; la plus régulière : l'équipe B\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0|1"
+				},
+				{
+					"name": "r",
+					"expression": "0|1"
+				},
+				{
+					"name": "ma",
+					"expression": "55..80"
+				},
+				{
+					"name": "dm",
+					"expression": "3..9"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:ma+(2*u-1)*dm"
+				},
+				{
+					"name": "sa",
+					"expression": "50..110"
+				},
+				{
+					"name": "ds",
+					"expression": "20..35"
+				},
+				{
+					"name": "sb",
+					"expression": "eval:sa+(1-2*r)*ds"
+				}
+			],
+			"conditions": ["sb >= 8", "mb > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+1-r}}",
+							"label": "Régularité échangée",
+							"message": "Le plus régulier est celui dont l'écart type est le plus petit."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+r}}",
+							"label": "Niveau échangé",
+							"message": "Le plus de points en moyenne : c'est la moyenne la plus haute."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+1-r}}",
+							"label": "Tout échangé",
+							"message": "Le plus de points en moyenne : c'est la moyenne la plus haute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Niveau : {{if:u==0|l'équipe A|l'équipe B}} a la moyenne la plus haute.",
+					"Régularité : {{if:r==0|l'équipe A|l'équipe B}} a le plus petit écart type."
+				]
+			},
+			"hint": "Compare d'abord les moyennes, puis les écarts types : que veut dire un petit écart type ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"ma": "13",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "11",
+				"sb": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Régularité échangée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"ma": "13",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "11",
+				"sb": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus régulier est celui dont l'écart type est le plus petit."
+			}
+		},
+		{
+			"description": "Niveau échangé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"ma": "13",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "11",
+				"sb": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le meilleur niveau correspond à la moyenne la plus haute."
+			}
+		},
+		{
+			"description": "Tout échangé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"ma": "13",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "11",
+				"sb": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le meilleur niveau correspond à la moyenne la plus haute."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"ma": "11",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "13",
+				"sb": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Régularité échangée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"ma": "11",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "13",
+				"sb": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus régulier est celui dont l'écart type est le plus petit."
+			}
+		},
+		{
+			"description": "Niveau échangé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"ma": "11",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "13",
+				"sb": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le meilleur niveau correspond à la moyenne la plus haute."
+			}
+		},
+		{
+			"description": "Tout échangé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"ma": "11",
+				"dm": "2",
+				"sa": "35",
+				"ds": "10",
+				"mb": "13",
+				"sb": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le meilleur niveau correspond à la moyenne la plus haute."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "0",
+				"r": "0",
+				"ma": "70",
+				"dm": "5",
+				"sa": "60",
+				"ds": "25",
+				"mb": "65",
+				"sb": "85"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Régularité échangée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "0",
+				"r": "0",
+				"ma": "70",
+				"dm": "5",
+				"sa": "60",
+				"ds": "25",
+				"mb": "65",
+				"sb": "85"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus régulier est celui dont l'écart type est le plus petit."
+			}
+		},
+		{
+			"description": "Niveau échangé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "0",
+				"r": "0",
+				"ma": "70",
+				"dm": "5",
+				"sa": "60",
+				"ds": "25",
+				"mb": "65",
+				"sb": "85"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus de points en moyenne : c'est la moyenne la plus haute."
+			}
+		},
+		{
+			"description": "Tout échangé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "0",
+				"r": "0",
+				"ma": "70",
+				"dm": "5",
+				"sa": "60",
+				"ds": "25",
+				"mb": "65",
+				"sb": "85"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus de points en moyenne : c'est la moyenne la plus haute."
+			}
+		}
+	]
+}

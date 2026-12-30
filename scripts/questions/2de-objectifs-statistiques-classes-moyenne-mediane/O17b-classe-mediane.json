@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "2-381"
+	},
+	"title": "Trouver la classe médiane d'une série en classes",
+	"description": "Ni la classe du plus grand effectif, ni celle du milieu.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la distance, en kilomètres, parcourue par des cyclistes.\n\n| Classe | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{n5}}$ |\n\nLa classe médiane est :\n\n```choix\nmelanger: non\n- $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$\n- $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$\n- $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$\n- $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$\n- $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "n1",
+					"expression": "9..14"
+				},
+				{
+					"name": "n2",
+					"expression": "5..8"
+				},
+				{
+					"name": "n3",
+					"expression": "2..4"
+				},
+				{
+					"name": "n4",
+					"expression": "1..4"
+				},
+				{
+					"name": "n5",
+					"expression": "1..4"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4+n5"
+				}
+			],
+			"conditions": ["2*(n1) < N", "2*(n1+n2) > N"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus grand effectif",
+							"message": "C'est la classe du plus grand effectif : la classe médiane est celle où l'on atteint la moitié de l'effectif total."
+						},
+						{
+							"answer": "2",
+							"label": "Classe du milieu",
+							"message": "C'est la classe du milieu du tableau : tiens compte des effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{N}}$, dont la moitié est ${{eval:N/2;d}}$.",
+					"Effectifs cumulés : ${{eval:n1}}$ avant cette classe, ${{eval:n1+n2}}$ avec elle.",
+					"La moitié est atteinte dans la classe $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$."
+				]
+			},
+			"hint": "Calcule la moitié de l'effectif total, puis cumule les effectifs depuis la première classe."
+		},
+		{
+			"statement": "Voici la durée, en minutes, des trajets d'un chauffeur.\n\n| Classe | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{n5}}$ |\n\nLa classe médiane est :\n\n```choix\nmelanger: non\n- $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$\n- $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$\n- $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$\n- $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$\n- $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "n1",
+					"expression": "1..4"
+				},
+				{
+					"name": "n2",
+					"expression": "1..4"
+				},
+				{
+					"name": "n3",
+					"expression": "2..4"
+				},
+				{
+					"name": "n4",
+					"expression": "5..8"
+				},
+				{
+					"name": "n5",
+					"expression": "9..14"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4+n5"
+				}
+			],
+			"conditions": ["2*(n1+n2+n3) < N", "2*(n1+n2+n3+n4) > N"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Plus grand effectif",
+							"message": "C'est la classe du plus grand effectif : la classe médiane est celle où l'on atteint la moitié de l'effectif total."
+						},
+						{
+							"answer": "2",
+							"label": "Classe du milieu",
+							"message": "C'est la classe du milieu du tableau : tiens compte des effectifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{N}}$, dont la moitié est ${{eval:N/2;d}}$.",
+					"Effectifs cumulés : ${{eval:n1+n2+n3}}$ avant cette classe, ${{eval:n1+n2+n3+n4}}$ avec elle.",
+					"La moitié est atteinte dans la classe $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$."
+				]
+			},
+			"hint": "Calcule la moitié de l'effectif total, puis cumule les effectifs depuis la première classe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "10",
+				"n2": "7",
+				"n3": "3",
+				"n4": "2",
+				"n5": "1",
+				"N": "23"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus grand effectif",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "10",
+				"n2": "7",
+				"n3": "3",
+				"n4": "2",
+				"n5": "1",
+				"N": "23"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la classe du plus grand effectif : la classe médiane est celle où l'on atteint la moitié de l'effectif total."
+			}
+		},
+		{
+			"description": "Classe du milieu",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"n1": "10",
+				"n2": "7",
+				"n3": "3",
+				"n4": "2",
+				"n5": "1",
+				"N": "23"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la classe du milieu du tableau : tiens compte des effectifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "1",
+				"n2": "2",
+				"n3": "3",
+				"n4": "7",
+				"n5": "10",
+				"N": "23"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus grand effectif",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "1",
+				"n2": "2",
+				"n3": "3",
+				"n4": "7",
+				"n5": "10",
+				"N": "23"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la classe du plus grand effectif : la classe médiane est celle où l'on atteint la moitié de l'effectif total."
+			}
+		},
+		{
+			"description": "Classe du milieu",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "1",
+				"n2": "2",
+				"n3": "3",
+				"n4": "7",
+				"n5": "10",
+				"N": "23"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la classe du milieu du tableau : tiens compte des effectifs."
+			}
+		}
+	]
+}

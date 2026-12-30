@@ -1,0 +1,511 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-484"
+	},
+	"title": "Comparer deux boîtes à moustaches : cas 2",
+	"description": "Situer un pourcentage par rapport à un repère de l'autre série.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Ces boîtes à moustaches résument les notes, sur $75$, de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 75, de 5 en 5\ntitre: Note sur 75\nClasse A = {{a0}} ; {{a1}} ; {{a2}} ; {{a3}} ; {{a4}}\nClasse B = {{b0}} ; {{b1}} ; {{b2}} ; {{b3}} ; {{b4}}\ndescription: Deux boîtes à moustaches : Classe A et Classe B.\n```\n\nAu moins $?\\,\\%$ des notes de la classe A sont supérieures ou égales {{if:g==0|à la médiane|au troisième quartile}} de la classe B.",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "ah1",
+					"expression": "1..3"
+				},
+				{
+					"name": "a1",
+					"expression": "eval:a0+5*ah1"
+				},
+				{
+					"name": "ah2",
+					"expression": "1..3"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:a1+5*ah2"
+				},
+				{
+					"name": "ah3",
+					"expression": "1..3"
+				},
+				{
+					"name": "a3",
+					"expression": "eval:a2+5*ah3"
+				},
+				{
+					"name": "ah4",
+					"expression": "1..3"
+				},
+				{
+					"name": "a4",
+					"expression": "eval:a3+5*ah4"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:((1-w)*a1+w*a3)"
+				},
+				{
+					"name": "y",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				},
+				{
+					"name": "l",
+					"expression": "1..2"
+				},
+				{
+					"name": "m",
+					"expression": "1..2"
+				},
+				{
+					"name": "b3",
+					"expression": "eval:c+(1-g)*5*y"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:c-g*5*y"
+				},
+				{
+					"name": "b1",
+					"expression": "eval:b2-5*j"
+				},
+				{
+					"name": "b0",
+					"expression": "eval:b1-5*l"
+				},
+				{
+					"name": "b4",
+					"expression": "eval:b3+5*m"
+				}
+			],
+			"conditions": ["b0 >= 0", "a4 <= 75", "b4 <= 75"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:75-50*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100-(75-50*w)}}",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : relis si l'on cherche les notes les plus grandes ou les plus petites."
+						},
+						{
+							"answer": "50",
+							"label": "Médiane de A",
+							"message": "La moitié, c'est la part donnée par la médiane de la classe A : regarde plutôt quel repère de A est aligné avec celui de B."
+						},
+						{
+							"answer": "100",
+							"label": "Toutes les notes",
+							"message": "Des notes de la classe A sont de l'autre côté : regarde ses moustaches."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:g==0|La médiane|Le troisième quartile}} de la classe B vaut ${{c}}$ : c'est aussi le {{if:w==0|premier|troisième}} quartile de la classe A.",
+					"Au moins ${{eval:75-50*w}}\\,\\%$ des notes de A sont supérieures ou égales à ce quartile."
+				]
+			},
+			"hint": "Repère la valeur demandée sur la boîte de B, puis cherche à quel repère de la boîte de A elle correspond."
+		},
+		{
+			"statement": "Ces boîtes à moustaches résument les notes, sur $75$, de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 75, de 5 en 5\ntitre: Note sur 75\nClasse A = {{a0}} ; {{a1}} ; {{a2}} ; {{a3}} ; {{a4}}\nClasse B = {{b0}} ; {{b1}} ; {{b2}} ; {{b3}} ; {{b4}}\ndescription: Deux boîtes à moustaches : Classe A et Classe B.\n```\n\nAu moins $?\\,\\%$ des notes de la classe A sont inférieures ou égales {{if:g==0|à la médiane|au troisième quartile}} de la classe B.",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "ah1",
+					"expression": "1..3"
+				},
+				{
+					"name": "a1",
+					"expression": "eval:a0+5*ah1"
+				},
+				{
+					"name": "ah2",
+					"expression": "1..3"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:a1+5*ah2"
+				},
+				{
+					"name": "ah3",
+					"expression": "1..3"
+				},
+				{
+					"name": "a3",
+					"expression": "eval:a2+5*ah3"
+				},
+				{
+					"name": "ah4",
+					"expression": "1..3"
+				},
+				{
+					"name": "a4",
+					"expression": "eval:a3+5*ah4"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:((1-w)*a1+w*a3)"
+				},
+				{
+					"name": "y",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				},
+				{
+					"name": "l",
+					"expression": "1..2"
+				},
+				{
+					"name": "m",
+					"expression": "1..2"
+				},
+				{
+					"name": "b3",
+					"expression": "eval:c+(1-g)*5*y"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:c-g*5*y"
+				},
+				{
+					"name": "b1",
+					"expression": "eval:b2-5*j"
+				},
+				{
+					"name": "b0",
+					"expression": "eval:b1-5*l"
+				},
+				{
+					"name": "b4",
+					"expression": "eval:b3+5*m"
+				}
+			],
+			"conditions": ["b0 >= 0", "a4 <= 75", "b4 <= 75"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:25+50*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100-(25+50*w)}}",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : relis si l'on cherche les notes les plus grandes ou les plus petites."
+						},
+						{
+							"answer": "50",
+							"label": "Médiane de A",
+							"message": "La moitié, c'est la part donnée par la médiane de la classe A : regarde plutôt quel repère de A est aligné avec celui de B."
+						},
+						{
+							"answer": "100",
+							"label": "Toutes les notes",
+							"message": "Des notes de la classe A sont de l'autre côté : regarde ses moustaches."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:g==0|La médiane|Le troisième quartile}} de la classe B vaut ${{c}}$ : c'est aussi le {{if:w==0|premier|troisième}} quartile de la classe A.",
+					"Au moins ${{eval:25+50*w}}\\,\\%$ des notes de A sont inférieures ou égales à ce quartile."
+				]
+			},
+			"hint": "Repère la valeur demandée sur la boîte de B, puis cherche à quel repère de la boîte de A elle correspond."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "0",
+				"g": "0",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "30",
+				"b3": "40",
+				"b2": "30",
+				"b1": "25",
+				"b0": "15",
+				"b4": "45"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "0",
+				"g": "0",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "30",
+				"b3": "40",
+				"b2": "30",
+				"b1": "25",
+				"b0": "15",
+				"b4": "45"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : relis si l'on cherche les notes les plus grandes ou les plus petites."
+			}
+		},
+		{
+			"description": "Médiane de A",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "0",
+				"g": "0",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "30",
+				"b3": "40",
+				"b2": "30",
+				"b1": "25",
+				"b0": "15",
+				"b4": "45"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié, c'est la part donnée par la médiane de la classe A : regarde plutôt quel repère de A est aligné avec celui de B."
+			}
+		},
+		{
+			"description": "Toutes les notes",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "0",
+				"g": "0",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "30",
+				"b3": "40",
+				"b2": "30",
+				"b1": "25",
+				"b0": "15",
+				"b4": "45"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des notes de la classe A sont de l'autre côté : regarde ses moustaches."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "1",
+				"g": "1",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "45",
+				"b3": "45",
+				"b2": "35",
+				"b1": "30",
+				"b0": "20",
+				"b4": "50"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "1",
+				"g": "1",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "45",
+				"b3": "45",
+				"b2": "35",
+				"b1": "30",
+				"b0": "20",
+				"b4": "50"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : relis si l'on cherche les notes les plus grandes ou les plus petites."
+			}
+		},
+		{
+			"description": "Médiane de A",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "1",
+				"g": "1",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "45",
+				"b3": "45",
+				"b2": "35",
+				"b1": "30",
+				"b0": "20",
+				"b4": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié, c'est la part donnée par la médiane de la classe A : regarde plutôt quel repère de A est aligné avec celui de B."
+			}
+		},
+		{
+			"description": "Toutes les notes",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "20",
+				"ah1": "2",
+				"ah2": "1",
+				"ah3": "2",
+				"ah4": "2",
+				"w": "1",
+				"g": "1",
+				"y": "2",
+				"j": "1",
+				"l": "2",
+				"m": "1",
+				"a1": "30",
+				"a2": "35",
+				"a3": "45",
+				"a4": "55",
+				"c": "45",
+				"b3": "45",
+				"b2": "35",
+				"b1": "30",
+				"b0": "20",
+				"b4": "50"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des notes de la classe A sont de l'autre côté : regarde ses moustaches."
+			}
+		}
+	]
+}

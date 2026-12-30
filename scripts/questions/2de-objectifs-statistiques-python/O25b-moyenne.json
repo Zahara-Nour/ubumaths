@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python",
+		"point": "2-233"
+	},
+	"title": "Trouver la valeur renvoyée par une fonction Python : cas 1",
+	"description": "Une moyenne.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère cette fonction Python.\n\n```python\ndef f(a, b, c, d):\n    s = a + b + c + d\n    return s / 4\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..18"
+				},
+				{
+					"name": "b",
+					"expression": "6..18"
+				},
+				{
+					"name": "c",
+					"expression": "6..18"
+				},
+				{
+					"name": "d",
+					"expression": "6..18"
+				},
+				{
+					"name": "T",
+					"expression": "eval:a+b+c+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:T/4;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{T}}",
+							"label": "Somme sans division",
+							"message": "C'est la valeur de `s` : la dernière ligne la divise encore."
+						},
+						{
+							"answer": "{{eval:a+b+c+d/4;d}}",
+							"label": "Dernière valeur seule divisée",
+							"message": "Toute la somme est divisée par 4, pas seulement la dernière valeur."
+						},
+						{
+							"answer": "{{eval:T/2;d}}",
+							"label": "Division par 2",
+							"message": "La dernière ligne divise la somme par 4."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`s` vaut ${{a}}+{{b}}+{{c}}+{{d}}={{T}}$.",
+					"La fonction renvoie $\\dfrac{ {{T}} }{4}={{eval:T/4;d}}$."
+				]
+			},
+			"hint": "Remplace `a`, `b`, `c` et `d` par leurs valeurs, puis fais les calculs ligne par ligne."
+		},
+		{
+			"statement": "On considère cette fonction Python.\n\n```python\ndef f(a, b, c, d):\n    s = a + 2*b + 3*c + 4*d\n    return s / 10\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..18"
+				},
+				{
+					"name": "b",
+					"expression": "6..18"
+				},
+				{
+					"name": "c",
+					"expression": "6..18"
+				},
+				{
+					"name": "d",
+					"expression": "6..18"
+				},
+				{
+					"name": "T",
+					"expression": "eval:a+2*b+3*c+4*d"
+				}
+			],
+			"conditions": ["(T/10) - ((a+b+c+d)/4) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:T/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{T}}",
+							"label": "Somme sans division",
+							"message": "C'est la valeur de `s` : la dernière ligne la divise encore."
+						},
+						{
+							"answer": "{{eval:(a+b+c+d)/4;d}}",
+							"label": "Coefficients oubliés",
+							"message": "Tu as fait la moyenne simple : la deuxième ligne multiplie les valeurs par des coefficients."
+						},
+						{
+							"answer": "{{eval:T/4;d}}",
+							"label": "Division par 4",
+							"message": "La dernière ligne divise par la somme des coefficients, pas par le nombre de valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`s` vaut ${{a}}+2\\times{{b}}+3\\times{{c}}+4\\times{{d}}={{T}}$.",
+					"La fonction renvoie $\\dfrac{ {{T}} }{10}={{eval:T/10;d}}$."
+				]
+			},
+			"hint": "Remplace `a`, `b`, `c` et `d` par leurs valeurs, puis fais les calculs ligne par ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "10",
+				"T": "46"
+			},
+			"answers": ["11.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme sans division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "10",
+				"T": "46"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de `s` : la dernière ligne la divise encore."
+			}
+		},
+		{
+			"description": "Dernière valeur seule divisée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "10",
+				"T": "46"
+			},
+			"answers": ["38.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toute la somme est divisée par 4, pas seulement la dernière valeur."
+			}
+		},
+		{
+			"description": "Division par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "10",
+				"T": "46"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière ligne divise la somme par 4."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "14",
+				"T": "131"
+			},
+			"answers": ["13.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme sans division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "14",
+				"T": "131"
+			},
+			"answers": ["131"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de `s` : la dernière ligne la divise encore."
+			}
+		},
+		{
+			"description": "Coefficients oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "14",
+				"T": "131"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne simple : la deuxième ligne multiplie les valeurs par des coefficients."
+			}
+		},
+		{
+			"description": "Division par 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "9",
+				"c": "15",
+				"d": "14",
+				"T": "131"
+			},
+			"answers": ["32.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière ligne divise par la somme des coefficients, pas par le nombre de valeurs."
+			}
+		}
+	]
+}

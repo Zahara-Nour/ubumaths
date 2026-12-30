@@ -1,0 +1,383 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-480"
+	},
+	"title": "Calculer une fréquence cumulée croissante : cas 1",
+	"description": "Les fréquences des classes sont données.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé la distance, en kilomètres, parcourue par des cyclistes.\n\n| Classe | Fréquence (%) |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{f1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{f2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{f3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{f4}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{f5}}$ |\n\nLa fréquence cumulée croissante de la classe $\\left[{{g}}\\,;{{d}}\\right[$ est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "f1",
+					"expression": "4..14"
+				},
+				{
+					"name": "f2",
+					"expression": "12..24"
+				},
+				{
+					"name": "f3",
+					"expression": "15..28"
+				},
+				{
+					"name": "f4",
+					"expression": "12..24"
+				},
+				{
+					"name": "f5",
+					"expression": "eval:100-f1-f2-f3-f4"
+				},
+				{
+					"name": "k",
+					"expression": "3|4"
+				},
+				{
+					"name": "R",
+					"expression": "eval:f1+f2+f3+(k-3)*f4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(4-k)*f3+(k-3)*f4"
+				},
+				{
+					"name": "g",
+					"expression": "eval:x0+(k-1)*h"
+				},
+				{
+					"name": "d",
+					"expression": "eval:x0+k*h"
+				}
+			],
+			"conditions": [
+				"f5 >= 3",
+				"(R) - (q) != 0",
+				"(R) - (R-q) != 0",
+				"(R) - (100-R+q) != 0",
+				"(q) - (R-q) != 0",
+				"(q) - (100-R+q) != 0",
+				"(R-q) - (100-R+q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Fréquence de la classe",
+							"message": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+						},
+						{
+							"answer": "{{eval:R-q}}",
+							"label": "Une classe oubliée",
+							"message": "Tu t'es arrêté une classe trop tôt : la classe demandée compte aussi."
+						},
+						{
+							"answer": "{{eval:100-R+q}}",
+							"label": "Cumul par la fin",
+							"message": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les fréquences des ${{k}}$ premières classes.",
+					"${{f1}}+{{f2}}+{{f3}}{{if:k==4|+{{f4}}|}}={{R}}$."
+				]
+			},
+			"hint": "Ajoute les fréquences depuis la première classe, jusqu'à celle demandée."
+		},
+		{
+			"statement": "On a relevé la masse, en grammes, des lettres distribuées par un facteur.\n\n| Classe | Fréquence (%) |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{f1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{f2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{f3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{f4}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{f5}}$ |\n\n$?\\,\\%$ des lettres pèsent moins de ${{d}}~\\unit{g}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "f1",
+					"expression": "4..14"
+				},
+				{
+					"name": "f2",
+					"expression": "12..24"
+				},
+				{
+					"name": "f3",
+					"expression": "15..28"
+				},
+				{
+					"name": "f4",
+					"expression": "12..24"
+				},
+				{
+					"name": "f5",
+					"expression": "eval:100-f1-f2-f3-f4"
+				},
+				{
+					"name": "k",
+					"expression": "3|4"
+				},
+				{
+					"name": "R",
+					"expression": "eval:f1+f2+f3+(k-3)*f4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(4-k)*f3+(k-3)*f4"
+				},
+				{
+					"name": "g",
+					"expression": "eval:x0+(k-1)*h"
+				},
+				{
+					"name": "d",
+					"expression": "eval:x0+k*h"
+				}
+			],
+			"conditions": [
+				"f5 >= 3",
+				"(R) - (q) != 0",
+				"(R) - (R-q) != 0",
+				"(R) - (100-R+q) != 0",
+				"(q) - (R-q) != 0",
+				"(q) - (100-R+q) != 0",
+				"(R-q) - (100-R+q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Fréquence de la classe",
+							"message": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+						},
+						{
+							"answer": "{{eval:R-q}}",
+							"label": "Une classe oubliée",
+							"message": "Tu t'es arrêté une classe trop tôt : la classe demandée compte aussi."
+						},
+						{
+							"answer": "{{eval:100-R+q}}",
+							"label": "Cumul par la fin",
+							"message": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les fréquences des ${{k}}$ premières classes.",
+					"${{f1}}+{{f2}}+{{f3}}{{if:k==4|+{{f4}}|}}={{R}}$."
+				]
+			},
+			"hint": "Ajoute les fréquences depuis la première classe, jusqu'à celle demandée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "3",
+				"f5": "25",
+				"R": "53",
+				"q": "25",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fréquence de la classe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "3",
+				"f5": "25",
+				"R": "53",
+				"q": "25",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+			}
+		},
+		{
+			"description": "Une classe oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "3",
+				"f5": "25",
+				"R": "53",
+				"q": "25",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté une classe trop tôt : la classe demandée compte aussi."
+			}
+		},
+		{
+			"description": "Cumul par la fin",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "3",
+				"f5": "25",
+				"R": "53",
+				"q": "25",
+				"g": "30",
+				"d": "40"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "4",
+				"f5": "25",
+				"R": "75",
+				"q": "22",
+				"g": "15",
+				"d": "20"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fréquence de la classe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "4",
+				"f5": "25",
+				"R": "75",
+				"q": "22",
+				"g": "15",
+				"d": "20"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence de cette classe seule : ajoute aussi celles des classes précédentes."
+			}
+		},
+		{
+			"description": "Une classe oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "4",
+				"f5": "25",
+				"R": "75",
+				"q": "22",
+				"g": "15",
+				"d": "20"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté une classe trop tôt : la classe demandée compte aussi."
+			}
+		},
+		{
+			"description": "Cumul par la fin",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"f1": "8",
+				"f2": "20",
+				"f3": "25",
+				"f4": "22",
+				"k": "4",
+				"f5": "25",
+				"R": "75",
+				"q": "22",
+				"g": "15",
+				"d": "20"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cumulé en partant de la fin : pour des fréquences cumulées croissantes, on part de la première classe."
+			}
+		}
+	]
+}

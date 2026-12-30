@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-382"
+	},
+	"title": "Choisir les indicateurs pour comparer deux séries : cas 1",
+	"description": "Comparer un niveau ou une régularité.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Deux joueuses de basket ont noté les points marqués à chaque match. On veut savoir laquelle est la plus régulière.\n\nPour répondre, on compare…\n\n```choix\nmelanger: non\n- les moyennes\n- les écarts types\n- les effectifs\n- les valeurs maximales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Position au lieu de dispersion",
+							"message": "Les moyennes comparent les niveaux : ici, on veut savoir si les valeurs sont regroupées ou étalées."
+						},
+						{
+							"answer": "2",
+							"label": "Effectifs",
+							"message": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+						},
+						{
+							"answer": "3",
+							"label": "Maximums",
+							"message": "Une seule valeur ne résume pas toute la série."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On compare l'étalement des valeurs : c'est le rôle des écarts types."]
+			},
+			"hint": "Un indicateur de position résume le niveau de la série ; un indicateur de dispersion dit si les valeurs sont regroupées ou étalées."
+		},
+		{
+			"statement": "Deux classes ont passé le même contrôle. On veut savoir laquelle a, dans l'ensemble, le mieux réussi.\n\nPour répondre, on compare…\n\n```choix\nmelanger: non\n- les moyennes\n- les écarts types\n- les effectifs\n- les valeurs maximales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dispersion au lieu de position",
+							"message": "Les écarts types comparent l'étalement des valeurs : ici, on veut comparer les niveaux."
+						},
+						{
+							"answer": "2",
+							"label": "Effectifs",
+							"message": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+						},
+						{
+							"answer": "3",
+							"label": "Maximums",
+							"message": "Une seule valeur ne résume pas toute la série."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On compare les niveaux : c'est le rôle des moyennes."]
+			},
+			"hint": "Un indicateur de position résume le niveau de la série ; un indicateur de dispersion dit si les valeurs sont regroupées ou étalées."
+		},
+		{
+			"statement": "Deux machines remplissent des paquets de $500~\\unit{g}$. On veut savoir laquelle remplit des paquets de masses très proches les unes des autres.\n\nPour répondre, on compare…\n\n```choix\nmelanger: non\n- les moyennes\n- les écarts types\n- les effectifs\n- les valeurs maximales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Position au lieu de dispersion",
+							"message": "Les moyennes comparent les niveaux : ici, on veut savoir si les valeurs sont regroupées ou étalées."
+						},
+						{
+							"answer": "2",
+							"label": "Effectifs",
+							"message": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+						},
+						{
+							"answer": "3",
+							"label": "Maximums",
+							"message": "Une seule valeur ne résume pas toute la série."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On compare l'étalement des valeurs : c'est le rôle des écarts types."]
+			},
+			"hint": "Un indicateur de position résume le niveau de la série ; un indicateur de dispersion dit si les valeurs sont regroupées ou étalées."
+		},
+		{
+			"statement": "On a relevé chaque jour la température de deux villes en juillet. On veut savoir dans quelle ville il a fait, en général, le plus chaud.\n\nPour répondre, on compare…\n\n```choix\nmelanger: non\n- les moyennes\n- les écarts types\n- les effectifs\n- les valeurs maximales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dispersion au lieu de position",
+							"message": "Les écarts types comparent l'étalement des valeurs : ici, on veut comparer les niveaux."
+						},
+						{
+							"answer": "2",
+							"label": "Effectifs",
+							"message": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+						},
+						{
+							"answer": "3",
+							"label": "Maximums",
+							"message": "Une seule valeur ne résume pas toute la série."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On compare les niveaux : c'est le rôle des moyennes."]
+			},
+			"hint": "Un indicateur de position résume le niveau de la série ; un indicateur de dispersion dit si les valeurs sont regroupées ou étalées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position au lieu de dispersion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les moyennes comparent les niveaux : ici, on veut savoir si les valeurs sont regroupées ou étalées."
+			}
+		},
+		{
+			"description": "Effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+			}
+		},
+		{
+			"description": "Maximums",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur ne résume pas toute la série."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dispersion au lieu de position",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les écarts types comparent l'étalement des valeurs : ici, on veut comparer les niveaux."
+			}
+		},
+		{
+			"description": "Effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+			}
+		},
+		{
+			"description": "Maximums",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur ne résume pas toute la série."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position au lieu de dispersion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les moyennes comparent les niveaux : ici, on veut savoir si les valeurs sont regroupées ou étalées."
+			}
+		},
+		{
+			"description": "Effectifs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+			}
+		},
+		{
+			"description": "Maximums",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur ne résume pas toute la série."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dispersion au lieu de position",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les écarts types comparent l'étalement des valeurs : ici, on veut comparer les niveaux."
+			}
+		},
+		{
+			"description": "Effectifs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les effectifs disent seulement combien il y a de valeurs dans chaque série."
+			}
+		},
+		{
+			"description": "Maximums",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule valeur ne résume pas toute la série."
+			}
+		}
+	]
+}

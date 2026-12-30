@@ -1,0 +1,150 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-372"
+	},
+	"title": "Reconnaître un graphique d'une série en classes : cas 1",
+	"description": "Retrouver l'histogramme d'un tableau d'effectifs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "| Durée (min) | Effectif |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{n4}}$ |\n\nQuel histogramme représente cette série ?\n\n````choix\n- ```histogramme\n  axes: Durée (min) ; Effectif\n  [{{x0}} ; {{eval:x0+1*h}}[ = {{n1}}\n  [{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n2}}\n  [{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n3}}\n  [{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n4}}\n  taille: petite\n  description: Quatre classes, de gauche à droite : {{n1}} ; {{n2}} ; {{n3}} ; {{n4}}.\n  ```\n- ```histogramme\n  axes: Durée (min) ; Effectif\n  [{{x0}} ; {{eval:x0+1*h}}[ = {{n4}}\n  [{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n3}}\n  [{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n2}}\n  [{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n1}}\n  taille: petite\n  description: Quatre classes, de gauche à droite : {{n4}} ; {{n3}} ; {{n2}} ; {{n1}}.\n  ```\n- ```histogramme\n  axes: Durée (min) ; Effectif\n  [{{x0}} ; {{eval:x0+1*h}}[ = {{n1}}\n  [{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n3}}\n  [{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n2}}\n  [{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n4}}\n  taille: petite\n  description: Quatre classes, de gauche à droite : {{n1}} ; {{n3}} ; {{n2}} ; {{n4}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "s1",
+					"expression": "1..7"
+				},
+				{
+					"name": "s2",
+					"expression": "1..7"
+				},
+				{
+					"name": "s3",
+					"expression": "1..7"
+				},
+				{
+					"name": "s4",
+					"expression": "1..7"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:2*s1"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:2*s2"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:2*s3"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:2*s4"
+				}
+			],
+			"conditions": ["abs(s1-s4) >= 2", "abs(s2-s3) >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Classes dans l'ordre inverse",
+							"message": "Les effectifs sont à l'envers : la première classe du tableau est à gauche."
+						},
+						{
+							"answer": "2",
+							"label": "Deux classes échangées",
+							"message": "Contrôle les deux rectangles du milieu : leurs effectifs sont échangés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Première classe : effectif ${{n1}}$. On contrôle ensuite les autres hauteurs, de gauche à droite : ${{n2}}$, ${{n3}}$ et ${{n4}}$."
+				]
+			},
+			"hint": "Compare la hauteur du premier rectangle à l'effectif de la première classe, puis passe au suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"s1": "2",
+				"s2": "6",
+				"s3": "4",
+				"s4": "5",
+				"n1": "4",
+				"n2": "12",
+				"n3": "8",
+				"n4": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classes dans l'ordre inverse",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"s1": "2",
+				"s2": "6",
+				"s3": "4",
+				"s4": "5",
+				"n1": "4",
+				"n2": "12",
+				"n3": "8",
+				"n4": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les effectifs sont à l'envers : la première classe du tableau est à gauche."
+			}
+		},
+		{
+			"description": "Deux classes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"s1": "2",
+				"s2": "6",
+				"s3": "4",
+				"s4": "5",
+				"n1": "4",
+				"n2": "12",
+				"n3": "8",
+				"n4": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrôle les deux rectangles du milieu : leurs effectifs sont échangés."
+			}
+		}
+	]
+}

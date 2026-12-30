@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python",
+		"point": "2-417"
+	},
+	"title": "Trouver la valeur renvoyée par une fonction Python : cas 2",
+	"description": "Un écart type.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2 + (b - m)**2\n    s = s + (c - m)**2 + (d - m)**2\n    return sqrt(s / 4)\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "22..40"
+				},
+				{
+					"name": "a",
+					"expression": "eval:m+(7)*k"
+				},
+				{
+					"name": "b",
+					"expression": "eval:m+(-1)*k"
+				},
+				{
+					"name": "c",
+					"expression": "eval:m+(-7)*k"
+				},
+				{
+					"name": "d",
+					"expression": "eval:m+(1)*k"
+				}
+			],
+			"conditions": [
+				"(5*k) - (25*k^2) != 0",
+				"(5*k) - (m) != 0",
+				"(5*k) - (100*k^2) != 0",
+				"(25*k^2) - (m) != 0",
+				"(25*k^2) - (100*k^2) != 0",
+				"(m) - (100*k^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:25*k^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "`sqrt` est la racine carrée : la dernière ligne la calcule."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Moyenne",
+							"message": "C'est la valeur de `m`, la moyenne : la fonction continue ses calculs."
+						},
+						{
+							"answer": "{{eval:100*k^2}}",
+							"label": "Somme des carrés",
+							"message": "C'est la valeur de `s` : la dernière ligne la divise par 4, puis prend la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`m` vaut ${{m}}$.",
+					"`s` vaut ${{eval:49*k^2}}+{{eval:1*k^2}}+{{eval:49*k^2}}+{{eval:1*k^2}}={{eval:100*k^2}}$.",
+					"La fonction renvoie $\\sqrt{\\dfrac{ {{eval:100*k^2}} }{4}}=\\sqrt{ {{eval:25*k^2}} }={{eval:5*k}}$."
+				]
+			},
+			"hint": "Remplace `a`, `b`, `c` et `d` par leurs valeurs, puis fais les calculs ligne par ligne. En Python, `**2` met au carré."
+		},
+		{
+			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2 + (b - m)**2\n    s = s + (c - m)**2 + (d - m)**2\n    return sqrt(s / 4)\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "22..40"
+				},
+				{
+					"name": "a",
+					"expression": "eval:m+(-2)*k"
+				},
+				{
+					"name": "b",
+					"expression": "eval:m+(2)*k"
+				},
+				{
+					"name": "c",
+					"expression": "eval:m+(2)*k"
+				},
+				{
+					"name": "d",
+					"expression": "eval:m+(-2)*k"
+				}
+			],
+			"conditions": [
+				"(2*k) - (4*k^2) != 0",
+				"(2*k) - (m) != 0",
+				"(2*k) - (16*k^2) != 0",
+				"(4*k^2) - (m) != 0",
+				"(4*k^2) - (16*k^2) != 0",
+				"(m) - (16*k^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*k^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "`sqrt` est la racine carrée : la dernière ligne la calcule."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Moyenne",
+							"message": "C'est la valeur de `m`, la moyenne : la fonction continue ses calculs."
+						},
+						{
+							"answer": "{{eval:16*k^2}}",
+							"label": "Somme des carrés",
+							"message": "C'est la valeur de `s` : la dernière ligne la divise par 4, puis prend la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`m` vaut ${{m}}$.",
+					"`s` vaut ${{eval:4*k^2}}+{{eval:4*k^2}}+{{eval:4*k^2}}+{{eval:4*k^2}}={{eval:16*k^2}}$.",
+					"La fonction renvoie $\\sqrt{\\dfrac{ {{eval:16*k^2}} }{4}}=\\sqrt{ {{eval:4*k^2}} }={{eval:2*k}}$."
+				]
+			},
+			"hint": "Remplace `a`, `b`, `c` et `d` par leurs valeurs, puis fais les calculs ligne par ligne. En Python, `**2` met au carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"m": "30",
+				"a": "37",
+				"b": "29",
+				"c": "23",
+				"d": "31"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"m": "30",
+				"a": "37",
+				"b": "29",
+				"c": "23",
+				"d": "31"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "`sqrt` est la racine carrée : la dernière ligne la calcule."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"m": "30",
+				"a": "37",
+				"b": "29",
+				"c": "23",
+				"d": "31"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de `m`, la moyenne : la fonction continue ses calculs."
+			}
+		},
+		{
+			"description": "Somme des carrés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"m": "30",
+				"a": "37",
+				"b": "29",
+				"c": "23",
+				"d": "31"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de `s` : la dernière ligne la divise par 4, puis prend la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "25",
+				"a": "21",
+				"b": "29",
+				"c": "29",
+				"d": "21"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "25",
+				"a": "21",
+				"b": "29",
+				"c": "29",
+				"d": "21"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "`sqrt` est la racine carrée : la dernière ligne la calcule."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "25",
+				"a": "21",
+				"b": "29",
+				"c": "29",
+				"d": "21"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de `m`, la moyenne : la fonction continue ses calculs."
+			}
+		},
+		{
+			"description": "Somme des carrés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "25",
+				"a": "21",
+				"b": "29",
+				"c": "29",
+				"d": "21"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de `s` : la dernière ligne la divise par 4, puis prend la racine carrée."
+			}
+		}
+	]
+}

@@ -1,0 +1,461 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-372"
+	},
+	"title": "Lire un histogramme : effectif de plusieurs classes",
+	"description": "Moins de, ou au moins, une valeur donnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Cet histogramme donne la durée du trajet des élèves d'un lycée jusqu'à leur salle de sport.\n\n```histogramme\naxes: Durée (min) ; Effectif\n[{{x0}} ; {{eval:x0+1*h}}[ = {{n1}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n2}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n3}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n4}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{n5}}\ndescription: Histogramme de cinq classes de même amplitude.\n```\n\n$?$ élèves mettent moins de ${{b}}~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "s1",
+					"expression": "1..7"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:2*s1"
+				},
+				{
+					"name": "s2",
+					"expression": "1..7"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:2*s2"
+				},
+				{
+					"name": "s3",
+					"expression": "1..7"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:2*s3"
+				},
+				{
+					"name": "s4",
+					"expression": "1..7"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:2*s4"
+				},
+				{
+					"name": "s5",
+					"expression": "1..7"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:2*s5"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:x0+k*h"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n1+n2+n3+n4+n5"
+				},
+				{
+					"name": "G",
+					"expression": "eval:n1+n2+(k-2)*n3"
+				},
+				{
+					"name": "D",
+					"expression": "eval:T-G"
+				}
+			],
+			"conditions": [
+				"(G) - (D) != 0",
+				"(G) - ((3-k)*n2+(k-2)*n3) != 0",
+				"(G) - (G+(3-k)*n3+(k-2)*n4) != 0",
+				"(D) - ((3-k)*n2+(k-2)*n3) != 0",
+				"(D) - (G+(3-k)*n3+(k-2)*n4) != 0",
+				"((3-k)*n2+(k-2)*n3) - (G+(3-k)*n3+(k-2)*n4) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{G}}",
+					"expectedErrors": [
+						{
+							"answer": "{{D}}",
+							"label": "Autre côté",
+							"message": "Tu as compté l'autre côté : repère la valeur sur l'axe horizontal, puis relis de quel côté on cherche."
+						},
+						{
+							"answer": "{{eval:(3-k)*n2+(k-2)*n3}}",
+							"label": "Une seule classe",
+							"message": "Tu as lu un seul rectangle : il faut ajouter les effectifs de toutes les classes de ce côté."
+						},
+						{
+							"answer": "{{eval:G+(3-k)*n3+(k-2)*n4}}",
+							"label": "Une classe de trop",
+							"message": "Tu as pris un rectangle de trop : chaque classe s'arrête à sa borne de droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les effectifs des classes situées avant ${{b}}$.",
+					"${{n1}}+{{n2}}{{if:k==3|+{{n3}}|}}={{G}}$."
+				]
+			},
+			"hint": "Quels rectangles sont du bon côté de la valeur donnée ? Ajoute leurs hauteurs."
+		},
+		{
+			"statement": "Cet histogramme donne la durée des appels reçus par un standard téléphonique.\n\n```histogramme\naxes: Durée (min) ; Effectif\n[{{x0}} ; {{eval:x0+1*h}}[ = {{n1}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n2}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n3}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n4}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{n5}}\ndescription: Histogramme de cinq classes de même amplitude.\n```\n\n$?$ appels ont duré au moins ${{b}}~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30"
+				},
+				{
+					"name": "h",
+					"expression": "5|10"
+				},
+				{
+					"name": "s1",
+					"expression": "1..7"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:2*s1"
+				},
+				{
+					"name": "s2",
+					"expression": "1..7"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:2*s2"
+				},
+				{
+					"name": "s3",
+					"expression": "1..7"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:2*s3"
+				},
+				{
+					"name": "s4",
+					"expression": "1..7"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:2*s4"
+				},
+				{
+					"name": "s5",
+					"expression": "1..7"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:2*s5"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:x0+k*h"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n1+n2+n3+n4+n5"
+				},
+				{
+					"name": "G",
+					"expression": "eval:n1+n2+(k-2)*n3"
+				},
+				{
+					"name": "D",
+					"expression": "eval:T-G"
+				}
+			],
+			"conditions": [
+				"(G) - (D) != 0",
+				"(G) - ((3-k)*n3+(k-2)*n4) != 0",
+				"(G) - (D+(3-k)*n2+(k-2)*n3) != 0",
+				"(D) - ((3-k)*n3+(k-2)*n4) != 0",
+				"(D) - (D+(3-k)*n2+(k-2)*n3) != 0",
+				"((3-k)*n3+(k-2)*n4) - (D+(3-k)*n2+(k-2)*n3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{D}}",
+					"expectedErrors": [
+						{
+							"answer": "{{G}}",
+							"label": "Autre côté",
+							"message": "Tu as compté l'autre côté : repère la valeur sur l'axe horizontal, puis relis de quel côté on cherche."
+						},
+						{
+							"answer": "{{eval:(3-k)*n3+(k-2)*n4}}",
+							"label": "Une seule classe",
+							"message": "Tu as lu un seul rectangle : il faut ajouter les effectifs de toutes les classes de ce côté."
+						},
+						{
+							"answer": "{{eval:D+(3-k)*n2+(k-2)*n3}}",
+							"label": "Une classe de trop",
+							"message": "Tu as pris un rectangle de trop : chaque classe s'arrête à sa borne de droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les effectifs des classes situées à partir de ${{b}}$.",
+					"${{if:k==2|{{n3}}+|}}{{n4}}+{{n5}}={{D}}$."
+				]
+			},
+			"hint": "Quels rectangles sont du bon côté de la valeur donnée ? Ajoute leurs hauteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"s1": "3",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "6",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "10",
+				"T": "34",
+				"G": "12",
+				"D": "22"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"s1": "3",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "6",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "10",
+				"T": "34",
+				"G": "12",
+				"D": "22"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'autre côté : repère la valeur sur l'axe horizontal, puis relis de quel côté on cherche."
+			}
+		},
+		{
+			"description": "Une seule classe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"s1": "3",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "6",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "10",
+				"T": "34",
+				"G": "12",
+				"D": "22"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un seul rectangle : il faut ajouter les effectifs de toutes les classes de ce côté."
+			}
+		},
+		{
+			"description": "Une classe de trop",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"s1": "3",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "6",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "10",
+				"T": "34",
+				"G": "12",
+				"D": "22"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un rectangle de trop : chaque classe s'arrête à sa borne de droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"s1": "2",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "4",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "30",
+				"T": "32",
+				"G": "10",
+				"D": "22"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"s1": "2",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "4",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "30",
+				"T": "32",
+				"G": "10",
+				"D": "22"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'autre côté : repère la valeur sur l'axe horizontal, puis relis de quel côté on cherche."
+			}
+		},
+		{
+			"description": "Une seule classe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"s1": "2",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "4",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "30",
+				"T": "32",
+				"G": "10",
+				"D": "22"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un seul rectangle : il faut ajouter les effectifs de toutes les classes de ce côté."
+			}
+		},
+		{
+			"description": "Une classe de trop",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"s1": "2",
+				"s2": "3",
+				"s3": "6",
+				"s4": "4",
+				"s5": "1",
+				"k": "2",
+				"n1": "4",
+				"n2": "6",
+				"n3": "12",
+				"n4": "8",
+				"n5": "2",
+				"b": "30",
+				"T": "32",
+				"G": "10",
+				"D": "22"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un rectangle de trop : chaque classe s'arrête à sa borne de droite."
+			}
+		}
+	]
+}

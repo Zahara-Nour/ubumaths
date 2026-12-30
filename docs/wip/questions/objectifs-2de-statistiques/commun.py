@@ -63,3 +63,38 @@ import math  # noqa: E402
 from fractions import Fraction  # noqa: E402
 
 builtins.sqrt = lambda x: Fraction(math.sqrt(x))  # connu du calcul des specs (`_valeur`)
+
+
+def figure(kind, axes, classes_, description, titre=None, retrait='', petite=False):
+    """Bloc `histogramme` ou `frequences-cumulees` ; `classes_` : [(borne gauche, borne droite, valeur)]."""
+    lignes = ['```' + kind] + (['titre: ' + titre] if titre else []) + ['axes: ' + axes] + [f'[{a} ; {b}[ = {v}' for a, b, v in classes_] + (['taille: petite'] if petite else []) + ['description: ' + description, '```']
+    return ('\n' + retrait).join(lignes)
+
+
+def borne(i, x0='x0', h='h'):
+    """La borne x0 + i·h (0 = gauche de la première classe)."""
+    return '{{%s}}' % x0 if i == 0 else '{{eval:%s+%d*%s}}' % (x0, i, h)
+
+
+def intervalle(i):
+    return '$\\left[%s\\,;%s\\right[$' % (borne(i), borne(i + 1))
+
+
+def classes(valeurs):
+    return [(borne(i), borne(i + 1), v) for i, v in enumerate(valeurs)]
+
+
+def choix_figures(options):
+    """Choix de graphiques, mélangés : quatre accents graves au dehors, contenu en retrait de deux espaces."""
+    return '````choix\n' + '\n'.join('- ' + o for o in options) + '\n````'
+
+
+# Niveau et régularité : quatre phrases dans un ordre fixe, indice 2·(niveau : 0 = A) + (régularité : 0 = A)
+def quatre(meilleur, regulier, a, b):
+    return choix([f'{meilleur} : {x} ; {regulier} : {y}' for x in (a, b) for y in (a, b)], melanger=False)
+
+
+def case_quatre(niveau, regularite, message_niveau, message_regularite):
+    j = f'2*{niveau}+{regularite}'
+    return case('{{eval:%s}}' % j, [err('{{eval:2*%s+1-%s}}' % (niveau, regularite), 'Régularité échangée', message_regularite), err('{{eval:2*(1-%s)+%s}}' % (niveau, regularite), 'Niveau échangé', message_niveau),
+                                    err('{{eval:2*(1-%s)+1-%s}}' % (niveau, regularite), 'Tout échangé', message_niveau)])
