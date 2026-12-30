@@ -17,10 +17,14 @@ _Mis à jour le 2026-12-30._
   variations photographiées au format téléphone, débordements mesurés sur toutes ; une cinquantaine regardées une à une.
 - **PR #4858 mergée** (2026-12-29) : les 96 modèles sont sur `main`. **Brouillons créés en prod par David** le 2026-12-30,
   ids écrits dans les 96 fichiers.
-- **Migration de rangement** générée : `20261230063412_questions_2de_objectifs_calcul_algebrique_rangement_tags.sql`.
-- **Prochaine action** : merger la PR de rangement, `db:migrate` (lister avant), vérifier en prod, donner à David les
-  adresses de relecture `/dev/modeles`, puis publication (David) et étape 4.
-- **En attente de David** : rien avant la relecture.
+- **Rangement fait en prod** le 2026-12-30 (PR #4864, `db:migrate` joué) : 96 nœuds et 96 points vérifiés, tous en brouillon.
+- **Prochaine action** : lire les verdicts en prod (`question_template_reviews`), corriger les « À revoir », puis simuler
+  `publier-lot.ts` sur les six dossiers ; David publie. Ensuite étape 4 (fichier des objectifs).
+- **En attente de David** : relecture des 96 brouillons :
+  `/dev/modeles?statut=draft&noeud=2~0440f40d-9150-4dc7-915d-a473affcbcae` (puissances, 21),
+  `/dev/modeles?statut=draft&noeud=2~256f3dec-faad-4447-889f-553fd4096453` (racines carrées, 16),
+  `/dev/modeles?statut=draft&noeud=2~ce9818ba-e994-4b63-bd17-80833260506d` (calcul littéral et fractions, 49),
+  `/dev/modeles?statut=draft&noeud=2~506c3771-9751-41eb-9608-6a318fc7c280` (Python, 10).
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
@@ -29,7 +33,8 @@ _Mis à jour le 2026-12-30._
   seule racine carrée » dans `O28d`.
   Contrôles du lot : `verifier.ts` (specs, tirages), `entiers.ts` (réponse entière là où l'on demande une fraction),
   `gestes.ts` (« pas factorisable », programme Python), à côté des `gN.py`.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique-rangement`.
+- **Worktree** : retiré après le merge ; en ouvrir un pour les corrections et l'étape 4
+  (branche `feat/objectifs-2de-calcul-algebrique-ecriture`).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
