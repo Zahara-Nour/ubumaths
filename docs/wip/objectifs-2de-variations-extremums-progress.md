@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets des groupes 1 à 3 validés ; paquets du groupe 4 proposés, pas encore validés.
-- **Prochaine action** : après la validation, paquets du groupe 5 (modèles `while` déjà relevés plus bas), puis étape 3.
-- **En attente de David** : la validation des paquets du groupe 4.
+- **État** : liste des 23 objectifs validée ; paquets des groupes 1 à 4 validés ; paquets du groupe 5 (le dernier) proposés, pas encore validés.
+- **Prochaine action** : après la validation, étape 3 : écrire les 42 modèles, un dossier par groupe, en commençant par le groupe 1.
+- **En attente de David** : la validation des paquets du groupe 5.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -169,7 +169,7 @@ du programme de 2de.
 - Pas pris : `7d6cf480` (pente d'une droite, une variation sur les droites verticales : chapitre des droites) ; `09f0c9ec` et
   `ae0ad163` (images fixes, dans aucune série).
 
-**Fonctions affines : variations, signe, équations : proposé le 2026-12-30, PAS validé.** 8 modèles à créer.
+**Fonctions affines : variations, signe, équations : validé par David le 2026-12-30.** 8 modèles à créer.
 
 16. Donner le sens de variation
     - M'entraîner : `7c0ee046`, O16a.
@@ -195,5 +195,17 @@ du programme de 2de.
   (m positif une fois sur deux), `2d014bcb` (étapes données).
 - Pas pris : `bba95c2d` (tableaux de signes en images : chapitre « tableaux de signes »).
 
-Relevé pour le groupe 5 (`while`, publiés en 2de) : `3cacefc5`, `7c711c94`, `e4784c78` (prévoir) ; `5a0a2ea8`, `a7917d8c`, `6a656dff`
-(écrire, compléter, corriger ; les trois servent déjà au n° 26 de « notion de fonction »).
+**Boucle while en Python : proposé le 2026-12-30, PAS validé.** 4 modèles à créer.
+
+22. Trouver le résultat d'une boucle while
+    - M'entraîner : `3cacefc5`, `7c711c94`, O22a, O22b.
+    - Me tester, à créer : O22a, la valeur d'une variable à la fin (la grandeur augmente ou diminue) ; O22b, le nombre de
+      tours de boucle, y compris zéro.
+23. Écrire une boucle while
+    - M'entraîner : `5a0a2ea8`, `a7917d8c`, O23a, O23b.
+    - Me tester, à créer, seule la ligne `def` est donnée : O23a, compter les étapes jusqu'à dépasser un seuil ; O23b, une
+      grandeur qui diminue, renvoyer sa dernière valeur.
+
+- `7c711c94`, `5a0a2ea8` et `a7917d8c` servent déjà dans « notion de fonction » (n° 25 et 26) : seulement pour s'entraîner ici.
+- Pas pris : `6a656dff` et `e4784c78` (une variation avec `while` parmi d'autres) ; `bcc687bb`, `2806f748`, `66cd841d`,
+  `76ada660`, `92efdd46` (autres notions) ; `d01cf16b` (approfondissement).
