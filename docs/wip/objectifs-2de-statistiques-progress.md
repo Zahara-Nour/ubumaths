@@ -10,14 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étapes 1 et 2 validées. Étape 3 : les 49 modèles sont écrits (6 dossiers
-  `scripts/questions/2de-objectifs-statistiques-*`), specs vertes, simulation verte, vus à l'écran au format iPhone (base
-  locale). Les 5 publiés sont retouchés (`…-publies`), migration de contenu générée (`20261230121257`), pas encore appliquée.
-- **En attente de David** : créer les 49 brouillons en prod (`create-questions --publier`, `--dir` en chemin absolu de ce
-  worktree : les ids s'écrivent dans les fichiers).
-- **Prochaine action** : ids commités, puis `migration-rangement.ts` sur les 6 dossiers (une seule migration), tests,
-  `security-auditor`, une seule PR, merge, `db:migrate`, puis relecture de David dans `/dev/modeles`.
-- **Ne plus lancer g1.py à g6.py ni publies.py** une fois les ids écrits : corriger le JSON.
+- **État** : étapes 1 et 2 validées. Étape 3 : les 49 modèles sont en brouillon en prod (créés par David le 2026-12-30,
+  ids dans les fichiers). PR ouverte avec deux migrations : contenu des 5 publiés retouchés (`20261230121257`) et rangement
+  des 49 (`20261230122249`) ; `security-auditor` sans bloquant.
+- **En attente de David** : rien avant la relecture.
+- **Prochaine action** : merger, `db:migrate`, contrôler en prod, puis donner à David les adresses de relecture
+  (`/dev/modeles`) ; il publie ensuite lot par lot (`publier-lot.ts --publier`, après simulation).
+- **Ne plus lancer g1.py à g6.py ni publies.py** : ils effaceraient les ids ; corriger le JSON.
+- **Vu à l'écran** (format iPhone) : tous les énoncés, un tirage ; largeur des corrections, 8 tirages, 54 modèles, 0 trop
+  large. Pas toutes les corrections lues à l'écran.
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. Graphique de statistiques dans une proposition de choix :
   coupé à droite sur téléphone ; les mettre dans l'énoncé, « Graphique 1, 2, 3 » (O12a, O12b). `77305937` (histogramme à classes inégales) : le BO

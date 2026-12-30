@@ -19,10 +19,24 @@ const origin = `http://localhost:${port}`;
 assertLocalBase(worktreeRoot(), listDevServers(), Number(port), 'refusé');
 const browser = await launchBrowser(webkit, 'webkit');
 const { defaultBrowserType: _, ...phone } = devices['iPhone 15'];
-const context = await browser.newContext(phone);
+const context = await browser.newContext({
+	...phone,
+	// Écran haut : une formule n'est dessinée qu'une fois visible ; sinon on mesure du texte sans formule
+	viewport: { width: 393, height: 2600 },
+	deviceScaleFactor: 1
+});
 await keepOnServer(context, origin);
 const page = await context.newPage();
 await login(page, origin, 'admin');
+const MESURE = `(() => {
+	const v = [...document.querySelectorAll('.correction-steps')].filter((e) => e.clientWidth > 0);
+	return {
+		visibles: v.length,
+		vides: v.flatMap((e) => [...e.querySelectorAll('math-span')]).filter((m) => m.getBoundingClientRect().width === 0).length,
+		etat: v.map((e) => e.scrollWidth + 'x' + e.scrollHeight + ':' + e.innerHTML.length).join(),
+		trop: Math.max(0, ...v.map((e) => e.scrollWidth - e.clientWidth))
+	};
+})()`;
 let mesures = 0;
 let larges = 0;
 for (const f of readdirSync(dossier).filter((n) => n.endsWith('.json'))) {
@@ -47,13 +61,23 @@ for (const f of readdirSync(dossier).filter((n) => n.endsWith('.json'))) {
 		await detail.waitFor({ timeout: 5000 });
 		await detail.evaluate((b: HTMLElement) => b.click());
 		await page.locator('.correction-steps').first().waitFor({ state: 'attached', timeout: 5000 });
-		await page.waitForTimeout(80);
-		pire = Math.max(
-			pire,
-			await page.evaluate<number>(
-				`Math.max(...[...document.querySelectorAll('.correction-steps')].map((e) => e.scrollWidth - e.clientWidth))`
-			)
+		// La tuile est basse et coupe la correction : on l'agrandit, sinon ses formules ne sont pas dessinées
+		await page.evaluate(
+			`for (const e of document.querySelectorAll('[role="tabpanel"] [style*="12rem"]')) e.setAttribute('style', e.getAttribute('style').replaceAll('12rem', '640px'))`
 		);
+		// Attendre un affichage stable : mesurée trop tôt (formules pas dessinées), une correction
+		// trop large passait pour bonne. Rien d'affiché = erreur, jamais « 0 px ».
+		let avant = '';
+		let lu = { visibles: 0, vides: 0, etat: '', trop: 0 };
+		for (let essai = 0; essai < 40; essai++) {
+			await page.waitForTimeout(100);
+			lu = await page.evaluate<typeof lu>(MESURE);
+			if (lu.visibles > 0 && lu.vides === 0 && lu.etat === avant) break;
+			avant = lu.etat;
+		}
+		if (lu.visibles === 0 || lu.vides > 0)
+			throw new Error(`${f}, graine ${graine} : correction ou formules jamais affichées`);
+		pire = Math.max(pire, lu.trop);
 		mesures++;
 	}
 	if (pire > 0) {

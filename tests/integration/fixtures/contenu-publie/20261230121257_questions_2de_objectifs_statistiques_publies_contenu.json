@@ -2340,7 +2340,8 @@
 							"steps": [
 								"Répartition uniforme : chaque classe est représentée par son **centre**, $\\dfrac{a+b}{2}$.",
 								"Centres : ${{eval:(x0)+0*(h)+(h)/2;d}}$, ${{eval:(x0)+1*(h)+(h)/2;d}}$, ${{eval:(x0)+2*(h)+(h)/2;d}}$, ${{eval:(x0)+3*(h)+(h)/2;d}}$, ${{eval:(x0)+4*(h)+(h)/2;d}}$ ; effectif total ${{eval:(n1)+(n2)+(n3)+(n4)+(n5)}}$.",
-								"$\\overline{x}=\\dfrac{{{n1}}\\times{{eval:(x0)+0*(h)+(h)/2;d}}+{{n2}}\\times{{eval:(x0)+1*(h)+(h)/2;d}}+{{n3}}\\times{{eval:(x0)+2*(h)+(h)/2;d}}+{{n4}}\\times{{eval:(x0)+3*(h)+(h)/2;d}}+{{n5}}\\times{{eval:(x0)+4*(h)+(h)/2;d}}}{ {{eval:(n1)+(n2)+(n3)+(n4)+(n5)}} }=\\textcolor{{{color:primary.0}}}{{{eval:((n1)*((x0)+0*(h)+(h)/2)+(n2)*((x0)+1*(h)+(h)/2)+(n3)*((x0)+2*(h)+(h)/2)+(n4)*((x0)+3*(h)+(h)/2)+(n5)*((x0)+4*(h)+(h)/2))/((n1)+(n2)+(n3)+(n4)+(n5));d}}}$."
+								"Somme : ${{n1}} \\times {{eval:(x0)+0*(h)+(h)/2;d}} + {{n2}} \\times {{eval:(x0)+1*(h)+(h)/2;d}}$ $+\\ {{n3}} \\times {{eval:(x0)+2*(h)+(h)/2;d}} + {{n4}} \\times {{eval:(x0)+3*(h)+(h)/2;d}}$ $+\\ {{n5}} \\times {{eval:(x0)+4*(h)+(h)/2;d}} = {{eval:(n1)*((x0)+0*(h)+(h)/2)+(n2)*((x0)+1*(h)+(h)/2)+(n3)*((x0)+2*(h)+(h)/2)+(n4)*((x0)+3*(h)+(h)/2)+(n5)*((x0)+4*(h)+(h)/2);d}}$.",
+								"$\\overline{x}=\\dfrac{{{eval:(n1)*((x0)+0*(h)+(h)/2)+(n2)*((x0)+1*(h)+(h)/2)+(n3)*((x0)+2*(h)+(h)/2)+(n4)*((x0)+3*(h)+(h)/2)+(n5)*((x0)+4*(h)+(h)/2);d}}}{ {{eval:(n1)+(n2)+(n3)+(n4)+(n5)}} }=\\textcolor{{{color:primary.0}}}{{{eval:((n1)*((x0)+0*(h)+(h)/2)+(n2)*((x0)+1*(h)+(h)/2)+(n3)*((x0)+2*(h)+(h)/2)+(n4)*((x0)+3*(h)+(h)/2)+(n5)*((x0)+4*(h)+(h)/2))/((n1)+(n2)+(n3)+(n4)+(n5));d}}}$."
 							]
 						},
 						"hint": "Quand les valeurs sont réparties uniformément dans une classe, leur moyenne est le centre de la classe."
