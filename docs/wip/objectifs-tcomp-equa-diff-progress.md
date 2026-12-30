@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 23 objectifs validée, paquets à proposer groupe par groupe, rien de codé.
-- **Prochaine action** : après validation, proposer les paquets du groupe « fonction composée ».
-- **En attente de David** : la validation des paquets du groupe « Trouver une primitive ».
+- **Prochaine action** : après validation, proposer les paquets du groupe « Résoudre une équation différentielle ».
+- **En attente de David** : la validation des paquets du groupe « fonction composée ».
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
@@ -92,7 +92,7 @@ Chapitre voisin de Tle spé : [objectifs-tspe-equa-diff](../archive/wip/objectif
 (vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**. Les modèles « cas N » viennent des objectifs de
 Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs variations sont au programme.
 
-**Trouver une primitive : proposé le 2026-12-30, à valider.** 4 modèles à créer.
+**Trouver une primitive : validé par David le 2026-12-30.** 4 modèles à créer.
 
 1. Vérifier si une fonction est une primitive d'une autre
    - M'entraîner : `4329e837` (oui ou non).
@@ -117,3 +117,22 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
    - M'entraîner : `fe25be0a`, `d0930e8c`.
    - Me tester : `03d754b3` (polynôme), `0865c8cb` (1/x, 1/x², 1/√x, condition en 1) ; **à créer** : avec eˣ, condition en 0
      (tiré de `0511443f`, dont v1 et v2 ont sin et cos).
+
+**Trouver une primitive d'une fonction composée : proposé le 2026-12-30, à valider.** 5 modèles à créer, 9 en tout.
+
+8. Choisir la forme à reconnaître
+   - M'entraîner : `9a165e2a`.
+   - Me tester, à créer, même consigne et mêmes quatre choix partout (2uu′, u′/u, u′eᵘ, aucune de ces formes) : f est un quotient,
+     comme x/(x² + 3), (ln x)/x ou (x² + 3)/x ; f est un produit, comme x(x² + 3), xe^(x²) ou x²(x + 3). `d3325120` et `1e51e098`
+     (Tle spé) ne sont pas pris : choix u′uⁿ, u′/u², u′/√u, u′ cos u.
+9. 2uu′
+   - M'entraîner : `5439aae4`, `0cbbbe91`, et le modèle neuf « u non polynôme ».
+   - Me tester, à créer : u polynôme, facteur à ajuster, comme x(x² + 3) ; u avec ln ou eˣ, comme (ln x)/x ou eˣ(eˣ + 2).
+     `4539497c` (Tle spé) n'est pas pris : u′uⁿ.
+10. u′/u
+    - M'entraîner : `11eac96b`, `194a7c10`.
+    - Me tester : `cb5143f1`. Son titre cite « u′/√u », pas ses questions.
+11. u′eᵘ
+    - M'entraîner : `f01270c2`, `2d480f3d`.
+    - Me tester : `f55cdb2a` (u affine) ; à créer : u non affine, facteur à ajuster, comme xe^(−x²) (tiré de `b2df91ff`, sans sa v3
+      avec sin et cos).
