@@ -8,13 +8,13 @@ status: en cours (étape 3, modèles à créer)
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 13 modèles neufs sont écrits (`scripts/questions/tcomp-objectifs-equa-diff-*`), specs vertes,
-  45 variations sur 45 vues à l'écran en local.
-- **Prochaine action** : merger la PR des modèles, puis brouillons en prod, `id` commités, migration de rangement.
-- **En attente de David** : après le merge, créer les brouillons (`create-questions.ts --publier`, trois dossiers).
+- **État** : étape 3. Les 13 modèles neufs sont mergés (#4918), pas encore créés en prod.
+- **Prochaine action** : une fois les brouillons créés, commiter les `id` depuis le worktree, puis migration de rangement
+  (`scripts/questions/migration-rangement.ts`), relecture dans `/dev/modeles`, publication.
+- **En attente de David** : créer les brouillons en prod (`create-questions.ts --publier`, trois dossiers du worktree).
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé : [objectifs-tspe-equa-diff](../archive/wip/objectifs-tspe-equa-diff-progress.md).
