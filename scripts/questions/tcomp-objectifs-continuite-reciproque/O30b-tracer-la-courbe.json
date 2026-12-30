@@ -1,0 +1,136 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > fonction réciproque",
+		"point": "TCOMP-340"
+	},
+	"title": "Reconnaître ou tracer la courbe d'une fonction réciproque : cas 2",
+	"description": "Tracer la courbe à partir de celle de f.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie sur $\\left[0\\,;3\\right]$ par $f(x)=2x{{b;+}}$ est continue et strictement croissante. On note $g$ sa fonction réciproque. On a tracé la courbe de $f$ et la droite d'équation $y=x$.\n\nTrace la courbe de $g$ à partir de 4 points de la courbe de $f$ à coordonnées entières.\n\n```courbe\nx: -6 ; 8\ny: -6 ; 8\ngrille: 1 ; 1\nf(x) = 2*x+({{b}}) sur [0 ; 3]   bleu   nom=C_f\nd(x) = x   gris pointillé\ntracer: courbe g(x) = (x-({{b}}))/2 sur [{{b}} ; {{eval:b+6}}] avec 4 points\ndescription: Courbe de f en bleu et droite y = x en pointillés.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["b < 3", "b != -4"],
+			"correction": {
+				"steps": [
+					"La courbe de $f$ passe par $(0\\,;{{b}})$, $(1\\,;{{eval:b+2}})$, $(2\\,;{{eval:b+4}})$ et $(3\\,;{{eval:b+6}})$.",
+					"Pour la courbe de $g$, on échange les coordonnées : $({{b}}\\,;0)$, $({{eval:b+2}}\\,;1)$, $({{eval:b+4}}\\,;2)$ et $({{eval:b+6}}\\,;3)$."
+				]
+			},
+			"hint": "Le point $(a\\,;b)$ de la courbe de $f$ devient le point $(b\\,;a)$ sur la courbe de $g$."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\left[0\\,;2\\right]$ par $f(x)=x^2{{b;+}}$ est continue et strictement croissante. On note $g$ sa fonction réciproque. On a tracé la courbe de $f$ et la droite d'équation $y=x$.\n\nTrace la courbe de $g$ à partir de 3 points de la courbe de $f$ à coordonnées entières.\n\n```courbe\nx: -6 ; 8\ny: -6 ; 8\ngrille: 1 ; 1\nf(x) = x^2+({{b}}) sur [0 ; 2]   bleu   nom=C_f\nd(x) = x   gris pointillé\ntracer: courbe g(x) = sqrt(x-({{b}})) sur [{{b}} ; {{eval:b+4}}] avec 3 points\ndescription: Courbe de f en bleu et droite y = x en pointillés.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La courbe de $f$ passe par $(0\\,;{{b}})$, $(1\\,;{{eval:b+1}})$ et $(2\\,;{{eval:b+4}})$.",
+					"Pour la courbe de $g$, on échange les coordonnées : $({{b}}\\,;0)$, $({{eval:b+1}}\\,;1)$ et $({{eval:b+4}}\\,;2)$."
+				]
+			},
+			"hint": "Le point $(a\\,;b)$ de la courbe de $f$ devient le point $(b\\,;a)$ sur la courbe de $g$."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\left[0\\,;2\\right]$ par $f(x)={{b}}-x^2$ est continue et strictement décroissante. On note $g$ sa fonction réciproque. On a tracé la courbe de $f$ et la droite d'équation $y=x$.\n\nTrace la courbe de $g$ à partir de 3 points de la courbe de $f$ à coordonnées entières.\n\n```courbe\nx: -6 ; 8\ny: -6 ; 8\ngrille: 1 ; 1\nf(x) = {{b}}-x^2 sur [0 ; 2]   bleu   nom=C_f\nd(x) = x   gris pointillé\ntracer: courbe g(x) = sqrt({{b}}-x) sur [{{eval:b-4}} ; {{b}}] avec 3 points\ndescription: Courbe de f en bleu et droite y = x en pointillés.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La courbe de $f$ passe par $(0\\,;{{b}})$, $(1\\,;{{eval:b-1}})$ et $(2\\,;{{eval:b-4}})$.",
+					"Pour la courbe de $g$, on échange les coordonnées : $({{b}}\\,;0)$, $({{eval:b-1}}\\,;1)$ et $({{eval:b-4}}\\,;2)$."
+				]
+			},
+			"hint": "Le point $(a\\,;b)$ de la courbe de $f$ devient le point $(b\\,;a)$ sur la courbe de $g$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["-2;0/0;1/2;2/4;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "points de f recopiés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["0;-2/1;0/2;2/3;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["-2;0/-1;1/2;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "points de f recopiés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["0;-2/1;-1/2;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["-3;2/0;1/1;0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "points de f recopiés",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1"
+			},
+			"answers": ["0;1/1;0/2;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,514 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > fonction réciproque",
+		"point": "TCOMP-223"
+	},
+	"title": "Calculer l'image d'un nombre par une fonction réciproque : cas 2",
+	"description": "Fonction donnée par des valeurs ou par une courbe.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ est continue et strictement croissante sur $\\left[1\\,;5\\right]$. Voici quelques valeurs.\n\n| $x$ | $f(x)$ |\n|---|---|\n| $1$ | ${{y1}}$ |\n| $2$ | ${{y2}}$ |\n| $3$ | ${{y3}}$ |\n| $4$ | ${{y4}}$ |\n| $5$ | ${{y5}}$ |\n\nOn note $g$ la fonction réciproque de $f$.\n\n$g(5)=?$",
+			"variables": [
+				{
+					"name": "y4",
+					"expression": "5"
+				},
+				{
+					"name": "d1",
+					"expression": "1..2"
+				},
+				{
+					"name": "d2",
+					"expression": "1..2"
+				},
+				{
+					"name": "d3",
+					"expression": "1..3"
+				},
+				{
+					"name": "d5",
+					"expression": "2..5"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y4-d1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y3-d2"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:y2-d3"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:y4+d5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "{{y5}}",
+							"label": "Image par f",
+							"message": "C'est l'image par $f$ : cherche le nombre dans la colonne des $f(x)$, puis lis $x$."
+						},
+						{
+							"answer": "{{eval:1/y5}}",
+							"label": "Inverse",
+							"message": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+						},
+						{
+							"answer": "5",
+							"label": "Nombre recopié",
+							"message": "C'est la valeur de $f(x)$ : lis le nombre $x$ de la même ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Dans le tableau, $f(4)=5$.", "Donc $g(5)=4$."]
+			},
+			"hint": "$g(b)=a$ veut dire $f(a)=b$ : cherche le nombre parmi les valeurs de $f(x)$."
+		},
+		{
+			"statement": "Une fonction $f$ est continue et strictement décroissante sur $\\left[1\\,;5\\right]$. Voici quelques valeurs.\n\n| $x$ | $f(x)$ |\n|---|---|\n| $1$ | ${{y1}}$ |\n| $2$ | ${{y2}}$ |\n| $3$ | ${{y3}}$ |\n| $4$ | ${{y4}}$ |\n| $5$ | ${{y5}}$ |\n\nOn note $g$ la fonction réciproque de $f$.\n\n$g(5)=?$",
+			"variables": [
+				{
+					"name": "y2",
+					"expression": "5"
+				},
+				{
+					"name": "d1",
+					"expression": "1..5"
+				},
+				{
+					"name": "d2",
+					"expression": "1..3"
+				},
+				{
+					"name": "d3",
+					"expression": "1..3"
+				},
+				{
+					"name": "d5",
+					"expression": "1..3"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:y2+d1"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y2-d2"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:y3-d3"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:y4-d5"
+				}
+			],
+			"conditions": ["y5 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "{{y5}}",
+							"label": "Image par f",
+							"message": "C'est l'image par $f$ : cherche le nombre dans la colonne des $f(x)$, puis lis $x$."
+						},
+						{
+							"answer": "{{eval:1/y5}}",
+							"label": "Inverse",
+							"message": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+						},
+						{
+							"answer": "5",
+							"label": "Nombre recopié",
+							"message": "C'est la valeur de $f(x)$ : lis le nombre $x$ de la même ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Dans le tableau, $f(2)=5$.", "Donc $g(5)=2$."]
+			},
+			"hint": "$g(b)=a$ veut dire $f(a)=b$ : cherche le nombre parmi les valeurs de $f(x)$."
+		},
+		{
+			"statement": "Une fonction $f$ est continue et strictement {{if:c>b|croissante|décroissante}} sur $\\mathbb{R}$, avec $f({{a}})={{b}}$ et $f({{b}})={{c}}$. On note $g$ sa fonction réciproque.\n\n$g({{b}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "l",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+l"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+w*h"
+				}
+			],
+			"conditions": ["c != 0", "c != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Image par f",
+							"message": "C'est $f({{b}})$ : on cherche le nombre qui a pour image ${{b}}$."
+						},
+						{
+							"answer": "{{eval:1/c}}",
+							"label": "Inverse",
+							"message": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre qui a pour image ${{b}}$ par $f$.",
+					"$f({{a}})={{b}}$, donc $g({{b}})={{a}}$."
+				]
+			},
+			"hint": "$g({{b}})$ est le nombre $x$ tel que $f(x)={{b}}$."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue et strictement {{if:w>0|croissante|décroissante}} sur $\\left[-3\\,;3\\right]$.\n\n```courbe\nx: -4 ; 4\ny: {{eval:b-1}} ; {{eval:b+9}}\ngrille: 1 ; 1\nf(x) = 2^({{w}}*x)+({{b}}) sur [{{if:w>0|-3|-3}} ; {{if:w>0|3|3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de f, strictement monotone.\n```\n\nOn note $g$ la fonction réciproque de $f$.\n\n$g({{y}})=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "y",
+					"expression": "eval:2^t+b"
+				},
+				{
+					"name": "r",
+					"expression": "eval:w*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Lis de nouveau l'abscisse du point de la courbe à la hauteur ${{y}}$."
+						},
+						{
+							"answer": "{{y}}",
+							"label": "Nombre recopié",
+							"message": "C'est l'ordonnée du point : lis son abscisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'ordonnée ${{y}}$ a pour abscisse ${{r}}$ : $f({{r}})={{y}}$.",
+					"Donc $g({{y}})={{r}}$."
+				]
+			},
+			"hint": "Place-toi à la hauteur ${{y}}$ sur l'axe vertical, va jusqu'à la courbe, puis lis l'abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"y4": "5",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d5": "3",
+				"y3": "3",
+				"y2": "2",
+				"y1": "1",
+				"y5": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image par f",
+			"variationIndex": 0,
+			"variables": {
+				"y4": "5",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d5": "3",
+				"y3": "3",
+				"y2": "2",
+				"y1": "1",
+				"y5": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image par $f$ : cherche le nombre dans la colonne des $f\\left( x \\right)$, puis lis $x$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"y4": "5",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d5": "3",
+				"y3": "3",
+				"y2": "2",
+				"y1": "1",
+				"y5": "8"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"y4": "5",
+				"d1": "2",
+				"d2": "1",
+				"d3": "1",
+				"d5": "3",
+				"y3": "3",
+				"y2": "2",
+				"y1": "1",
+				"y5": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $f\\left( x \\right)$ : lis le nombre $x$ de la même ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"y2": "5",
+				"d1": "5",
+				"d2": "3",
+				"d3": "2",
+				"d5": "2",
+				"y1": "10",
+				"y3": "2",
+				"y4": "0",
+				"y5": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image par f",
+			"variationIndex": 1,
+			"variables": {
+				"y2": "5",
+				"d1": "5",
+				"d2": "3",
+				"d3": "2",
+				"d5": "2",
+				"y1": "10",
+				"y3": "2",
+				"y4": "0",
+				"y5": "-2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image par $f$ : cherche le nombre dans la colonne des $f\\left( x \\right)$, puis lis $x$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"y2": "5",
+				"d1": "5",
+				"d2": "3",
+				"d3": "2",
+				"d5": "2",
+				"y1": "10",
+				"y3": "2",
+				"y4": "0",
+				"y5": "-2"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"y2": "5",
+				"d1": "5",
+				"d2": "3",
+				"d3": "2",
+				"d5": "2",
+				"y1": "10",
+				"y3": "2",
+				"y4": "0",
+				"y5": "-2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $f\\left( x \\right)$ : lis le nombre $x$ de la même ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"l": "5",
+				"w": "-1",
+				"h": "1",
+				"b": "7",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image par f",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"l": "5",
+				"w": "-1",
+				"h": "1",
+				"b": "7",
+				"c": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 7 \\right)$ : on cherche le nombre qui a pour image $7$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"l": "5",
+				"w": "-1",
+				"h": "1",
+				"b": "7",
+				"c": "6"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"w": "-1",
+				"t": "2",
+				"b": "1",
+				"y": "5",
+				"r": "-2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"w": "-1",
+				"t": "2",
+				"b": "1",
+				"y": "5",
+				"r": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis de nouveau l'abscisse du point de la courbe à la hauteur $5$."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 3,
+			"variables": {
+				"w": "-1",
+				"t": "2",
+				"b": "1",
+				"y": "5",
+				"r": "-2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point : lis son abscisse."
+			}
+		}
+	]
+}

@@ -1,0 +1,291 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-343"
+	},
+	"title": "Dériver une fonction composée : cas 7",
+	"description": "Carré d'une fonction avec une exponentielle.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(\\mathrm{e}^{x}{{b;+}}\\right)^2$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\mathrm{e}^{x}\\left(\\mathrm{e}^{x}{{b;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left(\\mathrm{e}^{x}{{b;+}}\\right)",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\mathrm{e}^{x}\\left(\\mathrm{e}^{x}{{b;+}}\\right)",
+							"label": "2 oublié",
+							"message": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left(\\mathrm{e}^{x}\\right)^2",
+							"label": "Carré de la dérivée",
+							"message": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)=\\mathrm{e}^{x}{{b;+}}$ et $u'(x)=\\mathrm{e}^{x}$.",
+					"$f'=2\\,u'\\,u$, donc $f'(x)=2\\mathrm{e}^{x}\\left(\\mathrm{e}^{x}{{b;+}}\\right)$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(\\mathrm{e}^{x}{{a;+}}x\\right)^2$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\left(\\mathrm{e}^{x}{{a;+}}\\right)\\left(\\mathrm{e}^{x}{{a;+}}x\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left(\\mathrm{e}^{x}{{a;+}}x\\right)",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left(\\mathrm{e}^{x}{{a;+}}\\right)\\left(\\mathrm{e}^{x}{{a;+}}x\\right)",
+							"label": "2 oublié",
+							"message": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left(\\mathrm{e}^{x}{{a;+}}\\right)^2",
+							"label": "Carré de la dérivée",
+							"message": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)=\\mathrm{e}^{x}{{a;+}}x$ et $u'(x)=\\mathrm{e}^{x}{{a;+}}$.",
+					"$f'=2\\,u'\\,u$, donc $f'(x)=2\\left(\\mathrm{e}^{x}{{a;+}}\\right)\\left(\\mathrm{e}^{x}{{a;+}}x\\right)$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(\\mathrm{e}^{ {{k}}x }{{b;+}}\\right)^2$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}\\mathrm{e}^{ {{k}}x }\\left(\\mathrm{e}^{ {{k}}x }{{b;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left(\\mathrm{e}^{ {{k}}x }{{b;+}}\\right)",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "{{k}}\\mathrm{e}^{ {{k}}x }\\left(\\mathrm{e}^{ {{k}}x }{{b;+}}\\right)",
+							"label": "2 oublié",
+							"message": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left({{k}}\\mathrm{e}^{ {{k}}x }\\right)^2",
+							"label": "Carré de la dérivée",
+							"message": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)=\\mathrm{e}^{ {{k}}x }{{b;+}}$ et $u'(x)={{k}}\\mathrm{e}^{ {{k}}x }$.",
+					"$f'=2\\,u'\\,u$, donc $f'(x)={{eval:2*k}}\\mathrm{e}^{ {{k}}x }\\left(\\mathrm{e}^{ {{k}}x }{{b;+}}\\right)$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["2\\mathrm{e}^{x}\\left(\\mathrm{e}^{x}-2\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["2\\left(\\mathrm{e}^{x}-2\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["\\mathrm{e}^{x}\\left(\\mathrm{e}^{x}-2\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "Carré de la dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["\\left(\\mathrm{e}^{x}\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2\\left(\\mathrm{e}^{x}+4\\right)\\left(\\mathrm{e}^{x}+4x\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2\\left(\\mathrm{e}^{x}+4x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\left(\\mathrm{e}^{x}+4\\right)\\left(\\mathrm{e}^{x}+4x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "Carré de la dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\left(\\mathrm{e}^{x}+4\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"b": "-2"
+			},
+			"answers": ["-10\\mathrm{e}^{ -5x }\\left(\\mathrm{e}^{ -5x }-2\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"b": "-2"
+			},
+			"answers": ["2\\left(\\mathrm{e}^{ -5x }-2\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"b": "-2"
+			},
+			"answers": ["-5\\mathrm{e}^{ -5x }\\left(\\mathrm{e}^{ -5x }-2\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "Carré de la dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"b": "-2"
+			},
+			"answers": ["\\left(-5\\mathrm{e}^{ -5x }\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

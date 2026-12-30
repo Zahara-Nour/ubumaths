@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-343"
+	},
+	"title": "Dériver une fonction composée : cas 6",
+	"description": "Carré d'un polynôme.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x^2{{b;+}}\\right)^2$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*a}}x\\left({{a}}x^2{{b;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left({{a}}x^2{{b;+}}\\right)",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "{{eval:2*a}}x\\left({{a}}x^2{{b;+}}\\right)",
+							"label": "2 oublié",
+							"message": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left({{eval:2*a}}x\\right)^2",
+							"label": "Carré de la dérivée",
+							"message": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)={{a}}x^2{{b;+}}$ et $u'(x)={{eval:2*a}}x$.",
+					"$f'=2\\,u'\\,u$, donc $f'(x)={{eval:4*a}}x\\left({{a}}x^2{{b;+}}\\right)$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(x^2{{b;+}}x{{c;+}}\\right)^2$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left(x^2{{b;+}}x{{c;+}}\\right)",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)",
+							"label": "2 oublié",
+							"message": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left(2x{{b;+}}\\right)^2",
+							"label": "Carré de la dérivée",
+							"message": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)=x^2{{b;+}}x{{c;+}}$ et $u'(x)=2x{{b;+}}$.",
+					"$f'=2\\,u'\\,u$, donc $f'(x)=2\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(x^3{{b;+}}\\right)^2$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6x^2\\left(x^3{{b;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "2\\left(x^3{{b;+}}\\right)",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "3x^2\\left(x^3{{b;+}}\\right)",
+							"label": "2 oublié",
+							"message": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						},
+						{
+							"answer": "\\left(3x^2\\right)^2",
+							"label": "Carré de la dérivée",
+							"message": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)=x^3{{b;+}}$ et $u'(x)=3x^2$.",
+					"$f'=2\\,u'\\,u$, donc $f'(x)=6x^2\\left(x^3{{b;+}}\\right)$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["8x\\left(2x^2+6\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["2\\left(2x^2+6\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["4x\\left(2x^2+6\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "Carré de la dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["\\left(4x\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["2\\left(2x+3\\right)\\left(x^2+3x+9\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["2\\left(x^2+3x+9\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["\\left(2x+3\\right)\\left(x^2+3x+9\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "Carré de la dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["\\left(2x+3\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["6x^2\\left(x^3-7\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["2\\left(x^3-7\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["3x^2\\left(x^3-7\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		},
+		{
+			"description": "Carré de la dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["\\left(3x^2\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

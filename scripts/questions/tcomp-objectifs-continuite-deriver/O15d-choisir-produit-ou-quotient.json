@@ -1,0 +1,463 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "TCOMP-229"
+	},
+	"title": "Choisir la formule pour dériver : cas 4",
+	"description": "Produit ou quotient.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{x}$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ax + b",
+							"message": "${{a}}x{{b;+}}$ est un facteur, aucune fonction ne lui est appliquée."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "L'exponentielle n'est qu'une partie de la fonction : regarde la dernière opération."
+						},
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "Il faudrait que toute la fonction soit un carré."
+						},
+						{
+							"answer": "4",
+							"label": "Quotient",
+							"message": "Il n'y a pas de fonction de $x$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie ${{a}}x{{b;+}}$ par $\\mathrm{e}^{x}$ : c'est un produit de deux fonctions."
+				]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		},
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\left(x^2{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ax + b",
+							"message": "Il faudrait une fonction appliquée à une expression de la forme $ax+b$."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "L'exponentielle n'est qu'une partie de la fonction : regarde la dernière opération."
+						},
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "Le carré ne porte que sur $x$, pas sur toute la fonction."
+						},
+						{
+							"answer": "4",
+							"label": "Quotient",
+							"message": "Il n'y a pas de fonction de $x$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie $x^2{{b;+}}$ par $\\mathrm{e}^{ {{k}}x }$ : c'est un produit de deux fonctions."
+				]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		},
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\dfrac{ \\mathrm{e}^{x} }{ x^2+{{c}} }$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ax + b",
+							"message": "Il faudrait une fonction appliquée à une expression de la forme $ax+b$."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "L'exponentielle n'est qu'une partie de la fonction : regarde la dernière opération."
+						},
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "Le carré ne porte que sur $x$, au dénominateur."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "On divise les deux fonctions, on ne les multiplie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise $\\mathrm{e}^{x}$ par $x^2+{{c}}$ : c'est un quotient de deux fonctions."
+				]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		},
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\dfrac{ {{a}}x{{b;+}} }{ x^2+{{c}} }$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ax + b",
+							"message": "${{a}}x{{b;+}}$ est au numérateur, aucune fonction ne lui est appliquée."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "Il faudrait que toute la fonction soit une exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "Le carré ne porte que sur $x$, au dénominateur."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "On divise les deux fonctions, on ne les multiplie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise ${{a}}x{{b;+}}$ par $x^2+{{c}}$ : c'est un quotient de deux fonctions."
+				]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ax + b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-6 x + 4$ est un facteur, aucune fonction ne lui est appliquée."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle n'est qu'une partie de la fonction : regarde la dernière opération."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toute la fonction soit un carré."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de fonction de $x$ au dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-7",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ax + b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-7",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une fonction appliquée à une expression de la forme $a x + b$."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-7",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle n'est qu'une partie de la fonction : regarde la dernière opération."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-7",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $x$, pas sur toute la fonction."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-7",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de fonction de $x$ au dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ax + b",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une fonction appliquée à une expression de la forme $a x + b$."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle n'est qu'une partie de la fonction : regarde la dernière opération."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $x$, au dénominateur."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise les deux fonctions, on ne les multiplie pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-6",
+				"b": "-2",
+				"c": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ax + b",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-6",
+				"b": "-2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-6 x - 2$ est au numérateur, aucune fonction ne lui est appliquée."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-6",
+				"b": "-2",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toute la fonction soit une exponentielle."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-6",
+				"b": "-2",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $x$, au dénominateur."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-6",
+				"b": "-2",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise les deux fonctions, on ne les multiplie pas."
+			}
+		}
+	]
+}

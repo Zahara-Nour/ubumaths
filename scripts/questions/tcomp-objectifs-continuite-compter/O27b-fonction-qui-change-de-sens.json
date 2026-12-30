@@ -1,0 +1,664 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "TCOMP-234"
+	},
+	"title": "Résoudre une inéquation avec un tableau de variations : cas 2",
+	"description": "Fonction qui monte puis descend, ou l'inverse.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nDe plus, $f({{p}})=f({{q}})={{k}}$.\n\nL'ensemble des solutions de l'inéquation $f(x)\\leqslant {{k}}$ est $S=?$.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-5"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:c+j"
+				},
+				{
+					"name": "l",
+					"expression": "1..3"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:q+l"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-3..5"
+				},
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:k-w*s"
+				},
+				{
+					"name": "m",
+					"expression": "eval:k+w*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:k-w*u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-w>0|[{{p}};{{q}}]|[{{x1}};{{p}}]\\cup[{{q}};{{x2}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-w>0|[{{x1}};{{p}}]\\cup[{{q}};{{x2}}]|[{{p}};{{q}}]}}",
+							"label": "Autre côté",
+							"message": "Regarde le sens des flèches : c'est là que l'inégalité est fausse."
+						},
+						{
+							"answer": "{{if:-w>0|]{{p}};{{q}}[|[{{x1}};{{p}}[\\cup]{{q}};{{x2}}]}}",
+							"label": "Bornes",
+							"message": "L'inégalité est large : $f$ vaut ${{k}}$ à cet endroit, la borne est comprise."
+						},
+						{
+							"answer": "{{if:-w>0|[{{p}};{{c}}]|[{{x1}};{{p}}]}}",
+							"label": "Morceau oublié",
+							"message": "Il manque un morceau : regarde aussi la deuxième flèche."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ vaut ${{k}}$ en ${{p}}$ et en ${{q}}$. $f$ {{if:w>0|dépasse ${{k}}$ entre ${{p}}$ et ${{q}}$, autour de son maximum|est sous ${{k}}$ entre ${{p}}$ et ${{q}}$, autour de son minimum}}.",
+					"Donc $f(x)\\leqslant {{k}}$ {{if:-w>0|entre ${{p}}$ et ${{q}}$|avant ${{p}}$ et après ${{q}}$}}, ces deux valeurs comprises."
+				]
+			},
+			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nDe plus, $f({{p}})=f({{q}})={{k}}$.\n\nL'ensemble des solutions de l'inéquation $f(x)> {{k}}$ est $S=?$.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-5"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:c+j"
+				},
+				{
+					"name": "l",
+					"expression": "1..3"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:q+l"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-3..5"
+				},
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:k-w*s"
+				},
+				{
+					"name": "m",
+					"expression": "eval:k+w*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:k-w*u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|]{{p}};{{q}}[|[{{x1}};{{p}}[\\cup]{{q}};{{x2}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{x1}};{{p}}[\\cup]{{q}};{{x2}}]|]{{p}};{{q}}[}}",
+							"label": "Autre côté",
+							"message": "Regarde le sens des flèches : c'est là que l'inégalité est fausse."
+						},
+						{
+							"answer": "{{if:w>0|[{{p}};{{q}}]|[{{x1}};{{p}}]\\cup[{{q}};{{x2}}]}}",
+							"label": "Bornes",
+							"message": "L'inégalité est stricte : $f$ vaut ${{k}}$ à cet endroit, la borne est exclue."
+						},
+						{
+							"answer": "{{if:w>0|]{{p}};{{c}}]|[{{x1}};{{p}}[}}",
+							"label": "Morceau oublié",
+							"message": "Il manque un morceau : regarde aussi la deuxième flèche."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ vaut ${{k}}$ en ${{p}}$ et en ${{q}}$. $f$ {{if:w>0|dépasse ${{k}}$ entre ${{p}}$ et ${{q}}$, autour de son maximum|est sous ${{k}}$ entre ${{p}}$ et ${{q}}$, autour de son minimum}}.",
+					"Donc $f(x)> {{k}}$ {{if:w>0|entre ${{p}}$ et ${{q}}$|avant ${{p}}$ et après ${{q}}$}}, ces deux valeurs exclues."
+				]
+			},
+			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n```\n\nDe plus, $f({{p}})=f({{q}})={{k}}$.\n\nL'ensemble des solutions de l'inéquation $f(x)\\geqslant {{k}}$ est $S=?$.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-5"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:c+j"
+				},
+				{
+					"name": "l",
+					"expression": "1..3"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:q+l"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-3..5"
+				},
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:k-w*s"
+				},
+				{
+					"name": "m",
+					"expression": "eval:k+w*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:k-w*u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|[{{p}};{{q}}]|]-\\infty;{{p}}]\\cup[{{q}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|]-\\infty;{{p}}]\\cup[{{q}};+\\infty[|[{{p}};{{q}}]}}",
+							"label": "Autre côté",
+							"message": "Regarde le sens des flèches : c'est là que l'inégalité est fausse."
+						},
+						{
+							"answer": "{{if:w>0|]{{p}};{{q}}[|]-\\infty;{{p}}[\\cup]{{q}};+\\infty[}}",
+							"label": "Bornes",
+							"message": "L'inégalité est large : $f$ vaut ${{k}}$ à cet endroit, la borne est comprise."
+						},
+						{
+							"answer": "{{if:w>0|[{{p}};{{c}}]|]-\\infty;{{p}}]}}",
+							"label": "Morceau oublié",
+							"message": "Il manque un morceau : regarde aussi la deuxième flèche."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ vaut ${{k}}$ en ${{p}}$ et en ${{q}}$. $f$ {{if:w>0|dépasse ${{k}}$ entre ${{p}}$ et ${{q}}$, autour de son maximum|est sous ${{k}}$ entre ${{p}}$ et ${{q}}$, autour de son minimum}}.",
+					"Donc $f(x)\\geqslant {{k}}$ {{if:w>0|entre ${{p}}$ et ${{q}}$|avant ${{p}}$ et après ${{q}}$}}, ces deux valeurs comprises."
+				]
+			},
+			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "1",
+				"s": "4",
+				"t": "3",
+				"u": "5",
+				"p": "-2",
+				"c": "-1",
+				"q": "1",
+				"x2": "4",
+				"y1": "-3",
+				"m": "4",
+				"y2": "-4"
+			},
+			"answers": ["[-5;-2]\\cup[1;4]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "1",
+				"s": "4",
+				"t": "3",
+				"u": "5",
+				"p": "-2",
+				"c": "-1",
+				"q": "1",
+				"x2": "4",
+				"y1": "-3",
+				"m": "4",
+				"y2": "-4"
+			},
+			"answers": ["[-2;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des flèches : c'est là que l'inégalité est fausse."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "1",
+				"s": "4",
+				"t": "3",
+				"u": "5",
+				"p": "-2",
+				"c": "-1",
+				"q": "1",
+				"x2": "4",
+				"y1": "-3",
+				"m": "4",
+				"y2": "-4"
+			},
+			"answers": ["[-5;-2[\\cup]1;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : $f$ vaut $1$ à cet endroit, la borne est comprise."
+			}
+		},
+		{
+			"description": "Morceau oublié",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "1",
+				"s": "4",
+				"t": "3",
+				"u": "5",
+				"p": "-2",
+				"c": "-1",
+				"q": "1",
+				"x2": "4",
+				"y1": "-3",
+				"m": "4",
+				"y2": "-4"
+			},
+			"answers": ["[-5;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un morceau : regarde aussi la deuxième flèche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-7",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "1",
+				"w": "1",
+				"k": "1",
+				"s": "5",
+				"t": "2",
+				"u": "1",
+				"p": "-4",
+				"c": "-3",
+				"q": "-1",
+				"x2": "0",
+				"y1": "-4",
+				"m": "3",
+				"y2": "0"
+			},
+			"answers": ["]-4;-1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-7",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "1",
+				"w": "1",
+				"k": "1",
+				"s": "5",
+				"t": "2",
+				"u": "1",
+				"p": "-4",
+				"c": "-3",
+				"q": "-1",
+				"x2": "0",
+				"y1": "-4",
+				"m": "3",
+				"y2": "0"
+			},
+			"answers": ["[-7;-4[\\cup]-1;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des flèches : c'est là que l'inégalité est fausse."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-7",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "1",
+				"w": "1",
+				"k": "1",
+				"s": "5",
+				"t": "2",
+				"u": "1",
+				"p": "-4",
+				"c": "-3",
+				"q": "-1",
+				"x2": "0",
+				"y1": "-4",
+				"m": "3",
+				"y2": "0"
+			},
+			"answers": ["[-4;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : $f$ vaut $1$ à cet endroit, la borne est exclue."
+			}
+		},
+		{
+			"description": "Morceau oublié",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-7",
+				"d": "3",
+				"g": "1",
+				"j": "2",
+				"l": "1",
+				"w": "1",
+				"k": "1",
+				"s": "5",
+				"t": "2",
+				"u": "1",
+				"p": "-4",
+				"c": "-3",
+				"q": "-1",
+				"x2": "0",
+				"y1": "-4",
+				"m": "3",
+				"y2": "0"
+			},
+			"answers": ["]-4;-3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un morceau : regarde aussi la deuxième flèche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "1",
+				"g": "2",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "-1",
+				"s": "4",
+				"t": "1",
+				"u": "4",
+				"p": "-4",
+				"c": "-2",
+				"q": "0",
+				"x2": "3",
+				"y1": "-5",
+				"m": "0",
+				"y2": "-5"
+			},
+			"answers": ["[-4;0]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "1",
+				"g": "2",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "-1",
+				"s": "4",
+				"t": "1",
+				"u": "4",
+				"p": "-4",
+				"c": "-2",
+				"q": "0",
+				"x2": "3",
+				"y1": "-5",
+				"m": "0",
+				"y2": "-5"
+			},
+			"answers": ["]-\\infty;-4]\\cup[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des flèches : c'est là que l'inégalité est fausse."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "1",
+				"g": "2",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "-1",
+				"s": "4",
+				"t": "1",
+				"u": "4",
+				"p": "-4",
+				"c": "-2",
+				"q": "0",
+				"x2": "3",
+				"y1": "-5",
+				"m": "0",
+				"y2": "-5"
+			},
+			"answers": ["]-4;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : $f$ vaut $-1$ à cet endroit, la borne est comprise."
+			}
+		},
+		{
+			"description": "Morceau oublié",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "1",
+				"g": "2",
+				"j": "2",
+				"l": "3",
+				"w": "1",
+				"k": "-1",
+				"s": "4",
+				"t": "1",
+				"u": "4",
+				"p": "-4",
+				"c": "-2",
+				"q": "0",
+				"x2": "3",
+				"y1": "-5",
+				"m": "0",
+				"y2": "-5"
+			},
+			"answers": ["[-4;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un morceau : regarde aussi la deuxième flèche."
+			}
+		}
+	]
+}
