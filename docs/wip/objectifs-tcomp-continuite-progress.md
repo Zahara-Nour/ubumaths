@@ -9,8 +9,8 @@ status: étape 2, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : après l'accord sur le groupe 3, proposer « Étudier une fonction ».
-- **En attente de David** : rien.
+- **Prochaine action** : après l'accord sur le groupe 4, proposer « Compter les solutions d'une équation f(x) = k ».
+- **En attente de David** : les paquets de « Étudier une fonction ».
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -169,3 +169,23 @@ ln (v4) : pas pris.
     - M'entraîner : `1da5e8f9`.
     - Me tester, à créer, mêmes choix partout (f(ax + b), eᵘ, u², produit, quotient) : f(ax + b) ; eᵘ ; u² ; produit ou
       quotient. Éviter (ax + b)² et e^(ax + b) : deux formules y conviennent.
+
+**Étudier une fonction : proposé le 2026-12-30.** 4 modèles à créer. Les croissances comparées et les formes indéterminées ne sont pas au
+programme de complémentaires : les tableaux « limites comprises » de Tle spé qui en demandent une ne sont pas pris (`69167da1`,
+`efe56aa3`, `5ed0aeb0`, `c45fa77c`, `498800dc`), ni ceux qui dérivent √u (`aa458e18`, `1a82084b`).
+
+16. Signe d'une dérivée (f′ donnée)
+    - M'entraîner : `51354292`, `2b382069`, `6fc3554f`, `9a04eb9f`.
+    - Me tester : `ccff1e00` (trinôme à deux racines), `49f7c1d6` (signe constant), `1dd00fef` (quotient) ; **à créer** : f′ avec
+      une exponentielle.
+17. Tableau de variations
+    - M'entraîner : `d9b413d1` et `7697d86b` (étapes), `f61ddbbb`, et le modèle neuf.
+    - Me tester : `8a700a3a` (degré 3), `4b6db4c8` ((ax + b)e^(kx)), `ea047286` (somme avec eˣ) ; **à créer** : fonction composée
+      (eᵘ ou u²).
+18. Tableau complet, limites comprises, sans forme indéterminée
+    - M'entraîner : `ba9f0b21`, `25d74d48`, et les deux modèles neufs.
+    - Me tester : `b7f9767f` (quotient avec exponentielle) ; **à créer** : fonction avec une valeur interdite, b + k/(x − a) ;
+      exponentielle d'une fonction, c + k e^(−(x − a)²).
+19. Maximum ou minimum dans une situation concrète
+    - M'entraîner : `b7b0c27b`, `403e409a`, `5024fa0e` (pas à pas).
+    - Me tester : `56ef4e61` (polynôme), `e3b57437` (grandeur à exprimer soi-même), `5dc2bfdd` (avec une exponentielle).
