@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-30._
 
-- **État** : E127 corrigé sur la branche, tests de largeur ajoutés ; PR à merger.
-- **Prochaine action** : CI verte → merger, barrer E127 au registre, clore le lot.
-- **En attente de David** : rien.
+- **État** : lot clos. E127 corrigé par #4873, mergée le 2026-12-30 ; ligne du registre ouverte jusqu'au `deploy:prod`.
+- **Prochaine action** : aucune (barrer E127 après la mise en prod, dit dans `ecarts-lots.md`).
+- **En attente de David** : `deploy:prod`, quand il veut.
 - **Pièges** : aucun.
-- **Worktree** : `../ubumaths-wt-ecarts-blocs-traverser`, branche `fix/ecarts-blocs-traverser`.
+- **Worktree** : retiré au merge.
 
 ## Journal
 
