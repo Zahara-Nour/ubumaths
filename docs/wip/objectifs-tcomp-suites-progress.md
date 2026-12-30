@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Suivre une évolution jusqu'à l'équilibre » (Tle complémentaires)
 date: 2026-12-30
-status: étape 2, paquets
+status: étape 3, modèles neufs
 ---
 
 # Objectifs du chapitre « Suivre une évolution jusqu'à l'équilibre : les suites » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 2. Liste de 22 objectifs en cinq groupes validée le 2026-12-30.
-- **Prochaine action** : après l'accord de David sur les paquets du groupe 5, écrire les 27 modèles neufs (étape 3).
-- **En attente de David** : la validation des paquets de « Étudier une évolution » (étape 2).
+- **État** : étape 3. Liste de 22 objectifs et paquets des cinq groupes validés le 2026-12-30.
+- **Prochaine action** : écrire les 27 modèles neufs, un générateur par groupe (étape 3).
+- **En attente de David** : rien.
 - **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
   positive seulement ; limites en approche intuitive, sans définition.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-suites`, branche `feat/objectifs-tcomp-suites`.
@@ -167,7 +167,7 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
     - Me tester, à créer, courbe qui coupe la droite y = x en deux points : cas 1, u₀ donné, que fait la suite ; cas 2, pour
       quels u₀ la suite tend vers +∞ ; cas 3, u₀ à l'un des points d'intersection, suite constante.
 
-**Étudier une évolution : proposé le 2026-12-30, à valider.** 5 modèles à créer.
+**Étudier une évolution : validé par David le 2026-12-30.** 5 modèles à créer.
 
 18. Relation de récurrence
     - M'entraîner : `651907b3`, `735fa166` (café, loi de Newton).

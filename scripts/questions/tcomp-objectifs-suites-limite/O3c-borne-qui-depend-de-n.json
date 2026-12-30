@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TCOMP-332"
+	},
+	"title": "Encadrer la limite d'une suite : cas 3",
+	"description": "Borne qui dépend de n.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier $n\\geqslant1$, $u_n\\leqslant {{c}}+\\dfrac{ {{b}} }{n}$.\n\nPar passage à la limite, $\\ell\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+c}}",
+							"label": "n remplacé par 1",
+							"message": "C'est la borne pour le premier terme : ici, $n$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Seul le terme divisé par $n$ tend vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{b}} }{n}$ tend vers $0$, donc la borne tend vers ${{c}}$.",
+					"Donc $\\ell\\leqslant {{c}}$."
+				]
+			},
+			"hint": "Vers quel nombre tend la borne quand $n$ devient très grand ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, $u_n\\geqslant {{c}}-{{b}}\\times {{eval:k/10;d}}^n$.\n\nPar passage à la limite, $\\ell\\geqslant ?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-b}}",
+							"label": "n remplacé par 0",
+							"message": "C'est la borne pour le premier terme : ici, $n$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Seul le terme avec la puissance tend vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k/10;d}}^n$ tend vers $0$, donc la borne tend vers ${{c}}$.",
+					"Donc $\\ell\\geqslant {{c}}$."
+				]
+			},
+			"hint": "Vers quel nombre tend la borne quand $n$ devient très grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n remplacé par 1",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne pour le premier terme : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le terme divisé par $n$ tend vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"b": "5",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n remplacé par 0",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"b": "5",
+				"k": "7"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne pour le premier terme : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"b": "5",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le terme avec la puissance tend vers $0$."
+			}
+		}
+	]
+}

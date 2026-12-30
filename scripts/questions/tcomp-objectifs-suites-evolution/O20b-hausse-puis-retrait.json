@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques > solution constante",
+		"point": "TCOMP-213"
+	},
+	"title": "Trouver la valeur d'équilibre d'une évolution : cas 2",
+	"description": "Hausse en pourcentage puis retrait : valeur de départ qui ne change jamais.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 105,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Chaque année, un troupeau augmente de ${{p}}~\\%$, puis l'éleveur vend ${{eval:m*p}}$ animaux.\n\nLe troupeau garde toujours la même taille s'il compte au départ $?$ animaux.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4|5|10|20|25"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Pourcentage non converti",
+							"message": "Tu as divisé par ${{p}}$ : un pourcentage se divise d'abord par $100$."
+						},
+						{
+							"answer": "{{eval:m*p}}",
+							"label": "Nombre vendu",
+							"message": "C'est le nombre d'animaux vendus, pas la taille du troupeau."
+						},
+						{
+							"answer": "-{{eval:100*m}}",
+							"label": "Signe",
+							"message": "Un troupeau ne peut pas compter un nombre négatif d'animaux : vérifie les signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation : $u_{n+1}={{eval:1+p/100;d}}u_n-{{eval:m*p}}$.",
+					"La valeur $\\ell$ qui ne change pas vérifie $\\ell={{eval:1+p/100;d}}\\ell-{{eval:m*p}}$, soit ${{eval:p/100;d}}\\ell={{eval:m*p}}$.",
+					"Donc $\\ell={{eval:100*m}}$."
+				]
+			},
+			"hint": "La quantité ne change pas quand la hausse compense exactement ce qui est retiré."
+		},
+		{
+			"statement": "Chaque année, un compte rapporte ${{p}}~\\%$, puis on retire ${{eval:m*p}}$ euros.\n\nLa somme sur le compte ne change jamais si elle vaut au départ $?$ euros.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3|4|5"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Pourcentage non converti",
+							"message": "Tu as divisé par ${{p}}$ : un pourcentage se divise d'abord par $100$."
+						},
+						{
+							"answer": "{{eval:m*p}}",
+							"label": "Somme retirée",
+							"message": "C'est la somme retirée chaque année, pas celle du compte."
+						},
+						{
+							"answer": "-{{eval:100*m}}",
+							"label": "Signe",
+							"message": "La somme cherchée est positive : vérifie les signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation : $u_{n+1}={{eval:1+p/100;d}}u_n-{{eval:m*p}}$.",
+					"La valeur $\\ell$ qui ne change pas vérifie $\\ell={{eval:1+p/100;d}}\\ell-{{eval:m*p}}$, soit ${{eval:p/100;d}}\\ell={{eval:m*p}}$.",
+					"Donc $\\ell={{eval:100*m}}$."
+				]
+			},
+			"hint": "La quantité ne change pas quand la hausse compense exactement ce qui est retiré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"m": "5"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage non converti",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"m": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $10$ : un pourcentage se divise d'abord par $100$."
+			}
+		},
+		{
+			"description": "Nombre vendu",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"m": "5"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'animaux vendus, pas la taille du troupeau."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "10",
+				"m": "5"
+			},
+			"answers": ["-500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un troupeau ne peut pas compter un nombre négatif d'animaux : vérifie les signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage non converti",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $4$ : un pourcentage se divise d'abord par $100$."
+			}
+		},
+		{
+			"description": "Somme retirée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme retirée chaque année, pas celle du compte."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["-500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme cherchée est positive : vérifie les signes."
+			}
+		}
+	]
+}

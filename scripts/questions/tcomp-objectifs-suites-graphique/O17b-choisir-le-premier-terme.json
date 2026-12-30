@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TCOMP-212"
+	},
+	"title": "Prévoir l'effet du premier terme d'une suite : cas 2",
+	"description": "Quels u₀ donnent ce comportement ?",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une suite vérifie $u_{n+1}=f(u_n)$, avec $u_0\\geqslant0$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = (x^2+{{eval:p*q}})/{{eval:p+q}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble tendre vers $+\\infty$ exactement quand $u_0$ appartient à :\n\n```choix\n- $\\left]{{q}}\\,;+\\infty\\right[$\n- $\\left]{{p}}\\,;{{q}}\\right[$\n- $\\left[0\\,;{{p}}\\right[$\n- $\\left[0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Entre les deux points",
+							"message": "Entre les deux points, la courbe est en dessous de la droite : les termes diminuent."
+						},
+						{
+							"answer": "2",
+							"label": "Avant le premier point",
+							"message": "Avant le premier point, les termes augmentent, mais ce point arrête l'escalier."
+						},
+						{
+							"answer": "3",
+							"label": "Tous les premiers termes",
+							"message": "Essaie un premier terme entre les deux points d'intersection."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après ${{q}}$, la courbe est au-dessus de la droite et rien n'arrête l'escalier : la suite tend vers $+\\infty$.",
+					"Avant ${{q}}$, l'escalier va vers le point d'abscisse ${{p}}$. En ${{q}}$, la suite est constante."
+				]
+			},
+			"hint": "Essaie un premier terme dans chacune des trois zones séparées par les deux points d'intersection."
+		},
+		{
+			"statement": "Une suite vérifie $u_{n+1}=f(u_n)$, avec $u_0\\geqslant0$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = (x^2+{{eval:p*q}})/{{eval:p+q}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble tendre vers ${{p}}$ exactement quand $u_0$ appartient à :\n\n```choix\n- $\\left[0\\,;{{q}}\\right[$\n- $\\left[0\\,;{{p}}\\right]$\n- $\\left[{{p}}\\,;{{q}}\\right]$\n- $\\left[0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Avant le premier point",
+							"message": "Essaie aussi un premier terme entre les deux points d'intersection."
+						},
+						{
+							"answer": "2",
+							"label": "Entre les deux points",
+							"message": "Essaie aussi un premier terme plus petit, et le second point lui-même."
+						},
+						{
+							"answer": "3",
+							"label": "Tous les premiers termes",
+							"message": "Essaie un premier terme après le second point d'intersection."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avant ${{p}}$, les termes augmentent vers ${{p}}$ ; entre ${{p}}$ et ${{q}}$, ils diminuent vers ${{p}}$.",
+					"En ${{q}}$, la suite est constante ; après ${{q}}$, elle tend vers $+\\infty$."
+				]
+			},
+			"hint": "Essaie un premier terme dans chacune des trois zones séparées par les deux points d'intersection."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entre les deux points",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre les deux points, la courbe est en dessous de la droite : les termes diminuent."
+			}
+		},
+		{
+			"description": "Avant le premier point",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant le premier point, les termes augmentent, mais ce point arrête l'escalier."
+			}
+		},
+		{
+			"description": "Tous les premiers termes",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie un premier terme entre les deux points d'intersection."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avant le premier point",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie aussi un premier terme entre les deux points d'intersection."
+			}
+		},
+		{
+			"description": "Entre les deux points",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie aussi un premier terme plus petit, et le second point lui-même."
+			}
+		},
+		{
+			"description": "Tous les premiers termes",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie un premier terme après le second point d'intersection."
+			}
+		}
+	]
+}

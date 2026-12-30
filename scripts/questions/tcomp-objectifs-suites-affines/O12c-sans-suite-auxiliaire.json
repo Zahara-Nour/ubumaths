@@ -1,0 +1,343 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques > suite auxiliaire",
+		"point": "TCOMP-214"
+	},
+	"title": "Exprimer uₙ en fonction de n sans suite auxiliaire donnée",
+	"description": "L'élève trouve seul la solution constante.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*m+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$.\n\n$u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\times {{eval:k/10;d}}^n+{{eval:10*m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*m+d}}\\times {{eval:k/10;d}}^n",
+							"label": "Suite prise pour géométrique",
+							"message": "La suite $(u_n)$ n'est pas géométrique : un nombre est ajouté à chaque rang."
+						},
+						{
+							"answer": "{{eval:10*m+d}}\\times {{eval:k/10;d}}^n+{{eval:10*m}}",
+							"label": "Premier terme de u",
+							"message": "Le premier terme à utiliser est celui de la suite géométrique cachée, pas $u_0$."
+						},
+						{
+							"answer": "{{d}}\\times {{eval:k/10;d}}^n",
+							"label": "Retour à u oublié",
+							"message": "C'est la suite géométrique cachée : il faut revenir à $u_n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{eval:k/10;d}}\\ell+{{eval:m*(10-k)}}$ donne $\\ell={{eval:10*m}}$.",
+					"La suite $(u_n-{{eval:10*m}})$ est géométrique, de raison ${{eval:k/10;d}}$ et de premier terme $u_0-{{eval:10*m}}={{d}}$.",
+					"Donc $u_n={{d}}\\times {{eval:k/10;d}}^n+{{eval:10*m}}$."
+				]
+			},
+			"hint": "Cherche $\\ell$ tel que $\\ell=a\\times\\ell+b$. La suite $(u_n-\\ell)$ est géométrique."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*m-d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$.\n\n$u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{d}}\\times {{eval:k/10;d}}^n+{{eval:10*m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*m-d}}\\times {{eval:k/10;d}}^n",
+							"label": "Suite prise pour géométrique",
+							"message": "La suite $(u_n)$ n'est pas géométrique : un nombre est ajouté à chaque rang."
+						},
+						{
+							"answer": "{{eval:10*m-d}}\\times {{eval:k/10;d}}^n+{{eval:10*m}}",
+							"label": "Premier terme de u",
+							"message": "Le premier terme à utiliser est celui de la suite géométrique cachée, pas $u_0$."
+						},
+						{
+							"answer": "-{{d}}\\times {{eval:k/10;d}}^n",
+							"label": "Retour à u oublié",
+							"message": "C'est la suite géométrique cachée : il faut revenir à $u_n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{eval:k/10;d}}\\ell+{{eval:m*(10-k)}}$ donne $\\ell={{eval:10*m}}$.",
+					"La suite $(u_n-{{eval:10*m}})$ est géométrique, de raison ${{eval:k/10;d}}$ et de premier terme $u_0-{{eval:10*m}}=-{{d}}$.",
+					"Donc $u_n=-{{d}}\\times {{eval:k/10;d}}^n+{{eval:10*m}}$."
+				]
+			},
+			"hint": "Cherche $\\ell$ tel que $\\ell=a\\times\\ell+b$. La suite $(u_n-\\ell)$ est géométrique."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:m+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{a}}u_n-{{eval:m*(a-1)}}$.\n\n$u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\times {{a}}^n+{{m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+d}}\\times {{a}}^n",
+							"label": "Suite prise pour géométrique",
+							"message": "La suite $(u_n)$ n'est pas géométrique : un nombre est ajouté à chaque rang."
+						},
+						{
+							"answer": "{{eval:m+d}}\\times {{a}}^n+{{m}}",
+							"label": "Premier terme de u",
+							"message": "Le premier terme à utiliser est celui de la suite géométrique cachée, pas $u_0$."
+						},
+						{
+							"answer": "{{d}}\\times {{a}}^n",
+							"label": "Retour à u oublié",
+							"message": "C'est la suite géométrique cachée : il faut revenir à $u_n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{a}}\\ell-{{eval:m*(a-1)}}$ donne $\\ell={{m}}$.",
+					"La suite $(u_n-{{m}})$ est géométrique, de raison ${{a}}$ et de premier terme $u_0-{{m}}={{d}}$.",
+					"Donc $u_n={{d}}\\times {{a}}^n+{{m}}$."
+				]
+			},
+			"hint": "Cherche $\\ell$ tel que $\\ell=a\\times\\ell+b$. La suite $(u_n-\\ell)$ est géométrique."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["4\\times 0.7^n+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite prise pour géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["24\\times 0.7^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite $\\left( u_n \\right)$ n'est pas géométrique : un nombre est ajouté à chaque rang."
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["24\\times 0.7^n+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme à utiliser est celui de la suite géométrique cachée, pas $u_0$."
+			}
+		},
+		{
+			"description": "Retour à u oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["4\\times 0.7^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la suite géométrique cachée : il faut revenir à $u_n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["-4\\times 0.7^n+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite prise pour géométrique",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["16\\times 0.7^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite $\\left( u_n \\right)$ n'est pas géométrique : un nombre est ajouté à chaque rang."
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["16\\times 0.7^n+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme à utiliser est celui de la suite géométrique cachée, pas $u_0$."
+			}
+		},
+		{
+			"description": "Retour à u oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["-4\\times 0.7^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la suite géométrique cachée : il faut revenir à $u_n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["2\\times 3^n+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite prise pour géométrique",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["6\\times 3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite $\\left( u_n \\right)$ n'est pas géométrique : un nombre est ajouté à chaque rang."
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["6\\times 3^n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme à utiliser est celui de la suite géométrique cachée, pas $u_0$."
+			}
+		},
+		{
+			"description": "Retour à u oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["2\\times 3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la suite géométrique cachée : il faut revenir à $u_n$."
+			}
+		}
+	]
+}

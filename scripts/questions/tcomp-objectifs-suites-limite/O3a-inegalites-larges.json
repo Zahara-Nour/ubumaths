@@ -1,0 +1,242 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TCOMP-332"
+	},
+	"title": "Encadrer la limite d'une suite : cas 1",
+	"description": "Deux inégalités larges.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, $u_n\\leqslant {{m}}$ et $u_n\\geqslant {{a}}$.\n\n$?\\leqslant \\ell\\leqslant ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Bornes échangées",
+							"message": "Le plus petit nombre s'écrit à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Bornes échangées",
+							"message": "Le plus petit nombre s'écrit à gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont compris entre ${{a}}$ et ${{m}}$.",
+					"La limite aussi : ${{a}}\\leqslant \\ell\\leqslant {{m}}$."
+				]
+			},
+			"hint": "Une inégalité large vraie pour tous les termes reste vraie pour la limite."
+		},
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, ${{a}}\\leqslant u_n+{{c}}\\leqslant {{m}}$.\n\n$?\\leqslant \\ell\\leqslant ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+d"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Nombre ajouté oublié",
+							"message": "Cette borne est celle de $u_n+{{c}}$ : isole $u_n$."
+						},
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "Signe",
+							"message": "Pour isoler $u_n$, soustrais ${{c}}$ partout."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Nombre ajouté oublié",
+							"message": "Cette borne est celle de $u_n+{{c}}$ : isole $u_n$."
+						},
+						{
+							"answer": "{{eval:m+c}}",
+							"label": "Signe",
+							"message": "Pour isoler $u_n$, soustrais ${{c}}$ partout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait ${{c}}$ partout : ${{eval:a-c}}\\leqslant u_n\\leqslant {{eval:m-c}}$.",
+					"La limite vérifie les mêmes inégalités : ${{eval:a-c}}\\leqslant \\ell\\leqslant {{eval:m-c}}$."
+				]
+			},
+			"hint": "Encadre d'abord $u_n$ seul. Puis passe à la limite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "5",
+				"m": "3"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "5",
+				"m": "3"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "5",
+				"m": "3"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "5",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "5",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette borne est celle de $u_n + 4$ : isole $u_n$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "5",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["6", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $u_n$, soustrais $4$ partout."
+			}
+		},
+		{
+			"description": "Nombre ajouté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "5",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["-2", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette borne est celle de $u_n + 4$ : isole $u_n$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "5",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["-2", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $u_n$, soustrais $4$ partout."
+			}
+		}
+	]
+}

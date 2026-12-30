@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TCOMP-212"
+	},
+	"title": "Conjecturer la limite d'une suite sur un graphique : cas 1",
+	"description": "Limite infinie.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une suite vérifie $u_0={{eval:c+1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:c+6}}\ny: -1 ; {{eval:c+6}}\ngrille: 1 ; 1\nf(x) = 2*x-{{c}}   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{c}}$\n- $0$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "2",
+							"label": "Autre nombre",
+							"message": "L'escalier s'éloigne du point d'intersection."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Place $u_1$, $u_2$ et $u_3$ : l'escalier avance toujours dans le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{eval:c+1}}$, la courbe est au-dessus de la droite : les termes augmentent.",
+					"L'escalier s'éloigne du point d'intersection sans s'arrêter : la limite semble être $+\\infty$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{eval:c-1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -4 ; {{eval:c+4}}\ny: -4 ; {{eval:c+4}}\ngrille: 1 ; 1\nf(x) = 2*x-{{c}}   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{c}}$\n- $0$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "2",
+							"label": "Autre nombre",
+							"message": "L'escalier s'éloigne du point d'intersection."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "L'escalier ne s'arrête pas à $0$ : continue-le."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Place $u_1$, $u_2$ et $u_3$ : l'escalier avance toujours dans le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{eval:c-1}}$, la courbe est en dessous de la droite : les termes diminuent.",
+					"L'escalier s'éloigne du point d'intersection sans s'arrêter : la limite semble être $-\\infty$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0=0$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; 8\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = x^2/4+{{c}} sur [0 ; 8]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{c}}$\n- $0$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+						},
+						{
+							"answer": "2",
+							"label": "Autre nombre",
+							"message": "C'est $u_1$ : continue l'escalier."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "C'est $u_0$ : construis les termes suivants."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Place $u_1$, $u_2$ et $u_3$ : l'escalier avance toujours dans le même sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est toujours au-dessus de la droite : les termes augmentent.",
+					"Il n'y a aucun point d'intersection pour arrêter l'escalier : la limite semble être $+\\infty$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'escalier s'éloigne du point d'intersection."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $u_1$, $u_2$ et $u_3$ : l'escalier avance toujours dans le même sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'escalier s'éloigne du point d'intersection."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'escalier ne s'arrête pas à $0$ : continue-le."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $u_1$, $u_2$ et $u_3$ : l'escalier avance toujours dans le même sens."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de la droite en $u_0$ : cela donne le sens de l'escalier."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_1$ : continue l'escalier."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : construis les termes suivants."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $u_1$, $u_2$ et $u_3$ : l'escalier avance toujours dans le même sens."
+			}
+		}
+	]
+}

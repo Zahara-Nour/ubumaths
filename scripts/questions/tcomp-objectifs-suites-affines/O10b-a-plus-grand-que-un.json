@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques > solution constante",
+		"point": "TCOMP-213"
+	},
+	"title": "Trouver la suite constante qui vérifie uₙ₊₁ = a uₙ + b : cas 2",
+	"description": "a plus grand que 1.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche une suite constante, égale à $\\ell$, qui vérifie $u_{n+1}={{a}}u_n+{{eval:m*(a-1)}}$ pour tout entier naturel $n$.\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "{{eval:m*(a-1)}}",
+							"label": "Nombre ajouté",
+							"message": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{a}}\\ell+{{eval:m*(a-1)}}$ donne $-{{eval:a-1}}\\ell={{eval:m*(a-1)}}$.",
+					"Donc $\\ell=-{{m}}$."
+				]
+			},
+			"hint": "Remplace $u_{n+1}$ et $u_n$ par $\\ell$, puis résous l'équation."
+		},
+		{
+			"statement": "On cherche une suite constante, égale à $\\ell$, qui vérifie $u_{n+1}={{a}}u_n-{{eval:m*(a-1)}}$ pour tout entier naturel $n$.\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{m}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "-{{eval:m*(a-1)}}",
+							"label": "Nombre ajouté",
+							"message": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{a}}\\ell-{{eval:m*(a-1)}}$ donne $-{{eval:a-1}}\\ell=-{{eval:m*(a-1)}}$.",
+					"Donc $\\ell={{m}}$."
+				]
+			},
+			"hint": "Remplace $u_{n+1}$ et $u_n$ par $\\ell$, puis résous l'équation."
+		},
+		{
+			"statement": "On cherche une suite constante, égale à $\\ell$, qui vérifie $u_{n+1}={{eval:1+t/100;d}}u_n-{{eval:t*m}}$ pour tout entier naturel $n$.\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*m}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:100*m}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "-{{eval:t*m}}",
+							"label": "Nombre ajouté",
+							"message": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Division par le pourcentage",
+							"message": "Tu as divisé par ${{t}}$ au lieu de ${{eval:t/100;d}}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell={{eval:1+t/100;d}}\\ell-{{eval:t*m}}$ donne ${{eval:t/100;d}}\\ell={{eval:t*m}}$.",
+					"Donc $\\ell={{eval:100*m}}$."
+				]
+			},
+			"hint": "Remplace $u_{n+1}$ et $u_n$ par $\\ell$, puis résous l'équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"m": "4"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"m": "4"
+			},
+			"answers": ["-400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"m": "4"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ajouté à chaque rang, mais la suite constante ne vaut pas ce nombre."
+			}
+		},
+		{
+			"description": "Division par le pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5",
+				"m": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $5$ au lieu de $0.05$."
+			}
+		}
+	]
+}
