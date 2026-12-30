@@ -10,13 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 31 objectifs et les six groupes de paquets validés ; les 16 modèles neufs sont écrits et vus à l'écran.
-- **Prochaine action** : une fois la PR des fichiers mergée, ouvrir le worktree de la suite, puis demander à David de créer les
-  brouillons en prod (`create-questions.ts --publier`, chemin absolu du worktree) ; ensuite ids commités, migration de rangement.
-- **En attente de David** : rien avant le merge.
+- **État** : liste de 31 objectifs et six groupes de paquets validés ; les 16 modèles neufs sont mergés (PR 4906), pas encore en
+  base de prod.
+- **Prochaine action** : les brouillons créés, commiter les `id`, générer la migration de rangement (`migration-rangement.ts`).
+- **En attente de David** : lancer `create-questions.ts --publier` sur les trois dossiers `tcomp-objectifs-binomiale-*` de ce worktree
+  (simulation verte : 16 à créer).
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-ids`, branche `feat/objectifs-tcomp-binomiale-ids`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi binomiale, Tle spé](../archive/wip/objectifs-tspe-binomiale-progress.md).
