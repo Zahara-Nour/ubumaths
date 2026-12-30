@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste validée ; étape 2, paquets des groupes 1 et 2 validés (26 modèles à créer).
-- **Prochaine action** : proposer les paquets du groupe 3 (implication et équivalence).
-- **En attente de David** : rien.
+- **État** : liste validée ; étape 2, groupes 1 et 2 validés (26 modèles à créer), groupe 3 (implication) proposé.
+- **Prochaine action** : les paquets du groupe 4 (inégalités et inéquations), après la validation du groupe 3.
+- **En attente de David** : la validation des paquets du groupe 3 (9 modèles à créer).
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -134,3 +134,25 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - `ac9579d6` et `bb3b8e76` seulement pour s'entraîner, aux n° 8 et 9 : leurs variations mêlent les n° 7 et 8, 6 et 9.
 - Pas pris : `2ab49a6f` et `3806ee3d` (3e), mêmes questions que les modèles de 2de ; `380089fb` et `f702d75c` (3e), des
   problèmes ; `f5ba9615` et `f398f591` (3e), méthodes de 3e.
+
+**Implication et équivalence : proposé le 2026-12-30, PAS encore validé.** 9 modèles à créer.
+
+11. Écrire sous la forme « si …, alors … »
+    - M'entraîner : `214f7500`, O11a, O11b.
+    - Me tester, à créer, même énoncé : O11a, « tout multiple de 6 est pair » ; O11b, la conclusion est dite en premier,
+      « un quadrilatère a des diagonales de même longueur dès que c'est un rectangle ».
+12. Dire si une implication est vraie
+    - M'entraîner : `e05203b0`, `214f7500`, O12a, O12b, O12c.
+    - Me tester, à créer, « coche les implications vraies » : O12a, inégalités (x > 5 donc x > 3) ; O12b, égalités et
+      carrés (x² = 9 donc x = 3) ; O12c, quadrilatères et multiples.
+13. Dire si deux propositions sont équivalentes
+    - M'entraîner : `75d0fc89`, O13a.
+    - Me tester : `75d0fc89` ; à créer : O13a, « coche les équations équivalentes à 2x + 6 = 0 ».
+14. Dire ce qu'on peut conclure
+    - M'entraîner : O14a, O14b, O14c.
+    - Me tester, à créer, même énoncé et mêmes choix (vraie, fausse, on ne peut pas savoir) : O14a, une implication
+      dont on peut tirer une conclusion ; O14b, une implication dont on ne peut rien conclure ; O14c, une équivalence.
+
+- `e05203b0` seulement pour s'entraîner : vrai ou faux, une chance sur deux au hasard.
+- Pas pris : `7eae2f19`, `42fde050`, `5426cead` (réciproque), `7bb58e76`, `bed58c24` (contraposée), au chapitre
+  « multiples et diviseurs » ; `e5205176` et ses voisins (condition nécessaire, suffisante), de 1re.
