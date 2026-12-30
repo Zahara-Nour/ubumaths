@@ -1,0 +1,374 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-451"
+	},
+	"title": "Résoudre un problème avec une inéquation quotient à écrire",
+	"description": "L'élève écrit l'inéquation, la réduit et revient à la situation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un imprimeur demande ${{f}}~\\unit{€}$ de frais fixes, puis ${{c}}~\\unit{€}$ par affiche. Pour $x$ affiches ($x>0$), le prix moyen d'une affiche, en euros, est donc $\\dfrac{ {{f}}+{{c}}x }{x}$.\n\nL'ensemble des valeurs de $x$ pour lesquelles ce prix moyen est inférieur ou égal à ${{s}}~\\unit{€}$ est $S=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "10|20|30|40|50"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+m"
+				},
+				{
+					"name": "f",
+					"expression": "eval:m*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]0;{{r}}]",
+							"label": "Autre sens",
+							"message": "Essaie avec une valeur de ton ensemble : la condition est-elle remplie ?"
+						},
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Borne oubliée",
+							"message": "Relis la question : l'égalité convient-elle ?"
+						},
+						{
+							"answer": "[{{eval:f/s}};+\\infty[",
+							"label": "Prix par affiche oublié",
+							"message": "Le prix de chaque affiche compte aussi, pas seulement les frais fixes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $\\dfrac{ {{f}}+{{c}}x }{x}\\leqslant {{s}}$, avec $x>0$.",
+					"On passe tout à gauche, au même dénominateur : $\\dfrac{ {{f}}+{{c}}x-{{s}}x }{x}\\leqslant 0$, soit $\\dfrac{ {{f}}-{{m}}x }{x}\\leqslant 0$.",
+					"Comme $x>0$, le quotient a le signe de ${{f}}-{{m}}x$, négatif ou nul à partir de ${{r}}$.",
+					"$S=\\left[{{r}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Écris l'inéquation de la situation. Ici, le dénominateur est-il toujours positif ? Pense aux valeurs qui ont un sens."
+		},
+		{
+			"statement": "On verse $x$ litres d'eau ($x\\geqslant 0$) dans ${{n}}$ litres de sirop pur. La proportion de sirop dans le mélange est $\\dfrac{ {{n}} }{x+{{n}}}$.\n\nL'ensemble des valeurs de $x$ pour lesquelles cette proportion est strictement inférieure à $\\dfrac{1}{ {{k}} }$ est $S=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(k-1)*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{r}}[",
+							"label": "Autre sens",
+							"message": "Essaie avec une valeur de ton ensemble : la condition est-elle remplie ?"
+						},
+						{
+							"answer": "[{{r}};+\\infty[",
+							"label": "Borne comprise",
+							"message": "Relis la question : l'égalité convient-elle ?"
+						},
+						{
+							"answer": "]{{eval:k*n}};+\\infty[",
+							"label": "Sirop oublié",
+							"message": "Le mélange contient aussi les litres de sirop, pas seulement l'eau."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $\\dfrac{ {{n}} }{x+{{n}}}<\\dfrac{1}{ {{k}} }$, avec $x\\geqslant 0$.",
+					"On passe tout à gauche, au même dénominateur : $\\dfrac{ {{eval:k*n}}-(x+{{n}}) }{ {{k}}(x+{{n}}) }<0$, soit $\\dfrac{ {{r}}-x }{ {{k}}(x+{{n}}) }<0$.",
+					"Le dénominateur est positif : le quotient a le signe de ${{r}}-x$, négatif au-delà de ${{r}}$.",
+					"$S=\\left]{{r}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Écris l'inéquation de la situation. Ici, le dénominateur est-il toujours positif ? Pense aux valeurs qui ont un sens."
+		},
+		{
+			"statement": "Au bout de $t$ heures ($t\\geqslant 0$), la concentration d'un médicament dans le sang, en $\\unit{mg/L}$, est $\\dfrac{ {{a}}t }{t+{{b}}}$.\n\nL'ensemble des instants $t$ où cette concentration est supérieure ou égale à ${{s}}~\\unit{mg/L}$ est $S=?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:m*n"
+				},
+				{
+					"name": "a",
+					"expression": "eval:s+m"
+				},
+				{
+					"name": "r",
+					"expression": "eval:n*b"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{r}}]",
+							"label": "Autre sens",
+							"message": "Essaie avec une valeur de ton ensemble : la condition est-elle remplie ?"
+						},
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Borne oubliée",
+							"message": "Relis la question : l'égalité convient-elle ?"
+						},
+						{
+							"answer": "[{{eval:b/m}};+\\infty[",
+							"label": "Parenthèses oubliées",
+							"message": "En réduisant au même dénominateur, garde les parenthèses autour de $t+{{b}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $\\dfrac{ {{a}}t }{t+{{b}}}\\geqslant {{s}}$, avec $t\\geqslant 0$.",
+					"On passe tout à gauche, au même dénominateur : $\\dfrac{ {{a}}t-{{s}}(t+{{b}}) }{t+{{b}}}\\geqslant 0$, soit $\\dfrac{ {{m}}t-{{eval:s*b}} }{t+{{b}}}\\geqslant 0$.",
+					"Le dénominateur est positif : le quotient a le signe de ${{m}}t-{{eval:s*b}}$, positif ou nul à partir de ${{r}}$.",
+					"$S=\\left[{{r}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Écris l'inéquation de la situation. Ici, le dénominateur est-il toujours positif ? Pense aux valeurs qui ont un sens."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"r": "20",
+				"s": "5",
+				"f": "40"
+			},
+			"answers": ["[20;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"r": "20",
+				"s": "5",
+				"f": "40"
+			},
+			"answers": ["]0;20]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec une valeur de ton ensemble : la condition est-elle remplie ?"
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"r": "20",
+				"s": "5",
+				"f": "40"
+			},
+			"answers": ["]20;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la question : l'égalité convient-elle ?"
+			}
+		},
+		{
+			"description": "Prix par affiche oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"r": "20",
+				"s": "5",
+				"f": "40"
+			},
+			"answers": ["[8;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix de chaque affiche compte aussi, pas seulement les frais fixes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "5",
+				"r": "8"
+			},
+			"answers": ["]8;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sens",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "5",
+				"r": "8"
+			},
+			"answers": ["[0;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec une valeur de ton ensemble : la condition est-elle remplie ?"
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "5",
+				"r": "8"
+			},
+			"answers": ["[8;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la question : l'égalité convient-elle ?"
+			}
+		},
+		{
+			"description": "Sirop oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "5",
+				"r": "8"
+			},
+			"answers": ["]10;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le mélange contient aussi les litres de sirop, pas seulement l'eau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"m": "2",
+				"n": "3",
+				"s": "6",
+				"a": "8",
+				"r": "6"
+			},
+			"answers": ["[6;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sens",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"m": "2",
+				"n": "3",
+				"s": "6",
+				"a": "8",
+				"r": "6"
+			},
+			"answers": ["[0;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec une valeur de ton ensemble : la condition est-elle remplie ?"
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"m": "2",
+				"n": "3",
+				"s": "6",
+				"a": "8",
+				"r": "6"
+			},
+			"answers": ["]6;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la question : l'égalité convient-elle ?"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"m": "2",
+				"n": "3",
+				"s": "6",
+				"a": "8",
+				"r": "6"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En réduisant au même dénominateur, garde les parenthèses autour de $t + 2$."
+			}
+		}
+	]
+}

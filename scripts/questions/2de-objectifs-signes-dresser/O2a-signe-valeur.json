@@ -1,0 +1,491 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-268"
+	},
+	"title": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 1",
+	"description": "Avec la règle des signes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=({{a}}x{{eval:(m)-a*t;+}})({{c}}x{{eval:(-n)-c*t;+}})$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "n-c*t != 0", "-m-a*t != 0", "-n-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "N'existe pas",
+							"message": "Un produit existe toujours."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, la première parenthèse vaut ${{m}}$ et la deuxième parenthèse vaut ${{eval:-n}}$.",
+					"Deux nombres de signes contraires : le résultat est négatif."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=({{a}}x{{eval:(-m)-a*t;+}})({{c}}x{{eval:(-n)-c*t;+}})$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "n-c*t != 0", "-m-a*t != 0", "-n-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "N'existe pas",
+							"message": "Un produit existe toujours."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, la première parenthèse vaut ${{eval:-m}}$ et la deuxième parenthèse vaut ${{eval:-n}}$.",
+					"Deux nombres de même signe : le résultat est positif."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{a}}x{{eval:(-m)-a*t;+}} }{ {{c}}x{{eval:(n)-c*t;+}} }$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "n-c*t != 0", "-m-a*t != 0", "-n-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "N'existe pas",
+							"message": "Le dénominateur n'est pas nul pour cette valeur de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, le numérateur vaut ${{eval:-m}}$ et le dénominateur vaut ${{n}}$.",
+					"Deux nombres de signes contraires : le résultat est négatif."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{a}}x{{eval:(-m)-a*t;+}} }{ {{c}}x{{eval:(-n)-c*t;+}} }$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "n-c*t != 0", "-m-a*t != 0", "-n-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "N'existe pas",
+							"message": "Le dénominateur n'est pas nul pour cette valeur de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, le numérateur vaut ${{eval:-m}}$ et le dénominateur vaut ${{eval:-n}}$.",
+					"Deux nombres de même signe : le résultat est positif."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+			}
+		},
+		{
+			"description": "N'existe pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit existe toujours."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+			}
+		},
+		{
+			"description": "N'existe pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit existe toujours."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+			}
+		},
+		{
+			"description": "N'existe pas",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur n'est pas nul pour cette valeur de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune des deux parties ne s'annule pour cette valeur de $x$."
+			}
+		},
+		{
+			"description": "N'existe pas",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur n'est pas nul pour cette valeur de $x$."
+			}
+		}
+	]
+}

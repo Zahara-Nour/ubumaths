@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > équation quotient",
+		"point": "2-269"
+	},
+	"title": "Résoudre une équation avec un quotient : cas 1",
+	"description": "Un quotient égal à un nombre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}}x{{b;+}} }{ x{{d;+}} }={{k}}$$\n\n$S=?$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..6!a"
+				},
+				{
+					"name": "s",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "d",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:k*(s+d)-a*s"
+				}
+			],
+			"conditions": [
+				"s+d != 0",
+				"b != 0",
+				"a-k != 0",
+				"b-a*d != 0",
+				"(s) - ((d-b)/(a-k)) != 0",
+				"(s) - ((k-b)/a) != 0",
+				"(s) - (-d) != 0",
+				"((d-b)/(a-k)) - ((k-b)/a) != 0",
+				"((d-b)/(a-k)) - (-d) != 0",
+				"((k-b)/a) - (-d) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{s}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(d-b)/(a-k)}} \\}",
+							"label": "Parenthèses oubliées",
+							"message": "Tu as multiplié une partie seulement du dénominateur : garde les parenthèses."
+						},
+						{
+							"answer": "\\{ {{eval:(k-b)/a}} \\}",
+							"label": "Dénominateur oublié",
+							"message": "Tu as oublié le dénominateur : il faut multiplier les deux membres par lui."
+						},
+						{
+							"answer": "\\{ {{eval:-d}} \\}",
+							"label": "Valeur interdite",
+							"message": "Cette valeur annule le dénominateur : elle est interdite."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.",
+					"On multiplie les deux membres par $x{{d;+}}$ : ${{a}}x{{b;+}}={{k}}(x{{d;+}})$.",
+					"On développe : ${{a}}x{{b;+}}={{k}}x{{eval:k*d;+}}$, donc ${{eval:a-k}}x={{eval:k*d-b}}$ et $x={{s}}$, qui n'est pas interdite.",
+					"$S=\\{ {{s}} \\}$."
+				]
+			},
+			"hint": "Écarte d'abord les valeurs interdites. Puis fais disparaître les dénominateurs : le produit en croix garde les parenthèses."
+		},
+		{
+			"statement": "$$\\dfrac{ {{u}} }{ x{{d;+}} }={{k}}$$\n\n$S=?$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "s",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "d",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*(s+d)"
+				}
+			],
+			"conditions": [
+				"s+d != 0",
+				"(s) - (u/k) != 0",
+				"(s) - (u-d) != 0",
+				"(s) - (-d) != 0",
+				"(u/k) - (u-d) != 0",
+				"(u/k) - (-d) != 0",
+				"(u-d) - (-d) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{s}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:u/k}} \\}",
+							"label": "Terme oublié",
+							"message": "Tu as résolu avec $x$ seul au dénominateur : garde le dénominateur entier."
+						},
+						{
+							"answer": "\\{ {{eval:u-d}} \\}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre du membre de droite."
+						},
+						{
+							"answer": "\\{ {{eval:-d}} \\}",
+							"label": "Valeur interdite",
+							"message": "Cette valeur annule le dénominateur : elle est interdite."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.",
+					"On multiplie les deux membres par $x{{d;+}}$ : ${{u}}={{k}}(x{{d;+}})$.",
+					"On divise par ${{k}}$ : $x{{d;+}}={{eval:s+d}}$, donc $x={{s}}$, qui n'est pas interdite.",
+					"$S=\\{ {{s}} \\}$."
+				]
+			},
+			"hint": "Écarte d'abord les valeurs interdites. Puis fais disparaître les dénominateurs : le produit en croix garde les parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "5",
+				"s": "2",
+				"d": "1",
+				"b": "9"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "5",
+				"s": "2",
+				"d": "1",
+				"b": "9"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié une partie seulement du dénominateur : garde les parenthèses."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "5",
+				"s": "2",
+				"d": "1",
+				"b": "9"
+			},
+			"answers": ["\\{ -\\frac{4}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le dénominateur : il faut multiplier les deux membres par lui."
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "5",
+				"s": "2",
+				"d": "1",
+				"b": "9"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur annule le dénominateur : elle est interdite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"s": "2",
+				"d": "2",
+				"u": "12"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"s": "2",
+				"d": "2",
+				"u": "12"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as résolu avec $x$ seul au dénominateur : garde le dénominateur entier."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"s": "2",
+				"d": "2",
+				"u": "12"
+			},
+			"answers": ["\\{ 10 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre du membre de droite."
+			}
+		},
+		{
+			"description": "Valeur interdite",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"s": "2",
+				"d": "2",
+				"u": "12"
+			},
+			"answers": ["\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur annule le dénominateur : elle est interdite."
+			}
+		}
+	]
+}

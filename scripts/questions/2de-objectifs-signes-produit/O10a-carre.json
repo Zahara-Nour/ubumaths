@@ -1,0 +1,444 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Résoudre une inéquation avec un carré ou trois facteurs : cas 1",
+	"description": "Un facteur au carré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$(x{{eval:-(q);+}})^2(x{{eval:-(p);+}})\\leqslant 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}]\\cup \\{ {{q}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Valeur qui annule le carré",
+							"message": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+						},
+						{
+							"answer": "[{{p}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x{{eval:-(q);+}})^2=0$ pour $x={{q}}$ ; un carré n'est jamais négatif.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: (x{{eval:-(q);+}})^2\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right]\\cup \\{ {{q}} \\}$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		},
+		{
+			"statement": "$$(x{{eval:-(q);+}})^2(x{{eval:-(p);+}})>0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{p}};{{q}}[\\cup ]{{q}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};+\\infty[",
+							"label": "Valeur qui annule le carré",
+							"message": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "[{{p}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x{{eval:-(q);+}})^2=0$ pour $x={{q}}$ ; un carré n'est jamais négatif.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: (x{{eval:-(q);+}})^2\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est positif : $S=\\left]{{p}}\\,;{{q}}\\right[\\cup \\left]{{q}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		},
+		{
+			"statement": "$$(x{{eval:-(q);+}})^2(-x{{p;+}})\\geqslant 0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}]\\cup \\{ {{q}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Valeur qui annule le carré",
+							"message": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+						},
+						{
+							"answer": "[{{p}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x{{eval:-(q);+}})^2=0$ pour $x={{q}}$ ; un carré n'est jamais négatif.",
+					"$-x{{p;+}}=0$ pour $x={{p}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: (x{{eval:-(q);+}})^2\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: -x{{p;+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: -\n```",
+					"On lit où $f(x)$ est positif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right]\\cup \\{ {{q}} \\}$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		},
+		{
+			"statement": "$$(x{{eval:-(p);+}})^2(x{{eval:-(q);+}})<0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{p}}[\\cup ]{{p}};{{q}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{q}}[",
+							"label": "Valeur qui annule le carré",
+							"message": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+						},
+						{
+							"answer": "]{{q}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{q}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x{{eval:-(p);+}})^2=0$ pour $x={{p}}$ ; un carré n'est jamais négatif.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: (x{{eval:-(p);+}})^2\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left]{{p}}\\,;{{q}}\\right[$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif : que se passe-t-il pour la valeur qui l'annule ? Trois facteurs : une ligne pour chacun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup \\{ 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur qui annule le carré",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;3[\\cup ]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur qui annule le carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup \\{ 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur qui annule le carré",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-2[\\cup ]-2;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur qui annule le carré",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif, mais il peut être nul : regarde la valeur qui l'annule."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		}
+	]
+}
