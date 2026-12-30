@@ -1,0 +1,447 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > variations",
+		"point": "2-355"
+	},
+	"title": "Encadrer x² quand on connaît un encadrement de x : cas 3",
+	"description": "x entre un nombre négatif et un nombre positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ un nombre réel tel que $-{{b}}<x<{{a}}$.\n\nComplète l'encadrement.\n\n$$?\\leqslant x^2<?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Minimum oublié",
+							"message": "x peut être égal à 0 : quel est alors son carré ?"
+						},
+						{
+							"answer": "-{{eval:b^2}}",
+							"label": "Carré négatif",
+							"message": "Un carré n'est jamais négatif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ peut être négatif, nul ou positif. Le plus petit carré possible est $0$, pour $x=0$.",
+					"La borne la plus éloignée de $0$ est $-{{b}}$ ; son carré est ${{eval:b^2}}$. Donc $0\\leqslant x^2<{{eval:b^2}}$."
+				]
+			},
+			"hint": "L'intervalle contient $0$ : quel est le plus petit carré possible ? Et de quel côté le carré est-il le plus grand ?"
+		},
+		{
+			"statement": "Soit $x$ un nombre réel tel que $-{{b}}\\leqslant x\\leqslant {{a}}$.\n\nComplète l'encadrement.\n\n$$?\\leqslant x^2\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Minimum oublié",
+							"message": "x peut être égal à 0 : quel est alors son carré ?"
+						},
+						{
+							"answer": "-{{eval:b^2}}",
+							"label": "Carré négatif",
+							"message": "Un carré n'est jamais négatif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ peut être négatif, nul ou positif. Le plus petit carré possible est $0$, pour $x=0$.",
+					"La borne la plus éloignée de $0$ est $-{{b}}$ ; son carré est ${{eval:b^2}}$. Donc $0\\leqslant x^2\\leqslant {{eval:b^2}}$."
+				]
+			},
+			"hint": "L'intervalle contient $0$ : quel est le plus petit carré possible ? Et de quel côté le carré est-il le plus grand ?"
+		},
+		{
+			"statement": "Soit $x$ un nombre réel tel que $-{{a}}<x<{{b}}$.\n\nComplète l'encadrement.\n\n$$?\\leqslant x^2<?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Minimum oublié",
+							"message": "x peut être égal à 0 : quel est alors son carré ?"
+						},
+						{
+							"answer": "-{{eval:a^2}}",
+							"label": "Carré négatif",
+							"message": "Un carré n'est jamais négatif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ peut être négatif, nul ou positif. Le plus petit carré possible est $0$, pour $x=0$.",
+					"La borne la plus éloignée de $0$ est ${{b}}$ ; son carré est ${{eval:b^2}}$. Donc $0\\leqslant x^2<{{eval:b^2}}$."
+				]
+			},
+			"hint": "L'intervalle contient $0$ : quel est le plus petit carré possible ? Et de quel côté le carré est-il le plus grand ?"
+		},
+		{
+			"statement": "Soit $x$ un nombre réel tel que $-{{a}}\\leqslant x\\leqslant {{b}}$.\n\nComplète l'encadrement.\n\n$$?\\leqslant x^2\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Minimum oublié",
+							"message": "x peut être égal à 0 : quel est alors son carré ?"
+						},
+						{
+							"answer": "-{{eval:a^2}}",
+							"label": "Carré négatif",
+							"message": "Un carré n'est jamais négatif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Mauvaise extrémité",
+							"message": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ peut être négatif, nul ou positif. Le plus petit carré possible est $0$, pour $x=0$.",
+					"La borne la plus éloignée de $0$ est ${{b}}$ ; son carré est ${{eval:b^2}}$. Donc $0\\leqslant x^2\\leqslant {{eval:b^2}}$."
+				]
+			},
+			"hint": "L'intervalle contient $0$ : quel est le plus petit carré possible ? Et de quel côté le carré est-il le plus grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "x peut être égal à 0 : quel est alors son carré ?"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["-25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "x peut être égal à 0 : quel est alors son carré ?"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["-25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "x peut être égal à 0 : quel est alors son carré ?"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["-9", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["9", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "x peut être égal à 0 : quel est alors son carré ?"
+			}
+		},
+		{
+			"description": "Carré négatif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["-9", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Mauvaise extrémité",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["0", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les carrés des deux bornes : le plus grand est celui de la borne la plus éloignée de 0."
+			}
+		}
+	]
+}

@@ -1,0 +1,390 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-345"
+	},
+	"title": "Sens de variation d'une fonction de référence sur un intervalle : cas 2",
+	"description": "Inverse, racine carrée ou cube.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur l'intervalle $\\left[{{a}}\\,;{{eval:a+d}}\\right]$, la fonction inverse est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Compare les inverses de 2 et de 4 : lequel est le plus grand ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "La fonction inverse garde le même sens tant que l'intervalle ne contient que des nombres de même signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$, qui contient cet intervalle."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{eval:-a-d}}\\,;-{{a}}\\right]$, la fonction inverse est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Compare les inverses de 2 et de 4 : lequel est le plus grand ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "La fonction inverse garde le même sens tant que l'intervalle ne contient que des nombres de même signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction inverse est décroissante sur $\\left]-\\infty\\,;0\\right[$, qui contient cet intervalle."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{a}}\\,;{{eval:a+d}}\\right]$, la fonction racine carrée est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Compare les racines carrées de 4 et de 9 : laquelle est la plus grande ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "La courbe de la fonction racine carrée monte toujours."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$, qui contient cet intervalle."
+				]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{eval:-a-d}}\\,;-{{a}}\\right]$, la fonction cube est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Compare les cubes de −2 et de −1 : lequel est le plus grand ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Contrairement au carré, le cube d'un nombre négatif est négatif : la courbe ne change pas de sens en 0."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La fonction cube est croissante sur $\\mathbb{R}$, donc sur cet intervalle."]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{a}}\\,;{{d}}\\right]$, la fonction cube est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Compare les cubes de −2 et de −1 : lequel est le plus grand ?"
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Contrairement au carré, le cube d'un nombre négatif est négatif : la courbe ne change pas de sens en 0."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La fonction cube est croissante sur $\\mathbb{R}$, donc sur cet intervalle."]
+			},
+			"hint": "Imagine la courbe : sur cet intervalle, monte-t-elle, descend-elle, ou change-t-elle de sens ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les inverses de 2 et de 4 : lequel est le plus grand ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse garde le même sens tant que l'intervalle ne contient que des nombres de même signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les inverses de 2 et de 4 : lequel est le plus grand ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse garde le même sens tant que l'intervalle ne contient que des nombres de même signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les racines carrées de 4 et de 9 : laquelle est la plus grande ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de la fonction racine carrée monte toujours."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les cubes de −2 et de −1 : lequel est le plus grand ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube d'un nombre négatif est négatif : la courbe ne change pas de sens en 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les cubes de −2 et de −1 : lequel est le plus grand ?"
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube d'un nombre négatif est négatif : la courbe ne change pas de sens en 0."
+			}
+		}
+	]
+}

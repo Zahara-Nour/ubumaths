@@ -415,7 +415,7 @@ d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écri
 3. `pnpm tsx scripts/create-questions.ts --dir scripts/questions/<niveau>-<lot>` (simulation :
    `checkTemplate` sur chaque fichier, specs comprises) → tout vert.
    Lot qui dessine des courbes : `pnpm tsx scripts/questions/sonde-courbes.ts --dir …` tire
-   chaque modèle 300 fois et passe chaque bloc ``courbe (énoncé et corrigé) au parseur →
+   chaque modèle 300 fois et passe chaque bloc ``courbe (énoncé et corrigé) au parseur et au dessin (termes hors de la fenêtre…) →
 **0 problème** avant la page à cocher ; `--montre <fichier.json> <graine>` affiche la variation
 fautive.
 Lot qui dessine des figures : `pnpm tsx scripts/questions/sonde-figures.ts --dir …`, même
@@ -515,7 +515,7 @@ _Vérifié le 2026-12-08._
    du relevé », « tags exactement ceux du relevé » et « statut du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
    commentaire, gardé lui aussi : il ne retire le nœud et ne rend les niveaux que s'ils sont
    encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, il laisse
-   nœud et tags à un modèle rangé puis déplacé à la main, et il
+   nœud et tags à un modèle rangé puis déplacé à la main ou qui a reçu un autre tag à la main, et il
    **ne touche pas un modèle dont le statut a changé depuis** : publié, il se défait à la main) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
    rejouée par `tests/integration/migrations-rangement-tags.test.ts` : **aucun test à écrire**.
    Règles : `scripts/lib/migration-rangement.ts`.

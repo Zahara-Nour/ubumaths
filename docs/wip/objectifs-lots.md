@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 32 faits
+status: 111 chapitres, 33 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -66,7 +66,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1gen-exponentielles`               | 1_GEN  | Évoluer en continu au même taux : les fonctions exponentielles                                     | fait (#4848, 2026-12-29)                          | `1_GEN-exponentielles` · `3962d3c0`                   |
 | `2de-nombres-reels`                 | 2      | Situer et encadrer un nombre : les nombres réels                                                   | fait (#4867, 2026-12-30)                          | `2-nombres-reels` · `ce0c5746`                        |
 | `2de-notion-de-fonction`            | 2      | Décrire une dépendance : la notion de fonction                                                     | fait (#4869, 2026-12-30)                          | `2-notion-de-fonction` · `cba078c0`                   |
-| `2de-multiples-et-diviseurs`        | 2      | Raisonner sur les entiers : multiples et diviseurs                                                 | objectifs-2de-multiples-et-diviseurs (2026-12-29) | `2-multiples-et-diviseurs` · `f7cfea35`               |
+| `2de-multiples-et-diviseurs`        | 2      | Raisonner sur les entiers : multiples et diviseurs                                                 | fait (#4872, 2026-12-30)                          | `2-multiples-et-diviseurs` · `f7cfea35`               |
 | `2de-calcul-algebrique`             | 2      | Choisir la bonne écriture : le calcul algébrique                                                   | fait (#4871, 2026-12-30)                          | `2-calcul-algebrique` · `b84ee4d9`                    |
 | `2de-information-chiffree`          | 2      | Mesurer une hausse ou une baisse : l'information chiffrée                                          | fait (#4870, 2026-12-30)                          | `2-information-chiffree` · `35bbd2f5`                 |
 | `2de-vecteurs`                      | 2      | Décrire un déplacement : les vecteurs                                                              | objectifs-2de-vecteurs (2026-12-30)               | `2-vecteurs` · `9eb23326`                             |
@@ -74,7 +74,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `2de-variations-extremums`          | 2      | Repérer un maximum : variations et extrémums                                                       | objectifs-2de-variations-extremums (2026-12-30)   | `2-variations-extremums` · `c7424f00`                 |
 | `2de-statistiques`                  | 2      | Comparer deux séries : moyenne, médiane, dispersion                                                | objectifs-2de-statistiques (2026-12-30)           | `2-statistiques` · `ed666574`                         |
 | `2de-fonctions-de-reference`        | 2      | Se faire un répertoire de courbes : les fonctions de référence                                     | objectifs-2de-fonctions-de-reference (2026-12-30) | `2-fonctions-de-reference` · `aef53772`               |
-| `2de-droites`                       | 2      | Décrire une droite par un calcul : les équations de droites                                        |                                                   | `2-droites` · `468e3166`                              |
+| `2de-droites`                       | 2      | Décrire une droite par un calcul : les équations de droites                                        | objectifs-2de-droites (2026-12-30)                | `2-droites` · `468e3166`                              |
 | `2de-tableaux-de-signes`            | 2      | Résoudre en étudiant le signe : les tableaux de signes                                             |                                                   | `2-tableaux-de-signes` · `c68283e0`                   |
 | `2de-tableaux-croises`              | 2      | Croiser deux caractères : les tableaux croisés                                                     |                                                   | `2-tableaux-croises` · `2bd7ed41`                     |
 | `2de-probabilites`                  | 2      | Ne pas se laisser piéger par un test : les probabilités conditionnelles                            |                                                   | `2-probabilites` · `bdd185ce`                         |

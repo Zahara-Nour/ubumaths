@@ -1,0 +1,449 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > combinaison linéaire",
+		"point": "2-291"
+	},
+	"title": "Écrire un vecteur en fonction de deux autres par le calcul : cas 1",
+	"description": "Un point sur un côté d'un triangle ou d'un parallélogramme.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle. Le point $M$ est défini par $\\overrightarrow{BM}={{eval:p/q}}\\,\\overrightarrow{BC}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et le point M sur le côté [BC].\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(9, 2, etiquette=\"bas\")\nC = point(3, 6, etiquette=\"haut\")\nM = point({{eval:round(100*(9+(p/q)*(-6)))/100;d}}, {{eval:round(100*(2+(p/q)*(4)))/100;d}}, etiquette=\"haut-droite\")\npolygone(A, B, C)\nsegment(A, M)\n```\n\nÉcris $\\overrightarrow{AM}$ en fonction des vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.\n\n$$\\overrightarrow{AM}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["p < q", "2*p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vecteur mal décomposé",
+							"message": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+						},
+						{
+							"answer": "{{eval:p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "{{eval:-(p/q)}}",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}=\\overrightarrow{AB}+{{eval:p/q}}\\,\\overrightarrow{BC}$.",
+					"Or $\\overrightarrow{BC}=\\overrightarrow{BA}+\\overrightarrow{AC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+					"On regroupe : $\\overrightarrow{AM}={{eval:1-p/q}}\\,\\overrightarrow{AB}+{{eval:p/q}}\\,\\overrightarrow{AC}$."
+				]
+			},
+			"hint": "Passe par $B$, puis écris $\\overrightarrow{BC}$ avec $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "$ABC$ est un triangle. Le point $M$ est défini par $\\overrightarrow{CM}={{eval:p/q}}\\,\\overrightarrow{CB}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\naxes: non\ntaille: moyenne\ndescription: Le triangle ABC et le point M sur le côté [BC].\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(9, 2, etiquette=\"bas\")\nC = point(3, 6, etiquette=\"haut\")\nM = point({{eval:round(100*(9+(1-p/q)*(-6)))/100;d}}, {{eval:round(100*(2+(1-p/q)*(4)))/100;d}}, etiquette=\"haut-droite\")\npolygone(A, B, C)\nsegment(A, M)\n```\n\nÉcris $\\overrightarrow{AM}$ en fonction des vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.\n\n$$\\overrightarrow{AM}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["p < q", "2*p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p/q}}",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						},
+						{
+							"answer": "{{eval:1-p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:1-p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vecteur mal décomposé",
+							"message": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+						},
+						{
+							"answer": "{{eval:p/q}}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{AM}=\\overrightarrow{AC}+\\overrightarrow{CM}=\\overrightarrow{AC}+{{eval:p/q}}\\,\\overrightarrow{CB}$.",
+					"Or $\\overrightarrow{CB}=\\overrightarrow{CA}+\\overrightarrow{AB}=-\\overrightarrow{AC}+\\overrightarrow{AB}$.",
+					"On regroupe : $\\overrightarrow{AM}={{eval:p/q}}\\,\\overrightarrow{AB}+{{eval:1-p/q}}\\,\\overrightarrow{AC}$."
+				]
+			},
+			"hint": "Passe par $C$, puis écris $\\overrightarrow{CB}$ avec $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme. $M$ est le milieu du segment $[DC]$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\naxes: non\ntaille: moyenne\ndescription: Le parallélogramme ABCD et M, milieu du côté [DC].\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(7, 1, etiquette=\"bas\")\nC = point(9, 5, etiquette=\"haut\")\nD = point(3, 5, etiquette=\"haut\")\nM = point({{eval:round(100*(3+(1/2)*(6)))/100;d}}, {{eval:round(100*(5+(1/2)*(0)))/100;d}}, etiquette=\"haut\")\npolygone(A, B, C, D)\nsegment(A, M)\n```\n\nÉcris $\\overrightarrow{AM}$ en fonction des vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{AM}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "-\\frac{1}{2}",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{AM}=\\overrightarrow{AD}+\\overrightarrow{DM}$.",
+					"Or $\\overrightarrow{DM}=\\dfrac{1}{2}\\,\\overrightarrow{DC}=\\dfrac{1}{2}\\,\\overrightarrow{AB}$, car $ABCD$ est un parallélogramme."
+				]
+			},
+			"hint": "Passe par $D$ ; dans un parallélogramme, les côtés opposés donnent des vecteurs égaux."
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme. $M$ est le milieu du segment $[BC]$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\naxes: non\ntaille: moyenne\ndescription: Le parallélogramme ABCD et M, milieu du côté [BC].\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(7, 1, etiquette=\"bas\")\nC = point(9, 5, etiquette=\"haut\")\nD = point(3, 5, etiquette=\"haut\")\nM = point({{eval:round(100*(7+(1/2)*(2)))/100;d}}, {{eval:round(100*(1+(1/2)*(4)))/100;d}}, etiquette=\"droite\")\npolygone(A, B, C, D)\nsegment(A, M)\n```\n\nÉcris $\\overrightarrow{AM}$ en fonction des vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{AM}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\frac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						},
+						{
+							"answer": "-\\frac{1}{2}",
+							"label": "Signe",
+							"message": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}$.",
+					"Or $\\overrightarrow{BM}=\\dfrac{1}{2}\\,\\overrightarrow{BC}=\\dfrac{1}{2}\\,\\overrightarrow{AD}$, car $ABCD$ est un parallélogramme."
+				]
+			},
+			"hint": "Passe par $B$ ; dans un parallélogramme, les côtés opposés donnent des vecteurs égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur mal décomposé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["1", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{1}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{2}{3}", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "1"
+			},
+			"answers": ["\\frac{2}{3}", "-\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["-\\frac{3}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{1}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Vecteur mal décomposé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur ne part pas du bon point : décompose-le avec la relation de Chasles, il contient aussi le premier vecteur."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3"
+			},
+			"answers": ["\\frac{3}{4}", "\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-\\frac{1}{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans ce sens ou dans le sens contraire ?"
+			}
+		}
+	]
+}

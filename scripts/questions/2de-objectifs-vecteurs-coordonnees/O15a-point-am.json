@@ -1,0 +1,167 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-294"
+	},
+	"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 1",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère le point $A({{ax}}\\,;\\,{{ay}})$ et le vecteur $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$.\n\nCalcule les coordonnées du point $M$ tel que $\\overrightarrow{AM}=\\vec{u}$.\n\n$$M(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ay",
+					"expression": "-9..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"(ax+a) - (ax-a) != 0",
+				"(ax+a) - (a-ax) != 0",
+				"(ax-a) - (a-ax) != 0",
+				"(ay+b) - (ay-b) != 0",
+				"(ay+b) - (b-ay) != 0",
+				"(ay-b) - (b-ay) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax-a}}",
+							"label": "Sens contraire",
+							"message": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+						},
+						{
+							"answer": "{{eval:a-ax}}",
+							"label": "Différence",
+							"message": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:ay+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay-b}}",
+							"label": "Sens contraire",
+							"message": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+						},
+						{
+							"answer": "{{eval:b-ay}}",
+							"label": "Différence",
+							"message": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de $A$ à $M$, on suit $\\vec{u}$ : on ajoute ses coordonnées à celles de $A$.",
+					"$x_M={{ax}}+{{a;()}}={{eval:ax+a}}$.",
+					"$y_M={{ay}}+{{b;()}}={{eval:ay+b}}$.",
+					"Donc $M({{eval:ax+a}}\\,;\\,{{eval:ay+b}})$."
+				]
+			},
+			"hint": "Pars de $A$ et ajoute le déplacement du vecteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["-3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["-7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["-3", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"a": "-5",
+				"b": "4"
+			},
+			"answers": ["-3", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur part de $A$ : on ajoute ses coordonnées à celles de $A$."
+			}
+		}
+	]
+}

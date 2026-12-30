@@ -1,0 +1,234 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-303"
+	},
+	"title": "Reconnaître un alignement ou des droites parallèles, avec une égalité à transformer",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$A$, $B$, $C$ et $D$ sont quatre points distincts tels que ${{p}}\\,\\overrightarrow{AB}{{q;+}}\\,\\overrightarrow{AC}=\\vec{0}$. Que peut-on dire ?\n\n```choix\n- les points $A$, $B$ et $C$ sont alignés\n- les droites $(AB)$ et $(CD)$ sont parallèles\n- on ne peut rien dire\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallélisme",
+							"message": "L'égalité ne parle pas du point $D$ : elle ne dit rien de la droite $(CD)$."
+						},
+						{
+							"answer": "2",
+							"label": "Rien",
+							"message": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $\\overrightarrow{AB}$ : $\\overrightarrow{AB}={{eval:-q/p}}\\,\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires et ont le point $A$ en commun : $A$, $B$ et $C$ sont alignés."
+				]
+			},
+			"hint": "Isole l'un des deux vecteurs."
+		},
+		{
+			"statement": "$A$, $B$, $C$ et $D$ sont quatre points distincts tels que $\\overrightarrow{AB}+{{k}}\\,\\overrightarrow{CD}=\\vec{0}$. Que peut-on dire ?\n\n```choix\n- les points $A$, $B$ et $C$ sont alignés\n- les droites $(AB)$ et $(CD)$ sont parallèles\n- on ne peut rien dire\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Alignement",
+							"message": "Les deux vecteurs n'ont pas de point commun : l'égalité donne la même direction, pas un alignement."
+						},
+						{
+							"answer": "2",
+							"label": "Rien",
+							"message": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $\\overrightarrow{AB}$ : $\\overrightarrow{AB}={{eval:-k}}\\,\\overrightarrow{CD}$.",
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont colinéaires : les droites $(AB)$ et $(CD)$ sont parallèles."
+				]
+			},
+			"hint": "Isole l'un des deux vecteurs."
+		},
+		{
+			"statement": "$A$, $B$, $C$ et $D$ sont quatre points distincts tels que $\\overrightarrow{AB}={{k}}\\left(\\overrightarrow{CD}+\\overrightarrow{DA}\\right)$. Que peut-on dire ?\n\n```choix\n- les points $A$, $B$ et $C$ sont alignés\n- les droites $(AB)$ et $(CD)$ sont parallèles\n- on ne peut rien dire\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallélisme",
+							"message": "Simplifie d'abord la somme : le point $D$ disparaît."
+						},
+						{
+							"answer": "2",
+							"label": "Rien",
+							"message": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{CD}+\\overrightarrow{DA}=\\overrightarrow{CA}$.",
+					"Donc $\\overrightarrow{AB}={{k}}\\,\\overrightarrow{CA}={{eval:-k}}\\,\\overrightarrow{AC}$.",
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires et ont le point $A$ en commun : $A$, $B$ et $C$ sont alignés."
+				]
+			},
+			"hint": "Simplifie d'abord la somme avec la relation de Chasles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallélisme",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité ne parle pas du point $D$ : elle ne dit rien de la droite $\\left( CD \\right)$."
+			}
+		},
+		{
+			"description": "Rien",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignement",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs n'ont pas de point commun : l'égalité donne la même direction, pas un alignement."
+			}
+		},
+		{
+			"description": "Rien",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallélisme",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Simplifie d'abord la somme : le point $D$ disparaît."
+			}
+		},
+		{
+			"description": "Rien",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité dit que deux vecteurs sont colinéaires : on peut conclure."
+			}
+		}
+	]
+}

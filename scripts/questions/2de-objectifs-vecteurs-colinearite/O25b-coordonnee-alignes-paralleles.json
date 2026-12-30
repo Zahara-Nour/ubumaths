@@ -1,0 +1,298 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-303"
+	},
+	"title": "Trouver une coordonnée : cas 2",
+	"description": "Pour que des points soient alignés ou des droites parallèles.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$ et $C({{eval:ax+k*p}}\\,;\\,m)$, où $m$ est un nombre réel.\n\nDétermine $m$ pour que les points $A$, $B$ et $C$ soient alignés.\n\n$$m=?$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|-1|-2"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"abs(p) != abs(q)",
+				"(ay+k*q) - (k*q) != 0",
+				"(ay+k*q) - (ay-k*q) != 0",
+				"(ay+k*q) - (ay+q) != 0",
+				"(k*q) - (ay-k*q) != 0",
+				"(k*q) - (ay+q) != 0",
+				"(ay-k*q) - (ay+q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ay+k*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*q}}",
+							"label": "Point de départ oublié",
+							"message": "Tu as donné la coordonnée du vecteur : ajoute celle de son origine."
+						},
+						{
+							"answer": "{{eval:ay-k*q}}",
+							"label": "Déplacement retranché",
+							"message": "On ajoute le déplacement à la coordonnée de l'origine, on ne le retranche pas."
+						},
+						{
+							"answer": "{{eval:ay+q}}",
+							"label": "Coefficient oublié",
+							"message": "Compare l'autre coordonnée des deux vecteurs : par quel nombre est-elle multipliée ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{p}}\\\\{{q}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:k*p}}\\\\m-{{ay;()}}\\end{pmatrix}$.",
+					"Les vecteurs sont colinéaires : on multiplie par ${{k}}$, donc $m-{{ay;()}}={{eval:k*q}}$.",
+					"On trouve $m={{eval:ay+k*q}}$."
+				]
+			},
+			"hint": "Compare les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : par quel nombre multiplie-t-on la première coordonnée ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $C({{eval:cx}}\\,;\\,{{eval:cy}})$ et $D(m\\,;\\,{{eval:cy+k*q}})$, où $m$ est un nombre réel.\n\nDétermine $m$ pour que les droites $(AB)$ et $(CD)$ soient parallèles.\n\n$$m=?$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|-1|-2"
+				},
+				{
+					"name": "cx",
+					"expression": "-5..5"
+				},
+				{
+					"name": "cy",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": [
+				"cx != 0",
+				"ax != 0",
+				"ay != 0",
+				"cy != 0",
+				"abs(p) != abs(q)",
+				"p*(cy-ay)-q*(cx-ax) != 0",
+				"(cx+k*p) - (k*p) != 0",
+				"(cx+k*p) - (cx-k*p) != 0",
+				"(cx+k*p) - (cx+p) != 0",
+				"(k*p) - (cx-k*p) != 0",
+				"(k*p) - (cx+p) != 0",
+				"(cx-k*p) - (cx+p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cx+k*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*p}}",
+							"label": "Point de départ oublié",
+							"message": "Tu as donné la coordonnée du vecteur : ajoute celle de son origine."
+						},
+						{
+							"answer": "{{eval:cx-k*p}}",
+							"label": "Déplacement retranché",
+							"message": "On ajoute le déplacement à la coordonnée de l'origine, on ne le retranche pas."
+						},
+						{
+							"answer": "{{eval:cx+p}}",
+							"label": "Coefficient oublié",
+							"message": "Compare l'autre coordonnée des deux vecteurs : par quel nombre est-elle multipliée ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{p}}\\\\{{q}}\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}m-{{cx;()}}\\\\{{eval:k*q}}\\end{pmatrix}$.",
+					"Les vecteurs sont colinéaires : on multiplie par ${{k}}$, donc $m-{{cx;()}}={{eval:k*p}}$.",
+					"On trouve $m={{eval:cx+k*p}}$."
+				]
+			},
+			"hint": "Compare les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ : par quel nombre multiplie-t-on la seconde coordonnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la coordonnée du vecteur : ajoute celle de son origine."
+			}
+		},
+		{
+			"description": "Déplacement retranché",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute le déplacement à la coordonnée de l'origine, on ne le retranche pas."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'autre coordonnée des deux vecteurs : par quel nombre est-elle multipliée ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2",
+				"cx": "4",
+				"cy": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2",
+				"cx": "4",
+				"cy": "1"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la coordonnée du vecteur : ajoute celle de son origine."
+			}
+		},
+		{
+			"description": "Déplacement retranché",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2",
+				"cx": "4",
+				"cy": "1"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute le déplacement à la coordonnée de l'origine, on ne le retranche pas."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "2",
+				"q": "3",
+				"k": "-2",
+				"cx": "4",
+				"cy": "1"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'autre coordonnée des deux vecteurs : par quel nombre est-elle multipliée ?"
+			}
+		}
+	]
+}

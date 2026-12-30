@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-327"
+	},
+	"title": "Reconnaître la courbe d'une fonction de référence : cas 1",
+	"description": "Carré, valeur absolue ou inverse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe ci-dessous représente une fonction de référence $f$.\n\n```courbe\nx: -{{w}} ; {{w}}\ny: -1 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction de référence.\n```\n\nPour tout $x$ où $f$ est définie, $f(x)$ est égal à :\n\n```choix\nmelanger: non\n- $x^2$\n- $\\lvert x\\rvert$\n- $\\dfrac{1}{x}$\n- $\\sqrt{x}$\n- $x^3$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Valeur absolue",
+							"message": "La valeur absolue de 2 est 2 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 2 ?"
+						},
+						{
+							"answer": "2",
+							"label": "Inverse",
+							"message": "L'inverse de 2 est 0,5 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 0,5 ?"
+						},
+						{
+							"answer": "3",
+							"label": "Racine carrée",
+							"message": "La racine carrée de 4 est 2 : la courbe passe-t-elle par le point d'abscisse 4 et d'ordonnée 2 ?"
+						},
+						{
+							"answer": "4",
+							"label": "Cube",
+							"message": "Le cube de 2 est 8 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 8 ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une parabole : elle est symétrique par rapport à l'axe des ordonnées et passe par les points d'abscisses $-2$ et $2$, d'ordonnée $4$.",
+					"La courbe est celle de la fonction carré : $f(x)=x^2$."
+				]
+			},
+			"hint": "Choisis une abscisse simple, comme $2$ ou $4$, lis son image, puis compare avec chaque formule."
+		},
+		{
+			"statement": "La courbe ci-dessous représente une fonction de référence $f$.\n\n```courbe\nx: -{{w}} ; {{w}}\ny: -1 ; 5\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction de référence.\n```\n\nPour tout $x$ où $f$ est définie, $f(x)$ est égal à :\n\n```choix\nmelanger: non\n- $x^2$\n- $\\lvert x\\rvert$\n- $\\dfrac{1}{x}$\n- $\\sqrt{x}$\n- $x^3$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Carré",
+							"message": "Le carré de 2 est 4 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 4 ?"
+						},
+						{
+							"answer": "2",
+							"label": "Inverse",
+							"message": "L'inverse de 2 est 0,5 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 0,5 ?"
+						},
+						{
+							"answer": "3",
+							"label": "Racine carrée",
+							"message": "La racine carrée de 4 est 2 : la courbe passe-t-elle par le point d'abscisse 4 et d'ordonnée 2 ?"
+						},
+						{
+							"answer": "4",
+							"label": "Cube",
+							"message": "Le cube de 2 est 8 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 8 ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle est formée de deux demi-droites, en V. $-2$ et $2$ ont la même image, $2$.",
+					"La courbe est celle de la fonction valeur absolue : $f(x)=\\lvert x\\rvert$."
+				]
+			},
+			"hint": "Choisis une abscisse simple, comme $2$ ou $4$, lis son image, puis compare avec chaque formule."
+		},
+		{
+			"statement": "La courbe ci-dessous représente une fonction de référence $f$.\n\n```courbe\nx: -{{w}} ; {{w}}\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction de référence.\n```\n\nPour tout $x$ où $f$ est définie, $f(x)$ est égal à :\n\n```choix\nmelanger: non\n- $x^2$\n- $\\lvert x\\rvert$\n- $\\dfrac{1}{x}$\n- $\\sqrt{x}$\n- $x^3$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Carré",
+							"message": "Le carré de 2 est 4 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 4 ?"
+						},
+						{
+							"answer": "1",
+							"label": "Valeur absolue",
+							"message": "La valeur absolue de 2 est 2 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 2 ?"
+						},
+						{
+							"answer": "3",
+							"label": "Racine carrée",
+							"message": "La racine carrée de 4 est 2 : la courbe passe-t-elle par le point d'abscisse 4 et d'ordonnée 2 ?"
+						},
+						{
+							"answer": "4",
+							"label": "Cube",
+							"message": "Le cube de 2 est 8 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 8 ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une hyperbole : deux branches, et aucun point d'abscisse $0$. L'image de $2$ est $0{,}5$.",
+					"La courbe est celle de la fonction inverse : $f(x)=\\dfrac{1}{x}$."
+				]
+			},
+			"hint": "Choisis une abscisse simple, comme $2$ ou $4$, lis son image, puis compare avec chaque formule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur absolue",
+			"variationIndex": 0,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur absolue de 2 est 2 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 2 ?"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de 2 est 0,5 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 0,5 ?"
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 0,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée de 4 est 2 : la courbe passe-t-elle par le point d'abscisse 4 et d'ordonnée 2 ?"
+			}
+		},
+		{
+			"description": "Cube",
+			"variationIndex": 0,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube de 2 est 8 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 8 ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de 2 est 4 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 4 ?"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de 2 est 0,5 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 0,5 ?"
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée de 4 est 2 : la courbe passe-t-elle par le point d'abscisse 4 et d'ordonnée 2 ?"
+			}
+		},
+		{
+			"description": "Cube",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube de 2 est 8 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 8 ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 2,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de 2 est 4 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 4 ?"
+			}
+		},
+		{
+			"description": "Valeur absolue",
+			"variationIndex": 2,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur absolue de 2 est 2 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 2 ?"
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 2,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée de 4 est 2 : la courbe passe-t-elle par le point d'abscisse 4 et d'ordonnée 2 ?"
+			}
+		},
+		{
+			"description": "Cube",
+			"variationIndex": 2,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube de 2 est 8 : la courbe passe-t-elle par le point d'abscisse 2 et d'ordonnée 8 ?"
+			}
+		}
+	]
+}

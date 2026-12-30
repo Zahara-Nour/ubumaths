@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-298"
+	},
+	"title": "Représenter un vecteur dont on connaît les coordonnées : cas 1",
+	"description": "Origine imposée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace le représentant d'origine $A$ du vecteur $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}})\ntracer: vecteur u = ({{a}} ; {{b}}) depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; le point A.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)", "abs(xa+a) <= 5", "abs(ya+b) <= 5"],
+			"correction": {
+				"steps": [
+					"À partir de $A$, on avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"L'extrémité est le point de coordonnées $({{eval:xa+a}}\\,;\\,{{eval:ya+b}})$."
+				]
+			},
+			"hint": "Le premier nombre est le déplacement horizontal, le second le déplacement vertical."
+		},
+		{
+			"statement": "Trace le représentant d'origine $A$ du vecteur $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}})\ntracer: vecteur u = ({{a}} ; {{b}}) depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; le point A.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "0"
+				}
+			],
+			"conditions": ["ya != 0", "abs(xa+a) <= 5", "abs(ya+b) <= 5"],
+			"correction": {
+				"steps": [
+					"À partir de $A$, on avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"L'extrémité est le point de coordonnées $({{eval:xa+a}}\\,;\\,{{eval:ya+b}})$."
+				]
+			},
+			"hint": "Le premier nombre est le déplacement horizontal, le second le déplacement vertical."
+		},
+		{
+			"statement": "Trace le représentant d'origine $A$ du vecteur $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}})\ntracer: vecteur u = ({{a}} ; {{b}}) depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; le point A.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "0"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["xa != 0", "abs(xa+a) <= 5", "abs(ya+b) <= 5"],
+			"correction": {
+				"steps": [
+					"À partir de $A$, on avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"L'extrémité est le point de coordonnées $({{eval:xa+a}}\\,;\\,{{eval:ya+b}})$."
+				]
+			},
+			"hint": "Le premier nombre est le déplacement horizontal, le second le déplacement vertical."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["1;-1/3;-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["1;-1/-2;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["1;-1/3;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées prises pour un point",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["1;-1/2;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "-4",
+				"b": "0"
+			},
+			"answers": ["1;-1/-3;-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : vertical",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "-4",
+				"b": "0"
+			},
+			"answers": ["1;-1/1;-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "0",
+				"b": "4"
+			},
+			"answers": ["1;-1/1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : horizontal",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "1",
+				"ya": "-1",
+				"a": "0",
+				"b": "4"
+			},
+			"answers": ["1;-1/5;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > milieu et distance",
+		"point": "2-302"
+	},
+	"title": "Calculer les coordonnées du milieu d'un segment",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nDonne les coordonnées du milieu $I$ du segment $[AB]$.\n\n$$I(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "bx",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "by",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"((ax+bx)/2) - ((bx-ax)/2) != 0",
+				"((ax+bx)/2) - (ax+bx) != 0",
+				"((bx-ax)/2) - (ax+bx) != 0",
+				"((ay+by)/2) - ((by-ay)/2) != 0",
+				"((ay+by)/2) - (ay+by) != 0",
+				"((by-ay)/2) - (ay+by) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(ax+bx)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bx-ax)/2}}",
+							"label": "Demi-différence",
+							"message": "Le milieu a pour coordonnées la moitié de la somme, pas de la différence."
+						},
+						{
+							"answer": "{{eval:ax+bx}}",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser la somme par $2$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:(ay+by)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(by-ay)/2}}",
+							"label": "Demi-différence",
+							"message": "Le milieu a pour coordonnées la moitié de la somme, pas de la différence."
+						},
+						{
+							"answer": "{{eval:ay+by}}",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser la somme par $2$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x_I=\\dfrac{ {{ax}}+{{bx;()}} }{2}={{eval:(ax+bx)/2}}$.",
+					"$y_I=\\dfrac{ {{ay}}+{{by;()}} }{2}={{eval:(ay+by)/2}}$."
+				]
+			},
+			"hint": "Le milieu : la moitié de la somme des abscisses, la moitié de la somme des ordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "7",
+				"by": "2"
+			},
+			"answers": ["2", "\\frac{7}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-différence",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "7",
+				"by": "2"
+			},
+			"answers": ["5", "\\frac{7}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le milieu a pour coordonnées la moitié de la somme, pas de la différence."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "7",
+				"by": "2"
+			},
+			"answers": ["4", "\\frac{7}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme par $2$."
+			}
+		},
+		{
+			"description": "Demi-différence",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "7",
+				"by": "2"
+			},
+			"answers": ["2", "-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le milieu a pour coordonnées la moitié de la somme, pas de la différence."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "7",
+				"by": "2"
+			},
+			"answers": ["2", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme par $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "4",
+				"ay": "-6",
+				"bx": "-9",
+				"by": "-2"
+			},
+			"answers": ["-\\frac{5}{2}", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-différence",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "4",
+				"ay": "-6",
+				"bx": "-9",
+				"by": "-2"
+			},
+			"answers": ["-\\frac{13}{2}", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le milieu a pour coordonnées la moitié de la somme, pas de la différence."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "4",
+				"ay": "-6",
+				"bx": "-9",
+				"by": "-2"
+			},
+			"answers": ["-5", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme par $2$."
+			}
+		},
+		{
+			"description": "Demi-différence",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "4",
+				"ay": "-6",
+				"bx": "-9",
+				"by": "-2"
+			},
+			"answers": ["-\\frac{5}{2}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le milieu a pour coordonnées la moitié de la somme, pas de la différence."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "4",
+				"ay": "-6",
+				"bx": "-9",
+				"by": "-2"
+			},
+			"answers": ["-\\frac{5}{2}", "-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme par $2$."
+			}
+		}
+	]
+}

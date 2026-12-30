@@ -1,0 +1,321 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-434"
+	},
+	"title": "Lire les coordonnées d'un vecteur : cas 2",
+	"description": "Vecteur écrit avec i et j.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère le vecteur $\\vec{u}={{b}}\\vec{j}$.\n\nDonne ses coordonnées.\n\n$$\\vec{u}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de $\\vec{i}$, sa coordonnée est $0$ : $\\vec{u}\\begin{pmatrix}0\\\\{{b}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "La première coordonnée est le nombre devant $\\vec{i}$, la seconde le nombre devant $\\vec{j}$."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère le vecteur $\\vec{u}={{b}}\\vec{j}{{a;+}}\\vec{i}$.\n\nDonne ses coordonnées.\n\n$$\\vec{u}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "Recopie le nombre avec son signe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+						},
+						{
+							"answer": "{{eval:-b}}",
+							"label": "Signe",
+							"message": "Recopie le nombre avec son signe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre devant $\\vec{i}$ est ${{a}}$, celui devant $\\vec{j}$ est ${{b}}$ : $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "La première coordonnée est le nombre devant $\\vec{i}$, la seconde le nombre devant $\\vec{j}$."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère le vecteur $\\vec{u}={{b}}\\vec{j}-\\vec{i}$.\n\nDonne ses coordonnées.\n\n$$\\vec{u}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombre non écrit",
+							"message": "Aucun nombre n'est écrit devant $\\vec{i}$, mais $-\\vec{i}$ veut dire $-1$ fois $\\vec{i}$."
+						},
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Recopie le nombre avec son signe."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On a $-\\vec{i}=(-1)\\,\\vec{i}$ : $\\vec{u}\\begin{pmatrix}-1\\\\{{b}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "La première coordonnée est le nombre devant $\\vec{i}$, la seconde le nombre devant $\\vec{j}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-4"
+			},
+			"answers": ["0", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-4"
+			},
+			"answers": ["-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-4"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "-3"
+			},
+			"answers": ["-3", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "-3"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "-3"
+			},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopie le nombre avec son signe."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "-3"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "-3"
+			},
+			"answers": ["-3", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopie le nombre avec son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["-1", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non écrit",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun nombre n'est écrit devant $\\vec{i}$, mais $-\\vec{i}$ veut dire $-1$ fois $\\vec{i}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recopie le nombre avec son signe."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée va avec $\\vec{i}$, la seconde avec $\\vec{j}$ : regarde l'ordre."
+			}
+		}
+	]
+}

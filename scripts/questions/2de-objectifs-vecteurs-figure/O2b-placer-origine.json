@@ -1,0 +1,203 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "2-288"
+	},
+	"title": "Placer un point défini par une égalité de vecteurs : cas 2",
+	"description": "Le point cherché est l'origine.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Place le point $D$ tel que $\\overrightarrow{DC}=\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+a}} ; {{eval:ya+b}}), C({{eval:xc}} ; {{eval:yc}})\nplacer: D=({{eval:xc-a}} ; {{eval:yc-b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A, B et C.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "xc",
+					"expression": "-4..4"
+				},
+				{
+					"name": "yc",
+					"expression": "-4..4"
+				}
+			],
+			"conditions": [
+				"a*(yc-ya)-b*(xc-xa) != 0",
+				"abs(a) != abs(b)",
+				"abs(xa+a) <= 5",
+				"abs(ya+b) <= 5",
+				"abs(xc-a) <= 5",
+				"abs(yc-b) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"Ce déplacement doit arriver en $C$ : on le fait à l'envers à partir de $C$ : $D({{eval:xc-a}}\\,;\\,{{eval:yc-b}})$."
+				]
+			},
+			"hint": "Ici, $D$ est l'origine du vecteur : le déplacement part de $D$ et arrive en $C$."
+		},
+		{
+			"statement": "Place le point $D$ tel que $\\overrightarrow{DA}=\\overrightarrow{BC}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+a}} ; {{eval:ya+b}}), C({{eval:xc}} ; {{eval:yc}})\nplacer: D=({{eval:2*xa+a-xc}} ; {{eval:2*ya+b-yc}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A, B et C.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "xc",
+					"expression": "-4..4"
+				},
+				{
+					"name": "yc",
+					"expression": "-4..4"
+				}
+			],
+			"conditions": [
+				"a*(yc-ya)-b*(xc-xa) != 0",
+				"abs(a) != abs(b)",
+				"abs(xa+a) <= 5",
+				"abs(ya+b) <= 5",
+				"abs(2*xa+a-xc) <= 5",
+				"abs(2*ya+b-yc) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"De $B$ à $C$, on avance de ${{eval:xc-xa-a}}$ horizontalement et de ${{eval:yc-ya-b}}$ verticalement.",
+					"Ce déplacement doit arriver en $A$ : on le fait à l'envers à partir de $A$ : $D({{eval:2*xa+a-xc}}\\,;\\,{{eval:2*ya+b-yc}})$."
+				]
+			},
+			"hint": "Ici, $D$ est l'origine du vecteur : le déplacement part de $D$ et arrive en $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"xc": "1",
+				"yc": "-2"
+			},
+			"answers": ["-1;-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : CD = AB",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"xc": "1",
+				"yc": "-2"
+			},
+			"answers": ["3;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carreaux échangés",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"xc": "1",
+				"yc": "-2"
+			},
+			"answers": ["0;-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"xc": "1",
+				"yc": "-2"
+			},
+			"answers": ["-5;5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AD = BC",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"xc": "1",
+				"yc": "-2"
+			},
+			"answers": ["-1;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point C",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"xc": "1",
+				"yc": "-2"
+			},
+			"answers": ["1;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
