@@ -1,6 +1,6 @@
 """Écrit les 6 modèles neufs du groupe « Le tableau croisé » (objectifs 2, 5 et 6), 2de.
 
-Paquets validés par David le 2026-12-30 : docs/wip/objectifs-2de-tableaux-croises-progress.md. Le titre ne dit pas le cas.
+Paquets validés par David le 2026-12-30 : docs/archive/wip/objectifs-2de-tableaux-croises-progress.md. Le titre ne dit pas le cas.
 
 Usage : python3 docs/wip/questions/objectifs-2de-tableaux-croises/g1.py scripts/questions/2de-objectifs-tableaux-croises-effectifs
 """

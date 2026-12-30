@@ -1,6 +1,6 @@
 """Écrit les 4 modèles neufs du groupe « Fréquences marginales et conditionnelles » (objectifs 7 et 10), 2de.
 
-Paquets validés par David le 2026-12-30 : docs/wip/objectifs-2de-tableaux-croises-progress.md. Le titre ne dit pas le cas.
+Paquets validés par David le 2026-12-30 : docs/archive/wip/objectifs-2de-tableaux-croises-progress.md. Le titre ne dit pas le cas.
 
 Usage : python3 docs/wip/questions/objectifs-2de-tableaux-croises/g2.py scripts/questions/2de-objectifs-tableaux-croises-frequences
 """
