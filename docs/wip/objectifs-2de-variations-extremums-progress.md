@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets des groupes 1 et 2 validés ; paquets du groupe 3 proposés, pas encore validés.
-- **Prochaine action** : après la validation, inventaire et paquets du groupe 4 (étape 2 de la skill).
-- **En attente de David** : la validation des paquets du groupe 3.
+- **État** : liste des 23 objectifs validée ; paquets des groupes 1 à 3 validés ; groupe 4 en préparation.
+- **Prochaine action** : inventaire et paquets du groupe 4 (étape 2 de la skill).
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -142,7 +142,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 - Pas dans « Me tester » : `e372112e` (il mélange les objectifs 8 et 9) ; `1f0e009d` (il pose les étapes, et une variation
   demande un encadrement de x).
 
-**Fonctions affines : expression et droite : proposé le 2026-12-30, PAS validé.** 11 modèles à créer, avec les lettres m et p
+**Fonctions affines : expression et droite : validé par David le 2026-12-30, modèles de 3e compris.** 11 modèles à créer, avec les lettres m et p
 du programme de 2de.
 
 11. Trouver m et p dans l'expression
