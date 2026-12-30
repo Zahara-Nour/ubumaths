@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : après la validation, les paquets du groupe « Probabilités conditionnelles ».
-- **En attente de David** : valider les paquets du groupe « Fréquences et simulations ».
+- **Prochaine action** : proposer les paquets du groupe « Probabilités conditionnelles ».
+- **En attente de David** : rien.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -133,7 +133,7 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 Écartés, ils restent dans leurs séries : `78dcb478` (mêle 1 et des calculs de 6e), `52796a6c` (mêle 2, un effectif à retrouver
 et une comparaison d'urnes ; sert en Terminale), `776c4918` (A privé de B), `0a1ff14f` (cardinal d'une réunion).
 
-**Fréquences et simulations : proposé le 2026-12-30, pas encore validé.** 14 modèles à créer.
+**Fréquences et simulations : validé par David le 2026-12-30.** 14 modèles à créer.
 
 6. Estimer une probabilité à partir de résultats observés
    - M'entraîner : `302655b9` (3e), `84f79eda` (3e), et les deux modèles neufs.
