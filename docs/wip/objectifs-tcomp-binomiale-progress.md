@@ -10,13 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 31 objectifs et six groupes de paquets validés ; les 16 modèles neufs sont en brouillon en prod, `id`
-  commités ; migration de rangement `20261230181057` écrite et testée.
-- **Prochaine action** : merger la PR de rangement, `pnpm db:migrate`, vérifier en prod, puis donner à David les adresses de relecture.
-- **En attente de David** : après la migration, la relecture des 16 brouillons dans `/dev/modeles`.
+- **État** : les 16 modèles neufs sont relus et publiés (David, 2026-12-30). `scripts/objectifs/chapitres/T_COMP-binomiale.json` est
+  généré : 31 objectifs, 127 modèles, simulation verte.
+- **Prochaine action** : merger la PR du fichier, faire lancer l'écriture par David, vérifier en base ; puis étape 5 (retrait des
+  séries en double) : `seriesRemplacees` est vide tant que David n'a pas choisi.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-binomiale.json --publier`
+  depuis le dépôt principal à jour.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-ids`, branche `feat/objectifs-tcomp-binomiale-ids`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-fichier`, branche `feat/objectifs-tcomp-binomiale-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi binomiale, Tle spé](../archive/wip/objectifs-tspe-binomiale-progress.md).
@@ -254,3 +256,18 @@ relancer ces scripts une fois les `id` écrits.
 - Brouillons créés en prod par David le 2026-12-30 (7 + 4 + 5). Rangement : 16 rangés, 0 refus ; test d'intégration vert.
 - À regarder pendant la relecture : O22a pose P(X ≤ 2), mais aussi P(X ≥ 4) et P(2 ≤ X ≤ 4).
 - Revue de sécurité de la migration de rangement : rien de bloquant.
+
+## Relecture des 16 brouillons (validée par David le 2026-12-30, puis publiés : 7 + 4 + 5)
+
+`https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~<branche>` :
+
+- Probabilités (n° 3 à 6, 22, 24, 31), 14 : `99d61abc-f362-43c1-b745-d3e3da9003dd`
+- Dénombrement (n° 13), 1 : `069f81b0-ec73-461e-85e4-9759baa37bb2`
+- Ensembles (n° 1), 1 : `9bf01295-e760-4f2d-9054-55abe581a376`
+
+## Étape 4 : le fichier des objectifs
+
+[`gen-objectifs.mts`](questions/objectifs-tcomp-binomiale/gen-objectifs.mts) `<racine> <sortie>` écrit
+`scripts/objectifs/chapitres/T_COMP-binomiale.json`. Il met d'office les séries Applications et Problèmes dans
+`seriesRemplacees` : ce n'est qu'une proposition, à trancher avec David à l'étape 5. Son affichage liste, par série, les modèles
+qui ne sont dans aucun objectif (surtout dans les deux groupes de probabilités conditionnelles, et `fea56448`).
