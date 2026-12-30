@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupe 1 proposé, puis relevé du groupe 2.
-- **En attente de David** : validation des paquets du groupe 1.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupe 1 validé, proposer le groupe 2.
+- **En attente de David** : rien.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -113,7 +113,8 @@ Les 25 points attendus ont chacun au moins un objectif. Sans objectif :
 
 vN = variation N du modèle publié, comptée à partir de 1.
 
-**Épreuves répétées et loi uniforme : proposé le 2026-12-30, pas encore validé.** 7 modèles neufs.
+**Épreuves répétées et loi uniforme : validé par David le 2026-12-30** (sept modèles classés en Tle spé seulement compris). 7 modèles
+neufs.
 
 1. Écrire les couples ou les triplets formés avec plusieurs ensembles, et les compter
    - M'entraîner : `71a12f45`, `db8b5dc8`, `21822e75` (Tle spé).
