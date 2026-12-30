@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 4 validés, groupe 5 proposé ; ensuite le groupe 6.
-- **En attente de David** : validation des paquets du groupe 5.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 5 validés, groupe 6 proposé ; ensuite l'étape 3, écrire les 16 modèles neufs.
+- **En attente de David** : validation des paquets du groupe 6, le dernier.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -200,7 +200,7 @@ la calculatrice, sans table, dans une situation concrète.
     - Me tester, **2 à créer** : calculer une probabilité comme P(X ≤ 2) en ajoutant des bâtons ; retrouver p parmi trois valeurs,
       d'après la place des plus grands bâtons.
 
-**Espérance, seuils et décisions : proposé le 2026-12-30, pas encore validé.** 4 modèles neufs. `72bd0a54` (Tle spé) n'est pas
+**Espérance, seuils et décisions : validé par David le 2026-12-30** (modèles de Tle spé compris). 4 modèles neufs. `72bd0a54` (Tle spé) n'est pas
 pris : sa v1 cherche un nombre d'épreuves, ce qui n'est pas un objectif de ce chapitre.
 
 23. Calculer l'espérance et l'écart type d'une loi binomiale
@@ -220,6 +220,23 @@ pris : sa v1 cherche un nombre d'épreuves, ce qui n'est pas un objectif de ce c
 27. Résoudre un problème concret avec une loi binomiale
     - M'entraîner : `ac0b2c8f`.
     - Me tester, rien à créer : `84edae7b` (avion), `45d7126c` (stock), `6c7e406a` (pièce) (Tle spé).
+
+**Probabilités conditionnelles : proposé le 2026-12-30, pas encore validé.** 1 modèle neuf (16 en tout). Presque tous les modèles
+existants sont ceux de 1re, déjà dans les séries du chapitre.
+
+28. Construire un arbre pondéré à partir d'un énoncé
+    - M'entraîner : `1317fe6f` (2de, 1re générale), `6dd2f133` (1re).
+    - Me tester, rien à créer : `4bea8daf`, `73bd7b5d` (2de, 1re spé).
+29. Calculer la probabilité d'un évènement au bout de plusieurs branches
+    - M'entraîner : `ca014a7e`, `57847ca4`, `5ba712bc` (1re).
+    - Me tester, rien à créer : `d9644b58` (arbre donné, 1re spé), `556eba1f` (trois machines, sans arbre, Tle spé).
+30. Calculer la probabilité de A sachant B quand l'arbre donne celle de B sachant A
+    - M'entraîner : `209861fb` (2de, 1re générale), `69a05f98`.
+    - Me tester, rien à créer : `3de32945`, `3443eeb2` (1re spé).
+31. Résoudre un problème concret avec des probabilités conditionnelles
+    - M'entraîner : `a9c71276`, `2c116f4d`, `94b22887`, `201e64fd` (1re, sauf le premier, aussi `T_COMP`).
+    - Me tester : contrôle de qualité à trois machines, `7273068d` (Tle spé) ; test de dépistage, `f0239d72` (Tle spé) ; le même
+      test dans deux populations, comparer P_T(M) et conclure (**à créer**, d'après le thème du programme sur les tests).
 
 Écarté : `fea56448` (utiliser l'espérance), dont v2 et v5 portent sur la loi géométrique, un autre chapitre. Un objectif prend un
 modèle entier, sans choisir ses variations : à découper pour le n° 24.
