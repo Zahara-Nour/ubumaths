@@ -1,0 +1,757 @@
+{
+	"id": "32c32ace-ad23-4d1a-807b-7ba12488673f",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-280"
+	},
+	"title": "Résoudre une inéquation ax + b < cx + d : cas 3",
+	"description": "Les x s'éliminent : aucune solution ou tous les réels.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x{{b;+}}< {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b+t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}< {{d}}$.",
+					"Cette inégalité est vraie, quel que soit $x$ : tous les réels sont solutions.",
+					"$S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}< {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b-t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}< {{d}}$.",
+					"Cette inégalité est fausse, quel que soit $x$ : il n'y a pas de solution.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\leqslant {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b+t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}\\leqslant {{d}}$.",
+					"Cette inégalité est vraie, quel que soit $x$ : tous les réels sont solutions.",
+					"$S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\leqslant {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b-t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}\\leqslant {{d}}$.",
+					"Cette inégalité est fausse, quel que soit $x$ : il n'y a pas de solution.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}> {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b-t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}> {{d}}$.",
+					"Cette inégalité est vraie, quel que soit $x$ : tous les réels sont solutions.",
+					"$S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}> {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b+t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}> {{d}}$.",
+					"Cette inégalité est fausse, quel que soit $x$ : il n'y a pas de solution.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\geqslant {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b-t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}\\geqslant {{d}}$.",
+					"Cette inégalité est vraie, quel que soit $x$ : tous les réels sont solutions.",
+					"$S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}\\geqslant {{a}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b+t"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels ou aucun",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{a}}x$ des deux membres : ${{b}}\\geqslant {{d}}$.",
+					"Cette inégalité est fausse, quel que soit $x$ : il n'y a pas de solution.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre. Garde le sens pour la dernière étape."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 6,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 6,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "2"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels ou aucun",
+			"variationIndex": 7,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 7,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"t": "2",
+				"d": "6"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : regarde si l'inégalité entre nombres qui reste est vraie ou fausse."
+			}
+		}
+	]
+}

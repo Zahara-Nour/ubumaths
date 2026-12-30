@@ -1,0 +1,267 @@
+{
+	"id": "fdb60a6b-630a-4d56-b5b7-54655ae246d5",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "2-429"
+	},
+	"title": "Résoudre une équation ax = b : cas 2",
+	"description": "x divisé par un nombre, ou multiplié par une fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{x}{ {{p}} }={{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["p*b-b+p != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:p*b}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b/p}} \\}",
+							"label": "Division",
+							"message": "$x$ est divisé par ${{p}}$ : l'opération inverse est la multiplication."
+						},
+						{
+							"answer": "\\{ {{eval:b-p}} \\}",
+							"label": "Soustraction",
+							"message": "$x$ est divisé par ${{p}}$ : l'opération inverse est la multiplication."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par ${{p}}$ : $x={{eval:p*b}}$.",
+					"$S=\\{ {{eval:p*b}} \\}$."
+				]
+			},
+			"hint": "Quelle opération accompagne $x$ ? Fais l'opération inverse sur les deux membres."
+		},
+		{
+			"statement": "$$\\dfrac{ {{p}} }{ {{q}} }x={{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:b*q/p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b*p/q}} \\}",
+							"label": "Multiplication par la fraction",
+							"message": "Tu as multiplié par la fraction : pour isoler $x$, on divise par elle, donc on multiplie par son inverse."
+						},
+						{
+							"answer": "\\{ {{eval:-b*q/p}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe de ta solution en remplaçant $x$ dans l'équation."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $\\dfrac{ {{p}} }{ {{q}} }$, c'est multiplier par $\\dfrac{ {{q}} }{ {{p}} }$ : $x={{b}}\\times \\dfrac{ {{q}} }{ {{p}} }={{eval:b*q/p}}$.",
+					"$S=\\{ {{eval:b*q/p}} \\}$."
+				]
+			},
+			"hint": "Quelle opération accompagne $x$ ? Fais l'opération inverse sur les deux membres."
+		},
+		{
+			"statement": "$$\\dfrac{ {{p}}x }{ {{q}} }={{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..-2"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["gcd(abs(p),q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:b*q/p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b*p/q}} \\}",
+							"label": "Multiplication par la fraction",
+							"message": "Tu as multiplié par la fraction : pour isoler $x$, on divise par elle, donc on multiplie par son inverse."
+						},
+						{
+							"answer": "\\{ {{eval:b*q}} \\}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{p}}$, le nombre qui multiplie $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par ${{q}}$ : ${{p}}x={{eval:b*q}}$.",
+					"On divise par ${{p}}$ : $x={{eval:b*q/p}}$.",
+					"$S=\\{ {{eval:b*q/p}} \\}$."
+				]
+			},
+			"hint": "Quelle opération accompagne $x$ ? Fais l'opération inverse sur les deux membres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"b": "-2"
+			},
+			"answers": ["\\{ -10 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"b": "-2"
+			},
+			"answers": ["\\{ -\\frac{2}{5} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est divisé par $5$ : l'opération inverse est la multiplication."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"b": "-2"
+			},
+			"answers": ["\\{ -7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est divisé par $5$ : l'opération inverse est la multiplication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "4"
+			},
+			"answers": ["\\{ 6 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication par la fraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "4"
+			},
+			"answers": ["\\{ \\frac{8}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par la fraction : pour isoler $x$, on divise par elle, donc on multiplie par son inverse."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"b": "4"
+			},
+			"answers": ["\\{ -6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de ta solution en remplaçant $x$ dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"q": "5",
+				"b": "4"
+			},
+			"answers": ["\\{ -10 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication par la fraction",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"q": "5",
+				"b": "4"
+			},
+			"answers": ["\\{ -\\frac{8}{5} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par la fraction : pour isoler $x$, on divise par elle, donc on multiplie par son inverse."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"q": "5",
+				"b": "4"
+			},
+			"answers": ["\\{ 20 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $-2$, le nombre qui multiplie $x$."
+			}
+		}
+	]
+}
