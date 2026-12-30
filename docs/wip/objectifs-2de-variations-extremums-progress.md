@@ -10,11 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 42 brouillons rangés, relecture validée par David le 2026-12-30 (aucun « À revoir ») ; fichier des 23 objectifs généré,
-  simulation : seuls refus, les 42 modèles pas encore publiés.
-- **Prochaine action** : après la publication, relancer la simulation (`creer-objectifs-chapitre.ts --fichier
-scripts/objectifs/chapitres/2-variations-extremums.json`), 0 refus attendu, puis PR et merge.
-- **En attente de David** : publier les 42 modèles (`publier-lot.ts --publier`, 5 dossiers).
+- **État** : 42 modèles publiés par David le 2026-12-30 ; fichier des 23 objectifs prêt, simulation verte (68 modèles, 0 refus).
+- **Prochaine action** : une fois la PR du fichier mergée, David écrit les objectifs ; vérifier en base ; puis étape 5, les séries.
+- **En attente de David** : `creer-objectifs-chapitre.ts --publier`, depuis le dépôt principal à jour ; puis son accord sur les
+  séries à retirer.
 - **Pièges en cours** : une fois les ids écrits, ne plus relancer `g1.py` à `g5.py`. Une plage `a..b;pas` n'est pas comprise par le
   générateur (le pas est ignoré) : écrire la liste `50|100|150`.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums-ecriture`.
