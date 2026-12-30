@@ -165,9 +165,9 @@ def G(a,eq,**k): return B(a,answerKind='solution-ed',equation=eq,solutionMode='g
 def gen(eq,a,vs,steps,h,dr,faux,cond=(),dt=SR,vrai=()):
     "toutes les solutions, constante C ; faux : réponses refusées ; vrai : autres écritures admises"
     dd=_draw(vs,dr)
-    return V("On considère l'équation différentielle (E) :\n\n$$"+eq+"$$\n\nEn notant $C$ une constante réelle, les solutions de (E) "+dt+" sont les fonctions $f$ définies par :\n\n$f(x)=?$",vs,[G(a,eq)],steps,h,dr,cond,None,[(l,[res(x,dd)]) for l,x in faux]+[(l,[res(x,dd)],'ok') for l,x in vrai])
+    return V("On considère l'équation différentielle (E) :\n\n$$"+eq+"$$\n\nEn notant $C$ une constante réelle, les solutions de (E) "+dt+" sont les fonctions $f$ définies par :\n\n$f(x)=?$",vs,[G(a,eq)],steps,h,dr,cond,None,[(l,[res(x,dd)]) for l,x in faux]+[(l,[res(x,dd)],'ok') for l,x in vrai])
 def une(eq,x0,y0,a,errs,vs,steps,h,dr,cond=(),nom='f',avant='',vrai=()):
     "la solution qui vérifie une condition"
     dd=_draw(vs,dr)
-    return V("On considère l'équation différentielle (E) :\n\n$$"+eq+"$$\n\n"+avant+"La solution $"+nom+"$ de (E) sur $\\mathbb{R}$ telle que $"+nom+"("+x0+")="+y0+"$ est définie par :\n\n$"+nom+"(x)=?$",vs,[B(a,*errs)],steps,h,dr,cond,None,[(l,[res(x,dd)],'ok') for l,x in vrai])
+    return V("On considère l'équation différentielle (E) :\n\n$$"+eq+"$$\n\n"+avant+"La solution $"+nom+"$ de (E) sur $\\mathbb{R}$ telle que $"+nom+"("+x0+")="+y0+"$ est définie par :\n\n$"+nom+"(x)=?$",vs,[B(a,*errs)],steps,h,dr,cond,None,[(l,[res(x,dd)],'ok') for l,x in vrai])
 CC='C'+e+'^{ %s }'

@@ -3,7 +3,7 @@
 		"noeud": "Équations différentielles > y′ = f > primitives : notion",
 		"point": "TCOMP-247"
 	},
-	"title": "Trouver une primitive à partir d'une autre primitive",
+	"title": "Trouver une autre primitive d'une fonction",
 	"description": "F donnée, G(a) donnée.",
 	"grades": ["T_COMP"],
 	"level": 2,

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}x\\mathrm{e}^{ x^2 }$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}x\\mathrm{e}^{ x^2 }$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -45,7 +45,7 @@
 			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
 		},
 		{
-			"statement": "On considère l'équation différentielle (E) :\n\n$$y'-{{a}}\\mathrm{e}^{ x }={{b}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'-{{a}}\\mathrm{e}^{ x }={{b}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -83,7 +83,7 @@
 			"hint": "Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, et ce qui s'y ajoute."
 		},
 		{
-			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'+{{eval:p*a}}x={{eval:p*b}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'+{{eval:p*a}}x={{eval:p*b}}$$\n\nQuelle est la démarche la plus directe pour trouver toutes les solutions de (E) sur $\\mathbb{R}$ ?\n\n```choix\nmelanger: non\n- Chercher les primitives d'une fonction\n- Écrire directement les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n- Chercher la solution constante, puis lui ajouter les fonctions $x\\mapsto C\\mathrm{e}^{ax}$\n```",
 			"variables": [
 				{
 					"name": "p",

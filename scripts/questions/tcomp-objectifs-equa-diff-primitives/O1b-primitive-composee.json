@@ -47,7 +47,8 @@
 			"correction": {
 				"steps": [
 					"La dérivée de $\\ln u$ est $\\dfrac{u'}{u}$, avec $u(x)=x^2+{{c}}$ et $u'(x)=2x$.",
-					"La dérivée de $x\\mapsto\\dfrac{1}{2}\\ln(x^2+{{c}})$ est donc $x\\mapsto\\dfrac{1}{2}\\times\\dfrac{2x}{x^2+{{c}}}=\\dfrac{x}{x^2+{{c}}}$."
+					"La dérivée de $x\\mapsto\\ln(x^2+{{c}})$ est donc $x\\mapsto\\dfrac{2x}{x^2+{{c}}}$, le double de $f(x)$.",
+					"En divisant par $2$, on trouve bien $f(x)$."
 				]
 			},
 			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Attention, ici la dérivée est celle d'une fonction composée : n'oublie pas $u'$."
@@ -90,7 +91,8 @@
 			"correction": {
 				"steps": [
 					"La dérivée de $\\mathrm{e}^{u}$ est $u'\\mathrm{e}^{u}$, avec $u(x)={{k}}x{{b;+}}$ et $u'(x)={{k}}$.",
-					"La dérivée de $x\\mapsto\\dfrac{1}{ {{k}} }\\mathrm{e}^{ {{k}}x{{b;+}} }$ est donc $x\\mapsto\\dfrac{1}{ {{k}} }\\times{{k}}\\mathrm{e}^{ {{k}}x{{b;+}} }=f(x)$."
+					"La dérivée de $x\\mapsto\\mathrm{e}^{ {{k}}x{{b;+}} }$ est donc $x\\mapsto{{k}}\\mathrm{e}^{ {{k}}x{{b;+}} }$.",
+					"En divisant par ${{k}}$, on trouve bien $f(x)$."
 				]
 			},
 			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Attention, ici la dérivée est celle d'une fonction composée : n'oublie pas $u'$."

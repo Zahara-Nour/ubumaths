@@ -47,7 +47,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=x^2{{m;+}}$, donc $u'(x)=2x$.",
-					"$f(x)=\\dfrac{1}{2}\\times\\dfrac{2x}{x^2{{m;+}}}$ : on reconnaît la forme $\\dfrac{u'}{u}$."
+					"On écrit $f(x)=\\dfrac{1}{2}\\times\\dfrac{2x}{x^2{{m;+}}}$.",
+					"On reconnaît la forme $\\dfrac{u'}{u}$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
@@ -86,7 +87,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=\\mathrm{e}^{ x }+{{m}}$, donc $u'(x)=\\mathrm{e}^{ x }$.",
-					"$f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }$ : on reconnaît la forme $\\dfrac{u'}{u}$."
+					"On écrit $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }$.",
+					"On reconnaît la forme $\\dfrac{u'}{u}$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
@@ -125,7 +127,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=\\ln x$, donc $u'(x)=\\dfrac{1}{x}$.",
-					"$f(x)=\\dfrac{ {{k}} }{2}\\times2\\ln x\\times\\dfrac{1}{x}$ : on reconnaît la forme $2uu'$."
+					"On écrit $f(x)=\\dfrac{ {{k}} }{2}\\times2\\ln x\\times\\dfrac{1}{x}$.",
+					"On reconnaît la forme $2uu'$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
@@ -164,7 +167,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=\\dfrac{1}{x}$, donc $u'(x)=-\\dfrac{1}{x^2}$.",
-					"$f(x)=-\\left(-\\dfrac{1}{x^2}\\right)\\mathrm{e}^{ 1/x }$ : on reconnaît la forme $u'\\mathrm{e}^{u}$."
+					"On écrit $f(x)=-\\left(-\\dfrac{1}{x^2}\\right)\\mathrm{e}^{ 1/x }$.",
+					"On reconnaît la forme $u'\\mathrm{e}^{u}$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."

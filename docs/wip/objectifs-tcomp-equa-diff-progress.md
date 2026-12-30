@@ -8,9 +8,10 @@ status: en cours (étape 3, modèles à créer)
 
 ## Reprendre ici
 
-- **État** : étape 3. Liste de 23 objectifs et paquets des quatre groupes validés ; 13 modèles à créer.
-- **Prochaine action** : étape 3 : écrire les 13 modèles neufs, un dossier par groupe.
-- **En attente de David** : rien.
+- **État** : étape 3. Les 13 modèles neufs sont écrits (`scripts/questions/tcomp-objectifs-equa-diff-*`), specs vertes,
+  45 variations sur 45 vues à l'écran en local.
+- **Prochaine action** : merger la PR des modèles, puis brouillons en prod, `id` commités, migration de rangement.
+- **En attente de David** : après le merge, créer les brouillons (`create-questions.ts --publier`, trois dossiers).
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
@@ -180,3 +181,12 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
 23. Durée ou valeur limite
     - M'entraîner : `2595443d` (valeur limite), `d34dbc36` (durée).
     - Me tester : `d34dbc36` (durée, avec ln), `5b840e33` (valeur limite).
+
+## Étape 3 : les 13 modèles neufs (2026-12-30)
+
+- Générateur : [gen.py](questions/objectifs-tcomp-equa-diff/gen.py), relancé par `tour.sh` (il garde les `id` déjà écrits).
+- Primitives : O1a, O1b, O2a, O7a. Fonctions composées : O8a, O8b, O9a, O9b, O11a. Équations : O13a, O18a, O18b, O18c.
+- `create-questions.ts` refuse un titre déjà pris à la même difficulté, même si l'année diffère : O2a, O7a, O11a et O13a ont
+  donc un autre titre que leur modèle voisin de Tle spé.
+- Vu à l'écran (largeur iPhone, un tirage par variation) : 45 variations sur 45, énoncé et correction. Indices et messages
+  relus dans les réponses du serveur (30 tirages par modèle), pas à l'écran.

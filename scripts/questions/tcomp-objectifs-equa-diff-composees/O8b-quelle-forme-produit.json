@@ -47,7 +47,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=x^2{{m;+}}$, donc $u'(x)=2x$.",
-					"$f(x)=\\dfrac{1}{4}\\times2(x^2{{m;+}})\\times2x$ : on reconnaît la forme $2uu'$."
+					"On écrit $f(x)=\\dfrac{1}{4}\\times2(x^2{{m;+}})\\times2x$.",
+					"On reconnaît la forme $2uu'$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
@@ -86,7 +87,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=\\mathrm{e}^{ x }+{{m}}$, donc $u'(x)=\\mathrm{e}^{ x }$.",
-					"$f(x)=\\dfrac{1}{2}\\times2\\left(\\mathrm{e}^{ x }+{{m}}\\right)\\times\\mathrm{e}^{ x }$ : on reconnaît la forme $2uu'$."
+					"On écrit $f(x)=\\dfrac{1}{2}\\times2\\left(\\mathrm{e}^{ x }+{{m}}\\right)\\times\\mathrm{e}^{ x }$.",
+					"On reconnaît la forme $2uu'$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
@@ -125,7 +127,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=x^2{{m;+}}$, donc $u'(x)=2x$.",
-					"$f(x)=\\dfrac{1}{2}\\times2x\\mathrm{e}^{ x^2{{m;+}} }$ : on reconnaît la forme $u'\\mathrm{e}^{u}$."
+					"On écrit $f(x)=\\dfrac{1}{2}\\times2x\\mathrm{e}^{ x^2{{m;+}} }$.",
+					"On reconnaît la forme $u'\\mathrm{e}^{u}$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
@@ -164,7 +167,8 @@
 			"correction": {
 				"steps": [
 					"On pose $u(x)=x^2{{p;+}}x$, donc $u'(x)=2x{{p;+}}$.",
-					"$f(x)=(2x{{p;+}})\\mathrm{e}^{ x^2{{p;+}}x }$ : on reconnaît la forme $u'\\mathrm{e}^{u}$."
+					"On écrit $f(x)=(2x{{p;+}})\\mathrm{e}^{ x^2{{p;+}}x }$.",
+					"On reconnaît la forme $u'\\mathrm{e}^{u}$."
 				]
 			},
 			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."

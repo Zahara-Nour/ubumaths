@@ -3,7 +3,7 @@
 		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
 		"point": "TCOMP-350"
 	},
-	"title": "Trouver une primitive de la forme u′eᵘ : cas 2",
+	"title": "Reconnaître u′eᵘ pour trouver une primitive : cas 2",
 	"description": "Exponentielle d'une fonction non affine.",
 	"grades": ["T_COMP"],
 	"level": 2,

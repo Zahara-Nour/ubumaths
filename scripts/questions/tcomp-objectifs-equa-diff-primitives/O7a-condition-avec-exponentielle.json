@@ -3,7 +3,7 @@
 		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
 		"point": "TCOMP-251"
 	},
-	"title": "Trouver la primitive qui prend une valeur donnée : cas 3",
+	"title": "Trouver la primitive qui vérifie une condition : cas 3",
 	"description": "Avec eˣ, condition en 0.",
 	"grades": ["T_COMP"],
 	"level": 2,
@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}\\mathrm{e}^{ x }{{b;+}}x+k$, avec $k$ constante.",
-					"$F(0)={{a}}\\mathrm{e}^{0}+k={{eval:a}}+k={{y}}$, donc $k={{eval:y-(a)}}$.",
+					"$F(0)={{a}}\\mathrm{e}^{0}+k={{eval:a}}+k={{y}}$.",
+					"On en déduit $k={{eval:y-(a)}}$ et on conclut.",
 					"$F(x)={{a}}\\mathrm{e}^{ x }{{b;+}}x{{eval:y-(a);+}}$."
 				]
 			},
@@ -103,7 +104,8 @@
 			"correction": {
 				"steps": [
 					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}\\mathrm{e}^{ x }{{b;+}}x^2+k$, avec $k$ constante.",
-					"$F(0)={{a}}\\mathrm{e}^{0}+k={{eval:a}}+k={{y}}$, donc $k={{eval:y-(a)}}$.",
+					"$F(0)={{a}}\\mathrm{e}^{0}+k={{eval:a}}+k={{y}}$.",
+					"On en déduit $k={{eval:y-(a)}}$ et on conclut.",
 					"$F(x)={{a}}\\mathrm{e}^{ x }{{b;+}}x^2{{eval:y-(a);+}}$."
 				]
 			},
@@ -151,7 +153,8 @@
 			"correction": {
 				"steps": [
 					"Les primitives de $f$ sont les fonctions $x\\mapsto {{c}}x-{{a}}\\mathrm{e}^{ x }+k$, avec $k$ constante.",
-					"$F(0)=-{{a}}\\mathrm{e}^{0}+k={{eval:-a}}+k={{y}}$, donc $k={{eval:y-(-a)}}$.",
+					"$F(0)=-{{a}}\\mathrm{e}^{0}+k={{eval:-a}}+k={{y}}$.",
+					"On en déduit $k={{eval:y-(-a)}}$ et on conclut.",
 					"$F(x)={{c}}x-{{a}}\\mathrm{e}^{ x }{{eval:y-(-a);+}}$."
 				]
 			},
