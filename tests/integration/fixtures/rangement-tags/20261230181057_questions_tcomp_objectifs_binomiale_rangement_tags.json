@@ -1,0 +1,151 @@
+{
+	"migration": "supabase/migrations/20261230181057_questions_tcomp_objectifs_binomiale_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c3480cf4-d595-461a-839c-e9953bd601df",
+			"title": "Compter des couples ou des triplets",
+			"fichier": "tcomp-objectifs-binomiale-uniforme/O01-compter-couples-triplets.json",
+			"branche": "Ensembles",
+			"notion": "Cardinal et produit cartésien",
+			"sousNotion": "produit cartésien",
+			"points": ["TCOMP-330"]
+		},
+		{
+			"id": "3257c6d8-0f8c-4357-9eaf-e6b6d3014a1d",
+			"title": "Loi uniforme ou non : cas 1",
+			"fichier": "tcomp-objectifs-binomiale-uniforme/O03a-uniforme-ou-non-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-285"]
+		},
+		{
+			"id": "1d1825c0-8fbd-4533-af5c-738f259f3dc7",
+			"title": "Loi uniforme ou non : cas 2",
+			"fichier": "tcomp-objectifs-binomiale-uniforme/O03b-uniforme-ou-non-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-285"]
+		},
+		{
+			"id": "c410cab9-aead-4f3f-875b-b25a61b3093b",
+			"title": "Loi uniforme ou non : cas 3",
+			"fichier": "tcomp-objectifs-binomiale-uniforme/O03c-uniforme-ou-non-3.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-285"]
+		},
+		{
+			"id": "2c70a3c2-e207-48f7-9cbd-f269ddf3bb88",
+			"title": "Calculer une probabilité avec une loi uniforme : cas 1",
+			"fichier": "tcomp-objectifs-binomiale-uniforme/O04a-probabilite-uniforme-1.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-285"]
+		},
+		{
+			"id": "c30a93cc-22f3-4423-b3db-71bd21747e02",
+			"title": "Calculer une probabilité avec une loi uniforme : cas 2",
+			"fichier": "tcomp-objectifs-binomiale-uniforme/O04b-probabilite-uniforme-2.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-285"]
+		},
+		{
+			"id": "ac0cb801-b348-45a7-bea0-f839ea29a00f",
+			"title": "Calculer l'espérance d'une loi uniforme",
+			"fichier": "tcomp-objectifs-binomiale-uniforme/O05-esperance-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-357"]
+		},
+		{
+			"id": "00e9342b-6043-40d1-b491-1645555ed7f1",
+			"title": "Reconnaître une variable de Bernoulli",
+			"fichier": "tcomp-objectifs-binomiale-loi/O06-variables-de-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TCOMP-286"]
+		},
+		{
+			"id": "d74a5b1f-c73f-4b3d-9ceb-67d17ad1d379",
+			"title": "Trouver un coefficient avec le triangle de Pascal",
+			"fichier": "tcomp-objectifs-binomiale-loi/O13-triangle-sans-ligne-donnee.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "triangle de Pascal",
+			"points": ["TCOMP-361"]
+		},
+		{
+			"id": "221ca9ca-54e2-4d28-9e64-f9e4b5aab2f2",
+			"title": "Lire le diagramme en bâtons d'une loi binomiale : cas 1",
+			"fichier": "tcomp-objectifs-binomiale-loi/O22a-ajouter-des-batons.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": null,
+			"points": ["TCOMP-292"]
+		},
+		{
+			"id": "462af5ee-8a4c-4d13-baf3-d342926da081",
+			"title": "Lire le diagramme en bâtons d'une loi binomiale : cas 2",
+			"fichier": "tcomp-objectifs-binomiale-loi/O22b-retrouver-p.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": null,
+			"points": ["TCOMP-292"]
+		},
+		{
+			"id": "5160ef8c-fd37-4ac9-acea-aadd023fd5cf",
+			"title": "Utiliser une espérance : entrainement",
+			"fichier": "tcomp-objectifs-binomiale-decisions/O24a-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "8a8b335f-3184-4df0-b1ef-ad7beeff4aad",
+			"title": "Utiliser une espérance : cas 1",
+			"fichier": "tcomp-objectifs-binomiale-decisions/O24b-gain-moyen.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "be991f1e-6865-407b-8c58-26f14c114df2",
+			"title": "Utiliser une espérance : cas 2",
+			"fichier": "tcomp-objectifs-binomiale-decisions/O24c-prix-equitable.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "29033c21-045e-4efe-81ba-28e19dd3c217",
+			"title": "Utiliser une espérance : cas 3",
+			"fichier": "tcomp-objectifs-binomiale-decisions/O24d-choisir-une-offre.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "12371270-1ccc-4984-b33a-9787b28df197",
+			"title": "Comparer un même test dans deux populations",
+			"fichier": "tcomp-objectifs-binomiale-decisions/O31-meme-test-deux-populations.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TCOMP-302"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
