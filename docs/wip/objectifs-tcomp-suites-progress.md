@@ -9,15 +9,16 @@ status: étape 4, écriture des objectifs
 ## Reprendre ici
 
 - **État** : étape 4. Les 27 modèles neufs sont publiés (accord de David en bloc, 27/27 relus en base le 2026-12-30). Le
-  fichier `scripts/objectifs/chapitres/T_COMP-suites.json` est écrit, simulation verte : 22 objectifs, 92 modèles, 0 refus.
-- **Prochaine action** : David écrit les objectifs (`creer-objectifs-chapitre.ts --fichier … --publier`), vérifier en
-  base, puis étape 5 : retrait des séries en double, à faire valider.
+  fichier `scripts/objectifs/chapitres/T_COMP-suites.json` est mergé (#4909), simulation verte : 22 objectifs,
+  92 modèles, 0 refus. Commande d'écriture donnée à David ; pas encore vérifiée en base.
+- **Prochaine action** : regarder en base si les 22 objectifs y sont (sinon, David lance `creer-objectifs-chapitre.ts
+--fichier scripts/objectifs/chapitres/T_COMP-suites.json --publier`) ; contrôler nombre, groupes, ordre, section ; puis étape 5 : retrait des séries en double, à faire valider.
 - **En attente de David** : cette commande, puis le retrait : les 6 Applications, et « Modéliser une évolution ·
   Problèmes ». Cette dernière contient « Tour de Hanoï » (`77a5b60b`), dans aucun objectif ni aucune autre série. Rien n'est retiré à ce jour.
 - **Pièges** : `seriesRemplacees` liste déjà les 7 séries, à titre de proposition ; les ôter aussi de
   `scripts/series/chapitres/T_COMP-suites.json` après l'accord. La plupart des modèles servent aussi en Tle spé ou en
   1re spé : ne pas les découper sur place.
-- **Worktree** : retiré au merge ; en ouvrir un neuf depuis `origin/main` pour la suite.
+- **Worktree** : retiré ; en ouvrir un neuf depuis `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](../archive/wip/objectifs-tspe-suites-progress.md),
 [1re spé](../archive/wip/objectifs-1spe-suites-progress.md).
