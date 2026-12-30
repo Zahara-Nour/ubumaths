@@ -12,14 +12,11 @@ _Mis à jour le 2026-12-30._
 
 - **État** : 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont en prod, en brouillon, rangés et
   rattachés à leur point (#4899, #4905, migrations appliquées et vérifiées) ; coups de pouce de `994437aa` et `5676627b` posés.
-- **Prochaine action** : relecture finie → corriger s'il le faut (JSON, puis `create-questions.ts --publier --mettre-a-jour`,
-  David), simuler `publier-lot.ts` dossier par dossier, David publie ; puis étape 4 du skill (fichier
+- **Prochaine action** : vérifier en base les 47 publiés, puis étape 4 du skill (worktree neuf, fichier
   `scripts/objectifs/chapitres/2-probabilites.json`).
-- **En attente de David** : la relecture des 47 brouillons, `https://www.chiph.re/dev/modeles?statut=draft&noeud=2~<notion>` :
-  - Expériences aléatoires (11) : `ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb` ;
-  - Cardinal (1) : `5384bd2c-38a3-4689-83c8-f9caac606736` ;
-  - Échantillonnage (14) : `392180f1-d2ad-492b-bec2-6a70380a9818` ;
-  - Probabilités conditionnelles (21) : `87b911ae-e40a-4459-b9cc-a6fd1115c8b2`.
+- **En attente de David** : publier les 47 modèles (accord donné le 2026-12-30, simulation verte sur les cinq dossiers) :
+  `publier-lot.ts --dir scripts/questions/2de-objectifs-probabilites-<groupe> --publier`, groupes `calculer`, `simulations`,
+  `conditionnelles`, `arbres`, `depistage`.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
