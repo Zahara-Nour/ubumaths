@@ -10,12 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 60 modèles créés en brouillon par David (`id` commités) ; migration de rangement `20261230123507` écrite, testée.
-- **Prochaine action** : PR mergée → `db:migrate`, vérifier nœuds et tags en prod, puis relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant la relecture.
+- **État** : 60 modèles mergés (#4884), en brouillon en prod, rangés par la migration `20261230123507` (vérifié en base).
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger les « À revoir » (JSON, puis
+  `create-questions --mettre-a-jour`), simuler `publier-lot`, puis étape 4 (fichier des objectifs).
+- **En attente de David** : relire les 60 brouillons dans `/dev/modeles`, puis les publier.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
-- **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
@@ -218,3 +219,13 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - À l'écran (iPhone, énoncé et correction) : 199 variations photographiées, aucune ne déborde ; 59 modèles regardés sur 60
   (pas O19a). Pas fait : jouer une réponse juste et une fausse dans l'appli.
 - Verdicts à connaître : `S = 5` sans accolades est refusé, comme `x = 5` ; `{±√7}` aussi.
+
+### Relecture : adresses (`/dev/modeles`, brouillons seulement)
+
+| Notion                          | Modèles | Adresse                                                      |
+| ------------------------------- | ------- | ------------------------------------------------------------ |
+| Équations : premier degré       | 15      | `?noeud=2~f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7&statut=draft` |
+| Équations : produit et quotient | 16      | `?noeud=2~63af2945-e48e-4883-bf28-4cca6b57fdba&statut=draft` |
+| Implication et équivalence      | 9       | `?noeud=2~68973ff5-f847-491c-b602-375673d5d080&statut=draft` |
+| Inégalités                      | 6       | `?noeud=2~1492dc67-e345-414a-b2b0-6d51d796dfb3&statut=draft` |
+| Inéquations : premier degré     | 14      | `?noeud=2~3a3a3e35-b1f9-49c9-8c70-24d9aa7d3ccf&statut=draft` |
