@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : après la validation, les paquets du groupe « Arbres pondérés ».
-- **En attente de David** : valider les paquets du groupe « Probabilités conditionnelles ».
+- **Prochaine action** : proposer les paquets du groupe « Arbres pondérés ».
+- **En attente de David** : rien.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -166,8 +166,8 @@ et une comparaison d'urnes ; sert en Terminale), `776c4918` (A privé de B), `0a
 `478b0a73` et `b13443bb` (vrai ou faux de cours). `302655b9`, `84f79eda`, `57d6c759` (3e) et `7953dcfc` (1re techno) servent
 ailleurs : ne pas y toucher.
 
-**Probabilités conditionnelles : proposé le 2026-12-30, pas encore validé.** 6 modèles à créer. Pour 13, 15, 16 et 19, ce
-sont les paquets de 1re spé, tous de niveau 2de, à deux modèles près (voir les écartés).
+**Probabilités conditionnelles : validé par David le 2026-12-30.** 6 modèles à créer. 13, 15, 16 et 19 reprennent les
+modèles des paquets de 1re spé, tous de niveau 2de ; dans 13 et 19, quelques-uns sont écartés (voir plus bas).
 
 13. Quelle probabilité décrit une phrase ou un pourcentage
     - M'entraîner : `73bbca44`, `406224a9`.
