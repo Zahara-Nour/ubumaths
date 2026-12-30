@@ -1,0 +1,551 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "2-384"
+	},
+	"title": "Dire par quel effectif on divise : cas 1",
+	"description": "La phrase donne une part d'un seul groupe.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « les filles représentent ${{p}}\\,\\%$ des internes », on divise par le nombre :\n\n```choix\n- d'internes\n- de filles\n- d'élèves du lycée\n- de filles internes\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "30..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "La phrase commence par les filles, mais elle donne une part des internes."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "La phrase parle seulement des internes, pas de tous les élèves."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Les filles internes sont la partie que l'on compte : elles vont au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase donne une part **des internes** : on divise par le nombre d'internes.",
+					"Au numérateur, on met le nombre de filles internes."
+				]
+			},
+			"hint": "Cherche de qui la phrase donne une part : le pourcentage est une part de quel groupe ?"
+		},
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « ${{p}}\\,\\%$ des accidents mortels ont lieu la nuit », on divise par le nombre :\n\n```choix\n- d'accidents mortels\n- d'accidents de nuit\n- d'accidents, mortels ou non\n- d'accidents mortels de nuit\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "30..55"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Ce calcul donnerait la part des accidents mortels parmi les accidents de nuit."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "La phrase parle seulement des accidents mortels, pas de tous les accidents."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Les accidents mortels de nuit sont la partie que l'on compte : ils vont au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase donne une part **des accidents mortels** : on divise par leur nombre.",
+					"Au numérateur, on met le nombre d'accidents mortels de nuit."
+				]
+			},
+			"hint": "Cherche de qui la phrase donne une part : le pourcentage est une part de quel groupe ?"
+		},
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « chez les fumeurs, ${{p}}\\,\\%$ ont moins de 25 ans », on divise par le nombre :\n\n```choix\n- de fumeurs\n- de personnes de moins de 25 ans\n- de personnes interrogées\n- de fumeurs de moins de 25 ans\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Ce calcul donnerait la part des fumeurs chez les moins de 25 ans."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "La phrase parle seulement des fumeurs, pas de toutes les personnes interrogées."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Les fumeurs de moins de 25 ans sont la partie que l'on compte : ils vont au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Chez les fumeurs » : la phrase donne une part **des fumeurs**. On divise par leur nombre.",
+					"Au numérateur, on met le nombre de fumeurs de moins de 25 ans."
+				]
+			},
+			"hint": "Cherche de qui la phrase donne une part : le pourcentage est une part de quel groupe ?"
+		},
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « les femmes occupent ${{p}}\\,\\%$ des emplois à temps partiel », on divise par le nombre :\n\n```choix\n- d'emplois à temps partiel\n- d'emplois occupés par des femmes\n- d'emplois en tout\n- d'emplois à temps partiel occupés par des femmes\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "60..85"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "La phrase commence par les femmes, mais elle donne une part des emplois à temps partiel."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "La phrase parle seulement des emplois à temps partiel, pas de tous les emplois."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "C'est la partie que l'on compte : elle va au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase donne une part **des emplois à temps partiel** : on divise par leur nombre.",
+					"Au numérateur, on met le nombre de ceux occupés par des femmes."
+				]
+			},
+			"hint": "Cherche de qui la phrase donne une part : le pourcentage est une part de quel groupe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase commence par les filles, mais elle donne une part des internes."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des internes, pas de tous les élèves."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les filles internes sont la partie que l'on compte : elles vont au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase commence par les filles, mais elle donne une part des internes."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des internes, pas de tous les élèves."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les filles internes sont la partie que l'on compte : elles vont au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "42"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"p": "42"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce calcul donnerait la part des accidents mortels parmi les accidents de nuit."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"p": "42"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des accidents mortels, pas de tous les accidents."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"p": "42"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les accidents mortels de nuit sont la partie que l'on compte : ils vont au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce calcul donnerait la part des accidents mortels parmi les accidents de nuit."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des accidents mortels, pas de tous les accidents."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les accidents mortels de nuit sont la partie que l'on compte : ils vont au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"p": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce calcul donnerait la part des fumeurs chez les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"p": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des fumeurs, pas de toutes les personnes interrogées."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"p": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les fumeurs de moins de 25 ans sont la partie que l'on compte : ils vont au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce calcul donnerait la part des fumeurs chez les moins de 25 ans."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des fumeurs, pas de toutes les personnes interrogées."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les fumeurs de moins de 25 ans sont la partie que l'on compte : ils vont au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "77"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"p": "77"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase commence par les femmes, mais elle donne une part des emplois à temps partiel."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"p": "77"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des emplois à temps partiel, pas de tous les emplois."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"p": "77"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la partie que l'on compte : elle va au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "63"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"p": "63"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase commence par les femmes, mais elle donne une part des emplois à temps partiel."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"p": "63"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle seulement des emplois à temps partiel, pas de tous les emplois."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"p": "63"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la partie que l'on compte : elle va au numérateur."
+			}
+		}
+	]
+}

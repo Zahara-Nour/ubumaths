@@ -1,0 +1,1421 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-487"
+	},
+	"title": "Construire un tableau croisé à partir d'un texte : cas 2",
+	"description": "Le texte donne un pourcentage pour chaque groupe.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un lycée compte ${{nn}}$ élèves, dont ${{na}}$ filles. ${{p}}\\,\\%$ des filles et ${{q}}\\,\\%$ des garçons sont internes. Les autres élèves sont externes.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{x2}}\nGarçons = {{y1}} ; {{y2}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Interne ; Filles/Externe ; Filles/Total ; Garçons/Interne ; Garçons/Externe ; Garçons/Total ; Total/Interne ; Total/Externe ; Total/Total\n```\n\nComplète.\n\nFilles internes : $?$\n\nGarçons internes : $?$\n\nNombre total d'internes : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "w",
+					"expression": "3..9"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:20*w"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:na+nb"
+				},
+				{
+					"name": "r",
+					"expression": "2..16"
+				},
+				{
+					"name": "s",
+					"expression": "2..16"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "q",
+					"expression": "eval:5*s"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:na*p/100"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:nb*q/100"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:na-x1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:nb-y1"
+				}
+			],
+			"conditions": [
+				"p != q",
+				"na != nb",
+				"(x1) - (p*nn/100) != 0",
+				"(x1) - (p) != 0",
+				"(p*nn/100) - (p) != 0",
+				"(y1) - (q*nn/100) != 0",
+				"(y1) - (q) != 0",
+				"(q*nn/100) - (q) != 0",
+				"(x1+y1) - ((p+q)*nn/100) != 0",
+				"(x1+y1) - (p+q) != 0",
+				"((p+q)*nn/100) - (p+q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*nn/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Tu as pris le pourcentage de tous les élèves : il porte seulement sur les filles."
+						},
+						{
+							"answer": "{{eval:p}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q*nn/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Tu as pris le pourcentage de tous les élèves : il porte seulement sur les garçons."
+						},
+						{
+							"answer": "{{eval:q}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x1+y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p+q)*nn/100}}",
+							"label": "Pourcentages additionnés",
+							"message": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+						},
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Somme des pourcentages",
+							"message": "Tu as additionné les deux pourcentages : on veut un effectif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre total de garçons est ${{nn}}-{{na}}={{nb}}$.",
+					"Filles internes : $\\dfrac{ {{p}} }{100}\\times{{na}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1}} }$.",
+					"Garçons internes : $\\dfrac{ {{q}} }{100}\\times{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Nombre total d'internes : ${{x1}}+{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1+y1}} }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{x2}}\nGarçons = {{y1}} ; {{y2}}\ncoin: Sexe \\ Régime\n```"
+				]
+			},
+			"hint": "Chaque pourcentage porte sur un seul groupe. Calcule d'abord l'effectif de chaque groupe."
+		},
+		{
+			"statement": "Un club compte ${{nn}}$ adhérents, dont ${{pa}}\\,\\%$ de majeurs. ${{p}}\\,\\%$ des majeurs et ${{q}}\\,\\%$ des mineurs font de la compétition. Les autres adhérents sont en loisir.\n\n```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{x2}}\nMineurs = {{y1}} ; {{y2}}\ncoin: Âge \\ Pratique\nmasquer: Majeurs/Compétition ; Majeurs/Loisir ; Majeurs/Total ; Mineurs/Compétition ; Mineurs/Loisir ; Mineurs/Total ; Total/Compétition ; Total/Loisir ; Total/Total\n```\n\nComplète.\n\nMajeurs en compétition : $?$\n\nMineurs en compétition : $?$\n\nNombre total en compétition : $?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "3|4|6|7"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:200*m"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*t*m"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:200*m-20*t*m"
+				},
+				{
+					"name": "pa",
+					"expression": "eval:10*t"
+				},
+				{
+					"name": "r",
+					"expression": "2..16"
+				},
+				{
+					"name": "s",
+					"expression": "2..16"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "q",
+					"expression": "eval:5*s"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:na*p/100"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:nb*q/100"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:na-x1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:nb-y1"
+				}
+			],
+			"conditions": [
+				"p != q",
+				"na != nb",
+				"(x1) - (p*nn/100) != 0",
+				"(x1) - (p) != 0",
+				"(p*nn/100) - (p) != 0",
+				"(y1) - (q*nn/100) != 0",
+				"(y1) - (q) != 0",
+				"(q*nn/100) - (q) != 0",
+				"(x1+y1) - ((p+q)*nn/100) != 0",
+				"(x1+y1) - (p+q) != 0",
+				"((p+q)*nn/100) - (p+q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*nn/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Tu as pris le pourcentage de tous les adhérents : il porte seulement sur les majeurs."
+						},
+						{
+							"answer": "{{eval:p}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q*nn/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Tu as pris le pourcentage de tous les adhérents : il porte seulement sur les mineurs."
+						},
+						{
+							"answer": "{{eval:q}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x1+y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p+q)*nn/100}}",
+							"label": "Pourcentages additionnés",
+							"message": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+						},
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Somme des pourcentages",
+							"message": "Tu as additionné les deux pourcentages : on veut un effectif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre total de majeurs est $\\dfrac{ {{pa}} }{100}\\times{{nn}}={{na}}$.",
+					"Le nombre total de mineurs est ${{nn}}-{{na}}={{nb}}$.",
+					"Majeurs en compétition : $\\dfrac{ {{p}} }{100}\\times{{na}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1}} }$.",
+					"Mineurs en compétition : $\\dfrac{ {{q}} }{100}\\times{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Nombre total en compétition : ${{x1}}+{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1+y1}} }$.",
+					"```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{x2}}\nMineurs = {{y1}} ; {{y2}}\ncoin: Âge \\ Pratique\n```"
+				]
+			},
+			"hint": "Chaque pourcentage porte sur un seul groupe. Calcule d'abord l'effectif de chaque groupe."
+		},
+		{
+			"statement": "Un magasin a eu ${{nn}}$ clients. ${{na}}$ ont payé par carte, les autres en espèces. ${{p}}\\,\\%$ des clients qui ont payé par carte et ${{q}}\\,\\%$ de ceux qui ont payé en espèces ont dépensé plus de 20 €.\n\n```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{x2}}\nEspèces = {{y1}} ; {{y2}}\ncoin: Paiement \\ Montant\nmasquer: Carte/Plus de 20 € ; Carte/Moins de 20 € ; Carte/Total ; Espèces/Plus de 20 € ; Espèces/Moins de 20 € ; Espèces/Total ; Total/Plus de 20 € ; Total/Moins de 20 € ; Total/Total\n```\n\nComplète.\n\nCarte, plus de 20 € : $?$\n\nEspèces, plus de 20 € : $?$\n\nTotal, plus de 20 € : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "w",
+					"expression": "3..9"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:20*w"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:na+nb"
+				},
+				{
+					"name": "r",
+					"expression": "2..16"
+				},
+				{
+					"name": "s",
+					"expression": "2..16"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "q",
+					"expression": "eval:5*s"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:na*p/100"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:nb*q/100"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:na-x1"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:nb-y1"
+				}
+			],
+			"conditions": [
+				"p != q",
+				"na != nb",
+				"(x1) - (p*nn/100) != 0",
+				"(x1) - (p) != 0",
+				"(p*nn/100) - (p) != 0",
+				"(y1) - (q*nn/100) != 0",
+				"(y1) - (q) != 0",
+				"(q*nn/100) - (q) != 0",
+				"(x1+y1) - ((p+q)*nn/100) != 0",
+				"(x1+y1) - (p+q) != 0",
+				"((p+q)*nn/100) - (p+q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*nn/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Tu as pris le pourcentage de tous les clients : il porte seulement sur les paiements par carte."
+						},
+						{
+							"answer": "{{eval:p}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q*nn/100}}",
+							"label": "Mauvais ensemble",
+							"message": "Tu as pris le pourcentage de tous les clients : il porte seulement sur les paiements en espèces."
+						},
+						{
+							"answer": "{{eval:q}}",
+							"label": "Pourcentage recopié",
+							"message": "Tu as recopié le pourcentage : on veut un effectif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x1+y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p+q)*nn/100}}",
+							"label": "Pourcentages additionnés",
+							"message": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+						},
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Somme des pourcentages",
+							"message": "Tu as additionné les deux pourcentages : on veut un effectif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre total de paiements en espèces est ${{nn}}-{{na}}={{nb}}$.",
+					"Carte, plus de 20 € : $\\dfrac{ {{p}} }{100}\\times{{na}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1}} }$.",
+					"Espèces, plus de 20 € : $\\dfrac{ {{q}} }{100}\\times{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Total, plus de 20 € : ${{x1}}+{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1+y1}} }$.",
+					"```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{x2}}\nEspèces = {{y1}} ; {{y2}}\ncoin: Paiement \\ Montant\n```"
+				]
+			},
+			"hint": "Chaque pourcentage porte sur un seul groupe. Calcule d'abord l'effectif de chaque groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "4",
+				"na": "140",
+				"nb": "80",
+				"nn": "220",
+				"r": "2",
+				"s": "3",
+				"p": "10",
+				"q": "15",
+				"x1": "14",
+				"y1": "12",
+				"x2": "126",
+				"y2": "68"
+			},
+			"answers": ["14", "12", "26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "4",
+				"na": "140",
+				"nb": "80",
+				"nn": "220",
+				"r": "2",
+				"s": "3",
+				"p": "10",
+				"q": "15",
+				"x1": "14",
+				"y1": "12",
+				"x2": "126",
+				"y2": "68"
+			},
+			"answers": ["22", "12", "26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les élèves : il porte seulement sur les filles."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "4",
+				"na": "140",
+				"nb": "80",
+				"nn": "220",
+				"r": "2",
+				"s": "3",
+				"p": "10",
+				"q": "15",
+				"x1": "14",
+				"y1": "12",
+				"x2": "126",
+				"y2": "68"
+			},
+			"answers": ["10", "12", "26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "4",
+				"na": "140",
+				"nb": "80",
+				"nn": "220",
+				"r": "2",
+				"s": "3",
+				"p": "10",
+				"q": "15",
+				"x1": "14",
+				"y1": "12",
+				"x2": "126",
+				"y2": "68"
+			},
+			"answers": ["14", "33", "26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les élèves : il porte seulement sur les garçons."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "4",
+				"na": "140",
+				"nb": "80",
+				"nn": "220",
+				"r": "2",
+				"s": "3",
+				"p": "10",
+				"q": "15",
+				"x1": "14",
+				"y1": "12",
+				"x2": "126",
+				"y2": "68"
+			},
+			"answers": ["14", "15", "26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "4",
+				"na": "140",
+				"nb": "80",
+				"nn": "220",
+				"r": "2",
+				"s": "3",
+				"p": "10",
+				"q": "15",
+				"x1": "14",
+				"y1": "12",
+				"x2": "126",
+				"y2": "68"
+			},
+			"answers": ["14", "12", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 0,
+			"variables": {
+				"u": "7",
+				"w": "4",
+				"na": "140",
+				"nb": "80",
+				"nn": "220",
+				"r": "2",
+				"s": "3",
+				"p": "10",
+				"q": "15",
+				"x1": "14",
+				"y1": "12",
+				"x2": "126",
+				"y2": "68"
+			},
+			"answers": ["14", "12", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : on veut un effectif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"na": "60",
+				"nb": "140",
+				"nn": "200",
+				"r": "8",
+				"s": "2",
+				"p": "40",
+				"q": "10",
+				"x1": "24",
+				"y1": "14",
+				"x2": "36",
+				"y2": "126"
+			},
+			"answers": ["24", "14", "38"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"na": "60",
+				"nb": "140",
+				"nn": "200",
+				"r": "8",
+				"s": "2",
+				"p": "40",
+				"q": "10",
+				"x1": "24",
+				"y1": "14",
+				"x2": "36",
+				"y2": "126"
+			},
+			"answers": ["80", "14", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les élèves : il porte seulement sur les filles."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"na": "60",
+				"nb": "140",
+				"nn": "200",
+				"r": "8",
+				"s": "2",
+				"p": "40",
+				"q": "10",
+				"x1": "24",
+				"y1": "14",
+				"x2": "36",
+				"y2": "126"
+			},
+			"answers": ["40", "14", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"na": "60",
+				"nb": "140",
+				"nn": "200",
+				"r": "8",
+				"s": "2",
+				"p": "40",
+				"q": "10",
+				"x1": "24",
+				"y1": "14",
+				"x2": "36",
+				"y2": "126"
+			},
+			"answers": ["24", "20", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les élèves : il porte seulement sur les garçons."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"na": "60",
+				"nb": "140",
+				"nn": "200",
+				"r": "8",
+				"s": "2",
+				"p": "40",
+				"q": "10",
+				"x1": "24",
+				"y1": "14",
+				"x2": "36",
+				"y2": "126"
+			},
+			"answers": ["24", "10", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"na": "60",
+				"nb": "140",
+				"nn": "200",
+				"r": "8",
+				"s": "2",
+				"p": "40",
+				"q": "10",
+				"x1": "24",
+				"y1": "14",
+				"x2": "36",
+				"y2": "126"
+			},
+			"answers": ["24", "14", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "7",
+				"na": "60",
+				"nb": "140",
+				"nn": "200",
+				"r": "8",
+				"s": "2",
+				"p": "40",
+				"q": "10",
+				"x1": "24",
+				"y1": "14",
+				"x2": "36",
+				"y2": "126"
+			},
+			"answers": ["24", "14", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : on veut un effectif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "7",
+				"nn": "400",
+				"na": "280",
+				"nb": "120",
+				"pa": "70",
+				"r": "2",
+				"s": "5",
+				"p": "10",
+				"q": "25",
+				"x1": "28",
+				"y1": "30",
+				"x2": "252",
+				"y2": "90"
+			},
+			"answers": ["28", "30", "58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "7",
+				"nn": "400",
+				"na": "280",
+				"nb": "120",
+				"pa": "70",
+				"r": "2",
+				"s": "5",
+				"p": "10",
+				"q": "25",
+				"x1": "28",
+				"y1": "30",
+				"x2": "252",
+				"y2": "90"
+			},
+			"answers": ["40", "30", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les adhérents : il porte seulement sur les majeurs."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "7",
+				"nn": "400",
+				"na": "280",
+				"nb": "120",
+				"pa": "70",
+				"r": "2",
+				"s": "5",
+				"p": "10",
+				"q": "25",
+				"x1": "28",
+				"y1": "30",
+				"x2": "252",
+				"y2": "90"
+			},
+			"answers": ["10", "30", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "7",
+				"nn": "400",
+				"na": "280",
+				"nb": "120",
+				"pa": "70",
+				"r": "2",
+				"s": "5",
+				"p": "10",
+				"q": "25",
+				"x1": "28",
+				"y1": "30",
+				"x2": "252",
+				"y2": "90"
+			},
+			"answers": ["28", "100", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les adhérents : il porte seulement sur les mineurs."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "7",
+				"nn": "400",
+				"na": "280",
+				"nb": "120",
+				"pa": "70",
+				"r": "2",
+				"s": "5",
+				"p": "10",
+				"q": "25",
+				"x1": "28",
+				"y1": "30",
+				"x2": "252",
+				"y2": "90"
+			},
+			"answers": ["28", "25", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "7",
+				"nn": "400",
+				"na": "280",
+				"nb": "120",
+				"pa": "70",
+				"r": "2",
+				"s": "5",
+				"p": "10",
+				"q": "25",
+				"x1": "28",
+				"y1": "30",
+				"x2": "252",
+				"y2": "90"
+			},
+			"answers": ["28", "30", "140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "7",
+				"nn": "400",
+				"na": "280",
+				"nb": "120",
+				"pa": "70",
+				"r": "2",
+				"s": "5",
+				"p": "10",
+				"q": "25",
+				"x1": "28",
+				"y1": "30",
+				"x2": "252",
+				"y2": "90"
+			},
+			"answers": ["28", "30", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : on veut un effectif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "4",
+				"nn": "400",
+				"na": "160",
+				"nb": "240",
+				"pa": "40",
+				"r": "6",
+				"s": "8",
+				"p": "30",
+				"q": "40",
+				"x1": "48",
+				"y1": "96",
+				"x2": "112",
+				"y2": "144"
+			},
+			"answers": ["48", "96", "144"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "4",
+				"nn": "400",
+				"na": "160",
+				"nb": "240",
+				"pa": "40",
+				"r": "6",
+				"s": "8",
+				"p": "30",
+				"q": "40",
+				"x1": "48",
+				"y1": "96",
+				"x2": "112",
+				"y2": "144"
+			},
+			"answers": ["120", "96", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les adhérents : il porte seulement sur les majeurs."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "4",
+				"nn": "400",
+				"na": "160",
+				"nb": "240",
+				"pa": "40",
+				"r": "6",
+				"s": "8",
+				"p": "30",
+				"q": "40",
+				"x1": "48",
+				"y1": "96",
+				"x2": "112",
+				"y2": "144"
+			},
+			"answers": ["30", "96", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "4",
+				"nn": "400",
+				"na": "160",
+				"nb": "240",
+				"pa": "40",
+				"r": "6",
+				"s": "8",
+				"p": "30",
+				"q": "40",
+				"x1": "48",
+				"y1": "96",
+				"x2": "112",
+				"y2": "144"
+			},
+			"answers": ["48", "160", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les adhérents : il porte seulement sur les mineurs."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "4",
+				"nn": "400",
+				"na": "160",
+				"nb": "240",
+				"pa": "40",
+				"r": "6",
+				"s": "8",
+				"p": "30",
+				"q": "40",
+				"x1": "48",
+				"y1": "96",
+				"x2": "112",
+				"y2": "144"
+			},
+			"answers": ["48", "40", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "4",
+				"nn": "400",
+				"na": "160",
+				"nb": "240",
+				"pa": "40",
+				"r": "6",
+				"s": "8",
+				"p": "30",
+				"q": "40",
+				"x1": "48",
+				"y1": "96",
+				"x2": "112",
+				"y2": "144"
+			},
+			"answers": ["48", "96", "280"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"t": "4",
+				"nn": "400",
+				"na": "160",
+				"nb": "240",
+				"pa": "40",
+				"r": "6",
+				"s": "8",
+				"p": "30",
+				"q": "40",
+				"x1": "48",
+				"y1": "96",
+				"x2": "112",
+				"y2": "144"
+			},
+			"answers": ["48", "96", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : on veut un effectif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "7",
+				"na": "80",
+				"nb": "140",
+				"nn": "220",
+				"r": "3",
+				"s": "11",
+				"p": "15",
+				"q": "55",
+				"x1": "12",
+				"y1": "77",
+				"x2": "68",
+				"y2": "63"
+			},
+			"answers": ["12", "77", "89"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "7",
+				"na": "80",
+				"nb": "140",
+				"nn": "220",
+				"r": "3",
+				"s": "11",
+				"p": "15",
+				"q": "55",
+				"x1": "12",
+				"y1": "77",
+				"x2": "68",
+				"y2": "63"
+			},
+			"answers": ["33", "77", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les clients : il porte seulement sur les paiements par carte."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "7",
+				"na": "80",
+				"nb": "140",
+				"nn": "220",
+				"r": "3",
+				"s": "11",
+				"p": "15",
+				"q": "55",
+				"x1": "12",
+				"y1": "77",
+				"x2": "68",
+				"y2": "63"
+			},
+			"answers": ["15", "77", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "7",
+				"na": "80",
+				"nb": "140",
+				"nn": "220",
+				"r": "3",
+				"s": "11",
+				"p": "15",
+				"q": "55",
+				"x1": "12",
+				"y1": "77",
+				"x2": "68",
+				"y2": "63"
+			},
+			"answers": ["12", "121", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les clients : il porte seulement sur les paiements en espèces."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "7",
+				"na": "80",
+				"nb": "140",
+				"nn": "220",
+				"r": "3",
+				"s": "11",
+				"p": "15",
+				"q": "55",
+				"x1": "12",
+				"y1": "77",
+				"x2": "68",
+				"y2": "63"
+			},
+			"answers": ["12", "55", "89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "7",
+				"na": "80",
+				"nb": "140",
+				"nn": "220",
+				"r": "3",
+				"s": "11",
+				"p": "15",
+				"q": "55",
+				"x1": "12",
+				"y1": "77",
+				"x2": "68",
+				"y2": "63"
+			},
+			"answers": ["12", "77", "154"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "7",
+				"na": "80",
+				"nb": "140",
+				"nn": "220",
+				"r": "3",
+				"s": "11",
+				"p": "15",
+				"q": "55",
+				"x1": "12",
+				"y1": "77",
+				"x2": "68",
+				"y2": "63"
+			},
+			"answers": ["12", "77", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : on veut un effectif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "4",
+				"na": "160",
+				"nb": "80",
+				"nn": "240",
+				"r": "7",
+				"s": "3",
+				"p": "35",
+				"q": "15",
+				"x1": "56",
+				"y1": "12",
+				"x2": "104",
+				"y2": "68"
+			},
+			"answers": ["56", "12", "68"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "4",
+				"na": "160",
+				"nb": "80",
+				"nn": "240",
+				"r": "7",
+				"s": "3",
+				"p": "35",
+				"q": "15",
+				"x1": "56",
+				"y1": "12",
+				"x2": "104",
+				"y2": "68"
+			},
+			"answers": ["84", "12", "68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les clients : il porte seulement sur les paiements par carte."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "4",
+				"na": "160",
+				"nb": "80",
+				"nn": "240",
+				"r": "7",
+				"s": "3",
+				"p": "35",
+				"q": "15",
+				"x1": "56",
+				"y1": "12",
+				"x2": "104",
+				"y2": "68"
+			},
+			"answers": ["35", "12", "68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Mauvais ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "4",
+				"na": "160",
+				"nb": "80",
+				"nn": "240",
+				"r": "7",
+				"s": "3",
+				"p": "35",
+				"q": "15",
+				"x1": "56",
+				"y1": "12",
+				"x2": "104",
+				"y2": "68"
+			},
+			"answers": ["56", "36", "68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tous les clients : il porte seulement sur les paiements en espèces."
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "4",
+				"na": "160",
+				"nb": "80",
+				"nn": "240",
+				"r": "7",
+				"s": "3",
+				"p": "35",
+				"q": "15",
+				"x1": "56",
+				"y1": "12",
+				"x2": "104",
+				"y2": "68"
+			},
+			"answers": ["56", "15", "68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on veut un effectif."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "4",
+				"na": "160",
+				"nb": "80",
+				"nn": "240",
+				"r": "7",
+				"s": "3",
+				"p": "35",
+				"q": "15",
+				"x1": "56",
+				"y1": "12",
+				"x2": "104",
+				"y2": "68"
+			},
+			"answers": ["56", "12", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils ne portent pas sur le même groupe. Additionne les deux effectifs."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"w": "4",
+				"na": "160",
+				"nb": "80",
+				"nn": "240",
+				"r": "7",
+				"s": "3",
+				"p": "35",
+				"q": "15",
+				"x1": "56",
+				"y1": "12",
+				"x2": "104",
+				"y2": "68"
+			},
+			"answers": ["56", "12", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : on veut un effectif."
+			}
+		}
+	]
+}

@@ -1,0 +1,909 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-386"
+	},
+	"title": "Construire un tableau croisé à partir d'un texte : cas 1",
+	"description": "Le texte donne seulement des effectifs.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un lycée compte ${{eval:x1+x2+y1+y2}}$ élèves, dont ${{eval:x1+x2}}$ filles. Il y a ${{eval:x1+y1}}$ internes, dont ${{x1}}$ filles. Les autres élèves sont externes.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{x2}}\nGarçons = {{y1}} ; {{y2}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Interne ; Filles/Externe ; Filles/Total ; Garçons/Interne ; Garçons/Externe ; Garçons/Total ; Total/Interne ; Total/Externe ; Total/Total\n```\n\nComplète.\n\nGarçons internes : $?$\n\nFilles externes : $?$\n\nGarçons externes : $?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "12..80"
+				},
+				{
+					"name": "x2",
+					"expression": "12..80"
+				},
+				{
+					"name": "y1",
+					"expression": "12..80"
+				},
+				{
+					"name": "y2",
+					"expression": "12..80"
+				}
+			],
+			"conditions": [
+				"(y1) - (x1+y1) != 0",
+				"(y1) - (y1+y2) != 0",
+				"(x1+y1) - (y1+y2) != 0",
+				"(x2) - (x1+x2) != 0",
+				"(x2) - (x2+y2) != 0",
+				"(x1+x2) - (x2+y2) != 0",
+				"(y2) - (y1+y2) != 0",
+				"(y2) - (x2+y2) != 0",
+				"(y1+y2) - (x2+y2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le nombre total des internes : retire les filles internes."
+						},
+						{
+							"answer": "{{eval:y1+y2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le nombre total de garçons : on veut seulement les internes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+x2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le nombre total de filles : retire les filles internes."
+						},
+						{
+							"answer": "{{eval:x2+y2}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le nombre total d'externes : on veut seulement les filles."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1+y2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le nombre total de garçons : retire les garçons internes."
+						},
+						{
+							"answer": "{{eval:x2+y2}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le nombre total d'externes : retire les filles externes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Garçons internes : ${{eval:x1+y1}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Filles externes : ${{eval:x1+x2}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x2}} }$.",
+					"Le lycée compte ${{eval:x1+x2+y1+y2}}-{{eval:x1+x2}}={{eval:y1+y2}}$ garçons.",
+					"Garçons externes : ${{eval:y1+y2}}-{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:y2}} }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{x2}}\nGarçons = {{y1}} ; {{y2}}\ncoin: Sexe \\ Régime\n```"
+				]
+			},
+			"hint": "Place d'abord chaque nombre du texte dans le tableau : est-ce une case, un total de ligne ou un total de colonne ?"
+		},
+		{
+			"statement": "Un club compte ${{eval:x1+x2}}$ majeurs et ${{eval:y1+y2}}$ mineurs. Parmi les majeurs, ${{x1}}$ font de la compétition. Chaque adhérent est soit en compétition, soit en loisir. En tout, ${{eval:x2+y2}}$ adhérents sont en loisir.\n\n```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{x2}}\nMineurs = {{y1}} ; {{y2}}\ncoin: Âge \\ Pratique\nmasquer: Majeurs/Compétition ; Majeurs/Loisir ; Majeurs/Total ; Mineurs/Compétition ; Mineurs/Loisir ; Mineurs/Total ; Total/Compétition ; Total/Loisir ; Total/Total\n```\n\nComplète.\n\nMajeurs en loisir : $?$\n\nMineurs en loisir : $?$\n\nMineurs en compétition : $?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "12..80"
+				},
+				{
+					"name": "x2",
+					"expression": "12..80"
+				},
+				{
+					"name": "y1",
+					"expression": "12..80"
+				},
+				{
+					"name": "y2",
+					"expression": "12..80"
+				}
+			],
+			"conditions": [
+				"(x2) - (x1+x2) != 0",
+				"(x2) - (x2+y2) != 0",
+				"(x1+x2) - (x2+y2) != 0",
+				"(y2) - (x2+y2) != 0",
+				"(y2) - (y1+y2) != 0",
+				"(x2+y2) - (y1+y2) != 0",
+				"(y1) - (y1+y2) != 0",
+				"(y1) - (x1+y1) != 0",
+				"(y1+y2) - (x1+y1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+x2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le nombre total de majeurs : retire ceux qui font de la compétition."
+						},
+						{
+							"answer": "{{eval:x2+y2}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le nombre total d'adhérents en loisir : on veut seulement les majeurs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x2+y2}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le nombre total d'adhérents en loisir : retire les majeurs."
+						},
+						{
+							"answer": "{{eval:y1+y2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le nombre total de mineurs : on veut seulement ceux qui sont en loisir."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1+y2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le nombre total de mineurs : retire ceux qui sont en loisir."
+						},
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as donné le nombre total d'adhérents en compétition : retire les majeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Majeurs en loisir : ${{eval:x1+x2}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x2}} }$.",
+					"Mineurs en loisir : ${{eval:x2+y2}}-{{x2}}=\\textcolor{{{color:primary.0}}}{ {{eval:y2}} }$.",
+					"Mineurs en compétition : ${{eval:y1+y2}}-{{y2}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{x2}}\nMineurs = {{y1}} ; {{y2}}\ncoin: Âge \\ Pratique\n```"
+				]
+			},
+			"hint": "Place d'abord chaque nombre du texte dans le tableau : est-ce une case, un total de ligne ou un total de colonne ?"
+		},
+		{
+			"statement": "Un magasin a eu ${{eval:x1+x2+y1+y2}}$ clients. ${{x1}}$ clients ont payé par carte plus de 20 €, et ${{y2}}$ ont payé en espèces moins de 20 €. En tout, ${{eval:x1+x2}}$ clients ont payé par carte. Les autres ont payé en espèces.\n\n```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{x2}}\nEspèces = {{y1}} ; {{y2}}\ncoin: Paiement \\ Montant\nmasquer: Carte/Plus de 20 € ; Carte/Moins de 20 € ; Carte/Total ; Espèces/Plus de 20 € ; Espèces/Moins de 20 € ; Espèces/Total ; Total/Plus de 20 € ; Total/Moins de 20 € ; Total/Total\n```\n\nComplète.\n\nCarte, moins de 20 € : $?$\n\nEspèces, plus de 20 € : $?$\n\nTotal, plus de 20 € : $?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "12..80"
+				},
+				{
+					"name": "x2",
+					"expression": "12..80"
+				},
+				{
+					"name": "y1",
+					"expression": "12..80"
+				},
+				{
+					"name": "y2",
+					"expression": "12..80"
+				}
+			],
+			"conditions": [
+				"(x2) - (x1+x2) != 0",
+				"(x2) - (y1+y2) != 0",
+				"(x1+x2) - (y1+y2) != 0",
+				"(y1) - (y1+y2) != 0",
+				"(y1) - (x1+x2+y1+y2-x1-y2) != 0",
+				"(y1+y2) - (x1+x2+y1+y2-x1-y2) != 0",
+				"(x1+y1) - (x1) != 0",
+				"(x1+y1) - (y1) != 0",
+				"(x1) - (y1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+x2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné tous les paiements par carte : retire ceux de plus de 20 €."
+						},
+						{
+							"answer": "{{eval:y1+y2}}",
+							"label": "Total de l'autre ligne",
+							"message": "Tu as donné le nombre de paiements en espèces : on veut des paiements par carte."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1+y2}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné tous les paiements en espèces : retire ceux de moins de 20 €."
+						},
+						{
+							"answer": "{{eval:x1+x2+y1+y2-x1-y2}}",
+							"label": "Deux cases ensemble",
+							"message": "Tu as retiré du total les deux cases connues : il reste deux cases, pas une seule."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x1+y1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1}}",
+							"label": "Une seule case",
+							"message": "Tu as compté seulement les paiements par carte : ajoute les paiements en espèces."
+						},
+						{
+							"answer": "{{eval:y1}}",
+							"label": "Autre case seule",
+							"message": "Tu as compté seulement les paiements en espèces : ajoute les paiements par carte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Carte, moins de 20 € : ${{eval:x1+x2}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x2}} }$.",
+					"Nombre total de paiements en espèces : ${{eval:x1+x2+y1+y2}}-{{eval:x1+x2}}={{eval:y1+y2}}$.",
+					"Espèces, plus de 20 € : ${{eval:y1+y2}}-{{y2}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
+					"Total, plus de 20 € : ${{x1}}+{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x1+y1}} }$.",
+					"```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{x2}}\nEspèces = {{y1}} ; {{y2}}\ncoin: Paiement \\ Montant\n```"
+				]
+			},
+			"hint": "Place d'abord chaque nombre du texte dans le tableau : est-ce une case, un total de ligne ou un total de colonne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "53",
+				"x2": "31",
+				"y1": "62",
+				"y2": "18"
+			},
+			"answers": ["62", "31", "18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "53",
+				"x2": "31",
+				"y1": "62",
+				"y2": "18"
+			},
+			"answers": ["115", "31", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total des internes : retire les filles internes."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "53",
+				"x2": "31",
+				"y1": "62",
+				"y2": "18"
+			},
+			"answers": ["80", "31", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de garçons : on veut seulement les internes."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "53",
+				"x2": "31",
+				"y1": "62",
+				"y2": "18"
+			},
+			"answers": ["62", "84", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de filles : retire les filles internes."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "53",
+				"x2": "31",
+				"y1": "62",
+				"y2": "18"
+			},
+			"answers": ["62", "49", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'externes : on veut seulement les filles."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "53",
+				"x2": "31",
+				"y1": "62",
+				"y2": "18"
+			},
+			"answers": ["62", "31", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de garçons : retire les garçons internes."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "53",
+				"x2": "31",
+				"y1": "62",
+				"y2": "18"
+			},
+			"answers": ["62", "31", "49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'externes : retire les filles externes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "21",
+				"x2": "80",
+				"y1": "24",
+				"y2": "58"
+			},
+			"answers": ["24", "80", "58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "21",
+				"x2": "80",
+				"y1": "24",
+				"y2": "58"
+			},
+			"answers": ["45", "80", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total des internes : retire les filles internes."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "21",
+				"x2": "80",
+				"y1": "24",
+				"y2": "58"
+			},
+			"answers": ["82", "80", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de garçons : on veut seulement les internes."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "21",
+				"x2": "80",
+				"y1": "24",
+				"y2": "58"
+			},
+			"answers": ["24", "101", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de filles : retire les filles internes."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "21",
+				"x2": "80",
+				"y1": "24",
+				"y2": "58"
+			},
+			"answers": ["24", "138", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'externes : on veut seulement les filles."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "21",
+				"x2": "80",
+				"y1": "24",
+				"y2": "58"
+			},
+			"answers": ["24", "80", "82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de garçons : retire les garçons internes."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "21",
+				"x2": "80",
+				"y1": "24",
+				"y2": "58"
+			},
+			"answers": ["24", "80", "138"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'externes : retire les filles externes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "19",
+				"x2": "76",
+				"y1": "39",
+				"y2": "16"
+			},
+			"answers": ["76", "16", "39"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "19",
+				"x2": "76",
+				"y1": "39",
+				"y2": "16"
+			},
+			"answers": ["95", "16", "39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de majeurs : retire ceux qui font de la compétition."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "19",
+				"x2": "76",
+				"y1": "39",
+				"y2": "16"
+			},
+			"answers": ["92", "16", "39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'adhérents en loisir : on veut seulement les majeurs."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "19",
+				"x2": "76",
+				"y1": "39",
+				"y2": "16"
+			},
+			"answers": ["76", "92", "39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'adhérents en loisir : retire les majeurs."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "19",
+				"x2": "76",
+				"y1": "39",
+				"y2": "16"
+			},
+			"answers": ["76", "55", "39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de mineurs : on veut seulement ceux qui sont en loisir."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "19",
+				"x2": "76",
+				"y1": "39",
+				"y2": "16"
+			},
+			"answers": ["76", "16", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de mineurs : retire ceux qui sont en loisir."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "19",
+				"x2": "76",
+				"y1": "39",
+				"y2": "16"
+			},
+			"answers": ["76", "16", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'adhérents en compétition : retire les majeurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "23",
+				"x2": "67",
+				"y1": "65",
+				"y2": "20"
+			},
+			"answers": ["67", "20", "65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "23",
+				"x2": "67",
+				"y1": "65",
+				"y2": "20"
+			},
+			"answers": ["90", "20", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de majeurs : retire ceux qui font de la compétition."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "23",
+				"x2": "67",
+				"y1": "65",
+				"y2": "20"
+			},
+			"answers": ["87", "20", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'adhérents en loisir : on veut seulement les majeurs."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "23",
+				"x2": "67",
+				"y1": "65",
+				"y2": "20"
+			},
+			"answers": ["67", "87", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'adhérents en loisir : retire les majeurs."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "23",
+				"x2": "67",
+				"y1": "65",
+				"y2": "20"
+			},
+			"answers": ["67", "85", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de mineurs : on veut seulement ceux qui sont en loisir."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "23",
+				"x2": "67",
+				"y1": "65",
+				"y2": "20"
+			},
+			"answers": ["67", "20", "85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de mineurs : retire ceux qui sont en loisir."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "23",
+				"x2": "67",
+				"y1": "65",
+				"y2": "20"
+			},
+			"answers": ["67", "20", "88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total d'adhérents en compétition : retire les majeurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "42",
+				"x2": "23",
+				"y1": "66",
+				"y2": "19"
+			},
+			"answers": ["23", "66", "108"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "42",
+				"x2": "23",
+				"y1": "66",
+				"y2": "19"
+			},
+			"answers": ["65", "66", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné tous les paiements par carte : retire ceux de plus de 20 €."
+			}
+		},
+		{
+			"description": "Total de l'autre ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "42",
+				"x2": "23",
+				"y1": "66",
+				"y2": "19"
+			},
+			"answers": ["85", "66", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de paiements en espèces : on veut des paiements par carte."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "42",
+				"x2": "23",
+				"y1": "66",
+				"y2": "19"
+			},
+			"answers": ["23", "85", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné tous les paiements en espèces : retire ceux de moins de 20 €."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "42",
+				"x2": "23",
+				"y1": "66",
+				"y2": "19"
+			},
+			"answers": ["23", "89", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré du total les deux cases connues : il reste deux cases, pas une seule."
+			}
+		},
+		{
+			"description": "Une seule case",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "42",
+				"x2": "23",
+				"y1": "66",
+				"y2": "19"
+			},
+			"answers": ["23", "66", "42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les paiements par carte : ajoute les paiements en espèces."
+			}
+		},
+		{
+			"description": "Autre case seule",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "42",
+				"x2": "23",
+				"y1": "66",
+				"y2": "19"
+			},
+			"answers": ["23", "66", "66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les paiements en espèces : ajoute les paiements par carte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "27",
+				"x2": "40",
+				"y1": "19",
+				"y2": "62"
+			},
+			"answers": ["40", "19", "46"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "27",
+				"x2": "40",
+				"y1": "19",
+				"y2": "62"
+			},
+			"answers": ["67", "19", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné tous les paiements par carte : retire ceux de plus de 20 €."
+			}
+		},
+		{
+			"description": "Total de l'autre ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "27",
+				"x2": "40",
+				"y1": "19",
+				"y2": "62"
+			},
+			"answers": ["81", "19", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de paiements en espèces : on veut des paiements par carte."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "27",
+				"x2": "40",
+				"y1": "19",
+				"y2": "62"
+			},
+			"answers": ["40", "81", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné tous les paiements en espèces : retire ceux de moins de 20 €."
+			}
+		},
+		{
+			"description": "Deux cases ensemble",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "27",
+				"x2": "40",
+				"y1": "19",
+				"y2": "62"
+			},
+			"answers": ["40", "59", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré du total les deux cases connues : il reste deux cases, pas une seule."
+			}
+		},
+		{
+			"description": "Une seule case",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "27",
+				"x2": "40",
+				"y1": "19",
+				"y2": "62"
+			},
+			"answers": ["40", "19", "27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les paiements par carte : ajoute les paiements en espèces."
+			}
+		},
+		{
+			"description": "Autre case seule",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "27",
+				"x2": "40",
+				"y1": "19",
+				"y2": "62"
+			},
+			"answers": ["40", "19", "19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les paiements en espèces : ajoute les paiements par carte."
+			}
+		}
+	]
+}
