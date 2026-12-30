@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste validée ; paquets du groupe « Le tableau croisé » validés (6 modèles à créer).
-- **Prochaine action** : proposer les paquets du groupe « Fréquences marginales et conditionnelles ».
-- **En attente de David** : rien.
+- **État** : liste validée ; paquets du groupe « Le tableau croisé » validés, ceux du second groupe proposés.
+- **Prochaine action** : après validation, écrire les 10 modèles neufs (étape 3).
+- **En attente de David** : valider les paquets du second groupe (étape 2).
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
@@ -88,3 +88,30 @@ paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
    - Me tester, à créer : le texte donne des effectifs ; le texte donne un pourcentage pour chaque groupe.
 
 Écarté : `23ceafb0` (finit par une probabilité, sert au chapitre de probabilités).
+
+**Fréquences marginales et conditionnelles : proposé le 2026-12-30, à valider.** 4 modèles à créer.
+
+7. Par quel effectif diviser
+   - M'entraîner : `493cd55b`, `0757d69d`*, et les deux modèles neufs.
+   - Me tester, à créer, mêmes choix : la phrase porte sur un seul groupe (« les filles représentent 45 % des internes ») ;
+     elle porte sur toute la population (« 8 % des élèves sont des filles internes »).
+8. Fréquence marginale
+   - M'entraîner : `d64946e4`, `62105594`.
+   - Me tester : `62105594` (un seul type de question).
+9. Fréquence conditionnelle
+   - M'entraîner : `ba16b4f4`, `ed96107e`, `da6cc44d`_, `51fb2b84`_.
+   - Me tester : le groupe est une ligne, `da6cc44d`* ; une colonne, `51fb2b84`*.
+10. Choisir la phrase qui décrit une fréquence
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer, tableau et calcul donnés, mêmes choix : le calcul divise par l'effectif d'un groupe ; il divise par
+      l'effectif total.
+11. Choisir les fréquences pour comparer deux groupes
+    - M'entraîner et me tester : `f60a9ce4`* (un seul type de question).
+12. Comparer deux groupes
+    - M'entraîner : `b08b60c8`_, `3aa81edd`_, `89c00d7b`.
+    - Me tester : groupes en lignes, `b08b60c8`* ; en colonnes, `3aa81edd`*.
+
+`89c00d7b` : la conclusion est toujours « protège », donc seulement pour s'entraîner. Écartés : `9aef163b` et `bb9b2cc5`* (vrai ou
+faux de cours), `9bedbaf4`* (diagrammes), `2745226e` et `77d6fedc` (probabilités, chapitre voisin).
+
+**Total : 10 modèles à créer.**
