@@ -1,0 +1,341 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-345"
+	},
+	"title": "Comparer deux images avec un tableau de variations : cas 2",
+	"description": "Deux intervalles, on peut conclure.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nQue peut-on dire de $f({{m}})$ et $f({{n}})$ ?\n\n```choix\nmelanger: non\n- $f({{m}})<f({{n}})$\n- $f({{m}})>f({{n}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-10..-8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+5"
+				},
+				{
+					"name": "p",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "6..8"
+				},
+				{
+					"name": "r",
+					"expression": "-5..-3"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "j",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+k"
+				},
+				{
+					"name": "n",
+					"expression": "eval:c+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Inégalité à l'envers",
+							"message": "Encadre chaque image avec les valeurs du tableau, puis compare les deux encadrements."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion refusée",
+							"message": "Les deux encadrements ne se chevauchent pas : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ est dans $\\left[{{a}}\\,;{{b}}\\right]$ : ${{p}}<f({{m}})<{{q}}$.",
+					"${{n}}$ est dans $\\left[{{c}}\\,;{{d}}\\right]$ : ${{r}}<f({{n}})<{{t}}$.",
+					"Toutes les valeurs du premier encadrement sont plus grandes : $f({{m}})>f({{n}})$."
+				]
+			},
+			"hint": "Les deux nombres sont-ils dans un même intervalle où $f$ garde le même sens ? Sinon, encadre chaque image."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nQue peut-on dire de $f({{m}})$ et $f({{n}})$ ?\n\n```choix\nmelanger: non\n- $f({{m}})<f({{n}})$\n- $f({{m}})>f({{n}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-10..-8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+5"
+				},
+				{
+					"name": "p0",
+					"expression": "3..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:-p0"
+				},
+				{
+					"name": "q0",
+					"expression": "6..8"
+				},
+				{
+					"name": "q",
+					"expression": "eval:-q0"
+				},
+				{
+					"name": "r0",
+					"expression": "-5..-3"
+				},
+				{
+					"name": "r",
+					"expression": "eval:-r0"
+				},
+				{
+					"name": "t0",
+					"expression": "0..2"
+				},
+				{
+					"name": "t",
+					"expression": "eval:-t0"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "j",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+k"
+				},
+				{
+					"name": "n",
+					"expression": "eval:c+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité à l'envers",
+							"message": "Encadre chaque image avec les valeurs du tableau, puis compare les deux encadrements."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion refusée",
+							"message": "Les deux encadrements ne se chevauchent pas : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ est dans $\\left[{{a}}\\,;{{b}}\\right]$ : ${{q}}<f({{m}})<{{p}}$.",
+					"${{n}}$ est dans $\\left[{{c}}\\,;{{d}}\\right]$ : ${{t}}<f({{n}})<{{r}}$.",
+					"Toutes les valeurs du premier encadrement sont plus petites : $f({{m}})<f({{n}})$."
+				]
+			},
+			"hint": "Les deux nombres sont-ils dans un même intervalle où $f$ garde le même sens ? Sinon, encadre chaque image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-9",
+				"p": "3",
+				"q": "7",
+				"r": "-4",
+				"t": "1",
+				"k": "2",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"m": "-7",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-9",
+				"p": "3",
+				"q": "7",
+				"r": "-4",
+				"t": "1",
+				"k": "2",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"m": "-7",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Encadre chaque image avec les valeurs du tableau, puis compare les deux encadrements."
+			}
+		},
+		{
+			"description": "Conclusion refusée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-9",
+				"p": "3",
+				"q": "7",
+				"r": "-4",
+				"t": "1",
+				"k": "2",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"m": "-7",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux encadrements ne se chevauchent pas : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"p0": "3",
+				"q0": "7",
+				"r0": "-4",
+				"t0": "1",
+				"k": "2",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-3",
+				"q": "-7",
+				"r": "4",
+				"t": "-1",
+				"m": "-7",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"p0": "3",
+				"q0": "7",
+				"r0": "-4",
+				"t0": "1",
+				"k": "2",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-3",
+				"q": "-7",
+				"r": "4",
+				"t": "-1",
+				"m": "-7",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Encadre chaque image avec les valeurs du tableau, puis compare les deux encadrements."
+			}
+		},
+		{
+			"description": "Conclusion refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"p0": "3",
+				"q0": "7",
+				"r0": "-4",
+				"t0": "1",
+				"k": "2",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-3",
+				"q": "-7",
+				"r": "4",
+				"t": "-1",
+				"m": "-7",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux encadrements ne se chevauchent pas : on peut conclure."
+			}
+		}
+	]
+}
