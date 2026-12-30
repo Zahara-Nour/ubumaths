@@ -10,7 +10,7 @@ status: étape 2, les paquets
 
 - **État** : relevé en prod fait ; liste de 23 objectifs validée.
 - **Prochaine action** : étape 2, les deux paquets, groupe par groupe, en commençant par « Courbe, signe et variations ».
-- **En attente de David** : rien.
+- **En attente de David** : les paquets du groupe « Courbe, signe et variations ».
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
@@ -83,3 +83,33 @@ Démarche : skill `/objectifs-chapitre`.
 - 2-363 est un approfondissement : pas d'objectif, il reste dans « Pour aller plus loin ».
 - Graphiquement ou par le calcul : un seul objectif, la réponse étant la même.
 - 5, 8, 9 et 21 à 23 ne viennent d'aucun point propre : ils prolongent les variations et les équations.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Courbe, signe et variations : proposé le 2026-12-30, pas validé.** 13 modèles à créer.
+
+1. Reconnaître la courbe
+   - M'entraîner : `5eec6d7d`, `1be27ddc`, O1a, O1b.
+   - Me tester, à créer, même énoncé (une courbe, choisir sa fonction) : O1a, carré, valeur absolue ou inverse ; O1b,
+     racine carrée ou cube.
+2. Calculer une image
+   - M'entraîner : `3ef15b69` (valeur absolue), O2a à O2c.
+   - Me tester, à créer : O2a, carré ou cube d'un nombre négatif ; O2b, inverse d'une fraction ou d'un décimal ; O2c,
+     racine carrée d'un décimal ou d'une fraction.
+3. Donner le signe d'une expression
+   - M'entraîner : `71c7933f`, `23908ef7`, `0cecc7f2`, O3a à O3c.
+   - Me tester, à créer, même énoncé et mêmes cinq choix : O3a, jamais nulle (x² + 3, −2|x| − 1) ; O3b, nulle pour une
+     valeur (−3x², (x − 2)²) ; O3c, avec un inverse (−2/x pour x < 0).
+4. Donner le sens de variation sur un intervalle
+   - M'entraîner : `a1cd5403`, `752c6c5e`, O4a, O4b.
+   - Me tester, à créer, même énoncé, choix « croissante », « décroissante », « ni l'un ni l'autre » : O4a, carré ou
+     valeur absolue, intervalle contenant 0 compris ; O4b, inverse, racine carrée ou cube.
+5. Trouver le minimum et le maximum sur un intervalle
+   - M'entraîner : O5a à O5c (aucun modèle existant ne part de la fonction).
+   - Me tester, à créer, même énoncé : O5a, carré ou valeur absolue, 0 dans l'intervalle ; O5b, carré ou valeur absolue,
+     0 hors de l'intervalle ; O5c, inverse, racine carrée ou cube.
+
+Pas pris : `602bd8d7` et `1048e462` mélangent courbe, image, définition et variations ; ils restent dans Cours et Bilan.
+`e372112e` donne le tableau de variations : chapitre « variations et extrémums ». `7407f328` est de 3e (Préparation).
