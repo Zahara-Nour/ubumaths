@@ -10,12 +10,17 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 finie le même jour : les paquets
-  des 6 groupes validés (49 modèles à créer, 5 publiés à retoucher). Étape 3 commencée : écrire les modèles.
-- **En attente de David** : rien.
-- **Prochaine action** : écrire les modèles du groupe 1 (`scripts/questions/2de-objectifs-statistiques-…`), un dossier par groupe.
+- **État** : étapes 1 et 2 validées. Étape 3 : les 49 modèles sont écrits (6 dossiers
+  `scripts/questions/2de-objectifs-statistiques-*`), specs vertes, simulation verte, vus à l'écran au format iPhone (base
+  locale). Les 5 publiés sont retouchés (`…-publies`), migration de contenu générée (`20261230121257`), pas encore appliquée.
+- **En attente de David** : créer les 49 brouillons en prod (`create-questions --publier`, `--dir` en chemin absolu de ce
+  worktree : les ids s'écrivent dans les fichiers).
+- **Prochaine action** : ids commités, puis `migration-rangement.ts` sur les 6 dossiers (une seule migration), tests,
+  `security-auditor`, une seule PR, merge, `db:migrate`, puis relecture de David dans `/dev/modeles`.
+- **Ne plus lancer g1.py à g6.py ni publies.py** une fois les ids écrits : corriger le JSON.
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
-  chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
+  chapitres de ces niveaux : créer à côté, jamais découper sur place. Graphique de statistiques dans une proposition de choix :
+  coupé à droite sur téléphone ; les mettre dans l'énoncé, « Graphique 1, 2, 3 » (O12a, O12b). `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-statistiques`, `feat/objectifs-2de-statistiques`.
 
