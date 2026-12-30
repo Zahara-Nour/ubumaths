@@ -13,7 +13,7 @@ _Mis à jour le 2026-12-30._
 - **État** : étapes 1 et 2 validées par David (2026-12-29) : 29 objectifs en 7 groupes (n° 14 retiré, les autres gardent
   leur numéro). Étape 3 : les 60 modèles sont en prod, en brouillon (dossiers
   `scripts/questions/2de-objectifs-multiples-<groupe>/`, ids dans les fichiers). Migration de rangement
-  `20261230063427`, testée.
+  `20261230065935`, testée.
 - **Prochaine action** : PR de rangement mergée, puis `db:migrate`, puis `garde-niveaux-tags.ts` et relecture dans `/dev/modeles`.
 - **En attente de David** : la relecture, une fois les modèles rangés.
 - **Ne plus relancer les générateurs `.py`** : ils effaceraient les ids des fichiers. Corriger les JSON, puis
