@@ -9,13 +9,17 @@ status: en cours (étape 3, modèles)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : étape 3, les 67 modèles sont écrits, vérifiés (specs, sondes, simulation prod) et vus à l'écran, six dossiers
-  `scripts/questions/2de-objectifs-vecteurs-*`. Suite : PR mergée → David crée les brouillons en prod → commiter les ids → migration
-  de rangement → relecture de David dans `/dev/modeles`. Une fois les ids écrits, corriger les JSON, ne plus relancer les `gN.py`.
-- **En attente de David** : rien.
+- **Prochaine action** : PR #4879 (les 67 modèles) à merger **à la main** (`gh pr merge 4879 --merge`, CI verte lue : son diff dépasse
+  20 000 lignes, `pr:merger` s'arrête). Puis ids commités → migration de rangement (six `--dir`, `--nom 2de-objectifs-vecteurs`) →
+  relecture dans `/dev/modeles` → publication → `python3 docs/wip/questions/objectifs-2de-vecteurs/objectifs.py`, qui écrit
+  `scripts/objectifs/chapitres/2-vecteurs.json` (essayé : 30 objectifs, tous les modèles servent). Une fois les ids écrits,
+  corriger les JSON, ne plus relancer les `gN.py`.
+- **En attente de David** : créer les 67 brouillons en prod (`create-questions --publier` sur les six dossiers), après la CI verte.
+- **Séries à retirer (étape 5, à faire valider)** : les 7 « Applications » et les 2 « Problèmes » hors « Pour aller plus loin » ; tous
+  leurs modèles sont dans un objectif.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs-rangement`.
 
 Démarche : skill `/objectifs-chapitre`.
 
