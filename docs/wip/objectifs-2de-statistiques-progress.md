@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 en cours : les paquets.
 - **En attente de David** : valider les paquets, un groupe à la fois.
-- **Prochaine action** : paquets des groupes 3 à 6 (groupes 1 et 2 validés).
+- **Prochaine action** : paquets des groupes 4 à 6 (groupes 1 à 3 validés).
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
@@ -150,7 +150,7 @@ Sans `2` dans leurs niveaux : `8d89ae4e`, `fd34227a` (3e).
 
 Écartés : `ef92701a` (mêle 8 et 9), `6b2b7055` (mêle 7 et 21 ; à revoir au groupe « Comparer deux séries »).
 
-**Représenter une série regroupée en classes : proposé le 2026-12-30, à valider.** 10 modèles à créer, et un coup de pouce à
+**Représenter une série regroupée en classes : validé par David le 2026-12-30.** 10 modèles à créer, et un coup de pouce à
 ajouter à `7ca1d2da`, qui ne sert que dans ce chapitre.
 
 10. Lire un histogramme
@@ -174,3 +174,23 @@ Sans `2` dans ses niveaux : `6acde723` (3e).
 
 Écartés : `7a56029d` (mêle 13, 14 et l'écart interquartile), `d1053c70` (mêle 10, 16, 17 et 18), `77305937` (classes
 d'amplitudes différentes, hors du programme de 2de).
+
+**Moyenne et médiane d'une série regroupée en classes : proposé le 2026-12-30, à valider.** 4 modèles à créer. Quatre modèles
+publiés à retoucher sans changer les questions, car ils ne servent que dans ce chapitre : un coup de pouce pour `03d8f171`,
+`90e2e7d8`, `b7c71958` et `8d94fd69` ; tableau remis en colonne pour les trois derniers (cinq classes en largeur, coupées sur
+téléphone).
+
+15. Moyenne à partir des moyennes des classes
+    - M'entraîner : `03d8f171`, et un modèle neuf (deux groupes d'effectifs différents, seulement ici).
+    - Me tester : `03d8f171`.
+16. Moyenne avec les centres des classes
+    - M'entraîner : `90e2e7d8`, et le modèle neuf.
+    - Me tester : `90e2e7d8` ; à créer : la série est donnée par un histogramme.
+17. Classe médiane
+    - M'entraîner : `b7c71958`, et le modèle neuf.
+    - Me tester : `b7c71958` ; à créer : la classe médiane n'est ni celle du plus grand effectif, ni celle du milieu.
+18. Estimer la médiane
+    - M'entraîner : `8d94fd69`, `1e52357e`, et le modèle neuf.
+    - Me tester : `8d94fd69` (classe médiane donnée) ; à créer : classe médiane à trouver d'abord.
+
+Écartés : `87b78c87` (méthodes mêlées), `d1053c70` (mêle 10, 16, 17 et 18).
