@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Primitives et équations différentielles » (Tle complémentaires)
 date: 2026-12-30
-status: en cours (étape 1, liste à valider)
+status: en cours (étape 2, paquets)
 ---
 
 # Objectifs du chapitre « Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 1. Relevé fait en prod, liste de 23 objectifs proposée, rien de codé.
-- **Prochaine action** : après validation de la liste, proposer les paquets du groupe « Trouver une primitive ».
-- **En attente de David** : la validation de la liste (étape 1).
+- **État** : étape 2. Liste de 23 objectifs validée, paquets à proposer groupe par groupe, rien de codé.
+- **Prochaine action** : proposer les paquets du groupe « Trouver une primitive ».
+- **En attente de David** : rien.
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
@@ -27,7 +27,7 @@ Chapitre voisin de Tle spé : [objectifs-tspe-equa-diff](../archive/wip/objectif
 - Dans l'ordre de l'année, le logarithme est vu avant ce chapitre ; les intégrales viennent après.
 - BO : seulement les formes 2uu′, u′eᵘ et u′/u ; équations y′ = ay et y′ = ay + b ; ni sinus ni cosinus.
 
-## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle, 3, 21 et 23 compris)
 
 **Trouver une primitive**
 
