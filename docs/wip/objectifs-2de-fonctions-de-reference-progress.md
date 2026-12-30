@@ -9,8 +9,8 @@ status: étape 2, les paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 23 objectifs validée.
-- **Prochaine action** : étape 2, les deux paquets : groupes 1 à 3 validés, groupe 4 proposé, puis groupe 5.
-- **En attente de David** : les paquets du groupe « Inéquations ».
+- **Prochaine action** : étape 2, les deux paquets : groupes 1 à 4 validés, groupe 5 proposé ; puis étape 3, écrire les 56 modèles.
+- **En attente de David** : les paquets du groupe « Utiliser les fonctions de référence ».
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
@@ -158,7 +158,7 @@ Même énoncé partout : « Résous dans ℝ l'équation … ».
 - Pas pris : `ac9579d6`, qui mêle x² = a et (x − c)² = k ; `62b99aa7`, dont les deux cases supposent deux solutions ;
   `419887ff` et `b0ef6947`, du type a/x = b.
 
-**Inéquations : proposé le 2026-12-30, pas validé.** 13 modèles à créer. Même énoncé partout : « Résous dans ℝ
+**Inéquations : validé par David le 2026-12-30.** 13 modèles à créer. Même énoncé partout : « Résous dans ℝ
 l'inéquation … » ; les quatre signes tirés au hasard quand le cas le permet.
 
 15. x² < k
@@ -181,3 +181,26 @@ l'inéquation … » ; les quatre signes tirés au hasard quand le cas le permet
     - Me tester, à créer : O19a, k positif ; O19b, k négatif.
 
 `0242d128`, `940ca40d` et `cba265e8` (|x − a| ⩽ r) servent au chapitre « nombres réels » : pas pris.
+
+**Utiliser les fonctions de référence : proposé le 2026-12-30, pas validé.** 11 modèles à créer.
+
+20. Dire combien de solutions a f(x) = k
+    - M'entraîner : O20a, O20b (aucun modèle de 2de).
+    - Me tester, à créer, même énoncé et mêmes choix (aucune, une, deux) : O20a, carré ou valeur absolue, k positif, nul ou
+      négatif ; O20b, inverse, racine carrée ou cube.
+21. Résoudre une équation comme 2x² + 3 = 11
+    - M'entraîner : `2a249385`, `419887ff` et `b0ef6947` (a/x = b), O21a à O21c.
+    - Me tester, à créer, même énoncé : O21a, avec x² ou |x|, deux solutions ou aucune ; O21b, avec 1/x ; O21c, avec √x ou
+      x³.
+22. Résoudre une inéquation comme 2x² + 3 < 11
+    - M'entraîner : `d86c9577`, O22a à O22c.
+    - Me tester, à créer, même énoncé : O22a, avec x² ou |x|, coefficient positif ; O22b, avec √x ou x³, coefficient
+      positif ; O22c, coefficient négatif, le sens change (−2x² + 5 > −3).
+23. Résoudre un problème concret
+    - M'entraîner : `ee4937fa`, O23a à O23c.
+    - Me tester, à créer, une seule question, sans étapes : O23a, une équation (aire, volume ou chute) ; O23b, une
+      inéquation avec un carré, longueur positive ; O23c, une inéquation avec un inverse (durée et vitesse, prix par
+      personne).
+
+- Pas d'inéquation du type a/x + c < k : trop longue pour la 2de, le tableau de signes d'un quotient est à un autre chapitre.
+- `f60a19d4` (nombre de solutions de x² = a) est de 3e : pas pris.
