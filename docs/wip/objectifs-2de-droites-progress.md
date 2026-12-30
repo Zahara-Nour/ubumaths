@@ -10,7 +10,7 @@ status: en cours (étape 2, paquets)
 
 - **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 en cours.
 - **Prochaine action** : étape 2 : les deux paquets, groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe « Trouver une équation de droite » (les groupes 1 à 3 sont validés).
+- **En attente de David** : la validation des paquets du groupe « Points alignés, droites parallèles ou sécantes » (les groupes 1 à 4 sont validés).
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
@@ -171,7 +171,7 @@ Pas pris : `2b8bcfaf` (méthode, reste dans sa série) ; `ddc60d24` (second degr
 
 Pas pris : `dc5d7cb6` (tracer avec un point et la pente) : ses niveaux sont ceux de 1re, sans la 2de.
 
-**Trouver une équation de droite : PROPOSÉ le 2026-12-30, pas encore validé.** 10 modèles à créer. Toute équation juste est
+**Trouver une équation de droite : validé par David le 2026-12-30.** 10 modèles à créer. Toute équation juste est
 acceptée, réduite ou cartésienne.
 
 15. Par deux points
@@ -194,3 +194,26 @@ acceptée, réduite ou cartésienne.
       d'équation x = k ou y = k.
 
 Pas pris : `10b57514` et `2fb4c1b9` (méthodes, restent dans leur série).
+
+**Points alignés, droites parallèles ou sécantes : PROPOSÉ le 2026-12-30, pas encore validé.** 9 modèles à créer.
+
+20. Dire si trois points sont alignés
+    - M'entraîner : `6514d084`, `7a3b209d`, O20a.
+    - Me tester, à créer : O20a, « coche les points alignés avec A et B », coordonnées seules, méthode au choix de l'élève.
+21. Dire si deux droites sont parallèles ou sécantes avec leurs équations
+    - M'entraîner : `c23f5a94`, `336451af`, O21a, O21b, O21c.
+    - Me tester, à créer, même énoncé, trois choix (sécantes, parallèles et distinctes, confondues) : O21a, deux
+      équations réduites ; O21b, deux cartésiennes ; O21c, une de chaque sorte, x = k comprise.
+22. Calculer le point d'intersection
+    - M'entraîner : `718b7183`, O22a, O22b.
+    - Me tester, à créer, même énoncé : O22a, deux équations réduites, réponses entières ou fractions ; O22b, l'une des
+      droites est parallèle à un axe. Pas de système d'équations cartésiennes : hors programme de 2de.
+23. Lire le point d'intersection sur un graphique
+    - M'entraîner : `b04072b2`, O23a.
+    - Me tester, à créer : O23a, le point tombe sur le quadrillage.
+24. Trouver un nombre pour que des points soient alignés ou des droites parallèles
+    - M'entraîner : `6514d084`, `7a3b209d`, `c23f5a94`, `f53ad892` (leurs variations à paramètre), O24a, O24b.
+    - Me tester, à créer : O24a, une coordonnée pour un alignement ; O24b, un coefficient pour deux droites parallèles.
+
+Pas pris : `2533b84a` et `b1176362` (méthodes, restent dans leur série) ; `2a98fb0b` (au-dessus, en dessous : chapitre des
+équations et inéquations).
