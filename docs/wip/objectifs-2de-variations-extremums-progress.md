@@ -10,14 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : listes et paquets validés ; les 42 modèles sont écrits (5 dossiers `scripts/questions/2de-objectifs-variations-*`,
-  112 variations, 486 specs vertes), rien en base.
-- **Prochaine action** : PR des fichiers mergée, puis David crée les brouillons (`create-questions.ts --publier`, un dossier à la
-  fois) ; commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication.
-- **En attente de David** : la création des brouillons, une fois la PR mergée.
+- **État** : les 42 modèles sont en brouillon en prod, ids commités ; migration de rangement
+  `20261230122249_questions_2de_objectifs_variations_rangement_tags.sql` écrite, test d'intégration vert.
+- **Prochaine action** : merger la PR de rangement, `db:migrate`, puis donner à David les adresses de relecture `/dev/modeles`.
+- **En attente de David** : rien ; ensuite la relecture, puis la publication.
 - **Pièges en cours** : une fois les ids écrits, ne plus relancer `g1.py` à `g5.py`. Une plage `a..b;pas` n'est pas comprise par le
   générateur (le pas est ignoré) : écrire la liste `50|100|150`.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums-rangement`.
 
 Démarche : skill `/objectifs-chapitre`.
 
