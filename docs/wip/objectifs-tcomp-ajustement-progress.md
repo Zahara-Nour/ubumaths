@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
-- **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : valider les paquets du groupe E.
+- **État** : liste (24 objectifs) et paquets des groupes A à E validés par David le 2026-12-30 ; 18 modèles à créer.
+- **Prochaine action** : étape 3, écrire les 18 modèles (B : 5, C : 3, D : 1, E : 9), deux coups de pouce (`a6cc7712`, `860f59fc`).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -160,7 +160,7 @@ bonne réponse se reconnait à sa forme). Dans aucun paquet : `a7bd6deb` (Cours)
 paquet : `814ef673` (droite de Mayer, hors programme de Tle complémentaire), `a573d517` (mélange les n° 14 et 15),
 `387e71e4` (Méthodes).
 
-**E. Le changement de variable : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** 9 à créer (18 en tout, groupes A à E), aucun coup de
+**E. Le changement de variable : validé par David le 2026-12-30.** 9 à créer (18 en tout, groupes A à E), aucun coup de
 pouce à ajouter.
 
 19. Choisir le changement de variable qui permet un ajustement par une droite
