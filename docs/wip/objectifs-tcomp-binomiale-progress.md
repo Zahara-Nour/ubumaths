@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé fait, liste de 31 objectifs proposée.
-- **Prochaine action** : dès la liste validée, préparer les paquets groupe par groupe (étape 2).
-- **En attente de David** : validation de la liste (étape 1).
+- **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2), en commençant par le groupe 1.
+- **En attente de David** : rien.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -28,7 +28,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 - 29 points du programme : 25 attendus, 4 approfondissements (démonstrations TCOMP-304, 305, 306, 369).
 - Séries : [`T_COMP-binomiale.json`](../../scripts/series/chapitres/T_COMP-binomiale.json).
 
-## Étape 1 : la liste (proposée le 2026-12-30, pas encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Épreuves répétées et loi uniforme**
 
