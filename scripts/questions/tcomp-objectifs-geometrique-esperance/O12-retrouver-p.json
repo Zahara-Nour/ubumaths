@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-365"
+	},
+	"title": "Retrouver p à partir du nombre moyen d'essais",
+	"description": "Situation concrète, loi non nommée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une joueuse lance des anneaux jusqu'à en réussir un. Ses lancers sont indépendants, avec toujours la même probabilité de réussir. Il lui faut en moyenne ${{m}}$ lancers.\n\nLa probabilité qu'elle réussisse un lancer est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Nombre moyen",
+							"message": "C'est le nombre moyen d'essais, pas une probabilité : prends son inverse."
+						},
+						{
+							"answer": "{{eval:1-1/m}}",
+							"label": "Probabilité d'un échec",
+							"message": "C'est la probabilité de l'issue contraire."
+						},
+						{
+							"answer": "{{eval:1/(m+1)}}",
+							"label": "Un essai de trop",
+							"message": "Le nombre moyen compte déjà le dernier essai, celui qui réussit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rang $X$ du premier succès suit une loi géométrique de paramètre $p$, et $E(X)=\\dfrac{ 1 }{ p }$",
+					"Il faut en moyenne ${{m}}$ lancers : $\\dfrac{ 1 }{ p }={{m}}$",
+					"$p=\\dfrac{ 1 }{ {{m}} }$"
+				]
+			},
+			"hint": "Pour une loi géométrique, le nombre moyen d'essais est $\\dfrac{ 1 }{ p }$."
+		},
+		{
+			"statement": "On contrôle des ampoules une par une, jusqu'à la première défectueuse. Les ampoules sont indépendantes, avec toutes la même probabilité d'être défectueuses. On en contrôle en moyenne ${{m}}$.\n\nLa probabilité qu'une ampoule soit défectueuse est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20|25|40|50|80|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Nombre moyen",
+							"message": "C'est le nombre moyen d'essais, pas une probabilité : prends son inverse."
+						},
+						{
+							"answer": "{{eval:1-1/m}}",
+							"label": "Probabilité d'un échec",
+							"message": "C'est la probabilité de l'issue contraire."
+						},
+						{
+							"answer": "{{eval:1/(m+1)}}",
+							"label": "Un essai de trop",
+							"message": "Le nombre moyen compte déjà le dernier essai, celui qui réussit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rang $X$ du premier succès suit une loi géométrique de paramètre $p$, et $E(X)=\\dfrac{ 1 }{ p }$",
+					"On contrôle en moyenne ${{m}}$ ampoules : $\\dfrac{ 1 }{ p }={{m}}$",
+					"$p=\\dfrac{ 1 }{ {{m}} }$"
+				]
+			},
+			"hint": "Pour une loi géométrique, le nombre moyen d'essais est $\\dfrac{ 1 }{ p }$."
+		},
+		{
+			"statement": "On contrôle des pièces une par une, jusqu'à la première défectueuse. Les pièces sont indépendantes, avec toutes la même probabilité d'être défectueuses. On en contrôle en moyenne ${{m}}$.\n\nLa probabilité qu'une pièce soit **sans défaut** est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10|20|25|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-1/m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/m}}",
+							"label": "Défectueuse",
+							"message": "C'est la probabilité qu'une pièce soit défectueuse : on demande le contraire."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Nombre moyen",
+							"message": "C'est le nombre moyen de pièces, pas une probabilité."
+						},
+						{
+							"answer": "{{eval:1-1/(m+1)}}",
+							"label": "Un essai de trop",
+							"message": "Le nombre moyen compte déjà la pièce défectueuse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le succès est « la pièce est défectueuse », et $\\dfrac{ 1 }{ p }={{m}}$",
+					"$p=\\dfrac{ 1 }{ {{m}} }$",
+					"La probabilité qu'une pièce soit sans défaut est $1-\\dfrac{ 1 }{ {{m}} }={{eval:1-1/m}}$"
+				]
+			},
+			"hint": "Pour une loi géométrique, le nombre moyen d'essais est $\\dfrac{ 1 }{ p }$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre moyen",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais, pas une probabilité : prends son inverse."
+			}
+		},
+		{
+			"description": "Probabilité d'un échec",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'issue contraire."
+			}
+		},
+		{
+			"description": "Un essai de trop",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre moyen compte déjà le dernier essai, celui qui réussit."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40"
+			},
+			"answers": ["\\frac{1}{40}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre moyen",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais, pas une probabilité : prends son inverse."
+			}
+		},
+		{
+			"description": "Probabilité d'un échec",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40"
+			},
+			"answers": ["\\frac{39}{40}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'issue contraire."
+			}
+		},
+		{
+			"description": "Un essai de trop",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40"
+			},
+			"answers": ["\\frac{1}{41}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre moyen compte déjà le dernier essai, celui qui réussit."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "50"
+			},
+			"answers": ["\\frac{49}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Défectueuse",
+			"variationIndex": 2,
+			"variables": {
+				"m": "50"
+			},
+			"answers": ["\\frac{1}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'une pièce soit défectueuse : on demande le contraire."
+			}
+		},
+		{
+			"description": "Nombre moyen",
+			"variationIndex": 2,
+			"variables": {
+				"m": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de pièces, pas une probabilité."
+			}
+		},
+		{
+			"description": "Un essai de trop",
+			"variationIndex": 2,
+			"variables": {
+				"m": "50"
+			},
+			"answers": ["\\frac{50}{51}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre moyen compte déjà la pièce défectueuse."
+			}
+		}
+	]
+}

@@ -1,0 +1,424 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Problème de temps d'attente : cas 1",
+	"description": "Durée moyenne, probabilité, puis affirmation à critiquer.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Chaque année, une rivière déborde avec la probabilité ${{eval:1/m;d}}$, indépendamment des autres années. $X$ est le rang de l'année de la prochaine crue (l'année qui vient a le rang $1$).\n\nEn moyenne, la prochaine crue arrive à l'année de rang $?$.\n\nLa probabilité qu'il n'y ait aucune crue pendant les ${{k}}$ prochaines années est environ $?$. Arrondis au millième.\n\nUne crue vient d'avoir lieu. Un habitant dit : « On est tranquille pendant ${{m}}$ ans. »\n\n```choix\n- Faux : une crue peut revenir dès l'année prochaine.\n- Vrai : il y a une crue tous les ${{m}}$ ans.\n- Vrai : juste après une crue, elle est moins probable.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20|25|40|50|100"
+				},
+				{
+					"name": "k",
+					"expression": "10..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/m}}",
+							"label": "p",
+							"message": "C'est la probabilité que cela arrive chaque année : le nombre moyen est son inverse."
+						},
+						{
+							"answer": "{{eval:m-1}}",
+							"label": "Un de moins",
+							"message": "Il faut compter aussi le dernier rang, celui où l'évènement arrive."
+						},
+						{
+							"answer": "{{eval:m/2}}",
+							"label": "Moitié",
+							"message": "Le nombre moyen est l'inverse de la probabilité."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(1-1/m)^k;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-1/m)^k))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que cela arrive au moins une fois."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-1/m)^(k-1)))/1000}}",
+							"label": "Borne",
+							"message": "Il faut ${{k}}$ échecs de suite, pas ${{eval:k-1}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-k/m))/1000}}",
+							"label": "Soustraction répétée",
+							"message": "On n'enlève pas ${{k}}$ fois la probabilité : on multiplie ${{k}}$ probabilités."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Moyenne prise pour une certitude",
+							"message": "${{m}}$ ans est une durée moyenne, pas une durée garantie."
+						},
+						{
+							"answer": "2",
+							"label": "Mémoire à tort",
+							"message": "Les années sont indépendantes : la crue passée ne change rien pour la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit une loi géométrique de paramètre $p={{eval:1/m;d}}$, donc $E(X)=\\dfrac{ 1 }{ p }={{m}}$",
+					"Rien pendant ${{k}}$ années : ${{eval:1-1/m;d}}^{ {{k}} }\\approx{{eval:(1-1/m)^k;a3}}$",
+					"${{m}}$ est une **moyenne** : l'évènement peut arriver dès le premier rang."
+				]
+			},
+			"hint": "Trouve la loi de $X$ et son paramètre, puis traduis chaque question."
+		},
+		{
+			"statement": "Chaque jour, une ampoule grille avec la probabilité ${{eval:1/m;d}}$, quel que soit son âge. $X$ est le rang du jour où elle grille.\n\nEn moyenne, elle grille au jour de rang $?$.\n\nLa probabilité qu'elle fonctionne encore après ${{k}}$ jours est environ $?$. Arrondis au millième.\n\nL'ampoule fonctionne depuis ${{m}}$ jours. Un voisin dit : « Elle va griller demain. »\n\n```choix\n- Faux : elle a autant de chances de griller demain qu'au premier jour.\n- Vrai : elle a atteint sa durée de vie moyenne.\n- Vrai : plus elle est vieille, plus elle risque de griller.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "50|100|125|200|250"
+				},
+				{
+					"name": "k",
+					"expression": "20..45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/m}}",
+							"label": "p",
+							"message": "C'est la probabilité que cela arrive chaque jour : le nombre moyen est son inverse."
+						},
+						{
+							"answer": "{{eval:m-1}}",
+							"label": "Un de moins",
+							"message": "Il faut compter aussi le dernier rang, celui où l'évènement arrive."
+						},
+						{
+							"answer": "{{eval:m/2}}",
+							"label": "Moitié",
+							"message": "Le nombre moyen est l'inverse de la probabilité."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(1-1/m)^k;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-1/m)^k))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que cela arrive au moins une fois."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-1/m)^(k-1)))/1000}}",
+							"label": "Borne",
+							"message": "Il faut ${{k}}$ échecs de suite, pas ${{eval:k-1}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-k/m))/1000}}",
+							"label": "Soustraction répétée",
+							"message": "On n'enlève pas ${{k}}$ fois la probabilité : on multiplie ${{k}}$ probabilités."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Moyenne prise pour une certitude",
+							"message": "${{m}}$ jours est une durée moyenne, pas une durée garantie."
+						},
+						{
+							"answer": "2",
+							"label": "Usure à tort",
+							"message": "La probabilité de griller est la même chaque jour, quel que soit son âge."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit une loi géométrique de paramètre $p={{eval:1/m;d}}$, donc $E(X)=\\dfrac{ 1 }{ p }={{m}}$",
+					"Rien pendant ${{k}}$ jours : ${{eval:1-1/m;d}}^{ {{k}} }\\approx{{eval:(1-1/m)^k;a3}}$",
+					"${{m}}$ est une **moyenne** : l'évènement peut arriver dès le premier rang."
+				]
+			},
+			"hint": "Trouve la loi de $X$ et son paramètre, puis traduis chaque question."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["100", "0{,}851", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["\\frac{1}{100}", "0{,}851", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive chaque année : le nombre moyen est son inverse."
+			}
+		},
+		{
+			"description": "Un de moins (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["99", "0{,}851", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut compter aussi le dernier rang, celui où l'évènement arrive."
+			}
+		},
+		{
+			"description": "Moitié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["50", "0{,}851", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre moyen est l'inverse de la probabilité."
+			}
+		},
+		{
+			"description": "Contraire (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["100", "0{,}149", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive au moins une fois."
+			}
+		},
+		{
+			"description": "Borne (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["100", "0{,}860", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut $16$ échecs de suite, pas $15$."
+			}
+		},
+		{
+			"description": "Soustraction répétée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["100", "0{,}840", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'enlève pas $16$ fois la probabilité : on multiplie $16$ probabilités."
+			}
+		},
+		{
+			"description": "Moyenne prise pour une certitude (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["100", "0{,}851", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$100$ ans est une durée moyenne, pas une durée garantie."
+			}
+		},
+		{
+			"description": "Mémoire à tort (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "100",
+				"k": "16"
+			},
+			"answers": ["100", "0{,}851", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les années sont indépendantes : la crue passée ne change rien pour la suite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["250", "0{,}880", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["\\frac{1}{250}", "0{,}880", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive chaque jour : le nombre moyen est son inverse."
+			}
+		},
+		{
+			"description": "Un de moins (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["249", "0{,}880", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut compter aussi le dernier rang, celui où l'évènement arrive."
+			}
+		},
+		{
+			"description": "Moitié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["125", "0{,}880", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre moyen est l'inverse de la probabilité."
+			}
+		},
+		{
+			"description": "Contraire (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["250", "0{,}120", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive au moins une fois."
+			}
+		},
+		{
+			"description": "Borne (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["250", "0{,}883", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut $32$ échecs de suite, pas $31$."
+			}
+		},
+		{
+			"description": "Soustraction répétée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["250", "0{,}872", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'enlève pas $32$ fois la probabilité : on multiplie $32$ probabilités."
+			}
+		},
+		{
+			"description": "Moyenne prise pour une certitude (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["250", "0{,}880", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$250$ jours est une durée moyenne, pas une durée garantie."
+			}
+		},
+		{
+			"description": "Usure à tort (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "250",
+				"k": "32"
+			},
+			"answers": ["250", "0{,}880", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité de griller est la même chaque jour, quel que soit son âge."
+			}
+		}
+	]
+}

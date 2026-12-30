@@ -1,0 +1,198 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-366"
+	},
+	"title": "Lire le diagramme d'une loi géométrique : cas 1",
+	"description": "Trouver p, ou la probabilité d'un échec, sur le diagramme.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/20))^0*(a/20))/10;d}} %\n2 = {{eval:round(1000*(1-(a/20))^1*(a/20))/10;d}} %\n3 = {{eval:round(1000*(1-(a/20))^2*(a/20))/10;d}} %\n4 = {{eval:round(1000*(1-(a/20))^3*(a/20))/10;d}} %\n5 = {{eval:round(1000*(1-(a/20))^4*(a/20))/10;d}} %\n6 = {{eval:round(1000*(1-(a/20))^5*(a/20))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nLe paramètre de cette loi, en écriture décimale, est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/20;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*(a/20)}}",
+							"label": "Pourcentage",
+							"message": "Tu as donné le pourcentage : écris un nombre compris entre $0$ et $1$."
+						},
+						{
+							"answer": "{{eval:1-a/20}}",
+							"label": "1 − p",
+							"message": "Le premier bâton donne directement $p$, pas $1-p$."
+						},
+						{
+							"answer": "{{eval:(1-a/20)*a/20}}",
+							"label": "Deuxième bâton",
+							"message": "C'est la hauteur du deuxième bâton : $p$ se lit sur le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=1)=p$ : le paramètre est la hauteur du premier bâton.",
+					"${{eval:5*a}}\\,\\%={{eval:a/20;d}}$ : c'est le paramètre cherché."
+				]
+			},
+			"hint": "Que vaut $P(X=1)$ pour une loi géométrique ?"
+		},
+		{
+			"statement": "$X$ est le rang du premier succès quand on répète une épreuve, de façon identique et indépendante. Voici son diagramme en bâtons, jusqu'à $6$.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/20))^0*(a/20))/10;d}} %\n2 = {{eval:round(1000*(1-(a/20))^1*(a/20))/10;d}} %\n3 = {{eval:round(1000*(1-(a/20))^2*(a/20))/10;d}} %\n4 = {{eval:round(1000*(1-(a/20))^3*(a/20))/10;d}} %\n5 = {{eval:round(1000*(1-(a/20))^4*(a/20))/10;d}} %\n6 = {{eval:round(1000*(1-(a/20))^5*(a/20))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nÀ chaque épreuve, la probabilité d'un **échec**, en écriture décimale, est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/20;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*(1-a/20)}}",
+							"label": "Pourcentage",
+							"message": "Tu as donné le pourcentage : écris un nombre compris entre $0$ et $1$."
+						},
+						{
+							"answer": "{{eval:a/20}}",
+							"label": "p",
+							"message": "C'est la probabilité d'un succès : on demande celle d'un échec."
+						},
+						{
+							"answer": "{{eval:(1-a/20)*a/20}}",
+							"label": "Deuxième bâton",
+							"message": "C'est la probabilité d'un échec **suivi d'un succès**."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier bâton donne la probabilité d'un succès : $p={{eval:a/20;d}}$",
+					"La probabilité d'un échec est $1-{{eval:a/20;d}}={{eval:1-a/20;d}}$"
+				]
+			},
+			"hint": "Que vaut $P(X=1)$ pour une loi géométrique ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : écris un nombre compris entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "1 − p",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier bâton donne directement $p$, pas $1 - p$."
+			}
+		},
+		{
+			"description": "Deuxième bâton",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{3}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur du deuxième bâton : $p$ se lit sur le premier."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le pourcentage : écris un nombre compris entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "p",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un succès : on demande celle d'un échec."
+			}
+		},
+		{
+			"description": "Deuxième bâton",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{4}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un échec **suivi d'un succès**."
+			}
+		}
+	]
+}

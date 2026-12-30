@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-301"
+	},
+	"title": "Trouver la loi d'une durée de vie sans mémoire : entrainement",
+	"description": "Trouver p d'après la première année, puis calculer une probabilité.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un appareil est **sans mémoire** : chaque année, sa probabilité de tomber en panne est la même, quel que soit son âge. $X$ est l'année de sa panne ($X=1$ s'il tombe en panne la première année). La probabilité qu'il passe la première année sans panne est ${{eval:1-a/100;d}}$.\n\n$X$ suit une loi géométrique. Son paramètre, en écriture décimale, est $?$.\n\nLa probabilité qu'il fonctionne encore après ${{k}}$ ans est environ $?$. Arrondis au millième.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4|5|6|8|12|15|20|25"
+				},
+				{
+					"name": "k",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["floor(1000*((1-a/100)^k)) != 1000*((1-a/100)^k)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-a/100}}",
+							"label": "Probabilité de survie",
+							"message": "C'est la probabilité de **ne pas** tomber en panne pendant l'année."
+						},
+						{
+							"answer": "{{eval:100*(a/100)}}",
+							"label": "Pourcentage",
+							"message": "Écris un nombre compris entre $0$ et $1$."
+						},
+						{
+							"answer": "{{eval:(1-a/100)*a/100}}",
+							"label": "Deuxième année",
+							"message": "C'est la probabilité de tomber en panne exactement la deuxième année."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(1-a/100)^k;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-a/100)^k))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité qu'il tombe en panne pendant ces ${{k}}$ années."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-a/100)^(k-1)))/1000}}",
+							"label": "Borne",
+							"message": "Il doit passer les ${{k}}$ années sans panne, pas seulement ${{eval:k-1}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-a/100)^k*a/100))/1000}}",
+							"label": "Panne ajoutée",
+							"message": "C'est la probabilité que la panne arrive exactement l'année ${{eval:k+1}}$ : elle peut arriver plus tard."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans mémoire, $X$ suit une loi géométrique : son paramètre est la probabilité de panne chaque année.",
+					"$p=P(X=1)=1-{{eval:1-a/100;d}}={{eval:a/100;d}}$",
+					"Encore en marche après ${{k}}$ ans : ${{eval:1-a/100;d}}^{ {{k}} }\\approx{{eval:(1-a/100)^k;a3}}$"
+				]
+			},
+			"hint": "Le paramètre est la probabilité de tomber en panne la première année."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"k": "5"
+			},
+			"answers": ["0{,}15", "0{,}444"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité de survie (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"k": "5"
+			},
+			"answers": ["\\frac{17}{20}", "0{,}444"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de **ne pas** tomber en panne pendant l'année."
+			}
+		},
+		{
+			"description": "Pourcentage (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"k": "5"
+			},
+			"answers": ["15", "0{,}444"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris un nombre compris entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "Deuxième année (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"k": "5"
+			},
+			"answers": ["\\frac{51}{400}", "0{,}444"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tomber en panne exactement la deuxième année."
+			}
+		},
+		{
+			"description": "Contraire (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"k": "5"
+			},
+			"answers": ["0{,}15", "0{,}556"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il tombe en panne pendant ces $5$ années."
+			}
+		},
+		{
+			"description": "Borne (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"k": "5"
+			},
+			"answers": ["0{,}15", "0{,}522"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il doit passer les $5$ années sans panne, pas seulement $4$."
+			}
+		},
+		{
+			"description": "Panne ajoutée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "15",
+				"k": "5"
+			},
+			"answers": ["0{,}15", "0{,}067"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la panne arrive exactement l'année $6$ : elle peut arriver plus tard."
+			}
+		}
+	]
+}

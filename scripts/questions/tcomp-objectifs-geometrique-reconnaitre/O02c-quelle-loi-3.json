@@ -1,0 +1,254 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Binomiale, géométrique ou aucune des deux : cas 3",
+	"description": "Même question et mêmes choix dans les trois modèles.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire ${{n}}$ boules une par une, **sans les remettre**. $X$ est le nombre de boules rouges tirées.\n\nQuelle loi suit $X$ ?\n\n```choix\nmelanger: non\n- Une loi binomiale.\n- Une loi géométrique.\n- Ni l'une ni l'autre.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "4..8"
+				},
+				{
+					"name": "n",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Binomiale",
+							"message": "Vérifie d'abord que les épreuves sont identiques et indépendantes."
+						},
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "Vérifie d'abord que les épreuves sont identiques et indépendantes, et que $X$ est un rang."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne remet pas les boules : la composition de l'urne change après chaque tirage.",
+					"Les tirages ne sont pas indépendants : ni loi binomiale, ni loi géométrique."
+				]
+			},
+			"hint": "Les épreuves sont-elles identiques et indépendantes ? Leur nombre est-il fixé d'avance ?"
+		},
+		{
+			"statement": "Dans un tiroir, ${{n}}$ piles sont mélangées, dont ${{u}}$ usées. On teste les piles une par une, en **mettant de côté** celles qu'on a testées, jusqu'à trouver une pile usée. $X$ est le nombre de piles testées.\n\nQuelle loi suit $X$ ?\n\n```choix\nmelanger: non\n- Une loi binomiale.\n- Une loi géométrique.\n- Ni l'une ni l'autre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..15"
+				},
+				{
+					"name": "u",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Binomiale",
+							"message": "Vérifie d'abord que les épreuves sont identiques et indépendantes."
+						},
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "Vérifie d'abord que les épreuves sont identiques et indépendantes, et que $X$ est un rang."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On met de côté les piles testées : la probabilité de trouver une pile usée change à chaque fois.",
+					"Les tests ne sont pas indépendants : ni loi binomiale, ni loi géométrique."
+				]
+			},
+			"hint": "Les épreuves sont-elles identiques et indépendantes ? Leur nombre est-il fixé d'avance ?"
+		},
+		{
+			"statement": "On lance ${{n}}$ dés équilibrés à six faces. $X$ est la **somme** des numéros obtenus.\n\nQuelle loi suit $X$ ?\n\n```choix\nmelanger: non\n- Une loi binomiale.\n- Une loi géométrique.\n- Ni l'une ni l'autre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Binomiale",
+							"message": "$X$ ajoute des numéros : il ne compte pas des succès."
+						},
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "$X$ ajoute des numéros : ce n'est pas le rang d'un premier succès."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers sont indépendants, mais $X$ ne compte pas des succès, et n'est pas un rang.",
+					"Une somme de numéros ne suit ni une loi binomiale, ni une loi géométrique."
+				]
+			},
+			"hint": "Les épreuves sont-elles identiques et indépendantes ? Leur nombre est-il fixé d'avance ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"b": "5",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Binomiale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"b": "5",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie d'abord que les épreuves sont identiques et indépendantes."
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"b": "5",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie d'abord que les épreuves sont identiques et indépendantes, et que $X$ est un rang."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "13",
+				"u": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Binomiale",
+			"variationIndex": 1,
+			"variables": {
+				"n": "13",
+				"u": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie d'abord que les épreuves sont identiques et indépendantes."
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 1,
+			"variables": {
+				"n": "13",
+				"u": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie d'abord que les épreuves sont identiques et indépendantes, et que $X$ est un rang."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Binomiale",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ ajoute des numéros : il ne compte pas des succès."
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ ajoute des numéros : ce n'est pas le rang d'un premier succès."
+			}
+		}
+	]
+}

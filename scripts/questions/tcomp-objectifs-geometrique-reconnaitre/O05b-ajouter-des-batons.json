@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-366"
+	},
+	"title": "Lire le diagramme d'une loi géométrique : cas 2",
+	"description": "Calculer une probabilité en ajoutant des hauteurs, ou par l'évènement contraire.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n$P(X\\leqslant 2)$ est égale à $?$ %.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*a+a*(10-a);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-a)}}",
+							"label": "Un seul bâton",
+							"message": "C'est la hauteur du bâton de $2$ seulement : ajoute celui de $1$."
+						},
+						{
+							"answer": "{{eval:10*a}}",
+							"label": "Borne oubliée",
+							"message": "« Inférieur ou égal à $2$ » compte aussi le bâton de $2$."
+						},
+						{
+							"answer": "{{eval:100-(10*a+a*(10-a))}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que $X$ soit plus grand que $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X\\leqslant 2$ : on ajoute les hauteurs des deux premiers bâtons.",
+					"${{eval:10*a}}+{{eval:a*(10-a)}}={{eval:10*a+a*(10-a)}}~\\%$"
+				]
+			},
+			"hint": "Quels bâtons conviennent ?"
+		},
+		{
+			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n$P(X> 2)$ est égale à $?$ %.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100-10*a-a*(10-a);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*a+a*(10-a)}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité que $X$ soit inférieur ou égal à $2$ : passe à l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:100-10*a}}",
+							"label": "Borne comptée",
+							"message": "« Strictement supérieur à $2$ » ne compte pas le bâton de $2$."
+						},
+						{
+							"answer": "{{eval:a*(10-a)^2/10}}",
+							"label": "Un seul bâton",
+							"message": "C'est la hauteur du bâton de $3$ seulement : il y en a une infinité après $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a une infinité de bâtons après $2$ : on passe par l'évènement contraire.",
+					"$P(X\\leqslant 2)$ : ${{eval:10*a}}+{{eval:a*(10-a)}}={{eval:10*a+a*(10-a)}}~\\%$",
+					"$P(X> 2)$ : $100-{{eval:10*a+a*(10-a)}}={{eval:100-10*a-a*(10-a)}}~\\%$"
+				]
+			},
+			"hint": "Tous les bâtons ne sont pas dessinés. Quel est l'évènement contraire ?"
+		},
+		{
+			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n$P(2\\leqslant X\\leqslant 3)$ est égale à $?$ %.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(10-a)+a*(10-a)^2/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-a)}}",
+							"label": "Borne oubliée",
+							"message": "Les deux bornes comptent : il manque le bâton de $3$."
+						},
+						{
+							"answer": "{{eval:10*a+a*(10-a)+a*(10-a)^2/10}}",
+							"label": "Depuis 1",
+							"message": "Tu as compté le bâton de $1$ : on commence à $2$."
+						},
+						{
+							"answer": "{{eval:a*(10-a)^2/10}}",
+							"label": "Première borne oubliée",
+							"message": "Les deux bornes comptent : il manque le bâton de $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2\\leqslant X\\leqslant 3$ : on ajoute les hauteurs des bâtons $2$ et $3$, bornes comprises.",
+					"${{eval:a*(10-a)}}+{{eval:a*(10-a)^2/10;d}}={{eval:a*(10-a)+a*(10-a)^2/10;d}}~\\%$"
+				]
+			},
+			"hint": "Quels bâtons conviennent, bornes comprises ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["51"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul bâton",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur du bâton de $2$ seulement : ajoute celui de $1$."
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Inférieur ou égal à $2$ » compte aussi le bâton de $2$."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que $X$ soit plus grand que $2$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que $X$ soit inférieur ou égal à $2$ : passe à l'évènement contraire."
+			}
+		},
+		{
+			"description": "Borne comptée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Strictement supérieur à $2$ » ne compte pas le bâton de $2$."
+			}
+		},
+		{
+			"description": "Un seul bâton",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{72}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur du bâton de $3$ seulement : il y en a une infinité après $2$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["33{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes comptent : il manque le bâton de $3$."
+			}
+		},
+		{
+			"description": "Depuis 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{468}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le bâton de $1$ : on commence à $2$."
+			}
+		},
+		{
+			"description": "Première borne oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{48}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes comptent : il manque le bâton de $2$."
+			}
+		}
+	]
+}

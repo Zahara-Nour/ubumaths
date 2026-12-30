@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Utiliser l'espérance d'une loi géométrique : entrainement",
+	"description": "Cout moyen jusqu'au premier succès, choix entre deux méthodes.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un laboratoire répète une réaction chimique jusqu'à ce qu'elle réussisse. Chaque essai réussit avec la probabilité $\\dfrac{ 1 }{ {{m}} }$, indépendamment des autres, et coute ${{c}}~\\unit{€}$.\n\nEn moyenne, il dépense $?$ € jusqu'à la première réussite.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4|5|8|10"
+				},
+				{
+					"name": "c",
+					"expression": "11..30"
+				}
+			],
+			"conditions": ["(m) != (c/m)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Nombre d'essais",
+							"message": "C'est le nombre moyen d'essais : chacun coute ${{c}}~\\unit{€}$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Un seul essai",
+							"message": "C'est le cout d'un seul essai : il en faut ${{m}}$ en moyenne."
+						},
+						{
+							"answer": "{{eval:c/m}}",
+							"label": "Cout divisé",
+							"message": "On multiplie le cout d'un essai par le nombre moyen d'essais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ d'essais suit une loi géométrique de paramètre $\\dfrac{ 1 }{ {{m}} }$, donc $E(X)={{m}}$",
+					"En moyenne : ${{m}}\\times{{c}}={{eval:m*c}}$ euros."
+				]
+			},
+			"hint": "Combien d'essais en moyenne ? Combien coute chacun ?"
+		},
+		{
+			"statement": "**Méthode A.** Chaque essai coute ${{x}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{ 1 }{ {{m}} }$.\n\n**Méthode B.** Chaque essai coute ${{y}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{ 1 }{ {{n}} }$.\n\nOn recommence, de façon indépendante, jusqu'au premier essai réussi. Quelle méthode coute le moins en moyenne ?\n\n```choix\n- La méthode {{if:m*x < n*y|A|B}}.\n- La méthode {{if:m*x < n*y|B|A}}.\n- Les deux se valent.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "5..9"
+				},
+				{
+					"name": "x",
+					"expression": "10..20"
+				},
+				{
+					"name": "y",
+					"expression": "3..8"
+				}
+			],
+			"conditions": ["m*x != n*y", "abs(m*x-n*y) <= 12"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette méthode coute plus : multiplie le cout d'un essai par le nombre moyen d'essais."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité à tort",
+							"message": "Calcule les deux couts moyens : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"A : ${{m}}$ essais en moyenne, donc ${{m}}\\times{{x}}={{eval:m*x}}$ euros.",
+					"B : ${{n}}$ essais en moyenne, donc ${{n}}\\times{{y}}={{eval:n*y}}$ euros.",
+					"La méthode {{if:m*x < n*y|A|B}} coute le moins en moyenne."
+				]
+			},
+			"hint": "Pour chacune, multiplie le nombre moyen d'essais par le cout d'un essai."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"c": "23"
+			},
+			"answers": ["115"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre d'essais",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"c": "23"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais : chacun coute $23~\\unit{€}$."
+			}
+		},
+		{
+			"description": "Un seul essai",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"c": "23"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cout d'un seul essai : il en faut $5$ en moyenne."
+			}
+		},
+		{
+			"description": "Cout divisé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"c": "23"
+			},
+			"answers": ["\\frac{23}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie le cout d'un essai par le nombre moyen d'essais."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"x": "18",
+				"y": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"x": "18",
+				"y": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette méthode coute plus : multiplie le cout d'un essai par le nombre moyen d'essais."
+			}
+		},
+		{
+			"description": "Égalité à tort",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "6",
+				"x": "18",
+				"y": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux couts moyens : ils ne sont pas égaux."
+			}
+		}
+	]
+}

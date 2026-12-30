@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Loi géométrique ou non : cas 1",
+	"description": "Dire si X suit une loi géométrique et donner son paramètre : même question, mêmes choix.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, jusqu'à obtenir le ${{n}}$. $X$ est le nombre de lancers.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:1/n}}$.\n- Oui, de paramètre ${{eval:1-1/n}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Paramètre 1 − p",
+							"message": "C'est la probabilité d'un échec : le paramètre est celle du succès, l'issue qui arrête l'expérience."
+						},
+						{
+							"answer": "2",
+							"label": "Indépendance refusée",
+							"message": "La probabilité du succès est la même à chaque fois, quoi qu'il se soit passé avant."
+						},
+						{
+							"answer": "3",
+							"label": "Rang refusé",
+							"message": "On s'arrête au premier succès, et $X$ compte toutes les épreuves : c'est bien le rang du premier succès."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers sont identiques et indépendants, et $X$ est le rang du premier ${{n}}$ obtenu.",
+					"À chaque lancer, la probabilité d'obtenir ${{n}}$ est $\\dfrac{ 1 }{ {{n}} }$ : c'est le paramètre."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		},
+		{
+			"statement": "Une machine fabrique des pièces. Chaque pièce est **sans défaut** avec la probabilité ${{eval:1-t/100;d}}$, indépendamment des autres. On contrôle les pièces une par une, jusqu'à la première pièce défectueuse. $X$ est le nombre de pièces contrôlées.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:t/100;d}}$.\n- Oui, de paramètre ${{eval:1-t/100;d}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Paramètre 1 − p",
+							"message": "C'est la probabilité d'un échec : le paramètre est celle du succès, l'issue qui arrête l'expérience."
+						},
+						{
+							"answer": "2",
+							"label": "Indépendance refusée",
+							"message": "La probabilité du succès est la même à chaque fois, quoi qu'il se soit passé avant."
+						},
+						{
+							"answer": "3",
+							"label": "Rang refusé",
+							"message": "On s'arrête au premier succès, et $X$ compte toutes les épreuves : c'est bien le rang du premier succès."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On répète la même épreuve de façon indépendante, et $X$ est le rang de la première pièce défectueuse.",
+					"Le succès est « la pièce est défectueuse », de probabilité $1-{{eval:1-t/100;d}}={{eval:t/100;d}}$ : c'est le paramètre."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire une boule, on **la remet**, et on recommence jusqu'à tirer une boule rouge. $X$ est le nombre de tirages.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:r/(r+b)}}$.\n- Oui, de paramètre ${{eval:b/(r+b)}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Paramètre 1 − p",
+							"message": "C'est la probabilité d'un échec : le paramètre est celle du succès, l'issue qui arrête l'expérience."
+						},
+						{
+							"answer": "2",
+							"label": "Indépendance refusée",
+							"message": "La probabilité du succès est la même à chaque fois, quoi qu'il se soit passé avant."
+						},
+						{
+							"answer": "3",
+							"label": "Rang refusé",
+							"message": "On s'arrête au premier succès, et $X$ compte toutes les épreuves : c'est bien le rang du premier succès."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remet la boule : les tirages sont identiques et indépendants, et $X$ est le rang de la première boule rouge.",
+					"À chaque tirage, la probabilité de tirer une boule rouge est $\\dfrac{ {{r}} }{ {{eval:r+b}} }$ : c'est le paramètre."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paramètre 1 − p",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un échec : le paramètre est celle du succès, l'issue qui arrête l'expérience."
+			}
+		},
+		{
+			"description": "Indépendance refusée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité du succès est la même à chaque fois, quoi qu'il se soit passé avant."
+			}
+		},
+		{
+			"description": "Rang refusé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On s'arrête au premier succès, et $X$ compte toutes les épreuves : c'est bien le rang du premier succès."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paramètre 1 − p",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un échec : le paramètre est celle du succès, l'issue qui arrête l'expérience."
+			}
+		},
+		{
+			"description": "Indépendance refusée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité du succès est la même à chaque fois, quoi qu'il se soit passé avant."
+			}
+		},
+		{
+			"description": "Rang refusé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On s'arrête au premier succès, et $X$ compte toutes les épreuves : c'est bien le rang du premier succès."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paramètre 1 − p",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un échec : le paramètre est celle du succès, l'issue qui arrête l'expérience."
+			}
+		},
+		{
+			"description": "Indépendance refusée",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité du succès est la même à chaque fois, quoi qu'il se soit passé avant."
+			}
+		},
+		{
+			"description": "Rang refusé",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On s'arrête au premier succès, et $X$ compte toutes les épreuves : c'est bien le rang du premier succès."
+			}
+		}
+	]
+}

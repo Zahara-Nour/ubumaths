@@ -1,0 +1,240 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-301"
+	},
+	"title": "Calculer une probabilité après des échecs : cas 1",
+	"description": "Encore plus de n essais, après m échecs ; la probabilité conditionnelle n'est pas écrite.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer atteint le centre avec la probabilité ${{eval:a/10;d}}$ à chaque tir, indépendamment des autres. Il vient de rater ses ${{m}}$ premiers tirs. Arrondis au millième.\n\nLa probabilité qu'il lui faille **encore plus de** ${{j}}$ tirs pour atteindre le centre est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "m",
+					"expression": "2..8"
+				},
+				{
+					"name": "j",
+					"expression": "4..7"
+				}
+			],
+			"conditions": ["m != j"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a/10))^j;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(m+j)))/1000}}",
+							"label": "Depuis le départ",
+							"message": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^j))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^m))/1000}}",
+							"label": "Échecs passés",
+							"message": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les échecs déjà subis ne comptent plus : la loi géométrique est sans mémoire.",
+					"On cherche donc la probabilité de ${{j}}$ échecs de suite, comme au départ.",
+					"${{eval:1-a/10;d}}^{ {{j}} }\\approx{{eval:(1-(a/10))^j;a3}}$"
+				]
+			},
+			"hint": "Les échecs passés changent-ils les chances pour la suite ?"
+		},
+		{
+			"statement": "Chaque jour, une machine tombe en panne avec la probabilité ${{eval:a/100;d}}$, quel que soit son âge. Elle fonctionne déjà depuis ${{m}}$ jours. Arrondis au millième.\n\nLa probabilité qu'elle fonctionne **encore** ${{j}}$ jours sans panne est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "j",
+					"expression": "10..18"
+				}
+			],
+			"conditions": ["m != j"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a/100))^j;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-(a/100))^(m+j)))/1000}}",
+							"label": "Depuis le départ",
+							"message": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/100))^j))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/100))^m))/1000}}",
+							"label": "Échecs passés",
+							"message": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les échecs déjà subis ne comptent plus : la loi géométrique est sans mémoire.",
+					"On cherche donc la probabilité de ${{j}}$ échecs de suite, comme au départ.",
+					"${{eval:1-a/100;d}}^{ {{j}} }\\approx{{eval:(1-(a/100))^j;a3}}$"
+				]
+			},
+			"hint": "Les échecs passés changent-ils les chances pour la suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "3",
+				"j": "7"
+			},
+			"answers": ["0{,}082"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Depuis le départ",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "3",
+				"j": "7"
+			},
+			"answers": ["0{,}028"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "3",
+				"j": "7"
+			},
+			"answers": ["0{,}918"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Échecs passés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "3",
+				"j": "7"
+			},
+			"answers": ["0{,}343"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"m": "50",
+				"j": "13"
+			},
+			"answers": ["0{,}588"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Depuis le départ",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"m": "50",
+				"j": "13"
+			},
+			"answers": ["0{,}076"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"m": "50",
+				"j": "13"
+			},
+			"answers": ["0{,}412"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Échecs passés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"m": "50",
+				"j": "13"
+			},
+			"answers": ["0{,}130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+			}
+		}
+	]
+}

@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Binomiale, géométrique ou aucune des deux : cas 1",
+	"description": "Même question et mêmes choix dans les trois modèles.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un vendeur appelle ${{n}}$ clients. Chacun accepte son offre avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. $X$ est le nombre de clients qui acceptent.\n\nQuelle loi suit $X$ ?\n\n```choix\nmelanger: non\n- Une loi binomiale.\n- Une loi géométrique.\n- Ni l'une ni l'autre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..20"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "Le nombre d'épreuves est fixé d'avance et $X$ compte les succès : ce n'est pas un rang."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune",
+							"message": "Les épreuves sont identiques et indépendantes : regarde ce que compte $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{n}}$ appels sont identiques et indépendants, et leur nombre est fixé.",
+					"$X$ compte les succès : il suit une loi binomiale."
+				]
+			},
+			"hint": "Les épreuves sont-elles identiques et indépendantes ? Leur nombre est-il fixé d'avance ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire ${{n}}$ fois une boule, en la remettant à chaque fois. $X$ est le nombre de boules rouges tirées.\n\nQuelle loi suit $X$ ?\n\n```choix\nmelanger: non\n- Une loi binomiale.\n- Une loi géométrique.\n- Ni l'une ni l'autre.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "n",
+					"expression": "4..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "Le nombre d'épreuves est fixé d'avance et $X$ compte les succès : ce n'est pas un rang."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune",
+							"message": "Les épreuves sont identiques et indépendantes : regarde ce que compte $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remet la boule : les ${{n}}$ tirages sont identiques et indépendants.",
+					"$X$ compte les succès : il suit une loi binomiale."
+				]
+			},
+			"hint": "Les épreuves sont-elles identiques et indépendantes ? Leur nombre est-il fixé d'avance ?"
+		},
+		{
+			"statement": "Chaque jour, il pleut avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres jours. $X$ est le nombre de jours de pluie pendant les ${{n}}$ prochains jours.\n\nQuelle loi suit $X$ ?\n\n```choix\nmelanger: non\n- Une loi binomiale.\n- Une loi géométrique.\n- Ni l'une ni l'autre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7|10|14|30"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "Le nombre d'épreuves est fixé d'avance et $X$ compte les succès : ce n'est pas un rang."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune",
+							"message": "Les épreuves sont identiques et indépendantes : regarde ce que compte $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On répète ${{n}}$ fois la même épreuve, de façon indépendante.",
+					"$X$ compte les jours de pluie : il suit une loi binomiale."
+				]
+			},
+			"hint": "Les épreuves sont-elles identiques et indépendantes ? Leur nombre est-il fixé d'avance ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre d'épreuves est fixé d'avance et $X$ compte les succès : ce n'est pas un rang."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les épreuves sont identiques et indépendantes : regarde ce que compte $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "8",
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "8",
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre d'épreuves est fixé d'avance et $X$ compte les succès : ce n'est pas un rang."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "8",
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les épreuves sont identiques et indépendantes : regarde ce que compte $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre d'épreuves est fixé d'avance et $X$ compte les succès : ce n'est pas un rang."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les épreuves sont identiques et indépendantes : regarde ce que compte $X$."
+			}
+		}
+	]
+}

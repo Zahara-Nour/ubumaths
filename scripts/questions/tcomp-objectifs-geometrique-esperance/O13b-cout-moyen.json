@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Utiliser l'espérance d'une loi géométrique : cas 1",
+	"description": "Prévoir une dépense ou une durée moyenne, avec une part fixe.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour tourner une scène, un cinéaste loue une salle à ${{f}}~\\unit{€}$. Chaque prise coute ensuite ${{c}}~\\unit{€}$ et est réussie avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres. Il s'arrête à la première prise réussie.\n\nEn moyenne, il dépense $?$ € en tout.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "c",
+					"expression": "15..40"
+				},
+				{
+					"name": "f",
+					"expression": "100|150|200|250|300"
+				}
+			],
+			"conditions": ["(c/(a/100)) != (f+c)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f+c/(a/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/(a/100)}}",
+							"label": "Part fixe oubliée",
+							"message": "Il manque les ${{f}}$ euros du départ."
+						},
+						{
+							"answer": "{{eval:f+c}}",
+							"label": "Un seul essai",
+							"message": "Tu as compté un seul essai : il en faut plusieurs en moyenne."
+						},
+						{
+							"answer": "{{eval:(f+c)/(a/100)}}",
+							"label": "Part fixe répétée",
+							"message": "Les ${{f}}$ euros du départ ne comptent qu'une fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ d'essais suit une loi géométrique de paramètre ${{eval:a/100;d}}$",
+					"En moyenne, il faut $\\dfrac{ 1 }{ {{eval:a/100;d}} }={{eval:1/(a/100)}}$ essais.",
+					"En tout : ${{f}}+{{eval:1/(a/100)}}\\times{{c}}={{eval:f+c/(a/100)}}$ euros."
+				]
+			},
+			"hint": "Combien d'essais en moyenne ? Combien coute chacun ?"
+		},
+		{
+			"statement": "Un biologiste prépare son matériel pendant ${{f}}$ minutes. Il répète ensuite une expérience de ${{c}}$ minutes jusqu'à la première réussite. Chaque expérience réussit avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nEn moyenne, il travaille $?$ minutes en tout.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|10|20|25|50"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "f",
+					"expression": "20|25|30|35|40|45"
+				}
+			],
+			"conditions": ["(c/(a/100)) != (f+c)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f+c/(a/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/(a/100)}}",
+							"label": "Part fixe oubliée",
+							"message": "Il manque les ${{f}}$ minutes du départ."
+						},
+						{
+							"answer": "{{eval:f+c}}",
+							"label": "Un seul essai",
+							"message": "Tu as compté un seul essai : il en faut plusieurs en moyenne."
+						},
+						{
+							"answer": "{{eval:(f+c)/(a/100)}}",
+							"label": "Part fixe répétée",
+							"message": "Les ${{f}}$ minutes du départ ne comptent qu'une fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ d'essais suit une loi géométrique de paramètre ${{eval:a/100;d}}$",
+					"En moyenne, il faut $\\dfrac{ 1 }{ {{eval:a/100;d}} }={{eval:1/(a/100)}}$ essais.",
+					"En tout : ${{f}}+{{eval:1/(a/100)}}\\times{{c}}={{eval:f+c/(a/100)}}$ minutes."
+				]
+			},
+			"hint": "Combien d'essais en moyenne ? Combien coute chacun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"c": "25",
+				"f": "250"
+			},
+			"answers": ["375"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part fixe oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"c": "25",
+				"f": "250"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les $250$ euros du départ."
+			}
+		},
+		{
+			"description": "Un seul essai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"c": "25",
+				"f": "250"
+			},
+			"answers": ["275"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul essai : il en faut plusieurs en moyenne."
+			}
+		},
+		{
+			"description": "Part fixe répétée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"c": "25",
+				"f": "250"
+			},
+			"answers": ["1375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $250$ euros du départ ne comptent qu'une fois."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"c": "5",
+				"f": "30"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part fixe oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"c": "5",
+				"f": "30"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les $30$ minutes du départ."
+			}
+		},
+		{
+			"description": "Un seul essai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"c": "5",
+				"f": "30"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul essai : il en faut plusieurs en moyenne."
+			}
+		},
+		{
+			"description": "Part fixe répétée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"c": "5",
+				"f": "30"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $30$ minutes du départ ne comptent qu'une fois."
+			}
+		}
+	]
+}

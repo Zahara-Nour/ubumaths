@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Loi géométrique ou non : cas 3",
+	"description": "Dire si X suit une loi géométrique et donner son paramètre : même question, mêmes choix.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, jusqu'à obtenir le ${{n}}$. $X$ est le nombre de lancers **ratés** avant d'obtenir ce ${{n}}$.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:1/n}}$.\n- Oui, de paramètre ${{eval:1-1/n}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Relis ce que compte $X$ : ce n'est pas le nombre d'épreuves jusqu'au premier succès."
+						},
+						{
+							"answer": "1",
+							"label": "Loi acceptée à tort (échec)",
+							"message": "Relis ce que compte $X$ ; de plus, tu as pris la probabilité d'un échec."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise raison",
+							"message": "Les épreuves sont bien identiques et indépendantes : le problème vient de ce que compte $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ ne compte que les échecs : il peut valoir $0$, si le ${{n}}$ sort au premier lancer.",
+					"Une loi géométrique commence à $1$ : le dernier lancer, réussi, devrait être compté aussi."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		},
+		{
+			"statement": "Un archer tire ${{n}}$ flèches. Chacune atteint le centre avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. $X$ est le nombre de flèches au centre.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:a/10;d}}$.\n- Oui, de paramètre ${{eval:1-a/10;d}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..15"
+				},
+				{
+					"name": "a",
+					"expression": "1|2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Relis ce que compte $X$ : ce n'est pas le nombre d'épreuves jusqu'au premier succès."
+						},
+						{
+							"answer": "1",
+							"label": "Loi acceptée à tort (échec)",
+							"message": "Relis ce que compte $X$ ; de plus, tu as pris la probabilité d'un échec."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise raison",
+							"message": "Les épreuves sont bien identiques et indépendantes : le problème vient de ce que compte $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de tirs est fixé d'avance, et $X$ compte des succès, pas un rang.",
+					"$X$ suit une loi binomiale, pas une loi géométrique."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		},
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, jusqu'à obtenir le ${{n}}$ **pour la deuxième fois**. $X$ est le nombre de lancers.\n\n$X$ suit-elle une loi géométrique ?\n\n```choix\n- Oui, de paramètre ${{eval:1/n}}$.\n- Oui, de paramètre ${{eval:1-1/n}}$.\n- Non : les épreuves ne sont pas identiques et indépendantes.\n- Non : $X$ n'est pas le rang du premier succès.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Relis ce que compte $X$ : ce n'est pas le nombre d'épreuves jusqu'au premier succès."
+						},
+						{
+							"answer": "1",
+							"label": "Loi acceptée à tort (échec)",
+							"message": "Relis ce que compte $X$ ; de plus, tu as pris la probabilité d'un échec."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise raison",
+							"message": "Les épreuves sont bien identiques et indépendantes : le problème vient de ce que compte $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est le rang du **deuxième** succès : il vaut au moins $2$.",
+					"Une loi géométrique donne le rang du premier succès."
+				]
+			},
+			"hint": "Répète-t-on la même épreuve, avec la même probabilité ? $X$ est-il le rang du premier succès ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis ce que compte $X$ : ce n'est pas le nombre d'épreuves jusqu'au premier succès."
+			}
+		},
+		{
+			"description": "Loi acceptée à tort (échec)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis ce que compte $X$ ; de plus, tu as pris la probabilité d'un échec."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les épreuves sont bien identiques et indépendantes : le problème vient de ce que compte $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis ce que compte $X$ : ce n'est pas le nombre d'épreuves jusqu'au premier succès."
+			}
+		},
+		{
+			"description": "Loi acceptée à tort (échec)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis ce que compte $X$ ; de plus, tu as pris la probabilité d'un échec."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les épreuves sont bien identiques et indépendantes : le problème vient de ce que compte $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis ce que compte $X$ : ce n'est pas le nombre d'épreuves jusqu'au premier succès."
+			}
+		},
+		{
+			"description": "Loi acceptée à tort (échec)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis ce que compte $X$ ; de plus, tu as pris la probabilité d'un échec."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les épreuves sont bien identiques et indépendantes : le problème vient de ce que compte $X$."
+			}
+		}
+	]
+}

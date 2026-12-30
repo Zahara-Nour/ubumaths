@@ -1,0 +1,319 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "Plus de k essais, au moins k essais : cas 1",
+	"description": "Probabilité qu'il faille plus de k essais, à partir d'une situation.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$, jusqu'à obtenir le ${{n}}$. Réponds par une fraction.\n\nLa probabilité qu'il faille **plus de** ${{k}}$ lancers est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(1/n))^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-(1-(1/n))^k}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : au plus ${{k}}$."
+						},
+						{
+							"answer": "{{eval:(1-(1/n))^(k-1)}}",
+							"label": "Borne",
+							"message": "Plus de ${{k}}$ : les ${{k}}$ premiers échouent tous, pas seulement ${{eval:k-1}}$."
+						},
+						{
+							"answer": "{{eval:(1-(1/n))^k*(1/n)}}",
+							"label": "Succès ajouté",
+							"message": "C'est la probabilité que le premier succès arrive exactement au rang ${{eval:k+1}}$ : il peut arriver plus tard."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:1/n}}$ et celle d'un échec est ${{eval:1-1/n}}$",
+					"Plus de ${{k}}$ : les ${{k}}$ premiers sont des échecs, et cela suffit.",
+					"$\\left({{eval:1-1/n}}\\right)^{ {{k}} }={{eval:(1-(1/n))^k}}$"
+				]
+			},
+			"hint": "Combien d'échecs de suite ? Faut-il un succès à la fin ?"
+		},
+		{
+			"statement": "Une basketteuse marque chaque lancer franc avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. Elle lance jusqu'à son premier panier. Arrondis au millième.\n\nLa probabilité qu'il faille **plus de** ${{k}}$ lancers est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "k",
+					"expression": "4..6"
+				}
+			],
+			"conditions": ["floor(1000*((1-(a/10))^k)) != 1000*((1-(a/10))^k)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a/10))^k;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^k))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : au plus ${{k}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(k-1)))/1000}}",
+							"label": "Borne",
+							"message": "Plus de ${{k}}$ : les ${{k}}$ premiers échouent tous, pas seulement ${{eval:k-1}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^k*(a/10)))/1000}}",
+							"label": "Succès ajouté",
+							"message": "C'est la probabilité que le premier succès arrive exactement au rang ${{eval:k+1}}$ : il peut arriver plus tard."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
+					"Plus de ${{k}}$ : les ${{k}}$ premiers sont des échecs, et cela suffit.",
+					"${{eval:1-a/10;d}}^{ {{k}} }\\approx{{eval:(1-(a/10))^k;a3}}$"
+				]
+			},
+			"hint": "Combien d'échecs de suite ? Faut-il un succès à la fin ?"
+		},
+		{
+			"statement": "Un vendeur appelle des clients un par un. Chacun **refuse** son offre avec la probabilité ${{eval:1-a/10;d}}$, indépendamment des autres. Il s'arrête au premier client qui accepte. Arrondis au millième.\n\nLa probabilité qu'il faille **plus de** ${{k}}$ appels est environ $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "k",
+					"expression": "4..6"
+				}
+			],
+			"conditions": ["floor(1000*((1-(a/10))^k)) != 1000*((1-(a/10))^k)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a/10))^k;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-(1-(a/10))^k))/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'évènement contraire : au plus ${{k}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^(k-1)))/1000}}",
+							"label": "Borne",
+							"message": "Plus de ${{k}}$ : les ${{k}}$ premiers échouent tous, pas seulement ${{eval:k-1}}$."
+						},
+						{
+							"answer": "{{eval:round(1000*((1-(a/10))^k*(a/10)))/1000}}",
+							"label": "Succès ajouté",
+							"message": "C'est la probabilité que le premier succès arrive exactement au rang ${{eval:k+1}}$ : il peut arriver plus tard."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
+					"Plus de ${{k}}$ : les ${{k}}$ premiers sont des échecs, et cela suffit.",
+					"${{eval:1-a/10;d}}^{ {{k}} }\\approx{{eval:(1-(a/10))^k;a3}}$"
+				]
+			},
+			"hint": "Combien d'échecs de suite ? Faut-il un succès à la fin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "3"
+			},
+			"answers": ["\\frac{125}{216}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "3"
+			},
+			"answers": ["\\frac{91}{216}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : au plus $3$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "3"
+			},
+			"answers": ["\\frac{25}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $3$ : les $3$ premiers échouent tous, pas seulement $2$."
+			}
+		},
+		{
+			"description": "Succès ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "3"
+			},
+			"answers": ["\\frac{125}{1296}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le premier succès arrive exactement au rang $4$ : il peut arriver plus tard."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"k": "5"
+			},
+			"answers": ["0{,}078"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"k": "5"
+			},
+			"answers": ["0{,}922"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : au plus $5$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"k": "5"
+			},
+			"answers": ["0{,}130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $5$ : les $5$ premiers échouent tous, pas seulement $4$."
+			}
+		},
+		{
+			"description": "Succès ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"k": "5"
+			},
+			"answers": ["0{,}031"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le premier succès arrive exactement au rang $6$ : il peut arriver plus tard."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "4"
+			},
+			"answers": ["0{,}656"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "4"
+			},
+			"answers": ["0{,}344"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire : au plus $4$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "4"
+			},
+			"answers": ["0{,}729"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $4$ : les $4$ premiers échouent tous, pas seulement $3$."
+			}
+		},
+		{
+			"description": "Succès ajouté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "4"
+			},
+			"answers": ["0{,}066"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que le premier succès arrive exactement au rang $5$ : il peut arriver plus tard."
+			}
+		}
+	]
+}
