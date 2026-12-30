@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste validée ; paquets du groupe « Le tableau croisé » validés, ceux du second groupe proposés.
-- **Prochaine action** : après validation, écrire les 10 modèles neufs (étape 3).
-- **En attente de David** : valider les paquets du second groupe (étape 2).
+- **État** : liste et paquets des deux groupes validés ; 10 modèles neufs en cours d’écriture.
+- **Prochaine action** : écrire les 10 modèles neufs (étape 3).
+- **En attente de David** : rien.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
@@ -89,7 +89,7 @@ paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
 Écarté : `23ceafb0` (finit par une probabilité, sert au chapitre de probabilités).
 
-**Fréquences marginales et conditionnelles : proposé le 2026-12-30, à valider.** 4 modèles à créer.
+**Fréquences marginales et conditionnelles : validé par David le 2026-12-30.** 4 modèles à créer.
 
 7. Par quel effectif diviser
    - M'entraîner : `493cd55b`, `0757d69d`*, et les deux modèles neufs.
