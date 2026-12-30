@@ -122,6 +122,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   la fenêtre » d'une courbe échappe à la sonde (L284) : regarder chaque variation à l'écran.
 - Programme `python-a-ecrire` : aucune spec possible. Jouer solution, variantes et programmes faux dans le navigateur, avant
   publication : `docs/wip/questions/essai-python-du-lot.ts`.
+  Il attend `for k in range(n):` dans la solution ; sinon, écrire ses variantes à la main dans une copie. Lignes courtes
+  (noms brefs) : une ligne longue est coupée sur téléphone.
+- Bloc `courbe` : fixer `fenetre_y`, sinon la courbe peut être écrasée ; solutions à lire espacées d'au moins 2 ; pas
+  d'asymptote en x = 0 (cachée par l'axe).
 - « Donne une fraction irréductible » : interdire par une condition (`mod(…) != 0`) les tirages au résultat entier.
 - Expression longue avant `=?` : coupée sur téléphone ; la nommer (`A = …`, puis `A = ?`).
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.

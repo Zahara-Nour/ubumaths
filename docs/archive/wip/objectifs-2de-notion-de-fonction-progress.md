@@ -1,21 +1,19 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 5, retrait des 5 séries validé, à lancer par David
+status: terminé
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
 
-## Reprendre ici
+## Bilan
 
-- **État** : étape 5. Les 26 objectifs sont écrits en prod et contrôlés (PR #4866). David a validé le retrait des 5 séries
-  en double (2026-12-30) ; elles sont ôtées de `scripts/series/chapitres/2-notion-de-fonction.json`.
-- **Prochaine action** : David lance
-  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/2-notion-de-fonction.json --publier`.
-  Contrôler ensuite en base, puis étape 6 (aperçu, tableau des lots, pièges dans le skill, journal archivé).
-- **En attente de David** : cette commande.
-- **Pièges** : régénérer les modèles par `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` **efface leurs ids**.
-- **Worktree** : retiré après le merge.
+Terminé le 2026-12-30. 26 objectifs et 93 modèles en prod, dont 56 neufs (#4856, #4860, #4866) ; 5 séries en double retirées
+(#4869), 12 gardées, dont « Algorithmes ». Les modèles neufs ont été vus à l'écran en base locale (énoncé et corrigé de chaque
+variation). Les 11 variations où l'élève écrit du Python (O24a, O26a, O26b) sont jouées dans le navigateur : 32 programmes justes ou faux, tous
+bien jugés. Jamais fait à l'écran : l'aperçu du chapitre, et taper une réponse aux autres modèles neufs (specs seulement).
+
+Régénérer les modèles par `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` efface leurs ids.
 
 Démarche : skill `/objectifs-chapitre`.
 
