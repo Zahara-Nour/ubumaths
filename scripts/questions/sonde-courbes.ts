@@ -3,8 +3,9 @@
  * =============================================
  *
  * Tire chaque modèle du dossier N fois (graines 1 à N) et passe chaque bloc ```courbe de l'énoncé
- * et du corrigé au parseur : un tirage qui échoue, une erreur ou un avertissement du bloc (courbe
- * hors fenêtre, nom de point refusé…) est signalé une fois par modèle, avec sa graine.
+ * et du corrigé au parseur, puis au dessin (courbe-scene) : un tirage qui échoue, une erreur ou un
+ * avertissement du bloc (courbe ou termes hors de la fenêtre, nom de point refusé…) est signalé une
+ * fois par modèle, avec sa graine.
  * À lancer avant la page à cocher d'un lot qui dessine des courbes : 0 problème exigé.
  * `--montre` affiche une variation (énoncé, réponses attendues, corrigé) pour comprendre un défaut.
  * Démarche : docs/pratiques/couvrir-un-niveau.md § 2.
@@ -18,11 +19,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { generateInstance } from '../../src/lib/questions/generator/instance-generator';
-import { findCourbeBlocks, parseCourbe } from '../../src/lib/ubumark/parser/courbe-parser';
 import type { QuestionTemplate } from '../../src/lib/questions/types';
 import { readTemplateFile } from '../lib/template-file';
 import { valeurArgument } from '../lib/lot-questions';
-import { lignesASonder } from '../lib/lignes-a-sonder';
+import { problemesDesCourbes } from '../lib/problemes-courbes';
 
 function lireModele(chemin: string): QuestionTemplate {
 	const nom = basename(chemin);
@@ -64,17 +64,14 @@ function sonder(dossier: string, tirages: number): number {
 				...(r.instance.correction?.steps ?? []).map(String)
 			];
 			for (const texte of textes) {
-				const lignes = lignesASonder(texte);
-				for (const b of findCourbeBlocks(lignes)) {
-					blocs++;
-					const bloc = parseCourbe(lignes, b.startIndex, b.endIndex);
-					for (const e of [...bloc.errors, ...bloc.warnings]) {
-						const cle = `${f} : ${e.message} [${e.content ?? ''}]`;
-						if (vus.has(cle)) continue;
-						vus.add(cle);
-						console.log(`⚠️  ${cle} (graine ${graine})`);
-						problemes++;
-					}
+				const lu = problemesDesCourbes(texte);
+				blocs += lu.blocs;
+				for (const e of lu.problemes) {
+					const cle = `${f} : ${e.message} [${e.content ?? ''}]`;
+					if (vus.has(cle)) continue;
+					vus.add(cle);
+					console.log(`⚠️  ${cle} (graine ${graine})`);
+					problemes++;
 				}
 			}
 		}

@@ -352,13 +352,14 @@ describe('charger met aussi l’atelier de côté', () => {
 		return new File([text], 'atelier.atelier.json', { type: 'application/json' });
 	}
 
+	/** Choisit le fichier et attend la confirmation : la lecture du fichier n'a pas de durée fixe (L286) */
 	async function choose(container: HTMLElement, file: File) {
 		const input = toolbar(container).querySelector('input[type="file"]') as HTMLInputElement;
 		const transfer = new DataTransfer();
 		transfer.items.add(file);
 		input.files = transfer.files;
 		input.dispatchEvent(new Event('change', { bubbles: true }));
-		await settle();
+		await vi.waitFor(() => expect(dialogButton('Charger')).toBeDefined());
 	}
 
 	it('B8 : la confirmation rassure, et l’atelier remplacé se retrouve', async () => {
