@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets du groupe 1 validés ; groupe 2 en préparation.
-- **Prochaine action** : inventaire et paquets du groupe 2 (étape 2 de la skill).
-- **En attente de David** : rien.
+- **État** : liste des 23 objectifs validée ; paquets du groupe 1 validés ; paquets du groupe 2 proposés, pas encore validés.
+- **Prochaine action** : après la validation, inventaire et paquets du groupe 3 (étape 2 de la skill).
+- **En attente de David** : la validation des paquets du groupe 2.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -117,3 +117,27 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 - Pas dans « Me tester » : `93bc8b5e` (choix, et une variation sans courbe) ; `7f82d15a` (une variation sur deux est un choix) ;
   `3810a06c` (une variation sur trois part de la courbe) ; `852e04db` (un seul des trois cas serait tiré).
 - Pas pris : `4f887f53` et `275cb665`, sur les fonctions de référence.
+
+**Maximum et minimum : proposé le 2026-12-30, PAS validé.** 8 modèles à créer.
+
+7. Lire le maximum et le minimum sur une courbe
+   - M'entraîner : `39154ac5`, O7a.
+   - Me tester : `39154ac5` (sur tout l'intervalle, un des deux au bout de la courbe) ; à créer, O7a : sur un intervalle
+     plus petit que la courbe tracée.
+8. Trouver le maximum et le minimum avec un tableau de variations
+   - M'entraîner : `e372112e`, O8a, O8b.
+   - Me tester, à créer, même énoncé : O8a, sur tout l'ensemble de définition, maximum ou minimum parfois à une borne ;
+     O8b, sur une partie seulement.
+9. Encadrer f(x) avec un tableau de variations
+   - M'entraîner : `e372112e`, O9a, O9b.
+   - Me tester, à créer, même énoncé : O9a, f garde le même sens (croissante ou décroissante) ; O9b, f change de sens,
+     les images des bornes ne suffisent pas.
+10. Résoudre un problème de plus grande ou de plus petite valeur
+    - M'entraîner : `1f0e009d`, O10a à O10c.
+    - Me tester, à créer : O10a, avec la courbe, répondre à la question posée (les deux dimensions, pas seulement x) ;
+      O10b, avec un tableau de variations et une contrainte (« au plus 25 objets ») ; O10c, avec la formule et la
+      calculatrice.
+
+- Les 3 modèles publiés n'ont été cherchés que dans les séries de ce chapitre, où ils servent tous.
+- Pas dans « Me tester » : `e372112e` (il mélange les objectifs 8 et 9) ; `1f0e009d` (il pose les étapes, et une variation
+  demande un encadrement de x).
