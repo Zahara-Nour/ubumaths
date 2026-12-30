@@ -10,7 +10,7 @@ status: en cours (étape 2, paquets)
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
 - **Prochaine action** : proposer les paquets du groupe « Vecteurs sur une figure », puis des cinq autres.
-- **En attente de David** : rien.
+- **En attente de David** : la validation des paquets du groupe « Vecteurs sur une figure ».
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -101,3 +101,35 @@ Points attendus sans objectif :
 
 Les 6 approfondissements restent dans « Pour aller plus loin ». Les n° 7, 8 et 10 vont au-delà des mots du programme :
 Chasles vient de 3e, mais les n° 8 et 10 s'en servent.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Vecteurs sur une figure : proposé le 2026-12-30, à valider.** 15 modèles à créer.
+
+1. Reconnaître des vecteurs égaux
+   - M'entraîner : `ac50c946`, `ff3bd841` (3e), O1a, O1b.
+   - Me tester, à créer, « coche tous les vecteurs égaux à… » : O1a, des flèches sur un quadrillage ; O1b, une figure faite
+     de parallélogrammes, vecteurs nommés par leurs points.
+2. Placer un point défini par une égalité de vecteurs
+   - M'entraîner : `7d07b0c2`, `fd7b5085` (3e, donne des coordonnées), O2a, O2b.
+   - Me tester, à créer, l'élève place le point : O2a, D tel que CD = AB ; O2b, D tel que DC = AB.
+3. Construire la somme de deux vecteurs
+   - M'entraîner : `787cc937` (3e), `51192dc4`, O3a à O3c.
+   - Me tester, à créer, même énoncé, l'élève trace : O3a, vecteurs de même origine ; O3b, vecteurs dessinés à deux endroits.
+     O3c, une différence u − v : à créer, « M'entraîner » seulement.
+4. Construire le produit d'un vecteur par un nombre
+   - M'entraîner : `8d099a87`, O4a à O4c.
+   - Me tester, à créer, l'élève trace ou place : O4a, nombre entier positif ; O4b, nombre entier négatif ; O4c, fraction
+     (« place M tel que AM = 1/2 AB », par `placer:`, le geste `tracer:` ne prend que des coefficients entiers).
+5. Dire si deux vecteurs sont colinéaires, et trouver le nombre
+   - M'entraîner : `da5554a9`, `8d099a87`, O5a à O5c.
+   - Me tester, à créer, même énoncé (« Trouve k tel que v = k u, si c'est possible ») : O5a, k entier, positif ou négatif ;
+     O5b, k fraction ; O5c, vecteurs non colinéaires.
+6. Écrire un vecteur en fonction de deux autres
+   - M'entraîner : `1422eeb1`, O6a, O6b.
+   - Me tester, à créer : O6a, flèches i, j et w sur un quadrillage ; O6b, un réseau de parallélogrammes, vecteurs nommés par
+     leurs points.
+
+`8d099a87` et `da5554a9` servent aussi à la Préparation de Tle spé, `51192dc4` et `1422eeb1` aussi : rien à y modifier.
