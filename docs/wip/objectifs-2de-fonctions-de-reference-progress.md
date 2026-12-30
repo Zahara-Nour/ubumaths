@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Se faire un répertoire de courbes : les fonctions de référence » (2de)
 date: 2026-12-30
-status: étape 1, liste proposée
+status: étape 2, les paquets
 ---
 
 # Objectifs du chapitre « Se faire un répertoire de courbes : les fonctions de référence » (2de)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 23 objectifs proposée, **pas validée**.
-- **Prochaine action** : après la validation, étape 2 (les deux paquets, groupe par groupe).
-- **En attente de David** : la validation de la liste.
+- **État** : relevé en prod fait ; liste de 23 objectifs validée.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe, en commençant par « Courbe, signe et variations ».
+- **En attente de David** : rien.
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
@@ -22,7 +22,7 @@ Démarche : skill `/objectifs-chapitre`.
   29 séries, aucun document, aucun objectif. Sections : Préparation, Le cours, Les exercices, Méthodes, Résumé, Bilan.
 - 34 points du programme : 33 attendus, 1 approfondissement (2-363, courbes de la racine carrée et du carré).
 
-## Étape 1 : la liste (proposée le 2026-12-30, en attente de validation)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Courbe, signe et variations**
 
