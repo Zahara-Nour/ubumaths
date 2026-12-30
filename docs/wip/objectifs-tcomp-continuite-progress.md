@@ -1,23 +1,21 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 3, 27 brouillons rangés en prod, à relire par David
+status: étape 3, 27 modèles validés par David, à publier
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : liste (30 objectifs) et paquets validés ; 27 modèles neufs en prod, en brouillon, rangés et tagués (migration
-  `20261230154736` appliquée et vérifiée en base ; #4901 et #4904 mergées).
-- **Prochaine action** : après la relecture, corriger si besoin, puis simuler `publier-lot.ts` et donner la commande à David ;
-  ensuite étape 4 (`scripts/objectifs/chapitres/T_COMP-continuite.json`).
-- **En attente de David** : relire les 27 modèles (aucun autre brouillon mêlé, relevé du 2026-12-30) :
-  - `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~e6e7e3e3-bf3c-482c-8e47-275a639b9bfe` (Limites de fonctions, 3)
-  - `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~ea762fa7-0f08-4ac2-a885-e328dd3d2da1` (Fonction exponentielle, 2)
-  - `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~ccfd8ed9-1edf-411b-a540-f41afd66103a` (Dérivation, 10)
-  - `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~acb6a17e-fce8-4647-86bc-972dfdad0c8f` (Généralités sur les fonctions, 6)
-  - `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~923c4069-8aaf-4b21-addf-74599b601bdc` (Continuité, 6)
+- **État** : liste (30 objectifs), paquets et 27 modèles neufs validés par David (2026-12-30) ; modèles en prod, rangés, en brouillon.
+  `scripts/objectifs/chapitres/T_COMP-continuite.json` généré sur la branche (30 objectifs, 165 modèles, les 27 neufs utilisés) ;
+  simulation : 27 refus, tous « pas publié ».
+- **Prochaine action** : après la publication, vérifier « n/n publiés », rejouer `creer-objectifs-chapitre.ts` (0 refus attendu),
+  PR, merge, puis donner à David la commande `--publier` des objectifs. Étape 5 : 14 séries candidates (12 Applications,
+  2 Problèmes), `seriesRemplacees` vide tant que David n'a pas donné son accord.
+- **En attente de David** : lancer `publier-lot.ts --publier` sur les six dossiers `scripts/questions/tcomp-objectifs-continuite-*`
+  (simulations vertes, 27/27), depuis le worktree.
 - **Pas revu à l'écran** : les textes raccourcis après l'essai (O6b, O11a, O13a/b, O16d, O27a-c) ; largeur remesurée seulement.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-fichier`, branche `feat/objectifs-tcomp-continuite-fichier`.
