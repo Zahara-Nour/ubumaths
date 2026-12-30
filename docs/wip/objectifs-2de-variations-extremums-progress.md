@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets des groupes 1 et 2 validés ; groupe 3 en préparation.
-- **Prochaine action** : inventaire et paquets du groupe 3 (étape 2 de la skill).
-- **En attente de David** : rien.
+- **État** : liste des 23 objectifs validée ; paquets des groupes 1 et 2 validés ; paquets du groupe 3 proposés, pas encore validés.
+- **Prochaine action** : après la validation, inventaire et paquets du groupe 4 (étape 2 de la skill).
+- **En attente de David** : la validation des paquets du groupe 3.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -141,3 +141,30 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 - Les 3 modèles publiés n'ont été cherchés que dans les séries de ce chapitre, où ils servent tous.
 - Pas dans « Me tester » : `e372112e` (il mélange les objectifs 8 et 9) ; `1f0e009d` (il pose les étapes, et une variation
   demande un encadrement de x).
+
+**Fonctions affines : expression et droite : proposé le 2026-12-30, PAS validé.** 11 modèles à créer, avec les lettres m et p
+du programme de 2de.
+
+11. Trouver m et p dans l'expression
+    - M'entraîner : `9414e0a3` (3e, lettres a et b), O11a, O11b.
+    - Me tester, à créer, même énoncé : O11a, expression déjà réduite, termes dans le désordre ou absents (5 − x, 3x, 4) ;
+      O11b, expression à transformer d'abord (parenthèses, quotient).
+12. Trouver l'expression à partir de la droite
+    - M'entraîner : `0d0e88f5`, `b9771108`, `51a8db37` (tous de 3e), O12a à O12c.
+    - Me tester, à créer, même énoncé : O12a, coefficient directeur entier ; O12b, coefficient directeur en fraction ;
+      O12c, axes gradués autrement que de 1 en 1.
+13. Calculer m à partir de deux images
+    - M'entraîner : `ddb2bf4e`, O13a, O13b.
+    - Me tester, à créer, même énoncé : O13a, résultat entier ; O13b, résultat en fraction.
+14. Trouver l'expression à partir de deux images
+    - M'entraîner : `8725107f`, O14a, O14b.
+    - Me tester, à créer, même énoncé, f(0) jamais donné : O14a, m entier ; O14b, m en fraction.
+15. Calculer de combien f(x) varie quand x augmente
+    - M'entraîner : `ddb2bf4e`, O15a, O15b.
+    - Me tester, à créer : O15a, avec la formule, m positif ou négatif ; O15b, dans une situation concrète.
+
+- Modèles partagés, donc jamais modifiés ici : `9414e0a3`, `0d0e88f5`, `b9771108`, `51a8db37` (3e), `8725107f` (3e et 2de),
+  `ddb2bf4e` (aussi en 1re générale).
+- `ddb2bf4e` pas dans « Me tester » : il mélange les objectifs 13 et 15.
+- Pas pris : `7d6cf480` (pente d'une droite, une variation sur les droites verticales : chapitre des droites) ; `09f0c9ec` et
+  `ae0ad163` (images fixes, dans aucune série).
