@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 24 objectifs proposée (étape 1).
-- **Prochaine action** : après la validation de la liste, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : valider la liste des objectifs.
+- **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
+- **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
   329 démonstration de la droite des moindres carrés).
 - Séries : [`T_COMP-ajustement.json`](../../scripts/series/chapitres/T_COMP-ajustement.json).
 
-## Étape 1 : la liste (proposée le 2026-12-30, PAS ENCORE VALIDÉE)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **A. Le nuage de points**
 
