@@ -10,15 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : les 16 modèles neufs sont relus et publiés (David, 2026-12-30). `scripts/objectifs/chapitres/T_COMP-binomiale.json` est
-  généré : 31 objectifs, 127 modèles, simulation verte.
-- **Prochaine action** : merger la PR du fichier, faire lancer l'écriture par David, vérifier en base ; puis étape 5 (retrait des
-  séries en double) : `seriesRemplacees` est vide tant que David n'a pas choisi.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-binomiale.json --publier`
+- **État** : 31 objectifs écrits et relus en base ; retrait des 14 séries validé par David, fichiers prêts, simulation verte.
+- **Prochaine action** : après le retrait lancé par David, vérifier en base (20 séries restent), puis étape 6 (`objectifs-lots.md`,
+  archivage de ce journal).
+- **En attente de David** : lancer `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-binomiale.json --publier`
   depuis le dépôt principal à jour.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-fichier`, branche `feat/objectifs-tcomp-binomiale-fichier`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-retrait`, branche `feat/objectifs-tcomp-binomiale-retrait`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi binomiale, Tle spé](../archive/wip/objectifs-tspe-binomiale-progress.md).
@@ -271,3 +270,9 @@ relancer ces scripts une fois les `id` écrits.
 `scripts/objectifs/chapitres/T_COMP-binomiale.json`. Il met d'office les séries Applications et Problèmes dans
 `seriesRemplacees` : ce n'est qu'une proposition, à trancher avec David à l'étape 5. Son affichage liste, par série, les modèles
 qui ne sont dans aucun objectif (surtout dans les deux groupes de probabilités conditionnelles, et `fea56448`).
+
+## Étape 5 : séries retirées (validé par David le 2026-12-30)
+
+Les 14 séries Applications et Problèmes, rattachées à ce seul chapitre. Neuf de leurs modèles ne sont dans aucun objectif, mais
+restent chacun dans un Bilan : `fea56448`, `9d7c4d98`, `1cfc575d`, `0bcf9fae`, `b90cefd3`, `f3e68e4b`, `4016b05c`, `289a085b`,
+`77d6fedc`. Restent 20 séries : Préparation, Cours, Méthodes, Démonstrations, Algorithmes et Bilans.
