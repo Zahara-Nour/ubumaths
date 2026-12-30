@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-285"
+	},
+	"title": "Calculer une probabilité avec une loi uniforme : cas 1",
+	"description": "« Au moins k » ou « strictement supérieur à k », dans une situation concrète.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un ordinateur choisit au hasard un nombre entier de $1$ à ${{n}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que ce nombre soit **supérieur ou égal** à ${{k}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..30"
+				},
+				{
+					"name": "k",
+					"expression": "4..9"
+				}
+			],
+			"conditions": ["n >= k+5", "((n-k)/n) != (k/n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n-k+1)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-k)/n}}",
+							"label": "Borne oubliée",
+							"message": "« Supérieur ou égal » compte aussi le nombre ${{k}}$ lui-même."
+						},
+						{
+							"answer": "{{eval:k/n}}",
+							"label": "Mauvais côté",
+							"message": "Tu as compté les nombres de $1$ à ${{k}}$ : on veut ceux à partir de ${{k}}$."
+						},
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Une seule valeur",
+							"message": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{k}}$ à ${{n}}$, il y a ${{n}}-{{k}}+1={{eval:n-k+1}}$ nombres, sur ${{n}}$ en tout.",
+					"La probabilité est $\\dfrac{ {{eval:n-k+1}} }{ {{n}} }{{if:gcd(n-k+1,n)>1|={{eval:(n-k+1)/n}}|}}$."
+				]
+			},
+			"hint": "Combien de numéros conviennent ? Combien y en a-t-il en tout ?"
+		},
+		{
+			"statement": "Une tombola compte ${{n}}$ tickets, numérotés de $1$ à ${{n}}$. On en tire un au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que son numéro soit **strictement supérieur** à ${{k}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..50"
+				},
+				{
+					"name": "k",
+					"expression": "6..15"
+				}
+			],
+			"conditions": ["((n-k+1)/n) != (k/n)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n-k)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-k+1)/n}}",
+							"label": "Borne comptée",
+							"message": "« Strictement supérieur » ne compte pas le numéro ${{k}}$."
+						},
+						{
+							"answer": "{{eval:k/n}}",
+							"label": "Mauvais côté",
+							"message": "Tu as compté les numéros de $1$ à ${{k}}$ : on veut ceux qui sont après."
+						},
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Une seule valeur",
+							"message": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après ${{k}}$, il reste ${{n}}-{{k}}={{eval:n-k}}$ numéros, sur ${{n}}$ en tout.",
+					"La probabilité est $\\dfrac{ {{eval:n-k}} }{ {{n}} }{{if:gcd(n-k,n)>1|={{eval:(n-k)/n}}|}}$."
+				]
+			},
+			"hint": "Combien de numéros conviennent ? Combien y en a-t-il en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "16",
+				"k": "6"
+			},
+			"answers": ["\\frac{11}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "16",
+				"k": "6"
+			},
+			"answers": ["\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Supérieur ou égal » compte aussi le nombre $6$ lui-même."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "16",
+				"k": "6"
+			},
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres de $1$ à $6$ : on veut ceux à partir de $6$."
+			}
+		},
+		{
+			"description": "Une seule valeur",
+			"variationIndex": 0,
+			"variables": {
+				"n": "16",
+				"k": "6"
+			},
+			"answers": ["\\frac{1}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "21",
+				"k": "9"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne comptée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "21",
+				"k": "9"
+			},
+			"answers": ["\\frac{13}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Strictement supérieur » ne compte pas le numéro $9$."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "21",
+				"k": "9"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les numéros de $1$ à $9$ : on veut ceux qui sont après."
+			}
+		},
+		{
+			"description": "Une seule valeur",
+			"variationIndex": 1,
+			"variables": {
+				"n": "21",
+				"k": "9"
+			},
+			"answers": ["\\frac{1}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+			}
+		}
+	]
+}

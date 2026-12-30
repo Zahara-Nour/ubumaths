@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-285"
+	},
+	"title": "Calculer une probabilité avec une loi uniforme : cas 2",
+	"description": "Entre deux bornes comprises, dans une situation concrète.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On tire au hasard un coureur parmi ${{n}}$, qui portent les dossards de $1$ à ${{n}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que son dossard soit compris entre ${{a}}$ et ${{b}}$, **bornes comprises**, est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..60"
+				},
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "12..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-a+1)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b-a)/n}}",
+							"label": "Différence des bornes",
+							"message": "De ${{a}}$ à ${{b}}$, les deux bornes comptent : il manque un dossard."
+						},
+						{
+							"answer": "{{eval:(b-a-1)/n}}",
+							"label": "Bornes exclues",
+							"message": "Les deux bornes sont comprises : compte-les aussi."
+						},
+						{
+							"answer": "{{eval:b/n}}",
+							"label": "Depuis 1",
+							"message": "Tu as compté à partir de $1$ : on commence à ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a}}$ à ${{b}}$, bornes comprises, il y a ${{b}}-{{a}}+1={{eval:b-a+1}}$ possibilités, sur ${{n}}$ en tout.",
+					"La probabilité est $\\dfrac{ {{eval:b-a+1}} }{ {{n}} }{{if:gcd(b-a+1,n)>1|={{eval:(b-a+1)/n}}|}}$."
+				]
+			},
+			"hint": "Compte les possibilités qui conviennent, sans oublier les bornes."
+		},
+		{
+			"statement": "On choisit au hasard un jour dans un mois de ${{n}}$ jours. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que ce jour soit du ${{a}}$ au ${{b}}$, **ces deux jours compris**, est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "30|31"
+				},
+				{
+					"name": "a",
+					"expression": "3..10"
+				},
+				{
+					"name": "b",
+					"expression": "14..26"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-a+1)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b-a)/n}}",
+							"label": "Différence des bornes",
+							"message": "De ${{a}}$ à ${{b}}$, les deux bornes comptent : il manque un jour."
+						},
+						{
+							"answer": "{{eval:(b-a-1)/n}}",
+							"label": "Bornes exclues",
+							"message": "Les deux bornes sont comprises : compte-les aussi."
+						},
+						{
+							"answer": "{{eval:b/n}}",
+							"label": "Depuis 1",
+							"message": "Tu as compté à partir de $1$ : on commence à ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a}}$ à ${{b}}$, bornes comprises, il y a ${{b}}-{{a}}+1={{eval:b-a+1}}$ possibilités, sur ${{n}}$ en tout.",
+					"La probabilité est $\\dfrac{ {{eval:b-a+1}} }{ {{n}} }{{if:gcd(b-a+1,n)>1|={{eval:(b-a+1)/n}}|}}$."
+				]
+			},
+			"hint": "Compte les possibilités qui conviennent, sans oublier les bornes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"a": "7",
+				"b": "12"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence des bornes",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"a": "7",
+				"b": "12"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $7$ à $12$, les deux bornes comptent : il manque un dossard."
+			}
+		},
+		{
+			"description": "Bornes exclues",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"a": "7",
+				"b": "12"
+			},
+			"answers": ["\\frac{2}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes sont comprises : compte-les aussi."
+			}
+		},
+		{
+			"description": "Depuis 1",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"a": "7",
+				"b": "12"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté à partir de $1$ : on commence à $7$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "4",
+				"b": "20"
+			},
+			"answers": ["\\frac{17}{30}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence des bornes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "4",
+				"b": "20"
+			},
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $4$ à $20$, les deux bornes comptent : il manque un jour."
+			}
+		},
+		{
+			"description": "Bornes exclues",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "4",
+				"b": "20"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes sont comprises : compte-les aussi."
+			}
+		},
+		{
+			"description": "Depuis 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "4",
+				"b": "20"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté à partir de $1$ : on commence à $4$."
+			}
+		}
+	]
+}

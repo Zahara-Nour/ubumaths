@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-285"
+	},
+	"title": "Loi uniforme ou non : cas 3",
+	"description": "Loi uniforme, probabilités inégales, ou valeurs qui ne sont pas 1, 2, …, n : même question.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. $X$ est le **double** du numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Écris toutes les valeurs de $X$ : commencent-elles à $1$, et vont-elles de $1$ en $1$ ?"
+						},
+						{
+							"answer": "1",
+							"label": "Inégalité inexistante",
+							"message": "Ici, toutes les valeurs ont la même probabilité : regarde plutôt quelles sont ces valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ prend les valeurs $2$, $4$, …, ${{eval:2*n}}$, toutes avec la même probabilité.",
+					"Ces valeurs ne sont pas $1$, $2$, …, $n$."
+				]
+			},
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+		},
+		{
+			"statement": "Une urne contient ${{n}}$ boules, numérotées de $0$ à ${{eval:n-1}}$. On tire une boule au hasard, et $X$ est son numéro.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Écris toutes les valeurs de $X$ : commencent-elles à $1$, et vont-elles de $1$ en $1$ ?"
+						},
+						{
+							"answer": "1",
+							"label": "Inégalité inexistante",
+							"message": "Ici, toutes les valeurs ont la même probabilité : regarde plutôt quelles sont ces valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ prend les valeurs $0$, $1$, …, ${{eval:n-1}}$, toutes avec la même probabilité.",
+					"La première valeur est $0$ au lieu de $1$ : ce n'est pas la loi cherchée."
+				]
+			},
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+		},
+		{
+			"statement": "On lance une pièce équilibrée. $X$ est le gain, en euros : ${{g}}$ si l'on obtient pile, et $0$ si l'on obtient face.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Écris toutes les valeurs de $X$ : commencent-elles à $1$, et vont-elles de $1$ en $1$ ?"
+						},
+						{
+							"answer": "1",
+							"label": "Inégalité inexistante",
+							"message": "Ici, toutes les valeurs ont la même probabilité : regarde plutôt quelles sont ces valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ prend les valeurs $0$ et ${{g}}$, avec la même probabilité.",
+					"Ces valeurs ne sont pas $1$ et $2$."
+				]
+			},
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris toutes les valeurs de $X$ : commencent-elles à $1$, et vont-elles de $1$ en $1$ ?"
+			}
+		},
+		{
+			"description": "Inégalité inexistante",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, toutes les valeurs ont la même probabilité : regarde plutôt quelles sont ces valeurs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris toutes les valeurs de $X$ : commencent-elles à $1$, et vont-elles de $1$ en $1$ ?"
+			}
+		},
+		{
+			"description": "Inégalité inexistante",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, toutes les valeurs ont la même probabilité : regarde plutôt quelles sont ces valeurs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"g": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 2,
+			"variables": {
+				"g": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris toutes les valeurs de $X$ : commencent-elles à $1$, et vont-elles de $1$ en $1$ ?"
+			}
+		},
+		{
+			"description": "Inégalité inexistante",
+			"variationIndex": 2,
+			"variables": {
+				"g": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, toutes les valeurs ont la même probabilité : regarde plutôt quelles sont ces valeurs."
+			}
+		}
+	]
+}

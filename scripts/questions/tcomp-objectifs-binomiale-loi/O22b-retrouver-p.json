@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale",
+		"point": "TCOMP-292"
+	},
+	"title": "Lire le diagramme en bâtons d'une loi binomiale : cas 2",
+	"description": "Retrouver p parmi trois valeurs, d'après la position des plus hauts bâtons.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit une loi binomiale de paramètres $n=10$ et $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(10,0)*(q/10)^0*(1-q/10)^10)}} %\n1 = {{eval:round(100*binom(10,1)*(q/10)^1*(1-q/10)^9)}} %\n2 = {{eval:round(100*binom(10,2)*(q/10)^2*(1-q/10)^8)}} %\n3 = {{eval:round(100*binom(10,3)*(q/10)^3*(1-q/10)^7)}} %\n4 = {{eval:round(100*binom(10,4)*(q/10)^4*(1-q/10)^6)}} %\n5 = {{eval:round(100*binom(10,5)*(q/10)^5*(1-q/10)^5)}} %\n6 = {{eval:round(100*binom(10,6)*(q/10)^6*(1-q/10)^4)}} %\n7 = {{eval:round(100*binom(10,7)*(q/10)^7*(1-q/10)^3)}} %\n8 = {{eval:round(100*binom(10,8)*(q/10)^8*(1-q/10)^2)}} %\n9 = {{eval:round(100*binom(10,9)*(q/10)^9*(1-q/10)^1)}} %\n10 = {{eval:round(100*binom(10,10)*(q/10)^10*(1-q/10)^0)}} %\ntaille: petite\n```\n\nQuelle est la valeur de $p$ ?\n\n```choix\n- $p={{eval:q/10;d}}$\n- $p={{eval:a/10;d}}$\n- $p={{eval:b/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..5"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:c==0|3|{{if:c==1|5|{{if:c==2|7|{{if:c==3|2|{{if:c==4|4|8}}}}}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|5|{{if:c==1|3|{{if:c==2|3|{{if:c==3|4|{{if:c==4|2|2}}}}}}}}}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{if:c==0|7|{{if:c==1|7|{{if:c==2|5|{{if:c==3|8|{{if:c==4|8|4}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "p = première autre valeur",
+							"message": "Avec cette valeur, la moyenne serait $10\\times{{eval:a/10;d}}={{eval:10*a/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+						},
+						{
+							"answer": "2",
+							"label": "p = seconde autre valeur",
+							"message": "Avec cette valeur, la moyenne serait $10\\times{{eval:b/10;d}}={{eval:10*b/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les bâtons les plus hauts sont autour de l'espérance $np$, donc de $10p$.",
+					"Pour $p={{eval:q/10;d}}$, l'espérance est $10\\times{{eval:q/10;d}}={{eval:10*q/10;d}}$ et les plus hauts bâtons sont bien là."
+				]
+			},
+			"hint": "Autour de quelle valeur sont les plus hauts bâtons ? Compare avec $np$."
+		},
+		{
+			"statement": "$X$ suit une loi binomiale de paramètres $n=5$ et $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(5,0)*(q/10)^0*(1-q/10)^5)}} %\n1 = {{eval:round(100*binom(5,1)*(q/10)^1*(1-q/10)^4)}} %\n2 = {{eval:round(100*binom(5,2)*(q/10)^2*(1-q/10)^3)}} %\n3 = {{eval:round(100*binom(5,3)*(q/10)^3*(1-q/10)^2)}} %\n4 = {{eval:round(100*binom(5,4)*(q/10)^4*(1-q/10)^1)}} %\n5 = {{eval:round(100*binom(5,5)*(q/10)^5*(1-q/10)^0)}} %\ntaille: petite\n```\n\nQuelle est la valeur de $p$ ?\n\n```choix\n- $p={{eval:q/10;d}}$\n- $p={{eval:a/10;d}}$\n- $p={{eval:b/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:c==0|2|{{if:c==1|4|{{if:c==2|8|6}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|4|{{if:c==1|2|{{if:c==2|4|2}}}}}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{if:c==0|8|{{if:c==1|8|{{if:c==2|2|4}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "p = première autre valeur",
+							"message": "Avec cette valeur, la moyenne serait $5\\times{{eval:a/10;d}}={{eval:5*a/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+						},
+						{
+							"answer": "2",
+							"label": "p = seconde autre valeur",
+							"message": "Avec cette valeur, la moyenne serait $5\\times{{eval:b/10;d}}={{eval:5*b/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les bâtons les plus hauts sont autour de l'espérance $np$, donc de $5p$.",
+					"Pour $p={{eval:q/10;d}}$, l'espérance est $5\\times{{eval:q/10;d}}={{eval:5*q/10;d}}$ et les plus hauts bâtons sont bien là."
+				]
+			},
+			"hint": "Autour de quelle valeur sont les plus hauts bâtons ? Compare avec $np$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p = première autre valeur",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $10\\times0.4=4$ : les plus hauts bâtons sont-ils là ?"
+			}
+		},
+		{
+			"description": "p = seconde autre valeur",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $10\\times0.8=8$ : les plus hauts bâtons sont-ils là ?"
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p = première autre valeur",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $5\\times0.2=1$ : les plus hauts bâtons sont-ils là ?"
+			}
+		},
+		{
+			"description": "p = seconde autre valeur",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $5\\times0.8=4$ : les plus hauts bâtons sont-ils là ?"
+			}
+		}
+	]
+}

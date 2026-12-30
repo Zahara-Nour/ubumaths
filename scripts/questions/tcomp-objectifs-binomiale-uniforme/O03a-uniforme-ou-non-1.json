@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-285"
+	},
+	"title": "Loi uniforme ou non : cas 1",
+	"description": "Loi uniforme, probabilités inégales, ou valeurs qui ne sont pas 1, 2, …, n : même question.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une roue a ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$. On la fait tourner, et $X$ est le numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..16"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité inexistante",
+							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+						},
+						{
+							"answer": "2",
+							"label": "Valeurs mal lues",
+							"message": "Les valeurs possibles sont bien les entiers de $1$ à ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs de $X$ sont les entiers de $1$ à ${{n}}$, tous avec la probabilité $\\dfrac{ 1 }{ {{n}} }$.",
+					"$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$."
+				]
+			},
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+		},
+		{
+			"statement": "Dans une classe de ${{n}}$ élèves, chacun a un numéro, de $1$ à ${{n}}$. On tire un élève au sort, et $X$ est son numéro.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "24..35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité inexistante",
+							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+						},
+						{
+							"answer": "2",
+							"label": "Valeurs mal lues",
+							"message": "Les valeurs possibles sont bien les entiers de $1$ à ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs de $X$ sont les entiers de $1$ à ${{n}}$, tous avec la probabilité $\\dfrac{ 1 }{ {{n}} }$.",
+					"$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$."
+				]
+			},
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+		},
+		{
+			"statement": "On mélange ${{n}}$ cartes, dont une seule est gagnante, puis on les retourne une par une. $X$ est le rang de la carte gagnante : $1$ si c'est la première retournée, $2$ si c'est la deuxième, et ainsi de suite.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité inexistante",
+							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+						},
+						{
+							"answer": "2",
+							"label": "Valeurs mal lues",
+							"message": "Les valeurs possibles sont bien les entiers de $1$ à ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs de $X$ sont les entiers de $1$ à ${{n}}$, tous avec la probabilité $\\dfrac{ 1 }{ {{n}} }$.",
+					"$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$."
+				]
+			},
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité inexistante",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+			}
+		},
+		{
+			"description": "Valeurs mal lues",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs possibles sont bien les entiers de $1$ à $10$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité inexistante",
+			"variationIndex": 1,
+			"variables": {
+				"n": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+			}
+		},
+		{
+			"description": "Valeurs mal lues",
+			"variationIndex": 1,
+			"variables": {
+				"n": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs possibles sont bien les entiers de $1$ à $24$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité inexistante",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+			}
+		},
+		{
+			"description": "Valeurs mal lues",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs possibles sont bien les entiers de $1$ à $9$."
+			}
+		}
+	]
+}

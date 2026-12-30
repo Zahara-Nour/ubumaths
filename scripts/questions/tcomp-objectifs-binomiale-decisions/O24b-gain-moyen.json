@@ -1,0 +1,240 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Utiliser une espérance : cas 1",
+	"description": "Gain moyen, mise ou frais déduits ; la loi n'est pas donnée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour jouer, on paie ${{m}}~\\unit{€}$, puis on lance ${{n}}$ fois un dé équilibré à six faces. Chaque « 6 » rapporte ${{g}}~\\unit{€}$.\n\nEn moyenne, le gain du joueur, mise déduite, est $?$ €.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|12|18"
+				},
+				{
+					"name": "g",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "4..20"
+				}
+			],
+			"conditions": ["n*g/6 != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(1/6)*g-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(1/6)*g}}",
+							"label": "Mise oubliée",
+							"message": "Il reste à retirer les ${{m}}~\\unit{€}$ payés au départ."
+						},
+						{
+							"answer": "{{eval:n*(1/6)}}",
+							"label": "Nombre de succès",
+							"message": "C'est le nombre moyen de succès : chacun rapporte ${{g}}~\\unit{€}$."
+						},
+						{
+							"answer": "{{eval:(1/6)*g-m}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté une seule épreuve : il y en a ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de « 6 » suit une loi binomiale de paramètres $n={{n}}$ et $p=\\dfrac{ 1 }{ 6 }$",
+					"$E(X)={{n}}\\times \\dfrac{ 1 }{ 6 }={{eval:n*(1/6);d}}$",
+					"En moyenne : ${{eval:n*(1/6);d}}\\times{{g}}-{{m}}={{eval:n*(1/6)*g-m;d}}$ euros."
+				]
+			},
+			"hint": "Combien de succès en moyenne ? Combien rapportent-ils ? Que faut-il retirer ?"
+		},
+		{
+			"statement": "Un artisan paie ${{m}}~\\unit{€}$ pour un emplacement sur un marché. ${{n}}$ personnes s'arrêtent devant ses objets. Chacune achète un objet à ${{g}}~\\unit{€}$ avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres.\n\nEn moyenne, il gagne $?$ €, une fois l'emplacement payé.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "g",
+					"expression": "5..15"
+				},
+				{
+					"name": "m",
+					"expression": "20|25|30|35|40"
+				}
+			],
+			"conditions": ["n*a*g/10 > m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(a/10)*g-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(a/10)*g}}",
+							"label": "Dépense oubliée",
+							"message": "Il reste à retirer les ${{m}}~\\unit{€}$ payés au départ."
+						},
+						{
+							"answer": "{{eval:n*(a/10)}}",
+							"label": "Nombre de succès",
+							"message": "C'est le nombre moyen de succès : chacun rapporte ${{g}}~\\unit{€}$."
+						},
+						{
+							"answer": "{{eval:(a/10)*g-m}}",
+							"label": "Une seule épreuve",
+							"message": "Tu as compté une seule épreuve : il y en a ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ d'objets vendus suit une loi binomiale de paramètres $n={{n}}$ et $p={{eval:a/10;d}}$",
+					"$E(X)={{n}}\\times {{eval:a/10;d}}={{eval:n*(a/10);d}}$",
+					"En moyenne : ${{eval:n*(a/10);d}}\\times{{g}}-{{m}}={{eval:n*(a/10)*g-m;d}}$ euros."
+				]
+			},
+			"hint": "Combien de succès en moyenne ? Combien rapportent-ils ? Que faut-il retirer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"g": "5",
+				"m": "14"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"g": "5",
+				"m": "14"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à retirer les $14~\\unit{€}$ payés au départ."
+			}
+		},
+		{
+			"description": "Nombre de succès",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"g": "5",
+				"m": "14"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de succès : chacun rapporte $5~\\unit{€}$."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"g": "5",
+				"m": "14"
+			},
+			"answers": ["-\\frac{79}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule épreuve : il y en a $12$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "1",
+				"g": "7",
+				"m": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dépense oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "1",
+				"g": "7",
+				"m": "20"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à retirer les $20~\\unit{€}$ payés au départ."
+			}
+		},
+		{
+			"description": "Nombre de succès",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "1",
+				"g": "7",
+				"m": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de succès : chacun rapporte $7~\\unit{€}$."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"n": "30",
+				"a": "1",
+				"g": "7",
+				"m": "20"
+			},
+			"answers": ["-\\frac{193}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule épreuve : il y en a $30$."
+			}
+		}
+	]
+}
