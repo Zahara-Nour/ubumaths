@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g5.py (objectifs des fonctions de référence, 2de).
 
-Paquets : docs/wip/objectifs-2de-fonctions-de-reference-progress.md. Un signe ou un cas = une variation, plutôt que des
+Paquets : docs/archive/wip/objectifs-2de-fonctions-de-reference-progress.md. Un signe ou un cas = une variation, plutôt que des
 `{{if:}}` imbriqués. Les briques de courbes et d'ensembles viennent du chapitre « notion de fonction ».
 """
 import importlib.util

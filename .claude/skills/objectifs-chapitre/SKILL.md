@@ -130,6 +130,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   (noms brefs) : une ligne longue est coupée sur téléphone.
 - Bloc `courbe` : fixer `fenetre_y`, sinon la courbe peut être écrasée ; solutions à lire espacées d'au moins 2 ; pas
   d'asymptote en x = 0 (cachée par l'axe).
+- Courbe de x³ : donner un grand pas en y (`1 ; 10`), sinon la grille serrée devient un fond gris, specs vertes.
+- Objectif qui reprend des modèles d'un autre chapitre : `creer-objectifs-chapitre.ts` refuse tout le fichier tant qu'ils sont en
+  brouillon ; prévoir leur publication avant l'étape 4.
 - « Donne une fraction irréductible » : interdire par une condition (`mod(…) != 0`) les tirages au résultat entier.
 - Expression longue avant `=?` : coupée sur téléphone ; la nommer (`A = …`, puis `A = ?`).
 - Choix mélangés : ni « la première » ni « la deuxième » dans une correction ; citer la proposition.

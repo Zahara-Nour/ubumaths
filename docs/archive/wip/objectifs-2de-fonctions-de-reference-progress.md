@@ -1,23 +1,20 @@
 ---
 title: Objectifs de « Se faire un répertoire de courbes : les fonctions de référence » (2de)
 date: 2026-12-30
-status: étape 3, les modèles à créer
+status: clos
 ---
 
 # Objectifs du chapitre « Se faire un répertoire de courbes : les fonctions de référence » (2de)
 
 ## Reprendre ici
 
-- **État** : 56 modèles publiés par David le 2026-12-30. Fichier des 23 objectifs mergé (#4888), 11 séries remplacées ôtées du
-  fichier des séries (18 restent). David a répondu « je valide » à ce contenu ; rien n'est écrit ni retiré en prod.
-- **Prochaine action** : quand `db6c7a1b`, `66a4eee1` et `bc48e3aa` (x² = a) sont publiés, simuler
-  `creer-objectifs-chapitre.ts` (ce sont les 3 seuls refus), David lance `--publier`, contrôler en base, puis étape 5 :
-  `retirer-series-remplacees.ts`, que David lance aussi.
-- **En attente de David** : publier `scripts/questions/2de-objectifs-equations-produit-carres` (16 modèles de l'autre
-  chapitre, simulation verte le 2026-12-30).
+- **État** : chantier clos le 2026-12-30. En prod : 56 modèles neufs publiés, 23 objectifs dans « Les exercices », 11 séries en
+  double retirées, 18 restent (PR #4878, #4882, #4888).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Scripts** : `docs/wip/questions/objectifs-2de-reference/g1.py` à `g5.py`, `essai.sh` ; ne plus les relancer une fois les `id` écrits.
-- **Worktree** : retiré au merge de la PR des objectifs ; la suite se fait depuis le dépôt principal (scripts seuls).
+- **Worktree** : retiré.
 
 Démarche : skill `/objectifs-chapitre`.
 
