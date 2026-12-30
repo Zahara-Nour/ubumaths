@@ -1,0 +1,334 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "TCOMP-232"
+	},
+	"title": "Utiliser l'allure d'une courbe de référence : cas 2",
+	"description": "Inéquation avec une fonction de référence.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\sqrt{x}<{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:k^2}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:k^2}}[",
+							"label": "Domaine oublié",
+							"message": "La racine carrée d'un nombre négatif n'existe pas."
+						},
+						{
+							"answer": "[0;{{k}}[",
+							"label": "Carré oublié",
+							"message": "$\\sqrt{x}={{k}}$ quand $x={{eval:k^2}}$."
+						},
+						{
+							"answer": "]0;{{eval:k^2}}[",
+							"label": "Zéro oublié",
+							"message": "$\\sqrt{0}=0$, qui est plus petit que ${{k}}$ : $0$ est solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La racine carrée est définie à partir de $0$ et strictement croissante. Elle vaut ${{k}}$ en ${{eval:k^2}}$.",
+					"La courbe est sous la hauteur ${{k}}$ pour $x$ entre $0$ compris et ${{eval:k^2}}$ exclu."
+				]
+			},
+			"hint": "Imagine la courbe : pour quelles valeurs de $x$ est-elle du bon côté de la hauteur donnée ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}>{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{eval:1/k}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:1/k}};+\\infty[",
+							"label": "Sens",
+							"message": "La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle est grande quand $x$ est petit."
+						},
+						{
+							"answer": "]-\\infty;{{eval:1/k}}[",
+							"label": "Négatifs",
+							"message": "L'inverse d'un nombre négatif est négatif, donc plus petit que ${{k}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ négatif, l'inverse est négatif : pas de solution de ce côté.",
+					"Pour $x$ positif, la fonction inverse est décroissante et vaut ${{k}}$ en ${{eval:1/k}}$ : elle est plus grande que ${{k}}$ avant cette valeur."
+				]
+			},
+			"hint": "Imagine la courbe : pour quelles valeurs de $x$ est-elle du bon côté de la hauteur donnée ?"
+		},
+		{
+			"statement": "$$x^2>{{eval:k^2}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{k}};+\\infty[",
+							"label": "Négatifs oubliés",
+							"message": "La courbe du carré est symétrique : pense aussi aux nombres négatifs."
+						},
+						{
+							"answer": "]-{{k}};{{k}}[",
+							"label": "Sens",
+							"message": "Entre $-{{k}}$ et ${{k}}$, le carré est plus petit que ${{eval:k^2}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré vaut ${{eval:k^2}}$ en $-{{k}}$ et en ${{k}}$.",
+					"La courbe descend jusqu'à $0$, puis remonte : elle est au-dessus de la hauteur ${{eval:k^2}}$ à l'extérieur de ces deux valeurs."
+				]
+			},
+			"hint": "Imagine la courbe : pour quelles valeurs de $x$ est-elle du bon côté de la hauteur donnée ?"
+		},
+		{
+			"statement": "$$x^3\\leqslant -{{eval:k^3}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-{{k}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-{{k}};+\\infty[",
+							"label": "Sens",
+							"message": "La fonction cube est croissante : elle est plus petite à gauche de $-{{k}}$."
+						},
+						{
+							"answer": "]-\\infty;-{{k}}[",
+							"label": "Borne",
+							"message": "L'inégalité est large : la borne est comprise."
+						},
+						{
+							"answer": "\\emptyset",
+							"label": "Cube négatif",
+							"message": "Le cube d'un nombre négatif est négatif : il y a des solutions."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est strictement croissante et vaut $-{{eval:k^3}}$ en $-{{k}}$.",
+					"La courbe est sous cette hauteur pour les $x$ plus petits que $-{{k}}$, et l'égalité est permise."
+				]
+			},
+			"hint": "Imagine la courbe : pour quelles valeurs de $x$ est-elle du bon côté de la hauteur donnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[0;25["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Domaine oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;25["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée d'un nombre négatif n'existe pas."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[0;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sqrt{x}=5$ quand $x = 25$."
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]0;25["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sqrt{0} = 0$, qui est plus petit que $5$ : $0$ est solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]0;\\frac{1}{5}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]\\frac{1}{5};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle est grande quand $x$ est petit."
+			}
+		},
+		{
+			"description": "Négatifs",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\frac{1}{5}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse d'un nombre négatif est négatif, donc plus petit que $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["]-\\infty;-8[\\cup]8;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatifs oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["]8;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe du carré est symétrique : pense aussi aux nombres négatifs."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"k": "8"
+			},
+			"answers": ["]-8;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $-8$ et $8$, le carré est plus petit que $64$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction cube est croissante : elle est plus petite à gauche de $-3$."
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : la borne est comprise."
+			}
+		},
+		{
+			"description": "Cube négatif",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre négatif est négatif : il y a des solutions."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

@@ -1,0 +1,693 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "TCOMP-234"
+	},
+	"title": "Résoudre une inéquation avec un tableau de variations : cas 3",
+	"description": "Inéquation toujours vraie ou jamais vraie.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\leqslant|\\geqslant}} {{k}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "g",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:c+g"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y1",
+					"expression": "-4..4"
+				},
+				{
+					"name": "t",
+					"expression": "3..7"
+				},
+				{
+					"name": "u",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:y1+w*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:m-w*u"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m+w*v"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{x1}};{{x2}}]",
+					"expectedErrors": [
+						{
+							"answer": "\\emptyset",
+							"label": "Conclusion inverse",
+							"message": "Compare ${{k}}$ à ${{m}}$, {{if:w>0|la plus grande|la plus petite}} valeur de $f$."
+						},
+						{
+							"answer": "[{{x1}};{{c}}]",
+							"label": "Une seule flèche",
+							"message": "Regarde aussi la deuxième flèche."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Domaine",
+							"message": "$f$ n'est définie que sur $\\left[{{x1}}\\,;{{x2}}\\right]$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:w>0|Le maximum|Le minimum}} de $f$ est ${{m}}$, {{if:w>0|plus petit|plus grand}} que ${{k}}$.",
+					"L'inégalité est vraie pour tout $x$ de $\\left[{{x1}}\\,;{{x2}}\\right]$."
+				]
+			},
+			"hint": "Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\geqslant|\\leqslant}} {{k}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "g",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:c+g"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y1",
+					"expression": "-4..4"
+				},
+				{
+					"name": "t",
+					"expression": "3..7"
+				},
+				{
+					"name": "u",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:y1+w*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:m-w*u"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m+w*v"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "[{{x1}};{{x2}}]",
+							"label": "Conclusion inverse",
+							"message": "Compare ${{k}}$ à ${{m}}$, {{if:w>0|la plus grande|la plus petite}} valeur de $f$."
+						},
+						{
+							"answer": "\\{ {{c}} \\}",
+							"label": "Extremum",
+							"message": "En ${{c}}$, $f$ vaut ${{m}}$, et non ${{k}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:w>0|Le maximum|Le minimum}} de $f$ est ${{m}}$, {{if:w>0|plus petit|plus grand}} que ${{k}}$ : $f(x)$ n'atteint jamais ${{k}}$.",
+					"Il n'y a aucune solution : $S=\\emptyset$."
+				]
+			},
+			"hint": "Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\leqslant|\\geqslant}} {{k}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "g",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:c+g"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y1",
+					"expression": "-4..4"
+				},
+				{
+					"name": "t",
+					"expression": "3..7"
+				},
+				{
+					"name": "u",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:y1+w*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:m-w*u"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{x1}};{{x2}}]",
+					"expectedErrors": [
+						{
+							"answer": "\\emptyset",
+							"label": "Conclusion inverse",
+							"message": "Compare ${{k}}$ à ${{m}}$, {{if:w>0|la plus grande|la plus petite}} valeur de $f$."
+						},
+						{
+							"answer": "[{{x1}};{{c}}[\\cup]{{c}};{{x2}}]",
+							"label": "Extremum exclu",
+							"message": "L'inégalité est large : $f({{c}})={{k}}$ convient."
+						},
+						{
+							"answer": "\\{ {{c}} \\}",
+							"label": "Seulement l'extremum",
+							"message": "${{c}}$ est solution, mais les autres valeurs de $x$ aussi."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:w>0|Le maximum|Le minimum}} de $f$ est ${{m}}$ : aucune valeur de $f$ n'est {{if:w>0|plus grande|plus petite}}.",
+					"L'inégalité est large : elle est vraie pour tout $x$ de $\\left[{{x1}}\\,;{{x2}}\\right]$, même en ${{c}}$."
+				]
+			},
+			"hint": "Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|>|<}} {{k}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-8..-3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "g",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:c+g"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y1",
+					"expression": "-4..4"
+				},
+				{
+					"name": "t",
+					"expression": "3..7"
+				},
+				{
+					"name": "u",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:y1+w*t"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:m-w*u"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "[{{x1}};{{x2}}]",
+							"label": "Conclusion inverse",
+							"message": "Compare ${{k}}$ à ${{m}}$, {{if:w>0|la plus grande|la plus petite}} valeur de $f$."
+						},
+						{
+							"answer": "\\{ {{c}} \\}",
+							"label": "Extremum compris",
+							"message": "L'inégalité est stricte : $f({{c}})={{k}}$ ne convient pas."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:w>0|Le maximum|Le minimum}} de $f$ est ${{m}}$ : $f(x)$ peut être égal à ${{k}}$, mais jamais {{if:w>0|plus grand|plus petit}}.",
+					"L'inégalité est stricte : $S=\\emptyset$."
+				]
+			},
+			"hint": "Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "4",
+				"w": "1",
+				"y1": "-1",
+				"t": "3",
+				"u": "6",
+				"v": "2",
+				"c": "-3",
+				"x2": "1",
+				"m": "2",
+				"y2": "-4",
+				"k": "4"
+			},
+			"answers": ["[-5;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "4",
+				"w": "1",
+				"y1": "-1",
+				"t": "3",
+				"u": "6",
+				"v": "2",
+				"c": "-3",
+				"x2": "1",
+				"m": "2",
+				"y2": "-4",
+				"k": "4"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $4$ à $2$, la plus grande valeur de $f$."
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "4",
+				"w": "1",
+				"y1": "-1",
+				"t": "3",
+				"u": "6",
+				"v": "2",
+				"c": "-3",
+				"x2": "1",
+				"m": "2",
+				"y2": "-4",
+				"k": "4"
+			},
+			"answers": ["[-5;-3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde aussi la deuxième flèche."
+			}
+		},
+		{
+			"description": "Domaine",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "4",
+				"w": "1",
+				"y1": "-1",
+				"t": "3",
+				"u": "6",
+				"v": "2",
+				"c": "-3",
+				"x2": "1",
+				"m": "2",
+				"y2": "-4",
+				"k": "4"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est définie que sur $\\left[-5\\,;1\\right]$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-4",
+				"d": "4",
+				"g": "2",
+				"w": "-1",
+				"y1": "-4",
+				"t": "3",
+				"u": "6",
+				"v": "2",
+				"c": "0",
+				"x2": "2",
+				"m": "-7",
+				"y2": "-1",
+				"k": "-9"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-4",
+				"d": "4",
+				"g": "2",
+				"w": "-1",
+				"y1": "-4",
+				"t": "3",
+				"u": "6",
+				"v": "2",
+				"c": "0",
+				"x2": "2",
+				"m": "-7",
+				"y2": "-1",
+				"k": "-9"
+			},
+			"answers": ["[-4;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $-9$ à $-7$, la plus petite valeur de $f$."
+			}
+		},
+		{
+			"description": "Extremum",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-4",
+				"d": "4",
+				"g": "2",
+				"w": "-1",
+				"y1": "-4",
+				"t": "3",
+				"u": "6",
+				"v": "2",
+				"c": "0",
+				"x2": "2",
+				"m": "-7",
+				"y2": "-1",
+				"k": "-9"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, $f$ vaut $-7$, et non $-9$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "3",
+				"w": "1",
+				"y1": "4",
+				"t": "5",
+				"u": "7",
+				"v": "1",
+				"c": "-3",
+				"x2": "0",
+				"m": "9",
+				"y2": "2",
+				"k": "9"
+			},
+			"answers": ["[-5;0]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "3",
+				"w": "1",
+				"y1": "4",
+				"t": "5",
+				"u": "7",
+				"v": "1",
+				"c": "-3",
+				"x2": "0",
+				"m": "9",
+				"y2": "2",
+				"k": "9"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $9$ à $9$, la plus grande valeur de $f$."
+			}
+		},
+		{
+			"description": "Extremum exclu",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "3",
+				"w": "1",
+				"y1": "4",
+				"t": "5",
+				"u": "7",
+				"v": "1",
+				"c": "-3",
+				"x2": "0",
+				"m": "9",
+				"y2": "2",
+				"k": "9"
+			},
+			"answers": ["[-5;-3[\\cup]-3;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : $f\\left( -3 \\right) = 9$ convient."
+			}
+		},
+		{
+			"description": "Seulement l'extremum",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-5",
+				"d": "2",
+				"g": "3",
+				"w": "1",
+				"y1": "4",
+				"t": "5",
+				"u": "7",
+				"v": "1",
+				"c": "-3",
+				"x2": "0",
+				"m": "9",
+				"y2": "2",
+				"k": "9"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3$ est solution, mais les autres valeurs de $x$ aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"x1": "-8",
+				"d": "3",
+				"g": "2",
+				"w": "-1",
+				"y1": "-4",
+				"t": "3",
+				"u": "5",
+				"v": "1",
+				"c": "-5",
+				"x2": "-3",
+				"m": "-7",
+				"y2": "-2",
+				"k": "-7"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion inverse",
+			"variationIndex": 3,
+			"variables": {
+				"x1": "-8",
+				"d": "3",
+				"g": "2",
+				"w": "-1",
+				"y1": "-4",
+				"t": "3",
+				"u": "5",
+				"v": "1",
+				"c": "-5",
+				"x2": "-3",
+				"m": "-7",
+				"y2": "-2",
+				"k": "-7"
+			},
+			"answers": ["[-8;-3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $-7$ à $-7$, la plus petite valeur de $f$."
+			}
+		},
+		{
+			"description": "Extremum compris",
+			"variationIndex": 3,
+			"variables": {
+				"x1": "-8",
+				"d": "3",
+				"g": "2",
+				"w": "-1",
+				"y1": "-4",
+				"t": "3",
+				"u": "5",
+				"v": "1",
+				"c": "-5",
+				"x2": "-3",
+				"m": "-7",
+				"y2": "-2",
+				"k": "-7"
+			},
+			"answers": ["\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : $f\\left( -5 \\right) = -7$ ne convient pas."
+			}
+		}
+	]
+}

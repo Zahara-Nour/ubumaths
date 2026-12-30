@@ -1,0 +1,250 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-341"
+	},
+	"title": "Choisir la formule pour dériver : cas 1",
+	"description": "Fonction appliquée à ax + b.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "Il faudrait que toute la fonction soit une exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "L'exposant est ${{n}}$ : ce n'est pas un carré."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Il n'y a pas ici de produit de deux fonctions de $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Quotient",
+							"message": "Il n'y a pas de fonction de $x$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule ${{a}}x{{b;+}}$, puis on élève à la puissance ${{n}}$ : $g(x)=f({{a}}x{{b;+}})$ avec $f(X)=X^{ {{n}} }$."
+				]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		},
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur ${{if:a>0|\\left]{{eval:-b/a}}\\,;+\\infty\\right[|\\left]-\\infty\\,;{{eval:-b/a}}\\right[}}$ par $g(x)=\\sqrt{ {{a}}x{{b;+}} }$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "Il faudrait que toute la fonction soit une exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "C'est une racine carrée, pas un carré."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Il n'y a pas ici de produit de deux fonctions de $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Quotient",
+							"message": "Il n'y a pas de fonction de $x$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule ${{a}}x{{b;+}}$, puis on prend la racine carrée : $g(x)=f({{a}}x{{b;+}})$ avec $f(X)=\\sqrt{X}$."
+				]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toute la fonction soit une exponentielle."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est $7$ : ce n'est pas un carré."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas ici de produit de deux fonctions de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"n": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de fonction de $x$ au dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toute la fonction soit une exponentielle."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une racine carrée, pas un carré."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas ici de produit de deux fonctions de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de fonction de $x$ au dénominateur."
+			}
+		}
+	]
+}
