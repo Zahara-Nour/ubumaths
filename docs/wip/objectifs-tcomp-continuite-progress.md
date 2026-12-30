@@ -9,8 +9,8 @@ status: étape 2, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : après l'accord sur le groupe 1, proposer les paquets de « Calculer avec l'exponentielle ».
-- **En attente de David** : les paquets du groupe « Trouver une limite et l'interpréter ».
+- **Prochaine action** : proposer les paquets de « Calculer avec l'exponentielle ».
+- **En attente de David** : rien.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -106,7 +106,7 @@ Tous les attendus sont couverts. Approfondissements, donc jamais objectifs : 347
 
 (vN = variation N)
 
-**Trouver une limite et l'interpréter : proposé le 2026-12-30.** 1 modèle à créer. Les modèles « cas N » viennent des
+**Trouver une limite et l'interpréter : validé par David le 2026-12-30.** 1 modèle à créer. Les modèles « cas N » viennent des
 objectifs de Tle spé, niveau Tle spé seulement : repris tels quels. `072cd561` n'est pas pris (`\substack` affiché en rouge).
 
 1. Lire les limites sur une courbe
