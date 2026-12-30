@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g5.py (objectifs « variations et extrémums », 2de).
 
-Paquets : docs/wip/objectifs-2de-variations-extremums-progress.md. Les briques de « notion de fonction » servent de base.
+Paquets : docs/archive/wip/objectifs-2de-variations-extremums-progress.md. Les briques de « notion de fonction » servent de base.
 Une courbe se déduit de son tableau de variations (`formule`) : une seule formule, lisse, sans raccord visible.
 """
 import json
