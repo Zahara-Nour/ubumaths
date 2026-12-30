@@ -1,0 +1,103 @@
+---
+title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
+date: 2026-12-30
+status: étape 1, liste proposée, en attente de David
+---
+
+# Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
+
+## Reprendre ici
+
+- **État** : étape 1. Liste de 30 objectifs proposée le 2026-12-30, pas encore validée.
+- **Prochaine action** : après la validation, étape 2 (les paquets, groupe par groupe).
+- **En attente de David** : la liste des objectifs.
+- **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
+- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
+
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objectifs-tspe-continuite-progress.md).
+
+## Relevé en prod (2026-12-30)
+
+- Un seul modèle de chapitre : `d6391a1e-2620-49c9-8f44-c81f635d71cd`, en brouillon, aucune classe liée, aucun document,
+  aucun objectif, section « Les exercices » présente.
+- 38 séries, en trois parties (limites ; continuité et valeurs intermédiaires ; dérivées et exponentielle).
+- 30 points du programme : 26 attendus, 4 approfondissements.
+- BO : approche intuitive de la continuité et des limites ; composition et comparaison des limites « en contexte » ;
+  réciproque sans développement théorique, illustrée par carré, racine carrée, exponentielle, logarithme.
+
+## Étape 1 : la liste (proposée le 2026-12-30)
+
+**Trouver une limite et l'interpréter**
+
+1. Lire les limites d'une fonction sur sa courbe
+2. Trouver l'équation d'une asymptote à partir d'une limite
+3. Trouver la limite d'une fonction de référence
+4. Trouver la limite d'une somme, d'un produit ou d'un quotient de fonctions
+5. Trouver la limite d'une fonction en un nombre où le dénominateur s'annule
+6. Interpréter une limite dans une situation concrète
+
+**Calculer avec l'exponentielle**
+
+7. Écrire une expression sous la forme d'une seule exponentielle
+8. Développer ou factoriser une expression qui contient des exponentielles
+9. Résoudre une équation qui contient des exponentielles
+10. Résoudre une inéquation qui contient des exponentielles
+
+**Dériver une fonction composée**
+
+11. Dériver une fonction de la forme f(ax + b)
+12. Dériver l'exponentielle d'une fonction
+13. Dériver le carré d'une fonction
+14. Dériver un produit ou un quotient qui contient une fonction composée
+15. Choisir la formule adaptée pour dériver une fonction
+
+**Étudier une fonction**
+
+16. Étudier le signe d'une dérivée
+17. Dresser le tableau de variations d'une fonction
+18. Dresser le tableau de variations complet d'une fonction, limites comprises
+19. Trouver le maximum ou le minimum d'une grandeur dans une situation concrète
+
+**Compter les solutions d'une équation f(x) = k**
+
+20. Repérer sur une courbe les nombres où une fonction n'est pas continue
+21. Résoudre un problème à l'aide de l'allure d'une courbe de référence
+22. Dire si une équation a forcément une solution dans un intervalle
+23. Trouver le nombre de solutions d'une équation dans un tableau de variations
+24. Trouver le nombre de solutions d'une équation en étudiant une fonction
+
+**Approcher une solution et s'en servir**
+
+25. Encadrer la solution d'une équation à l'aide d'un tableau de valeurs
+26. Trouver l'arrondi de la solution d'une équation
+27. Résoudre une inéquation f(x) ⩽ k à l'aide d'un tableau de variations
+28. Trouver à quel moment une grandeur atteint un seuil dans une situation concrète
+
+**Utiliser une fonction réciproque**
+
+29. Calculer l'image d'un nombre par une fonction réciproque
+30. Reconnaître ou tracer la courbe d'une fonction réciproque
+
+### Points du programme
+
+| Objectifs  | Points (TCOMP-)                 |
+| ---------- | ------------------------------- |
+| 1, 2       | 333, 219                        |
+| 3          | 221, 334, 335, 336, 337         |
+| 4, 5       | 230                             |
+| 6          | 378                             |
+| 7, 8       | 379                             |
+| 9, 10      | 237, 344                        |
+| 11, 12, 13 | 341, 228, 343                   |
+| 14, 15     | 229                             |
+| 16 à 19    | 231                             |
+| 20         | 220                             |
+| 21         | 232 (sans ln, chapitre d'après) |
+| 22 à 24    | 222, 339, 233                   |
+| 25, 26, 28 | 235                             |
+| 27         | 234                             |
+| 29, 30     | 223, 340                        |
+
+Tous les attendus sont couverts. Approfondissements, donc jamais objectifs : 347 (démonstration de la dérivée de exp u),
+243 (balayage), 348 (dichotomie), 349 (Newton).
