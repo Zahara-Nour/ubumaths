@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 3 validés, proposer le groupe 4.
-- **En attente de David** : rien.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 3 validés, groupe 4 proposé ; ensuite le groupe 5.
+- **En attente de David** : validation des paquets du groupe 4.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -179,6 +179,26 @@ par les factorielles (`9cdc25f2`, `68d53698`, Tle spé) n'est pas pris : hors du
 17. Calculer la probabilité d'obtenir au moins un succès
     - M'entraîner : `d8c9cb60`, `a95a9c0d`, `a3aa8f4a` (Tle spé).
     - Me tester, rien à créer : `fc407a50`, `3f020576` (Tle spé).
+
+**Probabilités cumulées et diagramme : proposé le 2026-12-30, pas encore validé.** 2 modèles neufs. « Me tester » des n° 19 à 21 : à
+la calculatrice, sans table, dans une situation concrète.
+
+18. Traduire une phrase par une notation
+    - M'entraîner : `3bd19f82`, `9c04693a` (1re spé et techno).
+    - Me tester, rien à créer : `45981bfb`, `bb974bc5` (1re spé).
+19. Calculer P(X ≤ k)
+    - M'entraîner : `1220760b` (Tle spé).
+    - Me tester, rien à créer : `bcaeb7a6`, `a5cf16f8` (Tle spé).
+20. Calculer P(X > k) ou P(X ≥ k)
+    - M'entraîner : `796e5353` (Tle spé), `f7aa89d4`, `f0c8c1fc`, `1220760b` (Tle spé).
+    - Me tester, rien à créer : `8195c7ab`, `c4f411f5` (Tle spé).
+21. Calculer P(a ≤ X ≤ b)
+    - M'entraîner : `4943ca05`, `7a58b19e`, `1220760b` (Tle spé).
+    - Me tester, rien à créer : `3740a4fb`, `76a86ffc` (Tle spé).
+22. Lire le diagramme en bâtons d'une loi binomiale
+    - M'entraîner : `bacd052e` (sa v3 fait compléter le programme Python qui trace le diagramme).
+    - Me tester, **2 à créer** : calculer une probabilité comme P(X ≤ 2) en ajoutant des bâtons ; retrouver p parmi trois valeurs,
+      d'après la place des plus grands bâtons.
 
 Écarté : `fea56448` (utiliser l'espérance), dont v2 et v5 portent sur la loi géométrique, un autre chapitre. Un objectif prend un
 modèle entier, sans choisir ses variations : à découper pour le n° 24.
