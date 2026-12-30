@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Chaque année, une rivière déborde avec la probabilité ${{eval:1/m;d}}$, indépendamment des autres années. $X$ est le rang de l'année de la prochaine crue (l'année qui vient a le rang $1$).\n\nEn moyenne, la prochaine crue arrive à l'année de rang $?$.\n\nLa probabilité qu'il n'y ait aucune crue pendant les ${{k}}$ prochaines années est environ $?$. Arrondis au millième.\n\nUne crue vient d'avoir lieu. Un habitant dit : « On est tranquille pendant ${{m}}$ ans. »\n\n```choix\n- Faux : une crue peut revenir dès l'année prochaine.\n- Vrai : il y a une crue tous les ${{m}}$ ans.\n- Vrai : juste après une crue, elle est moins probable.\n```",
+			"statement": "Chaque année, une rivière déborde avec la probabilité ${{eval:1/m;d}}$, indépendamment des autres années. $X$ est le rang de l'année de la prochaine crue (l'année qui vient a le rang $1$).\n\nEn moyenne, la prochaine crue arrive à l'année de rang $?$.\n\nArrondis au millième. La probabilité qu'il n'y ait aucune crue pendant les ${{k}}$ prochaines années est environ $?$.\n\nUne crue vient d'avoir lieu. Un habitant dit : « On est tranquille pendant ${{m}}$ ans. »\n\n```choix\n- Faux : une crue peut revenir dès l'année prochaine.\n- Vrai : il y a une crue tous les ${{m}}$ ans.\n- Vrai : juste après une crue, elle est moins probable.\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -104,7 +104,7 @@
 			"hint": "Trouve la loi de $X$ et son paramètre, puis traduis chaque question."
 		},
 		{
-			"statement": "Chaque jour, une ampoule grille avec la probabilité ${{eval:1/m;d}}$, quel que soit son âge. $X$ est le rang du jour où elle grille.\n\nEn moyenne, elle grille au jour de rang $?$.\n\nLa probabilité qu'elle fonctionne encore après ${{k}}$ jours est environ $?$. Arrondis au millième.\n\nL'ampoule fonctionne depuis ${{m}}$ jours. Un voisin dit : « Elle va griller demain. »\n\n```choix\n- Faux : elle a autant de chances de griller demain qu'au premier jour.\n- Vrai : elle a atteint sa durée de vie moyenne.\n- Vrai : plus elle est vieille, plus elle risque de griller.\n```",
+			"statement": "Chaque jour, une ampoule grille avec la probabilité ${{eval:1/m;d}}$, quel que soit son âge. $X$ est le rang du jour où elle grille.\n\nEn moyenne, elle grille au jour de rang $?$.\n\nArrondis au millième. La probabilité qu'elle fonctionne encore après ${{k}}$ jours est environ $?$.\n\nL'ampoule fonctionne depuis ${{m}}$ jours. Un voisin dit : « Elle va griller demain. »\n\n```choix\n- Faux : elle a autant de chances de griller demain qu'au premier jour.\n- Vrai : elle a atteint sa durée de vie moyenne.\n- Vrai : plus elle est vieille, plus elle risque de griller.\n```",
 			"variables": [
 				{
 					"name": "m",

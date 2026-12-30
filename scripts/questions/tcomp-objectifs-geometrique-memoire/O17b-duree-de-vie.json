@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un appareil est **sans mémoire** : chaque année, sa probabilité de tomber en panne est la même, quel que soit son âge. $X$ est l'année de sa panne ($X=1$ s'il tombe en panne la première année). La probabilité qu'il passe la première année sans panne est ${{eval:1-a/100;d}}$.\n\nQuelle loi suit $X$ ?\n\n```choix\n- Une loi géométrique.\n- Une loi binomiale.\n- Une loi uniforme.\n```\n\nLe paramètre de cette loi, en écriture décimale, est $?$.\n\nLa probabilité qu'il fonctionne encore après ${{k}}$ ans est environ $?$. Arrondis au millième.",
+			"statement": "Un appareil est **sans mémoire** : chaque année, sa probabilité de tomber en panne est la même, quel que soit son âge. $X$ est l'année de sa panne ($X=1$ s'il tombe en panne la première année). La probabilité qu'il passe la première année sans panne est ${{eval:1-a/100;d}}$.\n\nQuelle loi suit $X$ ?\n\n```choix\n- Une loi géométrique.\n- Une loi binomiale.\n- Une loi uniforme.\n```\n\nLe paramètre de cette loi, en écriture décimale, est $?$.\n\nArrondis au millième. La probabilité qu'il fonctionne encore après ${{k}}$ ans est environ $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -104,7 +104,7 @@
 			"hint": "Quelle est la probabilité d'une panne chaque année ?"
 		},
 		{
-			"statement": "Un appareil est **sans mémoire** : chaque année, sa probabilité de tomber en panne est la même, quel que soit son âge. $X$ est l'année de sa panne ($X=1$ s'il tombe en panne la première année). La probabilité qu'il fonctionne encore après $2$ ans est ${{eval:(1-a/100)^2;d}}$.\n\nQuelle loi suit $X$ ?\n\n```choix\n- Une loi géométrique.\n- Une loi binomiale.\n- Une loi uniforme.\n```\n\nLe paramètre de cette loi, en écriture décimale, est $?$.\n\nLa probabilité qu'il fonctionne encore après ${{k}}$ ans est environ $?$. Arrondis au millième.",
+			"statement": "Un appareil est **sans mémoire** : chaque année, sa probabilité de tomber en panne est la même, quel que soit son âge. $X$ est l'année de sa panne ($X=1$ s'il tombe en panne la première année). La probabilité qu'il fonctionne encore après $2$ ans est ${{eval:(1-a/100)^2;d}}$.\n\nQuelle loi suit $X$ ?\n\n```choix\n- Une loi géométrique.\n- Une loi binomiale.\n- Une loi uniforme.\n```\n\nLe paramètre de cette loi, en écriture décimale, est $?$.\n\nArrondis au millième. La probabilité qu'il fonctionne encore après ${{k}}$ ans est environ $?$.",
 			"variables": [
 				{
 					"name": "a",

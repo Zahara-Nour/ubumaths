@@ -58,7 +58,7 @@
 			"correction": {
 				"steps": [
 					"À chaque fois, la probabilité d'un succès est ${{eval:1/n}}$ et celle d'un échec est ${{eval:1-1/n}}$",
-					"Exactement ${{k}}$ : ${{eval:k-1}}$ échecs de suite, puis un succès.",
+					"D'abord ${{eval:k-1}}$ échecs de suite, puis un succès.",
 					"$\\left({{eval:1-1/n}}\\right)^{ {{eval:k-1}} }\\times {{eval:1/n}}={{eval:(1-(1/n))^(k-1)*(1/n)}}$"
 				]
 			},
@@ -109,7 +109,7 @@
 			"correction": {
 				"steps": [
 					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
-					"Exactement ${{k}}$ : ${{eval:k-1}}$ échecs de suite, puis un succès.",
+					"D'abord ${{eval:k-1}}$ échecs de suite, puis un succès.",
 					"${{eval:1-a/10;d}}^{ {{eval:k-1}} }\\times {{eval:a/10;d}}\\approx{{eval:(1-(a/10))^(k-1)*(a/10);a3}}$"
 				]
 			},
@@ -160,7 +160,7 @@
 			"correction": {
 				"steps": [
 					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
-					"Exactement ${{k}}$ : ${{eval:k-1}}$ échecs de suite, puis un succès.",
+					"D'abord ${{eval:k-1}}$ échecs de suite, puis un succès.",
 					"${{eval:1-a/10;d}}^{ {{eval:k-1}} }\\times {{eval:a/10;d}}\\approx{{eval:(1-(a/10))^(k-1)*(a/10);a3}}$"
 				]
 			},

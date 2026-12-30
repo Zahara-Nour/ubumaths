@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "À un jeu, on gagne chaque partie avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nPour avoir au moins ${{t}}~\\%$ de chances de gagner au moins une fois, il faut prévoir au minimum $?$ parties.\n\nLina a déjà perdu ${{m}}$ parties. La probabilité qu'elle gagne au moins une de ses ${{j}}$ prochaines parties est environ $?$. Arrondis au millième.",
+			"statement": "À un jeu, on gagne chaque partie avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nPour avoir au moins ${{t}}~\\%$ de chances de gagner au moins une fois, il faut prévoir au minimum $?$ parties.\n\nLina a déjà perdu ${{m}}$ parties. Arrondis au millième. La probabilité qu'elle gagne au moins une de ses ${{j}}$ prochaines parties est environ $?$.",
 			"variables": [
 				{
 					"name": "c",
@@ -114,7 +114,7 @@
 			"hint": "Quelle est la probabilité de n'avoir que des échecs ? Les échecs passés comptent-ils pour la suite ?"
 		},
 		{
-			"statement": "Un chercheur envoie un signal vers une sonde. Chaque envoi reçoit une réponse avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nPour avoir au moins ${{t}}~\\%$ de chances de recevoir une réponse, il doit prévoir au minimum $?$ envois.\n\nSes ${{m}}$ premiers envois sont restés sans réponse. La probabilité d'en recevoir une pendant les ${{j}}$ prochains envois est environ $?$. Arrondis au millième.",
+			"statement": "Un chercheur envoie un signal vers une sonde. Chaque envoi reçoit une réponse avec la probabilité ${{eval:a/100;d}}$, indépendamment des autres.\n\nPour avoir au moins ${{t}}~\\%$ de chances de recevoir une réponse, il doit prévoir au minimum $?$ envois.\n\nSes ${{m}}$ premiers envois sont restés sans réponse. Arrondis au millième. La probabilité d'en recevoir une pendant les ${{j}}$ prochains envois est environ $?$.",
 			"variables": [
 				{
 					"name": "c",

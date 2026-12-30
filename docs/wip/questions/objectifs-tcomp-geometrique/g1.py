@@ -71,7 +71,7 @@ M(G,'O03b-phrase-notation-1',T3%1,"« Plus de », « au moins », « les k premi
 M(G,'O03c-phrase-notation-2',T3%2,"« Au plus », « moins de », « réussir pendant les k premiers essais ».",GEO,'TCOMP-298',2,45,[
  N3(LAN,"La probabilité qu'il faille **au plus** ${{k}}$ lancers s'écrit :",'<=',"Au plus ${{k}}$ lancers : $1$, $2$, …, jusqu'à ${{k}}$ compris."),
  N3(TI,"La probabilité qu'il faille **moins de** ${{k}}$ tirs s'écrit :",'<',"Moins de ${{k}}$ tirs : $1$, $2$, …, jusqu'à ${{eval:k-1}}$ compris."),
- N3(AP,"La probabilité d'obtenir une réponse **pendant les** ${{k}}$ premiers appels s'écrit :",'<=',"La première réponse arrive à l'appel $1$, $2$, …, ou ${{k}}$.")])
+ N3(AP,"La probabilité d'obtenir une réponse **pendant les** ${{k}}$ premiers appels s'écrit :",'<=',"La première réponse arrive au plus tard à l'appel ${{k}}$.")])
 
 def barres(titre,vals): return '```barres\ntitre: %s\naxes: k ; P(X = k) en %%\n'%titre+'\n'.join('%d = %s %%'%(j+1,v) for j,v in enumerate(vals))+'\nvaleurs: oui\ntaille: petite\n```'
 GEOS=[(.5,[50,25,12.5,6.3,3.1]),(.4,[40,24,14.4,8.6,5.2]),(.3,[30,21,14.7,10.3,7.2]),(.2,[20,16,12.8,10.2,8.2])]
@@ -100,9 +100,9 @@ b1,b2,b3='10*a','a*(10-a)','a*(10-a)^2/10'
 vis='(100*(1-a/10)^2-100*(1-a/10)^6)'
 def l5(q,vs,ans,errs,steps,h): return V(P(DX,barres('Loi de X',gb('a/10')),q),vs,D_(ans,*errs),steps,h)
 M(G,'O05b-ajouter-des-batons',T5%2,"Calculer une probabilité en ajoutant des hauteurs, ou par l'évènement contraire.",GEO,'TCOMP-366',2,60,[
- l5(r"$P(X\leqslant 2)$ est égale à $?$ %.",{'a':'2|3|4|6'},b1+'+'+b2,[(b2,'Un seul bâton',"C'est la hauteur du bâton de $2$ seulement : ajoute celui de $1$."),(b1,'Borne oubliée',"« Inférieur ou égal à $2$ » compte aussi le bâton de $2$."),('100-(%s+%s)'%(b1,b2),'Contraire',"C'est la probabilité que $X$ soit plus grand que $2$.")],
+ l5(r"En pourcentage, $P(X\leqslant 2)$ vaut $?$.",{'a':'2|3|4|6'},b1+'+'+b2,[(b2,'Un seul bâton',"C'est la hauteur du bâton de $2$ seulement : ajoute celui de $1$."),(b1,'Borne oubliée',"« Inférieur ou égal à $2$ » compte aussi le bâton de $2$."),('100-(%s+%s)'%(b1,b2),'Contraire',"C'est la probabilité que $X$ soit plus grand que $2$.")],
    [r"$X\leqslant 2$ : on ajoute les hauteurs des deux premiers bâtons.","${{eval:10*a}}+{{eval:a*(10-a)}}={{eval:10*a+a*(10-a)}}$ %"],"Quels bâtons conviennent ?"),
- l5("$P(X> 2)$ est égale à $?$ %.",{'a':'2|3|4|6'},'100-%s-%s'%(b1,b2),[('%s+%s'%(b1,b2),'Contraire',"C'est la probabilité que $X$ soit inférieur ou égal à $2$ : passe à l'évènement contraire."),('100-%s'%b1,'Borne comptée',"« Strictement supérieur à $2$ » ne compte pas le bâton de $2$."),(b3,'Un seul bâton',"C'est la hauteur du bâton de $3$ seulement : il y en a une infinité après $2$.")],
+ l5("En pourcentage, $P(X> 2)$ vaut $?$.",{'a':'2|3|4|6'},'100-%s-%s'%(b1,b2),[('%s+%s'%(b1,b2),'Contraire',"C'est la probabilité que $X$ soit inférieur ou égal à $2$ : passe à l'évènement contraire."),('100-%s'%b1,'Borne comptée',"« Strictement supérieur à $2$ » ne compte pas le bâton de $2$."),(b3,'Un seul bâton',"C'est la hauteur du bâton de $3$ seulement : il y en a une infinité après $2$.")],
    ["Il y a une infinité de bâtons après $2$ : on passe par l'évènement contraire.",r"$P(X\leqslant 2)$ : ${{eval:10*a}}+{{eval:a*(10-a)}}={{eval:10*a+a*(10-a)}}$ %","$P(X> 2)$ : $100-{{eval:10*a+a*(10-a)}}={{eval:100-10*a-a*(10-a)}}$ %"],"Tous les bâtons ne sont pas dessinés. Quel est l'évènement contraire ?"),
- l5(r"$P(2\leqslant X\leqslant 3)$ est égale à $?$ %.",{'a':'2|3|4|6'},b2+'+'+b3,[(b2,'Borne oubliée',"Les deux bornes comptent : il manque le bâton de $3$."),('%s+%s+%s'%(b1,b2,b3),'Depuis 1',"Tu as compté le bâton de $1$ : on commence à $2$."),(b3,'Première borne oubliée',"Les deux bornes comptent : il manque le bâton de $2$.")],
+ l5(r"En pourcentage, $P(2\leqslant X\leqslant 3)$ vaut $?$.",{'a':'2|3|4|6'},b2+'+'+b3,[(b2,'Borne oubliée',"Les deux bornes comptent : il manque le bâton de $3$."),('%s+%s+%s'%(b1,b2,b3),'Depuis 1',"Tu as compté le bâton de $1$ : on commence à $2$."),(b3,'Première borne oubliée',"Les deux bornes comptent : il manque le bâton de $2$.")],
    [r"$2\leqslant X\leqslant 3$ : on ajoute les hauteurs des bâtons $2$ et $3$, bornes comprises.","${{eval:a*(10-a)}}+{{eval:a*(10-a)^2/10;d}}={{eval:a*(10-a)+a*(10-a)^2/10;d}}$ %"],"Quels bâtons conviennent, bornes comprises ?")])

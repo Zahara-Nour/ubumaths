@@ -24,7 +24,7 @@ def six(ph,ans,errs,steps,h=H7,ek=EK,pk=PK,conds=()):
 KM='{{eval:k-1}}'
 M(G,'O07-exactement-k',"Premier succès exactement au k-ième essai","Valeur exacte ou arrondie, à partir d'une situation.",GEO,'TCOMP-298',2,90,
  six("La probabilité qu'il faille **exactement** ${{k}}$ {m}",'Q^(k-1)*PP',[('Q^k*PP','Exposant k',"Avant le premier succès au rang ${{k}}$, il y a ${{eval:k-1}}$ échecs, pas ${{k}}$."),('Q^(k-1)','Succès oublié',"Les échecs sont suivis d'un succès : multiplie aussi par sa probabilité."),('k*Q^(k-1)*PP','Facteur k',"Un seul chemin convient : d'abord les échecs, puis le succès. Pas de facteur ${{k}}$.")],
-  ["Exactement ${{k}}$ : ${{eval:k-1}}$ échecs de suite, puis un succès.",r"$[q]^{ %s }\times [p][r]$"%KM],ek={'k':'3..4'}))
+  ["D'abord ${{eval:k-1}}$ échecs de suite, puis un succès.",r"$[q]^{ %s }\times [p][r]$"%KM],ek={'k':'3..4'}))
 T8="Plus de k essais, au moins k essais : cas %d"
 M(G,'O08a-plus-de-k',T8%1,"Probabilité qu'il faille plus de k essais, à partir d'une situation.",GEO,'TCOMP-298',2,90,
  six("La probabilité qu'il faille **plus de** ${{k}}$ {m}",'Q^k',[('1-Q^k','Contraire',"C'est la probabilité de l'évènement contraire : au plus ${{k}}$."),('Q^(k-1)','Borne',"Plus de ${{k}}$ : les ${{k}}$ premiers échouent tous, pas seulement ${{eval:k-1}}$."),('Q^k*PP','Succès ajouté',"C'est la probabilité que le premier succès arrive exactement au rang ${{eval:k+1}}$ : il peut arriver plus tard.")],
@@ -40,7 +40,7 @@ M(G,'O09b-moins-de-k',T9%2,"Probabilité de réussir en moins de k essais, à pa
  six("La probabilité qu'il faille **moins de** ${{k}}$ {m}",'1-Q^(k-1)',[('1-Q^k','Borne',"« Moins de ${{k}}$ » ne compte pas ${{k}}$ : le contraire demande seulement ${{eval:k-1}}$ échecs de suite."),('Q^(k-1)','Contraire',"C'est la probabilité de l'évènement contraire : au moins ${{k}}$."),('Q^(k-1)*PP','Exactement k',"C'est la probabilité qu'il en faille exactement ${{k}}$.")],
   ["Le contraire de « moins de ${{k}}$ » est « au moins ${{k}}$ » : ${{eval:k-1}}$ échecs de suite.",r"$1-[q]^{ %s }[r]$"%KM],H9,ek={'k':'3..4'}))
 ENT=('Q^(u-1)-Q^v',[('Q^u-Q^v','Première borne oubliée',"Le rang ${{u}}$ compte aussi : il faut enlever les rangs jusqu'à ${{eval:u-1}}$ seulement."),('1-Q^v','Depuis 1',"C'est la probabilité d'en avoir au plus ${{v}}$ : enlève les rangs plus petits que ${{u}}$."),('Q^(u-1)-Q^(v-1)','Dernière borne oubliée',"Le rang ${{v}}$ compte aussi.")],
- ["Il en faut au moins ${{u}}$ : probabilité $[q]^{ {{eval:u-1}} }$","On enlève les cas où il en faut plus de ${{v}}$ : probabilité $[q]^{ {{v}} }$","$[q]^{ {{eval:u-1}} }-[q]^{ {{v}} }[r]$"])
+ ["Il en faut au moins ${{u}}$ : probabilité $[q]^{ {{eval:u-1}} }$","On enlève les cas où plus de ${{v}}$ essais sont nécessaires : probabilité $[q]^{ {{v}} }$","$[q]^{ {{eval:u-1}} }-[q]^{ {{v}} }[r]$"])
 HE="Entre ${{u}}$ et ${{v}}$ : au moins ${{u}}$, mais pas plus de ${{v}}$."
 M(G,'O10a-entrainement',"Entre a et b essais : entrainement","Probabilité que le premier succès arrive entre deux rangs, bornes comprises.",GEO,'TCOMP-298',3,120,[
  calc(DE,"La probabilité qu'il faille **3 ou 4** {m}",{'u':'3','v':'4'},*ENT,True,(),HE),

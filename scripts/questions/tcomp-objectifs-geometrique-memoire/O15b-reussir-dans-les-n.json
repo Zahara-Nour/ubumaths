@@ -44,17 +44,17 @@
 						{
 							"answer": "{{eval:round(1000*(1-(1-(a/10))^(m+j)))/1000}}",
 							"label": "Depuis le départ",
-							"message": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+							"message": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 						},
 						{
 							"answer": "{{eval:round(1000*((1-(a/10))^j))/1000}}",
 							"label": "Contraire",
-							"message": "C'est la probabilité de n'avoir encore que des échecs."
+							"message": "C'est la probabilité de l'évènement contraire."
 						},
 						{
 							"answer": "{{eval:round(1000*((1-(a/10))^(j-1)*(a/10)))/1000}}",
 							"label": "Exactement au dernier",
-							"message": "C'est la probabilité de réussir exactement au dernier de ces essais : le succès peut arriver plus tôt."
+							"message": "C'est la probabilité que cela arrive exactement la dernière fois : cela peut arriver plus tôt."
 						}
 					],
 					"precision": {
@@ -65,8 +65,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Les échecs déjà subis ne comptent plus : la loi géométrique est sans mémoire.",
-					"Le contraire de l'évènement cherché est : ${{j}}$ échecs de suite.",
+					"Ce qui est déjà passé ne compte plus : la loi géométrique est sans mémoire.",
+					"Le contraire de l'évènement cherché est : ${{j}}$ tirs ratés de suite.",
 					"$1-{{eval:1-a/10;d}}^{ {{j}} }\\approx{{eval:1-(1-(a/10))^j;a3}}$"
 				]
 			},
@@ -96,17 +96,17 @@
 						{
 							"answer": "{{eval:round(1000*(1-(1-(a/100))^(m+j)))/1000}}",
 							"label": "Depuis le départ",
-							"message": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+							"message": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 						},
 						{
 							"answer": "{{eval:round(1000*((1-(a/100))^j))/1000}}",
 							"label": "Contraire",
-							"message": "C'est la probabilité de n'avoir encore que des échecs."
+							"message": "C'est la probabilité de l'évènement contraire."
 						},
 						{
 							"answer": "{{eval:round(1000*((1-(a/100))^(j-1)*(a/100)))/1000}}",
 							"label": "Exactement au dernier",
-							"message": "C'est la probabilité de réussir exactement au dernier de ces essais : le succès peut arriver plus tôt."
+							"message": "C'est la probabilité que cela arrive exactement la dernière fois : cela peut arriver plus tôt."
 						}
 					],
 					"precision": {
@@ -117,8 +117,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Les échecs déjà subis ne comptent plus : la loi géométrique est sans mémoire.",
-					"Le contraire de l'évènement cherché est : ${{j}}$ échecs de suite.",
+					"Ce qui est déjà passé ne compte plus : la loi géométrique est sans mémoire.",
+					"Le contraire de l'évènement cherché est : ${{j}}$ jours de suite sans panne.",
 					"$1-{{eval:1-a/100;d}}^{ {{j}} }\\approx{{eval:1-(1-(a/100))^j;a3}}$"
 				]
 			},
@@ -150,7 +150,7 @@
 			"answers": ["0{,}832"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+				"expectedErrorMessage": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 			}
 		},
 		{
@@ -164,7 +164,7 @@
 			"answers": ["0{,}328"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité de n'avoir encore que des échecs."
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
 			}
 		},
 		{
@@ -178,7 +178,7 @@
 			"answers": ["0{,}082"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité de réussir exactement au dernier de ces essais : le succès peut arriver plus tôt."
+				"expectedErrorMessage": "C'est la probabilité que cela arrive exactement la dernière fois : cela peut arriver plus tôt."
 			}
 		},
 		{
@@ -205,7 +205,7 @@
 			"answers": ["0{,}495"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+				"expectedErrorMessage": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 			}
 		},
 		{
@@ -219,7 +219,7 @@
 			"answers": ["0{,}835"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité de n'avoir encore que des échecs."
+				"expectedErrorMessage": "C'est la probabilité de l'évènement contraire."
 			}
 		},
 		{
@@ -233,7 +233,7 @@
 			"answers": ["0{,}008"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité de réussir exactement au dernier de ces essais : le succès peut arriver plus tôt."
+				"expectedErrorMessage": "C'est la probabilité que cela arrive exactement la dernière fois : cela peut arriver plus tôt."
 			}
 		}
 	]

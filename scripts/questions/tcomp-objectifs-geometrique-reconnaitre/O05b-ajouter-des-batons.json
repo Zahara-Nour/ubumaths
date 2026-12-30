@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n$P(X\\leqslant 2)$ est égale à $?$ %.",
+			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nEn pourcentage, $P(X\\leqslant 2)$ vaut $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -60,7 +60,7 @@
 			"hint": "Quels bâtons conviennent ?"
 		},
 		{
-			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n$P(X> 2)$ est égale à $?$ %.",
+			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nEn pourcentage, $P(X> 2)$ vaut $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -100,7 +100,7 @@
 			"hint": "Tous les bâtons ne sont pas dessinés. Quel est l'évènement contraire ?"
 		},
 		{
-			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\n$P(2\\leqslant X\\leqslant 3)$ est égale à $?$ %.",
+			"statement": "Voici le diagramme en bâtons d'une variable $X$ qui suit une loi géométrique. Les bâtons après $6$ ne sont pas dessinés.\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n1 = {{eval:round(1000*(1-(a/10))^0*(a/10))/10;d}} %\n2 = {{eval:round(1000*(1-(a/10))^1*(a/10))/10;d}} %\n3 = {{eval:round(1000*(1-(a/10))^2*(a/10))/10;d}} %\n4 = {{eval:round(1000*(1-(a/10))^3*(a/10))/10;d}} %\n5 = {{eval:round(1000*(1-(a/10))^4*(a/10))/10;d}} %\n6 = {{eval:round(1000*(1-(a/10))^5*(a/10))/10;d}} %\nvaleurs: oui\ntaille: petite\n```\n\nEn pourcentage, $P(2\\leqslant X\\leqslant 3)$ vaut $?$.",
 			"variables": [
 				{
 					"name": "a",

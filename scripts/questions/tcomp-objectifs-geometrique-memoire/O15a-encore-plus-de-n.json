@@ -44,7 +44,7 @@
 						{
 							"answer": "{{eval:round(1000*((1-(a/10))^(m+j)))/1000}}",
 							"label": "Depuis le départ",
-							"message": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+							"message": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 						},
 						{
 							"answer": "{{eval:round(1000*(1-(1-(a/10))^j))/1000}}",
@@ -54,7 +54,7 @@
 						{
 							"answer": "{{eval:round(1000*((1-(a/10))^m))/1000}}",
 							"label": "Échecs passés",
-							"message": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+							"message": "C'est la probabilité de ce qui est déjà passé : cela ne compte plus."
 						}
 					],
 					"precision": {
@@ -65,8 +65,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Les échecs déjà subis ne comptent plus : la loi géométrique est sans mémoire.",
-					"On cherche donc la probabilité de ${{j}}$ échecs de suite, comme au départ.",
+					"Ce qui est déjà passé ne compte plus : la loi géométrique est sans mémoire.",
+					"On cherche donc la probabilité de ${{j}}$ tirs ratés de suite, comme au départ.",
 					"${{eval:1-a/10;d}}^{ {{j}} }\\approx{{eval:(1-(a/10))^j;a3}}$"
 				]
 			},
@@ -96,7 +96,7 @@
 						{
 							"answer": "{{eval:round(1000*((1-(a/100))^(m+j)))/1000}}",
 							"label": "Depuis le départ",
-							"message": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+							"message": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 						},
 						{
 							"answer": "{{eval:round(1000*(1-(1-(a/100))^j))/1000}}",
@@ -106,7 +106,7 @@
 						{
 							"answer": "{{eval:round(1000*((1-(a/100))^m))/1000}}",
 							"label": "Échecs passés",
-							"message": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+							"message": "C'est la probabilité de ce qui est déjà passé : cela ne compte plus."
 						}
 					],
 					"precision": {
@@ -117,8 +117,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Les échecs déjà subis ne comptent plus : la loi géométrique est sans mémoire.",
-					"On cherche donc la probabilité de ${{j}}$ échecs de suite, comme au départ.",
+					"Ce qui est déjà passé ne compte plus : la loi géométrique est sans mémoire.",
+					"On cherche donc la probabilité de ${{j}}$ jours de suite sans panne, comme au départ.",
 					"${{eval:1-a/100;d}}^{ {{j}} }\\approx{{eval:(1-(a/100))^j;a3}}$"
 				]
 			},
@@ -150,7 +150,7 @@
 			"answers": ["0{,}028"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+				"expectedErrorMessage": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 			}
 		},
 		{
@@ -178,7 +178,7 @@
 			"answers": ["0{,}343"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+				"expectedErrorMessage": "C'est la probabilité de ce qui est déjà passé : cela ne compte plus."
 			}
 		},
 		{
@@ -205,7 +205,7 @@
 			"answers": ["0{,}076"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as recompté les échecs déjà subis : ils sont acquis, on repart comme au début."
+				"expectedErrorMessage": "Tu as recompté ce qui est déjà passé : la loi est sans mémoire, on repart comme au début."
 			}
 		},
 		{
@@ -233,7 +233,7 @@
 			"answers": ["0{,}130"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité des échecs déjà subis : ils sont acquis."
+				"expectedErrorMessage": "C'est la probabilité de ce qui est déjà passé : cela ne compte plus."
 			}
 		}
 	]

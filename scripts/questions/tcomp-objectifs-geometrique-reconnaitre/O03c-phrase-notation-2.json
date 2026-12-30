@@ -131,7 +131,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La première réponse arrive à l'appel $1$, $2$, …, ou ${{k}}$.",
+					"La première réponse arrive au plus tard à l'appel ${{k}}$.",
 					"Pour $X={{k}}$, l'évènement est réalisé : l'inégalité est large. On écrit $P(X\\leqslant {{k}})$"
 				]
 			},

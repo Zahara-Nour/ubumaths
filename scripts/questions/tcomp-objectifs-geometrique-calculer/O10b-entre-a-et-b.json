@@ -69,7 +69,7 @@
 				"steps": [
 					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
 					"Il en faut au moins ${{u}}$ : probabilité ${{eval:1-a/10;d}}^{ {{eval:u-1}} }$",
-					"On enlève les cas où il en faut plus de ${{v}}$ : probabilité ${{eval:1-a/10;d}}^{ {{v}} }$",
+					"On enlève les cas où plus de ${{v}}$ essais sont nécessaires : probabilité ${{eval:1-a/10;d}}^{ {{v}} }$",
 					"${{eval:1-a/10;d}}^{ {{eval:u-1}} }-{{eval:1-a/10;d}}^{ {{v}} }\\approx{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}$"
 				]
 			},
@@ -124,7 +124,7 @@
 				"steps": [
 					"À chaque fois, la probabilité d'un succès est ${{eval:a/10;d}}$ et celle d'un échec est ${{eval:1-a/10;d}}$",
 					"Il en faut au moins ${{u}}$ : probabilité ${{eval:1-a/10;d}}^{ {{eval:u-1}} }$",
-					"On enlève les cas où il en faut plus de ${{v}}$ : probabilité ${{eval:1-a/10;d}}^{ {{v}} }$",
+					"On enlève les cas où plus de ${{v}}$ essais sont nécessaires : probabilité ${{eval:1-a/10;d}}^{ {{v}} }$",
 					"${{eval:1-a/10;d}}^{ {{eval:u-1}} }-{{eval:1-a/10;d}}^{ {{v}} }\\approx{{eval:(1-(a/10))^(u-1)-(1-(a/10))^v;a3}}$"
 				]
 			},

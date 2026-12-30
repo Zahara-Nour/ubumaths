@@ -10,11 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets des quatre groupes validés ; 34 modèles neufs à écrire.
-- **Prochaine action** : écrire les 34 modèles (étape 3 du skill), un dossier par groupe.
-- **En attente de David** : rien.
+- **État** : liste et paquets validés ; 34 modèles neufs écrits, specs vertes, vus à l'écran, simulation de création en prod verte.
+- **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement (`migration-rangement.ts`,
+  les quatre dossiers), PR, `db:migrate`, puis relecture dans `/dev/modeles`.
+- **En attente de David** : créer les 34 brouillons (commande de l'étape 3).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
-  la loi binomiale : ne pas les modifier sur place.
+  la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
@@ -155,3 +156,19 @@ donnée, sans indice.
     - M'entraîner : `3f48b2c0`.
     - Me tester, **2 à créer** : durée moyenne, probabilité et conclusion à critiquer (crue, panne) ; nombre d'essais à prévoir,
       puis probabilité après des échecs.
+
+## Étape 3 : les modèles neufs (2026-12-30)
+
+Dossiers `scripts/questions/tcomp-objectifs-geometrique-reconnaitre/` (12 : n° 1 à 5), `…-calculer/` (8 : n° 6 à 10), `…-esperance/`
+(6 : n° 12 à 14) et `…-memoire/` (8 : n° 15 à 18), écrits par `g1.py` à `g4.py` ([dossier](questions/objectifs-tcomp-geometrique/)).
+
+- Specs vertes ; simulation de création en prod : 34 à créer, 0 refus.
+- Essai en base locale : les 87 variations vues au format iPhone, énoncé et correction ; 272 mesures de largeur, aucune correction
+  trop large. Les réponses n'ont pas été tapées à l'écran : elles sont jugées par les specs.
+- N° 1, troisième cas : « nombre d'essais limité » est devenu « nombre d'essais fixé d'avance », plus net.
+
+Création des brouillons, par David, depuis ce worktree :
+
+```bash
+cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-geometrique && for d in reconnaitre calculer esperance memoire; do pnpm tsx scripts/create-questions.ts --dir scripts/questions/tcomp-objectifs-geometrique-$d --publier; done
+```
