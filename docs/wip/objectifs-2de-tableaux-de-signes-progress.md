@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1), paquets du premier groupe validés (étape 2).
-- **Prochaine action** : après validation des paquets de « Inéquations avec un produit », composer ceux de « Équations et inéquations avec un quotient ».
-- **En attente de David** : la validation des paquets du deuxième groupe, « Inéquations avec un produit ».
+- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1), paquets des deux premiers groupes validés (étape 2).
+- **Prochaine action** : après validation des paquets du troisième groupe, écrire les 37 modèles (étape 3), un dossier par groupe.
+- **En attente de David** : la validation des paquets du troisième groupe, « Équations et inéquations avec un quotient ».
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
 
@@ -116,7 +116,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 - Pas pris : `bba95c2d` (deux images figées au choix : une chance sur deux) ; `4cc21ccd` et `c7cdca01` (« si x est positif,
   quel est le signe de… », sans tableau) ; les fiches « Méthode », qui restent dans leurs séries.
 
-**Inéquations avec un produit : proposé, PAS encore validé.** 10 modèles à créer.
+**Inéquations avec un produit : validé par David le 2026-12-30.** 10 modèles à créer.
 
 8. Lire les solutions dans un tableau de signes
    - M'entraîner : `2a7201af`, `d80a7d42`, `284bc012`, O8a, O8b.
@@ -144,3 +144,39 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 - Pas dans « Me tester » : `d80a7d42` et `284bc012` (l'équation seule, expression donnée) ; `71174c9c` (il mélange les
   objectifs 8, 9 et 10) ; `2a7201af` (choix, valeurs fixes).
 - Pas pris : les équations produit nul `bb3b8e76`, `ae04a28c`, `39ad8de0`, `2296fd79` (« équations et inéquations »).
+
+**Équations et inéquations avec un quotient : proposé, PAS encore validé.** 13 modèles à créer.
+
+13. Trouver les valeurs interdites d'un quotient
+    - M'entraîner : `9723b1e4`, `9c2d6688`, `584a0f72`, `02facc0a`.
+    - Me tester : `9c2d6688` (dénominateur du premier degré), `584a0f72` (produit), `02facc0a` (x² − 9, x² + 9). Rien à créer :
+      ce sont les paquets de « Trouver l'ensemble de définition d'un quotient » (« notion de fonction »).
+14. Résoudre une équation comme (x + 4)/(x − 2) = 0
+    - M'entraîner : `9ed8c72e`, `717ad142`, O14a, O14b.
+    - Me tester, à créer, même énoncé, sans rappeler la valeur interdite : O14a, la solution convient ; O14b, une valeur qui
+      annule le numérateur est interdite, il faut l'écarter.
+15. Résoudre une équation comme (2x + 1)/(x − 3) = 5
+    - M'entraîner : `9ed8c72e`, `717ad142`, O15a, O15b.
+    - Me tester, à créer, même énoncé : O15a, un quotient égal à un nombre ; O15b, deux quotients égaux.
+16. Résoudre une inéquation comme (2x − 6)/(x + 1) ⩾ 0
+    - M'entraîner : `118c4696`, O16a, O16b.
+    - Me tester, à créer, même énoncé, les quatre signes : O16a, la solution est un seul intervalle ; O16b, une réunion.
+17. Résoudre une inéquation comme (x + 5)/(x − 1) ⩽ 2
+    - M'entraîner : `3e94dee8` (étapes à ranger), O17a, O17b.
+    - Me tester, à créer, même énoncé (piège : multiplier par x − 1) : O17a, numérateur du premier degré ; O17b, numérateur
+      constant, comme 3/(x − 2) > 1.
+18. Résoudre un problème avec une inéquation quotient
+    - M'entraîner : `d982e7d4`, O18a.
+    - Me tester : `d982e7d4` (la forme réduite est donnée) ; à créer, O18a : l'élève écrit l'inéquation et réduit lui-même
+      (coût moyen, concentration).
+19. Choisir la première étape
+    - M'entraîner : `549b656e`, `717ad142`, O19a à O19d.
+    - Me tester, à créer, même énoncé et mêmes cinq choix : O19a, dresser tout de suite le tableau de signes ; O19b, tout
+      passer à gauche puis factoriser ; O19c, tout passer à gauche puis réduire au même dénominateur (inéquation) ; O19d,
+      multiplier par le dénominateur (équation, valeur interdite écartée). Cinquième choix, toujours faux : développer.
+
+- Modèles partagés, donc jamais modifiés ici : `9723b1e4`, `9c2d6688`, `584a0f72`, `02facc0a` (notion de fonction).
+- Pas dans « Me tester » : `9ed8c72e` (il demande d'abord la valeur interdite et mélange les objectifs 14 et 15) ; `118c4696`
+  (8 variations sur 10 donnent déjà le tableau) ; `3e94dee8`, `717ad142`, `549b656e` (valeurs fixes).
+- Pas pris : les cinq « Choisir la première étape pour résoudre une équation » (`cfd0b806` à `4f77166a`, « équations et
+  inéquations ») ; leurs choix ne parlent pas de tableau de signes.
