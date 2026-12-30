@@ -10,16 +10,16 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets validés ; 34 modèles neufs écrits, specs vertes, vus à l'écran, simulation de création en prod verte.
-- **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement (`migration-rangement.ts`,
-  les quatre dossiers), PR, `db:migrate`, puis relecture dans `/dev/modeles`.
-- **En attente de David** : créer les 34 brouillons (commande de l'étape 3).
+- **État** : liste et paquets validés ; 34 modèles neufs créés en brouillon en prod (`id` dans les fichiers), migration de rangement
+  `20261230194538` écrite et testée.
+- **Prochaine action** : PR mergée puis `db:migrate`, relecture dans `/dev/modeles`, publication, puis étape 4 (fichier des objectifs).
+- **En attente de David** : relire les 34 modèles (après `db:migrate`).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
-[loi binomiale, Tle complémentaire](objectifs-tcomp-binomiale-progress.md).
+[loi binomiale, Tle complémentaire](../archive/wip/objectifs-tcomp-binomiale-progress.md).
 
 ## Relevé en prod (2026-12-30, lecture seule)
 
