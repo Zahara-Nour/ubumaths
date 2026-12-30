@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 en cours : les paquets.
 - **En attente de David** : valider les paquets, un groupe à la fois.
-- **Prochaine action** : paquets des groupes 2 à 6 (groupe 1 validé).
+- **Prochaine action** : paquets des groupes 3 à 6 (groupes 1 et 2 validés).
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
@@ -128,7 +128,7 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 question ouverte), `410c104b` (mêle 2, 4 et 5, niveau 4e), `7bb351d0` (mêle 3 et 15, niveau 4e), `8a679d73` (méthodes mêlées).
 Ils restent dans les séries qui les tirent. `ba0925ce` sert aussi en Terminale complémentaire : ne pas y toucher.
 
-**Quartiles et écart type : proposé le 2026-12-30, à valider.** 9 modèles à créer.
+**Quartiles et écart type : validé par David le 2026-12-30.** 9 modèles à créer.
 
 6. Ce que signifie un quartile
    - M'entraîner : `82ba1365`, `8d89ae4e`, et les deux modèles neufs.
@@ -149,3 +149,28 @@ Ils restent dans les séries qui les tirent. `ba0925ce` sert aussi en Terminale 
 Sans `2` dans leurs niveaux : `8d89ae4e`, `fd34227a` (3e).
 
 Écartés : `ef92701a` (mêle 8 et 9), `6b2b7055` (mêle 7 et 21 ; à revoir au groupe « Comparer deux séries »).
+
+**Représenter une série regroupée en classes : proposé le 2026-12-30, à valider.** 10 modèles à créer, et un coup de pouce à
+ajouter à `7ca1d2da`, qui ne sert que dans ce chapitre.
+
+10. Lire un histogramme
+    - M'entraîner : `7ca1d2da`, et le modèle neuf.
+    - Me tester : `7ca1d2da` ; à créer : l'effectif de plusieurs classes (« moins de », « au moins »).
+11. Fréquences cumulées croissantes
+    - M'entraîner : `6acde723`, et les deux modèles neufs.
+    - Me tester, à créer : à partir des fréquences ; à partir des effectifs (cumuler, puis diviser par le total).
+12. Reconnaître l'histogramme ou le polygone
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer : le tableau est donné, choisir l'histogramme parmi trois ; choisir le polygone parmi trois.
+13. Lire un pourcentage sur un polygone
+    - M'entraîner : les trois modèles neufs.
+    - Me tester, à créer : « moins de » (lecture directe) ; « au moins » (complément à 100) ; entre deux valeurs
+      (différence).
+14. Lire la médiane et les quartiles sur un polygone
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer : la médiane ; un quartile (erreurs : fréquence donnée au lieu de la valeur, quartiles échangés).
+
+Sans `2` dans ses niveaux : `6acde723` (3e).
+
+Écartés : `7a56029d` (mêle 13, 14 et l'écart interquartile), `d1053c70` (mêle 10, 16, 17 et 18), `77305937` (classes
+d'amplitudes différentes, hors du programme de 2de).
