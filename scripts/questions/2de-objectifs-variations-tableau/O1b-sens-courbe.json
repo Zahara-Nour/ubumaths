@@ -1,0 +1,485 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-345"
+	},
+	"title": "Lire où une fonction est croissante sur sa courbe : cas 2",
+	"description": "Deux changements de sens.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$, définie sur $\\left[{{a}}\\,;{{d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,a-1)}} ; {{eval:max(1,d+1)}}\ny: {{eval:min(-1,min(p,q,r,t)-1)}} ; {{eval:max(1,max(p,q,r,t)+1)}}\ngrille: 1 ; 1\nf(x) = {{p}}+({{eval:(q)-(p)}})*(2*((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})-((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})^2)+({{eval:(r)-(q)}})*(3*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^2-2*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^3)+({{eval:(t)-(r)}})*((abs(x-({{c}}))-abs(x-({{d}}))+{{eval:(d)-(c)}})/{{eval:2*((d)-(c))}})^2 sur [{{a}} ; {{d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\n$f$ est décroissante sur $?$. De gauche à droite, $f$ est croissante sur $?$ et sur $?$. (Écris les bornes comprises.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+z"
+				}
+			],
+			"conditions": ["abs(b-r)+abs(c-q) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{b}};{{c}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{b}}]",
+							"label": "Mauvais sens",
+							"message": "Sur cet intervalle, la courbe monte : $f$ y est croissante."
+						},
+						{
+							"answer": "[{{r}};{{q}}]",
+							"label": "Ordonnées lues",
+							"message": "Tu as lu des ordonnées : un intervalle où $f$ est décroissante se lit sur l'axe des abscisses."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{a}};{{b}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Tout l'intervalle pris",
+							"message": "La courbe change de sens dans cet intervalle : arrête-toi au premier changement."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{c}};{{d}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{b}};{{d}}]",
+							"label": "Changement de sens oublié",
+							"message": "La courbe change encore de sens dans cet intervalle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe change de sens aux abscisses ${{b}}$ et ${{c}}$.",
+					"$f$ est croissante sur $\\left[{{a}}\\,;{{b}}\\right]$ et sur $\\left[{{c}}\\,;{{d}}\\right]$, et décroissante sur $\\left[{{b}}\\,;{{c}}\\right]$."
+				]
+			},
+			"hint": "Suis la courbe de gauche à droite : où monte-t-elle, où descend-elle ? Lis les abscisses où elle change de sens."
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$, définie sur $\\left[{{a}}\\,;{{d}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,a-1)}} ; {{eval:max(1,d+1)}}\ny: {{eval:min(-1,min(p,q,r,t)-1)}} ; {{eval:max(1,max(p,q,r,t)+1)}}\ngrille: 1 ; 1\nf(x) = {{p}}+({{eval:(q)-(p)}})*(2*((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})-((abs(x-({{a}}))-abs(x-({{b}}))+{{eval:(b)-(a)}})/{{eval:2*((b)-(a))}})^2)+({{eval:(r)-(q)}})*(3*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^2-2*((abs(x-({{b}}))-abs(x-({{c}}))+{{eval:(c)-(b)}})/{{eval:2*((c)-(b))}})^3)+({{eval:(t)-(r)}})*((abs(x-({{c}}))-abs(x-({{d}}))+{{eval:(d)-(c)}})/{{eval:2*((d)-(c))}})^2 sur [{{a}} ; {{d}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\n$f$ est croissante sur $?$. De gauche à droite, $f$ est décroissante sur $?$ et sur $?$. (Écris les bornes comprises.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-z"
+				}
+			],
+			"conditions": ["abs(b-q)+abs(c-r) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{b}};{{c}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{b}}]",
+							"label": "Mauvais sens",
+							"message": "Sur cet intervalle, la courbe descend : $f$ y est décroissante."
+						},
+						{
+							"answer": "[{{q}};{{r}}]",
+							"label": "Ordonnées lues",
+							"message": "Tu as lu des ordonnées : un intervalle où $f$ est croissante se lit sur l'axe des abscisses."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{a}};{{b}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};{{d}}]",
+							"label": "Tout l'intervalle pris",
+							"message": "La courbe change de sens dans cet intervalle : arrête-toi au premier changement."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[{{c}};{{d}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{b}};{{d}}]",
+							"label": "Changement de sens oublié",
+							"message": "La courbe change encore de sens dans cet intervalle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe change de sens aux abscisses ${{b}}$ et ${{c}}$.",
+					"$f$ est décroissante sur $\\left[{{a}}\\,;{{b}}\\right]$ et sur $\\left[{{c}}\\,;{{d}}\\right]$, et croissante sur $\\left[{{b}}\\,;{{c}}\\right]$."
+				]
+			},
+			"hint": "Suis la courbe de gauche à droite : où monte-t-elle, où descend-elle ? Lis les abscisses où elle change de sens."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["[-2;1]", "[-5;-2]", "[1;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["[-5;-2]", "[-5;-2]", "[1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la courbe monte : $f$ y est croissante."
+			}
+		},
+		{
+			"description": "Ordonnées lues",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["[-3;1]", "[-5;-2]", "[1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu des ordonnées : un intervalle où $f$ est décroissante se lit sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Tout l'intervalle pris",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["[-2;1]", "[-5;3]", "[1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : arrête-toi au premier changement."
+			}
+		},
+		{
+			"description": "Changement de sens oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "-1",
+				"r": "-3",
+				"t": "0"
+			},
+			"answers": ["[-2;1]", "[-5;-2]", "[-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change encore de sens dans cet intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["[-2;1]", "[-5;-2]", "[1;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["[-5;-2]", "[-5;-2]", "[1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la courbe descend : $f$ y est décroissante."
+			}
+		},
+		{
+			"description": "Ordonnées lues",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["[1;5]", "[-5;-2]", "[1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu des ordonnées : un intervalle où $f$ est croissante se lit sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Tout l'intervalle pris",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["[-2;1]", "[-5;3]", "[1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change de sens dans cet intervalle : arrête-toi au premier changement."
+			}
+		},
+		{
+			"description": "Changement de sens oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "2",
+				"q": "1",
+				"u": "2",
+				"w": "4",
+				"z": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "3",
+				"p": "3",
+				"r": "5",
+				"t": "2"
+			},
+			"answers": ["[-2;1]", "[-5;-2]", "[-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe change encore de sens dans cet intervalle."
+			}
+		}
+	]
+}

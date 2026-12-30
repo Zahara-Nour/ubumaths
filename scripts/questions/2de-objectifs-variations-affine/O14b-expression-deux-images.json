@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Trouver l'expression d'une fonction affine avec deux images : cas 2",
+	"description": "Coefficient directeur en fraction.",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est affine, avec $f({{a}})={{y}}$ et $f({{b}})={{z}}$. Son expression est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "j",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:h*j"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g*h"
+				},
+				{
+					"name": "n",
+					"expression": "1..7"
+				},
+				{
+					"name": "p",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "y",
+					"expression": "eval:n*j+p"
+				},
+				{
+					"name": "z",
+					"expression": "eval:n*(j+g)+p"
+				}
+			],
+			"conditions": ["b != 0", "y != 0", "gcd(n,h) == 1", "n != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{n}} }{ {{h}} }x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{h}} }{ {{n}} }x{{p;+}}",
+							"label": "Quotient renversé",
+							"message": "$m$ est la variation de $f(x)$ divisée par la variation de $x$. Ton quotient est renversé."
+						},
+						{
+							"answer": "\\frac{ {{n}} }{ {{h}} }x{{y;+}}",
+							"label": "Image prise pour p",
+							"message": "Tu as pris une des images données pour $p$ : $p$ est l'image de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{f({{b}})-f({{a}})}{ {{b}}-{{a;()}} }=\\dfrac{ {{eval:z-y}} }{ {{eval:g*h}} }{{if:g>1|=\\dfrac{ {{n}} }{ {{h}} }|}}$",
+					"$f({{a}})={{y}}$ : $\\dfrac{ {{n}} }{ {{h}} }\\times {{a;()}}+p={{y}}$, donc $p={{y}}{{eval:p-y;+}}={{p}}$.",
+					"$f(x)=\\dfrac{ {{n}} }{ {{h}} }x{{p;+}}$"
+				]
+			},
+			"hint": "Trouve d'abord $m$ avec les deux variations, puis $p$ en remplaçant $x$ par un des deux nombres."
+		},
+		{
+			"statement": "La fonction $f$ est affine, avec $f({{a}})={{y}}$ et $f({{b}})={{z}}$. Son expression est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "j",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:h*j"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g*h"
+				},
+				{
+					"name": "n",
+					"expression": "1..7"
+				},
+				{
+					"name": "p",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "y",
+					"expression": "eval:-n*j+p"
+				},
+				{
+					"name": "z",
+					"expression": "eval:-n*(j+g)+p"
+				}
+			],
+			"conditions": ["b != 0", "y != 0", "gcd(n,h) == 1", "n != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{n}} }{ {{h}} }x{{p;+}}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{h}} }{ {{n}} }x{{p;+}}",
+							"label": "Quotient renversé",
+							"message": "$m$ est la variation de $f(x)$ divisée par la variation de $x$. Ton quotient est renversé."
+						},
+						{
+							"answer": "-\\frac{ {{n}} }{ {{h}} }x{{y;+}}",
+							"label": "Image prise pour p",
+							"message": "Tu as pris une des images données pour $p$ : $p$ est l'image de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{f({{b}})-f({{a}})}{ {{b}}-{{a;()}} }=\\dfrac{ {{eval:z-y}} }{ {{eval:g*h}} }{{if:g>1|=-\\dfrac{ {{n}} }{ {{h}} }|}}$",
+					"$f({{a}})={{y}}$ : $-\\dfrac{ {{n}} }{ {{h}} }\\times {{a;()}}+p={{y}}$, donc $p={{y}}{{eval:p-y;+}}={{p}}$.",
+					"$f(x)=-\\dfrac{ {{n}} }{ {{h}} }x{{p;+}}$"
+				]
+			},
+			"hint": "Trouve d'abord $m$ avec les deux variations, puis $p$ en remplaçant $x$ par un des deux nombres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"j": "1",
+				"g": "2",
+				"n": "2",
+				"p": "4",
+				"a": "3",
+				"b": "9",
+				"y": "6",
+				"z": "10"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"j": "1",
+				"g": "2",
+				"n": "2",
+				"p": "4",
+				"a": "3",
+				"b": "9",
+				"y": "6",
+				"z": "10"
+			},
+			"answers": ["\\frac{ 3 }{ 2 }x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m$ est la variation de $f\\left( x \\right)$ divisée par la variation de $x$. Ton quotient est renversé."
+			}
+		},
+		{
+			"description": "Image prise pour p",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"j": "1",
+				"g": "2",
+				"n": "2",
+				"p": "4",
+				"a": "3",
+				"b": "9",
+				"y": "6",
+				"z": "10"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une des images données pour $p$ : $p$ est l'image de $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "4",
+				"j": "-2",
+				"g": "1",
+				"n": "3",
+				"p": "-1",
+				"a": "-8",
+				"b": "-4",
+				"y": "5",
+				"z": "2"
+			},
+			"answers": ["-\\frac{ 3 }{ 4 }x-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"h": "4",
+				"j": "-2",
+				"g": "1",
+				"n": "3",
+				"p": "-1",
+				"a": "-8",
+				"b": "-4",
+				"y": "5",
+				"z": "2"
+			},
+			"answers": ["-\\frac{ 4 }{ 3 }x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m$ est la variation de $f\\left( x \\right)$ divisée par la variation de $x$. Ton quotient est renversé."
+			}
+		},
+		{
+			"description": "Image prise pour p",
+			"variationIndex": 1,
+			"variables": {
+				"h": "4",
+				"j": "-2",
+				"g": "1",
+				"n": "3",
+				"p": "-1",
+				"a": "-8",
+				"b": "-4",
+				"y": "5",
+				"z": "2"
+			},
+			"answers": ["-\\frac{ 3 }{ 4 }x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une des images données pour $p$ : $p$ est l'image de $0$."
+			}
+		}
+	]
+}

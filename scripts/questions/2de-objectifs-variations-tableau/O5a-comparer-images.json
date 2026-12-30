@@ -1,0 +1,687 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-345"
+	},
+	"title": "Comparer deux images avec un tableau de variations : cas 1",
+	"description": "Un même intervalle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nQue peut-on dire de $f({{m}})$ et $f({{n}})$ ?\n\n```choix\nmelanger: non\n- $f({{m}})<f({{n}})$\n- $f({{m}})>f({{n}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-10..-8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+5"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+z"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b+k"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Inégalité à l'envers",
+							"message": "Sur cet intervalle, la flèche descend : une fonction décroissante change l'ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion refusée",
+							"message": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ et ${{n}}$ sont dans $\\left[{{b}}\\,;{{c}}\\right]$, où $f$ est décroissante.",
+					"Une fonction décroissante change l'ordre : ${{m}}<{{n}}$, donc $f({{m}})>f({{n}})$."
+				]
+			},
+			"hint": "Les deux nombres sont-ils dans un même intervalle où $f$ garde le même sens ? Sinon, encadre chaque image."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nQue peut-on dire de $f({{m}})$ et $f({{n}})$ ?\n\n```choix\nmelanger: non\n- $f({{m}})<f({{n}})$\n- $f({{m}})>f({{n}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-10..-8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+5"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-z"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b+k"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité à l'envers",
+							"message": "Sur cet intervalle, la flèche monte : une fonction croissante garde l'ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion refusée",
+							"message": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ et ${{n}}$ sont dans $\\left[{{b}}\\,;{{c}}\\right]$, où $f$ est croissante.",
+					"Une fonction croissante garde l'ordre : ${{m}}<{{n}}$, donc $f({{m}})<f({{n}})$."
+				]
+			},
+			"hint": "Les deux nombres sont-ils dans un même intervalle où $f$ garde le même sens ? Sinon, encadre chaque image."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nQue peut-on dire de $f({{m}})$ et $f({{n}})$ ?\n\n```choix\nmelanger: non\n- $f({{m}})<f({{n}})$\n- $f({{m}})>f({{n}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-10..-8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+5"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+z"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:c+k"
+				},
+				{
+					"name": "n",
+					"expression": "eval:c+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité à l'envers",
+							"message": "Sur cet intervalle, la flèche monte : une fonction croissante garde l'ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion refusée",
+							"message": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ et ${{n}}$ sont dans $\\left[{{c}}\\,;{{d}}\\right]$, où $f$ est croissante.",
+					"Une fonction croissante garde l'ordre : ${{m}}<{{n}}$, donc $f({{m}})<f({{n}})$."
+				]
+			},
+			"hint": "Les deux nombres sont-ils dans un même intervalle où $f$ garde le même sens ? Sinon, encadre chaque image."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nQue peut-on dire de $f({{m}})$ et $f({{n}})$ ?\n\n```choix\nmelanger: non\n- $f({{m}})<f({{n}})$\n- $f({{m}})>f({{n}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-10..-8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+5"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-z"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+k"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Inégalité à l'envers",
+							"message": "Sur cet intervalle, la flèche descend : une fonction décroissante change l'ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion refusée",
+							"message": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ et ${{n}}$ sont dans $\\left[{{a}}\\,;{{b}}\\right]$, où $f$ est décroissante.",
+					"Une fonction décroissante change l'ordre : ${{m}}<{{n}}$, donc $f({{m}})>f({{n}})$."
+				]
+			},
+			"hint": "Les deux nombres sont-ils dans un même intervalle où $f$ garde le même sens ? Sinon, encadre chaque image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-2",
+				"r": "-3",
+				"t": "-1",
+				"m": "-3",
+				"n": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-2",
+				"r": "-3",
+				"t": "-1",
+				"m": "-3",
+				"n": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la flèche descend : une fonction décroissante change l'ordre."
+			}
+		},
+		{
+			"description": "Conclusion refusée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-2",
+				"r": "-3",
+				"t": "-1",
+				"m": "-3",
+				"n": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "4",
+				"r": "5",
+				"t": "3",
+				"m": "-3",
+				"n": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "4",
+				"r": "5",
+				"t": "3",
+				"m": "-3",
+				"n": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la flèche monte : une fonction croissante garde l'ordre."
+			}
+		},
+		{
+			"description": "Conclusion refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "4",
+				"r": "5",
+				"t": "3",
+				"m": "-3",
+				"n": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-2",
+				"r": "-3",
+				"t": "-1",
+				"m": "2",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-2",
+				"r": "-3",
+				"t": "-1",
+				"m": "2",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la flèche monte : une fonction croissante garde l'ordre."
+			}
+		},
+		{
+			"description": "Conclusion refusée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "-2",
+				"r": "-3",
+				"t": "-1",
+				"m": "2",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "4",
+				"r": "5",
+				"t": "3",
+				"m": "-8",
+				"n": "-6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité à l'envers",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "4",
+				"r": "5",
+				"t": "3",
+				"m": "-8",
+				"n": "-6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la flèche descend : une fonction décroissante change l'ordre."
+			}
+		},
+		{
+			"description": "Conclusion refusée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-9",
+				"q": "1",
+				"u": "3",
+				"w": "4",
+				"z": "2",
+				"k": "1",
+				"j": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "6",
+				"p": "4",
+				"r": "5",
+				"t": "3",
+				"m": "-8",
+				"n": "-6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont dans un même intervalle où $f$ garde le même sens : on peut conclure."
+			}
+		}
+	]
+}
