@@ -10,13 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 19 objectifs et paquets validés (étapes 1 et 2) ; les 37 modèles neufs sont écrits (étape 3), PR des
-  fichiers ouverte. Specs, simulation et mesure de largeur vertes.
-- **Prochaine action** : PR mergée, puis brouillons en prod (David), ids dans les JSON, migration de rangement, relecture.
-- **En attente de David** : lancer la création des brouillons, une fois la PR mergée.
+- **État** : étapes 1 et 2 validées ; les 37 modèles neufs (étape 3) sont dans `main` (#4897), pas encore en prod.
+- **Prochaine action** : une fois les brouillons créés, commiter les ids écrits dans les JSON, puis migration de rangement
+  (`migration-rangement.ts`), `db:migrate`, relecture dans `/dev/modeles`.
+- **En attente de David** : lancer la création des 37 brouillons (`create-questions.ts --dir <chemin absolu> --publier`, trois
+  dossiers `scripts/questions/2de-objectifs-signes-{dresser,produit,quotient}`).
 - **Pièges en cours** : ids écrits → ne plus relancer `g1.py` à `g3.py` (ils les effacent). `largeur.ts` (lot des statistiques) ignore les tableaux
   de signes : au-delà d'une valeur, ils défilent sur téléphone (comportement voulu du composant).
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes-suite`.
 
 Démarche : skill `/objectifs-chapitre`.
 
