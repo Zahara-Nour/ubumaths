@@ -17,7 +17,7 @@ status: étape 4, modèles validés, à publier ; fichier d'objectifs écrit
   5 « Applications » et 2 « Problèmes » en double.
 - **Pièges** : le modèle `3326ea25` ne sert, dans ce chapitre, que dans une série à retirer : le dire à David.
   Relancer un générateur efface les `id` des fichiers.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree-ecriture`.
+- **Worktree** : retiré après le merge de la PR #4865 (fichier d'objectifs) ; en ouvrir un pour l'étape 5.
 
 Démarche : skill `/objectifs-chapitre`.
 
