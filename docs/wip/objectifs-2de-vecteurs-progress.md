@@ -9,17 +9,18 @@ status: en cours (étape 3, modèles)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : les 67 modèles sont en brouillon en prod (créés par David le 2026-12-30), ids dans les JSON. PR de la
-  migration de rangement `20261230123722` à merger, puis `db:migrate` et contrôle en prod → relecture dans `/dev/modeles` →
-  publication → `python3 docs/wip/questions/objectifs-2de-vecteurs/objectifs.py`, qui écrit
-  `scripts/objectifs/chapitres/2-vecteurs.json` (essayé : 30 objectifs, tous les modèles servent). Corriger les JSON, ne plus
-  relancer les `gN.py` (ils effacent les ids).
-- **En attente de David** : rien avant la relecture.
+- **Prochaine action** : les 67 modèles sont en brouillon en prod, rangés (migration `20261230123722`, PR #4885, appliquée et contrôlée le
+  2026-12-30 : 67 nœuds, 67 points). Lire les verdicts de David (`question_template_reviews`, ids dans les JSON), corriger les JSON
+  (jamais relancer les `gN.py`, ils effacent les ids), puis simuler `publier-lot.ts` par dossier et David publie. Ensuite :
+  `python3 docs/wip/questions/objectifs-2de-vecteurs/objectifs.py` écrit `scripts/objectifs/chapitres/2-vecteurs.json` (essayé).
+- **En attente de David** : relecture des 67 brouillons dans `/dev/modeles?statut=draft&noeud=2~…` : Vecteurs (60)
+  `c3205350-1c8b-404c-bf3c-a0b59bf69318`, milieu et distance (4) `afb47328-0a7c-44c8-9428-80111f5caee4`, Périmètres (3)
+  `390f3077-a13b-4556-9e85-e304a77c71c5`.
 - **Séries à retirer (étape 5, à faire valider)** : les 7 « Applications » et les 2 « Problèmes » hors « Pour aller plus loin » ; tous
   leurs modèles sont dans un objectif.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs-rangement`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs-fichier`.
 
 Démarche : skill `/objectifs-chapitre`.
 
