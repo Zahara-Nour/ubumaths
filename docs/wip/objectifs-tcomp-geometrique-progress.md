@@ -10,7 +10,7 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets en cours, groupe par groupe.
+- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets du groupe 1 validés, groupe 2 proposé.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2 du skill).
 - **En attente de David** : valider les paquets (étape 2).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
@@ -79,7 +79,7 @@ Les 8 points attendus ont chacun au moins un objectif. Sans objectif :
 
 vN = variation N du modèle publié, comptée à partir de 1.
 
-**Reconnaître et représenter une loi géométrique : proposé le 2026-12-30, à valider.** 12 modèles neufs.
+**Reconnaître et représenter une loi géométrique : validé par David le 2026-12-30** (modèles de 1re compris). 12 modèles neufs.
 
 1. Dire si une variable aléatoire suit une loi géométrique, et donner son paramètre
    - M'entraîner : `ea8d7ae6`, `b19062d4`.
@@ -101,3 +101,22 @@ vN = variation N du modèle publié, comptée à partir de 1.
 5. Lire le diagramme en bâtons d'une loi géométrique
    - M'entraîner : `162adccd`.
    - Me tester, **2 à créer** : trouver p ; calculer une probabilité comme P(X ≤ 2) ou P(X > 2).
+
+**Calculer des probabilités : proposé le 2026-12-30, à valider.** 8 modèles neufs. « Me tester » : situation concrète, loi non
+donnée, sans indice.
+
+6. Exprimer P(X = k) en fonction de k
+   - M'entraîner : `6ed30b1a`, `4fbb104d`.
+   - Me tester, **1 à créer** : pièges de l'exposant k et de p échangé avec 1 − p.
+7. Calculer la probabilité que le premier succès arrive exactement au k-ième essai
+   - M'entraîner : `6ed30b1a`, `13e2d419`.
+   - Me tester, **1 à créer** : valeur exacte (dé, urne) ou valeur arrondie, selon la variation.
+8. Calculer P(X > k) ou P(X ≥ k)
+   - M'entraîner : `13e2d419`, `4fbb104d`.
+   - Me tester, **2 à créer** : « plus de k essais » ; « au moins k essais ».
+9. Calculer P(X ≤ k) ou P(X < k)
+   - M'entraîner : `13e2d419`, `4fbb104d`.
+   - Me tester, **2 à créer** : « au plus k essais » ; « moins de k essais ».
+10. Calculer P(a ≤ X ≤ b)
+    - M'entraîner, **1 à créer**, avec coup de pouce : aucun modèle publié ne le travaille.
+    - Me tester, **1 à créer** : « entre a et b essais, compris », piège de la borne a.
