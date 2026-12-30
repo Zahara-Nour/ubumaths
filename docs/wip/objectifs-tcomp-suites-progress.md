@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Suivre une évolution jusqu'à l'équilibre » (Tle complémentaires)
 date: 2026-12-30
-status: étape 1, liste proposée
+status: étape 2, paquets
 ---
 
 # Objectifs du chapitre « Suivre une évolution jusqu'à l'équilibre : les suites » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 1. Relevé fait, liste de 22 objectifs en cinq groupes proposée le 2026-12-30.
-- **Prochaine action** : après l'accord de David sur la liste, les paquets, groupe par groupe (étape 2).
-- **En attente de David** : la validation de la liste.
+- **État** : étape 2. Liste de 22 objectifs en cinq groupes validée le 2026-12-30.
+- **Prochaine action** : après l'accord de David sur les paquets du groupe 1, proposer ceux du groupe 2.
+- **En attente de David** : la validation des paquets de « Trouver la limite d'une suite » (étape 2).
 - **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
   positive seulement ; limites en approche intuitive, sans définition.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-suites`, branche `feat/objectifs-tcomp-suites`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](../archive/wip/obj
   aucune classe liée, aucun document, 23 séries (rattachées à ce seul modèle), aucun objectif, 18 points du programme.
 - Section « Les exercices » présente.
 
-## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Trouver la limite d'une suite**
 
@@ -79,3 +79,27 @@ Approfondissements, donc jamais objectifs : 215 (démonstration), 216 (seuils), 
 approchées de constantes). Les séries « Démonstrations » et « Algorithmes » restent.
 
 Laissés de côté, absents du programme : lever une forme indéterminée ; raison négative ; équation `ℓ = f(ℓ)`.
+
+## Étape 2 : les deux paquets
+
+Les « Me tester » écrits pour les chapitres de suites de Tle spé et de 1re spé couvrent une bonne part de la liste. Ils se
+reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de David à chaque groupe.
+
+**Trouver la limite d'une suite : proposé le 2026-12-30, à valider.** 3 modèles à créer.
+
+1. Conjecturer la limite
+   - M'entraîner : `43f277b2`, `849aabbc`, `494426b8`.
+   - Me tester : `f2163619` (formule, limite infinie), `e019165a` (formule, limite finie), `b417a5ea` (pas de limite),
+     `44b599aa` (tableau de valeurs), `e32668ce` (nuage de points). Niveau 1re spé.
+2. Limite par opérations
+   - M'entraîner : `07bce646`, `94e4d691`.
+   - Me tester : `2675d0f4` (somme), `ce3cf124` (produit), `82523bf2` (quotient). Niveau Tle spé.
+3. Encadrer la limite à partir d'une inégalité
+   - M'entraîner : `f8b8ca36`.
+   - Me tester, à créer : deux inégalités larges, encadrement à compléter ; inégalité stricte sur les termes, large sur la
+     limite ; borne qui dépend de n (uₙ ⩽ 3 + 1/n).
+   - Écartés : `03a2a5dc`, `95f5e10e`, `f4c8026b` (Tle spé) : ils reposent sur la convergence monotone, hors programme ici.
+4. Suite encadrée par deux autres
+   - M'entraîner : `98ba277c`, `2b29942c`.
+   - Me tester : `6edc20c6` (encadrement donné), `5f8c796f` (encadrement à trouver, avec cos n, sin n, (−1)ⁿ), `5a62e11b`
+     (deux limites différentes, on ne peut pas conclure). Niveau Tle spé.
