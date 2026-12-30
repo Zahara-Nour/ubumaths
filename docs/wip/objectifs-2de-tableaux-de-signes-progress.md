@@ -10,14 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 37 modèles neufs créés en brouillon en prod et rangés (#4897, #4903, migration `20261230152334` appliquée ; vérifié
-  en base : 37 rangés, 37 points, 37 brouillons).
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, simuler puis faire publier les trois lots ;
-  ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : relecture dans `/dev/modeles` (adresses en bas du journal).
-- **Pièges en cours** : ids écrits → ne plus relancer `g1.py` à `g3.py` (ils les effacent). `largeur.ts` (lot des statistiques) ignore les tableaux
-  de signes : au-delà d'une valeur, ils défilent sur téléphone (comportement voulu du composant).
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes-relecture`.
+- **État** : 37 modèles neufs publiés en prod (« je valide » de David le 2026-12-30, aucun commentaire). Fichier des 19 objectifs
+  écrit, simulé sans refus ; les 8 séries en double ôtées du fichier des séries.
+- **Prochaine action** : après l'écriture par David, vérifier en base (19 objectifs, 3 groupes, une section), puis étape 5.
+- **En attente de David** : `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-tableaux-de-signes.json --publier`
+  (dépôt principal à jour) ; ensuite son accord pour retirer les 8 séries (`retirer-series-remplacees.ts`, même fichier).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun après le merge.
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -200,3 +199,11 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 | Fonctions affines, variations et signe             | 2       | `?noeud=2~8e239f0a-1c56-4f29-a3cd-870cb2787f0c&statut=draft` |
 | Inéquations produit et quotient, tableau de signes | 30      | `?noeud=2~38aa84a9-03fc-4cbe-8ea6-d9035e251b4d&statut=draft` |
 | Équations, équation quotient                       | 5       | `?noeud=2~401e157f-9477-41ab-b86d-4e8b3b45eb40&statut=draft` |
+
+## Étape 4 : le fichier des objectifs (2026-12-30)
+
+- `scripts/objectifs/chapitres/2-tableaux-de-signes.json` : 19 objectifs, 61 modèles, section « Les exercices » ; chaque modèle neuf
+  sert dans les deux paquets.
+- Séries à retirer (étape 5) : les Applications de « Signe de mx + p », « Signe d'un produit », « Signe d'un quotient »,
+  « Équations et inéquations produit », « Inéquations quotient », « Équation quotient », et les deux Problèmes. Restent 12 séries :
+  Cours, Méthodes, Bilans, Préparation.
