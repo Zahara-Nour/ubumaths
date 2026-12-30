@@ -2,19 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 74 modèles neufs sont en brouillon en prod, rangés et tagués le 2026-12-30 (PR #4855 et #4862, migration
-  jouée, 74 contrôlés).
-- **Prochaine action** : lire les verdicts en prod (`question_template_reviews`), corriger les « À revoir », puis simuler
-  `publier-lot.ts` sur les 5 dossiers `scripts/questions/2de-objectifs-reels-*` ; David publie. Ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : relecture des 74 brouillons :
-  `/dev/modeles?statut=draft&noeud=2~9bf01295-e760-4f2d-9054-55abe581a376` (Ensembles, 38),
-  `/dev/modeles?statut=draft&noeud=2~06ff2476-e4f4-4aab-9673-fc88c4f7aac1` (Logique, 5),
-  `/dev/modeles?statut=draft&noeud=2~0049d7a3-e462-42b5-b270-b8a15fcda402` (Valeur absolue, 16 à nous sur 18),
-  `/dev/modeles?statut=draft&noeud=2~c1718129-d89c-4291-8015-905e41307b0d` (Numération, 15 à nous sur 19).
-  Juger aussi deux coups de pouce déjà en ligne : `30585711` variation 3, `e7db99fc` variation 1.
+- **État** : 74 brouillons validés par David le 2026-12-30 (« je valide », sans verdict dans `/dev/modeles`) ; simulation de
+  publication sans refus. Étape 4 : `scripts/objectifs/chapitres/2-nombres-reels.json` écrit (28 objectifs, 74 modèles neufs
+  tous utilisés, section « Les exercices »), 9 séries en double ôtées de `scripts/series/chapitres/2-nombres-reels.json`.
+- **Prochaine action** : après la publication, simuler `creer-objectifs-chapitre.ts` (0 refus attendu), David lance
+  `--publier` ; contrôler en base ; puis étape 5 (`retirer-series-remplacees.ts`), étape 6.
+- **En attente de David** : publier les 5 dossiers (`publier-lot.ts --publier`) ; accord sur la section et sur le retrait des 9 séries.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
-- **Worktree** : retiré après le merge ; en ouvrir un pour la suite (branche `feat/objectifs-2de-nombres-reels-ecriture`).
+- **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels-ecriture`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
