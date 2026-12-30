@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets des groupes 1 à 3 validés ; groupe 4 en préparation.
-- **Prochaine action** : inventaire et paquets du groupe 4 (étape 2 de la skill).
-- **En attente de David** : rien.
+- **État** : liste des 23 objectifs validée ; paquets des groupes 1 à 3 validés ; paquets du groupe 4 proposés, pas encore validés.
+- **Prochaine action** : après la validation, paquets du groupe 5 (modèles `while` déjà relevés plus bas), puis étape 3.
+- **En attente de David** : la validation des paquets du groupe 4.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -168,3 +168,32 @@ du programme de 2de.
 - `ddb2bf4e` pas dans « Me tester » : il mélange les objectifs 13 et 15.
 - Pas pris : `7d6cf480` (pente d'une droite, une variation sur les droites verticales : chapitre des droites) ; `09f0c9ec` et
   `ae0ad163` (images fixes, dans aucune série).
+
+**Fonctions affines : variations, signe, équations : proposé le 2026-12-30, PAS validé.** 8 modèles à créer.
+
+16. Donner le sens de variation
+    - M'entraîner : `7c0ee046`, O16a.
+    - Me tester, à créer : O16a, cocher les fonctions décroissantes parmi cinq (3 − 2x, x/4 − 5, −(2 − x)…).
+17. Donner les signes de m et de p à partir de la droite
+    - M'entraîner : `272665a9`, O17a.
+    - Me tester, à créer : O17a, deux choix séparés (m puis p : positif, négatif ou nul).
+18. Dire où une fonction affine est positive, négative
+    - M'entraîner : `6670b161`, O18a, O18b.
+    - Me tester, à créer, l'élève écrit l'intervalle : O18a, avec la formule ; O18b, avec la droite.
+19. Résoudre graphiquement f(x) = k ou f(x) < k
+    - M'entraîner : `a55ad3b4`, O19a.
+    - Me tester : `a55ad3b4` (inéquation, les quatre signes, m positif ou négatif) ; à créer, O19a : l'équation.
+20. Résoudre par le calcul f(x) = k ou f(x) < k
+    - M'entraîner : `d49de3f3`, `aeaff491`, O20a.
+    - Me tester : `d49de3f3` (équation) ; à créer, O20a : l'inéquation avec m négatif, où le sens de l'inégalité change.
+21. Résoudre un problème concret
+    - M'entraîner : `2d014bcb`, O21a, O21b.
+    - Me tester, à créer, une seule question, sans étapes : O21a, une équation (à quel moment… ?) ; O21b, une
+      inéquation, réponse entière (combien au plus… ?).
+
+- Pas dans « Me tester » : `7c0ee046` et `272665a9` (choix faciles à deviner ou question inverse), `6670b161` (choix), `aeaff491`
+  (m positif une fois sur deux), `2d014bcb` (étapes données).
+- Pas pris : `bba95c2d` (tableaux de signes en images : chapitre « tableaux de signes »).
+
+Relevé pour le groupe 5 (`while`, publiés en 2de) : `3cacefc5`, `7c711c94`, `e4784c78` (prévoir) ; `5a0a2ea8`, `a7917d8c`, `6a656dff`
+(écrire, compléter, corriger ; les trois servent déjà au n° 26 de « notion de fonction »).
