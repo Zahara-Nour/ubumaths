@@ -15,9 +15,9 @@ _Mis à jour le 2026-12-30._
   « Les exercices ») passe la simulation contre la prod.
 - **En attente de David** : une fois la PR du fichier mergée, depuis le dépôt principal à jour :
   `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-multiples-et-diviseurs.json --publier`.
-- **Prochaine action** : contrôler les objectifs en base, puis étape 5 : son accord pour retirer les 6 Applications
-  (déjà dans `seriesRemplacees`), et lui demander pour « Problèmes sur les entiers · Problèmes » (2 de ses 3 modèles,
-  « multiples et parité » et « PGCD et PPCM », ne sont dans aucun objectif).
+- **Prochaine action** : contrôler les objectifs en base, puis étape 5. **David a accepté le 2026-12-30 de retirer 7
+  séries** (les 6 Applications et « Problèmes sur les entiers · Problèmes ») : elles sont dans `seriesRemplacees` et ôtées du
+  fichier des séries ; elles ne servent nulle part ailleurs. Il lancera `retirer-series-remplacees.ts --fichier … --publier`.
 - **Ne plus relancer les générateurs `.py`** : ils effaceraient les ids des fichiers. Corriger les JSON, puis
   `create-questions.ts --mettre-a-jour`.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
