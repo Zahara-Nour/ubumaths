@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, tri de la nuit du 2026-12-30, PR #4861 ouverte._
+_Mis à jour le 2026-12-30, tri de la nuit du 2026-12-30, PR #4861 mergée._
 
 - **État** : nuit du 2026-12-30 triée : 4 rouges nouveaux. `python` #1697 corrigé (course sur le code rangé) ; #2575 « Supprimer » un brouillon = E128, vrai défaut neuf, laissé rouge ; `cahier-pastilles` = E107 ; `chapitres` #1394 déjà connu.
 - **Prochaine action** : à la prochaine nuit, vérifier `python` #1697 sur iPhone (WebKit pas rejoué de jour). E107, E127 et E128 se prennent par `/prendre-lot`.
-- **En attente de David** : merger la PR #4861 (`pnpm pr:merger 4861`).
+- **En attente de David** : rien.
 - **Rouges à ne pas retrier** : E107 (`cahier-pastilles`, `cahier-pastilles-auto`), E127 (`pages-prof-admin` #1764/#1767), E128 (`pages-paquet7` #2575 « Supprimer » un brouillon), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-30`, `test/verifs-nuit-2026-12-30` (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Worktree / branche** : aucun pour la nuit du 30 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
