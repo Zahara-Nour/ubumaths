@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste validée ; étape 2, groupe 1 validé (10 modèles à créer), groupe 2 (produit nul et carrés) proposé.
-- **Prochaine action** : les paquets du groupe 3 (implication et équivalence), après la validation du groupe 2.
-- **En attente de David** : la validation des paquets du groupe 2 (16 modèles à créer).
+- **État** : liste validée ; étape 2, paquets des groupes 1 et 2 validés (26 modèles à créer).
+- **Prochaine action** : proposer les paquets du groupe 3 (implication et équivalence).
+- **En attente de David** : rien.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -107,7 +107,7 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
   équations de 4e (`c81c5852`, `779ee55a`, `dcf060e6`…), déjà dans « Préparation ».
 - `834c734f` seulement pour s'entraîner : ses 7 variations mêlent les n° 3 et 4, et x² + a = (x + b)².
 
-**Produit nul et carrés : proposé le 2026-12-30, PAS encore validé.** 16 modèles à créer.
+**Produit nul et carrés : validé par David le 2026-12-30.** 16 modèles à créer.
 
 6. Produit nul
    - M'entraîner : O6a, O6b, O6c.
