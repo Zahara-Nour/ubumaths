@@ -1,0 +1,76 @@
+---
+title: Objectifs de « Prévoir l'attente du premier succès : la loi géométrique » (Tle complémentaire)
+date: 2026-12-30
+status: en cours
+---
+
+# Objectifs du chapitre « Prévoir l'attente du premier succès : la loi géométrique » (Tle complémentaire)
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-30._
+
+- **État** : relevé en prod fait, liste de 18 objectifs **proposée**, pas encore validée.
+- **Prochaine action** : après la validation de la liste, proposer les paquets, groupe par groupe (étape 2 du skill).
+- **En attente de David** : valider la liste (étape 1).
+- **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
+  la loi binomiale : ne pas les modifier sur place.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique`.
+
+Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
+[loi binomiale, Tle complémentaire](objectifs-tcomp-binomiale-progress.md).
+
+## Relevé en prod (2026-12-30, lecture seule)
+
+- Un seul modèle de chapitre sur ce sujet, d'après les titres : `d9e62784-857e-4fb6-b455-2aed529e2000`, en brouillon, aucune classe
+  liée, aucun document.
+- 9 points du programme : 8 attendus, 1 approfondissement (démonstration TCOMP-307).
+- 13 séries : [`T_COMP-geometrique.json`](../../scripts/series/chapitres/T_COMP-geometrique.json).
+
+## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+
+**Reconnaître et représenter une loi géométrique**
+
+1. Dire si une variable aléatoire suit une loi géométrique, et donner son paramètre
+2. Choisir entre une loi binomiale, une loi géométrique ou aucune des deux
+3. Traduire une phrase comme « il faut plus de 3 essais » par une notation comme P(X > 3)
+4. Reconnaître le diagramme en bâtons d'une loi géométrique
+5. Lire le diagramme en bâtons d'une loi géométrique pour trouver p ou une probabilité
+
+**Calculer des probabilités**
+
+6. Exprimer P(X = k) en fonction de k
+7. Calculer la probabilité que le premier succès arrive exactement au k-ième essai
+8. Calculer P(X > k) ou P(X ≥ k) avec une loi géométrique
+9. Calculer P(X ≤ k) ou P(X < k) avec une loi géométrique
+10. Calculer P(a ≤ X ≤ b) avec une loi géométrique
+
+**Espérance et seuils**
+
+11. Calculer le nombre moyen d'essais jusqu'au premier succès
+12. Retrouver p quand on connait le nombre moyen d'essais
+13. Utiliser l'espérance d'une loi géométrique pour prévoir un cout ou pour décider
+14. Trouver combien d'essais il faut pour que la probabilité d'avoir un succès atteigne une valeur donnée
+
+**Absence de mémoire et problèmes**
+
+15. Calculer une probabilité quand on sait que les premiers essais ont échoué
+16. Dire si des échecs passés changent les chances de réussir ensuite
+17. Trouver la loi d'une durée de vie sans mémoire
+18. Résoudre un problème concret de temps d'attente avec une loi géométrique
+
+### Points du programme et objectifs
+
+| Points         | Objectifs         |
+| -------------- | ----------------- |
+| TCOMP-293, 368 | 1, 2              |
+| TCOMP-364      | 6, 7              |
+| TCOMP-298      | 3, 7 à 10, 14, 18 |
+| TCOMP-366      | 4, 5              |
+| TCOMP-365      | 11, 12, 13        |
+| TCOMP-294, 301 | 15, 16, 17        |
+
+Les 8 points attendus ont chacun au moins un objectif. Sans objectif :
+
+- la démonstration TCOMP-307 : approfondissement ; sa série reste ;
+- la simulation en Python : aucun point relié au chapitre n'en parle (même choix qu'à la loi binomiale) ; sa série reste.
