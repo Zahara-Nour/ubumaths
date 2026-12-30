@@ -1,23 +1,24 @@
 ---
 title: Objectifs de « Suivre une évolution jusqu'à l'équilibre » (Tle complémentaires)
 date: 2026-12-30
-status: étape 4, écriture des objectifs
+status: étape 5, retrait des séries en double
 ---
 
 # Objectifs du chapitre « Suivre une évolution jusqu'à l'équilibre : les suites » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 4. Les 27 modèles neufs sont publiés (accord de David en bloc, 27/27 relus en base le 2026-12-30). Le
-  fichier `scripts/objectifs/chapitres/T_COMP-suites.json` est écrit, simulation verte : 22 objectifs, 92 modèles, 0 refus.
-- **Prochaine action** : David écrit les objectifs (`creer-objectifs-chapitre.ts --fichier … --publier`), vérifier en
-  base, puis étape 5 : retrait des séries en double, à faire valider.
-- **En attente de David** : cette commande, puis le retrait : les 6 Applications, et « Modéliser une évolution ·
-  Problèmes ». Cette dernière contient « Tour de Hanoï » (`77a5b60b`), dans aucun objectif ni aucune autre série. Rien n'est retiré à ce jour.
+- **État** : étape 5. Les 22 objectifs sont en prod (22/22, 5 groupes, section « Les exercices », 0 modèle non publié,
+  relus en base le 2026-12-30). Simulation du retrait verte : 7 séries à retirer, 16 restent.
+- **Prochaine action** : après l'accord, ôter les 7 séries de `scripts/series/chapitres/T_COMP-suites.json` (PR), David
+  lance `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-suites.json --publier` ; puis étape 6.
+- **En attente de David** : son accord pour retirer les 6 Applications et « Modéliser une évolution · Problèmes ». Elles ne
+  servent qu'à ce modèle de chapitre (aucune classe, évaluation, aucun devoir ni jeu). « Tour de Hanoï » (`77a5b60b`), dans aucun
+  objectif, reste dans le Bilan « Suites arithmético-géométriques » (`7edbaf87`).
 - **Pièges** : `seriesRemplacees` liste déjà les 7 séries, à titre de proposition ; les ôter aussi de
   `scripts/series/chapitres/T_COMP-suites.json` après l'accord. La plupart des modèles servent aussi en Tle spé ou en
   1re spé : ne pas les découper sur place.
-- **Worktree** : retiré au merge ; en ouvrir un neuf depuis `origin/main` pour la suite.
+- **Worktree** : retiré ; en ouvrir un neuf depuis `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](../archive/wip/objectifs-tspe-suites-progress.md),
 [1re spé](../archive/wip/objectifs-1spe-suites-progress.md).
