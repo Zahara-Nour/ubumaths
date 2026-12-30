@@ -14,19 +14,19 @@
 	},
 	"variations": [
 		{
-			"statement": "Un imprimeur demande ${{f}}~\\unit{€}$ de frais fixes, puis ${{c}}~\\unit{€}$ par affiche. Pour $x$ affiches ($x>0$), le prix moyen d'une affiche, en euros, est donc $\\dfrac{ {{f}}+{{c}}x }{x}$.\n\nL'ensemble des valeurs de $x$ pour lesquelles ce prix moyen est inférieur ou égal à ${{s}}~\\unit{€}$ est $S=?$.",
+			"statement": "Un taxi demande ${{f}}~\\unit{€}$ de prise en charge, puis ${{c}}~\\unit{€}$ par kilomètre. Pour un trajet de $x$ kilomètres ($x>0$), le prix moyen d'un kilomètre, en euros, est $\\dfrac{ {{f}}+{{c}}x }{x}$.\n\nL'ensemble des valeurs de $x$ pour lesquelles ce prix moyen est inférieur ou égal à ${{s}}~\\unit{€}$ est $S=?$.",
 			"variables": [
 				{
 					"name": "c",
-					"expression": "2..5"
+					"expression": "2..3"
 				},
 				{
 					"name": "m",
-					"expression": "2..5"
+					"expression": "1..2"
 				},
 				{
 					"name": "r",
-					"expression": "10|20|30|40|50"
+					"expression": "4..9"
 				},
 				{
 					"name": "s",
@@ -54,8 +54,8 @@
 						},
 						{
 							"answer": "[{{eval:f/s}};+\\infty[",
-							"label": "Prix par affiche oublié",
-							"message": "Le prix de chaque affiche compte aussi, pas seulement les frais fixes."
+							"label": "Prix au kilomètre oublié",
+							"message": "Le prix de chaque kilomètre compte aussi, pas seulement la prise en charge."
 						}
 					],
 					"answerKind": "intervalles"
@@ -64,8 +64,8 @@
 			"correction": {
 				"steps": [
 					"On résout $\\dfrac{ {{f}}+{{c}}x }{x}\\leqslant {{s}}$, avec $x>0$.",
-					"On passe tout à gauche, au même dénominateur : $\\dfrac{ {{f}}+{{c}}x-{{s}}x }{x}\\leqslant 0$, soit $\\dfrac{ {{f}}-{{m}}x }{x}\\leqslant 0$.",
-					"Comme $x>0$, le quotient a le signe de ${{f}}-{{m}}x$, négatif ou nul à partir de ${{r}}$.",
+					"On passe tout à gauche, au même dénominateur : $\\dfrac{ {{f}}+{{c}}x-{{s}}x }{x}\\leqslant 0$, soit $\\dfrac{ {{f}}-{{if:m==1||{{m}}}}x }{x}\\leqslant 0$.",
+					"Comme $x>0$, le quotient a le signe de ${{f}}-{{if:m==1||{{m}}}}x$, négatif ou nul à partir de ${{r}}$.",
 					"$S=\\left[{{r}}\\,;+\\infty\\right[$."
 				]
 			},
@@ -122,7 +122,7 @@
 			"hint": "Écris l'inéquation de la situation. Ici, le dénominateur est-il toujours positif ? Pense aux valeurs qui ont un sens."
 		},
 		{
-			"statement": "Au bout de $t$ heures ($t\\geqslant 0$), la concentration d'un médicament dans le sang, en $\\unit{mg/L}$, est $\\dfrac{ {{a}}t }{t+{{b}}}$.\n\nL'ensemble des instants $t$ où cette concentration est supérieure ou égale à ${{s}}~\\unit{mg/L}$ est $S=?$.",
+			"statement": "Un patient est sous perfusion. Au bout de $t$ heures ($t\\geqslant 0$), la concentration du médicament dans son sang, en $\\unit{mg/L}$, est $\\dfrac{ {{a}}t }{t+{{b}}}$.\n\nL'ensemble des instants $t$ où cette concentration est supérieure ou égale à ${{s}}~\\unit{mg/L}$ est $S=?$.",
 			"variables": [
 				{
 					"name": "b",
@@ -176,8 +176,8 @@
 			"correction": {
 				"steps": [
 					"On résout $\\dfrac{ {{a}}t }{t+{{b}}}\\geqslant {{s}}$, avec $t\\geqslant 0$.",
-					"On passe tout à gauche, au même dénominateur : $\\dfrac{ {{a}}t-{{s}}(t+{{b}}) }{t+{{b}}}\\geqslant 0$, soit $\\dfrac{ {{m}}t-{{eval:s*b}} }{t+{{b}}}\\geqslant 0$.",
-					"Le dénominateur est positif : le quotient a le signe de ${{m}}t-{{eval:s*b}}$, positif ou nul à partir de ${{r}}$.",
+					"On passe tout à gauche, au même dénominateur : $\\dfrac{ {{a}}t-{{s}}(t+{{b}}) }{t+{{b}}}\\geqslant 0$, soit $\\dfrac{ {{if:m==1||{{m}}}}t-{{eval:s*b}} }{t+{{b}}}\\geqslant 0$.",
+					"Le dénominateur est positif : le quotient a le signe de ${{if:m==1||{{m}}}}t-{{eval:s*b}}$, positif ou nul à partir de ${{r}}$.",
 					"$S=\\left[{{r}}\\,;+\\infty\\right[$."
 				]
 			},
@@ -191,11 +191,11 @@
 			"variables": {
 				"c": "3",
 				"m": "2",
-				"r": "20",
+				"r": "6",
 				"s": "5",
-				"f": "40"
+				"f": "12"
 			},
-			"answers": ["[20;+\\infty["],
+			"answers": ["[6;+\\infty["],
 			"expected": {
 				"status": "correct"
 			}
@@ -206,11 +206,11 @@
 			"variables": {
 				"c": "3",
 				"m": "2",
-				"r": "20",
+				"r": "6",
 				"s": "5",
-				"f": "40"
+				"f": "12"
 			},
-			"answers": ["]0;20]"],
+			"answers": ["]0;6]"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Essaie avec une valeur de ton ensemble : la condition est-elle remplie ?"
@@ -222,30 +222,30 @@
 			"variables": {
 				"c": "3",
 				"m": "2",
-				"r": "20",
+				"r": "6",
 				"s": "5",
-				"f": "40"
+				"f": "12"
 			},
-			"answers": ["]20;+\\infty["],
+			"answers": ["]6;+\\infty["],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Relis la question : l'égalité convient-elle ?"
 			}
 		},
 		{
-			"description": "Prix par affiche oublié",
+			"description": "Prix au kilomètre oublié",
 			"variationIndex": 0,
 			"variables": {
 				"c": "3",
 				"m": "2",
-				"r": "20",
+				"r": "6",
 				"s": "5",
-				"f": "40"
+				"f": "12"
 			},
-			"answers": ["[8;+\\infty["],
+			"answers": ["[\\frac{12}{5};+\\infty["],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le prix de chaque affiche compte aussi, pas seulement les frais fixes."
+				"expectedErrorMessage": "Le prix de chaque kilomètre compte aussi, pas seulement la prise en charge."
 			}
 		},
 		{

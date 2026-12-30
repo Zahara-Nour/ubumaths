@@ -56,7 +56,7 @@
 			"correction": {
 				"steps": [
 					"Elle gagne de l'argent quand la recette dépasse le coût : $x({{c}}-x)>{{k}}x$.",
-					"On passe tout à gauche et on factorise : $x({{c}}-x-{{k}})>0$, soit $x({{r}}-x)>0$.",
+					"On passe tout à gauche et on factorise : $x({{c}}-x-{{k}})>0$, soit $x({{r}}-x)>0$. On note $f(x)$ ce produit.",
 					"```variation\nvariable: x\ndomain: -inf, 0, {{r}}, +inf\n\nsign: x\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: {{r}}-x\n  -inf,0: +\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```",
 					"Les quantités sont entre $0$ et ${{c}}$ : $S=\\left]0\\,;{{r}}\\right[$."
 				]
@@ -102,7 +102,7 @@
 			"correction": {
 				"steps": [
 					"On compare les aires : $x({{c}}-x)\\geqslant x^2$.",
-					"On passe tout à gauche et on factorise : $x({{c}}-x-x)\\geqslant 0$, soit $x({{c}}-2x)\\geqslant 0$.",
+					"On passe tout à gauche et on factorise : $x({{c}}-x-x)\\geqslant 0$, soit $x({{c}}-2x)\\geqslant 0$. On note $f(x)$ ce produit.",
 					"```variation\nvariable: x\ndomain: -inf, 0, {{r}}, +inf\n\nsign: x\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: {{c}}-2x\n  -inf,0: +\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```",
 					"Une longueur est strictement positive : $S=\\left]0\\,;{{r}}\\right]$."
 				]
@@ -160,7 +160,7 @@
 			"correction": {
 				"steps": [
 					"La balle est plus haute quand ${{a}}t-5t^2>{{b}}t$.",
-					"On passe tout à gauche et on factorise : ${{eval:5*r}}t-5t^2>0$, soit $5t({{r}}-t)>0$.",
+					"On passe tout à gauche et on factorise : ${{eval:5*r}}t-5t^2>0$, soit $5t({{r}}-t)>0$. On note $f(t)$ ce produit.",
 					"```variation\nvariable: t\ndomain: -inf, 0, {{r}}, +inf\n\nsign: 5t\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}},+inf: +\n\nsign: {{r}}-t\n  -inf,0: +\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(t)\n  -inf,0: -\n  0: z\n  0,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```",
 					"Le temps va de $0$ à ${{w}}$ secondes : $S=\\left]0\\,;{{r}}\\right[$."
 				]

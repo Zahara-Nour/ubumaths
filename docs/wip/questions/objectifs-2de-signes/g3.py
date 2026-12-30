@@ -124,7 +124,7 @@ VN = [var('k', '2..4')] + PQ
 def nombre(r, i, s, faux):
     ri, ii = (0, 1) if r == 'p' else (1, 0)
     n = f'(k-1)*{r}-k*{i}'
-    reduit = Facteur('{{eval:1-k}}x{{eval:(k-1)*%s;+}}' % r, ri, -1)
+    reduit = Facteur('{{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*%s;+}}' % r, ri, -1)
     c = Cas(['p', 'q'], [reduit], [plus('1', i, ii)])
     den = 'x{{eval:-%s;+}}' % i
     num = 'x{{eval:%s;+}}' % n
@@ -160,19 +160,19 @@ def probleme(enonce, juste, erreurs, variables, etapes_, conditions=None):
 
 
 modele('O18a-probleme-quotient', 'Résoudre un problème avec une inéquation quotient à écrire', 'L\'élève écrit l\'inéquation, la réduit et revient à la situation.', '2-451',
-       [probleme('Un imprimeur demande ${{f}}~\\unit{€}$ de frais fixes, puis ${{c}}~\\unit{€}$ par affiche. Pour $x$ affiches ($x>0$), le prix moyen d\'une affiche, en euros, est donc $\\dfrac{ {{f}}+{{c}}x }{x}$.\n\nL\'ensemble des valeurs de $x$ pour lesquelles ce prix moyen est inférieur ou égal à ${{s}}~\\unit{€}$ est $S=?$.',
-                 '[{{r}};+\\infty[', [(']0;{{r}}]', 'Autre sens', M_AUTRE), (']{{r}};+\\infty[', 'Borne oubliée', M_BORNE), ('[{{eval:f/s}};+\\infty[', 'Prix par affiche oublié', 'Le prix de chaque affiche compte aussi, pas seulement les frais fixes.')],
-                 [var('c', '2..5'), var('m', '2..5'), var('r', '10|20|30|40|50'), var('s', 'eval:c+m'), var('f', 'eval:m*r')],
-                 ['On résout $\\dfrac{ {{f}}+{{c}}x }{x}\\leqslant {{s}}$, avec $x>0$.', 'On passe tout à gauche, au même dénominateur : $\\dfrac{ {{f}}+{{c}}x-{{s}}x }{x}\\leqslant 0$, soit $\\dfrac{ {{f}}-{{m}}x }{x}\\leqslant 0$.', 'Comme $x>0$, le quotient a le signe de ${{f}}-{{m}}x$, négatif ou nul à partir de ${{r}}$.', '$S=[{{r}};+\\infty[$.']),
+       [probleme('Un taxi demande ${{f}}~\\unit{€}$ de prise en charge, puis ${{c}}~\\unit{€}$ par kilomètre. Pour un trajet de $x$ kilomètres ($x>0$), le prix moyen d\'un kilomètre, en euros, est $\\dfrac{ {{f}}+{{c}}x }{x}$.\n\nL\'ensemble des valeurs de $x$ pour lesquelles ce prix moyen est inférieur ou égal à ${{s}}~\\unit{€}$ est $S=?$.',
+                 '[{{r}};+\\infty[', [(']0;{{r}}]', 'Autre sens', M_AUTRE), (']{{r}};+\\infty[', 'Borne oubliée', M_BORNE), ('[{{eval:f/s}};+\\infty[', 'Prix au kilomètre oublié', 'Le prix de chaque kilomètre compte aussi, pas seulement la prise en charge.')],
+                 [var('c', '2..3'), var('m', '1..2'), var('r', '4..9'), var('s', 'eval:c+m'), var('f', 'eval:m*r')],
+                 ['On résout $\\dfrac{ {{f}}+{{c}}x }{x}\\leqslant {{s}}$, avec $x>0$.', 'On passe tout à gauche, au même dénominateur : $\\dfrac{ {{f}}+{{c}}x-{{s}}x }{x}\\leqslant 0$, soit $\\dfrac{ {{f}}-{{if:m==1||{{m}}}}x }{x}\\leqslant 0$.', 'Comme $x>0$, le quotient a le signe de ${{f}}-{{if:m==1||{{m}}}}x$, négatif ou nul à partir de ${{r}}$.', '$S=[{{r}};+\\infty[$.']),
         probleme('On verse $x$ litres d\'eau ($x\\geqslant 0$) dans ${{n}}$ litres de sirop pur. La proportion de sirop dans le mélange est $\\dfrac{ {{n}} }{x+{{n}}}$.\n\nL\'ensemble des valeurs de $x$ pour lesquelles cette proportion est strictement inférieure à $\\dfrac{1}{ {{k}} }$ est $S=?$.',
                  ']{{r}};+\\infty[', [('[0;{{r}}[', 'Autre sens', M_AUTRE), ('[{{r}};+\\infty[', 'Borne comprise', M_BORNE), (']{{eval:k*n}};+\\infty[', 'Sirop oublié', 'Le mélange contient aussi les litres de sirop, pas seulement l\'eau.')],
                  [var('n', '2..6'), var('k', '3..9'), var('r', 'eval:(k-1)*n')],
                  ['On résout $\\dfrac{ {{n}} }{x+{{n}}}<\\dfrac{1}{ {{k}} }$, avec $x\\geqslant 0$.', 'On passe tout à gauche, au même dénominateur : $\\dfrac{ {{eval:k*n}}-(x+{{n}}) }{ {{k}}(x+{{n}}) }<0$, soit $\\dfrac{ {{r}}-x }{ {{k}}(x+{{n}}) }<0$.', 'Le dénominateur est positif : le quotient a le signe de ${{r}}-x$, négatif au-delà de ${{r}}$.', '$S=]{{r}};+\\infty[$.']),
-        probleme('Au bout de $t$ heures ($t\\geqslant 0$), la concentration d\'un médicament dans le sang, en $\\unit{mg/L}$, est $\\dfrac{ {{a}}t }{t+{{b}}}$.\n\nL\'ensemble des instants $t$ où cette concentration est supérieure ou égale à ${{s}}~\\unit{mg/L}$ est $S=?$.',
+        probleme('Un patient est sous perfusion. Au bout de $t$ heures ($t\\geqslant 0$), la concentration du médicament dans son sang, en $\\unit{mg/L}$, est $\\dfrac{ {{a}}t }{t+{{b}}}$.\n\nL\'ensemble des instants $t$ où cette concentration est supérieure ou égale à ${{s}}~\\unit{mg/L}$ est $S=?$.',
                  '[{{r}};+\\infty[', [('[0;{{r}}]', 'Autre sens', M_AUTRE), (']{{r}};+\\infty[', 'Borne oubliée', M_BORNE), ('[{{eval:b/m}};+\\infty[', 'Parenthèses oubliées', 'En réduisant au même dénominateur, garde les parenthèses autour de $t+{{b}}$.')],
                  [var('b', '2..4'), var('m', '1..3'), var('n', '2..4'), var('s', 'eval:m*n'), var('a', 'eval:s+m'), var('r', 'eval:n*b')],
-                 ['On résout $\\dfrac{ {{a}}t }{t+{{b}}}\\geqslant {{s}}$, avec $t\\geqslant 0$.', 'On passe tout à gauche, au même dénominateur : $\\dfrac{ {{a}}t-{{s}}(t+{{b}}) }{t+{{b}}}\\geqslant 0$, soit $\\dfrac{ {{m}}t-{{eval:s*b}} }{t+{{b}}}\\geqslant 0$.', 'Le dénominateur est positif : le quotient a le signe de ${{m}}t-{{eval:s*b}}$, positif ou nul à partir de ${{r}}$.', '$S=[{{r}};+\\infty[$.'])],
-       [{'c': 3, 'm': 2, 'r': 20}, {'n': 2, 'k': 5}, {'b': 2, 'm': 2, 'n': 3}], delay=180)
+                 ['On résout $\\dfrac{ {{a}}t }{t+{{b}}}\\geqslant {{s}}$, avec $t\\geqslant 0$.', 'On passe tout à gauche, au même dénominateur : $\\dfrac{ {{a}}t-{{s}}(t+{{b}}) }{t+{{b}}}\\geqslant 0$, soit $\\dfrac{ {{if:m==1||{{m}}}}t-{{eval:s*b}} }{t+{{b}}}\\geqslant 0$.', 'Le dénominateur est positif : le quotient a le signe de ${{if:m==1||{{m}}}}t-{{eval:s*b}}$, positif ou nul à partir de ${{r}}$.', '$S=[{{r}};+\\infty[$.'])],
+       [{'c': 3, 'm': 2, 'r': 6}, {'n': 2, 'k': 5}, {'b': 2, 'm': 2, 'n': 3}], delay=180)
 
 # --- 19. Choisir la première étape ---------------------------------------------------------------------------------------------------
 Q19 = 'Quelle première étape mène aux solutions ?\n\n$$%s$$'
