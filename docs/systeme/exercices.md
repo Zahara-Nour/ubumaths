@@ -654,7 +654,9 @@ service, après la garde admin (`requireBackupAdmin`) : les exercices privés du
 nouvelle version d'un exercice qui en a déjà ; le format part avec l'exercice, et une sauvegarde
 antérieure à la colonne laisse le format en place. Notions, thèmes, points du programme, sujet
 d'examen et type de source partent et reviennent aussi (détail dans
-[comptes-classes-ecoles.md](comptes-classes-ecoles.md)). Code : `src/lib/server/admin/exercise-backup.ts`.
+[comptes-classes-ecoles.md](comptes-classes-ecoles.md)). Code : `src/lib/server/admin/exercise-backup.ts`. La page admin
+propose aussi une sauvegarde complète en archive `.zip`, avec les images des énoncés
+(`exercise-images`) : même JSON, images en plus, détail dans la même doc.
 
 ## Maîtrise
 

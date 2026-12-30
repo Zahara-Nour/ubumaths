@@ -27,13 +27,15 @@ couvre:
   - 'src/routes/api/teacher/busy-day/**'
   - src/lib/utils/lesson-calendar.ts
   - 'src/routes/(public)/agenda/**'
-  - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
+  - 'src/lib/server/validation/{classes,schools,school-config,admin,backup,question-backup}.ts'
+  - 'src/routes/api/admin/backup/**'
+  - 'src/routes/api/admin/questions/backup/**'
   - 'src/lib/components/admin/**'
   - 'src/lib/server/admin/**'
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
   - src/lib/utils/student-deletion.ts
-  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,class-lessons,class-holidays}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,bank-archive,bank-backup-client,class-lessons,class-holidays}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
@@ -182,7 +184,15 @@ prof n'approuve et ne modifie que des comptes d'élèves.
   reçoit aussi. Identifiant absent : bouton « Créer un identifiant » sur la fiche. D'ici là, la fiche dit « En attente du parent », avec « Renvoyer » et « Annuler la demande ».
 - **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, avec
   leur rangement (notions, thèmes, points du programme, sujet d'examen), et leurs modèles, et les
-  restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
+  restaurer (taper `RESTAURER`). « Télécharger la sauvegarde complète » donne une archive `.zip`
+  qui porte aussi leurs images. Ce n'est pas une sauvegarde de toute la base.
+- **Sauvegarde des modèles de questions** (même page) : une archive `.zip` avec tous les modèles,
+  brouillons compris, leur rangement, leurs points du programme et leurs images. À la restauration,
+  la page dit d'abord combien de modèles existent déjà et combien reviendront, puis demande :
+  « garder ce qui existe » ou « remplacer par la sauvegarde » (le contenu redevient celui du
+  fichier, y compris pour les élèves). Rien n'est jamais supprimé ; un modèle effacé revient avec
+  le même identifiant ; une image déjà en place n'est pas touchée. Le bilan liste ce qui n'a pas pu
+  revenir tel quel (point du programme ou nœud disparu).
 
 **L'élève de Seconde** : à sa première visite, la fenêtre « As-tu 15 ans ou plus ? ». « Oui » : pas
 besoin de l'accord des parents. « Non » : l'accord est demandé, avec 30 jours pour l'obtenir. Il ne
@@ -614,6 +624,41 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   laisse le format en place. _Vérifié le 2026-12-21._
   Ce n'est **pas** une sauvegarde de la base : voir
   [procedure-restauration.md](../pratiques/procedure-restauration.md).
+- **Modèles de questions et images des deux banques** (2026-12-30, validé par David). Carte
+  `src/lib/components/admin/QuestionBankBackup.svelte`. Aucune migration ; mêmes garde et client
+  service (`requireBackupAdmin`).
+  - Lecture : `GET /api/admin/questions/backup?after=<id>` rend une page de 200 modèles dans
+    l'ordre des identifiants (`exportQuestionPage`, `src/lib/server/admin/question-backup.ts`),
+    chacun avec `classification_node_id` et `point_ids`. La page admin enchaîne les pages
+    (`fetchQuestionPages`, `src/lib/utils/bank-backup-client.ts`) : la banque pèse ~45 Mo de texte,
+    l'hébergeur plafonne une réponse d'un bloc.
+  - Images : `GET /api/admin/backup/images?bank=exercises|questions` liste le compartiment
+    (`exercise-images`, `question-images`, dossiers parcourus), `GET …/images/file` rend un fichier,
+    `POST …/images` (formulaire, mot `RESTAURER`) remet une image **absente** : chemin et banque
+    validés par Zod (`imagePathSchema` : ni `..`, ni autre compartiment), contenu confronté à
+    l'extension, 4 Mo au plus, jamais d'écrasement (`src/lib/server/admin/backup-images.ts`). Une
+    image illisible pendant la sauvegarde l'arrête, avec son nom.
+  - Archive : assemblée et lue **dans le navigateur** (`src/lib/utils/bank-archive.ts`, jszip) :
+    `sauvegarde.json` (banque, date, comptes), `donnees.json`, `images/<chemin>`. Une archive d'une
+    autre banque, abîmée, ou à qui il manque une image annoncée est refusée avant tout envoi. Pour
+    les exercices, `donnees.json` est le JSON de `exportBackupJSON`, inchangé ; un `.json` seul se
+    restaure toujours.
+  - Restauration : `POST /api/admin/questions/backup` par lots de 100 modèles et 3 Mo au plus
+    (`splitQuestionBackup`), format `chiphre-backup-modeles` validé par Zod
+    (`src/lib/server/validation/question-backup.ts`) : un lot invalide n'écrit rien.
+    `POST …/backup/preview` compare d'abord les identifiants du fichier à la base, sans écrire.
+    « Remplacer » remet contenu **et** rangement comme dans le fichier (un point ajouté depuis est
+    retiré), dans l'ordre que les règles de la base imposent : retirer les points en trop, écrire le
+    modèle, poser les points qui manquent. Nœud disparu ou archivé : un modèle neuf revient sans
+    rangement ni points, un modèle présent garde son rangement ; point disparu ou refusé par
+    `question_template_points_check_rules` : signalé, le modèle revient sans lui. Auteur disparu (ou
+    élève) : un modèle neuf revient sans auteur, un modèle présent garde le sien. Chaque écriture
+    relit ses lignes (`.select()`).
+  - Mesuré le 2026-12-30 sur la base locale (7 132 modèles, 254 images) : sauvegarde 7 s, archive
+    de 13,6 Mo ; « remplacer » toute la banque par elle-même : 72 lots, rien de changé.
+  - Tests : `tests/integration/sauvegarde-modeles-questions.test.ts` (règles de la base et stockage
+    pour de vrai), `src/lib/utils/__tests__/bank-archive.test.ts`,
+    `src/lib/server/admin/__tests__/backup-images.test.ts`.
 - Page `src/routes/(protected)/dashboard/admin/settings/+page.svelte` : version de l'application et
   carte de configuration des signalements de bugs. Le réglage de numérotation des listes, qui ne
   valait que pour le navigateur de l'admin, est retiré (V120, 2026-11-28 ;
@@ -885,6 +930,8 @@ Unitaires (mocks Supabase) :
   `src/routes/(protected)/dashboard/admin/schools/__tests__/write-verdict.test.ts` (`delete`) :
   zéro ligne touchée n'annonce pas un succès.
 - `src/lib/server/admin/__tests__/exercise-backup.test.ts` : validation et restauration.
+- `tests/integration/sauvegarde-modeles-questions.test.ts` : sauvegarde et restauration des modèles
+  de questions et de leurs images ; `src/lib/utils/__tests__/bank-archive.test.ts` : l'archive.
 - `src/lib/components/admin/__tests__/SchoolConfigModal.svelte.test.ts` (la semaine enregistrée est
   bien chargée, malgré les proxys `$state`) et `WeekConfigEditor.svelte.test.ts` (les préréglages
   changent aussi premier et dernier jour).

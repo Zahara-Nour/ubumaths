@@ -4,15 +4,18 @@
 
 _Mis à jour le 2026-12-30, avant toute PR._
 
-- **État** : phase 0 proposée le 2026-12-08, **pas validée** ; aucun code, aucun worktree. La base de
-  prod n'a aujourd'hui aucune sauvegarde (offre gratuite de Supabase, rien de notre côté).
-- **Prochaine action** : faire valider la phase 0 du lot A (section « Lot A »), puis ouvrir le
-  worktree `sauvegarde` ; ensuite reposer les quatre questions ouvertes du lot B, une par message.
-- **En attente de David** : validation de la phase 0, durée de conservation, mot de passe du
-  chiffrement, Time Machine (section « Questions ouvertes »).
-- **Pièges en cours** : la procédure à trois fichiers de septembre ne suffit plus telle quelle
-  (section « Mesuré en prod ») ; elle n'a jamais été jouée contre la prod.
-- **Worktree / branche** : aucun.
+- **État** : lot A (les deux banques sur la page admin) codé sur `feat/sauvegarde`, phase 0 validée
+  par David le 2026-12-30 ; tests verts, rendu vérifié à l'écran sur la base locale ; revues
+  `code-reviewer` et `security-auditor` lancées, PR pas encore ouverte. Lot B (nuit) : phase 0 pas
+  validée, aucun code.
+- **Prochaine action** : traiter les findings des deux revues, ouvrir la PR, `pnpm pr:merger`. Puis
+  lot B : reposer les quatre questions ouvertes, une par message.
+- **En attente de David** : rien pour le lot A (pas de migration, rien à lancer en prod ; la page
+  sera utilisable après le prochain `deploy:prod`, sur sa demande). Lot B : les quatre questions.
+- **Pièges en cours** : la restauration ne s'essaie que sur la base LOCALE, jamais en prod ; l'essai
+  « remplacer » du 2026-12-30 a réécrit `updated_at` de tous les modèles de la base locale. Lot B :
+  la procédure à trois fichiers de septembre ne suffit plus telle quelle.
+- **Worktree / branche** : `../ubumaths-wt-sauvegarde`, `feat/sauvegarde` ; serveur de dev sur 5177.
 
 ## Pourquoi
 
@@ -75,7 +78,20 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   (`question_template_points`), nœud de rangement, 254 images (`question-images`, 8,1 Mo).
   `export-question-templates.ts` : par identifiants, sans rangement, sans restauration ;
   `backup-questions.sh` : périmé.
-- Phase 0 du lot A : proposée à David le 2026-12-30, **pas validée**.
+- Phase 0 du lot A : **validée par David le 2026-12-30** (« oui, je valide, vas-y »). Comportements :
+  deux sauvegardes séparées sur la page (exercices avec images ; modèles avec rangement, points et
+  images) ; comptes affichés avant le téléchargement ; restauration avec `RESTAURER`, « garder » ou
+  « remplacer », jamais de suppression, modèle supprimé revenu avec le même identifiant, image
+  présente jamais touchée, bilan par catégorie ; « remplacer » annonce le nombre de modèles publiés
+  touchés ; point ou nœud disparu → modèle revenu sans lui, signalé ; fichier abîmé, d'une autre
+  banque ou trop gros → refus avant toute écriture ; échec en route → relancer finit sans doublon ;
+  image illisible à la sauvegarde → échec avec son nom. Fiches (`worksheet_exercises`) hors lot A.
+- Fait : pas de migration ; archive `.zip` assemblée dans le navigateur (la banque de modèles pèse
+  ~45 Mo de texte, l'hébergeur plafonne à 4,5 Mo par requête) ; détail versé dans
+  `docs/systeme/comptes-classes-ecoles.md` § « Admin : sauvegarde des exercices, réglages ».
+- Vérifié à l'écran le 2026-12-30 (base locale, page réelle, Chrome sans tête) : sauvegarde de
+  7 132 modèles et 254 images en 7 s (13,6 Mo) ; un modèle et une image supprimés exprès reviennent
+  à l'identique ; archive des exercices : 532 exercices, 95 images ; 0 erreur de console.
 
 ## Phase 0 du lot B (nuit) proposée, PAS validée par David
 
@@ -106,3 +122,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   répondre aux questions (section « Recontrôlé le 2026-12-30 »).
 - 2026-12-30 — David demande une sauvegarde complète des deux banques : lot A (page admin) d'abord,
   lot B (nuit) après. Outil existant vérifié, phase 0 du lot A proposée.
+- 2026-12-30 — Lot A : phase 0 validée, worktree ouvert, code, tests (unitaires et intégration),
+  vérification de bout en bout sur la base locale, doc système, revues lancées.
