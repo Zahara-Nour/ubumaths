@@ -10,12 +10,12 @@ status: en cours (étape 3, modèles)
 
 - **État** : étapes 1 et 2 validées par David le 2026-12-30. Étape 3 : les 65 modèles sont écrits (`scripts/questions/2de-objectifs-droites-*/`,
   générateurs `docs/wip/questions/objectifs-2de-droites/g1.py` à `g6.py`), contrôles verts, chaque variation vue en largeur de téléphone.
-- **Prochaine action** : PR des modèles mergée → David crée les brouillons en prod ; puis commiter les ids, migration de rangement, relecture.
-- **En attente de David** : après le merge, la commande des brouillons (six dossiers).
+- **Prochaine action** : PR #4886 mergée. Brouillons créés par David → commiter les ids, migration de rangement, relecture.
+- **En attente de David** : la commande des brouillons en prod (six dossiers), lancée depuis ce worktree.
 - **Après les ids** : ne plus relancer les générateurs (ils effacent l'`id`), corriger le JSON.
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites-rangement`.
 
 Démarche : skill `/objectifs-chapitre`.
 
