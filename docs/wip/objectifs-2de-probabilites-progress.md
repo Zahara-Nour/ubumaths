@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : proposer les paquets du groupe « Calculer une probabilité » (étape 2 du skill).
-- **En attente de David** : rien.
+- **Prochaine action** : après la validation, les paquets du groupe « Fréquences et simulations ».
+- **En attente de David** : valider les paquets du groupe « Calculer une probabilité ».
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -101,3 +101,34 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 | 26, 28, 29 | 400           |
 
 Les 23 points sont couverts.
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**Calculer une probabilité : proposé le 2026-12-30, pas encore validé.** 12 modèles à créer ; un coup de pouce à ajouter à
+`994437aa` et `5676627b`, qui ne servent que dans ce chapitre.
+
+1. Dire si un nombre peut être une probabilité
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : choisir, parmi quatre nombres, celui qui peut ou ne peut pas être une probabilité ; dire si le
+     résultat d'un calcul est possible (erreurs : 0 et 1 refusés, pourcentage au-dessus de 100, fraction plus grande que 1,
+     nombre négatif).
+2. Toutes les issues ont la même chance
+   - M'entraîner : `e73b947f` (4e), et les trois modèles neufs.
+   - Me tester, à créer : l'évènement est décrit par une propriété du numéro ; effectifs donnés, total à calculer ;
+     « A ou B », « A et B » (issues communes comptées deux fois).
+3. Additionner les probabilités des issues
+   - M'entraîner : `1b8ae7a8`, et les trois modèles neufs.
+   - Me tester, à créer : évènement lu dans le tableau d'une loi ; une probabilité manque ; deux issues ont la même
+     probabilité inconnue.
+4. Évènement contraire
+   - M'entraîner : `247fddd1`, `5827512a` (4e), et les trois modèles neufs.
+   - Me tester, à créer : la probabilité est donnée (décimal, fraction ou pourcentage) ; elle est à calculer d'abord ;
+     « au moins un », contraire « aucun ».
+5. Complémentaire d'un ensemble
+   - M'entraîner : `994437aa`, `5676627b`, et le modèle neuf.
+   - Me tester : `994437aa`, `5676627b` ; à créer : calculer Card(Ā) avec Card(E) et Card(A).
+
+Écartés, ils restent dans leurs séries : `78dcb478` (mêle 1 et des calculs de 6e), `52796a6c` (mêle 2, un effectif à retrouver
+et une comparaison d'urnes ; sert en Terminale), `776c4918` (A privé de B), `0a1ff14f` (cardinal d'une réunion).
