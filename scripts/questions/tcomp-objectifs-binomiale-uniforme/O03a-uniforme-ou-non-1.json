@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une roue a ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$. On la fait tourner, et $X$ est le numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"statement": "Une roue a ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$. On la fait tourner, et $X$ est le numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
 			"variables": [
 				{
 					"name": "n",
@@ -36,7 +36,7 @@
 						{
 							"answer": "1",
 							"label": "Inégalité inexistante",
-							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
 						},
 						{
 							"answer": "2",
@@ -52,10 +52,10 @@
 					"$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$."
 				]
 			},
-			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
 		},
 		{
-			"statement": "Dans une classe de ${{n}}$ élèves, chacun a un numéro, de $1$ à ${{n}}$. On tire un élève au sort, et $X$ est son numéro.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"statement": "Dans une classe de ${{n}}$ élèves, chacun a un numéro, de $1$ à ${{n}}$. On tire un élève au sort, et $X$ est son numéro.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
 			"variables": [
 				{
 					"name": "n",
@@ -70,7 +70,7 @@
 						{
 							"answer": "1",
 							"label": "Inégalité inexistante",
-							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
 						},
 						{
 							"answer": "2",
@@ -86,10 +86,10 @@
 					"$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$."
 				]
 			},
-			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
 		},
 		{
-			"statement": "On mélange ${{n}}$ cartes, dont une seule est gagnante, puis on les retourne une par une. $X$ est le rang de la carte gagnante : $1$ si c'est la première retournée, $2$ si c'est la deuxième, et ainsi de suite.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"statement": "On mélange ${{n}}$ cartes, dont une seule est gagnante, puis on les retourne une par une. $X$ est le rang de la carte gagnante : $1$ si c'est la première retournée, $2$ si c'est la deuxième, et ainsi de suite.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
 			"variables": [
 				{
 					"name": "n",
@@ -104,7 +104,7 @@
 						{
 							"answer": "1",
 							"label": "Inégalité inexistante",
-							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+							"message": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
 						},
 						{
 							"answer": "2",
@@ -120,7 +120,7 @@
 					"$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$."
 				]
 			},
-			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
 		}
 	],
 	"testSpecs": [
@@ -144,7 +144,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
 			}
 		},
 		{
@@ -179,7 +179,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
 			}
 		},
 		{
@@ -214,7 +214,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
+				"expectedErrorMessage": "Rien ne favorise une valeur : elles ont toutes la même probabilité."
 			}
 		},
 		{

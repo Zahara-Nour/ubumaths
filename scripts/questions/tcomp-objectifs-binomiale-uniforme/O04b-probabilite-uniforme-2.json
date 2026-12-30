@@ -44,17 +44,17 @@
 						{
 							"answer": "{{eval:(b-a)/n}}",
 							"label": "Différence des bornes",
-							"message": "De ${{a}}$ à ${{b}}$, les deux bornes comptent : il manque un dossard."
+							"message": "De ${{a}}$ à ${{b}}$, les deux bornes comptent : il manque un dossard."
 						},
 						{
 							"answer": "{{eval:(b-a-1)/n}}",
 							"label": "Bornes exclues",
-							"message": "Les deux bornes sont comprises : compte-les aussi."
+							"message": "Les deux bornes sont comprises : compte-les aussi."
 						},
 						{
 							"answer": "{{eval:b/n}}",
 							"label": "Depuis 1",
-							"message": "Tu as compté à partir de $1$ : on commence à ${{a}}$."
+							"message": "Tu as compté à partir de $1$ : on commence à ${{a}}$."
 						}
 					]
 				}
@@ -91,17 +91,17 @@
 						{
 							"answer": "{{eval:(b-a)/n}}",
 							"label": "Différence des bornes",
-							"message": "De ${{a}}$ à ${{b}}$, les deux bornes comptent : il manque un jour."
+							"message": "De ${{a}}$ à ${{b}}$, les deux bornes comptent : il manque un jour."
 						},
 						{
 							"answer": "{{eval:(b-a-1)/n}}",
 							"label": "Bornes exclues",
-							"message": "Les deux bornes sont comprises : compte-les aussi."
+							"message": "Les deux bornes sont comprises : compte-les aussi."
 						},
 						{
 							"answer": "{{eval:b/n}}",
 							"label": "Depuis 1",
-							"message": "Tu as compté à partir de $1$ : on commence à ${{a}}$."
+							"message": "Tu as compté à partir de $1$ : on commence à ${{a}}$."
 						}
 					]
 				}
@@ -140,7 +140,7 @@
 			"answers": ["\\frac{1}{6}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "De $7$ à $12$, les deux bornes comptent : il manque un dossard."
+				"expectedErrorMessage": "De $7$ à $12$, les deux bornes comptent : il manque un dossard."
 			}
 		},
 		{
@@ -154,7 +154,7 @@
 			"answers": ["\\frac{2}{15}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux bornes sont comprises : compte-les aussi."
+				"expectedErrorMessage": "Les deux bornes sont comprises : compte-les aussi."
 			}
 		},
 		{
@@ -168,7 +168,7 @@
 			"answers": ["\\frac{2}{5}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté à partir de $1$ : on commence à $7$."
+				"expectedErrorMessage": "Tu as compté à partir de $1$ : on commence à $7$."
 			}
 		},
 		{
@@ -195,7 +195,7 @@
 			"answers": ["\\frac{8}{15}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "De $4$ à $20$, les deux bornes comptent : il manque un jour."
+				"expectedErrorMessage": "De $4$ à $20$, les deux bornes comptent : il manque un jour."
 			}
 		},
 		{
@@ -209,7 +209,7 @@
 			"answers": ["\\frac{1}{2}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux bornes sont comprises : compte-les aussi."
+				"expectedErrorMessage": "Les deux bornes sont comprises : compte-les aussi."
 			}
 		},
 		{
@@ -223,7 +223,7 @@
 			"answers": ["\\frac{2}{3}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté à partir de $1$ : on commence à $4$."
+				"expectedErrorMessage": "Tu as compté à partir de $1$ : on commence à $4$."
 			}
 		}
 	]

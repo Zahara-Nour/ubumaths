@@ -45,12 +45,12 @@
 						{
 							"answer": "{{eval:k/n}}",
 							"label": "Mauvais côté",
-							"message": "Tu as compté les nombres de $1$ à ${{k}}$ : on veut ceux à partir de ${{k}}$."
+							"message": "Tu as compté les nombres de $1$ à ${{k}}$ : on veut ceux à partir de ${{k}}$."
 						},
 						{
 							"answer": "{{eval:1/n}}",
 							"label": "Une seule valeur",
-							"message": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+							"message": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
 						}
 					]
 				}
@@ -61,7 +61,7 @@
 					"La probabilité est $\\dfrac{ {{eval:n-k+1}} }{ {{n}} }{{if:gcd(n-k+1,n)>1|={{eval:(n-k+1)/n}}|}}$."
 				]
 			},
-			"hint": "Combien de numéros conviennent ? Combien y en a-t-il en tout ?"
+			"hint": "Combien de numéros conviennent ? Combien y en a-t-il en tout ?"
 		},
 		{
 			"statement": "Une tombola compte ${{n}}$ tickets, numérotés de $1$ à ${{n}}$. On en tire un au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que son numéro soit **strictement supérieur** à ${{k}}$ est $?$.",
@@ -88,12 +88,12 @@
 						{
 							"answer": "{{eval:k/n}}",
 							"label": "Mauvais côté",
-							"message": "Tu as compté les numéros de $1$ à ${{k}}$ : on veut ceux qui sont après."
+							"message": "Tu as compté les numéros de $1$ à ${{k}}$ : on veut ceux qui sont après."
 						},
 						{
 							"answer": "{{eval:1/n}}",
 							"label": "Une seule valeur",
-							"message": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+							"message": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
 						}
 					]
 				}
@@ -104,7 +104,7 @@
 					"La probabilité est $\\dfrac{ {{eval:n-k}} }{ {{n}} }{{if:gcd(n-k,n)>1|={{eval:(n-k)/n}}|}}$."
 				]
 			},
-			"hint": "Combien de numéros conviennent ? Combien y en a-t-il en tout ?"
+			"hint": "Combien de numéros conviennent ? Combien y en a-t-il en tout ?"
 		}
 	],
 	"testSpecs": [
@@ -143,7 +143,7 @@
 			"answers": ["\\frac{3}{8}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté les nombres de $1$ à $6$ : on veut ceux à partir de $6$."
+				"expectedErrorMessage": "Tu as compté les nombres de $1$ à $6$ : on veut ceux à partir de $6$."
 			}
 		},
 		{
@@ -156,7 +156,7 @@
 			"answers": ["\\frac{1}{16}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+				"expectedErrorMessage": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
 			}
 		},
 		{
@@ -194,7 +194,7 @@
 			"answers": ["\\frac{3}{7}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté les numéros de $1$ à $9$ : on veut ceux qui sont après."
+				"expectedErrorMessage": "Tu as compté les numéros de $1$ à $9$ : on veut ceux qui sont après."
 			}
 		},
 		{
@@ -207,7 +207,7 @@
 			"answers": ["\\frac{1}{21}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
+				"expectedErrorMessage": "C'est la probabilité d'un seul numéro : compte tous ceux qui conviennent."
 			}
 		}
 	]

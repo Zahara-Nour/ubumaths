@@ -35,22 +35,22 @@ T22="Lire le diagramme en bâtons d'une loi binomiale : cas %d"
 def pk(n,k,rd=True):
     x='binom(%d,%d)*(q/10)^%d*(1-q/10)^%d'%(n,k,k,n-k)
     return 'round(100*%s)'%x if rd else x
-def barres(n): return '```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n'+'\n'.join('%d = {{eval:%s}} %%'%(k,pk(n,k)) for k in range(n+1))+'\ntaille: petite\n```'
+def barres(n,val=False): return '```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n'+'\n'.join('%d = {{eval:%s}} %%'%(k,pk(n,k)) for k in range(n+1))+('\nvaleurs: oui' if val else '')+'\ntaille: petite\n```'
 def lire(n,ks,ev,qs,errs,mots,hint):
     s='+'.join(pk(n,k) for k in ks); vrai='round(100*(%s))'%'+'.join(pk(n,k,False) for k in ks)
-    return V(P("$X$ suit une loi binomiale de paramètre $n=%d$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité)."%n,barres(n),r"D'après le diagramme, $P(%s)\approx ?$ %%"%ev),{'q':qs},
+    return V(P("$X$ suit une loi binomiale de paramètre $n=%d$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité)."%n,barres(n,True),r"D'après le diagramme, $P(%s)\approx ?$ %%"%ev),{'q':qs},
       B(e(s),*errs),[mots,r"$P(%s)\approx %s={{eval:%s}}$ %%"%(ev,'+'.join('{{eval:%s}}'%pk(n,k) for k in ks),s)],hint,['%s == %s'%(s,vrai)])
 def som(n,ks): return '{{eval:%s}}'%'+'.join(pk(n,k) for k in ks)
 H22="Quelles valeurs de $k$ conviennent ? Ajoute la hauteur de leurs bâtons."
 SE=('Un seul bâton',"C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent.")
 M(G,'O22a-ajouter-des-batons',T22%1,"Calculer une probabilité cumulée en ajoutant des hauteurs lues sur le diagramme.",BIN,'TCOMP-292',2,60,[
- lire(6,(0,1,2),r'X\leqslant 2','3|4|5|6',[(som(6,(0,1)),'Borne oubliée',"« Inférieur ou égal à $2$ » compte aussi le bâton de $2$."),(som(6,(2,)),*SE),(som(6,(3,4,5,6)),'Mauvais côté',"Tu as ajouté les bâtons à droite de $2$ : on veut $2$ et ceux qui sont à gauche.")],"$X\\leqslant 2$ : on ajoute les bâtons de $0$, $1$ et $2$.",H22),
- lire(6,(4,5,6),r'X\geqslant 4','4|5|6|7',[(som(6,(5,6)),'Borne oubliée',"« Supérieur ou égal à $4$ » compte aussi le bâton de $4$."),(som(6,(4,)),*SE),(som(6,(0,1,2,3)),'Mauvais côté',"Tu as ajouté les bâtons à gauche de $4$ : on veut $4$ et ceux qui sont à droite.")],"$X\\geqslant 4$ : on ajoute les bâtons de $4$, $5$ et $6$.",H22),
- lire(8,(3,4,5),r'3\leqslant X\leqslant 5','3|4|5|6|7',[(som(8,(3,4)),'Borne oubliée',"Les deux bornes comptent : il manque le bâton de $5$."),(som(8,(4,)),'Bornes exclues',"Les deux bornes comptent : ajoute les bâtons de $3$ et de $5$."),(som(8,(0,1,2,3,4,5)),'Depuis 0',"Tu as ajouté tous les bâtons jusqu'à $5$ : on commence à $3$.")],"$3\\leqslant X\\leqslant 5$ : on ajoute les bâtons de $3$, $4$ et $5$.",H22)])
+ lire(6,(0,1,2),r'X\leqslant 2','3|4|5|6',[(som(6,(0,1)),'Borne oubliée',"« Inférieur ou égal à $2$ » compte aussi le bâton de $2$."),(som(6,(2,)),*SE),(som(6,(3,4,5,6)),'Mauvais côté',"Tu as ajouté les bâtons à droite de $2$ : on veut $2$ et ceux qui sont à gauche.")],"$X\\leqslant 2$ : on ajoute les hauteurs des trois premiers bâtons.",H22),
+ lire(6,(4,5,6),r'X\geqslant 4','4|5|6|7',[(som(6,(5,6)),'Borne oubliée',"« Supérieur ou égal à $4$ » compte aussi le bâton de $4$."),(som(6,(4,)),*SE),(som(6,(0,1,2,3)),'Mauvais côté',"Tu as ajouté les bâtons à gauche de $4$ : on veut $4$ et ceux qui sont à droite.")],"$X\\geqslant 4$ : on ajoute les hauteurs des trois derniers bâtons.",H22),
+ lire(6,(2,3,4),r'2\leqslant X\leqslant 4','3|4|5|6|7',[(som(6,(2,3)),'Borne oubliée',"Les deux bornes comptent : il manque le bâton de $4$."),(som(6,(3,)),'Bornes exclues',"Les deux bornes comptent : ajoute les bâtons de $2$ et de $4$."),(som(6,(0,1,2,3,4)),'Depuis 0',"Tu as ajouté tous les bâtons jusqu'à $4$ : on commence à $2$.")],"$2\\leqslant X\\leqslant 4$ : on ajoute les hauteurs des bâtons $2$, $3$ et $4$, bornes comprises.",H22)])  # n = 8 : dernière étiquette coupée sur téléphone
 def ret(n,rows):
     return V(P("$X$ suit une loi binomiale de paramètres $n=%d$ et $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité)."%n,barres(n),"Quelle est la valeur de $p$ ?",choix('$p={{eval:q/10;d}}$','$p={{eval:a/10;d}}$','$p={{eval:b/10;d}}$')),cas('c',rows,'q a b')  # jamais « i » : lu comme le nombre complexe
       ,
       Q(0,*[('p = %s'%m,r"Avec cette valeur, la moyenne serait $%d\times{{eval:%s/10;d}}={{eval:%d*%s/10;d}}$ : les plus hauts bâtons sont-ils là ?"%(n,v,n,v)) for m,v in (('première autre valeur','a'),('seconde autre valeur','b'))]),
-      ["Les bâtons les plus hauts sont autour de l'espérance $np$, donc de $%dp$."%n,r"Pour $p={{eval:q/10;d}}$, l'espérance est $%d\times{{eval:q/10;d}}={{eval:%d*q/10;d}}$ : c'est bien là que sont les plus hauts bâtons."%(n,n)],"Autour de quelle valeur sont les plus hauts bâtons ? Compare avec $np$.")
+      ["Les bâtons les plus hauts sont autour de l'espérance $np$, donc de $%dp$."%n,r"Pour $p={{eval:q/10;d}}$, l'espérance est $%d\times{{eval:q/10;d}}={{eval:%d*q/10;d}}$ et les plus hauts bâtons sont bien là."%(n,n)],"Autour de quelle valeur sont les plus hauts bâtons ? Compare avec $np$.")
 M(G,'O22b-retrouver-p',T22%2,"Retrouver p parmi trois valeurs, d'après la position des plus hauts bâtons.",BIN,'TCOMP-292',2,60,[
  ret(10,[(3,5,7),(5,3,7),(7,3,5),(2,4,8),(4,2,8),(8,2,4)]),ret(5,[(2,4,8),(4,2,8),(8,4,2),(6,2,4)])])

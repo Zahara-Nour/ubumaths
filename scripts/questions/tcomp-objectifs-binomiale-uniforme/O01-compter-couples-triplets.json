@@ -40,17 +40,17 @@
 						{
 							"answer": "{{eval:m+p}}",
 							"label": "Somme",
-							"message": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+							"message": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
 						},
 						{
 							"answer": "{{eval:2*m*p}}",
 							"label": "Deux ordres",
-							"message": "Tu as compté chaque couple dans les deux ordres : le premier terme vient toujours de $A$."
+							"message": "Tu as compté chaque couple dans les deux ordres : le premier terme vient toujours de $A$."
 						},
 						{
 							"answer": "{{eval:m*(p-1)}}",
 							"label": "Répétition interdite",
-							"message": "Les deux termes peuvent être égaux : l'un vient de $A$, l'autre de $B$."
+							"message": "Les deux termes peuvent être égaux : l'un vient de $A$, l'autre de $B$."
 						}
 					]
 				}
@@ -61,7 +61,7 @@
 					"${{m}}\\times{{p}}={{eval:m*p}}$ couples."
 				]
 			},
-			"hint": "Combien de choix pour le premier terme ? Et pour le second ?"
+			"hint": "Combien de choix pour le premier terme ? Et pour le second ?"
 		},
 		{
 			"statement": "L'ensemble $A$ a ${{a}}$ éléments, l'ensemble $B$ en a ${{b}}$ et l'ensemble $C$ en a ${{c}}$. On forme les triplets $(x\\,;y\\,;z)$ avec $x\\in A$, $y\\in B$ et $z\\in C$.\n\nLe nombre de triplets est $?$.",
@@ -87,7 +87,7 @@
 						{
 							"answer": "{{eval:a+b+c}}",
 							"label": "Somme",
-							"message": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+							"message": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
 						},
 						{
 							"answer": "{{eval:a*b}}",
@@ -97,7 +97,7 @@
 						{
 							"answer": "{{eval:a*b+c}}",
 							"label": "Dernier ensemble ajouté",
-							"message": "Le troisième terme se choisit pour chaque couple : multiplie aussi par le nombre d'éléments de $C$."
+							"message": "Le troisième terme se choisit pour chaque couple : multiplie aussi par le nombre d'éléments de $C$."
 						}
 					]
 				}
@@ -105,10 +105,10 @@
 			"correction": {
 				"steps": [
 					"Pour $x$ et $y$, il y a ${{a}}\\times{{b}}={{eval:a*b}}$ couples.",
-					"Pour chaque couple, il y a ${{c}}$ choix pour $z$ : ${{eval:a*b}}\\times{{c}}={{eval:a*b*c}}$ triplets."
+					"Pour chaque couple, il y a ${{c}}$ choix pour $z$ : ${{eval:a*b}}\\times{{c}}={{eval:a*b*c}}$ triplets."
 				]
 			},
-			"hint": "Combien de choix pour chaque terme du triplet ?"
+			"hint": "Combien de choix pour chaque terme du triplet ?"
 		},
 		{
 			"statement": "On considère l'ensemble $A=\\{1\\,;2\\,;\\ldots\\,;{{m}}\\}$.\n\nLe nombre de couples de $A^2$ est $?$.",
@@ -126,7 +126,7 @@
 						{
 							"answer": "{{eval:2*m}}",
 							"label": "Double",
-							"message": "Tu as multiplié par $2$ : il y a autant de choix pour le second terme que pour le premier."
+							"message": "Tu as multiplié par $2$ : il y a autant de choix pour le second terme que pour le premier."
 						},
 						{
 							"answer": "{{eval:m*(m-1)}}",
@@ -136,18 +136,18 @@
 						{
 							"answer": "{{eval:m*(m+1)/2}}",
 							"label": "Ordre oublié",
-							"message": "L'ordre compte : $(1\\,;2)$ et $(2\\,;1)$ sont deux couples différents."
+							"message": "L'ordre compte : $(1\\,;2)$ et $(2\\,;1)$ sont deux couples différents."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Il y a ${{m}}$ choix pour le premier terme et ${{m}}$ choix pour le second : le même élément peut servir deux fois.",
+					"Il y a ${{m}}$ choix pour le premier terme et ${{m}}$ choix pour le second : le même élément peut servir deux fois.",
 					"${{m}}\\times{{m}}={{eval:m^2}}$ couples."
 				]
 			},
-			"hint": "Le même élément peut-il servir deux fois ?"
+			"hint": "Le même élément peut-il servir deux fois ?"
 		}
 	],
 	"testSpecs": [
@@ -173,7 +173,7 @@
 			"answers": ["16"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+				"expectedErrorMessage": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
 			}
 		},
 		{
@@ -186,7 +186,7 @@
 			"answers": ["96"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté chaque couple dans les deux ordres : le premier terme vient toujours de $A$."
+				"expectedErrorMessage": "Tu as compté chaque couple dans les deux ordres : le premier terme vient toujours de $A$."
 			}
 		},
 		{
@@ -199,7 +199,7 @@
 			"answers": ["36"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux termes peuvent être égaux : l'un vient de $A$, l'autre de $B$."
+				"expectedErrorMessage": "Les deux termes peuvent être égaux : l'un vient de $A$, l'autre de $B$."
 			}
 		},
 		{
@@ -226,7 +226,7 @@
 			"answers": ["11"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+				"expectedErrorMessage": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
 			}
 		},
 		{
@@ -254,7 +254,7 @@
 			"answers": ["16"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le troisième terme se choisit pour chaque couple : multiplie aussi par le nombre d'éléments de $C$."
+				"expectedErrorMessage": "Le troisième terme se choisit pour chaque couple : multiplie aussi par le nombre d'éléments de $C$."
 			}
 		},
 		{
@@ -277,7 +277,7 @@
 			"answers": ["14"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as multiplié par $2$ : il y a autant de choix pour le second terme que pour le premier."
+				"expectedErrorMessage": "Tu as multiplié par $2$ : il y a autant de choix pour le second terme que pour le premier."
 			}
 		},
 		{
@@ -301,7 +301,7 @@
 			"answers": ["28"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'ordre compte : $(1\\,;2)$ et $(2\\,;1)$ sont deux couples différents."
+				"expectedErrorMessage": "L'ordre compte : $(1\\,;2)$ et $(2\\,;1)$ sont deux couples différents."
 			}
 		}
 	]

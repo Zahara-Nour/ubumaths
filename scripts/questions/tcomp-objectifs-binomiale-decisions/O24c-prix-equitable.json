@@ -36,7 +36,7 @@
 						{
 							"answer": "{{eval:n/2}}",
 							"label": "Moitié de n",
-							"message": "La moyenne des entiers de $1$ à ${{n}}$ n'est pas la moitié de ${{n}}$ : elle est au milieu de $1$ et ${{n}}$."
+							"message": "La moyenne des entiers de $1$ à ${{n}}$ n'est pas la moitié de ${{n}}$ : elle est au milieu de $1$ et ${{n}}$."
 						},
 						{
 							"answer": "{{n}}",
@@ -46,7 +46,7 @@
 						{
 							"answer": "{{eval:n*(n+1)/2}}",
 							"label": "Somme sans diviser",
-							"message": "C'est la somme des gains possibles : divise par leur nombre."
+							"message": "C'est la somme des gains possibles : divise par leur nombre."
 						}
 					]
 				}
@@ -54,13 +54,13 @@
 			"correction": {
 				"steps": [
 					"Le gain $X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$, donc $E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$",
-					"Le jeu est équitable si l'on paie le gain moyen, soit ${{eval:(n+1)/2;d}}$ €."
+					"Le jeu est équitable si l'on paie le gain moyen, soit ${{eval:(n+1)/2;d}}~\\unit{€}$."
 				]
 			},
 			"hint": "Le jeu est équitable quand le prix est égal au gain moyen."
 		},
 		{
-			"statement": "On tire une carte au hasard parmi ${{d}}$ cartes, dont une seule est gagnante. Elle rapporte ${{eval:d*k}}$ €.\n\nLe jeu est équitable si l'on paie $?$ € pour jouer.",
+			"statement": "On tire une carte au hasard parmi ${{d}}$ cartes, dont une seule est gagnante. Elle rapporte ${{eval:d*k}}~\\unit{€}$.\n\nLe jeu est équitable si l'on paie $?$ € pour jouer.",
 			"variables": [
 				{
 					"name": "d",
@@ -96,9 +96,9 @@
 			],
 			"correction": {
 				"steps": [
-					"La probabilité de gagner est $\\dfrac{ 1 }{ {{d}} }$, et le gain est alors de ${{eval:d*k}}$ €.",
-					"Gain moyen : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*k}}={{k}}$ euros.",
-					"Le jeu est équitable si l'on paie le gain moyen, soit ${{k}}$ €."
+					"La probabilité de gagner est $\\dfrac{ 1 }{ {{d}} }$, et le gain est alors de ${{eval:d*k}}~\\unit{€}$.",
+					"Gain moyen : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*k}}={{k}}$ euros.",
+					"Le jeu est équitable si l'on paie le gain moyen, soit ${{k}}~\\unit{€}$."
 				]
 			},
 			"hint": "Le jeu est équitable quand le prix est égal au gain moyen."
@@ -125,7 +125,7 @@
 			"answers": ["\\frac{7}{2}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La moyenne des entiers de $1$ à $7$ n'est pas la moitié de $7$ : elle est au milieu de $1$ et $7$."
+				"expectedErrorMessage": "La moyenne des entiers de $1$ à $7$ n'est pas la moitié de $7$ : elle est au milieu de $1$ et $7$."
 			}
 		},
 		{
@@ -149,7 +149,7 @@
 			"answers": ["28"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la somme des gains possibles : divise par leur nombre."
+				"expectedErrorMessage": "C'est la somme des gains possibles : divise par leur nombre."
 			}
 		},
 		{

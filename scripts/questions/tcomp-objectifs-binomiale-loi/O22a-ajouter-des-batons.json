@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$X$ suit une loi binomiale de paramètre $n=6$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)}} %\n1 = {{eval:round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)}} %\n2 = {{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}} %\n3 = {{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}} %\n4 = {{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}} %\n5 = {{eval:round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)}} %\n6 = {{eval:round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}} %\ntaille: petite\n```\n\nD'après le diagramme, $P(X\\leqslant 2)\\approx ?$ %",
+			"statement": "$X$ suit une loi binomiale de paramètre $n=6$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)}} %\n1 = {{eval:round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)}} %\n2 = {{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}} %\n3 = {{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}} %\n4 = {{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}} %\n5 = {{eval:round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)}} %\n6 = {{eval:round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}} %\nvaleurs: oui\ntaille: petite\n```\n\nD'après le diagramme, $P(X\\leqslant 2)\\approx ?$ %",
 			"variables": [
 				{
 					"name": "q",
@@ -43,26 +43,26 @@
 						{
 							"answer": "{{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}}",
 							"label": "Un seul bâton",
-							"message": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
+							"message": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
 						},
 						{
 							"answer": "{{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)+round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)+round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)+round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}}",
 							"label": "Mauvais côté",
-							"message": "Tu as ajouté les bâtons à droite de $2$ : on veut $2$ et ceux qui sont à gauche."
+							"message": "Tu as ajouté les bâtons à droite de $2$ : on veut $2$ et ceux qui sont à gauche."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"$X\\leqslant 2$ : on ajoute les bâtons de $0$, $1$ et $2$.",
-					"$P(X\\leqslant 2)\\approx {{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)}}+{{eval:round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)}}+{{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}}={{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)+round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)+round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}}$ %"
+					"$X\\leqslant 2$ : on ajoute les hauteurs des trois premiers bâtons.",
+					"$P(X\\leqslant 2)\\approx {{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)}}+{{eval:round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)}}+{{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}}={{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)+round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)+round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}}~\\%$"
 				]
 			},
 			"hint": "Quelles valeurs de $k$ conviennent ? Ajoute la hauteur de leurs bâtons."
 		},
 		{
-			"statement": "$X$ suit une loi binomiale de paramètre $n=6$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)}} %\n1 = {{eval:round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)}} %\n2 = {{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}} %\n3 = {{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}} %\n4 = {{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}} %\n5 = {{eval:round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)}} %\n6 = {{eval:round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}} %\ntaille: petite\n```\n\nD'après le diagramme, $P(X\\geqslant 4)\\approx ?$ %",
+			"statement": "$X$ suit une loi binomiale de paramètre $n=6$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)}} %\n1 = {{eval:round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)}} %\n2 = {{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}} %\n3 = {{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}} %\n4 = {{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}} %\n5 = {{eval:round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)}} %\n6 = {{eval:round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}} %\nvaleurs: oui\ntaille: petite\n```\n\nD'après le diagramme, $P(X\\geqslant 4)\\approx ?$ %",
 			"variables": [
 				{
 					"name": "q",
@@ -84,26 +84,26 @@
 						{
 							"answer": "{{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}}",
 							"label": "Un seul bâton",
-							"message": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
+							"message": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
 						},
 						{
 							"answer": "{{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)+round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)+round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)+round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}}",
 							"label": "Mauvais côté",
-							"message": "Tu as ajouté les bâtons à gauche de $4$ : on veut $4$ et ceux qui sont à droite."
+							"message": "Tu as ajouté les bâtons à gauche de $4$ : on veut $4$ et ceux qui sont à droite."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"$X\\geqslant 4$ : on ajoute les bâtons de $4$, $5$ et $6$.",
-					"$P(X\\geqslant 4)\\approx {{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}}+{{eval:round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)}}+{{eval:round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}}={{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)+round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)+round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}}$ %"
+					"$X\\geqslant 4$ : on ajoute les hauteurs des trois derniers bâtons.",
+					"$P(X\\geqslant 4)\\approx {{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}}+{{eval:round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)}}+{{eval:round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}}={{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)+round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)+round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}}~\\%$"
 				]
 			},
 			"hint": "Quelles valeurs de $k$ conviennent ? Ajoute la hauteur de leurs bâtons."
 		},
 		{
-			"statement": "$X$ suit une loi binomiale de paramètre $n=8$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(8,0)*(q/10)^0*(1-q/10)^8)}} %\n1 = {{eval:round(100*binom(8,1)*(q/10)^1*(1-q/10)^7)}} %\n2 = {{eval:round(100*binom(8,2)*(q/10)^2*(1-q/10)^6)}} %\n3 = {{eval:round(100*binom(8,3)*(q/10)^3*(1-q/10)^5)}} %\n4 = {{eval:round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)}} %\n5 = {{eval:round(100*binom(8,5)*(q/10)^5*(1-q/10)^3)}} %\n6 = {{eval:round(100*binom(8,6)*(q/10)^6*(1-q/10)^2)}} %\n7 = {{eval:round(100*binom(8,7)*(q/10)^7*(1-q/10)^1)}} %\n8 = {{eval:round(100*binom(8,8)*(q/10)^8*(1-q/10)^0)}} %\ntaille: petite\n```\n\nD'après le diagramme, $P(3\\leqslant X\\leqslant 5)\\approx ?$ %",
+			"statement": "$X$ suit une loi binomiale de paramètre $n=6$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)}} %\n1 = {{eval:round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)}} %\n2 = {{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}} %\n3 = {{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}} %\n4 = {{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}} %\n5 = {{eval:round(100*binom(6,5)*(q/10)^5*(1-q/10)^1)}} %\n6 = {{eval:round(100*binom(6,6)*(q/10)^6*(1-q/10)^0)}} %\nvaleurs: oui\ntaille: petite\n```\n\nD'après le diagramme, $P(2\\leqslant X\\leqslant 4)\\approx ?$ %",
 			"variables": [
 				{
 					"name": "q",
@@ -111,34 +111,34 @@
 				}
 			],
 			"conditions": [
-				"round(100*binom(8,3)*(q/10)^3*(1-q/10)^5)+round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)+round(100*binom(8,5)*(q/10)^5*(1-q/10)^3) == round(100*(binom(8,3)*(q/10)^3*(1-q/10)^5+binom(8,4)*(q/10)^4*(1-q/10)^4+binom(8,5)*(q/10)^5*(1-q/10)^3))"
+				"round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)+round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)+round(100*binom(6,4)*(q/10)^4*(1-q/10)^2) == round(100*(binom(6,2)*(q/10)^2*(1-q/10)^4+binom(6,3)*(q/10)^3*(1-q/10)^3+binom(6,4)*(q/10)^4*(1-q/10)^2))"
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*binom(8,3)*(q/10)^3*(1-q/10)^5)+round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)+round(100*binom(8,5)*(q/10)^5*(1-q/10)^3)}}",
+					"expectedAnswer": "{{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)+round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)+round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*binom(8,3)*(q/10)^3*(1-q/10)^5)+round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)}}",
+							"answer": "{{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)+round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}}",
 							"label": "Borne oubliée",
-							"message": "Les deux bornes comptent : il manque le bâton de $5$."
+							"message": "Les deux bornes comptent : il manque le bâton de $4$."
 						},
 						{
-							"answer": "{{eval:round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)}}",
+							"answer": "{{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}}",
 							"label": "Bornes exclues",
-							"message": "Les deux bornes comptent : ajoute les bâtons de $3$ et de $5$."
+							"message": "Les deux bornes comptent : ajoute les bâtons de $2$ et de $4$."
 						},
 						{
-							"answer": "{{eval:round(100*binom(8,0)*(q/10)^0*(1-q/10)^8)+round(100*binom(8,1)*(q/10)^1*(1-q/10)^7)+round(100*binom(8,2)*(q/10)^2*(1-q/10)^6)+round(100*binom(8,3)*(q/10)^3*(1-q/10)^5)+round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)+round(100*binom(8,5)*(q/10)^5*(1-q/10)^3)}}",
+							"answer": "{{eval:round(100*binom(6,0)*(q/10)^0*(1-q/10)^6)+round(100*binom(6,1)*(q/10)^1*(1-q/10)^5)+round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)+round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)+round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}}",
 							"label": "Depuis 0",
-							"message": "Tu as ajouté tous les bâtons jusqu'à $5$ : on commence à $3$."
+							"message": "Tu as ajouté tous les bâtons jusqu'à $4$ : on commence à $2$."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"$3\\leqslant X\\leqslant 5$ : on ajoute les bâtons de $3$, $4$ et $5$.",
-					"$P(3\\leqslant X\\leqslant 5)\\approx {{eval:round(100*binom(8,3)*(q/10)^3*(1-q/10)^5)}}+{{eval:round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)}}+{{eval:round(100*binom(8,5)*(q/10)^5*(1-q/10)^3)}}={{eval:round(100*binom(8,3)*(q/10)^3*(1-q/10)^5)+round(100*binom(8,4)*(q/10)^4*(1-q/10)^4)+round(100*binom(8,5)*(q/10)^5*(1-q/10)^3)}}$ %"
+					"$2\\leqslant X\\leqslant 4$ : on ajoute les hauteurs des bâtons $2$, $3$ et $4$, bornes comprises.",
+					"$P(2\\leqslant X\\leqslant 4)\\approx {{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)}}+{{eval:round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)}}+{{eval:round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}}={{eval:round(100*binom(6,2)*(q/10)^2*(1-q/10)^4)+round(100*binom(6,3)*(q/10)^3*(1-q/10)^3)+round(100*binom(6,4)*(q/10)^4*(1-q/10)^2)}}~\\%$"
 				]
 			},
 			"hint": "Quelles valeurs de $k$ conviennent ? Ajoute la hauteur de leurs bâtons."
@@ -177,7 +177,7 @@
 			"answers": ["32"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
+				"expectedErrorMessage": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
 			}
 		},
 		{
@@ -189,7 +189,7 @@
 			"answers": ["26"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as ajouté les bâtons à droite de $2$ : on veut $2$ et ceux qui sont à gauche."
+				"expectedErrorMessage": "Tu as ajouté les bâtons à droite de $2$ : on veut $2$ et ceux qui sont à gauche."
 			}
 		},
 		{
@@ -224,7 +224,7 @@
 			"answers": ["23"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
+				"expectedErrorMessage": "C'est la hauteur d'un seul bâton : ajoute aussi celles des autres valeurs qui conviennent."
 			}
 		},
 		{
@@ -236,16 +236,16 @@
 			"answers": ["65"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as ajouté les bâtons à gauche de $4$ : on veut $4$ et ceux qui sont à droite."
+				"expectedErrorMessage": "Tu as ajouté les bâtons à gauche de $4$ : on veut $4$ et ceux qui sont à droite."
 			}
 		},
 		{
 			"description": "réponse juste",
 			"variationIndex": 2,
 			"variables": {
-				"q": "5"
+				"q": "7"
 			},
-			"answers": ["71"],
+			"answers": ["57"],
 			"expected": {
 				"status": "correct"
 			}
@@ -254,36 +254,36 @@
 			"description": "Borne oubliée",
 			"variationIndex": 2,
 			"variables": {
-				"q": "5"
+				"q": "7"
 			},
-			"answers": ["49"],
+			"answers": ["25"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux bornes comptent : il manque le bâton de $5$."
+				"expectedErrorMessage": "Les deux bornes comptent : il manque le bâton de $4$."
 			}
 		},
 		{
 			"description": "Bornes exclues",
 			"variationIndex": 2,
 			"variables": {
-				"q": "5"
+				"q": "7"
 			},
-			"answers": ["27"],
+			"answers": ["19"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les deux bornes comptent : ajoute les bâtons de $3$ et de $5$."
+				"expectedErrorMessage": "Les deux bornes comptent : ajoute les bâtons de $2$ et de $4$."
 			}
 		},
 		{
 			"description": "Depuis 0",
 			"variationIndex": 2,
 			"variables": {
-				"q": "5"
+				"q": "7"
 			},
-			"answers": ["85"],
+			"answers": ["58"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as ajouté tous les bâtons jusqu'à $5$ : on commence à $3$."
+				"expectedErrorMessage": "Tu as ajouté tous les bâtons jusqu'à $4$ : on commence à $2$."
 			}
 		}
 	]

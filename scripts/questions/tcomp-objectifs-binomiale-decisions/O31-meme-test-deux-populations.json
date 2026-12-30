@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un test est positif chez ${{s}}$ % des malades et **négatif** chez ${{t}}$ % des personnes saines. La maladie touche ${{p}}$ % de la population $1$ et ${{r}}$ % de la population $2$. On choisit une personne au hasard : son test est positif.\n\nArrondis au centième.\n\n- Population $1$ : la probabilité qu'elle soit malade est $?$\n- Population $2$ : la probabilité qu'elle soit malade est $?$\n\nQue peut-on en conclure ?\n\n```choix\n- Un test positif est plus fiable là où la maladie est fréquente.\n- Un test positif est plus fiable là où la maladie est rare.\n- Un test positif est aussi fiable dans les deux populations.\n```",
+			"statement": "Un test est positif chez ${{s}}~\\%$ des malades et **négatif** chez ${{t}}~\\%$ des personnes saines. La maladie touche ${{p}}~\\%$ de la population A et ${{r}}~\\%$ de la population B. On choisit une personne au hasard : son test est positif.\n\nArrondis au centième.\n\n- Population A : la probabilité qu'elle soit malade est $?$\n- Population B : la probabilité qu'elle soit malade est $?$\n\nQue peut-on en conclure ?\n\n```choix\n- Un test positif est plus fiable là où la maladie est fréquente.\n- Un test positif est plus fiable là où la maladie est rare.\n- Un test positif est aussi fiable dans les deux populations.\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -57,12 +57,12 @@
 						{
 							"answer": "{{eval:round(100*((p*s+(100-p)*(100-t))/10000))/100}}",
 							"label": "Probabilité totale",
-							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 						},
 						{
 							"answer": "{{eval:round(100*(p*s/(p*s+(100-p)*t)))/100}}",
 							"label": "Donnée sur le contraire",
-							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 						}
 					],
 					"precision": {
@@ -81,12 +81,12 @@
 						{
 							"answer": "{{eval:round(100*((r*s+(100-r)*(100-t))/10000))/100}}",
 							"label": "Probabilité totale",
-							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 						},
 						{
 							"answer": "{{eval:round(100*(r*s/(r*s+(100-r)*t)))/100}}",
 							"label": "Donnée sur le contraire",
-							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 						}
 					],
 					"precision": {
@@ -100,7 +100,7 @@
 						{
 							"answer": "1",
 							"label": "Sens inversé",
-							"message": "Compare tes deux résultats : lequel est le plus grand ?"
+							"message": "Compare tes deux résultats : lequel est le plus grand ?"
 						},
 						{
 							"answer": "2",
@@ -113,15 +113,15 @@
 			"correction": {
 				"steps": [
 					"On divise la probabilité d'être malade avec un test positif par la probabilité d'avoir un test positif.",
-					"Population $1$ : $\\dfrac{ {{eval:p/100;d}}\\times{{eval:s/100;d}} }{ {{eval:p/100;d}}\\times{{eval:s/100;d}}+{{eval:1-p/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:p*s/(p*s+(100-p)*(100-t));a2}}$",
-					"Population $2$ : $\\dfrac{ {{eval:r/100;d}}\\times{{eval:s/100;d}} }{ {{eval:r/100;d}}\\times{{eval:s/100;d}}+{{eval:1-r/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:r*s/(r*s+(100-r)*(100-t));a2}}$",
+					"Population A : $\\dfrac{ {{eval:p/100;d}}\\times{{eval:s/100;d}} }{ {{eval:p/100;d}}\\times{{eval:s/100;d}}+{{eval:1-p/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:p*s/(p*s+(100-p)*(100-t));a2}}$",
+					"Population B : $\\dfrac{ {{eval:r/100;d}}\\times{{eval:s/100;d}} }{ {{eval:r/100;d}}\\times{{eval:s/100;d}}+{{eval:1-r/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:r*s/(r*s+(100-r)*(100-t));a2}}$",
 					"Un test positif est plus fiable là où la maladie est fréquente."
 				]
 			},
 			"hint": "Fais un arbre pondéré pour chaque population, puis divise par la probabilité que le test soit positif."
 		},
 		{
-			"statement": "Une caméra signale ${{s}}$ % des pièces défectueuses et **ne signale pas** ${{t}}$ % des bonnes pièces. ${{p}}$ % des pièces de l'usine $1$ et ${{r}}$ % des pièces de l'usine $2$ sont défectueuses. On prend une pièce au hasard : la caméra la signale.\n\nArrondis au centième.\n\n- Usine $1$ : la probabilité qu'elle soit défectueuse est $?$\n- Usine $2$ : la probabilité qu'elle soit défectueuse est $?$\n\nQue peut-on en conclure ?\n\n```choix\n- Un signalement est plus fiable là où les défauts sont fréquents.\n- Un signalement est plus fiable là où les défauts sont rares.\n- Un signalement est aussi fiable dans les deux usines.\n```",
+			"statement": "Une caméra signale ${{s}}~\\%$ des pièces défectueuses et **ne signale pas** ${{t}}~\\%$ des bonnes pièces. ${{p}}~\\%$ des pièces de l'usine A et ${{r}}~\\%$ des pièces de l'usine B sont défectueuses. On prend une pièce au hasard : la caméra la signale.\n\nArrondis au centième.\n\n- Usine A : la probabilité qu'elle soit défectueuse est $?$\n- Usine B : la probabilité qu'elle soit défectueuse est $?$\n\nQue peut-on en conclure ?\n\n```choix\n- Un signalement est plus fiable là où les défauts sont fréquents.\n- Un signalement est plus fiable là où les défauts sont rares.\n- Un signalement est aussi fiable dans les deux usines.\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -157,12 +157,12 @@
 						{
 							"answer": "{{eval:round(100*((p*s+(100-p)*(100-t))/10000))/100}}",
 							"label": "Probabilité totale",
-							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 						},
 						{
 							"answer": "{{eval:round(100*(p*s/(p*s+(100-p)*t)))/100}}",
 							"label": "Donnée sur le contraire",
-							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 						}
 					],
 					"precision": {
@@ -181,12 +181,12 @@
 						{
 							"answer": "{{eval:round(100*((r*s+(100-r)*(100-t))/10000))/100}}",
 							"label": "Probabilité totale",
-							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 						},
 						{
 							"answer": "{{eval:round(100*(r*s/(r*s+(100-r)*t)))/100}}",
 							"label": "Donnée sur le contraire",
-							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 						}
 					],
 					"precision": {
@@ -200,7 +200,7 @@
 						{
 							"answer": "1",
 							"label": "Sens inversé",
-							"message": "Compare tes deux résultats : lequel est le plus grand ?"
+							"message": "Compare tes deux résultats : lequel est le plus grand ?"
 						},
 						{
 							"answer": "2",
@@ -213,8 +213,8 @@
 			"correction": {
 				"steps": [
 					"On divise la probabilité d'une pièce défectueuse et signalée par la probabilité d'une pièce signalée.",
-					"Usine $1$ : $\\dfrac{ {{eval:p/100;d}}\\times{{eval:s/100;d}} }{ {{eval:p/100;d}}\\times{{eval:s/100;d}}+{{eval:1-p/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:p*s/(p*s+(100-p)*(100-t));a2}}$",
-					"Usine $2$ : $\\dfrac{ {{eval:r/100;d}}\\times{{eval:s/100;d}} }{ {{eval:r/100;d}}\\times{{eval:s/100;d}}+{{eval:1-r/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:r*s/(r*s+(100-r)*(100-t));a2}}$",
+					"Usine A : $\\dfrac{ {{eval:p/100;d}}\\times{{eval:s/100;d}} }{ {{eval:p/100;d}}\\times{{eval:s/100;d}}+{{eval:1-p/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:p*s/(p*s+(100-p)*(100-t));a2}}$",
+					"Usine B : $\\dfrac{ {{eval:r/100;d}}\\times{{eval:s/100;d}} }{ {{eval:r/100;d}}\\times{{eval:s/100;d}}+{{eval:1-r/100;d}}\\times{{eval:1-t/100;d}} }\\approx{{eval:r*s/(r*s+(100-r)*(100-t));a2}}$",
 					"Un signalement est plus fiable là où les défauts sont fréquents."
 				]
 			},
@@ -263,7 +263,7 @@
 			"answers": ["0{,}05", "0{,}91", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 			}
 		},
 		{
@@ -278,7 +278,7 @@
 			"answers": ["0{,}01", "0{,}91", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 			}
 		},
 		{
@@ -308,7 +308,7 @@
 			"answers": ["0{,}20", "0{,}32", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 			}
 		},
 		{
@@ -323,7 +323,7 @@
 			"answers": ["0{,}20", "0{,}30", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 			}
 		},
 		{
@@ -338,7 +338,7 @@
 			"answers": ["0{,}20", "0{,}91", "1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare tes deux résultats : lequel est le plus grand ?"
+				"expectedErrorMessage": "Compare tes deux résultats : lequel est le plus grand ?"
 			}
 		},
 		{
@@ -397,7 +397,7 @@
 			"answers": ["0{,}07", "0{,}81", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 			}
 		},
 		{
@@ -412,7 +412,7 @@
 			"answers": ["0{,}03", "0{,}81", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 			}
 		},
 		{
@@ -442,7 +442,7 @@
 			"answers": ["0{,}43", "0{,}18", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
 			}
 		},
 		{
@@ -457,7 +457,7 @@
 			"answers": ["0{,}43", "0{,}15", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100$ %."
+				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à $100~\\%$."
 			}
 		},
 		{
@@ -472,7 +472,7 @@
 			"answers": ["0{,}43", "0{,}81", "1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare tes deux résultats : lequel est le plus grand ?"
+				"expectedErrorMessage": "Compare tes deux résultats : lequel est le plus grand ?"
 			}
 		},
 		{

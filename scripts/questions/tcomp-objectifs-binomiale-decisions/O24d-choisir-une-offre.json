@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "**Offre A.** On fait tourner une roue à ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$, et on gagne en euros le numéro obtenu.\n\n**Offre B.** On gagne ${{s}}$ € à coup sûr.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre {{if:((n+1)/2) > (s)|A|B}}.\n- L'offre {{if:((n+1)/2) > (s)|B|A}}.\n- Les deux offres rapportent autant.\n```",
+			"statement": "**Offre A.** On fait tourner une roue à ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$, et on gagne en euros le numéro obtenu.\n\n**Offre B.** On gagne ${{s}}~\\unit{€}$ à coup sûr.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre {{if:((n+1)/2) > (s)|A|B}}.\n- L'offre {{if:((n+1)/2) > (s)|B|A}}.\n- Les deux offres rapportent autant.\n```",
 			"variables": [
 				{
 					"name": "n",
@@ -40,27 +40,27 @@
 						{
 							"answer": "1",
 							"label": "Mauvaise offre",
-							"message": "Cette offre rapporte moins en moyenne : la moyenne de la roue est au milieu de $1$ et ${{n}}$."
+							"message": "Cette offre rapporte moins en moyenne : la moyenne de la roue est au milieu de $1$ et ${{n}}$."
 						},
 						{
 							"answer": "2",
 							"label": "Égalité à tort",
-							"message": "Calcule les deux gains moyens : ils ne sont pas égaux."
+							"message": "Calcule les deux gains moyens : ils ne sont pas égaux."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Offre A : le gain suit une loi uniforme, de moyenne $\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$ euros.",
-					"Offre B : ${{s}}$ euros, toujours.",
+					"Offre A : le gain suit une loi uniforme, de moyenne $\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$ euros.",
+					"Offre B : ${{s}}$ euros, toujours.",
 					"L'offre {{if:((n+1)/2) > (s)|A|B}} rapporte le plus en moyenne."
 				]
 			},
 			"hint": "Calcule le gain moyen avec chaque offre, puis compare."
 		},
 		{
-			"statement": "**Offre A.** On lance ${{n}}$ fois une pièce équilibrée, et chaque « pile » rapporte ${{g}}$ €.\n\n**Offre B.** On lance un dé équilibré à six faces : on gagne ${{l}}$ € si l'on obtient « $6$ », et rien sinon.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre {{if:(n*g/2) > (l/6)|A|B}}.\n- L'offre {{if:(n*g/2) > (l/6)|B|A}}.\n- Les deux offres rapportent autant.\n```",
+			"statement": "**Offre A.** On lance ${{n}}$ fois une pièce équilibrée, et chaque « pile » rapporte ${{g}}~\\unit{€}$.\n\n**Offre B.** On lance un dé équilibré à six faces : on gagne ${{l}}~\\unit{€}$ si l'on obtient « 6 », et rien sinon.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre {{if:(n*g/2) > (l/6)|A|B}}.\n- L'offre {{if:(n*g/2) > (l/6)|B|A}}.\n- Les deux offres rapportent autant.\n```",
 			"variables": [
 				{
 					"name": "n",
@@ -83,27 +83,27 @@
 						{
 							"answer": "1",
 							"label": "Mauvaise offre",
-							"message": "Cette offre rapporte moins en moyenne : multiplie chaque gain par sa probabilité."
+							"message": "Cette offre rapporte moins en moyenne : multiplie chaque gain par sa probabilité."
 						},
 						{
 							"answer": "2",
 							"label": "Égalité à tort",
-							"message": "Calcule les deux gains moyens : ils ne sont pas égaux."
+							"message": "Calcule les deux gains moyens : ils ne sont pas égaux."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Offre A : en moyenne ${{eval:n/2}}$ « pile », donc ${{eval:n/2}}\\times{{g}}={{eval:n*g/2}}$ euros.",
-					"Offre B : $\\dfrac{ 1 }{ 6 }\\times{{l}}={{eval:l/6}}$ euros en moyenne.",
+					"Offre A : en moyenne ${{eval:n/2}}$ « pile », donc ${{eval:n/2}}\\times{{g}}={{eval:n*g/2}}$ euros.",
+					"Offre B : $\\dfrac{ 1 }{ 6 }\\times{{l}}={{eval:l/6}}$ euros en moyenne.",
 					"L'offre {{if:(n*g/2) > (l/6)|A|B}} rapporte le plus en moyenne."
 				]
 			},
 			"hint": "Calcule le gain moyen avec chaque offre, puis compare."
 		},
 		{
-			"statement": "**Offre A.** On tire une carte parmi ${{d}}$, dont une seule est gagnante : elle rapporte ${{eval:d*s}}$ €.\n\n**Offre B.** On gagne ${{s}}$ € à coup sûr.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre A.\n- L'offre B.\n- Les deux offres rapportent autant.\n```",
+			"statement": "**Offre A.** On tire une carte parmi ${{d}}$, dont une seule est gagnante : elle rapporte ${{eval:d*s}}~\\unit{€}$.\n\n**Offre B.** On gagne ${{s}}~\\unit{€}$ à coup sûr.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre A.\n- L'offre B.\n- Les deux offres rapportent autant.\n```",
 			"variables": [
 				{
 					"name": "d",
@@ -127,15 +127,15 @@
 						{
 							"answer": "1",
 							"label": "Gain sûr",
-							"message": "Un gain sûr n'est pas forcément plus grand en moyenne : calcule le gain moyen de l'offre A."
+							"message": "Un gain sûr n'est pas forcément plus grand en moyenne : calcule le gain moyen de l'offre A."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"Offre A : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*s}}={{s}}$ euros en moyenne.",
-					"Offre B : ${{s}}$ euros, toujours.",
+					"Offre A : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*s}}={{s}}$ euros en moyenne.",
+					"Offre B : ${{s}}$ euros, toujours.",
 					"Les deux offres rapportent autant en moyenne ; seule l'offre A est risquée."
 				]
 			},
@@ -165,7 +165,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Cette offre rapporte moins en moyenne : la moyenne de la roue est au milieu de $1$ et $12$."
+				"expectedErrorMessage": "Cette offre rapporte moins en moyenne : la moyenne de la roue est au milieu de $1$ et $12$."
 			}
 		},
 		{
@@ -178,7 +178,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Calcule les deux gains moyens : ils ne sont pas égaux."
+				"expectedErrorMessage": "Calcule les deux gains moyens : ils ne sont pas égaux."
 			}
 		},
 		{
@@ -205,7 +205,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Cette offre rapporte moins en moyenne : multiplie chaque gain par sa probabilité."
+				"expectedErrorMessage": "Cette offre rapporte moins en moyenne : multiplie chaque gain par sa probabilité."
 			}
 		},
 		{
@@ -219,7 +219,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Calcule les deux gains moyens : ils ne sont pas égaux."
+				"expectedErrorMessage": "Calcule les deux gains moyens : ils ne sont pas égaux."
 			}
 		},
 		{
@@ -257,7 +257,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un gain sûr n'est pas forcément plus grand en moyenne : calcule le gain moyen de l'offre A."
+				"expectedErrorMessage": "Un gain sûr n'est pas forcément plus grand en moyenne : calcule le gain moyen de l'offre A."
 			}
 		}
 	]

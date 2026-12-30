@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un sac contient ${{a}}$ jetons « $1$ », ${{b}}$ jetons « $2$ » et ${{c}}$ jetons « $3$ ». On tire un jeton au hasard, et $X$ est le nombre écrit dessus.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"statement": "Un sac contient ${{a}}$ jetons « 1 », ${{b}}$ jetons « 2 » et ${{c}}$ jetons « 3 ». On tire un jeton au hasard, et $X$ est le nombre écrit dessus.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -44,7 +44,7 @@
 						{
 							"answer": "0",
 							"label": "Loi acceptée à tort",
-							"message": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
+							"message": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
 						},
 						{
 							"answer": "2",
@@ -57,13 +57,13 @@
 			"correction": {
 				"steps": [
 					"$X$ prend les valeurs $1$, $2$ et $3$, mais il n'y a pas autant de jetons de chaque sorte.",
-					"$P(X=1)={{eval:a/(a+b+c)}}$ et $P(X=3)={{eval:c/(a+b+c)}}$ : les probabilités ne sont pas égales."
+					"$P(X=1)={{eval:a/(a+b+c)}}$ et $P(X=3)={{eval:c/(a+b+c)}}$ : les probabilités ne sont pas égales."
 				]
 			},
-			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
 		},
 		{
-			"statement": "On lance deux dés équilibrés à six faces, et $X$ est le **plus grand** des deux numéros obtenus (ou le numéro commun).\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"statement": "On lance deux dés équilibrés à six faces, et $X$ est le **plus grand** des deux numéros obtenus (ou le numéro commun).\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -73,7 +73,7 @@
 						{
 							"answer": "0",
 							"label": "Loi acceptée à tort",
-							"message": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
+							"message": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
 						},
 						{
 							"answer": "2",
@@ -85,14 +85,14 @@
 			],
 			"correction": {
 				"steps": [
-					"$X=1$ dans un seul cas sur $36$ : les deux dés donnent $1$.",
-					"$X=6$ dans $11$ cas sur $36$ : au moins un dé donne $6$. Les probabilités ne sont pas égales."
+					"$X=1$ dans un seul cas sur $36$ : les deux dés donnent $1$.",
+					"$X=6$ dans $11$ cas sur $36$ : au moins un dé donne $6$. Les probabilités ne sont pas égales."
 				]
 			},
-			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
 		},
 		{
-			"statement": "Une roue a quatre secteurs, numérotés de $1$ à $4$. Le secteur ${{s}}$ occupe la moitié de la roue. On la fait tourner, et $X$ est le numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
+			"statement": "Une roue a quatre secteurs, numérotés de $1$ à $4$. Le secteur ${{s}}$ occupe la moitié de la roue. On la fait tourner, et $X$ est le numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1\\,;2\\,;\\ldots\\,;n\\}$ ?\n\n```choix\nmelanger: non\n- Oui.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : les valeurs ne sont pas $1$, $2$, …, $n$.\n```",
 			"variables": [
 				{
 					"name": "s",
@@ -107,7 +107,7 @@
 						{
 							"answer": "0",
 							"label": "Loi acceptée à tort",
-							"message": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
+							"message": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
 						},
 						{
 							"answer": "2",
@@ -119,11 +119,11 @@
 			],
 			"correction": {
 				"steps": [
-					"$P(X={{s}})=\\dfrac{ 1 }{ 2 }$ : les trois autres valeurs se partagent l'autre moitié.",
+					"$P(X={{s}})=\\dfrac{ 1 }{ 2 }$ : les trois autres valeurs se partagent l'autre moitié.",
 					"Les probabilités ne sont pas égales."
 				]
 			},
-			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
+			"hint": "Quelles sont les valeurs de $X$ ? Ont-elles toutes la même probabilité ?"
 		}
 	],
 	"testSpecs": [
@@ -151,7 +151,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
+				"expectedErrorMessage": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
 			}
 		},
 		{
@@ -184,7 +184,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
+				"expectedErrorMessage": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
 			}
 		},
 		{
@@ -217,7 +217,7 @@
 			"answers": ["0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
+				"expectedErrorMessage": "Compare les probabilités de deux valeurs de $X$ : elles ne sont pas égales."
 			}
 		},
 		{

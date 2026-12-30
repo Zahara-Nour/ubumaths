@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Pour jouer, on paie ${{m}}$ €, puis on lance ${{n}}$ fléchettes. Chaque fléchette touche la cible avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres, et rapporte alors ${{g}}$ €.\n\nEn moyenne, le gain du joueur, mise déduite, est $?$ €.",
+			"statement": "Pour jouer, on paie ${{m}}~\\unit{€}$, puis on lance ${{n}}$ fléchettes. Chaque fléchette touche la cible avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres, et rapporte alors ${{g}}~\\unit{€}$.\n\nEn moyenne, le gain du joueur, mise déduite, est $?$ €.",
 			"variables": [
 				{
 					"name": "n",
@@ -48,17 +48,17 @@
 						{
 							"answer": "{{eval:n*(a/10)*g}}",
 							"label": "Mise oubliée",
-							"message": "Il reste à retirer les ${{m}}$ € payés au départ."
+							"message": "Il reste à retirer les ${{m}}~\\unit{€}$ payés au départ."
 						},
 						{
 							"answer": "{{eval:n*(a/10)}}",
 							"label": "Nombre de succès",
-							"message": "C'est le nombre moyen de succès : chacun rapporte ${{g}}$ €."
+							"message": "C'est le nombre moyen de succès : chacun rapporte ${{g}}~\\unit{€}$."
 						},
 						{
 							"answer": "{{eval:(a/10)*g-m}}",
 							"label": "Une seule épreuve",
-							"message": "Tu as compté une seule épreuve : il y en a ${{n}}$."
+							"message": "Tu as compté une seule épreuve : il y en a ${{n}}$."
 						}
 					]
 				}
@@ -67,10 +67,10 @@
 				"steps": [
 					"Le nombre $X$ de fléchettes dans la cible suit une loi binomiale de paramètres $n={{n}}$ et $p={{eval:a/10;d}}$",
 					"$E(X)={{n}}\\times {{eval:a/10;d}}={{eval:n*(a/10);d}}$",
-					"En moyenne : ${{eval:n*(a/10);d}}\\times{{g}}-{{m}}={{eval:n*(a/10)*g-m;d}}$ euros."
+					"En moyenne : ${{eval:n*(a/10);d}}\\times{{g}}-{{m}}={{eval:n*(a/10)*g-m;d}}$ euros."
 				]
 			},
-			"hint": "Combien de succès en moyenne ? Combien rapportent-ils ? Que faut-il retirer ?"
+			"hint": "Combien de succès en moyenne ? Combien rapportent-ils ? Que faut-il retirer ?"
 		},
 		{
 			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. On gagne, en euros, le numéro obtenu.\n\nLe jeu est équitable si l'on paie $?$ € pour jouer.",
@@ -88,7 +88,7 @@
 						{
 							"answer": "{{eval:n/2}}",
 							"label": "Moitié de n",
-							"message": "La moyenne des entiers de $1$ à ${{n}}$ n'est pas la moitié de ${{n}}$ : elle est au milieu de $1$ et ${{n}}$."
+							"message": "La moyenne des entiers de $1$ à ${{n}}$ n'est pas la moitié de ${{n}}$ : elle est au milieu de $1$ et ${{n}}$."
 						},
 						{
 							"answer": "{{n}}",
@@ -98,7 +98,7 @@
 						{
 							"answer": "{{eval:n*(n+1)/2}}",
 							"label": "Somme sans diviser",
-							"message": "C'est la somme des gains possibles : divise par leur nombre."
+							"message": "C'est la somme des gains possibles : divise par leur nombre."
 						}
 					]
 				}
@@ -106,13 +106,13 @@
 			"correction": {
 				"steps": [
 					"Le gain $X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$, donc $E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$",
-					"Le jeu est équitable si l'on paie le gain moyen, soit ${{eval:(n+1)/2;d}}$ €."
+					"Le jeu est équitable si l'on paie le gain moyen, soit ${{eval:(n+1)/2;d}}~\\unit{€}$."
 				]
 			},
 			"hint": "Le jeu est équitable quand le prix est égal au gain moyen."
 		},
 		{
-			"statement": "Dans une tombola, chaque billet a $1$ chance sur ${{d}}$ d'être gagnant. Un billet gagnant rapporte ${{eval:d*k}}$ €.\n\nLe jeu est équitable si le billet coûte $?$ €.",
+			"statement": "Dans une tombola, chaque billet a $1$ chance sur ${{d}}$ d'être gagnant. Un billet gagnant rapporte ${{eval:d*k}}~\\unit{€}$.\n\nLe jeu est équitable si le billet coûte $?$ €.",
 			"variables": [
 				{
 					"name": "d",
@@ -148,9 +148,9 @@
 			],
 			"correction": {
 				"steps": [
-					"La probabilité de gagner est $\\dfrac{ 1 }{ {{d}} }$, et le gain est alors de ${{eval:d*k}}$ €.",
-					"Gain moyen : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*k}}={{k}}$ euros.",
-					"Le jeu est équitable si l'on paie le gain moyen, soit ${{k}}$ €."
+					"La probabilité de gagner est $\\dfrac{ 1 }{ {{d}} }$, et le gain est alors de ${{eval:d*k}}~\\unit{€}$.",
+					"Gain moyen : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*k}}={{k}}$ euros.",
+					"Le jeu est équitable si l'on paie le gain moyen, soit ${{k}}~\\unit{€}$."
 				]
 			},
 			"hint": "Le jeu est équitable quand le prix est égal au gain moyen."
@@ -183,7 +183,7 @@
 			"answers": ["12"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Il reste à retirer les $5$ € payés au départ."
+				"expectedErrorMessage": "Il reste à retirer les $5~\\unit{€}$ payés au départ."
 			}
 		},
 		{
@@ -198,7 +198,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est le nombre moyen de succès : chacun rapporte $4$ €."
+				"expectedErrorMessage": "C'est le nombre moyen de succès : chacun rapporte $4~\\unit{€}$."
 			}
 		},
 		{
@@ -213,7 +213,7 @@
 			"answers": ["-\\frac{19}{5}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté une seule épreuve : il y en a $10$."
+				"expectedErrorMessage": "Tu as compté une seule épreuve : il y en a $10$."
 			}
 		},
 		{
@@ -236,7 +236,7 @@
 			"answers": ["6"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La moyenne des entiers de $1$ à $12$ n'est pas la moitié de $12$ : elle est au milieu de $1$ et $12$."
+				"expectedErrorMessage": "La moyenne des entiers de $1$ à $12$ n'est pas la moitié de $12$ : elle est au milieu de $1$ et $12$."
 			}
 		},
 		{
@@ -260,7 +260,7 @@
 			"answers": ["78"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la somme des gains possibles : divise par leur nombre."
+				"expectedErrorMessage": "C'est la somme des gains possibles : divise par leur nombre."
 			}
 		},
 		{

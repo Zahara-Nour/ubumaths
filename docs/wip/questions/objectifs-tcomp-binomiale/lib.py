@@ -135,7 +135,10 @@ def d(x): return e(x,'d')
 def P(*l): return '\n\n'.join(l)
 def NX(x): return 'floor(100*(%s)) != 100*(%s)'%(x,x)   # écart type qui ne tombe pas juste : « ≈ » est vrai
 _V=V
-def lier(t): return t.replace('« ','«\u00a0').replace(' »','\u00a0»').replace(' €','\u00a0€').replace(' %','\u00a0%')
+def lier(t):
+    t=re.sub(r'(\}\}|\d)\$ €',r'\1~\\unit{€}$',re.sub(r'(\}\}|\d)\$ %',r'\1~\\%$',t))
+    t=re.sub(r'« \$(\d+)\$ »',r'« \1 »',t); t=re.sub(r'(?<=[\w$»]) \?(?=\n|$)','\u00a0?',t)
+    return t.replace(' :','\u00a0:').replace('« ','«\u00a0').replace(' »','\u00a0»').replace(' €','\u00a0€').replace(' %','\u00a0%')
 def V(st,vs,blanks,steps,hint,conds=(),extra=()):
     "guillemets, € et % jamais séparés de leur mot en bout de ligne"
     bl=[{**b,**({'expectedErrors':[{**x,'message':lier(x['message'])} for x in b['expectedErrors']]} if 'expectedErrors' in b else {})} for b in (blanks if isinstance(blanks,list) else [blanks])]

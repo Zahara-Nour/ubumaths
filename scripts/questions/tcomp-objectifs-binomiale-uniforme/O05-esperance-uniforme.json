@@ -36,7 +36,7 @@
 						{
 							"answer": "{{eval:n/2}}",
 							"label": "Moitié de n",
-							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
+							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
 						},
 						{
 							"answer": "{{n}}",
@@ -46,7 +46,7 @@
 						{
 							"answer": "{{eval:n*(n+1)/2}}",
 							"label": "Somme sans diviser",
-							"message": "C'est la somme des valeurs : divise par leur nombre."
+							"message": "C'est la somme des valeurs : divise par leur nombre."
 						}
 					]
 				}
@@ -57,7 +57,7 @@
 					"$E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$."
 				]
 			},
-			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
+			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
 		},
 		{
 			"statement": "Dans une course, ${{n}}$ coureurs portent les dossards de $1$ à ${{n}}$. On tire un coureur au hasard, et $X$ est le numéro de son dossard.\n\n$E(X)=?$",
@@ -75,7 +75,7 @@
 						{
 							"answer": "{{eval:n/2}}",
 							"label": "Moitié de n",
-							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
+							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
 						},
 						{
 							"answer": "{{n}}",
@@ -85,7 +85,7 @@
 						{
 							"answer": "{{eval:n*(n+1)/2}}",
 							"label": "Somme sans diviser",
-							"message": "C'est la somme des valeurs : divise par leur nombre."
+							"message": "C'est la somme des valeurs : divise par leur nombre."
 						}
 					]
 				}
@@ -96,7 +96,7 @@
 					"$E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$."
 				]
 			},
-			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
+			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
 		},
 		{
 			"statement": "On mélange ${{n}}$ cartes, dont une seule est gagnante, puis on les retourne une par une, jusqu'à la carte gagnante.\n\nEn moyenne, le nombre de cartes retournées est $?$.",
@@ -114,7 +114,7 @@
 						{
 							"answer": "{{eval:n/2}}",
 							"label": "Moitié de n",
-							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
+							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
 						},
 						{
 							"answer": "{{n}}",
@@ -124,18 +124,18 @@
 						{
 							"answer": "{{eval:n*(n+1)/2}}",
 							"label": "Somme sans diviser",
-							"message": "C'est la somme des valeurs : divise par leur nombre."
+							"message": "C'est la somme des valeurs : divise par leur nombre."
 						}
 					]
 				}
 			],
 			"correction": {
 				"steps": [
-					"La carte gagnante a autant de chances d'être à chaque rang : le nombre $X$ de cartes retournées suit la loi uniforme de $1$ à ${{n}}$.",
+					"La carte gagnante a autant de chances d'être à chaque rang : le nombre $X$ de cartes retournées suit la loi uniforme de $1$ à ${{n}}$.",
 					"$E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$."
 				]
 			},
-			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
+			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
 		}
 	],
 	"testSpecs": [
@@ -159,7 +159,7 @@
 			"answers": ["\\frac{21}{2}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la moitié de $21$ : la moyenne est au milieu de $1$ et $21$."
+				"expectedErrorMessage": "Tu as pris la moitié de $21$ : la moyenne est au milieu de $1$ et $21$."
 			}
 		},
 		{
@@ -183,7 +183,7 @@
 			"answers": ["231"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
+				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
 			}
 		},
 		{
@@ -206,7 +206,7 @@
 			"answers": ["\\frac{63}{2}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la moitié de $63$ : la moyenne est au milieu de $1$ et $63$."
+				"expectedErrorMessage": "Tu as pris la moitié de $63$ : la moyenne est au milieu de $1$ et $63$."
 			}
 		},
 		{
@@ -230,7 +230,7 @@
 			"answers": ["2016"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
+				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
 			}
 		},
 		{
@@ -253,7 +253,7 @@
 			"answers": ["6"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la moitié de $12$ : la moyenne est au milieu de $1$ et $12$."
+				"expectedErrorMessage": "Tu as pris la moitié de $12$ : la moyenne est au milieu de $1$ et $12$."
 			}
 		},
 		{
@@ -277,7 +277,7 @@
 			"answers": ["78"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
+				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
 			}
 		}
 	]

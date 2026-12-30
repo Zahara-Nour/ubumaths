@@ -37,7 +37,7 @@ OK=('Loi acceptée à tort',"Écris toutes les valeurs de $X$ : commencent-elles
 PR=('Inégalité inexistante',"Ici, toutes les valeurs ont la même probabilité : regarde plutôt quelles sont ces valeurs.")
 M(G,'O03c-uniforme-ou-non-3',T3%3,DE,UNI,'TCOMP-285',2,45,[
  U("On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. $X$ est le **double** du numéro obtenu.",{'n':'4|6|8|10|12'},2,["$X$ prend les valeurs $2$, $4$, …, ${{eval:2*n}}$, toutes avec la même probabilité.","Ces valeurs ne sont pas $1$, $2$, …, $n$."],OK,PR),
- U("Une urne contient ${{n}}$ boules, numérotées de $0$ à ${{eval:n-1}}$. On tire une boule au hasard, et $X$ est son numéro.",{'n':'6..15'},2,["$X$ prend les valeurs $0$, $1$, …, ${{eval:n-1}}$, toutes avec la même probabilité.","Ces valeurs commencent à $0$ et non à $1$."],OK,PR),
+ U("Une urne contient ${{n}}$ boules, numérotées de $0$ à ${{eval:n-1}}$. On tire une boule au hasard, et $X$ est son numéro.",{'n':'6..15'},2,["$X$ prend les valeurs $0$, $1$, …, ${{eval:n-1}}$, toutes avec la même probabilité.","La première valeur est $0$ au lieu de $1$ : ce n'est pas la loi cherchée."],OK,PR),
  U("On lance une pièce équilibrée. $X$ est le gain, en euros : ${{g}}$ si l'on obtient pile, et $0$ si l'on obtient face.",{'g':'2..10'},2,["$X$ prend les valeurs $0$ et ${{g}}$, avec la même probabilité.","Ces valeurs ne sont pas $1$ et $2$."],OK,PR)])
 
 T4="Calculer une probabilité avec une loi uniforme : cas %d"

@@ -10,9 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 31 objectifs validée ; les six groupes de paquets validés.
-- **Prochaine action** : étape 3, écrire les 16 modèles neufs.
-- **En attente de David** : rien.
+- **État** : liste de 31 objectifs et les six groupes de paquets validés ; les 16 modèles neufs sont écrits et vus à l'écran.
+- **Prochaine action** : une fois la PR des fichiers mergée, ouvrir le worktree de la suite, puis demander à David de créer les
+  brouillons en prod (`create-questions.ts --publier`, chemin absolu du worktree) ; ensuite ids commités, migration de rangement.
+- **En attente de David** : rien avant le merge.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -240,3 +241,13 @@ existants sont ceux de 1re, déjà dans les séries du chapitre.
 
 Écarté : `fea56448` (utiliser l'espérance), dont v2 et v5 portent sur la loi géométrique, un autre chapitre. Un objectif prend un
 modèle entier, sans choisir ses variations : à découper pour le n° 24.
+
+## Étape 3 : les modèles neufs (2026-12-30)
+
+Dossiers `scripts/questions/tcomp-objectifs-binomiale-uniforme/` (7 : n° 1, 3, 4, 5), `…-loi/` (4 : n° 6, 13, 22) et
+`…-decisions/` (5 : n° 24, 31), écrits par `g1.py`, `g2.py`, `g3.py` ([dossier](questions/objectifs-tcomp-binomiale/)). Ne plus
+relancer ces scripts une fois les `id` écrits.
+
+- Specs vertes ; simulation de création en prod : 16 à créer, 0 refus.
+- Essai en base locale : les 41 variations vues au format iPhone, énoncé et correction ; aucune correction trop large.
+- Le contrôle `formules.mjs` signale `\unit{€}` comme inconnu : c'est une commande de l'appli, bien affichée à l'écran.

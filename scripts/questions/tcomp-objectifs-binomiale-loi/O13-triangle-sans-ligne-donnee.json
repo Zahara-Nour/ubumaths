@@ -40,17 +40,17 @@
 						{
 							"answer": "{{eval:binom(n-1,k)}}",
 							"label": "Ligne du dessus",
-							"message": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n=0$."
+							"message": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n=0$."
 						},
 						{
 							"answer": "{{eval:binom(n,k-1)}}",
 							"label": "Colonne précédente",
-							"message": "Tu as lu une colonne trop à gauche : la première colonne est $k=0$."
+							"message": "Tu as lu une colonne trop à gauche : la première colonne est $k=0$."
 						},
 						{
 							"answer": "{{eval:n*k}}",
 							"label": "Produit",
-							"message": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+							"message": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
 						}
 					]
 				}
@@ -62,7 +62,7 @@
 					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n-1,k-1)}}+{{eval:binom(n-1,k)}}={{eval:binom(n,k)}}$"
 				]
 			},
-			"hint": "Quel est le numéro de la première ligne ? Et celui de la première colonne ?"
+			"hint": "Quel est le numéro de la première ligne ? Et celui de la première colonne ?"
 		},
 		{
 			"statement": "Trouve ce coefficient en écrivant, au brouillon, le triangle de Pascal jusqu'à la bonne ligne.\n\n$$\\dbinom{ {{n}} }{ {{k}} }=?$$",
@@ -84,17 +84,17 @@
 						{
 							"answer": "{{eval:binom(n-1,k)}}",
 							"label": "Ligne du dessus",
-							"message": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n=0$."
+							"message": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n=0$."
 						},
 						{
 							"answer": "{{eval:binom(n,k-1)}}",
 							"label": "Colonne précédente",
-							"message": "Tu as lu une colonne trop à gauche : la première colonne est $k=0$."
+							"message": "Tu as lu une colonne trop à gauche : la première colonne est $k=0$."
 						},
 						{
 							"answer": "{{eval:n*k}}",
 							"label": "Produit",
-							"message": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+							"message": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
 						}
 					]
 				}
@@ -106,7 +106,7 @@
 					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n-1,k-1)}}+{{eval:binom(n-1,k)}}={{eval:binom(n,k)}}$"
 				]
 			},
-			"hint": "Quel est le numéro de la première ligne ? Et celui de la première colonne ?"
+			"hint": "Quel est le numéro de la première ligne ? Et celui de la première colonne ?"
 		}
 	],
 	"testSpecs": [
@@ -132,7 +132,7 @@
 			"answers": ["10"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n = 0$."
+				"expectedErrorMessage": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n = 0$."
 			}
 		},
 		{
@@ -145,7 +145,7 @@
 			"answers": ["6"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as lu une colonne trop à gauche : la première colonne est $k = 0$."
+				"expectedErrorMessage": "Tu as lu une colonne trop à gauche : la première colonne est $k = 0$."
 			}
 		},
 		{
@@ -158,7 +158,7 @@
 			"answers": ["12"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+				"expectedErrorMessage": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
 			}
 		},
 		{
@@ -183,7 +183,7 @@
 			"answers": ["35"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n = 0$."
+				"expectedErrorMessage": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n = 0$."
 			}
 		},
 		{
@@ -196,7 +196,7 @@
 			"answers": ["28"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as lu une colonne trop à gauche : la première colonne est $k = 0$."
+				"expectedErrorMessage": "Tu as lu une colonne trop à gauche : la première colonne est $k = 0$."
 			}
 		},
 		{
@@ -209,7 +209,7 @@
 			"answers": ["24"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+				"expectedErrorMessage": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
 			}
 		}
 	]

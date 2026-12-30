@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$X$ suit une loi binomiale de paramètres $n=10$ et $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(10,0)*(q/10)^0*(1-q/10)^10)}} %\n1 = {{eval:round(100*binom(10,1)*(q/10)^1*(1-q/10)^9)}} %\n2 = {{eval:round(100*binom(10,2)*(q/10)^2*(1-q/10)^8)}} %\n3 = {{eval:round(100*binom(10,3)*(q/10)^3*(1-q/10)^7)}} %\n4 = {{eval:round(100*binom(10,4)*(q/10)^4*(1-q/10)^6)}} %\n5 = {{eval:round(100*binom(10,5)*(q/10)^5*(1-q/10)^5)}} %\n6 = {{eval:round(100*binom(10,6)*(q/10)^6*(1-q/10)^4)}} %\n7 = {{eval:round(100*binom(10,7)*(q/10)^7*(1-q/10)^3)}} %\n8 = {{eval:round(100*binom(10,8)*(q/10)^8*(1-q/10)^2)}} %\n9 = {{eval:round(100*binom(10,9)*(q/10)^9*(1-q/10)^1)}} %\n10 = {{eval:round(100*binom(10,10)*(q/10)^10*(1-q/10)^0)}} %\ntaille: petite\n```\n\nQuelle est la valeur de $p$ ?\n\n```choix\n- $p={{eval:q/10;d}}$\n- $p={{eval:a/10;d}}$\n- $p={{eval:b/10;d}}$\n```",
+			"statement": "$X$ suit une loi binomiale de paramètres $n=10$ et $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(10,0)*(q/10)^0*(1-q/10)^10)}} %\n1 = {{eval:round(100*binom(10,1)*(q/10)^1*(1-q/10)^9)}} %\n2 = {{eval:round(100*binom(10,2)*(q/10)^2*(1-q/10)^8)}} %\n3 = {{eval:round(100*binom(10,3)*(q/10)^3*(1-q/10)^7)}} %\n4 = {{eval:round(100*binom(10,4)*(q/10)^4*(1-q/10)^6)}} %\n5 = {{eval:round(100*binom(10,5)*(q/10)^5*(1-q/10)^5)}} %\n6 = {{eval:round(100*binom(10,6)*(q/10)^6*(1-q/10)^4)}} %\n7 = {{eval:round(100*binom(10,7)*(q/10)^7*(1-q/10)^3)}} %\n8 = {{eval:round(100*binom(10,8)*(q/10)^8*(1-q/10)^2)}} %\n9 = {{eval:round(100*binom(10,9)*(q/10)^9*(1-q/10)^1)}} %\n10 = {{eval:round(100*binom(10,10)*(q/10)^10*(1-q/10)^0)}} %\ntaille: petite\n```\n\nQuelle est la valeur de $p$ ?\n\n```choix\n- $p={{eval:q/10;d}}$\n- $p={{eval:a/10;d}}$\n- $p={{eval:b/10;d}}$\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -48,12 +48,12 @@
 						{
 							"answer": "1",
 							"label": "p = première autre valeur",
-							"message": "Avec cette valeur, la moyenne serait $10\\times{{eval:a/10;d}}={{eval:10*a/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+							"message": "Avec cette valeur, la moyenne serait $10\\times{{eval:a/10;d}}={{eval:10*a/10;d}}$ : les plus hauts bâtons sont-ils là ?"
 						},
 						{
 							"answer": "2",
 							"label": "p = seconde autre valeur",
-							"message": "Avec cette valeur, la moyenne serait $10\\times{{eval:b/10;d}}={{eval:10*b/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+							"message": "Avec cette valeur, la moyenne serait $10\\times{{eval:b/10;d}}={{eval:10*b/10;d}}$ : les plus hauts bâtons sont-ils là ?"
 						}
 					]
 				}
@@ -61,13 +61,13 @@
 			"correction": {
 				"steps": [
 					"Les bâtons les plus hauts sont autour de l'espérance $np$, donc de $10p$.",
-					"Pour $p={{eval:q/10;d}}$, l'espérance est $10\\times{{eval:q/10;d}}={{eval:10*q/10;d}}$ : c'est bien là que sont les plus hauts bâtons."
+					"Pour $p={{eval:q/10;d}}$, l'espérance est $10\\times{{eval:q/10;d}}={{eval:10*q/10;d}}$ et les plus hauts bâtons sont bien là."
 				]
 			},
 			"hint": "Autour de quelle valeur sont les plus hauts bâtons ? Compare avec $np$."
 		},
 		{
-			"statement": "$X$ suit une loi binomiale de paramètres $n=5$ et $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(5,0)*(q/10)^0*(1-q/10)^5)}} %\n1 = {{eval:round(100*binom(5,1)*(q/10)^1*(1-q/10)^4)}} %\n2 = {{eval:round(100*binom(5,2)*(q/10)^2*(1-q/10)^3)}} %\n3 = {{eval:round(100*binom(5,3)*(q/10)^3*(1-q/10)^2)}} %\n4 = {{eval:round(100*binom(5,4)*(q/10)^4*(1-q/10)^1)}} %\n5 = {{eval:round(100*binom(5,5)*(q/10)^5*(1-q/10)^0)}} %\ntaille: petite\n```\n\nQuelle est la valeur de $p$ ?\n\n```choix\n- $p={{eval:q/10;d}}$\n- $p={{eval:a/10;d}}$\n- $p={{eval:b/10;d}}$\n```",
+			"statement": "$X$ suit une loi binomiale de paramètres $n=5$ et $p$. Voici le diagramme en bâtons de sa loi (probabilités en pourcentage, arrondies à l'unité).\n\n```barres\ntitre: Loi de X\naxes: k ; P(X = k) en %\n0 = {{eval:round(100*binom(5,0)*(q/10)^0*(1-q/10)^5)}} %\n1 = {{eval:round(100*binom(5,1)*(q/10)^1*(1-q/10)^4)}} %\n2 = {{eval:round(100*binom(5,2)*(q/10)^2*(1-q/10)^3)}} %\n3 = {{eval:round(100*binom(5,3)*(q/10)^3*(1-q/10)^2)}} %\n4 = {{eval:round(100*binom(5,4)*(q/10)^4*(1-q/10)^1)}} %\n5 = {{eval:round(100*binom(5,5)*(q/10)^5*(1-q/10)^0)}} %\ntaille: petite\n```\n\nQuelle est la valeur de $p$ ?\n\n```choix\n- $p={{eval:q/10;d}}$\n- $p={{eval:a/10;d}}$\n- $p={{eval:b/10;d}}$\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -94,12 +94,12 @@
 						{
 							"answer": "1",
 							"label": "p = première autre valeur",
-							"message": "Avec cette valeur, la moyenne serait $5\\times{{eval:a/10;d}}={{eval:5*a/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+							"message": "Avec cette valeur, la moyenne serait $5\\times{{eval:a/10;d}}={{eval:5*a/10;d}}$ : les plus hauts bâtons sont-ils là ?"
 						},
 						{
 							"answer": "2",
 							"label": "p = seconde autre valeur",
-							"message": "Avec cette valeur, la moyenne serait $5\\times{{eval:b/10;d}}={{eval:5*b/10;d}}$ : les plus hauts bâtons sont-ils là ?"
+							"message": "Avec cette valeur, la moyenne serait $5\\times{{eval:b/10;d}}={{eval:5*b/10;d}}$ : les plus hauts bâtons sont-ils là ?"
 						}
 					]
 				}
@@ -107,7 +107,7 @@
 			"correction": {
 				"steps": [
 					"Les bâtons les plus hauts sont autour de l'espérance $np$, donc de $5p$.",
-					"Pour $p={{eval:q/10;d}}$, l'espérance est $5\\times{{eval:q/10;d}}={{eval:5*q/10;d}}$ : c'est bien là que sont les plus hauts bâtons."
+					"Pour $p={{eval:q/10;d}}$, l'espérance est $5\\times{{eval:q/10;d}}={{eval:5*q/10;d}}$ et les plus hauts bâtons sont bien là."
 				]
 			},
 			"hint": "Autour de quelle valeur sont les plus hauts bâtons ? Compare avec $np$."
@@ -134,7 +134,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $10\\times0.4=4$ : les plus hauts bâtons sont-ils là ?"
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $10\\times0.4=4$ : les plus hauts bâtons sont-ils là ?"
 			}
 		},
 		{
@@ -146,7 +146,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $10\\times0.8=8$ : les plus hauts bâtons sont-ils là ?"
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $10\\times0.8=8$ : les plus hauts bâtons sont-ils là ?"
 			}
 		},
 		{
@@ -169,7 +169,7 @@
 			"answers": ["1"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $5\\times0.2=1$ : les plus hauts bâtons sont-ils là ?"
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $5\\times0.2=1$ : les plus hauts bâtons sont-ils là ?"
 			}
 		},
 		{
@@ -181,7 +181,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $5\\times0.8=4$ : les plus hauts bâtons sont-ils là ?"
+				"expectedErrorMessage": "Avec cette valeur, la moyenne serait $5\\times0.8=4$ : les plus hauts bâtons sont-ils là ?"
 			}
 		}
 	]

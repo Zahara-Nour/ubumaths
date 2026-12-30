@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche toutes les variables aléatoires qui suivent une **loi de Bernoulli**.\n\n```choix\nplusieurs: oui\n- On lance un dé. $X$ vaut $1$ si l'on obtient « $6$ », et $0$ sinon.\n- On choisit un élève au hasard dans un lycée. $X$ vaut $1$ s'il est externe, et $0$ sinon.\n- On lance un dé. On gagne $5$ € si l'on obtient « $6$ », et rien sinon. $X$ est le gain en euros.\n- On lance une pièce dix fois. $X$ est le nombre de « pile » obtenus.\n- On lance un dé. $X$ est le numéro obtenu.\n```",
+			"statement": "Coche toutes les variables aléatoires qui suivent une **loi de Bernoulli**.\n\n```choix\nplusieurs: oui\n- On lance un dé. $X$ vaut $1$ si l'on obtient « 6 », et $0$ sinon.\n- On choisit un élève au hasard dans un lycée. $X$ vaut $1$ s'il est externe, et $0$ sinon.\n- On lance un dé. On gagne $5~\\unit{€}$ si l'on obtient « 6 », et rien sinon. $X$ est le gain en euros.\n- On lance une pièce dix fois. $X$ est le nombre de « pile » obtenus.\n- On lance un dé. $X$ est le numéro obtenu.\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -31,12 +31,12 @@
 						{
 							"answer": "2",
 							"label": "Gain au lieu de 1",
-							"message": "Ce gain vaut $5$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
+							"message": "Ce gain vaut $5$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
 						},
 						{
 							"answer": "3",
 							"label": "Nombre de succès",
-							"message": "$X$ compte les succès sur $10$ épreuves : elle peut valoir $2$ ou $3$."
+							"message": "$X$ compte les succès sur $10$ épreuves : elle peut valoir $2$ ou $3$."
 						},
 						{
 							"answer": "4",
@@ -49,13 +49,13 @@
 			"correction": {
 				"steps": [
 					"Une variable qui vaut $1$ en cas de succès et $0$ en cas d'échec, pour **une seule** épreuve, suit une loi de Bernoulli.",
-					"Le gain vaut $5$ ou $0$, le nombre de « pile » va de $0$ à $10$, et le numéro du dé va de $1$ à $6$ : ce ne sont pas des lois de Bernoulli."
+					"Le gain vaut $5$ ou $0$, le nombre de « pile » va de $0$ à $10$, et le numéro du dé va de $1$ à $6$ : ce ne sont pas des lois de Bernoulli."
 				]
 			},
 			"hint": "Quelles valeurs $X$ peut-elle prendre ? Une variable de Bernoulli ne prend que les valeurs $0$ et $1$."
 		},
 		{
-			"statement": "Coche toutes les variables aléatoires qui suivent une **loi de Bernoulli**.\n\n```choix\nplusieurs: oui\n- On prélève une ampoule au hasard. $X$ vaut $1$ si elle a un défaut, et $0$ sinon.\n- On tire une carte. $X$ vaut $0$ si c'est un cœur, et $1$ sinon.\n- On prélève vingt ampoules, avec remise. $X$ est le nombre d'ampoules qui ont un défaut.\n- On tire une carte. On gagne $10$ € si c'est un cœur, et rien sinon. $X$ est le gain en euros.\n- On choisit une famille au hasard. $X$ est son nombre d'enfants.\n```",
+			"statement": "Coche toutes les variables aléatoires qui suivent une **loi de Bernoulli**.\n\n```choix\nplusieurs: oui\n- On prélève une ampoule au hasard. $X$ vaut $1$ si elle a un défaut, et $0$ sinon.\n- On tire une carte. $X$ vaut $0$ si c'est un cœur, et $1$ sinon.\n- On prélève vingt ampoules, avec remise. $X$ est le nombre d'ampoules qui ont un défaut.\n- On tire une carte. On gagne $10~\\unit{€}$ si c'est un cœur, et rien sinon. $X$ est le gain en euros.\n- On choisit une famille au hasard. $X$ est son nombre d'enfants.\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -65,17 +65,17 @@
 						{
 							"answer": "2",
 							"label": "Nombre de succès",
-							"message": "$X$ compte les succès sur $20$ épreuves : elle peut valoir $2$ ou $3$."
+							"message": "$X$ compte les succès sur $20$ épreuves : elle peut valoir $2$ ou $3$."
 						},
 						{
 							"answer": "3",
 							"label": "Gain au lieu de 1",
-							"message": "Ce gain vaut $10$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
+							"message": "Ce gain vaut $10$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
 						},
 						{
 							"answer": "4",
 							"label": "Plus de deux valeurs",
-							"message": "Une famille peut avoir $2$ enfants ou plus : $X$ ne prend pas que les valeurs $0$ et $1$."
+							"message": "Une famille peut avoir $2$ enfants ou plus : $X$ ne prend pas que les valeurs $0$ et $1$."
 						}
 					]
 				}
@@ -83,7 +83,7 @@
 			"correction": {
 				"steps": [
 					"Une variable qui vaut $1$ en cas de succès et $0$ en cas d'échec, pour **une seule** épreuve, suit une loi de Bernoulli.",
-					"Pour la carte, le succès est « ne pas obtenir un cœur » : c'est permis.",
+					"Pour la carte, le succès est « ne pas obtenir un cœur » : c'est permis.",
 					"Les trois autres variables peuvent valoir autre chose que $0$ et $1$."
 				]
 			},
@@ -100,12 +100,12 @@
 						{
 							"answer": "2",
 							"label": "Nombre de succès",
-							"message": "$X$ compte les succès sur $5$ épreuves : elle peut valoir $2$ ou $3$."
+							"message": "$X$ compte les succès sur $5$ épreuves : elle peut valoir $2$ ou $3$."
 						},
 						{
 							"answer": "3",
 							"label": "Gain au lieu de 1",
-							"message": "Ce gain vaut $3$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
+							"message": "Ce gain vaut $3$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
 						},
 						{
 							"answer": "4",
@@ -141,7 +141,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce gain vaut $5$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
+				"expectedErrorMessage": "Ce gain vaut $5$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
 			}
 		},
 		{
@@ -151,7 +151,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "$X$ compte les succès sur $10$ épreuves : elle peut valoir $2$ ou $3$."
+				"expectedErrorMessage": "$X$ compte les succès sur $10$ épreuves : elle peut valoir $2$ ou $3$."
 			}
 		},
 		{
@@ -180,7 +180,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "$X$ compte les succès sur $20$ épreuves : elle peut valoir $2$ ou $3$."
+				"expectedErrorMessage": "$X$ compte les succès sur $20$ épreuves : elle peut valoir $2$ ou $3$."
 			}
 		},
 		{
@@ -190,7 +190,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce gain vaut $10$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
+				"expectedErrorMessage": "Ce gain vaut $10$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
 			}
 		},
 		{
@@ -200,7 +200,7 @@
 			"answers": ["4"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une famille peut avoir $2$ enfants ou plus : $X$ ne prend pas que les valeurs $0$ et $1$."
+				"expectedErrorMessage": "Une famille peut avoir $2$ enfants ou plus : $X$ ne prend pas que les valeurs $0$ et $1$."
 			}
 		},
 		{
@@ -219,7 +219,7 @@
 			"answers": ["2"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "$X$ compte les succès sur $5$ épreuves : elle peut valoir $2$ ou $3$."
+				"expectedErrorMessage": "$X$ compte les succès sur $5$ épreuves : elle peut valoir $2$ ou $3$."
 			}
 		},
 		{
@@ -229,7 +229,7 @@
 			"answers": ["3"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Ce gain vaut $3$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
+				"expectedErrorMessage": "Ce gain vaut $3$ ou $0$ : une variable de Bernoulli vaut $1$ ou $0$."
 			}
 		},
 		{
