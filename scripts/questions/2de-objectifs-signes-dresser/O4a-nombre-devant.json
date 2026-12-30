@@ -1,0 +1,1079 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-330"
+	},
+	"title": "Dresser le tableau de signes d'un produit de trois facteurs : cas 1",
+	"description": "Un nombre négatif devant.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)=-{{k}}(x{{eval:-(p);+}})(x{{eval:-(q);+}})$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{q}}, +inf\n\nsign: -{{k}}\n  -inf,{{p}}: ?-\n  {{p}}: ?rien\n  {{p}},{{q}}: ?-\n  {{q}}: ?rien\n  {{q}},+inf: ?-\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: ?-\n  {{p}}: ?z\n  {{p}},{{q}}: ?+\n  {{q}}: ?rien\n  {{q}},+inf: ?+\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: ?-\n  {{p}}: ?rien\n  {{p}},{{q}}: ?-\n  {{q}}: ?z\n  {{q}},+inf: ?+\n\nsign: f(x)\n  -inf,{{p}}: ?-\n  {{p}}: ?z\n  {{p}},{{q}}: ?+\n  {{q}}: ?z\n  {{q}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $-{{k}}$ est négatif et ne s'annule jamais.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -{{k}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```"
+				]
+			},
+			"hint": "Une ligne par facteur : un nombre a toujours le même signe, un carré n'est jamais négatif. Quel effet sur la dernière ligne ?"
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=-{{k}}({{a}}x{{eval:-a*(q);+}})(x{{eval:-(p);+}})$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{q}}, +inf\n\nsign: -{{k}}\n  -inf,{{p}}: ?-\n  {{p}}: ?rien\n  {{p}},{{q}}: ?-\n  {{q}}: ?rien\n  {{q}},+inf: ?-\n\nsign: {{a}}x{{eval:-a*(q);+}}\n  -inf,{{p}}: ?-\n  {{p}}: ?rien\n  {{p}},{{q}}: ?-\n  {{q}}: ?z\n  {{q}},+inf: ?+\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: ?-\n  {{p}}: ?z\n  {{p}},{{q}}: ?+\n  {{q}}: ?rien\n  {{q}},+inf: ?+\n\nsign: f(x)\n  -inf,{{p}}: ?-\n  {{p}}: ?z\n  {{p}},{{q}}: ?+\n  {{q}}: ?z\n  {{q}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $-{{k}}$ est négatif et ne s'annule jamais.",
+					"${{a}}x{{eval:-a*(q);+}}=0$ pour $x={{q}}$.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -{{k}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: {{a}}x{{eval:-a*(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```"
+				]
+			},
+			"hint": "Une ligne par facteur : un nombre a toujours le même signe, un carré n'est jamais négatif. Quel effet sur la dernière ligne ?"
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=-{{k}}(x{{eval:-(p);+}})(-x{{q;+}})$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{q}}, +inf\n\nsign: -{{k}}\n  -inf,{{p}}: ?-\n  {{p}}: ?rien\n  {{p}},{{q}}: ?-\n  {{q}}: ?rien\n  {{q}},+inf: ?-\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: ?-\n  {{p}}: ?z\n  {{p}},{{q}}: ?+\n  {{q}}: ?rien\n  {{q}},+inf: ?+\n\nsign: -x{{q;+}}\n  -inf,{{p}}: ?+\n  {{p}}: ?rien\n  {{p}},{{q}}: ?+\n  {{q}}: ?z\n  {{q}},+inf: ?-\n\nsign: f(x)\n  -inf,{{p}}: ?+\n  {{p}}: ?z\n  {{p}},{{q}}: ?-\n  {{q}}: ?z\n  {{q}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-p}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $-{{k}}$ est négatif et ne s'annule jamais.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
+					"$-x{{q;+}}=0$ pour $x={{q}}$.",
+					"Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -{{k}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: -x{{q;+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```"
+				]
+			},
+			"hint": "Une ligne par facteur : un nombre a toujours le même signe, un carré n'est jamais négatif. Quel effet sur la dernière ligne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"3",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"-3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"-2",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"3",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"-3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"-2",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"+",
+				"rien",
+				"+",
+				"z",
+				"-",
+				"+",
+				"z",
+				"-",
+				"z",
+				"+"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"+",
+				"rien",
+				"+",
+				"z",
+				"-",
+				"+",
+				"z",
+				"-",
+				"z",
+				"+"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"3",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"+",
+				"rien",
+				"+",
+				"z",
+				"-",
+				"+",
+				"z",
+				"-",
+				"z",
+				"+"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"-3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"+",
+				"rien",
+				"+",
+				"z",
+				"-",
+				"+",
+				"z",
+				"-",
+				"z",
+				"+"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"-2",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"+",
+				"rien",
+				"+",
+				"z",
+				"-",
+				"+",
+				"z",
+				"-",
+				"z",
+				"+"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs dans l'ordre croissant : la plus petite à gauche."
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"+",
+				"z",
+				"-",
+				"z",
+				"+"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"rien",
+				"-",
+				"z",
+				"+",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"+",
+				"z",
+				"-",
+				"z",
+				"+"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": [
+				"-2",
+				"3",
+				"-",
+				"rien",
+				"-",
+				"rien",
+				"-",
+				"-",
+				"z",
+				"+",
+				"rien",
+				"+",
+				"+",
+				"rien",
+				"+",
+				"z",
+				"-",
+				"-",
+				"z",
+				"+",
+				"z",
+				"-"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > équation quotient",
+		"point": "2-269"
+	},
+	"title": "Résoudre une équation avec un quotient nul : cas 2",
+	"description": "Une valeur qui annule le numérateur est interdite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ (x{{eval:-p;+}})(x{{eval:-q;+}}) }{ x{{eval:-q;+}} }=0$$\n\n$S=?$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9!0"
+				}
+			],
+			"conditions": ["p-q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{p}} ; {{q}} \\}",
+							"label": "Valeur interdite gardée",
+							"message": "Cette valeur annule le dénominateur : elle est interdite."
+						},
+						{
+							"answer": "\\{ {{q}} \\}",
+							"label": "Dénominateur nul",
+							"message": "Cette valeur annule le dénominateur : elle est interdite."
+						},
+						{
+							"answer": "\\{ {{eval:-p}} \\}",
+							"label": "Signe",
+							"message": "Vérifie ta valeur : le numérateur doit être nul quand on y remplace $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeur interdite : $x{{eval:-q;+}}=0$ pour $x={{q}}$.",
+					"Numérateur nul : pour $x={{p}}$ ou $x={{q}}$. La valeur ${{q}}$ est interdite, on l'écarte.",
+					"$S=\\{ {{p}} \\}$."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul. Mais le dénominateur, lui, ne doit pas être nul : vérifie chaque valeur."
+		},
+		{
+			"statement": "$$\\dfrac{ x^2-{{eval:r^2}} }{ x-{{r}} }=0$$\n\n$S=?$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{r}} ; {{r}} \\}",
+							"label": "Valeur interdite gardée",
+							"message": "Cette valeur annule le dénominateur : elle est interdite."
+						},
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Dénominateur nul",
+							"message": "Cette valeur annule le dénominateur : elle est interdite."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Une valeur oubliée",
+							"message": "Le numérateur est nul pour deux valeurs, et une seule est interdite."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeur interdite : $x-{{r}}=0$ pour $x={{r}}$.",
+					"Numérateur nul : $x^2={{eval:r^2}}$ pour $x={{r}}$ ou $x=-{{r}}$. La valeur ${{r}}$ est interdite, on l'écarte.",
+					"$S=\\{ -{{r}} \\}$."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul. Mais le dénominateur, lui, ne doit pas être nul : vérifie chaque valeur."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}x{{eval:-a*q;+}} }{ x{{eval:-q;+}} }=0$$\n\n$S=?$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9!0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{q}} \\}",
+							"label": "Valeur interdite gardée",
+							"message": "Cette valeur annule le dénominateur : elle est interdite."
+						},
+						{
+							"answer": "\\{ {{eval:-q}} \\}",
+							"label": "Signe",
+							"message": "Vérifie ta valeur : le numérateur doit être nul quand on y remplace $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeur interdite : $x{{eval:-q;+}}=0$ pour $x={{q}}$.",
+					"Numérateur nul : ${{a}}x{{eval:-a*q;+}}=0$ pour $x={{q}}$ seulement, et cette valeur est interdite : il n'y a pas de solution.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul. Mais le dénominateur, lui, ne doit pas être nul : vérifie chaque valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "-4"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur interdite gardée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "-4"
+			},
+			"answers": ["\\{ 3 ; -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur annule le dénominateur : elle est interdite."
+			}
+		},
+		{
+			"description": "Dénominateur nul",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "-4"
+			},
+			"answers": ["\\{ -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur annule le dénominateur : elle est interdite."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "-4"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta valeur : le numérateur doit être nul quand on y remplace $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur interdite gardée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur annule le dénominateur : elle est interdite."
+			}
+		},
+		{
+			"description": "Dénominateur nul",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur annule le dénominateur : elle est interdite."
+			}
+		},
+		{
+			"description": "Une valeur oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est nul pour deux valeurs, et une seule est interdite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"q": "4"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur interdite gardée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"q": "4"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur annule le dénominateur : elle est interdite."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"q": "4"
+			},
+			"answers": ["\\{ -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta valeur : le numérateur doit être nul quand on y remplace $x$."
+			}
+		}
+	]
+}

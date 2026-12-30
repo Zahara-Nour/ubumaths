@@ -1,0 +1,420 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Résoudre une inéquation en factorisant : cas 3",
+	"description": "Une différence de deux carrés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$(x{{b;+}})^2<{{eval:k^2}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k-b != 0", "k+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:-b-k}};{{eval:-b+k}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:k-b}}[",
+							"label": "Une partie oubliée",
+							"message": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-b-k}}[\\cup ]{{eval:-b+k}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "[{{eval:-b-k}};{{eval:-b+k}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}<0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]<0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})<0$.",
+					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
+					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b-k}}, {{eval:-b+k}}, +inf\n\nsign: x{{eval:b-k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n\nsign: x{{eval:b+k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: +\n  {{eval:-b+k}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-b-k}}: +\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif : $S=\\left]{{eval:-b-k}}\\,;{{eval:-b+k}}\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$(x{{b;+}})^2\\leqslant {{eval:k^2}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k-b != 0", "k+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:-b-k}};{{eval:-b+k}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:k-b}}]",
+							"label": "Une partie oubliée",
+							"message": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-b-k}}]\\cup [{{eval:-b+k}};+\\infty[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]{{eval:-b-k}};{{eval:-b+k}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}\\leqslant 0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]\\leqslant 0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})\\leqslant 0$.",
+					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
+					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b-k}}, {{eval:-b+k}}, +inf\n\nsign: x{{eval:b-k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n\nsign: x{{eval:b+k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: +\n  {{eval:-b+k}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-b-k}}: +\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n```",
+					"On lit où $f(x)$ est négatif ou nul : $S=\\left[{{eval:-b-k}}\\,;{{eval:-b+k}}\\right]$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$(x{{b;+}})^2>{{eval:k^2}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k-b != 0", "k+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:-b-k}}[\\cup ]{{eval:-b+k}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:k-b}};+\\infty[",
+							"label": "Une partie oubliée",
+							"message": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+						},
+						{
+							"answer": "]{{eval:-b-k}};{{eval:-b+k}}[",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-b-k}}]\\cup [{{eval:-b+k}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}>0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]>0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})>0$.",
+					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
+					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b-k}}, {{eval:-b+k}}, +inf\n\nsign: x{{eval:b-k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n\nsign: x{{eval:b+k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: +\n  {{eval:-b+k}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-b-k}}: +\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n```",
+					"On lit où $f(x)$ est positif : $S=\\left]-\\infty\\,;{{eval:-b-k}}\\right[\\cup \\left]{{eval:-b+k}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		},
+		{
+			"statement": "$$(x{{b;+}})^2\\geqslant {{eval:k^2}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k-b != 0", "k+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:-b-k}}]\\cup [{{eval:-b+k}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:k-b}};+\\infty[",
+							"label": "Une partie oubliée",
+							"message": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+						},
+						{
+							"answer": "[{{eval:-b-k}};{{eval:-b+k}}]",
+							"label": "Autre signe",
+							"message": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-b-k}}[\\cup ]{{eval:-b+k}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}\\geqslant 0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]\\geqslant 0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})\\geqslant 0$.",
+					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
+					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
+					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b-k}}, {{eval:-b+k}}, +inf\n\nsign: x{{eval:b-k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n\nsign: x{{eval:b+k;+}}\n  -inf,{{eval:-b-k}}: -\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: +\n  {{eval:-b+k}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-b-k}}: +\n  {{eval:-b-k}}: z\n  {{eval:-b-k}},{{eval:-b+k}}: -\n  {{eval:-b+k}}: z\n  {{eval:-b+k}},+inf: +\n```",
+					"On lit où $f(x)$ est positif ou nul : $S=\\left]-\\infty\\,;{{eval:-b-k}}\\right]\\cup \\left[{{eval:-b+k}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Passe tout du même côté pour comparer à $0$, factorise, puis dresse un tableau de signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]-4;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une partie oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-4[\\cup ]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["[-4;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["[-3;7]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une partie oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;7]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-3]\\cup [7;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["]-3;7["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-4[\\cup ]2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une partie oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]-4;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-4]\\cup [2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-3]\\cup [7;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une partie oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["[7;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une partie des solutions : un carré peut aussi venir d'un nombre négatif."
+			}
+		},
+		{
+			"description": "Autre signe",
+			"variationIndex": 3,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["[-3;7]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les intervalles de l'autre signe : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"b": "-2",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-3[\\cup ]7;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les valeurs où l'expression est nulle sont-elles solutions ?"
+			}
+		}
+	]
+}
