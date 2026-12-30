@@ -1,0 +1,388 @@
+{
+	"id": "bbfb2188-36d4-4e09-8287-33a6f38029d9",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-481"
+	},
+	"title": "Calculer la moyenne d'une série donnée par un histogramme",
+	"description": "Répartition uniforme dans chaque classe.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la durée des appels reçus par un service d'aide.\n\n```histogramme\naxes: Durée (min) ; Effectif\n[{{x0}} ; {{eval:x0+1*h}}[ = {{n1}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n2}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n3}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n4}}\ndescription: Histogramme de quatre classes de même amplitude.\n```\n\nDans chaque classe, on suppose que les durées sont réparties uniformément.\n\nLa durée moyenne d'un appel est de $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "s1",
+					"expression": "1..6"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:2*s1"
+				},
+				{
+					"name": "s2",
+					"expression": "1..6"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:2*s2"
+				},
+				{
+					"name": "s3",
+					"expression": "1..6"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:2*s3"
+				},
+				{
+					"name": "s4",
+					"expression": "1..6"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:2*s4"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4"
+				},
+				{
+					"name": "S",
+					"expression": "eval:n2+2*n3+3*n4"
+				}
+			],
+			"conditions": [
+				"mod(10*h*S,N) == 0",
+				"2*S - 3*N != 0",
+				"((x0+h/2+h*S/N)) - (x0+2*h) != 0",
+				"((x0+h/2+h*S/N)) - ((x0+h/2+h*S/N)-h/2) != 0",
+				"((x0+h/2+h*S/N)) - ((x0+h/2+h*S/N)+h/2) != 0",
+				"(x0+2*h) - ((x0+h/2+h*S/N)-h/2) != 0",
+				"(x0+2*h) - ((x0+h/2+h*S/N)+h/2) != 0",
+				"((x0+h/2+h*S/N)-h/2) - ((x0+h/2+h*S/N)+h/2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0+h/2+h*S/N);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+2*h}}",
+							"label": "Effectifs oubliés",
+							"message": "Tu as oublié les effectifs : chaque centre de classe compte autant de fois que l'effectif de sa classe."
+						},
+						{
+							"answer": "{{eval:(x0+h/2+h*S/N)-h/2;d}}",
+							"label": "Bornes de gauche",
+							"message": "Tu as pris les bornes de gauche : dans une classe, la moyenne est au centre."
+						},
+						{
+							"answer": "{{eval:(x0+h/2+h*S/N)+h/2;d}}",
+							"label": "Bornes de droite",
+							"message": "Tu as pris les bornes de droite : dans une classe, la moyenne est au centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Centres des classes : ${{eval:x0+1*h/2}}$ ; ${{eval:x0+3*h/2}}$ ; ${{eval:x0+5*h/2}}$ ; ${{eval:x0+7*h/2}}$. Effectifs lus : ${{n1}}$ ; ${{n2}}$ ; ${{n3}}$ ; ${{n4}}$, soit ${{N}}$ au total.",
+					"Somme : ${{n1}}\\times{{eval:x0+h/2}}+{{n2}}\\times{{eval:x0+3*h/2}}$ $+\\ {{n3}}\\times{{eval:x0+5*h/2}}+{{n4}}\\times{{eval:x0+7*h/2}}={{eval:N*(x0+h/2)+h*S}}$.",
+					"$\\dfrac{ {{eval:N*(x0+h/2)+h*S}} }{ {{N}} }={{eval:(x0+h/2+h*S/N);d}}$."
+				]
+			},
+			"hint": "Lis l'effectif de chaque classe, et remplace chaque classe par son centre."
+		},
+		{
+			"statement": "Voici la durée des visites d'une exposition.\n\n```histogramme\naxes: Durée (min) ; Effectif\n[{{x0}} ; {{eval:x0+1*h}}[ = {{n1}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n2}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n3}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n4}}\ndescription: Histogramme de quatre classes de même amplitude.\n```\n\nDans chaque classe, on suppose que les durées sont réparties uniformément.\n\nUne visite dure en moyenne $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "s1",
+					"expression": "1..6"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:2*s1"
+				},
+				{
+					"name": "s2",
+					"expression": "1..6"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:2*s2"
+				},
+				{
+					"name": "s3",
+					"expression": "1..6"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:2*s3"
+				},
+				{
+					"name": "s4",
+					"expression": "1..6"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:2*s4"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4"
+				},
+				{
+					"name": "S",
+					"expression": "eval:n2+2*n3+3*n4"
+				}
+			],
+			"conditions": [
+				"mod(10*h*S,N) == 0",
+				"2*S - 3*N != 0",
+				"((x0+h/2+h*S/N)) - (x0+2*h) != 0",
+				"((x0+h/2+h*S/N)) - ((x0+h/2+h*S/N)-h/2) != 0",
+				"((x0+h/2+h*S/N)) - ((x0+h/2+h*S/N)+h/2) != 0",
+				"(x0+2*h) - ((x0+h/2+h*S/N)-h/2) != 0",
+				"(x0+2*h) - ((x0+h/2+h*S/N)+h/2) != 0",
+				"((x0+h/2+h*S/N)-h/2) - ((x0+h/2+h*S/N)+h/2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0+h/2+h*S/N);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+2*h}}",
+							"label": "Effectifs oubliés",
+							"message": "Tu as oublié les effectifs : chaque centre de classe compte autant de fois que l'effectif de sa classe."
+						},
+						{
+							"answer": "{{eval:(x0+h/2+h*S/N)-h/2;d}}",
+							"label": "Bornes de gauche",
+							"message": "Tu as pris les bornes de gauche : dans une classe, la moyenne est au centre."
+						},
+						{
+							"answer": "{{eval:(x0+h/2+h*S/N)+h/2;d}}",
+							"label": "Bornes de droite",
+							"message": "Tu as pris les bornes de droite : dans une classe, la moyenne est au centre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Centres des classes : ${{eval:x0+1*h/2}}$ ; ${{eval:x0+3*h/2}}$ ; ${{eval:x0+5*h/2}}$ ; ${{eval:x0+7*h/2}}$. Effectifs lus : ${{n1}}$ ; ${{n2}}$ ; ${{n3}}$ ; ${{n4}}$, soit ${{N}}$ au total.",
+					"Somme : ${{n1}}\\times{{eval:x0+h/2}}+{{n2}}\\times{{eval:x0+3*h/2}}$ $+\\ {{n3}}\\times{{eval:x0+5*h/2}}+{{n4}}\\times{{eval:x0+7*h/2}}={{eval:N*(x0+h/2)+h*S}}$.",
+					"$\\dfrac{ {{eval:N*(x0+h/2)+h*S}} }{ {{N}} }={{eval:(x0+h/2+h*S/N);d}}$."
+				]
+			},
+			"hint": "Lis l'effectif de chaque classe, et remplace chaque classe par son centre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"s1": "2",
+				"s2": "4",
+				"s3": "3",
+				"s4": "1",
+				"n1": "4",
+				"n2": "8",
+				"n3": "6",
+				"n4": "2",
+				"N": "20",
+				"S": "26"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectifs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"s1": "2",
+				"s2": "4",
+				"s3": "3",
+				"s4": "1",
+				"n1": "4",
+				"n2": "8",
+				"n3": "6",
+				"n4": "2",
+				"N": "20",
+				"S": "26"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les effectifs : chaque centre de classe compte autant de fois que l'effectif de sa classe."
+			}
+		},
+		{
+			"description": "Bornes de gauche",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"s1": "2",
+				"s2": "4",
+				"s3": "3",
+				"s4": "1",
+				"n1": "4",
+				"n2": "8",
+				"n3": "6",
+				"n4": "2",
+				"N": "20",
+				"S": "26"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les bornes de gauche : dans une classe, la moyenne est au centre."
+			}
+		},
+		{
+			"description": "Bornes de droite",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"s1": "2",
+				"s2": "4",
+				"s3": "3",
+				"s4": "1",
+				"n1": "4",
+				"n2": "8",
+				"n3": "6",
+				"n4": "2",
+				"N": "20",
+				"S": "26"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les bornes de droite : dans une classe, la moyenne est au centre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"s1": "1",
+				"s2": "2",
+				"s3": "4",
+				"s4": "3",
+				"n1": "2",
+				"n2": "4",
+				"n3": "8",
+				"n4": "6",
+				"N": "20",
+				"S": "38"
+			},
+			"answers": ["58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectifs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"s1": "1",
+				"s2": "2",
+				"s3": "4",
+				"s4": "3",
+				"n1": "2",
+				"n2": "4",
+				"n3": "8",
+				"n4": "6",
+				"N": "20",
+				"S": "38"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les effectifs : chaque centre de classe compte autant de fois que l'effectif de sa classe."
+			}
+		},
+		{
+			"description": "Bornes de gauche",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"s1": "1",
+				"s2": "2",
+				"s3": "4",
+				"s4": "3",
+				"n1": "2",
+				"n2": "4",
+				"n3": "8",
+				"n4": "6",
+				"N": "20",
+				"S": "38"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les bornes de gauche : dans une classe, la moyenne est au centre."
+			}
+		},
+		{
+			"description": "Bornes de droite",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "10",
+				"h": "20",
+				"s1": "1",
+				"s2": "2",
+				"s3": "4",
+				"s4": "3",
+				"n1": "2",
+				"n2": "4",
+				"n3": "8",
+				"n4": "6",
+				"N": "20",
+				"S": "38"
+			},
+			"answers": ["68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les bornes de droite : dans une classe, la moyenne est au centre."
+			}
+		}
+	]
+}

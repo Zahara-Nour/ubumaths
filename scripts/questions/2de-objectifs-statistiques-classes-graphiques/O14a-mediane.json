@@ -1,0 +1,346 @@
+{
+	"id": "3a5be5d2-a4eb-47e2-9c57-2f6bd046fc00",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-480"
+	},
+	"title": "Lire la médiane ou un quartile sur un polygone : cas 1",
+	"description": "La médiane.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la durée du trajet des élèves d'un lycée.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{eval:10*(c1)}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{eval:10*((5)-(c1))}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{eval:10*((c3)-(5))}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{eval:10*((9)-(c3))}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{eval:10*((10)-(9))}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLa médiane des durées est de $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|40"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "c1",
+					"expression": "1..3"
+				},
+				{
+					"name": "c3",
+					"expression": "7..8"
+				}
+			],
+			"conditions": [
+				"(x0+2*h) - (x0+5*h/2) != 0",
+				"(x0+2*h) - (x0+3*h) != 0",
+				"(x0+2*h) - (50) != 0",
+				"(x0+5*h/2) - (x0+3*h) != 0",
+				"(x0+5*h/2) - (50) != 0",
+				"(x0+3*h) - (50) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0+2*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+5*h/2}}",
+							"label": "Milieu de l'axe",
+							"message": "Tu as pris le milieu de l'axe horizontal : la médiane se lit à partir de l'axe vertical, à la moitié des valeurs."
+						},
+						{
+							"answer": "{{eval:x0+3*h}}",
+							"label": "Autre borne",
+							"message": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+						},
+						{
+							"answer": "{{eval:50}}",
+							"label": "Pourcentage",
+							"message": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La médiane se lit à l'ordonnée $50\\,\\%$. On lit ${{eval:x0+2*h}}$."]
+			},
+			"hint": "Pars de l'axe vertical, à la bonne hauteur, rejoins le polygone, puis descends jusqu'à l'axe horizontal."
+		},
+		{
+			"statement": "Voici la durée des parties d'un tournoi d'échecs.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{eval:10*(5-w)}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{eval:10*((5+w)-(5-w))}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{eval:10*((8)-(5+w))}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{eval:10*((9)-(8))}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{eval:10*((10)-(9))}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLa médiane des durées est de $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|40"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "w",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [
+				"(x0+3*h/2) - (x0+5*h/2) != 0",
+				"(x0+3*h/2) - (x0+2*h) != 0",
+				"(x0+3*h/2) - (50) != 0",
+				"(x0+5*h/2) - (x0+2*h) != 0",
+				"(x0+5*h/2) - (50) != 0",
+				"(x0+2*h) - (50) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0+3*h/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+5*h/2}}",
+							"label": "Milieu de l'axe",
+							"message": "Tu as pris le milieu de l'axe horizontal : la médiane se lit à partir de l'axe vertical, à la moitié des valeurs."
+						},
+						{
+							"answer": "{{eval:x0+2*h}}",
+							"label": "Borne de la classe",
+							"message": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+						},
+						{
+							"answer": "{{eval:50}}",
+							"label": "Pourcentage",
+							"message": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La médiane se lit à l'ordonnée $50\\,\\%$. On lit ${{eval:x0+3*h/2}}$."]
+			},
+			"hint": "Pars de l'axe vertical, à la bonne hauteur, rejoins le polygone, puis descends jusqu'à l'axe horizontal."
+		},
+		{
+			"statement": "Voici la masse des colis livrés par un camion.\n\n```frequences-cumulees\naxes: Masse (kg) ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{eval:10*(1)}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{eval:10*((2)-(1))}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{eval:10*((5-w)-(2))}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{eval:10*((5+w)-(5-w))}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{eval:10*((10)-(5+w))}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLa masse médiane est de $?~\\unit{kg}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|40"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "w",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [
+				"(x0+7*h/2) - (x0+5*h/2) != 0",
+				"(x0+7*h/2) - (x0+4*h) != 0",
+				"(x0+7*h/2) - (50) != 0",
+				"(x0+5*h/2) - (x0+4*h) != 0",
+				"(x0+5*h/2) - (50) != 0",
+				"(x0+4*h) - (50) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0+7*h/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+5*h/2}}",
+							"label": "Milieu de l'axe",
+							"message": "Tu as pris le milieu de l'axe horizontal : la médiane se lit à partir de l'axe vertical, à la moitié des valeurs."
+						},
+						{
+							"answer": "{{eval:x0+4*h}}",
+							"label": "Borne de la classe",
+							"message": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+						},
+						{
+							"answer": "{{eval:50}}",
+							"label": "Pourcentage",
+							"message": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La médiane se lit à l'ordonnée $50\\,\\%$. On lit ${{eval:x0+7*h/2}}$."]
+			},
+			"hint": "Pars de l'axe vertical, à la bonne hauteur, rejoins le polygone, puis descends jusqu'à l'axe horizontal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"c1": "2",
+				"c3": "8"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu de l'axe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"c1": "2",
+				"c3": "8"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de l'axe horizontal : la médiane se lit à partir de l'axe vertical, à la moitié des valeurs."
+			}
+		},
+		{
+			"description": "Autre borne",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"c1": "2",
+				"c3": "8"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"c1": "2",
+				"c3": "8"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "2"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu de l'axe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "2"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de l'axe horizontal : la médiane se lit à partir de l'axe vertical, à la moitié des valeurs."
+			}
+		},
+		{
+			"description": "Borne de la classe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "2"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "2"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "1"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu de l'axe",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "1"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de l'axe horizontal : la médiane se lit à partir de l'axe vertical, à la moitié des valeurs."
+			}
+		},
+		{
+			"description": "Borne de la classe",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "1"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "20",
+				"h": "10",
+				"w": "1"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+			}
+		}
+	]
+}

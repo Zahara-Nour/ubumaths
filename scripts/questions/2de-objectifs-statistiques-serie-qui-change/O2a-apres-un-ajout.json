@@ -1,0 +1,276 @@
+{
+	"id": "adb14001-256a-4171-9f4f-1e1d5d29aca5",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Calculer une moyenne après un ajout ou un retrait : cas 1",
+	"description": "Une valeur de plus.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une série de ${{n}}$ valeurs a pour moyenne ${{m}}$. On lui ajoute la valeur ${{v}}$.\n\nLa nouvelle moyenne est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..9"
+				},
+				{
+					"name": "m",
+					"expression": "10..20"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+(2*s-1)*h*(n+1)/2"
+				}
+			],
+			"conditions": [
+				"mod(h*(n+1),2) == 0",
+				"v > 0",
+				"((m+(2*s-1)*h/2)) - ((m+v)/2) != 0",
+				"((m+(2*s-1)*h/2)) - ((n*m+v)/n) != 0",
+				"((m+(2*s-1)*h/2)) - (m) != 0",
+				"((m+v)/2) - ((n*m+v)/n) != 0",
+				"((m+v)/2) - (m) != 0",
+				"((n*m+v)/n) - (m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m+(2*s-1)*h/2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m+v)/2;d}}",
+							"label": "Moyenne des deux nombres",
+							"message": "L'ancienne moyenne et la nouvelle valeur ne comptent pas autant : la première résume plusieurs valeurs. Repars de la somme."
+						},
+						{
+							"answer": "{{eval:(n*m+v)/n}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Ancienne moyenne",
+							"message": "C'est l'ancienne moyenne : la valeur ajoutée la fait changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des ${{n}}$ valeurs : ${{n}}\\times{{m}}={{eval:n*m}}$.",
+					"Nouvelle somme : ${{eval:n*m}}+{{v}}={{eval:n*m+v}}$, pour ${{eval:n+1}}$ valeurs.",
+					"Nouvelle moyenne : $\\dfrac{ {{eval:n*m+v}} }{ {{eval:n+1}} }={{eval:(m+(2*s-1)*h/2);d}}$."
+				]
+			},
+			"hint": "Retrouve d'abord la somme des valeurs de départ, avec la moyenne et le nombre de valeurs."
+		},
+		{
+			"statement": "Dans un club, les ${{n}}$ membres ont en moyenne ${{m}}$ ans. Un nouveau membre de ${{v}}$ ans arrive.\n\nL'âge moyen est maintenant de $?$ ans.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9|11|14|19"
+				},
+				{
+					"name": "m",
+					"expression": "30..40"
+				},
+				{
+					"name": "h",
+					"expression": "1|2"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+(2*s-1)*h*(n+1)/2"
+				}
+			],
+			"conditions": [
+				"mod(h*(n+1),2) == 0",
+				"v > 0",
+				"((m+(2*s-1)*h/2)) - ((m+v)/2) != 0",
+				"((m+(2*s-1)*h/2)) - ((n*m+v)/n) != 0",
+				"((m+(2*s-1)*h/2)) - (m) != 0",
+				"((m+v)/2) - ((n*m+v)/n) != 0",
+				"((m+v)/2) - (m) != 0",
+				"((n*m+v)/n) - (m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m+(2*s-1)*h/2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m+v)/2;d}}",
+							"label": "Moyenne des deux nombres",
+							"message": "L'ancienne moyenne et la nouvelle valeur ne comptent pas autant : la première résume plusieurs valeurs. Repars de la somme."
+						},
+						{
+							"answer": "{{eval:(n*m+v)/n}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Ancienne moyenne",
+							"message": "C'est l'ancienne moyenne : la valeur ajoutée la fait changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des ${{n}}$ valeurs : ${{n}}\\times{{m}}={{eval:n*m}}$.",
+					"Nouvelle somme : ${{eval:n*m}}+{{v}}={{eval:n*m+v}}$, pour ${{eval:n+1}}$ valeurs.",
+					"Nouvelle moyenne : $\\dfrac{ {{eval:n*m+v}} }{ {{eval:n+1}} }={{eval:(m+(2*s-1)*h/2);d}}$."
+				]
+			},
+			"hint": "Retrouve d'abord la somme des valeurs de départ, avec la moyenne et le nombre de valeurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"m": "12",
+				"h": "3",
+				"s": "1",
+				"v": "24"
+			},
+			"answers": ["13.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne des deux nombres",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"m": "12",
+				"h": "3",
+				"s": "1",
+				"v": "24"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ancienne moyenne et la nouvelle valeur ne comptent pas autant : la première résume plusieurs valeurs. Repars de la somme."
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"m": "12",
+				"h": "3",
+				"s": "1",
+				"v": "24"
+			},
+			"answers": ["\\frac{108}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+			}
+		},
+		{
+			"description": "Ancienne moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"m": "12",
+				"h": "3",
+				"s": "1",
+				"v": "24"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ancienne moyenne : la valeur ajoutée la fait changer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"m": "32",
+				"h": "2",
+				"s": "0",
+				"v": "22"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne des deux nombres",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"m": "32",
+				"h": "2",
+				"s": "0",
+				"v": "22"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ancienne moyenne et la nouvelle valeur ne comptent pas autant : la première résume plusieurs valeurs. Repars de la somme."
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"m": "32",
+				"h": "2",
+				"s": "0",
+				"v": "22"
+			},
+			"answers": ["\\frac{310}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de valeurs a changé : divise la nouvelle somme par le nouveau nombre de valeurs."
+			}
+		},
+		{
+			"description": "Ancienne moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"m": "32",
+				"h": "2",
+				"s": "0",
+				"v": "22"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ancienne moyenne : la valeur ajoutée la fait changer."
+			}
+		}
+	]
+}

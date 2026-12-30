@@ -1,0 +1,346 @@
+{
+	"id": "4635005a-a234-4c1f-948c-f05507fd3997",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > écart-type",
+		"point": "2-370"
+	},
+	"title": "Calculer l'écart type d'une série : cas 2",
+	"description": "Un tableau d'effectifs, avec la calculatrice.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le nombre de livres lus cet été par des lycéens.\n\n| Livres lus | Effectif |\n| --- | --- |\n| ${{x0}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n\nL'écart type de cette série est $\\sigma\\approx?$ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "4..7"
+				},
+				{
+					"name": "s",
+					"expression": "1|2"
+				},
+				{
+					"name": "n1",
+					"expression": "2..15"
+				},
+				{
+					"name": "n2",
+					"expression": "2..15"
+				},
+				{
+					"name": "n3",
+					"expression": "2..15"
+				},
+				{
+					"name": "n4",
+					"expression": "2..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4"
+				},
+				{
+					"name": "S",
+					"expression": "eval:n2+2*n3+3*n4"
+				},
+				{
+					"name": "T",
+					"expression": "eval:N*(n2+4*n3+9*n4)-S^2"
+				}
+			],
+			"conditions": [
+				"abs(10*s*sqrt(T)/N-floor(10*s*sqrt(T)/N)-0.5) > 0.06",
+				"abs(sqrt(T)/N-1) > 0.05",
+				"(round(10*s*sqrt(T)/N)/10) - (round(10*s^2*T/N^2)/10) != 0",
+				"(round(10*s*sqrt(T)/N)/10) - (round(10*(x0+s*S/N))/10) != 0",
+				"(round(10*s*sqrt(T)/N)/10) - (round(10*s*sqrt(5)/2)/10) != 0",
+				"(round(10*s^2*T/N^2)/10) - (round(10*(x0+s*S/N))/10) != 0",
+				"(round(10*s^2*T/N^2)/10) - (round(10*s*sqrt(5)/2)/10) != 0",
+				"(round(10*(x0+s*S/N))/10) - (round(10*s*sqrt(5)/2)/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*s*sqrt(T)/N)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*s^2*T/N^2)/10;d}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(x0+s*S/N))/10;d}}",
+							"label": "Moyenne",
+							"message": "C'est la moyenne : l'écart type mesure l'étalement des valeurs autour d'elle."
+						},
+						{
+							"answer": "{{eval:round(10*s*sqrt(5)/2)/10;d}}",
+							"label": "Effectifs oubliés",
+							"message": "Tu as oublié les effectifs : chaque valeur compte autant de fois que son effectif."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la calculatrice : on entre les valeurs, puis leurs effectifs. L'effectif total est ${{N}}$ et la moyenne environ ${{eval:round(100*(x0+s*S/N))/100;d}}$.",
+					"Elle donne $\\sigma\\approx{{eval:round(1000*s*sqrt(T)/N)/1000;d}}$, soit ${{eval:round(10*s*sqrt(T)/N)/10;d}}$ au dixième."
+				]
+			},
+			"hint": "Entre les valeurs et les effectifs dans deux listes de ta calculatrice. L'écart type y est noté avec la lettre sigma."
+		},
+		{
+			"statement": "On a relevé la pointure des adhérents d'un club.\n\n| Pointure | Effectif |\n| --- | --- |\n| ${{x0}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n\nL'écart type des pointures est $\\sigma\\approx?$ (arrondis au dixième).",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "36..40"
+				},
+				{
+					"name": "s",
+					"expression": "1"
+				},
+				{
+					"name": "n1",
+					"expression": "2..15"
+				},
+				{
+					"name": "n2",
+					"expression": "2..15"
+				},
+				{
+					"name": "n3",
+					"expression": "2..15"
+				},
+				{
+					"name": "n4",
+					"expression": "2..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:n1+n2+n3+n4"
+				},
+				{
+					"name": "S",
+					"expression": "eval:n2+2*n3+3*n4"
+				},
+				{
+					"name": "T",
+					"expression": "eval:N*(n2+4*n3+9*n4)-S^2"
+				}
+			],
+			"conditions": [
+				"abs(10*s*sqrt(T)/N-floor(10*s*sqrt(T)/N)-0.5) > 0.06",
+				"abs(sqrt(T)/N-1) > 0.05",
+				"(round(10*s*sqrt(T)/N)/10) - (round(10*s^2*T/N^2)/10) != 0",
+				"(round(10*s*sqrt(T)/N)/10) - (round(10*(x0+s*S/N))/10) != 0",
+				"(round(10*s*sqrt(T)/N)/10) - (round(10*s*sqrt(5)/2)/10) != 0",
+				"(round(10*s^2*T/N^2)/10) - (round(10*(x0+s*S/N))/10) != 0",
+				"(round(10*s^2*T/N^2)/10) - (round(10*s*sqrt(5)/2)/10) != 0",
+				"(round(10*(x0+s*S/N))/10) - (round(10*s*sqrt(5)/2)/10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*s*sqrt(T)/N)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*s^2*T/N^2)/10;d}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(10*(x0+s*S/N))/10;d}}",
+							"label": "Moyenne",
+							"message": "C'est la moyenne : l'écart type mesure l'étalement des valeurs autour d'elle."
+						},
+						{
+							"answer": "{{eval:round(10*s*sqrt(5)/2)/10;d}}",
+							"label": "Effectifs oubliés",
+							"message": "Tu as oublié les effectifs : chaque valeur compte autant de fois que son effectif."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la calculatrice : on entre les valeurs, puis leurs effectifs. L'effectif total est ${{N}}$ et la moyenne environ ${{eval:round(100*(x0+s*S/N))/100;d}}$.",
+					"Elle donne $\\sigma\\approx{{eval:round(1000*s*sqrt(T)/N)/1000;d}}$, soit ${{eval:round(10*s*sqrt(T)/N)/10;d}}$ au dixième."
+				]
+			},
+			"hint": "Entre les valeurs et les effectifs dans deux listes de ta calculatrice. L'écart type y est noté avec la lettre sigma."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "5",
+				"s": "2",
+				"n1": "4",
+				"n2": "9",
+				"n3": "7",
+				"n4": "3",
+				"N": "23",
+				"S": "32",
+				"T": "448"
+			},
+			"answers": ["1.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "5",
+				"s": "2",
+				"n1": "4",
+				"n2": "9",
+				"n3": "7",
+				"n4": "3",
+				"N": "23",
+				"S": "32",
+				"T": "448"
+			},
+			"answers": ["3.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "5",
+				"s": "2",
+				"n1": "4",
+				"n2": "9",
+				"n3": "7",
+				"n4": "3",
+				"N": "23",
+				"S": "32",
+				"T": "448"
+			},
+			"answers": ["7.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne : l'écart type mesure l'étalement des valeurs autour d'elle."
+			}
+		},
+		{
+			"description": "Effectifs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "5",
+				"s": "2",
+				"n1": "4",
+				"n2": "9",
+				"n3": "7",
+				"n4": "3",
+				"N": "23",
+				"S": "32",
+				"T": "448"
+			},
+			"answers": ["2.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les effectifs : chaque valeur compte autant de fois que son effectif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "38",
+				"s": "1",
+				"n1": "12",
+				"n2": "5",
+				"n3": "4",
+				"n4": "10",
+				"N": "31",
+				"S": "43",
+				"T": "1592"
+			},
+			"answers": ["1.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "38",
+				"s": "1",
+				"n1": "12",
+				"n2": "5",
+				"n3": "4",
+				"n4": "10",
+				"N": "31",
+				"S": "43",
+				"T": "1592"
+			},
+			"answers": ["1.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "38",
+				"s": "1",
+				"n1": "12",
+				"n2": "5",
+				"n3": "4",
+				"n4": "10",
+				"N": "31",
+				"S": "43",
+				"T": "1592"
+			},
+			"answers": ["39.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne : l'écart type mesure l'étalement des valeurs autour d'elle."
+			}
+		},
+		{
+			"description": "Effectifs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "38",
+				"s": "1",
+				"n1": "12",
+				"n2": "5",
+				"n3": "4",
+				"n4": "10",
+				"N": "31",
+				"S": "43",
+				"T": "1592"
+			},
+			"answers": ["1.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les effectifs : chaque valeur compte autant de fois que son effectif."
+			}
+		}
+	]
+}

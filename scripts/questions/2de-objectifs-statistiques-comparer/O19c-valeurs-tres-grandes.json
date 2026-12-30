@@ -1,0 +1,189 @@
+{
+	"id": "34c84efd-5606-40b6-a470-034fea138ca8",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-483"
+	},
+	"title": "Choisir les indicateurs pour comparer deux séries : cas 2",
+	"description": "Choisir un couple d'indicateurs quand quelques valeurs sont très grandes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On compare les salaires de deux entreprises. Dans chacune, deux dirigeants gagnent dix fois plus que les autres.\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Couple sensible",
+							"message": "La moyenne et l'écart type dépendent de toutes les valeurs : quelques valeurs très grandes suffisent à les faire beaucoup augmenter."
+						},
+						{
+							"answer": "2",
+							"label": "Valeurs extrêmes",
+							"message": "Le minimum et le maximum sont justement les valeurs extrêmes : ils ne résument pas l'ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiane et l'écart interquartile changent très peu quand quelques valeurs sont très grandes."
+				]
+			},
+			"hint": "Lesquels de ces indicateurs changent beaucoup quand une seule valeur devient très grande ?"
+		},
+		{
+			"statement": "On compare le prix des maisons de deux communes. Dans l'une d'elles, il y a trois châteaux.\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Couple sensible",
+							"message": "La moyenne et l'écart type dépendent de toutes les valeurs : quelques valeurs très grandes suffisent à les faire beaucoup augmenter."
+						},
+						{
+							"answer": "2",
+							"label": "Valeurs extrêmes",
+							"message": "Le minimum et le maximum sont justement les valeurs extrêmes : ils ne résument pas l'ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiane et l'écart interquartile changent très peu quand quelques valeurs sont très grandes."
+				]
+			},
+			"hint": "Lesquels de ces indicateurs changent beaucoup quand une seule valeur devient très grande ?"
+		},
+		{
+			"statement": "On compare les notes de deux classes. Aucune note n'est très éloignée des autres, et on veut que chaque note compte dans la comparaison.\n\nPour comparer les niveaux et les dispersions, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Couple qui ignore les valeurs",
+							"message": "La médiane et les quartiles dépendent seulement de la place des valeurs : ils ne tiennent pas compte de chacune."
+						},
+						{
+							"answer": "2",
+							"label": "Valeurs extrêmes",
+							"message": "Le minimum et le maximum sont justement les valeurs extrêmes : ils ne résument pas l'ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La moyenne et l'écart type tiennent compte de toutes les valeurs."]
+			},
+			"hint": "Lesquels de ces indicateurs changent beaucoup quand une seule valeur devient très grande ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Couple sensible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moyenne et l'écart type dépendent de toutes les valeurs : quelques valeurs très grandes suffisent à les faire beaucoup augmenter."
+			}
+		},
+		{
+			"description": "Valeurs extrêmes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum et le maximum sont justement les valeurs extrêmes : ils ne résument pas l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Couple sensible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moyenne et l'écart type dépendent de toutes les valeurs : quelques valeurs très grandes suffisent à les faire beaucoup augmenter."
+			}
+		},
+		{
+			"description": "Valeurs extrêmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum et le maximum sont justement les valeurs extrêmes : ils ne résument pas l'ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Couple qui ignore les valeurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiane et les quartiles dépendent seulement de la place des valeurs : ils ne tiennent pas compte de chacune."
+			}
+		},
+		{
+			"description": "Valeurs extrêmes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum et le maximum sont justement les valeurs extrêmes : ils ne résument pas l'ensemble."
+			}
+		}
+	]
+}

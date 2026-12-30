@@ -1,0 +1,289 @@
+{
+	"id": "df8e3052-9f78-480b-9ae9-303379d1e9be",
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-410"
+	},
+	"title": "Dire si une implication est vraie : cas 1",
+	"description": "Des inégalités.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ un réel. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si $x>{{g}}$, alors $x>{{b}}$.\n- Si $x<{{b}}$, alors $x<{{g}}$.\n- Si $x>{{b}}$, alors $x>{{g}}$.\n- Si $x\\geqslant {{b}}$, alors $x>{{b}}$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "-5..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "eval:b+t"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{m}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $x>{{b}}$, alors $x>{{g}}$ » est fausse. Contre-exemple : $x={{m}}$.",
+					"« Si $x\\geqslant {{b}}$, alors $x>{{b}}$ » est fausse. Contre-exemple : $x={{b}}$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		},
+		{
+			"statement": "Soit $x$ un réel. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si $x\\geqslant {{g}}$, alors $x>{{b}}$.\n- Si $x>{{g}}$, alors $x\\geqslant {{g}}$.\n- Si $x<{{g}}$, alors $x<{{b}}$.\n- Si $x\\leqslant {{g}}$, alors $x<{{g}}$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "-5..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "eval:b+t"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{m}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{g}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $x<{{g}}$, alors $x<{{b}}$ » est fausse. Contre-exemple : $x={{m}}$.",
+					"« Si $x\\leqslant {{g}}$, alors $x<{{g}}$ » est fausse. Contre-exemple : $x={{g}}$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		},
+		{
+			"statement": "Soit $x$ un réel. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si ${{b}}<x<{{g}}$, alors $x>{{b}}$.\n- Si $x>{{g}}$, alors $x\\neq {{b}}$.\n- Si $x>{{b}}$, alors ${{b}}<x<{{g}}$.\n- Si $x\\neq {{b}}$, alors $x>{{b}}$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "-5..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "eval:b+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{g}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{eval:b-1}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $x>{{b}}$, alors ${{b}}<x<{{g}}$ » est fausse. Contre-exemple : $x={{g}}$.",
+					"« Si $x\\neq {{b}}$, alors $x>{{b}}$ » est fausse. Contre-exemple : $x={{eval:b-1}}$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4",
+				"m": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4",
+				"m": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 2$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 0,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4",
+				"m": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4",
+				"m": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 1,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4",
+				"m": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 2$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 1,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4",
+				"m": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 4$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 0$."
+			}
+		}
+	]
+}

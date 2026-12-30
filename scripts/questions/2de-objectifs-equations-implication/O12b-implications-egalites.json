@@ -1,0 +1,240 @@
+{
+	"id": "aaa916b1-009e-4eeb-8d21-2cf155fcc18a",
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-410"
+	},
+	"title": "Dire si une implication est vraie : cas 2",
+	"description": "Des égalités et des carrés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ un réel. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si $x={{a}}$, alors $x^2={{eval:a^2}}$.\n- Si $x=-{{a}}$, alors $x^2={{eval:a^2}}$.\n- Si $x^2={{eval:a^2}}$, alors $x={{a}}$.\n- Si $x^2={{eval:a^2}}$, alors $x=-{{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x=-{{a}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $x^2={{eval:a^2}}$, alors $x={{a}}$ » est fausse. Contre-exemple : $x=-{{a}}$.",
+					"« Si $x^2={{eval:a^2}}$, alors $x=-{{a}}$ » est fausse. Contre-exemple : $x={{a}}$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		},
+		{
+			"statement": "Soit $x$ un réel. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si $x={{a}}$, alors $x^2={{a}}x$.\n- Si $x^2={{a}}x$, alors $x=0$ ou $x={{a}}$.\n- Si $x^2={{a}}x$, alors $x={{a}}$.\n- Si $x^2={{a}}x$, alors $x=0$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x=0$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x={{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $x^2={{a}}x$, alors $x={{a}}$ » est fausse. Contre-exemple : $x=0$.",
+					"« Si $x^2={{a}}x$, alors $x=0$ » est fausse. Contre-exemple : $x={{a}}$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		},
+		{
+			"statement": "Soit $x$ un réel. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si ${{k}}x={{eval:k*a}}$, alors $x={{a}}$.\n- Si $x={{a}}$, alors ${{k}}x={{eval:k*a}}$.\n- Si $x^2={{eval:a^2}}$, alors ${{k}}x={{eval:k*a}}$.\n- Si $x({{k}}x{{eval:-k*a;+}})=0$, alors $x={{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x=-{{a}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $x=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $x^2={{eval:a^2}}$, alors ${{k}}x={{eval:k*a}}$ » est fausse. Contre-exemple : $x=-{{a}}$.",
+					"« Si $x({{k}}x{{eval:-k*a;+}})=0$, alors $x={{a}}$ » est fausse. Contre-exemple : $x=0$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = -3$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 0$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = -3$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $x = 0$."
+			}
+		}
+	]
+}

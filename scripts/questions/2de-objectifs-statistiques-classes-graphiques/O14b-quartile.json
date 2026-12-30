@@ -1,0 +1,248 @@
+{
+	"id": "03d65c31-6355-4910-b46d-1aca99e57035",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-480"
+	},
+	"title": "Lire la médiane ou un quartile sur un polygone : cas 2",
+	"description": "Un quartile.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la durée du trajet des salariés d'une entreprise.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{eval:10*(p)}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{eval:10*((5-p)-(p))}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{eval:10*((r)-(5-p))}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{eval:10*((15-r)-(r))}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{eval:10*((10)-(15-r))}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLe premier quartile des durées est $Q_1=?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|40"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "p",
+					"expression": "1|2"
+				},
+				{
+					"name": "r",
+					"expression": "6|7"
+				}
+			],
+			"conditions": [
+				"(x0+3*h/2) - (x0+7*h/2) != 0",
+				"(x0+3*h/2) - (x0+2*h) != 0",
+				"(x0+3*h/2) - (25) != 0",
+				"(x0+7*h/2) - (x0+2*h) != 0",
+				"(x0+7*h/2) - (25) != 0",
+				"(x0+2*h) - (25) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0+3*h/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+7*h/2}}",
+							"label": "Autre quartile",
+							"message": "Tu as lu l'autre quartile : le premier correspond à un quart des valeurs, le troisième à trois quarts."
+						},
+						{
+							"answer": "{{eval:x0+2*h}}",
+							"label": "Borne de la classe",
+							"message": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+						},
+						{
+							"answer": "{{eval:25}}",
+							"label": "Pourcentage",
+							"message": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$Q_1$ se lit à l'ordonnée $25\\,\\%$. On lit ${{eval:x0+3*h/2}}$."]
+			},
+			"hint": "Pars de l'axe vertical, à la bonne hauteur, rejoins le polygone, puis descends jusqu'à l'axe horizontal."
+		},
+		{
+			"statement": "Voici la durée des vidéos d'une chaîne.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{eval:10*(p)}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{eval:10*((5-p)-(p))}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{eval:10*((r)-(5-p))}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{eval:10*((15-r)-(r))}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{eval:10*((10)-(15-r))}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLe troisième quartile des durées est $Q_3=?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|40"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "p",
+					"expression": "1|2"
+				},
+				{
+					"name": "r",
+					"expression": "6|7"
+				}
+			],
+			"conditions": [
+				"(x0+7*h/2) - (x0+3*h/2) != 0",
+				"(x0+7*h/2) - (x0+4*h) != 0",
+				"(x0+7*h/2) - (75) != 0",
+				"(x0+3*h/2) - (x0+4*h) != 0",
+				"(x0+3*h/2) - (75) != 0",
+				"(x0+4*h) - (75) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0+7*h/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+3*h/2}}",
+							"label": "Autre quartile",
+							"message": "Tu as lu l'autre quartile : le premier correspond à un quart des valeurs, le troisième à trois quarts."
+						},
+						{
+							"answer": "{{eval:x0+4*h}}",
+							"label": "Borne de la classe",
+							"message": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+						},
+						{
+							"answer": "{{eval:75}}",
+							"label": "Pourcentage",
+							"message": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$Q_3$ se lit à l'ordonnée $75\\,\\%$. On lit ${{eval:x0+7*h/2}}$."]
+			},
+			"hint": "Pars de l'axe vertical, à la bonne hauteur, rejoins le polygone, puis descends jusqu'à l'axe horizontal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "1",
+				"r": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre quartile",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "1",
+				"r": "6"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'autre quartile : le premier correspond à un quart des valeurs, le troisième à trois quarts."
+			}
+		},
+		{
+			"description": "Borne de la classe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "1",
+				"r": "6"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "1",
+				"r": "6"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "2",
+				"r": "7"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre quartile",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "2",
+				"r": "7"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'autre quartile : le premier correspond à un quart des valeurs, le troisième à trois quarts."
+			}
+		},
+		{
+			"description": "Borne de la classe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "2",
+				"r": "7"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une borne de classe : pars de l'axe vertical, rejoins le polygone, puis descends."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"h": "20",
+				"p": "2",
+				"r": "7"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un pourcentage, lu sur l'axe vertical : on cherche la valeur correspondante sur l'axe horizontal."
+			}
+		}
+	]
+}
