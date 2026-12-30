@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résoudre quand l'inconnue est en exposant » (Tle complémentaires)
 date: 2026-12-30
-status: en cours, étape 2
+status: en cours, étape 3
 ---
 
 # Objectifs du chapitre « Résoudre quand l'inconnue est en exposant : le logarithme » (Tle complémentaires)
@@ -10,9 +10,9 @@ status: en cours, étape 2
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé fait, liste de 23 objectifs validée.
-- **Prochaine action** : écrire la date de chaque validation à l'étape 2 ; puis créer les 6 modèles (étape 3).
-- **En attente de David** : validation des paquets du groupe « Dériver et étudier une fonction ».
+- **État** : relevé fait, liste de 23 objectifs et paquets validés.
+- **Prochaine action** : créer les 6 modèles : O11, O16, O21a, O21b, O22a, O22b (étape 3).
+- **En attente de David** : rien.
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -165,7 +165,7 @@ exponentielles) ne sont pas pris : ln n'y sert pas, et le chapitre « continuit�
     - Me tester : `5bb28134` (en 0), `74dd9b90` (en +∞) ; **à créer** : ln d'une fonction, sans forme indéterminée.
       `f4b4d7cd` n'est pas pris : sa v0, ln((ax + b)/(cx + d)) en +∞, en demande une.
 
-**Dériver et étudier une fonction : à valider.** 4 modèles à créer. `7f13ca89` n'est pas pris (v4 : limite de (ln x)/x admise, puis à
+**Dériver et étudier une fonction : validé par David le 2026-12-30.** 4 modèles à créer. `7f13ca89` n'est pas pris (v4 : limite de (ln x)/x admise, puis à
 factoriser), ni `056f5460`, `4711d0ab`, `7f3df268`, `f0d26ea3`, `10d80473` (croissances comparées).
 
 17. Somme, produit, quotient
