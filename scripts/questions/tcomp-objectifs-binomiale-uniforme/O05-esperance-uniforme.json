@@ -1,0 +1,284 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-357"
+	},
+	"title": "Calculer l'espérance d'une loi uniforme",
+	"description": "La loi n'est pas donnée : numéro d'une roue, dossard, rang d'une carte.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une roue a ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$. On la fait tourner un très grand nombre de fois.\n\nLa moyenne des numéros obtenus est proche de $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..24"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/2}}",
+							"label": "Moitié de n",
+							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Plus grande valeur",
+							"message": "C'est la plus grande valeur, pas la moyenne."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Somme sans diviser",
+							"message": "C'est la somme des valeurs : divise par leur nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numéro $X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$.",
+					"$E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$."
+				]
+			},
+			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
+		},
+		{
+			"statement": "Dans une course, ${{n}}$ coureurs portent les dossards de $1$ à ${{n}}$. On tire un coureur au hasard, et $X$ est le numéro de son dossard.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/2}}",
+							"label": "Moitié de n",
+							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Plus grande valeur",
+							"message": "C'est la plus grande valeur, pas la moyenne."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Somme sans diviser",
+							"message": "C'est la somme des valeurs : divise par leur nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$.",
+					"$E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$."
+				]
+			},
+			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
+		},
+		{
+			"statement": "On mélange ${{n}}$ cartes, dont une seule est gagnante, puis on les retourne une par une, jusqu'à la carte gagnante.\n\nEn moyenne, le nombre de cartes retournées est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/2}}",
+							"label": "Moitié de n",
+							"message": "Tu as pris la moitié de ${{n}}$ : la moyenne est au milieu de $1$ et ${{n}}$."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Plus grande valeur",
+							"message": "C'est la plus grande valeur, pas la moyenne."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Somme sans diviser",
+							"message": "C'est la somme des valeurs : divise par leur nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La carte gagnante a autant de chances d'être à chaque rang : le nombre $X$ de cartes retournées suit la loi uniforme de $1$ à ${{n}}$.",
+					"$E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$."
+				]
+			},
+			"hint": "Toutes les valeurs ont la même probabilité. Où est leur milieu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "21"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié de n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "21"
+			},
+			"answers": ["\\frac{21}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de $21$ : la moyenne est au milieu de $1$ et $21$."
+			}
+		},
+		{
+			"description": "Plus grande valeur",
+			"variationIndex": 0,
+			"variables": {
+				"n": "21"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur, pas la moyenne."
+			}
+		},
+		{
+			"description": "Somme sans diviser",
+			"variationIndex": 0,
+			"variables": {
+				"n": "21"
+			},
+			"answers": ["231"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "63"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié de n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "63"
+			},
+			"answers": ["\\frac{63}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de $63$ : la moyenne est au milieu de $1$ et $63$."
+			}
+		},
+		{
+			"description": "Plus grande valeur",
+			"variationIndex": 1,
+			"variables": {
+				"n": "63"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur, pas la moyenne."
+			}
+		},
+		{
+			"description": "Somme sans diviser",
+			"variationIndex": 1,
+			"variables": {
+				"n": "63"
+			},
+			"answers": ["2016"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["\\frac{13}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié de n",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de $12$ : la moyenne est au milieu de $1$ et $12$."
+			}
+		},
+		{
+			"description": "Plus grande valeur",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur, pas la moyenne."
+			}
+		},
+		{
+			"description": "Somme sans diviser",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des valeurs : divise par leur nombre."
+			}
+		}
+	]
+}

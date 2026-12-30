@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > triangle de Pascal",
+		"point": "TCOMP-361"
+	},
+	"title": "Trouver un coefficient avec le triangle de Pascal",
+	"description": "Aucune ligne n'est donnée : le triangle s'écrit au brouillon.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Trouve ce coefficient en écrivant, au brouillon, le triangle de Pascal jusqu'à la bonne ligne.\n\n$$\\dbinom{ {{n}} }{ {{k}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|6"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["k <= n-2", "2*k-1 != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n-1,k)}}",
+							"label": "Ligne du dessus",
+							"message": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n=0$."
+						},
+						{
+							"answer": "{{eval:binom(n,k-1)}}",
+							"label": "Colonne précédente",
+							"message": "Tu as lu une colonne trop à gauche : la première colonne est $k=0$."
+						},
+						{
+							"answer": "{{eval:n*k}}",
+							"label": "Produit",
+							"message": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque nombre du triangle est la somme des deux nombres voisins de la ligne du dessus. Les lignes et les colonnes se comptent à partir de $0$.",
+					"Dans la ligne $n={{eval:n-1}}$, on lit $\\dbinom{ {{eval:n-1}} }{ {{eval:k-1}} }={{eval:binom(n-1,k-1)}}$ et $\\dbinom{ {{eval:n-1}} }{ {{k}} }={{eval:binom(n-1,k)}}$",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n-1,k-1)}}+{{eval:binom(n-1,k)}}={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Quel est le numéro de la première ligne ? Et celui de la première colonne ?"
+		},
+		{
+			"statement": "Trouve ce coefficient en écrivant, au brouillon, le triangle de Pascal jusqu'à la bonne ligne.\n\n$$\\dbinom{ {{n}} }{ {{k}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7|8"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["k <= n-2", "2*k-1 != n", "(binom(n,k-1)) != (n*k)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n-1,k)}}",
+							"label": "Ligne du dessus",
+							"message": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n=0$."
+						},
+						{
+							"answer": "{{eval:binom(n,k-1)}}",
+							"label": "Colonne précédente",
+							"message": "Tu as lu une colonne trop à gauche : la première colonne est $k=0$."
+						},
+						{
+							"answer": "{{eval:n*k}}",
+							"label": "Produit",
+							"message": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque nombre du triangle est la somme des deux nombres voisins de la ligne du dessus. Les lignes et les colonnes se comptent à partir de $0$.",
+					"Dans la ligne $n={{eval:n-1}}$, on lit $\\dbinom{ {{eval:n-1}} }{ {{eval:k-1}} }={{eval:binom(n-1,k-1)}}$ et $\\dbinom{ {{eval:n-1}} }{ {{k}} }={{eval:binom(n-1,k)}}$",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n-1,k-1)}}+{{eval:binom(n-1,k)}}={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Quel est le numéro de la première ligne ? Et celui de la première colonne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ligne du dessus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n = 0$."
+			}
+		},
+		{
+			"description": "Colonne précédente",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une colonne trop à gauche : la première colonne est $k = 0$."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ligne du dessus",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n = 0$."
+			}
+		},
+		{
+			"description": "Colonne précédente",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une colonne trop à gauche : la première colonne est $k = 0$."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient binomial n'est pas un produit : construis le triangle ligne par ligne."
+			}
+		}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n=0$.": "Tu as lu une ligne trop haut : la première ligne du triangle est la ligne $n = 0$.",
+	"Tu as lu une colonne trop à gauche : la première colonne est $k=0$.": "Tu as lu une colonne trop à gauche : la première colonne est $k = 0$.",
+	"Avec cette valeur, la moyenne serait $10\\times0{,}4=4$ : les plus hauts bâtons sont-ils là ?": "Avec cette valeur, la moyenne serait $10\\times0.4=4$ : les plus hauts bâtons sont-ils là ?",
+	"Avec cette valeur, la moyenne serait $10\\times0{,}8=8$ : les plus hauts bâtons sont-ils là ?": "Avec cette valeur, la moyenne serait $10\\times0.8=8$ : les plus hauts bâtons sont-ils là ?",
+	"Avec cette valeur, la moyenne serait $5\\times0{,}2=1$ : les plus hauts bâtons sont-ils là ?": "Avec cette valeur, la moyenne serait $5\\times0.2=1$ : les plus hauts bâtons sont-ils là ?",
+	"Avec cette valeur, la moyenne serait $5\\times0{,}8=4$ : les plus hauts bâtons sont-ils là ?": "Avec cette valeur, la moyenne serait $5\\times0.8=4$ : les plus hauts bâtons sont-ils là ?"
+}

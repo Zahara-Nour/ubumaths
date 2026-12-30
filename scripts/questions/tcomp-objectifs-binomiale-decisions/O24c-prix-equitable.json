@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Utiliser une espérance : cas 2",
+	"description": "Le prix qui rend un jeu équitable ; la loi n'est pas donnée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une roue a ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$. On la fait tourner, et on gagne en euros le numéro obtenu.\n\nLe jeu est équitable si l'on paie $?$ € pour jouer.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..24"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/2}}",
+							"label": "Moitié de n",
+							"message": "La moyenne des entiers de $1$ à ${{n}}$ n'est pas la moitié de ${{n}}$ : elle est au milieu de $1$ et ${{n}}$."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Plus grand gain",
+							"message": "C'est le plus grand gain possible, pas le gain moyen."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Somme sans diviser",
+							"message": "C'est la somme des gains possibles : divise par leur nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le gain $X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$, donc $E(X)=\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$",
+					"Le jeu est équitable si l'on paie le gain moyen, soit ${{eval:(n+1)/2;d}}$ €."
+				]
+			},
+			"hint": "Le jeu est équitable quand le prix est égal au gain moyen."
+		},
+		{
+			"statement": "On tire une carte au hasard parmi ${{d}}$ cartes, dont une seule est gagnante. Elle rapporte ${{eval:d*k}}$ €.\n\nLe jeu est équitable si l'on paie $?$ € pour jouer.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["d != k", "d != 2", "(d*k/2) != (d)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*k}}",
+							"label": "Gain du gagnant",
+							"message": "C'est ce que touche un gagnant, pas le gain moyen."
+						},
+						{
+							"answer": "{{eval:d*k/2}}",
+							"label": "Une chance sur deux",
+							"message": "Tu as pris la moitié du lot, comme si on gagnait une fois sur deux."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Une chance sur …",
+							"message": "C'est l'inverse de la probabilité de gagner, pas un prix."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité de gagner est $\\dfrac{ 1 }{ {{d}} }$, et le gain est alors de ${{eval:d*k}}$ €.",
+					"Gain moyen : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*k}}={{k}}$ euros.",
+					"Le jeu est équitable si l'on paie le gain moyen, soit ${{k}}$ €."
+				]
+			},
+			"hint": "Le jeu est équitable quand le prix est égal au gain moyen."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié de n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\frac{7}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moyenne des entiers de $1$ à $7$ n'est pas la moitié de $7$ : elle est au milieu de $1$ et $7$."
+			}
+		},
+		{
+			"description": "Plus grand gain",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus grand gain possible, pas le gain moyen."
+			}
+		},
+		{
+			"description": "Somme sans diviser",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des gains possibles : divise par leur nombre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Gain du gagnant",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que touche un gagnant, pas le gain moyen."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié du lot, comme si on gagnait une fois sur deux."
+			}
+		},
+		{
+			"description": "Une chance sur …",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'inverse de la probabilité de gagner, pas un prix."
+			}
+		}
+	]
+}

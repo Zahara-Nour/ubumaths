@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Utiliser une espérance : cas 3",
+	"description": "Comparer deux espérances pour choisir ; la loi n'est pas donnée.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "**Offre A.** On fait tourner une roue à ${{n}}$ secteurs de même taille, numérotés de $1$ à ${{n}}$, et on gagne en euros le numéro obtenu.\n\n**Offre B.** On gagne ${{s}}$ € à coup sûr.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre {{if:((n+1)/2) > (s)|A|B}}.\n- L'offre {{if:((n+1)/2) > (s)|B|A}}.\n- Les deux offres rapportent autant.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..20"
+				},
+				{
+					"name": "s",
+					"expression": "4..11"
+				}
+			],
+			"conditions": ["((n+1)/2) != (s)", "abs((n+1)/2-s) <= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise offre",
+							"message": "Cette offre rapporte moins en moyenne : la moyenne de la roue est au milieu de $1$ et ${{n}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité à tort",
+							"message": "Calcule les deux gains moyens : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Offre A : le gain suit une loi uniforme, de moyenne $\\dfrac{ {{n}}+1 }{ 2 }={{eval:(n+1)/2;d}}$ euros.",
+					"Offre B : ${{s}}$ euros, toujours.",
+					"L'offre {{if:((n+1)/2) > (s)|A|B}} rapporte le plus en moyenne."
+				]
+			},
+			"hint": "Calcule le gain moyen avec chaque offre, puis compare."
+		},
+		{
+			"statement": "**Offre A.** On lance ${{n}}$ fois une pièce équilibrée, et chaque « pile » rapporte ${{g}}$ €.\n\n**Offre B.** On lance un dé équilibré à six faces : on gagne ${{l}}$ € si l'on obtient « $6$ », et rien sinon.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre {{if:(n*g/2) > (l/6)|A|B}}.\n- L'offre {{if:(n*g/2) > (l/6)|B|A}}.\n- Les deux offres rapportent autant.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "l",
+					"expression": "30|42|48|60|72|90|120"
+				}
+			],
+			"conditions": ["(n*g/2) != (l/6)", "abs(n*g/2-l/6) <= 6"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise offre",
+							"message": "Cette offre rapporte moins en moyenne : multiplie chaque gain par sa probabilité."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité à tort",
+							"message": "Calcule les deux gains moyens : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Offre A : en moyenne ${{eval:n/2}}$ « pile », donc ${{eval:n/2}}\\times{{g}}={{eval:n*g/2}}$ euros.",
+					"Offre B : $\\dfrac{ 1 }{ 6 }\\times{{l}}={{eval:l/6}}$ euros en moyenne.",
+					"L'offre {{if:(n*g/2) > (l/6)|A|B}} rapporte le plus en moyenne."
+				]
+			},
+			"hint": "Calcule le gain moyen avec chaque offre, puis compare."
+		},
+		{
+			"statement": "**Offre A.** On tire une carte parmi ${{d}}$, dont une seule est gagnante : elle rapporte ${{eval:d*s}}$ €.\n\n**Offre B.** On gagne ${{s}}$ € à coup sûr.\n\nQuelle offre rapporte le plus en moyenne ?\n\n```choix\n- L'offre A.\n- L'offre B.\n- Les deux offres rapportent autant.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..12"
+				},
+				{
+					"name": "s",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Gros lot",
+							"message": "Le lot est plus gros, mais on ne le gagne qu'une fois sur ${{d}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Gain sûr",
+							"message": "Un gain sûr n'est pas forcément plus grand en moyenne : calcule le gain moyen de l'offre A."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Offre A : $\\dfrac{ 1 }{ {{d}} }\\times{{eval:d*s}}={{s}}$ euros en moyenne.",
+					"Offre B : ${{s}}$ euros, toujours.",
+					"Les deux offres rapportent autant en moyenne ; seule l'offre A est risquée."
+				]
+			},
+			"hint": "Calcule le gain moyen avec chaque offre, puis compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"s": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise offre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"s": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette offre rapporte moins en moyenne : la moyenne de la roue est au milieu de $1$ et $12$."
+			}
+		},
+		{
+			"description": "Égalité à tort",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"s": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux gains moyens : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"l": "48"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise offre",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"l": "48"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette offre rapporte moins en moyenne : multiplie chaque gain par sa probabilité."
+			}
+		},
+		{
+			"description": "Égalité à tort",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"l": "48"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux gains moyens : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"s": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Gros lot",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"s": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le lot est plus gros, mais on ne le gagne qu'une fois sur $5$."
+			}
+		},
+		{
+			"description": "Gain sûr",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"s": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un gain sûr n'est pas forcément plus grand en moyenne : calcule le gain moyen de l'offre A."
+			}
+		}
+	]
+}

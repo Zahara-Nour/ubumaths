@@ -1,0 +1,308 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Cardinal et produit cartésien > produit cartésien",
+		"point": "TCOMP-330"
+	},
+	"title": "Compter des couples ou des triplets",
+	"description": "Deux ensembles, trois ensembles, ou deux fois le même ensemble.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère les ensembles $A=\\{1\\,;2\\,;\\ldots\\,;{{m}}\\}$ et $B=\\{1\\,;2\\,;\\ldots\\,;{{p}}\\}$.\n\nLe nombre de couples de $A\\times B$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..12"
+				},
+				{
+					"name": "p",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["m != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+p}}",
+							"label": "Somme",
+							"message": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+						},
+						{
+							"answer": "{{eval:2*m*p}}",
+							"label": "Deux ordres",
+							"message": "Tu as compté chaque couple dans les deux ordres : le premier terme vient toujours de $A$."
+						},
+						{
+							"answer": "{{eval:m*(p-1)}}",
+							"label": "Répétition interdite",
+							"message": "Les deux termes peuvent être égaux : l'un vient de $A$, l'autre de $B$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{m}}$ choix pour le premier terme, puis ${{p}}$ choix pour le second.",
+					"${{m}}\\times{{p}}={{eval:m*p}}$ couples."
+				]
+			},
+			"hint": "Combien de choix pour le premier terme ? Et pour le second ?"
+		},
+		{
+			"statement": "L'ensemble $A$ a ${{a}}$ éléments, l'ensemble $B$ en a ${{b}}$ et l'ensemble $C$ en a ${{c}}$. On forme les triplets $(x\\,;y\\,;z)$ avec $x\\in A$, $y\\in B$ et $z\\in C$.\n\nLe nombre de triplets est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["(a+b+c) != (a*b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b+c}}",
+							"label": "Somme",
+							"message": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Ensemble oublié",
+							"message": "Il manque le troisième terme du triplet, pris dans $C$."
+						},
+						{
+							"answer": "{{eval:a*b+c}}",
+							"label": "Dernier ensemble ajouté",
+							"message": "Le troisième terme se choisit pour chaque couple : multiplie aussi par le nombre d'éléments de $C$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ et $y$, il y a ${{a}}\\times{{b}}={{eval:a*b}}$ couples.",
+					"Pour chaque couple, il y a ${{c}}$ choix pour $z$ : ${{eval:a*b}}\\times{{c}}={{eval:a*b*c}}$ triplets."
+				]
+			},
+			"hint": "Combien de choix pour chaque terme du triplet ?"
+		},
+		{
+			"statement": "On considère l'ensemble $A=\\{1\\,;2\\,;\\ldots\\,;{{m}}\\}$.\n\nLe nombre de couples de $A^2$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Double",
+							"message": "Tu as multiplié par $2$ : il y a autant de choix pour le second terme que pour le premier."
+						},
+						{
+							"answer": "{{eval:m*(m-1)}}",
+							"label": "Répétition interdite",
+							"message": "Un couple peut contenir deux fois le même élément, comme $(1\\,;1)$."
+						},
+						{
+							"answer": "{{eval:m*(m+1)/2}}",
+							"label": "Ordre oublié",
+							"message": "L'ordre compte : $(1\\,;2)$ et $(2\\,;1)$ sont deux couples différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{m}}$ choix pour le premier terme et ${{m}}$ choix pour le second : le même élément peut servir deux fois.",
+					"${{m}}\\times{{m}}={{eval:m^2}}$ couples."
+				]
+			},
+			"hint": "Le même élément peut-il servir deux fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"p": "4"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"p": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+			}
+		},
+		{
+			"description": "Deux ordres",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"p": "4"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté chaque couple dans les deux ordres : le premier terme vient toujours de $A$."
+			}
+		},
+		{
+			"description": "Répétition interdite",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"p": "4"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes peuvent être égaux : l'un vient de $A$, l'autre de $B$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque élément du premier ensemble va avec chaque élément des autres, on multiplie."
+			}
+		},
+		{
+			"description": "Ensemble oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le troisième terme du triplet, pris dans $C$."
+			}
+		},
+		{
+			"description": "Dernier ensemble ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le troisième terme se choisit pour chaque couple : multiplie aussi par le nombre d'éléments de $C$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $2$ : il y a autant de choix pour le second terme que pour le premier."
+			}
+		},
+		{
+			"description": "Répétition interdite",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un couple peut contenir deux fois le même élément, comme $(1\\,;1)$."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : $(1\\,;2)$ et $(2\\,;1)$ sont deux couples différents."
+			}
+		}
+	]
+}
