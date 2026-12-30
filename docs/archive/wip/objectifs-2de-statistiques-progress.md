@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Comparer deux séries : moyenne, médiane, dispersion » (2de)
 date: 2026-12-30
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Comparer deux séries : moyenne, médiane, dispersion » (2de)
@@ -10,30 +10,25 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étape 3 finie, 49 modèles publiés par David le 2026-12-30. Étape 4 : fichier des objectifs généré
-  (`scripts/objectifs/chapitres/2-statistiques.json`, 25 objectifs, 65 modèles, section « Les exercices »), simulation verte.
-- **En attente de David** : après le merge, écrire les objectifs depuis le dépôt principal :
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-statistiques.json --publier`.
-- **Prochaine action** : contrôler en base, puis étape 5, demander à David le retrait des 9 séries de `seriesRemplacees`
-  (Applications, Problèmes, Algorithmes ; tous leurs modèles restent dans un objectif ou un Bilan, sauf `f77e86cf`, remplacé
-  par les modèles neufs des objectifs 24 et 25). Les ôter alors de `scripts/series/chapitres/2-statistiques.json`.
-- **Ne plus lancer g1.py à g6.py ni publies.py** : ils effaceraient les ids ; corriger le JSON.
-- **Vu à l'écran** (format iPhone) : tous les énoncés, un tirage ; largeur des corrections, 8 tirages, 54 modèles, 0 trop
-  large. Pas toutes les corrections lues à l'écran.
+- **État** : chantier clos le 2026-12-30. En prod : 49 modèles neufs publiés, 5 publiés retouchés, 25 objectifs dans « Les
+  exercices », 9 séries en double retirées, 13 restent (PR #4883, #4890, #4892).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. Pas vu à l'écran : l'aperçu du chapitre, la saisie des réponses, une partie des corrections
+  (largeur mesurée sur 8 tirages).
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. Graphique de statistiques dans une proposition de choix :
   coupé à droite sur téléphone ; les mettre dans l'énoncé, « Graphique 1, 2, 3 » (O12a, O12b). `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-statistiques`, `feat/objectifs-2de-statistiques-suite`.
+- **Worktree** : aucun, le reste se fait depuis `main`.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
 - Un seul modèle de chapitre en 2de : `ed666574-7068-4e80-bc6e-d5007aea392a`, en brouillon, aucune classe liée, aucun
   document, aucun objectif, 22 séries. Section « Les exercices » présente.
 - 16 points du programme, tous attendus, aucun approfondissement.
-- Séries : [`2-statistiques.json`](../../scripts/series/chapitres/2-statistiques.json).
+- Séries : [`2-statistiques.json`](../../../scripts/series/chapitres/2-statistiques.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
