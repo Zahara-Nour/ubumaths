@@ -58,43 +58,6 @@
 			]
 		},
 		{
-			"id": "f6e1b076-7273-4fa5-a2a5-125dd06a4ede",
-			"title": "2nde · Multiples et diviseurs · Applications",
-			"series_type": "applications",
-			"notion": "multiples et diviseurs",
-			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
-			"group_name": "Multiples et diviseurs",
-			"part_name": "Multiples, diviseurs, fractions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Multiple : a = k × b",
-					"templateId": "fa65910d-147f-447f-b846-8e7348e58ed0",
-					"quantity": 4,
-					"delay": 0,
-					"variations": [0, 1, 2, 3, 4]
-				},
-				{
-					"modele": "Division euclidienne",
-					"templateId": "2be2c495-9f07-4d76-8e21-65e189c8345d",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Critères de divisibilité",
-					"templateId": "943033bf-3420-4660-8941-14bf2c2030d9",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Tous les diviseurs d'un nombre, par paires",
-					"templateId": "5e6ce5a3-2071-4c79-9995-9eacd5944477",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "bf951d8a-ae45-4491-8116-51f4f87f985f",
 			"title": "2nde · Pair, impair · Cours",
 			"series_type": "course",
@@ -114,24 +77,6 @@
 					"modele": "Cours : vrai ou faux sur les entiers pairs et impairs",
 					"templateId": "ec63900d-8522-4c72-8299-308c63e44616",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "168f2b75-bedd-4327-af1d-b48e5de441ad",
-			"title": "2nde · Pair, impair · Applications",
-			"series_type": "applications",
-			"notion": "pair ou impair",
-			"notion_node_id": "1a3ed5f7-33e6-4cb5-8dcc-f334f2a99287",
-			"group_name": "Pair, impair",
-			"part_name": "Multiples, diviseurs, fractions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Pair ou impair : écrire 2k ou 2k + 1",
-					"templateId": "d264f7aa-1867-43cc-93e1-f66912786117",
-					"quantity": 4,
 					"delay": 0
 				}
 			]
@@ -180,36 +125,6 @@
 				{
 					"modele": "Méthode : vérifier qu'une fraction est irréductible",
 					"templateId": "f15363a0-4a14-4e49-99e0-b4b68c8878bf",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "02c61e53-19d9-4cbf-9001-c41d7a95e106",
-			"title": "2nde · Fractions irréductibles · Applications",
-			"series_type": "applications",
-			"notion": "simplification",
-			"notion_node_id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
-			"group_name": "Fractions irréductibles",
-			"part_name": "Multiples, diviseurs, fractions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Nombre premier, décomposition en facteurs premiers",
-					"templateId": "73bceb97-6f47-4e93-97c4-70606e8813a7",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Rendre une fraction irréductible",
-					"templateId": "b0c57a57-f732-4c5d-9ef3-6f8f45e745d5",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Calculer avec des fractions et donner un résultat irréductible",
-					"templateId": "c8b439d7-795f-42d0-adb4-6418d92cfae1",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -270,36 +185,6 @@
 				{
 					"modele": "Compléter une condition",
 					"templateId": "e2cc8a48-5b81-4909-9d8c-5000fc4340b8",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "44ed51eb-a846-424e-829f-c54251156b10",
-			"title": "2nde · Problèmes sur les entiers · Problèmes",
-			"series_type": "problems",
-			"notion": "Divisibilité",
-			"notion_node_id": "0437884a-1089-4db7-8d0e-135585b00995",
-			"group_name": "Problèmes sur les entiers",
-			"part_name": "Multiples, diviseurs, fractions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problèmes : multiples et parité",
-					"templateId": "53c55b4a-d109-4ad1-8142-2f8568eb7407",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Problèmes de PGCD et de PPCM",
-					"templateId": "0bd51758-ede5-4969-b76a-a6608f4a4df1",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Engrenages et évènements qui reviennent ensemble",
-					"templateId": "f4a88e1a-9c84-4a40-ae1d-6095d771a134",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -487,30 +372,6 @@
 			]
 		},
 		{
-			"id": "693544de-1fed-49b4-b3e9-61a16c3a8c3c",
-			"title": "2nde · Pour tout, il existe, négation · Applications",
-			"series_type": "applications",
-			"notion": "Quantificateurs et négation",
-			"notion_node_id": "5a6cdff9-5986-4651-935d-394122caacf3",
-			"group_name": "Pour tout, il existe, négation",
-			"part_name": "Propositions et raisonnements",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Propositions « pour tout »",
-					"templateId": "61d0571e-b6f3-413b-9272-3539b8a55708",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Propositions « il existe »",
-					"templateId": "24fd6a10-7843-4b7c-9e7c-7a05b1696bc9",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "947ec582-d9ad-4f84-ae27-195e196d4ab5",
 			"title": "2nde · Réciproque et contraposée · Cours",
 			"series_type": "course",
@@ -535,30 +396,6 @@
 			]
 		},
 		{
-			"id": "ef4d25f1-b467-43d2-86e7-14d2be7f7fd7",
-			"title": "2nde · Réciproque et contraposée · Applications",
-			"series_type": "applications",
-			"notion": "Implication et équivalence",
-			"notion_node_id": "68973ff5-f847-491c-b602-375673d5d080",
-			"group_name": "Réciproque et contraposée",
-			"part_name": "Propositions et raisonnements",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Réciproque d'une implication",
-					"templateId": "5426cead-c0c2-48d3-a10b-2e46714f9129",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Contraposée d'une implication",
-					"templateId": "bed58c24-6ead-4e6a-bd3e-3aaf2891ea00",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "16064ca0-a4e1-485d-8908-aa8c78e81b54",
 			"title": "2nde · Contre-exemple, disjonction des cas · Méthodes",
 			"series_type": "methods",
@@ -571,30 +408,6 @@
 				{
 					"modele": "Méthode : contre-exemple, exemple, disjonction des cas ou démonstration générale",
 					"templateId": "8f161127-8a8a-4cb9-b2ae-6b11f629b17e",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "8ff5180b-7d20-43c6-a6c5-2015ca332a09",
-			"title": "2nde · Contre-exemple, disjonction des cas · Applications",
-			"series_type": "applications",
-			"notion": "Raisonnements",
-			"notion_node_id": "2ce80985-7af6-4a68-a51b-926066a13131",
-			"group_name": "Contre-exemple, disjonction des cas",
-			"part_name": "Propositions et raisonnements",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Donner un contre-exemple",
-					"templateId": "f98164b1-031d-4ff9-8d16-8c97ebe485f6",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Raisonner par disjonction des cas",
-					"templateId": "6cd78094-1036-4f05-9846-f57a5e51b068",
 					"quantity": 3,
 					"delay": 0
 				}
