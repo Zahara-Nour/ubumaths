@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets du groupe 1 validés ; paquets du groupe 2 proposés, pas encore validés.
-- **Prochaine action** : après la validation, inventaire et paquets du groupe 3 (étape 2 de la skill).
-- **En attente de David** : la validation des paquets du groupe 2.
+- **État** : liste des 23 objectifs validée ; paquets des groupes 1 et 2 validés ; groupe 3 en préparation.
+- **Prochaine action** : inventaire et paquets du groupe 3 (étape 2 de la skill).
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -118,7 +118,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
   `3810a06c` (une variation sur trois part de la courbe) ; `852e04db` (un seul des trois cas serait tiré).
 - Pas pris : `4f887f53` et `275cb665`, sur les fonctions de référence.
 
-**Maximum et minimum : proposé le 2026-12-30, PAS validé.** 8 modèles à créer.
+**Maximum et minimum : validé par David le 2026-12-30.** 8 modèles à créer.
 
 7. Lire le maximum et le minimum sur une courbe
    - M'entraîner : `39154ac5`, O7a.
