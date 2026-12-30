@@ -62,10 +62,10 @@ def dedans(*expressions, borne=5):
     return [f'abs({e}) <= {borne}' for e in expressions]
 
 
-def cocher(enonce, options, justes, erreurs, variables, etapes, hint, conditions=None):
+def cocher(enonce, options, justes, erreurs, variables, etapes, hint, conditions=None, melanger=True):
     """Plusieurs bonnes réponses, dans n'importe quel ordre ; `erreurs` : {indice: (nom, message)}."""
     assert set(justes) | set(erreurs) == set(range(len(options)))
-    return variation(enonce + '\n\n' + choix(options, plusieurs=True), variables,
+    return variation(enonce + '\n\n' + choix(options, plusieurs=True, melanger=melanger), variables,
                      [case(';'.join(map(str, justes)), [err(str(i), *e) for i, e in erreurs.items()])], etapes, hint, conditions)
 
 

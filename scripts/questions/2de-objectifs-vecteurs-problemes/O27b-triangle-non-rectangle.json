@@ -1,0 +1,517 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs",
+		"point": "2-493"
+	},
+	"title": "Trouver la nature d'un triangle : cas 2",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $B({{eval:ax}}\\,;\\,{{eval:ay}})$ et $C({{eval:ax+k*q}}\\,;\\,{{eval:ay+k*p}})$ du plan.\n\nQuelle est la nature du triangle $ABC$ ?\n\n```choix\nmelanger: non\n- isocèle, mais pas rectangle\n- rectangle, mais pas isocèle\n- rectangle et isocèle\n- ni isocèle, ni rectangle\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						},
+						{
+							"answer": "2",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						},
+						{
+							"answer": "3",
+							"label": "Côtés égaux manqués",
+							"message": "Compare les trois longueurs : deux côtés sont égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2={{eval:(ax)-(ax+p);()}}^2+{{eval:(ay)-(ay+q);()}}^2={{eval:((ax)-(ax+p))^2+((ay)-(ay+q))^2}}$.",
+					"$BC^2={{eval:(ax+k*q)-(ax);()}}^2+{{eval:(ay+k*p)-(ay);()}}^2={{eval:((ax+k*q)-(ax))^2+((ay+k*p)-(ay))^2}}$.",
+					"$AC^2={{eval:(ax+k*q)-(ax+p);()}}^2+{{eval:(ay+k*p)-(ay+q);()}}^2={{eval:((ax+k*q)-(ax+p))^2+((ay+k*p)-(ay+q))^2}}$.",
+					"$AB^2=BC^2$ : triangle isocèle en $B$.",
+					"Le plus grand carré n'est pas la somme des deux autres : le triangle n'est pas rectangle."
+				]
+			},
+			"hint": "Calcule les carrés des trois longueurs ; compare-les, puis pense au théorème de Pythagore."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$ et $C({{eval:ax-q}}\\,;\\,{{eval:ay+p+k}})$ du plan.\n\nQuelle est la nature du triangle $ABC$ ?\n\n```choix\nmelanger: non\n- isocèle, mais pas rectangle\n- rectangle, mais pas isocèle\n- rectangle et isocèle\n- ni isocèle, ni rectangle\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [
+				"(((ax+p)-(ax))^2+((ay+q)-(ay))^2) - (((ax-q)-(ax))^2+((ay+p+k)-(ay))^2) != 0",
+				"(((ax+p)-(ax))^2+((ay+q)-(ay))^2) - (((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2) != 0",
+				"(((ax-q)-(ax))^2+((ay+p+k)-(ay))^2) - (((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2) != 0",
+				"((((ax+p)-(ax))^2+((ay+q)-(ay))^2)+(((ax-q)-(ax))^2+((ay+p+k)-(ay))^2)) - (((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2) != 0",
+				"((((ax+p)-(ax))^2+((ay+q)-(ay))^2)+(((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2)) - (((ax-q)-(ax))^2+((ay+p+k)-(ay))^2) != 0",
+				"((((ax-q)-(ax))^2+((ay+p+k)-(ay))^2)+(((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2)) - (((ax+p)-(ax))^2+((ay+q)-(ay))^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Côtés égaux inventés",
+							"message": "Compare les trois longueurs : elles sont toutes différentes."
+						},
+						{
+							"answer": "1",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						},
+						{
+							"answer": "2",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2={{eval:(ax+p)-(ax);()}}^2+{{eval:(ay+q)-(ay);()}}^2={{eval:((ax+p)-(ax))^2+((ay+q)-(ay))^2}}$.",
+					"$AC^2={{eval:(ax-q)-(ax);()}}^2+{{eval:(ay+p+k)-(ay);()}}^2={{eval:((ax-q)-(ax))^2+((ay+p+k)-(ay))^2}}$.",
+					"$BC^2={{eval:(ax-q)-(ax+p);()}}^2+{{eval:(ay+p+k)-(ay+q);()}}^2={{eval:((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2}}$.",
+					"Les trois longueurs sont différentes : le triangle n'est pas isocèle.",
+					"Le plus grand carré n'est pas la somme des deux autres : le triangle n'est pas rectangle."
+				]
+			},
+			"hint": "Calcule les carrés des trois longueurs ; compare-les, puis pense au théorème de Pythagore."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $B({{eval:ax+k*q}}\\,;\\,{{eval:ay+k*p}})$ et $C({{eval:ax}}\\,;\\,{{eval:ay}})$ du plan.\n\nQuelle est la nature du triangle $ABC$ ?\n\n```choix\nmelanger: non\n- isocèle, mais pas rectangle\n- rectangle, mais pas isocèle\n- rectangle et isocèle\n- ni isocèle, ni rectangle\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						},
+						{
+							"answer": "2",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						},
+						{
+							"answer": "3",
+							"label": "Côtés égaux manqués",
+							"message": "Compare les trois longueurs : deux côtés sont égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AC^2={{eval:(ax)-(ax+p);()}}^2+{{eval:(ay)-(ay+q);()}}^2={{eval:((ax)-(ax+p))^2+((ay)-(ay+q))^2}}$.",
+					"$BC^2={{eval:(ax)-(ax+k*q);()}}^2+{{eval:(ay)-(ay+k*p);()}}^2={{eval:((ax)-(ax+k*q))^2+((ay)-(ay+k*p))^2}}$.",
+					"$AB^2={{eval:(ax+k*q)-(ax+p);()}}^2+{{eval:(ay+k*p)-(ay+q);()}}^2={{eval:((ax+k*q)-(ax+p))^2+((ay+k*p)-(ay+q))^2}}$.",
+					"$AC^2=BC^2$ : triangle isocèle en $C$.",
+					"Le plus grand carré n'est pas la somme des deux autres : le triangle n'est pas rectangle."
+				]
+			},
+			"hint": "Calcule les carrés des trois longueurs ; compare-les, puis pense au théorème de Pythagore."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $B({{eval:ax}}\\,;\\,{{eval:ay}})$ et $C({{eval:ax-q}}\\,;\\,{{eval:ay+p+k}})$ du plan.\n\nQuelle est la nature du triangle $ABC$ ?\n\n```choix\nmelanger: non\n- isocèle, mais pas rectangle\n- rectangle, mais pas isocèle\n- rectangle et isocèle\n- ni isocèle, ni rectangle\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [
+				"(((ax)-(ax+p))^2+((ay)-(ay+q))^2) - (((ax-q)-(ax))^2+((ay+p+k)-(ay))^2) != 0",
+				"(((ax)-(ax+p))^2+((ay)-(ay+q))^2) - (((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2) != 0",
+				"(((ax-q)-(ax))^2+((ay+p+k)-(ay))^2) - (((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2) != 0",
+				"((((ax)-(ax+p))^2+((ay)-(ay+q))^2)+(((ax-q)-(ax))^2+((ay+p+k)-(ay))^2)) - (((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2) != 0",
+				"((((ax)-(ax+p))^2+((ay)-(ay+q))^2)+(((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2)) - (((ax-q)-(ax))^2+((ay+p+k)-(ay))^2) != 0",
+				"((((ax-q)-(ax))^2+((ay+p+k)-(ay))^2)+(((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2)) - (((ax)-(ax+p))^2+((ay)-(ay+q))^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Côtés égaux inventés",
+							"message": "Compare les trois longueurs : elles sont toutes différentes."
+						},
+						{
+							"answer": "1",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						},
+						{
+							"answer": "2",
+							"label": "Angle droit inventé",
+							"message": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2={{eval:(ax)-(ax+p);()}}^2+{{eval:(ay)-(ay+q);()}}^2={{eval:((ax)-(ax+p))^2+((ay)-(ay+q))^2}}$.",
+					"$BC^2={{eval:(ax-q)-(ax);()}}^2+{{eval:(ay+p+k)-(ay);()}}^2={{eval:((ax-q)-(ax))^2+((ay+p+k)-(ay))^2}}$.",
+					"$AC^2={{eval:(ax-q)-(ax+p);()}}^2+{{eval:(ay+p+k)-(ay+q);()}}^2={{eval:((ax-q)-(ax+p))^2+((ay+p+k)-(ay+q))^2}}$.",
+					"Les trois longueurs sont différentes : le triangle n'est pas isocèle.",
+					"Le plus grand carré n'est pas la somme des deux autres : le triangle n'est pas rectangle."
+				]
+			},
+			"hint": "Calcule les carrés des trois longueurs ; compare-les, puis pense au théorème de Pythagore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		},
+		{
+			"description": "Côtés égaux manqués",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les trois longueurs : deux côtés sont égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés égaux inventés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les trois longueurs : elles sont toutes différentes."
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		},
+		{
+			"description": "Côtés égaux manqués",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les trois longueurs : deux côtés sont égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés égaux inventés",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les trois longueurs : elles sont toutes différentes."
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		},
+		{
+			"description": "Angle droit inventé",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"p": "3",
+				"q": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand carré n'est pas égal à la somme des deux autres : pas d'angle droit."
+			}
+		}
+	]
+}

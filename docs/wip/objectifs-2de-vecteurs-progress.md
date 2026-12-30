@@ -9,9 +9,9 @@ status: en cours (étape 3, modèles)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : étape 3, créer les 67 modèles, groupe par groupe. Groupes 1 à 4 (47 modèles) écrits, vérifiés et vus à l'écran ;
-  suivant : `g5.py`, « Colinéarité, alignement, parallélisme » (8 modèles, O21a à O25b). Cycle, dans `docs/wip/questions/objectifs-2de-vecteurs/` :
-  `gN.py` → `essai.sh gN <dossier> <scratchpad>` (specs, sondes, simulation) → `photos.sh <dossier> <scratchpad> <port>` (base locale, planches à lire).
+- **Prochaine action** : étape 3, les 67 modèles sont écrits, vérifiés (specs, sondes, simulation prod) et vus à l'écran, six dossiers
+  `scripts/questions/2de-objectifs-vecteurs-*`. Suite : PR mergée → David crée les brouillons en prod → commiter les ids → migration
+  de rangement → relecture de David dans `/dev/modeles`. Une fois les ids écrits, corriger les JSON, ne plus relancer les `gN.py`.
 - **En attente de David** : rien.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.

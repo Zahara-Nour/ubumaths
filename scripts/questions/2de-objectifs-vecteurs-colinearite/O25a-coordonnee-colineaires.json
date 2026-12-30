@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-435"
+	},
+	"title": "Trouver une coordonnée : cas 1",
+	"description": "Pour que deux vecteurs soient colinéaires.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{c}}\\\\m\\end{pmatrix}$, où $m$ est un nombre réel.\n\nDétermine $m$ pour que $\\vec{u}$ et $\\vec{v}$ soient colinéaires.\n\n$$m=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"abs(a) != 1",
+				"abs(b) != 1",
+				"abs(a) != abs(b)",
+				"abs(c) != 1",
+				"(b*c/a) - (a*c/b) != 0",
+				"(b*c/a) - (-b*c/a) != 0",
+				"(b*c/a) - (b+c-a) != 0",
+				"(a*c/b) - (-b*c/a) != 0",
+				"(a*c/b) - (b+c-a) != 0",
+				"(-b*c/a) - (b+c-a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c/b}}",
+							"label": "Mauvaise division",
+							"message": "On isole $m$ en divisant par le nombre qui le multiplie."
+						},
+						{
+							"answer": "{{eval:-b*c/a}}",
+							"label": "Signe",
+							"message": "Le déterminant est nul : les deux produits sont égaux, pas opposés."
+						},
+						{
+							"answer": "{{eval:b+c-a}}",
+							"label": "Écart ajouté",
+							"message": "On passe d'un vecteur à l'autre en multipliant, pas en ajoutant."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le déterminant est nul : ${{a}}\\times m-{{b;()}}\\times{{c;()}}=0$.",
+					"Donc ${{a}}m={{eval:b*c}}$, et $m={{eval:b*c/a}}$."
+				]
+			},
+			"hint": "Les deux vecteurs sont colinéaires quand leur déterminant est nul : écris-le avec $m$, puis résous l'équation."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}m\\\\{{c}}\\end{pmatrix}$, où $m$ est un nombre réel.\n\nDétermine $m$ pour que $\\vec{u}$ et $\\vec{v}$ soient colinéaires.\n\n$$m=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"abs(a) != 1",
+				"abs(b) != 1",
+				"abs(a) != abs(b)",
+				"abs(c) != 1",
+				"(a*c/b) - (b*c/a) != 0",
+				"(a*c/b) - (-a*c/b) != 0",
+				"(a*c/b) - (a+c-b) != 0",
+				"(b*c/a) - (-a*c/b) != 0",
+				"(b*c/a) - (a+c-b) != 0",
+				"(-a*c/b) - (a+c-b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*c/a}}",
+							"label": "Mauvaise division",
+							"message": "On isole $m$ en divisant par le nombre qui le multiplie."
+						},
+						{
+							"answer": "{{eval:-a*c/b}}",
+							"label": "Signe",
+							"message": "Le déterminant est nul : les deux produits sont égaux, pas opposés."
+						},
+						{
+							"answer": "{{eval:a+c-b}}",
+							"label": "Écart ajouté",
+							"message": "On passe d'un vecteur à l'autre en multipliant, pas en ajoutant."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le déterminant est nul : ${{a}}\\times{{c;()}}-{{b;()}}\\times m=0$.",
+					"Donc ${{b}}m={{eval:a*c}}$, et $m={{eval:a*c/b}}$."
+				]
+			},
+			"hint": "Les deux vecteurs sont colinéaires quand leur déterminant est nul : écris-le avec $m$, puis résous l'équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{10}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On isole $m$ en divisant par le nombre qui le multiplie."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déterminant est nul : les deux produits sont égaux, pas opposés."
+			}
+		},
+		{
+			"description": "Écart ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On passe d'un vecteur à l'autre en multipliant, pas en ajoutant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{15}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On isole $m$ en divisant par le nombre qui le multiplie."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déterminant est nul : les deux produits sont égaux, pas opposés."
+			}
+		},
+		{
+			"description": "Écart ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On passe d'un vecteur à l'autre en multipliant, pas en ajoutant."
+			}
+		}
+	]
+}
