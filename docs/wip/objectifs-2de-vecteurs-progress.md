@@ -9,13 +9,12 @@ status: en cours (étape 3, modèles)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : les 67 modèles sont rangés en prod et **validés par David le 2026-12-30** (« je valide », aucun commentaire en
-  base) ; simulation de publication verte sur les six dossiers. `scripts/objectifs/chapitres/2-vecteurs.json` est écrit : une fois les
-  modèles publiés, simuler `creer-objectifs-chapitre.ts` (0 refus attendu), faire valider le retrait des 9 séries, les ôter de
-  `scripts/series/chapitres/2-vecteurs.json`, PR, merge, puis David lance l'écriture et le retrait.
-- **En attente de David** : publier les 67 modèles (`publier-lot.ts --publier`, six dossiers).
-- **Séries à retirer (étape 5, à faire valider)** : les 7 « Applications » et les 2 « Problèmes » hors « Pour aller plus loin » ; tous
-  leurs modèles sont dans un objectif.
+- **Prochaine action** : les 67 modèles sont publiés (2026-12-30). PR du fichier des objectifs et du fichier des séries à merger, puis
+  David lance depuis le dépôt principal à jour `creer-objectifs-chapitre.ts` puis `retirer-series-remplacees.ts` (`--fichier
+scripts/objectifs/chapitres/2-vecteurs.json --publier`). Contrôler en base, puis étape 6 (finir).
+- **En attente de David** : ces deux commandes, après le merge.
+- **Séries à retirer (étape 5)** : 9 (7 « Applications », 2 « Problèmes » hors « Pour aller plus loin »), validé par David le 2026-12-30 ;
+  elles ne servent nulle part ailleurs.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs-fichier`.
