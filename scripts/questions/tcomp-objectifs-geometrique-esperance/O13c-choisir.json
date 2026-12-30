@@ -1,0 +1,202 @@
+{
+	"id": "75b00351-8534-491e-a258-fbb291025092",
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "TCOMP-300"
+	},
+	"title": "Utiliser l'espérance d'une loi géométrique : cas 2",
+	"description": "Comparer deux couts moyens pour choisir.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "**Machine A.** Chaque essai coute ${{x}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{ 1 }{ {{m}} }$.\n\n**Machine B.** Chaque essai coute ${{y}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{ 1 }{ {{n}} }$.\n\nOn recommence, de façon indépendante, jusqu'au premier essai réussi. Quelle machine coute le moins en moyenne ?\n\n```choix\n- La machine {{if:m*x < n*y|A|B}}.\n- La machine {{if:m*x < n*y|B|A}}.\n- Les deux se valent.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "5..9"
+				},
+				{
+					"name": "x",
+					"expression": "10..25"
+				},
+				{
+					"name": "y",
+					"expression": "4..9"
+				}
+			],
+			"conditions": ["m*x != n*y", "abs(m*x-n*y) <= 12"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Cette machine coute plus : multiplie le cout d'un essai par le nombre moyen d'essais."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité à tort",
+							"message": "Calcule les deux couts moyens : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"A : ${{m}}$ essais en moyenne, donc ${{m}}\\times{{x}}={{eval:m*x}}$ euros.",
+					"B : ${{n}}$ essais en moyenne, donc ${{n}}\\times{{y}}={{eval:n*y}}$ euros.",
+					"La machine {{if:m*x < n*y|A|B}} coute le moins en moyenne."
+				]
+			},
+			"hint": "Pour chacune, multiplie le nombre moyen d'essais par le cout d'un essai."
+		},
+		{
+			"statement": "**Machine A.** Chaque essai coute ${{eval:n*s}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{ 1 }{ {{m}} }$.\n\n**Machine B.** Chaque essai coute ${{eval:m*s}}~\\unit{€}$ et réussit avec la probabilité $\\dfrac{ 1 }{ {{n}} }$.\n\nOn recommence, de façon indépendante, jusqu'au premier essai réussi. Quelle machine coute le moins en moyenne ?\n\n```choix\n- La machine A.\n- La machine B.\n- Les deux se valent.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "5..8"
+				},
+				{
+					"name": "s",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Moins d'essais",
+							"message": "Il lui faut moins d'essais, mais chacun coute plus cher : calcule les deux couts moyens."
+						},
+						{
+							"answer": "1",
+							"label": "Essai moins cher",
+							"message": "Chaque essai coute moins cher, mais il en faut plus : calcule les deux couts moyens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"A : ${{m}}$ essais en moyenne, donc ${{m}}\\times{{eval:n*s}}={{eval:m*n*s}}$ euros.",
+					"B : ${{n}}$ essais en moyenne, donc ${{n}}\\times{{eval:m*s}}={{eval:m*n*s}}$ euros.",
+					"Les deux machines coutent autant en moyenne."
+				]
+			},
+			"hint": "Pour chacune, multiplie le nombre moyen d'essais par le cout d'un essai."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"n": "5",
+				"x": "18",
+				"y": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"n": "5",
+				"x": "18",
+				"y": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette machine coute plus : multiplie le cout d'un essai par le nombre moyen d'essais."
+			}
+		},
+		{
+			"description": "Égalité à tort",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"n": "5",
+				"x": "18",
+				"y": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les deux couts moyens : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"n": "7",
+				"s": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moins d'essais",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"n": "7",
+				"s": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il lui faut moins d'essais, mais chacun coute plus cher : calcule les deux couts moyens."
+			}
+		},
+		{
+			"description": "Essai moins cher",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"n": "7",
+				"s": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque essai coute moins cher, mais il en faut plus : calcule les deux couts moyens."
+			}
+		}
+	]
+}

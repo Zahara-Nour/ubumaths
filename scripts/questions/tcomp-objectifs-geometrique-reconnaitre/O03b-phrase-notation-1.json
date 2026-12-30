@@ -1,0 +1,285 @@
+{
+	"id": "9872b8ff-d213-4480-9c7e-b12e03acd690",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "De la phrase à la notation, pour un temps d'attente : cas 1",
+	"description": "« Plus de », « au moins », « les k premiers essais échouent ».",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On appelle un standard jusqu'à obtenir une réponse, et $X$ est le nombre d'appels.\n\nLa probabilité qu'il faille **plus de** ${{k}}$ appels s'écrit :\n\n```choix\n- $P(X> {{k}})$\n- $P(X\\geqslant {{k}})$\n- $P(X\\leqslant {{k}})$\n- $P(X< {{k}})$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Borne",
+							"message": "La valeur ${{k}}$ ne convient pas : l'inégalité doit être stricte."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sens et borne",
+							"message": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais sens",
+							"message": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus de ${{k}}$ appels : ${{eval:k+1}}$, ${{eval:k+2}}$, et ainsi de suite.",
+					"Pour $X={{k}}$, l'évènement n'est pas réalisé : l'inégalité est stricte. On écrit $P(X> {{k}})$"
+				]
+			},
+			"hint": "L'évènement est-il réalisé quand $X$ vaut exactement ${{k}}$ ?"
+		},
+		{
+			"statement": "On lance un dé jusqu'à obtenir un $6$, et $X$ est le nombre de lancers.\n\nLa probabilité qu'il faille **au moins** ${{k}}$ lancers s'écrit :\n\n```choix\n- $P(X> {{k}})$\n- $P(X\\geqslant {{k}})$\n- $P(X\\leqslant {{k}})$\n- $P(X< {{k}})$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Borne",
+							"message": "La valeur ${{k}}$ convient aussi : l'inégalité doit être large."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sens",
+							"message": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais sens et borne",
+							"message": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins ${{k}}$ lancers : ${{k}}$, ${{eval:k+1}}$, et ainsi de suite.",
+					"Pour $X={{k}}$, l'évènement est réalisé : l'inégalité est large. On écrit $P(X\\geqslant {{k}})$"
+				]
+			},
+			"hint": "L'évènement est-il réalisé quand $X$ vaut exactement ${{k}}$ ?"
+		},
+		{
+			"statement": "Un archer tire jusqu'à atteindre le centre, et $X$ est le nombre de tirs.\n\nLa probabilité que ses ${{k}}$ premiers tirs **manquent** le centre s'écrit :\n\n```choix\n- $P(X> {{k}})$\n- $P(X\\geqslant {{k}})$\n- $P(X\\leqslant {{k}})$\n- $P(X< {{k}})$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Borne",
+							"message": "La valeur ${{k}}$ ne convient pas : l'inégalité doit être stricte."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sens et borne",
+							"message": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais sens",
+							"message": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si les ${{k}}$ premiers tirs sont manqués, le premier tir au centre vient après : au plus tôt au tir ${{eval:k+1}}$.",
+					"Pour $X={{k}}$, l'évènement n'est pas réalisé : l'inégalité est stricte. On écrit $P(X> {{k}})$"
+				]
+			},
+			"hint": "L'évènement est-il réalisé quand $X$ vaut exactement ${{k}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur $7$ ne convient pas : l'inégalité doit être stricte."
+			}
+		},
+		{
+			"description": "Mauvais sens et borne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur $7$ convient aussi : l'inégalité doit être large."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+			}
+		},
+		{
+			"description": "Mauvais sens et borne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur $4$ ne convient pas : l'inégalité doit être stricte."
+			}
+		},
+		{
+			"description": "Mauvais sens et borne",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est dans l'autre sens : il faut beaucoup d'essais, donc un grand $X$."
+			}
+		}
+	]
+}
