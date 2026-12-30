@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : proposer les paquets du groupe « Arbres pondérés ».
-- **En attente de David** : rien.
+- **Prochaine action** : après la validation, les paquets du groupe « Tests de dépistage ».
+- **En attente de David** : valider les paquets du groupe « Arbres pondérés ».
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -197,3 +197,31 @@ modèles des paquets de 1re spé, tous de niveau 2de ; dans 13 et 19, quelques-u
 (mêle 15 et 16), `f1a41dfa` (cours ; à revoir au groupe « Arbres pondérés »), `2c0bc696` (3e, « ou »), `d4e19afb` et
 `6fc7ef68` (chapitre `2de-tableaux-croises`). `23b6bb77` et `94b22887` (tests de dépistage) : à revoir au dernier groupe.
 Aucun modèle publié n'est modifié.
+
+**Arbres pondérés : proposé le 2026-12-30, pas encore validé.** 7 modèles à créer. Aucun modèle publié n'est modifié.
+
+20. Construire un arbre pondéré
+    - M'entraîner : `1317fe6f`, `b28f4a68`.
+    - Me tester : `1317fe6f`, `4bea8daf`, `73bd7b5d` (comme en 1re spé).
+21. Quelle probabilité est écrite sur une branche
+    - M'entraîner : `832ca79c`, et le modèle neuf.
+    - Me tester : `832ca79c` (choisir la notation) ; à créer : en situation, choisir la phrase juste (erreurs : « et » au lieu
+      de « sachant », conditionnement inversé).
+22. Probabilité qui manque sur une branche
+    - M'entraîner : `9d7c4d98`, et le modèle neuf.
+    - Me tester : `9d7c4d98` (deux branches) ; à créer : un nœud à trois branches.
+23. Probabilité d'un chemin
+    - M'entraîner : `253004ec`, `1cfc575d`, et le modèle neuf.
+    - Me tester : `1cfc575d` ; à créer : en situation, arbre donné, question posée par une phrase sans notation.
+24. Retrouver la probabilité d'une branche
+    - M'entraîner : `d7507e78`, et les deux modèles neufs.
+    - Me tester, à créer : la branche cherchée est au second niveau ; elle est au premier niveau (erreur : multiplier au lieu
+      de diviser).
+25. Deux tirages à la suite
+    - M'entraîner : `38fe4cd5`, et les deux modèles neufs.
+    - Me tester, à créer : sans remise (erreur : mêmes probabilités au second tirage) ; avec remise. Un seul chemin à chaque
+      fois : additionner plusieurs chemins n'est pas un attendu de 2de.
+
+`d7507e78` a une variation sur trois de simple lecture : seulement pour s'entraîner. Écartés : `6ddd7dfc` (une variation sur
+quatre en fonction de n ; sert en Terminale), `f11b9fd9` et `f1a41dfa` (cours), `6dd2f133` (probabilités totales, pas de
+niveau 2de).
