@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : proposer les paquets du groupe « Colinéarité », puis du dernier (groupes 1 à 4 validés).
-- **En attente de David** : la validation des paquets du groupe « Colinéarité, alignement, parallélisme ».
+- **Prochaine action** : une fois le groupe 6 validé (1 à 5 le sont), étape 3 : créer les 67 modèles, groupe par groupe.
+- **En attente de David** : la validation des paquets du groupe « Résoudre un problème de géométrie ».
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -203,7 +203,7 @@ Pas pris : `89f3b8dd` et `35f4b5cb` (3e, questions de méthode), `d4db2207` et `
 
 `cf08f061`, `576e8aed` et `59f818c4` servent aussi aux Préparations de 1re spé, `11bce2bf` à des grands prix : rien à y modifier.
 
-**Colinéarité, alignement, parallélisme : proposé le 2026-12-30, à valider.** 8 modèles à créer.
+**Colinéarité, alignement, parallélisme : validé par David le 2026-12-30.** 8 modèles à créer.
 
 Les questions « oui ou non » publiées se réussissent une fois sur deux au hasard : « Me tester » fait cocher **toutes** les bonnes
 réponses d'une liste.
@@ -230,3 +230,29 @@ réponses d'une liste.
 
 `6514d084` et `f53ad892` servent aussi au chapitre `2de-droites`, `84227334` et `6514d084` à la Préparation de Tle spé : rien à y
 modifier. Pas pris : `2533b84a`, `7a3b209d`, `6564c2bf` (chapitre `2de-droites`).
+
+**Résoudre un problème de géométrie : proposé le 2026-12-30, à valider.** 12 modèles à créer.
+
+26. Trouver le quatrième sommet d'un parallélogramme
+    - M'entraîner : `9bc52d3e`, O26a, O26b.
+    - Me tester, à créer : O26a, D tel que ABCD soit un parallélogramme ; O26b, un autre ordre de lettres, ou un autre sommet
+      à trouver.
+27. Nature d'un triangle
+    - M'entraîner : `f60d5079`, `576e8aed`, O27a, O27b.
+    - Me tester, à créer, même énoncé et mêmes choix (isocèle, rectangle, les deux, ni l'un ni l'autre), sans étapes : O27a,
+      triangle rectangle, isocèle ou non ; O27b, triangle non rectangle, isocèle ou non.
+28. Nature d'un quadrilatère
+    - M'entraîner : `67c491ca`, `f60d5079`, O28a, O28b.
+    - Me tester, à créer, même énoncé (« la réponse la plus précise ») et mêmes choix, sans étapes : O28a, parallélogramme,
+      trapèze ou ni l'un ni l'autre ; O28b, rectangle, losange ou carré.
+29. Point sur un cercle ou sur une médiatrice
+    - M'entraîner : `576e8aed`, O29a, O29b.
+    - Me tester, à créer, « coche tous les points qui sont sur… » : O29a, un cercle donné par son centre et un point ; O29b, la
+      médiatrice d'un segment.
+30. Choisir la méthode adaptée
+    - M'entraîner : `bfc9252f`, O30a à O30d.
+    - Me tester, à créer, mêmes choix partout (déterminant, longueurs, égalité de deux vecteurs, relation de Chasles) : O30a,
+      alignement ou parallélisme ; O30b, parallélogramme ; O30c, triangle rectangle ou isocèle, cercle, médiatrice ; O30d,
+      une figure sans coordonnées.
+
+Total des six groupes : 67 modèles à créer.
