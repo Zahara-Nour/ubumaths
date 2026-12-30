@@ -1,21 +1,16 @@
 ---
 title: Lot d'écarts « rangement-et-test-instable »
 date: 2026-12-30
-status: en cours
+status: terminé (#4874)
 ---
 
 # Lot `rangement-et-test-instable` (L282, L283, L284, L286)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, avant la PR._
+_Mis à jour le 2026-12-30, après #4874._
 
-- **État** : les quatre écarts sont corrigés sur la branche, tests verts.
-- **Prochaine action** : PR, CI, merge ; puis barrer L282, L283, L284, L286 au registre, `fait` dans
-  `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : rien.
-- **Pièges en cours** : la preuve de L284 au registre cherche « courbe-scene » dans la sonde.
-- **Worktree / branche** : `ubumaths-wt-ecarts-rangement-et-test-instable`, `fix/ecarts-rangement-et-test-instable`.
+- **État** : lot clos, les quatre écarts sont barrés au registre. Rien à reprendre.
 
 ## Ce qui a été trouvé et fait
 
