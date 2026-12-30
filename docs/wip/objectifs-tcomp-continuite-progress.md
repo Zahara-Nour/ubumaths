@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 3, 27 modèles écrits, à créer en prod
+status: étape 3, 27 brouillons en prod, à ranger puis à relire
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
@@ -10,9 +10,9 @@ status: étape 3, 27 modèles écrits, à créer en prod
 
 - **État** : liste (30 objectifs) et paquets validés le 2026-12-30 ; les 27 modèles neufs sont écrits
   (`scripts/questions/tcomp-objectifs-continuite-*`), specs vertes, toutes les variations vues à l'écran (iPhone).
-- **Prochaine action** : PR #4901 mergée. Une fois les brouillons créés en prod : commiter les ids, migration de rangement
-  (`scripts/questions/migration-rangement.ts`), relecture dans `/dev/modeles`, publication ; ensuite étape 4.
-- **En attente de David** : lancer la création des 27 brouillons en prod (`create-questions.ts --publier`, six dossiers).
+- **Prochaine action** : les 27 brouillons sont en prod (ids commités) ; migration de rangement `20261230154736` à merger puis
+  `pnpm db:migrate`, relecture dans `/dev/modeles`, publication par David (`publier-lot.ts`) ; ensuite étape 4.
+- **En attente de David** : relire les 27 modèles dans `/dev/modeles` une fois la migration appliquée.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-ids`, branche `feat/objectifs-tcomp-continuite-ids`.
 
