@@ -207,3 +207,26 @@ describe('grille à traverser : dans la question (FillBlanksInput)', () => {
 		expect(props.values[0]).toBe(ecrireChemin(bon));
 	});
 });
+
+describe('grille à traverser : la largeur (écart E127)', () => {
+	const DESSIN = parseTraverserContent(['grille: 4 x 3', 'solution: oui'].join('\n'));
+	const LARGEUR_VOULUE = 4 * 6.5 * 16;
+
+	/** Un cadre flex réglé sur son contenu, comme sur la fiche d'aide du bloc */
+	async function largeurDans(cadre: number, minWidth: string) {
+		const main = mainElement();
+		main.style.cssText = `display: flex; justify-content: center; width: ${cadre}px`;
+		const contenu = main.appendChild(document.createElement('div'));
+		contenu.style.minWidth = minWidth;
+		await render(Traverser, { target: contenu, props: { node: DESSIN } });
+		return contenu.querySelector('.traverser-grille')!.getBoundingClientRect().width;
+	}
+
+	it('cadre réglé sur son contenu : la grille prend sa largeur, pas zéro', async () => {
+		expect(await largeurDans(800, '0')).toBeCloseTo(LARGEUR_VOULUE, 0);
+	});
+
+	it('cadre plus étroit que la grille : elle rétrécit, sans déborder', async () => {
+		expect(await largeurDans(300, 'auto')).toBeCloseTo(300, 0);
+	});
+});

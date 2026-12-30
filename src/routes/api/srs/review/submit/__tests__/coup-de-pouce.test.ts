@@ -13,6 +13,8 @@ const ensureProgrammeDeckCard = vi.hoisted(() => vi.fn());
 
 vi.mock('#lib/server/srs/fsrs-actions.ts', () => ({ applyFsrsReview }));
 vi.mock('#lib/server/srs/programme-deck.ts', () => ({ ensureProgrammeDeckCard }));
+// Écrit au client service : sans ce double, chaque test part sur le réseau (L283)
+vi.mock('#lib/server/srs/review-session-stats.ts', () => ({ recordReviewSessionCard: vi.fn() }));
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireAuth: async () => ({ user: { id: ELEVE }, profile: { role: 'student' } })
 }));

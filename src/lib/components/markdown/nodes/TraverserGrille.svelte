@@ -133,66 +133,73 @@
 	>
 {/snippet}
 
-<div
-	bind:this={racine}
-	class="traverser-grille mx-auto"
-	class:traverser-juste={verdict === true}
-	class:traverser-faux={verdict === false}
-	style:--traverser-colonnes={grille.colonnes}
-	role={interactive ? 'group' : 'img'}
-	aria-label={interactive
-		? (label ?? description)
-		: `${label ? `${label}. ` : ''}${description}${cheminDecrit}`}
->
-	<p class="traverser-bout" aria-hidden="true">
-		Départ <strong>{ecrireNombre(grille.depart)}</strong> ↓
-	</p>
-	<div class="traverser-cases" class:traverser-quatre={grille.colonnes === 4}>
-		{#each grille.cases as contenuCase, rang (rang)}
-			{@const c = caseDuRang(rang, grille.colonnes)}
-			{@const k = cle(c)}
-			{@const classes = [
-				'traverser-case',
-				estControle(contenuCase) && 'traverser-controle',
-				rangs.has(k) && 'traverser-pris',
-				faute !== null && cle(faute) === k && 'traverser-fautive',
-				surAttendu.has(k) && 'traverser-attendu',
-				touchable.has(k) && 'traverser-touchable'
-			]
-				.filter(Boolean)
-				.join(' ')}
-			{#if interactive}
-				{@const ici = arret.ligne === c.ligne && arret.col === c.col}
-				<button
-					type="button"
-					class={classes}
-					data-traverser-case={k}
-					data-traverser-focus={ici ? '' : undefined}
-					tabindex={ici ? 0 : -1}
-					aria-label={caseDite(c, rang)}
-					aria-pressed={rangs.has(k)}
-					aria-disabled={!touchable.has(k)}
-					aria-current={derniere === k ? 'step' : undefined}
-					onclick={() => onClick(c)}
-					onkeydown={(event) => onKeydown(event, c)}
-				>
-					{@render contenu(rang, k)}
-				</button>
-			{:else}
-				<span class={classes} data-traverser-case={k}>{@render contenu(rang, k)}</span>
-			{/if}
-		{/each}
+<div class="traverser-place" style:--traverser-colonnes={grille.colonnes}>
+	<div
+		bind:this={racine}
+		class="traverser-grille"
+		class:traverser-juste={verdict === true}
+		class:traverser-faux={verdict === false}
+		role={interactive ? 'group' : 'img'}
+		aria-label={interactive
+			? (label ?? description)
+			: `${label ? `${label}. ` : ''}${description}${cheminDecrit}`}
+	>
+		<p class="traverser-bout" aria-hidden="true">
+			Départ <strong>{ecrireNombre(grille.depart)}</strong> ↓
+		</p>
+		<div class="traverser-cases" class:traverser-quatre={grille.colonnes === 4}>
+			{#each grille.cases as contenuCase, rang (rang)}
+				{@const c = caseDuRang(rang, grille.colonnes)}
+				{@const k = cle(c)}
+				{@const classes = [
+					'traverser-case',
+					estControle(contenuCase) && 'traverser-controle',
+					rangs.has(k) && 'traverser-pris',
+					faute !== null && cle(faute) === k && 'traverser-fautive',
+					surAttendu.has(k) && 'traverser-attendu',
+					touchable.has(k) && 'traverser-touchable'
+				]
+					.filter(Boolean)
+					.join(' ')}
+				{#if interactive}
+					{@const ici = arret.ligne === c.ligne && arret.col === c.col}
+					<button
+						type="button"
+						class={classes}
+						data-traverser-case={k}
+						data-traverser-focus={ici ? '' : undefined}
+						tabindex={ici ? 0 : -1}
+						aria-label={caseDite(c, rang)}
+						aria-pressed={rangs.has(k)}
+						aria-disabled={!touchable.has(k)}
+						aria-current={derniere === k ? 'step' : undefined}
+						onclick={() => onClick(c)}
+						onkeydown={(event) => onKeydown(event, c)}
+					>
+						{@render contenu(rang, k)}
+					</button>
+				{:else}
+					<span class={classes} data-traverser-case={k}>{@render contenu(rang, k)}</span>
+				{/if}
+			{/each}
+		</div>
+		<p class="traverser-bout traverser-sortie" aria-hidden="true">
+			↓ Sortie <strong>{ecrireNombre(grille.cible)}</strong>
+		</p>
 	</div>
-	<p class="traverser-bout traverser-sortie" aria-hidden="true">
-		↓ Sortie <strong>{ecrireNombre(grille.cible)}</strong>
-	</p>
 </div>
 
 <style>
+	/* La piste donne sa largeur à la grille : `container-type: inline-size` lui retire la sienne,
+	   elle tombait à zéro dans un cadre réglé sur son contenu. Minimum 0 : elle rétrécit. */
+	.traverser-place {
+		display: grid;
+		grid-template-columns: minmax(0, calc(var(--traverser-colonnes) * 6.5rem));
+		justify-content: center;
+	}
+
 	.traverser-grille {
 		container-type: inline-size;
-		width: 100%;
-		max-width: calc(var(--traverser-colonnes) * 6.5rem);
 	}
 
 	.traverser-cases {
