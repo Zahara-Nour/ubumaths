@@ -8,12 +8,11 @@ _Mis à jour le 2026-12-30, après la PR #4907 (lot A) mergée._
   images) et des modèles de questions (rangement, points, images), restauration comprise. Pas de
   migration. Pas encore en prod : la page servira après le prochain `deploy:prod`. Lot B (sauvegarde
   de nuit du Mac mini) : phase 0 pas validée, aucun code.
-- **Prochaine action** : poser à David la question en attente n° 1 ; puis lot B, les quatre
-  questions ouvertes, une par message, avant d'ouvrir un worktree.
-- **En attente de David** : (1) garder ou non le choix « un modèle que l'éditeur refuserait revient
-  quand même, avec un avertissement » (section « Lot A », point « À confirmer ») ; (2) lot B :
-  validation de la phase 0 mise à jour, durée de conservation, mot de passe du chiffrement, Time
-  Machine (section « Questions ouvertes »).
+- **Prochaine action** : lot B, les quatre questions ouvertes, une par message, avant d'ouvrir un
+  worktree.
+- **En attente de David** : lot B : validation de la phase 0 mise à jour, durée de conservation, mot
+  de passe du chiffrement, Time Machine (section « Questions ouvertes »). La question du lot A est
+  tranchée (avertissement gardé).
 - **Pièges en cours** : une restauration ne s'essaie que sur la base LOCALE, jamais en prod. Lot B :
   la procédure à trois fichiers de septembre ne suffit plus telle quelle ; la politique de
   confidentialité parle des sauvegardes (section « Recontrôlé le 2026-12-30 »).
@@ -99,7 +98,7 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   et relançable ; points remis si « remplacer » est refusé ; marqueur de dossier vide ignoré et tout
   fichier du compartiment sauvegardé ; SVG remis seulement côté exercices ; page tolérante à un
   stockage illisible. Non fait, assumé : références relues à chaque lot (72 lots, mesuré court).
-- **À confirmer par David** : l'audit de sécurité demandait de repasser chaque modèle restauré par
+- **Tranché par David le 2026-12-30 : l'avertissement est gardé** (pas de refus). Rappel : l'audit de sécurité demandait de repasser chaque modèle restauré par
   le schéma de l'éditeur. Non fait : 2 modèles réels sur 7 132 (un publié à plus de 50 variations,
   un à énoncé vide) ne reviendraient plus. À la place, ils reviennent avec un avertissement dans le
   bilan. Si David préfère le refus, c'est `editorRefusal` dans `question-backup.ts` : passer de
@@ -137,3 +136,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 - 2026-12-30 — Lot A : phase 0 validée, worktree ouvert, code, tests (unitaires et intégration),
   vérification de bout en bout sur la base locale, doc système, revues lancées.
 - 2026-12-30 — PR #4907 mergée (lot A). Reste la question de l'éditeur, puis le lot B.
+- 2026-12-30 — David tranche : un modèle que l'éditeur refuserait revient avec un avertissement.
+  Recommandations données pour le lot B, ses quatre questions restent à poser une par une.
