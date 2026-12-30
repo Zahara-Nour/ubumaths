@@ -1,0 +1,579 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TCOMP-378"
+	},
+	"title": "Interpréter une limite : cas 3",
+	"description": "Coût moyen, dilution : quotient, sans forme indéterminée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique des jouets. Quand elle en fabrique $x$, le coût moyen d'un jouet est égal à $C(x)={{a}}+\\dfrac{ {{b}} }{x}$ euros.\n\n$\\displaystyle\\lim_{x\\to+\\infty}C(x)=?$\n\nCela signifie que :\n\n```choix\n- pour une très grosse production, un jouet coûte environ ${{a}}$ euros\n- pour une très grosse production, un jouet ne coûte presque rien\n- le coût moyen d'un jouet augmente sans limite\n- la production totale coûte environ ${{a}}$ euros\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "n",
+					"expression": "3..30"
+				},
+				{
+					"name": "b",
+					"expression": "eval:100*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "C'est le quotient qui tend vers $0$ : il reste ${{a}}$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Quotient",
+							"message": "Un nombre fixe divisé par un nombre de plus en plus grand tend vers $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite nulle",
+							"message": "Le coût moyen se rapproche de ${{a}}$ euros, pas de $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Limite infinie",
+							"message": "Une limite infinie voudrait dire cela : relis la limite que tu as trouvée."
+						},
+						{
+							"answer": "3",
+							"label": "Coût total",
+							"message": "$C(x)$ est le coût moyen d'un seul jouet, pas le coût total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $+\\infty$, le quotient tend vers $0$, donc $C(x)$ tend vers ${{a}}$.",
+					"Pour une très grosse production, les frais fixes sont partagés entre tous les jouets : chacun coûte environ ${{a}}$ euros."
+				]
+			},
+			"hint": "Que devient ${{b}}$ divisé par un nombre très grand ?"
+		},
+		{
+			"statement": "On verse $x$ centilitres d'eau dans un verre de sirop. La concentration en sucre, en grammes par centilitre, est alors $C(x)=\\dfrac{ {{a}} }{x+{{b}}}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}C(x)=?$\n\nCela signifie que :\n\n```choix\n- avec beaucoup d'eau, la boisson n'est presque plus sucrée\n- avec beaucoup d'eau, la boisson est de plus en plus sucrée\n- la concentration en sucre ne change pas quand on ajoute de l'eau\n- il n'y a plus d'eau dans le verre\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..60"
+				},
+				{
+					"name": "b",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Valeur en 0",
+							"message": "C'est la concentration avant d'ajouter de l'eau : ici, $x$ tend vers $+\\infty$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Dénominateur",
+							"message": "C'est le dénominateur qui tend vers $+\\infty$, pas le quotient."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite infinie",
+							"message": "Une limite infinie voudrait dire cela : relis la limite que tu as trouvée."
+						},
+						{
+							"answer": "2",
+							"label": "Constante",
+							"message": "La concentration change : elle se rapproche de $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise grandeur",
+							"message": "$C(x)$ est la concentration en sucre, pas la quantité d'eau."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur tend vers $+\\infty$, donc $C(x)$ tend vers $0$.",
+					"Avec beaucoup d'eau, la concentration en sucre devient presque nulle : la boisson n'est presque plus sucrée."
+				]
+			},
+			"hint": "Que devient ${{a}}$ divisé par un nombre très grand ?"
+		},
+		{
+			"statement": "Un atelier fabrique $x$ litres de peinture par jour, avec $x>0$. Le coût moyen d'un litre, en euros, est $C(x)={{a}}+\\dfrac{ {{b}} }{x}$.\n\nQuand $x$ tend vers $0$, $C(x)$ tend vers $?$.\n\nCela signifie que :\n\n```choix\n- pour une toute petite production, un litre coûte extrêmement cher\n- pour une toute petite production, un litre ne coûte presque rien\n- pour une toute petite production, un litre coûte environ ${{a}}$ euros\n- quand l'atelier ne produit rien, il ne dépense rien\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "n",
+					"expression": "3..30"
+				},
+				{
+					"name": "b",
+					"expression": "eval:10*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Mauvais côté",
+							"message": "C'est la limite pour une très grosse production. Ici, on divise par un nombre très proche de $0$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient",
+							"message": "Diviser par un nombre positif très proche de $0$ donne un nombre très grand."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite nulle",
+							"message": "Le coût moyen devient très grand, pas très petit."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais côté",
+							"message": "C'est ce qui se passe pour une très grosse production."
+						},
+						{
+							"answer": "3",
+							"label": "Coût total",
+							"message": "$C(x)$ est le coût moyen d'un litre, pas la dépense totale."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ est positif et tend vers $0$, le quotient tend vers $+\\infty$, donc $C(x)$ aussi.",
+					"Pour une toute petite production, les frais fixes sont partagés entre très peu de litres : chacun coûte extrêmement cher."
+				]
+			},
+			"hint": "Calcule ${{b}}$ divisé par $0{,}1$, puis par $0{,}01$ : que se passe-t-il ?"
+		},
+		{
+			"statement": "La carte d'une piscine coûte ${{b}}$ euros par an ; avec elle, chaque entrée coûte ${{a}}$ euros. Pour $x$ entrées dans l'année, le prix moyen d'une entrée est $P(x)=\\dfrac{ {{b}} }{x}+{{a}}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}P(x)=?$\n\nCela signifie que :\n\n```choix\n- en venant très souvent, on paie environ ${{a}}$ euros par entrée\n- en venant très souvent, on ne paie presque plus rien par entrée\n- le prix moyen d'une entrée augmente sans limite\n- dans l'année, on paie environ ${{a}}$ euros en tout\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "20..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "C'est le quotient qui tend vers $0$ : il reste ${{a}}$."
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Valeur en 1",
+							"message": "C'est le prix pour une seule entrée : ici, $x$ tend vers $+\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite nulle",
+							"message": "Le prix moyen se rapproche de ${{a}}$ euros, pas de $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Limite infinie",
+							"message": "Une limite infinie voudrait dire cela : relis la limite que tu as trouvée."
+						},
+						{
+							"answer": "3",
+							"label": "Prix total",
+							"message": "$P(x)$ est le prix moyen d'une seule entrée, pas la dépense de l'année."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $+\\infty$, le quotient tend vers $0$, donc $P(x)$ tend vers ${{a}}$.",
+					"En venant très souvent, le prix de la carte est partagé entre toutes les entrées : chacune revient à environ ${{a}}$ euros."
+				]
+			},
+			"hint": "Que devient ${{b}}$ divisé par un nombre très grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "24",
+				"b": "2400"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "24",
+				"b": "2400"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le quotient qui tend vers $0$ : il reste $2$."
+			}
+		},
+		{
+			"description": "Quotient (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "24",
+				"b": "2400"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre fixe divisé par un nombre de plus en plus grand tend vers $0$."
+			}
+		},
+		{
+			"description": "Limite nulle (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "24",
+				"b": "2400"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coût moyen se rapproche de $2$ euros, pas de $0$."
+			}
+		},
+		{
+			"description": "Limite infinie (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "24",
+				"b": "2400"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une limite infinie voudrait dire cela : relis la limite que tu as trouvée."
+			}
+		},
+		{
+			"description": "Coût total (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "24",
+				"b": "2400"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C \\left( x \\right)$ est le coût moyen d'un seul jouet, pas le coût total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "18",
+				"b": "7"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "18",
+				"b": "7"
+			},
+			"answers": ["\\frac{18}{7}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la concentration avant d'ajouter de l'eau : ici, $x$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Dénominateur (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "18",
+				"b": "7"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui tend vers $+\\infty$, pas le quotient."
+			}
+		},
+		{
+			"description": "Limite infinie (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "18",
+				"b": "7"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une limite infinie voudrait dire cela : relis la limite que tu as trouvée."
+			}
+		},
+		{
+			"description": "Constante (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "18",
+				"b": "7"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La concentration change : elle se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Mauvaise grandeur (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "18",
+				"b": "7"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C \\left( x \\right)$ est la concentration en sucre, pas la quantité d'eau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"b": "30"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"b": "30"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite pour une très grosse production. Ici, on divise par un nombre très proche de $0$."
+			}
+		},
+		{
+			"description": "Quotient (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"b": "30"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre positif très proche de $0$ donne un nombre très grand."
+			}
+		},
+		{
+			"description": "Limite nulle (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"b": "30"
+			},
+			"answers": ["+\\infty", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coût moyen devient très grand, pas très petit."
+			}
+		},
+		{
+			"description": "Mauvais côté (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"b": "30"
+			},
+			"answers": ["+\\infty", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui se passe pour une très grosse production."
+			}
+		},
+		{
+			"description": "Coût total (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"n": "3",
+				"b": "30"
+			},
+			"answers": ["+\\infty", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C \\left( x \\right)$ est le coût moyen d'un litre, pas la dépense totale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "59"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "59"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le quotient qui tend vers $0$ : il reste $4$."
+			}
+		},
+		{
+			"description": "Valeur en 1 (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "59"
+			},
+			"answers": ["63", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix pour une seule entrée : ici, $x$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Limite nulle (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "59"
+			},
+			"answers": ["4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix moyen se rapproche de $4$ euros, pas de $0$."
+			}
+		},
+		{
+			"description": "Limite infinie (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "59"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une limite infinie voudrait dire cela : relis la limite que tu as trouvée."
+			}
+		},
+		{
+			"description": "Prix total (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "59"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( x \\right)$ est le prix moyen d'une seule entrée, pas la dépense de l'année."
+			}
+		}
+	]
+}

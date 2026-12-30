@@ -1,0 +1,329 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TCOMP-231"
+	},
+	"title": "Étudier le signe d'une dérivée : cas 4",
+	"description": "Dérivée donnée, avec une exponentielle.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ dérivable sur $\\mathbb{R}$ a pour dérivée $f'(x)=\\left({{a}}x{{eval:-a*r;+}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive : $f'(x)$ est du signe de ${{a}}x{{eval:-a*r;+}}$.",
+					"Ce facteur s'annule en ${{r}}$ ; il est {{if:a>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Une exponentielle est toujours strictement positive : cherche le signe de l'autre facteur."
+		},
+		{
+			"statement": "Une fonction $f$ dérivable sur $\\mathbb{R}$ a pour dérivée $f'(x)=\\left({{eval:s*x^2-s*(p+q)*x+s*p*q}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: ?{{if:s>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: ?{{if:-s>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: ?{{if:s>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-4..3"
+				},
+				{
+					"name": "h",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive : $f'(x)$ est du signe du trinôme.",
+					"Ses racines sont ${{p}}$ et ${{q}}$ ; il est {{if:s>0|négatif|positif}} entre les racines, {{if:s>0|positif|négatif}} ailleurs.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:s>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:-s>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:s>0|+|-}}\n```"
+				]
+			},
+			"hint": "Une exponentielle est toujours strictement positive : cherche le signe de l'autre facteur."
+		},
+		{
+			"statement": "Une fonction $f$ dérivable sur $\\mathbb{R}$ a pour dérivée $f'(x)={{a}}\\left(\\mathrm{e}^{ x{{eval:-r;+}} }-1\\right)$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						},
+						{
+							"answer": "0",
+							"label": "Exposant nul",
+							"message": "L'exponentielle vaut $1$ quand son exposant est nul : résous $x{{eval:-r;+}}=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ x{{eval:-r;+}} }=1$ quand $x{{eval:-r;+}}=0$, donc $f'(x)$ s'annule en ${{r}}$.",
+					"Avant ${{r}}$, l'exponentielle est plus petite que $1$ ; après, elle est plus grande. On multiplie par ${{a}}$ : $f'(x)$ est {{if:a>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Une exponentielle est toujours strictement positive : cherche le signe de l'autre facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"r": "3",
+				"k": "-3"
+			},
+			"answers": ["3", "+", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"r": "3",
+				"k": "-3"
+			},
+			"answers": ["-3", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"r": "3",
+				"k": "-3"
+			},
+			"answers": ["3", "-", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"p": "1",
+				"h": "3",
+				"k": "3",
+				"q": "4"
+			},
+			"answers": ["1", "4", "-", "+", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"p": "1",
+				"h": "3",
+				"k": "3",
+				"q": "4"
+			},
+			"answers": ["4", "4", "-", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"p": "1",
+				"h": "3",
+				"k": "3",
+				"q": "4"
+			},
+			"answers": ["1", "1", "-", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"p": "1",
+				"h": "3",
+				"k": "3",
+				"q": "4"
+			},
+			"answers": ["1", "4", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"r": "-3"
+			},
+			"answers": ["-3", "+", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"r": "-3"
+			},
+			"answers": ["3", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Exposant nul (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"r": "-3"
+			},
+			"answers": ["0", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle vaut $1$ quand son exposant est nul : résous $x + 3 = 0$."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"r": "-3"
+			},
+			"answers": ["-3", "-", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 39 faits
+status: 111 chapitres, 40 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -76,7 +76,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `2de-fonctions-de-reference`        | 2      | Se faire un répertoire de courbes : les fonctions de référence                                     | fait (#4888, 2026-12-30)                      | `2-fonctions-de-reference` · `aef53772`               |
 | `2de-droites`                       | 2      | Décrire une droite par un calcul : les équations de droites                                        | fait (#4891, 2026-12-30)                      | `2-droites` · `468e3166`                              |
 | `2de-tableaux-de-signes`            | 2      | Résoudre en étudiant le signe : les tableaux de signes                                             | objectifs-2de-tableaux-de-signes (2026-12-30) | `2-tableaux-de-signes` · `c68283e0`                   |
-| `2de-tableaux-croises`              | 2      | Croiser deux caractères : les tableaux croisés                                                     | objectifs-2de-tableaux-croises (2026-12-30)   | `2-tableaux-croises` · `2bd7ed41`                     |
+| `2de-tableaux-croises`              | 2      | Croiser deux caractères : les tableaux croisés                                                     | fait (#4898, 2026-12-30)                      | `2-tableaux-croises` · `2bd7ed41`                     |
 | `2de-probabilites`                  | 2      | Ne pas se laisser piéger par un test : les probabilités conditionnelles                            | objectifs-2de-probabilites (2026-12-30)       | `2-probabilites` · `bdd185ce`                         |
 | `3e-fractions`                      | 3      | Simplifier pour mieux calculer : les fractions                                                     |                                               | `3-fractions` · `87b2f192`                            |
 | `3e-puissances`                     | 3      | Écrire l'infiniment grand et petit : les puissances                                                |                                               | `3-puissances` · `b2604d73`                           |

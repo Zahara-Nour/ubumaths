@@ -1,0 +1,434 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "TCOMP-232"
+	},
+	"title": "Utiliser l'allure d'une courbe de référence : cas 1",
+	"description": "Nombre de solutions d'une équation.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $x^2={{k}}$ a exactement $?$ solution(s), et l'équation $x^3={{m}}$ a exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-9..9"
+				},
+				{
+					"name": "m",
+					"expression": "-9..-1"
+				},
+				{
+					"name": "n",
+					"expression": "eval:1+sign(k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|1|2}}",
+							"label": "Allure du carré",
+							"message": "La courbe du carré descend jusqu'à $0$, puis remonte : elle ne passe jamais sous $0$."
+						},
+						{
+							"answer": "{{if:k<0|1|0}}",
+							"label": "Hauteur",
+							"message": "Place ${{k}}$ par rapport à $0$, le minimum de la fonction carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cube négatif",
+							"message": "Le cube d'un nombre négatif est négatif : la fonction cube prend toutes les valeurs."
+						},
+						{
+							"answer": "2",
+							"label": "Allure du carré",
+							"message": "La fonction cube est strictement croissante : elle ne prend pas deux fois la même valeur."
+						},
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "La fonction cube est strictement croissante : elle ne prend pas deux fois la même valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe du carré a pour minimum $0$ : à la hauteur ${{k}}$, il y a {{if:n==0|zéro solution|{{if:n==1|une solution|deux solutions}}}}.",
+					"La fonction cube est strictement croissante et prend toutes les valeurs : l'équation $x^3={{m}}$ a une seule solution."
+				]
+			},
+			"hint": "Imagine la courbe et une droite horizontale à la hauteur du nombre : combien de fois se coupent-elles ?"
+		},
+		{
+			"statement": "L'équation $\\mathrm{e}^x={{k}}$ a exactement $?$ solution(s), et l'équation $\\dfrac{1}{x}={{m}}$ a exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-9..9"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n",
+					"expression": "eval:max(0,sign(k))"
+				},
+				{
+					"name": "q",
+					"expression": "eval:abs(sign(m))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-n}}",
+							"label": "Valeurs de exp",
+							"message": "L'exponentielle prend toutes les valeurs strictement positives, et seulement celles-là."
+						},
+						{
+							"answer": "2",
+							"label": "Allure du carré",
+							"message": "L'exponentielle est strictement croissante : elle ne prend pas deux fois la même valeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-q}}",
+							"label": "Valeurs de l'inverse",
+							"message": "La fonction inverse prend toutes les valeurs, sauf $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Deux branches",
+							"message": "Une branche est au-dessus de $0$, l'autre en dessous : une hauteur n'en coupe qu'une."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exponentielle est toujours strictement positive : à la hauteur ${{k}}$, il y a {{if:n==0|zéro solution|{{if:n==1|une solution|deux solutions}}}}.",
+					"La fonction inverse prend toutes les valeurs sauf $0$, une seule fois chacune : à la hauteur ${{m}}$, il y a {{if:q==0|zéro solution|{{if:q==1|une solution|deux solutions}}}}."
+				]
+			},
+			"hint": "Imagine la courbe et une droite horizontale à la hauteur du nombre : combien de fois se coupent-elles ?"
+		},
+		{
+			"statement": "L'équation $\\sqrt{x}={{k}}$ a exactement $?$ solution(s), et l'équation $x^2={{m}}$ a exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-6..6"
+				},
+				{
+					"name": "m",
+					"expression": "-9..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:min(1,1+sign(k))"
+				},
+				{
+					"name": "q",
+					"expression": "eval:1+sign(m)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-n}}",
+							"label": "Valeurs de la racine",
+							"message": "La racine carrée prend toutes les valeurs positives ou nulles, et seulement celles-là."
+						},
+						{
+							"answer": "2",
+							"label": "Allure du carré",
+							"message": "La fonction racine carrée est strictement croissante : elle ne prend pas deux fois la même valeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m>0|1|2}}",
+							"label": "Allure du carré",
+							"message": "La courbe du carré descend jusqu'à $0$, puis remonte : elle ne passe jamais sous $0$."
+						},
+						{
+							"answer": "{{if:m<0|1|0}}",
+							"label": "Hauteur",
+							"message": "Place ${{m}}$ par rapport à $0$, le minimum de la fonction carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine carrée est toujours positive ou nulle : à la hauteur ${{k}}$, il y a {{if:n==0|zéro solution|{{if:n==1|une solution|deux solutions}}}}.",
+					"La courbe du carré a pour minimum $0$ : à la hauteur ${{m}}$, il y a {{if:q==0|zéro solution|{{if:q==1|une solution|deux solutions}}}}."
+				]
+			},
+			"hint": "Imagine la courbe et une droite horizontale à la hauteur du nombre : combien de fois se coupent-elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-9",
+				"m": "-8",
+				"n": "0"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Allure du carré (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-9",
+				"m": "-8",
+				"n": "0"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe du carré descend jusqu'à $0$, puis remonte : elle ne passe jamais sous $0$."
+			}
+		},
+		{
+			"description": "Hauteur (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-9",
+				"m": "-8",
+				"n": "0"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $-9$ par rapport à $0$, le minimum de la fonction carré."
+			}
+		},
+		{
+			"description": "Cube négatif (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-9",
+				"m": "-8",
+				"n": "0"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre négatif est négatif : la fonction cube prend toutes les valeurs."
+			}
+		},
+		{
+			"description": "Allure du carré (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-9",
+				"m": "-8",
+				"n": "0"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction cube est strictement croissante : elle ne prend pas deux fois la même valeur."
+			}
+		},
+		{
+			"description": "Degré (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-9",
+				"m": "-8",
+				"n": "0"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction cube est strictement croissante : elle ne prend pas deux fois la même valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-8",
+				"m": "0",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs de exp (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-8",
+				"m": "0",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle prend toutes les valeurs strictement positives, et seulement celles-là."
+			}
+		},
+		{
+			"description": "Allure du carré (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-8",
+				"m": "0",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est strictement croissante : elle ne prend pas deux fois la même valeur."
+			}
+		},
+		{
+			"description": "Valeurs de l'inverse (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-8",
+				"m": "0",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse prend toutes les valeurs, sauf $0$."
+			}
+		},
+		{
+			"description": "Deux branches (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-8",
+				"m": "0",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche est au-dessus de $0$, l'autre en dessous : une hauteur n'en coupe qu'une."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-6",
+				"m": "-1",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs de la racine (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-6",
+				"m": "-1",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée prend toutes les valeurs positives ou nulles, et seulement celles-là."
+			}
+		},
+		{
+			"description": "Allure du carré (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-6",
+				"m": "-1",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction racine carrée est strictement croissante : elle ne prend pas deux fois la même valeur."
+			}
+		},
+		{
+			"description": "Allure du carré (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-6",
+				"m": "-1",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe du carré descend jusqu'à $0$, puis remonte : elle ne passe jamais sous $0$."
+			}
+		},
+		{
+			"description": "Hauteur (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-6",
+				"m": "-1",
+				"n": "0",
+				"q": "0"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Place $-1$ par rapport à $0$, le minimum de la fonction carré."
+			}
+		}
+	]
+}

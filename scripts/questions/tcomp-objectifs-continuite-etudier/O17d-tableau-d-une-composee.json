@@ -1,0 +1,456 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TCOMP-231"
+	},
+	"title": "Dresser un tableau de variations : cas 4",
+	"description": "Exponentielle ou carré d'une fonction.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{eval:w*x^2-2*w*r*x+w*r^2+t}} }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(w)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:w>0|+|-}}\n\nvariation: f(x)\n  {{r}}: ?\\mathrm{e}^{ {{t}} }, {{if:w>0|bottom|top}}\n  -inf,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "t",
+					"expression": "-3|-2|2|3|4"
+				}
+			],
+			"conditions": ["w*r^2+t != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Exponentielle oubliée",
+							"message": "C'est la valeur de l'exposant en ${{r}}$ : prends son exponentielle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\left({{eval:2*w*x-2*w*r}}\\right)\\mathrm{e}^{ {{eval:w*x^2-2*w*r*x+w*r^2+t}} }$.",
+					"Une exponentielle est toujours strictement positive : $f'(x)$ est du signe de ${{eval:2*w*x-2*w*r}}$, qui s'annule en ${{r}}$. L'exposant vaut alors ${{t}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(w)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:w>0|+|-}}\n\nvariation: f(x)\n  {{r}}: \\mathrm{e}^{ {{t}} }, {{if:w>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Dérive avec la formule de la composée, puis cherche quels facteurs sont toujours positifs."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(x^2-{{eval:p^2}}\\right)^2$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?-{{p}}, ?0, ?{{p}}, +inf\n\nsign: f'(x)\n  -inf,-{{p}}: ?-\n  -{{p}}: z\n  -{{p}},0: ?+\n  0: z\n  0,{{p}}: ?-\n  {{p}}: z\n  {{p}},+inf: ?+\n\nvariation: f(x)\n  -{{p}}: ?0, bottom\n  0: ?{{eval:p^4}}, top\n  {{p}}: ?0, bottom\n  -inf,-{{p}}: ?flèche\n  -{{p}},0: ?flèche\n  0,{{p}}: ?flèche\n  {{p}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["p > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:p^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "Résous $x^2={{eval:p^2}}$."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "Résous $x^2={{eval:p^2}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p^4}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$ : ici, $u(x)$ est nul."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p^2}}",
+							"label": "Carré oublié",
+							"message": "C'est la valeur sans son signe de $u(0)$ : il reste à élever au carré."
+						},
+						{
+							"answer": "{{eval:-p^2}}",
+							"label": "Carré oublié",
+							"message": "C'est $u(0)$ : il reste à élever au carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p^4}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$ : ici, $u(x)$ est nul."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)=x^2-{{eval:p^2}}$, donc $f'(x)=4x\\left(x^2-{{eval:p^2}}\\right)$.",
+					"$x$ s'annule en $0$ ; $x^2-{{eval:p^2}}$ s'annule en $-{{p}}$ et en ${{p}}$, et il est négatif entre les deux. On termine par la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, -{{p}}, 0, {{p}}, +inf\n\nsign: f'(x)\n  -inf,-{{p}}: -\n  -{{p}}: z\n  -{{p}},0: +\n  0: z\n  0,{{p}}: -\n  {{p}}: z\n  {{p}},+inf: +\n\nvariation: f(x)\n  -{{p}}: 0, bottom\n  0: {{eval:p^4}}, top\n  {{p}}: 0, bottom\n```"
+				]
+			},
+			"hint": "Dans $2\\,u'(x)\\,u(x)$, aucun des deux facteurs n'est de signe constant : étudie-les tous les deux."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(\\mathrm{e}^{ x{{eval:-r;+}} }-1\\right)^2$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:1>0|+|-}}\n\nvariation: f(x)\n  {{r}}: ?0, {{if:1>0|bottom|top}}\n  -inf,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carré ou soustraction oubliés",
+							"message": "En ${{r}}$, l'exponentielle vaut $1$ : il reste à soustraire $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)=\\mathrm{e}^{ x{{eval:-r;+}} }-1$, donc $f'(x)=2\\mathrm{e}^{ x{{eval:-r;+}} }\\left(\\mathrm{e}^{ x{{eval:-r;+}} }-1\\right)$.",
+					"$2\\mathrm{e}^{ x{{eval:-r;+}} }$ est strictement positif : $f'(x)$ est du signe de $\\mathrm{e}^{ x{{eval:-r;+}} }-1$, qui s'annule en ${{r}}$, négatif avant, positif après.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:1>0|+|-}}\n\nvariation: f(x)\n  {{r}}: 0, {{if:1>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Dérive avec la formule de la composée, puis cherche quels facteurs sont toujours positifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"t": "3"
+			},
+			"answers": ["1", "-", "+", "↘", "\\mathrm{e}^{ 3 }", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"t": "3"
+			},
+			"answers": ["-1", "-", "+", "↘", "\\mathrm{e}^{ 3 }", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"t": "3"
+			},
+			"answers": ["1", "-", "+", "↘", "3", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de l'exposant en $1$ : prends son exponentielle."
+			}
+		},
+		{
+			"description": "variations inversées",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"t": "3"
+			},
+			"answers": ["1", "+", "-", "↗", "\\mathrm{e}^{ 3 }", "↘"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-2", "0", "2", "-", "+", "-", "+", "↘", "0", "↗", "16", "↘", "0", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-4", "0", "2", "-", "+", "-", "+", "↘", "0", "↗", "16", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 4$."
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["2", "0", "2", "-", "+", "-", "+", "↘", "0", "↗", "16", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-2", "2", "2", "-", "+", "-", "+", "↘", "0", "↗", "16", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-2", "0", "4", "-", "+", "-", "+", "↘", "0", "↗", "16", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 4$."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 9)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-2", "0", "2", "-", "+", "-", "+", "↘", "16", "↗", "16", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$ : ici, $u\\left( x \\right)$ est nul."
+			}
+		},
+		{
+			"description": "Carré oublié (case 11)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-2", "0", "2", "-", "+", "-", "+", "↘", "0", "↗", "4", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur sans son signe de $u\\left( 0 \\right)$ : il reste à élever au carré."
+			}
+		},
+		{
+			"description": "Carré oublié (case 11)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-2", "0", "2", "-", "+", "-", "+", "↘", "0", "↗", "-4", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u\\left( 0 \\right)$ : il reste à élever au carré."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 13)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["-2", "0", "2", "-", "+", "-", "+", "↘", "0", "↗", "16", "↘", "16", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$ : ici, $u\\left( x \\right)$ est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["2", "-", "+", "↘", "0", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["-2", "-", "+", "↘", "0", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Carré ou soustraction oubliés (case 5)",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["2", "-", "+", "↘", "1", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $2$, l'exponentielle vaut $1$ : il reste à soustraire $1$."
+			}
+		},
+		{
+			"description": "variations inversées",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["2", "+", "-", "↗", "0", "↘"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

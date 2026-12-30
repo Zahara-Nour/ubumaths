@@ -1,0 +1,394 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > fonction réciproque",
+		"point": "TCOMP-223"
+	},
+	"title": "Calculer l'image d'un nombre par une fonction réciproque : cas 1",
+	"description": "Fonction donnée par son expression.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)={{a}}x{{b;+}}$ est continue et strictement {{if:a>0|croissante|décroissante}}. On note $g$ sa fonction réciproque.\n\n$g\\left({{y}}\\right)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*t+b"
+				}
+			],
+			"conditions": ["y != 0", "y != t", "a*y+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*y+b}}",
+							"label": "Image par f",
+							"message": "Tu as calculé l'image par $f$ : ici, on cherche l'antécédent."
+						},
+						{
+							"answer": "{{eval:1/(a*y+b)}}",
+							"label": "Inverse",
+							"message": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+						},
+						{
+							"answer": "{{eval:(y+b)/a}}",
+							"label": "Signe de b",
+							"message": "Pour isoler $x$, le terme ${{b}}$ change de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que ${{a}}x{{b;+}}={{y}}$, soit ${{a}}x={{eval:y-b}}$.",
+					"Donc $x={{t}}$ : $g\\left({{y}}\\right)={{t}}$."
+				]
+			},
+			"hint": "$g\\left({{y}}\\right)$ est le nombre $x$ tel que $f(x)={{y}}$."
+		},
+		{
+			"statement": "La fonction $f$ définie sur ${{if:w>0|\\left[0\\,;+\\infty\\right[|\\left]-\\infty\\,;0\\right]}}$ par $f(x)=x^2$ est continue et strictement {{if:w>0|croissante|décroissante}}. On note $g$ sa fonction réciproque.\n\n$g\\left({{eval:n^2}}\\right)=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-w*n}}",
+							"label": "Mauvais intervalle",
+							"message": "Les antécédents doivent être dans l'intervalle où $f$ est définie."
+						},
+						{
+							"answer": "{{eval:n^4}}",
+							"label": "Image par f",
+							"message": "Tu as calculé l'image par $f$ : ici, on cherche l'antécédent."
+						},
+						{
+							"answer": "{{eval:n^2/2}}",
+							"label": "Moitié",
+							"message": "Cherche le nombre dont le carré est ${{eval:n^2}}$, pas sa moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $x^2={{eval:n^2}}$ : c'est $-{{n}}$ ou ${{n}}$.",
+					"$f$ est définie pour les nombres {{if:w>0|positifs|négatifs}} : $g\\left({{eval:n^2}}\\right)={{eval:w*n}}$."
+				]
+			},
+			"hint": "$g\\left({{eval:n^2}}\\right)$ est le nombre $x$ tel que $f(x)={{eval:n^2}}$."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^x$ est continue et strictement croissante. On note $g$ sa fonction réciproque.\n\n$g\\left(\\mathrm{e}^{ {{a}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{a}} }",
+							"label": "Antécédent",
+							"message": "C'est l'image de ${{a}}$ par $f$ : on cherche l'antécédent."
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Inverse",
+							"message": "La réciproque n'est pas l'inverse : cherche l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $\\mathrm{e}^x=\\mathrm{e}^{ {{a}} }$.",
+					"Les exposants sont égaux : $g\\left(\\mathrm{e}^{ {{a}} }\\right)={{a}}$."
+				]
+			},
+			"hint": "$g\\left(\\mathrm{e}^{ {{a}} }\\right)$ est le nombre $x$ tel que $f(x)=\\mathrm{e}^{ {{a}} }$."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=x^3+{{p}}x$ est continue et strictement croissante. On note $g$ sa fonction réciproque.\n\n$g\\left({{y}}\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "t",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:t^3+p*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y^3+p*y}}",
+							"label": "Image par f",
+							"message": "Tu as calculé l'image par $f$ : ici, on cherche l'antécédent."
+						},
+						{
+							"answer": "{{eval:1/(y^3+p*y)}}",
+							"label": "Inverse",
+							"message": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+						},
+						{
+							"answer": "{{eval:-t}}",
+							"label": "Signe",
+							"message": "Vérifie ta réponse : calcule son image par $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $x^3+{{p}}x={{y}}$. On essaie des nombres entiers simples.",
+					"$f({{t}})={{y}}$, et $f$ est strictement croissante : c'est le seul antécédent. Donc $g\\left({{y}}\\right)={{t}}$."
+				]
+			},
+			"hint": "$g\\left({{y}}\\right)$ est le nombre $x$ tel que $f(x)={{y}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-1",
+				"t": "-4",
+				"y": "19"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image par f",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-1",
+				"t": "-4",
+				"y": "19"
+			},
+			"answers": ["-96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image par $f$ : ici, on cherche l'antécédent."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-1",
+				"t": "-4",
+				"y": "19"
+			},
+			"answers": ["-\\frac{1}{96}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "-1",
+				"t": "-4",
+				"y": "19"
+			},
+			"answers": ["-\\frac{18}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $x$, le terme $-1$ change de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"n": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"n": "9"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les antécédents doivent être dans l'intervalle où $f$ est définie."
+			}
+		},
+		{
+			"description": "Image par f",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"n": "9"
+			},
+			"answers": ["6561"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image par $f$ : ici, on cherche l'antécédent."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"n": "9"
+			},
+			"answers": ["\\frac{81}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le nombre dont le carré est $81$, pas sa moitié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-9"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Antécédent",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-9"
+			},
+			"answers": ["\\mathrm{e}^{ -9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $-9$ par $f$ : on cherche l'antécédent."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque n'est pas l'inverse : cherche l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"t": "1",
+				"y": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image par f",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"t": "1",
+				"y": "5"
+			},
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image par $f$ : ici, on cherche l'antécédent."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"t": "1",
+				"y": "5"
+			},
+			"answers": ["\\frac{1}{145}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réciproque n'est pas l'inverse : cherche le nombre qui a cette image par $f$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "4",
+				"t": "1",
+				"y": "5"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta réponse : calcule son image par $f$."
+			}
+		}
+	]
+}

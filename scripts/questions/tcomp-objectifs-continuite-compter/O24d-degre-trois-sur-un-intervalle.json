@@ -1,0 +1,480 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TCOMP-233"
+	},
+	"title": "Trouver le nombre de solutions en étudiant une fonction : cas 4",
+	"description": "Degré 3 qui change de sens sur un intervalle.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[-{{eval:2*a}}\\,;{{eval:2*a}}\\right]$ par $f(x)=x^3-{{p}}x{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:3*a^2"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:c-2*a^3"
+				},
+				{
+					"name": "z",
+					"expression": "eval:c+2*a^3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c+a^3*r"
+				},
+				{
+					"name": "s",
+					"expression": "eval:sign(2-abs(r))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2+s*(3-s)/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "Une équation de degré $3$ n'a pas toujours trois solutions : compare ${{k}}$ aux valeurs du tableau."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "$f$ change de sens de variation : traite chaque intervalle, puis additionne."
+						},
+						{
+							"answer": "2",
+							"label": "Extremums mal comparés",
+							"message": "Compare ${{k}}$ aux valeurs de $f$ aux bornes et aux extremums."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2-{{p}}=3(x^2-{{eval:a^2}})$ s'annule en $-{{a}}$ et en ${{a}}$ : $f$ est croissante, puis décroissante, puis croissante.",
+					"$f(-{{eval:2*a}})={{m}}$, $f(-{{a}})={{z}}$, $f({{a}})={{m}}$ et $f({{eval:2*a}})={{z}}$.",
+					"{{if:s>0|${{k}}$ est strictement compris entre ${{m}}$ et ${{z}}$ : une solution sur chaque intervalle, donc $3$.|{{if:s==0|${{k}}$ est l'une des valeurs extrêmes : elle est atteinte $2$ fois.|${{k}}$ n'est pas compris entre ${{m}}$ et ${{z}}$ : aucune solution.}}}}"
+				]
+			},
+			"hint": "Dérive $f$, dresse son tableau de variations, puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;{{eval:2*a}}\\right]$ par $f(x)=x^3-{{p}}x{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:3*a^2"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:c-2*a^3"
+				},
+				{
+					"name": "z",
+					"expression": "eval:c+2*a^3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c+a^3*r"
+				},
+				{
+					"name": "u",
+					"expression": "eval:(1+sign((r-(-2))*2+1))*(1+sign(((0)-r)*2+1))/4"
+				},
+				{
+					"name": "v",
+					"expression": "eval:(1+sign((r-(-2))*2+1))*(1+sign(((2)-r)*2+1))/4"
+				},
+				{
+					"name": "d",
+					"expression": "eval:1-abs(sign(r+2))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:u+v-d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "Une équation de degré $3$ n'a pas toujours trois solutions : compare ${{k}}$ aux valeurs du tableau."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "$f$ change de sens de variation en ${{a}}$ : traite les deux intervalles."
+						},
+						{
+							"answer": "2",
+							"label": "Bornes mal comparées",
+							"message": "Compare ${{k}}$ aux valeurs de $f$ en $0$, en ${{a}}$ et en ${{eval:2*a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2-{{p}}=3(x^2-{{eval:a^2}})$ est négatif avant ${{a}}$ et positif après : $f$ est décroissante, puis croissante.",
+					"$f(0)={{c}}$, $f({{a}})={{m}}$ et $f({{eval:2*a}})={{z}}$.",
+					"{{if:d==1|${{k}}$ est le minimum de $f$ : il est atteint une seule fois.|Sur $\\left[0\\,;{{a}}\\right]$, on trouve {{if:u==1|une solution|zéro solution}} ; sur $\\left[{{a}}\\,;{{eval:2*a}}\\right]$, {{if:v==1|une solution|zéro solution}}. En tout : ${{n}}$.}}"
+				]
+			},
+			"hint": "Dérive $f$, dresse son tableau de variations, puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[-{{a}}\\,;{{eval:3*a}}\\right]$ par $f(x)=-x^3+{{p}}x^2{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:3*a"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "-1..5"
+				},
+				{
+					"name": "z",
+					"expression": "eval:c+4*a^3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c+a^3*r"
+				},
+				{
+					"name": "s",
+					"expression": "eval:sign(2-abs(r-2))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2+s*(3-s)/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "Une équation de degré $3$ n'a pas toujours trois solutions : compare ${{k}}$ aux valeurs du tableau."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "$f$ change de sens de variation : traite chaque intervalle, puis additionne."
+						},
+						{
+							"answer": "2",
+							"label": "Extremums mal comparés",
+							"message": "Compare ${{k}}$ aux valeurs de $f$ aux bornes et aux extremums."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-3x^2+{{eval:2*p}}x=3x({{eval:2*a}}-x)$ s'annule en $0$ et en ${{eval:2*a}}$ : $f$ est décroissante, puis croissante, puis décroissante.",
+					"$f(-{{a}})={{z}}$, $f(0)={{c}}$, $f({{eval:2*a}})={{z}}$ et $f({{eval:3*a}})={{c}}$.",
+					"{{if:s>0|${{k}}$ est strictement compris entre ${{c}}$ et ${{z}}$ : une solution sur chaque intervalle, donc $3$.|{{if:s==0|${{k}}$ est l'une des valeurs extrêmes : elle est atteinte $2$ fois.|${{k}}$ n'est pas compris entre ${{c}}$ et ${{z}}$ : aucune solution.}}}}"
+				]
+			},
+			"hint": "Dérive $f$, dresse son tableau de variations, puis compare ${{k}}$ aux valeurs du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-6",
+				"r": "-3",
+				"p": "12",
+				"m": "-22",
+				"z": "10",
+				"k": "-30",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-6",
+				"r": "-3",
+				"p": "12",
+				"m": "-22",
+				"z": "10",
+				"k": "-30",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de degré $3$ n'a pas toujours trois solutions : compare $-30$ aux valeurs du tableau."
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-6",
+				"r": "-3",
+				"p": "12",
+				"m": "-22",
+				"z": "10",
+				"k": "-30",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ change de sens de variation : traite chaque intervalle, puis additionne."
+			}
+		},
+		{
+			"description": "Extremums mal comparés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-6",
+				"r": "-3",
+				"p": "12",
+				"m": "-22",
+				"z": "10",
+				"k": "-30",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $-30$ aux valeurs de $f$ aux bornes et aux extremums."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-1",
+				"r": "-3",
+				"p": "12",
+				"m": "-17",
+				"z": "15",
+				"k": "-25",
+				"u": "0",
+				"v": "0",
+				"d": "0",
+				"n": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-1",
+				"r": "-3",
+				"p": "12",
+				"m": "-17",
+				"z": "15",
+				"k": "-25",
+				"u": "0",
+				"v": "0",
+				"d": "0",
+				"n": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de degré $3$ n'a pas toujours trois solutions : compare $-25$ aux valeurs du tableau."
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-1",
+				"r": "-3",
+				"p": "12",
+				"m": "-17",
+				"z": "15",
+				"k": "-25",
+				"u": "0",
+				"v": "0",
+				"d": "0",
+				"n": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ change de sens de variation en $2$ : traite les deux intervalles."
+			}
+		},
+		{
+			"description": "Bornes mal comparées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-1",
+				"r": "-3",
+				"p": "12",
+				"m": "-17",
+				"z": "15",
+				"k": "-25",
+				"u": "0",
+				"v": "0",
+				"d": "0",
+				"n": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $-25$ aux valeurs de $f$ en $0$, en $2$ et en $4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"r": "5",
+				"p": "3",
+				"z": "5",
+				"k": "6",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"r": "5",
+				"p": "3",
+				"z": "5",
+				"k": "6",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de degré $3$ n'a pas toujours trois solutions : compare $6$ aux valeurs du tableau."
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"r": "5",
+				"p": "3",
+				"z": "5",
+				"k": "6",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ change de sens de variation : traite chaque intervalle, puis additionne."
+			}
+		},
+		{
+			"description": "Extremums mal comparés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"r": "5",
+				"p": "3",
+				"z": "5",
+				"k": "6",
+				"s": "-1",
+				"n": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $6$ aux valeurs de $f$ aux bornes et aux extremums."
+			}
+		}
+	]
+}

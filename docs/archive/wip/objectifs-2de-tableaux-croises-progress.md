@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Croiser deux caractères : les tableaux croisés » (2de)
 date: 2026-12-30
-status: en cours
+status: clos
 ---
 
 # Objectifs du chapitre « Croiser deux caractères : les tableaux croisés » (2de)
@@ -10,23 +10,24 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 10 modèles neufs publiés ; fichier des 12 objectifs mergé (#4898), simulé sans refus.
-- **Prochaine action** : après les deux commandes de David, vérifier en base, puis clore (`objectifs-lots.md`, journal archivé).
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`.
+- **État** : chantier clos le 2026-12-30. En prod : 10 modèles neufs publiés, 12 objectifs dans « Les exercices », 5 séries en
+  double retirées, 10 restent (PR #4895, #4896, #4898).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
-- **Worktree** : retiré ; le reste se fait depuis le dépôt principal (doc).
+- **Worktree** : retiré.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
-[ajustement, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md), groupes A et B.
+[ajustement, 1re générale](objectifs-1gen-ajustement-progress.md), groupes A et B.
 
 ## Relevé en prod (2026-12-30, lecture seule)
 
 - Un seul modèle de chapitre de 2de sur ce sujet, d'après les titres : `2bd7ed41-9e2d-4a0f-af85-c648ecf52208`, en brouillon,
   aucune classe liée, aucun document, aucun objectif, 15 séries. Section « Les exercices » présente.
 - 9 points du programme : 7 attendus, 2 approfondissements (2-387 et 2-388, les deux exemples d'algorithme).
-- Séries : [`2-tableaux-croises.json`](../../scripts/series/chapitres/2-tableaux-croises.json).
+- Séries : [`2-tableaux-croises.json`](../../../scripts/series/chapitres/2-tableaux-croises.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
@@ -119,7 +120,7 @@ faux de cours), `9bedbaf4`* (diagrammes), `2745226e` et `77d6fedc` (probabilité
 ## Étape 3 : les modèles neufs (2026-12-30)
 
 Dossiers `scripts/questions/2de-objectifs-tableaux-croises-effectifs/` (6) et `…-frequences/` (4), écrits par `g1.py` et
-`g2.py` ([dossier](questions/objectifs-2de-tableaux-croises/)). Ne plus relancer ces scripts une fois les `id` écrits.
+`g2.py` ([dossier](../../wip/questions/objectifs-2de-tableaux-croises/)). Ne plus relancer ces scripts une fois les `id` écrits.
 
 - Specs vertes, simulation de création : 10 à créer, 0 refus.
 - Essai en base locale : les 34 variations vues au format iPhone, énoncé et correction ; aucune formule ni tableau trop large.
@@ -128,7 +129,7 @@ Dossiers `scripts/questions/2de-objectifs-tableaux-croises-effectifs/` (6) et `�
 
 ## Étape 4 : les objectifs, et les séries en double
 
-Fichier [`2-tableaux-croises.json`](../../scripts/objectifs/chapitres/2-tableaux-croises.json) : 12 objectifs, 35 modèles, 0 refus.
+Fichier [`2-tableaux-croises.json`](../../../scripts/objectifs/chapitres/2-tableaux-croises.json) : 12 objectifs, 35 modèles, 0 refus.
 
 Séries que les objectifs remplacent, retrait validé par David le 2026-12-30 : les 3 Applications et les 2 Problèmes. Un seul de leurs
-modèles n'est dans aucun objectif : `9bedbaf4` (diagrammes), dans « Comparer deux groupes · Problèmes ». Restent 10 séries.
+modèles n'est dans aucun objectif : `9bedbaf4` (diagrammes), dans « Comparer deux groupes · Problèmes ». Accepté par David. Restent 10 séries.

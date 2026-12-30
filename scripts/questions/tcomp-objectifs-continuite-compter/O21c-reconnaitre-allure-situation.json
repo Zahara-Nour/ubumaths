@@ -1,0 +1,454 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "TCOMP-232"
+	},
+	"title": "Utiliser l'allure d'une courbe de référence : cas 3",
+	"description": "Reconnaître la fonction de référence dans une situation.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Des amis partagent le prix d'un gîte. Plus ils sont nombreux, moins chacun paie ; la part de chacun reste positive et se rapproche de $0$.\n\nLa courbe de la part de chacun, en fonction du nombre d'amis, a la même allure que celle de la fonction :\n\n```choix\nmelanger: non\n- inverse, $x\\mapsto\\dfrac{1}{x}$\n- carré, $x\\mapsto x^2$\n- cube, $x\\mapsto x^3$\n- racine carrée, $x\\mapsto\\sqrt{x}$\n- exponentielle, $x\\mapsto\\mathrm{e}^x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carré",
+							"message": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+						},
+						{
+							"answer": "2",
+							"label": "Cube",
+							"message": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+						},
+						{
+							"answer": "3",
+							"label": "Racine carrée",
+							"message": "La courbe de la racine carrée monte de moins en moins vite."
+						},
+						{
+							"answer": "4",
+							"label": "Exponentielle",
+							"message": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La part de chacun diminue, reste positive et se rapproche de $0$ : c'est l'allure de la fonction inverse pour $x$ positif."
+				]
+			},
+			"hint": "La grandeur augmente-t-elle ou diminue-t-elle ? De plus en plus vite ou de moins en moins vite ?"
+		},
+		{
+			"statement": "Un câble est suspendu entre deux poteaux de même hauteur. Quand on va d'un poteau à l'autre, sa hauteur diminue, atteint un minimum au milieu, puis augmente de la même façon.\n\nLa courbe de la hauteur du câble, en fonction de la distance au premier poteau, a la même allure que celle de la fonction :\n\n```choix\nmelanger: non\n- inverse, $x\\mapsto\\dfrac{1}{x}$\n- carré, $x\\mapsto x^2$\n- cube, $x\\mapsto x^3$\n- racine carrée, $x\\mapsto\\sqrt{x}$\n- exponentielle, $x\\mapsto\\mathrm{e}^x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Inverse",
+							"message": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Cube",
+							"message": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+						},
+						{
+							"answer": "3",
+							"label": "Racine carrée",
+							"message": "La courbe de la racine carrée monte de moins en moins vite."
+						},
+						{
+							"answer": "4",
+							"label": "Exponentielle",
+							"message": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur descend, atteint un minimum, puis remonte de façon symétrique : c'est l'allure de la fonction carré."
+				]
+			},
+			"hint": "La grandeur augmente-t-elle ou diminue-t-elle ? De plus en plus vite ou de moins en moins vite ?"
+		},
+		{
+			"statement": "On remplit d'eau des cubes de plus en plus grands. Quand le côté du cube double, la quantité d'eau est multipliée par $8$.\n\nLa courbe de la quantité d'eau, en fonction du côté du cube, a la même allure que celle de la fonction :\n\n```choix\nmelanger: non\n- inverse, $x\\mapsto\\dfrac{1}{x}$\n- carré, $x\\mapsto x^2$\n- cube, $x\\mapsto x^3$\n- racine carrée, $x\\mapsto\\sqrt{x}$\n- exponentielle, $x\\mapsto\\mathrm{e}^x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Inverse",
+							"message": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+						},
+						{
+							"answer": "1",
+							"label": "Carré",
+							"message": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+						},
+						{
+							"answer": "3",
+							"label": "Racine carrée",
+							"message": "La courbe de la racine carrée monte de moins en moins vite."
+						},
+						{
+							"answer": "4",
+							"label": "Exponentielle",
+							"message": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ double, $x^3$ est multiplié par $2^3$, c'est-à-dire par $8$ : c'est l'allure de la fonction cube pour $x$ positif."
+				]
+			},
+			"hint": "La grandeur augmente-t-elle ou diminue-t-elle ? De plus en plus vite ou de moins en moins vite ?"
+		},
+		{
+			"statement": "Un jardinier fait des massifs carrés de plus en plus grands. Quand l'aire augmente, le côté du carré augmente aussi, mais de moins en moins vite.\n\nLa courbe du côté du carré, en fonction de son aire, a la même allure que celle de la fonction :\n\n```choix\nmelanger: non\n- inverse, $x\\mapsto\\dfrac{1}{x}$\n- carré, $x\\mapsto x^2$\n- cube, $x\\mapsto x^3$\n- racine carrée, $x\\mapsto\\sqrt{x}$\n- exponentielle, $x\\mapsto\\mathrm{e}^x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Inverse",
+							"message": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+						},
+						{
+							"answer": "1",
+							"label": "Carré",
+							"message": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+						},
+						{
+							"answer": "2",
+							"label": "Cube",
+							"message": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+						},
+						{
+							"answer": "4",
+							"label": "Exponentielle",
+							"message": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté d'un carré est la racine carrée de son aire. Elle augmente de moins en moins vite : c'est l'allure de la fonction racine carrée."
+				]
+			},
+			"hint": "La grandeur augmente-t-elle ou diminue-t-elle ? De plus en plus vite ou de moins en moins vite ?"
+		},
+		{
+			"statement": "Des bactéries se multiplient. Leur nombre est multiplié par $3$ toutes les heures.\n\nLa courbe du nombre de bactéries, en fonction du temps, a la même allure que celle de la fonction :\n\n```choix\nmelanger: non\n- inverse, $x\\mapsto\\dfrac{1}{x}$\n- carré, $x\\mapsto x^2$\n- cube, $x\\mapsto x^3$\n- racine carrée, $x\\mapsto\\sqrt{x}$\n- exponentielle, $x\\mapsto\\mathrm{e}^x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Inverse",
+							"message": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+						},
+						{
+							"answer": "1",
+							"label": "Carré",
+							"message": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+						},
+						{
+							"answer": "2",
+							"label": "Cube",
+							"message": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+						},
+						{
+							"answer": "3",
+							"label": "Racine carrée",
+							"message": "La courbe de la racine carrée monte de moins en moins vite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque heure, le nombre est multiplié par le même nombre et la hausse va de plus en plus vite : c'est l'allure de la fonction exponentielle."
+				]
+			},
+			"hint": "La grandeur augmente-t-elle ou diminue-t-elle ? De plus en plus vite ou de moins en moins vite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+			}
+		},
+		{
+			"description": "Cube",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de la racine carrée monte de moins en moins vite."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Cube",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de la racine carrée monte de moins en moins vite."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de la racine carrée monte de moins en moins vite."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+			}
+		},
+		{
+			"description": "Cube",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour l'exponentielle, à chaque fois que $x$ augmente de $1$, le résultat est multiplié par le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ est positif, la courbe de l'inverse descend et se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe du carré est symétrique : elle descend, touche un minimum, puis remonte."
+			}
+		},
+		{
+			"description": "Cube",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le cube, quand $x$ double, le résultat est multiplié par $8$."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de la racine carrée monte de moins en moins vite."
+			}
+		}
+	]
+}

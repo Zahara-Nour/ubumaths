@@ -1,0 +1,319 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-343"
+	},
+	"title": "Choisir la formule pour dériver : cas 3",
+	"description": "Carré d'une fonction.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\left(x^2{{b;+}}\\right)^2$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ax + b",
+							"message": "Dans la parenthèse, il y a $x^2$ : ce n'est pas de la forme $ax+b$."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "Il faudrait que toute la fonction soit une exponentielle."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Il n'y a pas ici de produit de deux fonctions de $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Quotient",
+							"message": "Il n'y a pas de fonction de $x$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On calcule $u(x)=x^2{{b;+}}$, puis on élève au carré : $g=u^2$."]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		},
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\left(\\mathrm{e}^{x}{{b;+}}\\right)^2$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ax + b",
+							"message": "Dans la parenthèse, il y a une exponentielle : ce n'est pas de la forme $ax+b$."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "L'exponentielle est dans la parenthèse : la dernière opération est le carré."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Il n'y a pas ici de produit de deux fonctions de $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Quotient",
+							"message": "Il n'y a pas de fonction de $x$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On calcule $u(x)=\\mathrm{e}^{x}{{b;+}}$, puis on élève au carré : $g=u^2$."]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		},
+		{
+			"statement": "Sans faire le calcul, choisis la formule à utiliser en premier pour dériver la fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=\\left(x^3{{b;+}}x\\right)^2$.\n\n```choix\nmelanger: non\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ax + b",
+							"message": "Dans la parenthèse, il y a $x^3$ : ce n'est pas de la forme $ax+b$."
+						},
+						{
+							"answer": "1",
+							"label": "Exponentielle",
+							"message": "Il faudrait que toute la fonction soit une exponentielle."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Il n'y a pas ici de produit de deux fonctions de $x$."
+						},
+						{
+							"answer": "4",
+							"label": "Quotient",
+							"message": "Il n'y a pas de fonction de $x$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On calcule $u(x)=x^3{{b;+}}x$, puis on élève au carré : $g=u^2$."]
+			},
+			"hint": "Quelle est la dernière opération que tu fais quand tu calcules $g(x)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ax + b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la parenthèse, il y a $x^2$ : ce n'est pas de la forme $a x + b$."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toute la fonction soit une exponentielle."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas ici de produit de deux fonctions de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de fonction de $x$ au dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ax + b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la parenthèse, il y a une exponentielle : ce n'est pas de la forme $a x + b$."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est dans la parenthèse : la dernière opération est le carré."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas ici de produit de deux fonctions de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de fonction de $x$ au dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ax + b",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la parenthèse, il y a $x^3$ : ce n'est pas de la forme $a x + b$."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que toute la fonction soit une exponentielle."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas ici de produit de deux fonctions de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de fonction de $x$ au dénominateur."
+			}
+		}
+	]
+}

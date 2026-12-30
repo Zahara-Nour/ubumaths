@@ -6,8 +6,8 @@ _Mis à jour le 2026-12-30, avant toute PR._
 
 - **État** : phase 0 proposée le 2026-12-08, **pas validée** ; aucun code, aucun worktree. La base de
   prod n'a aujourd'hui aucune sauvegarde (offre gratuite de Supabase, rien de notre côté).
-- **Prochaine action** : reposer à David les quatre questions ouvertes, une par message, puis ouvrir
-  le worktree `sauvegarde`.
+- **Prochaine action** : faire valider la phase 0 du lot A (section « Lot A »), puis ouvrir le
+  worktree `sauvegarde` ; ensuite reposer les quatre questions ouvertes du lot B, une par message.
 - **En attente de David** : validation de la phase 0, durée de conservation, mot de passe du
   chiffrement, Time Machine (section « Questions ouvertes »).
 - **Pièges en cours** : la procédure à trois fichiers de septembre ne suffit plus telle quelle
@@ -62,7 +62,22 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 - Ne pas confondre avec « Sauvegarde / restauration de la banque d'exercices » de l'admin
   (`admin/exercise-backup.ts`) : autre outil, exercices seulement.
 
-## Phase 0 proposée, PAS validée par David
+## Lot A (décidé par David le 2026-12-30) : les deux banques sur la page admin, AVANT la nuit (lot B)
+
+- Demande : sauvegarde **complète** de la banque d'exercices, et aussi de la banque de modèles de
+  questions. Ordre tranché : A (bouton sur `/dashboard/admin/backup`) d'abord, B (sauvegarde de nuit
+  du Mac mini + commande qui extrait une banque) après.
+- Vérifié le 2026-12-30 : la sauvegarde admin des exercices (`admin/exercise-backup.ts`) emporte les
+  1 269 exercices, toutes leurs versions, la note hors programme et le rangement ; **pas les
+  images** (`exercise-images`, 95 fichiers, 4,5 Mo), ni les fiches. Restauration : `skip` ou
+  `replace`, jamais de suppression.
+- Modèles de questions : **aucun outil**. 7 308 modèles (7 173 publiés), 7 546 rattachements
+  (`question_template_points`), nœud de rangement, 254 images (`question-images`, 8,1 Mo).
+  `export-question-templates.ts` : par identifiants, sans rangement, sans restauration ;
+  `backup-questions.sh` : périmé.
+- Phase 0 du lot A : proposée à David le 2026-12-30, **pas validée**.
+
+## Phase 0 du lot B (nuit) proposée, PAS validée par David
 
 - Chaque nuit (tâche de nuit du Mac mini) : structure, données, objets hors `public` et fichiers
   déposés, dans un dossier daté et chiffré hors du dépôt ; contrôle que la sauvegarde n'est pas vide
@@ -89,3 +104,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   restauration et dans la liste des futurs chantiers).
 - 2026-12-30 — Reprise. À la demande de David, recontrôle de ce qui a changé sur le site avant de
   répondre aux questions (section « Recontrôlé le 2026-12-30 »).
+- 2026-12-30 — David demande une sauvegarde complète des deux banques : lot A (page admin) d'abord,
+  lot B (nuit) après. Outil existant vérifié, phase 0 du lot A proposée.
