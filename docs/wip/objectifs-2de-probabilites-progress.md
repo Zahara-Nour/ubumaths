@@ -10,11 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont publiés en prod (même jour,
-  5 dossiers, « n/n publiés »). Fichier `scripts/objectifs/chapitres/2-probabilites.json` écrit, simulé en prod : 0 refus.
-- **Prochaine action** : après l'écriture par David, vérifier en base (29, 5 groupes, « Les exercices », 0 non publié), puis étape 5 :
-  retrait des 11 séries en double (`retirer-series-remplacees.ts`, validation 4 de David), puis étape 6.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-probabilites.json --publier`.
+- **État** : 47 modèles publiés, fichier mergé (#4911), 29 objectifs écrits en prod par David et vérifiés en base le 2026-12-30
+  (5 groupes, « Les exercices », 0 modèle non publié).
+- **Prochaine action** : David lance `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/2-probabilites.json
+--publier` s'il est d'accord, vérifier en base (20 séries), puis étape 6 (lots, archivage, pièges dans le skill, aperçu).
+- **En attente de David** : son accord pour retirer les 11 séries (validation 4). Aucune ne sert ailleurs, aucune évaluation.
 - **Séries** : les 8 Applications et les 3 Problèmes sont remplacées ; « Simuler en Python · Algorithmes » reste (`82607a3c` et
   `92efdd46` ne sont dans aucun objectif). Seul `776c4918` « A privé de B » ne servirait plus dans le chapitre.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
@@ -24,7 +24,7 @@ _Mis à jour le 2026-12-30._
 - **Pièges (suite)** : le juge Python repart de la graine 0 à chaque essai : le seuil ou la probabilité est un paramètre que les
   essais font varier. Une fois les `id` écrits, corriger les JSON, ne plus relancer `g1.py` à `g5.py`. O11b, variation `tir()` : la
   dernière ligne de l'éditeur ne se voit qu'en faisant défiler.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-probabilites`, retiré au merge de la PR du fichier.
+- **Worktree** : aucun, tout est mergé.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
