@@ -1,0 +1,325 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-398"
+	},
+	"title": "Dire quelle probabilité est écrite sur une branche : cas 2",
+	"description": "Choisir la phrase juste, en situation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un club, on choisit un adhérent au hasard. On note $F$ l'évènement « c'est une fille », $G$ « c'est un garçon » et $C$ « l'adhérent fait de la compétition ».\n\n```probtree\nF:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{eval:10-b}}\nG:0.{{eval:10-a}}\n  C:0.{{c}}\n  \\overline{C}:0.{{eval:10-c}}\n```\n\nQue signifie le nombre $0{,}{{b}}$ écrit sur la branche qui va de $F$ à $C$ ?\n\n```choix\n- ${{b}}0\\,\\%$ des filles font de la compétition.\n- ${{b}}0\\,\\%$ des adhérents sont des filles qui font de la compétition.\n- ${{b}}0\\,\\%$ des adhérents en compétition sont des filles.\n- ${{b}}0\\,\\%$ des adhérents font de la compétition.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La branche part d'un groupe déjà choisi : son nombre est une part de ce groupe, pas de tous les adhérents."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Tu as inversé : le groupe de départ est celui d'où part la branche."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ce nombre concerne un seul groupe, celui d'où part la branche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La branche part de $F$ : parmi les filles, ${{b}}0\\,\\%$ font de la compétition. C'est $P_F(C)$."
+				]
+			},
+			"hint": "D'où part la branche ? Ce que l'on a déjà parcouru est ce que l'on sait déjà."
+		},
+		{
+			"statement": "Dans un club, on choisit un adhérent au hasard. On note $F$ l'évènement « c'est une fille », $G$ « c'est un garçon » et $C$ « l'adhérent fait de la compétition ».\n\n```probtree\nF:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{eval:10-b}}\nG:0.{{eval:10-a}}\n  C:0.{{c}}\n  \\overline{C}:0.{{eval:10-c}}\n```\n\nQue signifie le nombre $0{,}{{eval:10-c}}$ écrit sur la branche qui va de $G$ à $\\overline{C}$ ?\n\n```choix\n- ${{eval:100-10*c}}\\,\\%$ des garçons ne font pas de compétition.\n- ${{eval:100-10*c}}\\,\\%$ des adhérents sont des garçons sans compétition.\n- ${{eval:100-10*c}}\\,\\%$ des adhérents sans compétition sont des garçons.\n- ${{eval:100-10*c}}\\,\\%$ des garçons font de la compétition.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["c != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La branche part d'un groupe déjà choisi : son nombre est une part de ce groupe, pas de tous les adhérents."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Tu as inversé : le groupe de départ est celui d'où part la branche."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La barre désigne le contraire : ces garçons ne font pas de compétition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La branche part de $G$ : parmi les garçons, ${{eval:100-10*c}}\\,\\%$ ne font pas de compétition. C'est $P_G(\\overline{C})$."
+				]
+			},
+			"hint": "D'où part la branche ? Ce que l'on a déjà parcouru est ce que l'on sait déjà."
+		},
+		{
+			"statement": "Dans un club, on choisit un adhérent au hasard. On note $F$ l'évènement « c'est une fille », $G$ « c'est un garçon » et $C$ « l'adhérent fait de la compétition ».\n\n```probtree\nF:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{eval:10-b}}\nG:0.{{eval:10-a}}\n  C:0.{{c}}\n  \\overline{C}:0.{{eval:10-c}}\n```\n\nQue signifie le nombre $0{,}{{a}}$ écrit sur la branche qui va de la racine à $F$ ?\n\n```choix\n- ${{a}}0\\,\\%$ des adhérents sont des filles.\n- ${{a}}0\\,\\%$ des filles font de la compétition.\n- ${{a}}0\\,\\%$ des adhérents en compétition sont des filles.\n- ${{a}}0\\,\\%$ des adhérents sont des filles qui font de la compétition.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Cette part se lit sur une branche qui part de F."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La branche part de la racine : elle concerne tous les adhérents."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La branche s'arrête à F : elle ne dit rien de la compétition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La branche part de la racine : parmi tous les adhérents, ${{a}}0\\,\\%$ sont des filles. C'est $P(F)$."
+				]
+			},
+			"hint": "D'où part la branche ? Ce que l'on a déjà parcouru est ce que l'on sait déjà."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La branche part d'un groupe déjà choisi : son nombre est une part de ce groupe, pas de tous les adhérents."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé : le groupe de départ est celui d'où part la branche."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne un seul groupe, celui d'où part la branche."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La branche part d'un groupe déjà choisi : son nombre est une part de ce groupe, pas de tous les adhérents."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé : le groupe de départ est celui d'où part la branche."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La barre désigne le contraire : ces garçons ne font pas de compétition."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette part se lit sur une branche qui part de F."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La branche part de la racine : elle concerne tous les adhérents."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La branche s'arrête à F : elle ne dit rien de la compétition."
+			}
+		}
+	]
+}

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import objectifs_hasard_commun as base  # noqa: E402
 from objectifs_hasard_commun import FORME, case, decimal, err, latex, valeur, var  # noqa: E402,F401
 
-base.FONCTIONS.update(floor=lambda x: Fraction(math.floor(x)), min=min, max=max, gcd=lambda a, b: Fraction(math.gcd(int(a), int(b))))
+base.FONCTIONS.update(floor=lambda x: Fraction(math.floor(x)), min=min, max=max, round=lambda x: Fraction(math.floor(x + Fraction(1, 2))), gcd=lambda a, b: Fraction(math.gcd(int(a), int(b))))
 DECIMAL = 'Réponds par un nombre décimal.'
 
 
@@ -22,6 +22,10 @@ def _resolu(modele, valeurs):
     def un(m):
         f = valeur(m[1], valeurs)
         return (decimal(f) if m[2] else None) or latex(f)
+    def proche(m):  # `;a1` : arrondi à une décimale, écrit en décimal
+        p = 10 ** int(m[2])
+        return decimal(Fraction(math.floor(valeur(m[1], valeurs) * p + Fraction(1, 2)), p)).replace('{,}', '.')
+    modele = re.sub(r'\{\{eval:([^};]+);a(\d)\}\}', proche, modele)
     texte = re.sub(r'\{\{eval:([^};]+)(;d)?\}\}', un, modele)
     return re.sub(r'\{\{(\w+)\}\}', lambda m: str(valeurs[m[1]]), texte)
 
@@ -85,6 +89,11 @@ def dossier(chemin):
         ecrire(nom, titre, description, noeud, point, variations, complets, grades=('2',), **autres)
 
     return modele
+
+
+def arrondi(attendu, chiffres, erreurs):
+    """Case dont la réponse est arrondie à `chiffres` décimales."""
+    return case(attendu, erreurs, precision={'type': 'decimal', 'digits': chiffres})
 
 
 def programme(enonce, fonction, depart, solution, essais, etapes, hint, variables=(), exiger=None):

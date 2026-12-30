@@ -17,19 +17,24 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "On lance un dé à six faces. Si on obtient $6$, on gagne `g` euros ; sinon, on perd $1$ euro.\n\nComplète la fonction `gain(g)` : elle renvoie `g` ou `-1`. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: gain\ndepart: |\n  from random import randint\n\n  def gain(g):\n      de = randint(1, 6)\n      ...\nsolution: |\n  from random import randint\n\n  def gain(g):\n      de = randint(1, 6)\n      if de == 6:\n          return g\n      else:\n          return -1\nessais: gain(2) ; gain(3) ; gain(4) ; gain(5) ; gain(6) ; gain(7) ; gain(8) ; gain(9) ; gain(10) ; gain(11) ; gain(12) ; gain(13)\ntolérance: 1e-9\n```",
-			"variables": [],
+			"statement": "On choisit un nombre `m`, puis on lance un dé à six faces. Si le résultat est supérieur ou égal à `m`, on gagne ${{g}}$ euros ; sinon, on perd $1$ euro.\n\nComplète la fonction `gain(m)` : elle renvoie `{{g}}` ou `-1`. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: gain\ndepart: |\n  from random import randint\n\n  def gain(m):\n      de = randint(1, 6)\n      ...\nsolution: |\n  from random import randint\n\n  def gain(m):\n      de = randint(1, 6)\n      if de >= m:\n          return {{g}}\n      else:\n          return -1\nessais: gain(1) ; gain(2) ; gain(3) ; gain(4) ; gain(5) ; gain(6)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..5"
+				}
+			],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On compare le résultat du dé à $6$ : `if de == 6:`, avec deux signes égal.",
-					"Si c'est vrai, `return g` ; sinon (`else:`), `return -1`."
+					"On compare le résultat du dé à `m` : `if de >= m:`.",
+					"Si c'est vrai, `return {{g}}` ; sinon (`else:`), `return -1`."
 				]
 			},
 			"hint": "Il y a deux cas : écris un `if … else`, avec un `return` dans chacun."
 		},
 		{
-			"statement": "Une urne contient `r` boules rouges et `v` boules vertes. On numérote les boules, les rouges d'abord, et on tire un numéro `x`.\n\nComplète la fonction `tirage(r, v)` : elle renvoie $1$ si la boule est rouge, $0$ si elle est verte. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: tirage\ndepart: |\n  from random import randint\n\n  def tirage(r, v):\n      x = randint(1, r + v)\n      ...\nsolution: |\n  from random import randint\n\n  def tirage(r, v):\n      x = randint(1, r + v)\n      if x <= r:\n          return 1\n      else:\n          return 0\nessais: tirage(3, 2) ; tirage(2, 3) ; tirage(1, 1) ; tirage(5, 4) ; tirage(4, 5) ; tirage(2, 1) ; tirage(1, 2) ; tirage(6, 5) ; tirage(3, 3) ; tirage(1, 4) ; tirage(4, 1) ; tirage(7, 6)\ntolérance: 1e-9\n```",
+			"statement": "Une urne contient `r` boules rouges et `v` boules vertes. On numérote les boules, les rouges d'abord, et on tire un numéro `x`.\n\nComplète la fonction `tirage(r, v)` : elle renvoie $1$ si la boule est rouge, $0$ si elle est verte. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: tirage\ndepart: |\n  from random import randint\n\n  def tirage(r, v):\n      x = randint(1, r + v)\n      ...\nsolution: |\n  from random import randint\n\n  def tirage(r, v):\n      x = randint(1, r + v)\n      if x <= r:\n          return 1\n      else:\n          return 0\nessais: tirage(1, 5) ; tirage(2, 4) ; tirage(3, 3) ; tirage(4, 2) ; tirage(5, 1) ; tirage(1, 8) ; tirage(2, 7) ; tirage(3, 6) ; tirage(4, 5) ; tirage(5, 4) ; tirage(6, 3) ; tirage(7, 2) ; tirage(8, 1)\ntolérance: 1e-9\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -41,13 +46,18 @@
 			"hint": "Quels numéros portent les boules rouges ?"
 		},
 		{
-			"statement": "On lance deux dés à six faces. On marque `p` points si les deux dés donnent le même nombre, et $0$ point sinon.\n\nComplète la fonction `points(p)`. Garde les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: points\ndepart: |\n  from random import randint\n\n  def points(p):\n      a = randint(1, 6)\n      b = randint(1, 6)\n      ...\nsolution: |\n  from random import randint\n\n  def points(p):\n      a = randint(1, 6)\n      b = randint(1, 6)\n      if a == b:\n          return p\n      else:\n          return 0\nessais: points(1) ; points(2) ; points(3) ; points(4) ; points(5) ; points(6) ; points(7) ; points(8) ; points(9) ; points(10) ; points(11) ; points(12) ; points(13) ; points(14) ; points(15) ; points(16) ; points(17) ; points(18) ; points(19) ; points(20)\ntolérance: 1e-9\n```",
-			"variables": [],
+			"statement": "On lance deux dés à `f` faces. On marque ${{p}}$ points si les deux dés donnent le même nombre, et $0$ point sinon.\n\nComplète la fonction `points(f)`. Garde les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: points\ndepart: |\n  from random import randint\n\n  def points(f):\n      a = randint(1, f)\n      b = randint(1, f)\n      ...\nsolution: |\n  from random import randint\n\n  def points(f):\n      a = randint(1, f)\n      b = randint(1, f)\n      if a == b:\n          return {{p}}\n      else:\n          return 0\nessais: points(2) ; points(3) ; points(4) ; points(5) ; points(6) ; points(7) ; points(8) ; points(9) ; points(10) ; points(11) ; points(12) ; points(13) ; points(14) ; points(15) ; points(16) ; points(17) ; points(18) ; points(19) ; points(20)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5|10|20"
+				}
+			],
 			"conditions": [],
 			"correction": {
 				"steps": [
 					"Les deux dés donnent le même nombre quand `a == b`.",
-					"Dans ce cas, `return p` ; sinon, `return 0`."
+					"Dans ce cas, `return {{p}}` ; sinon, `return 0`."
 				]
 			},
 			"hint": "Quelle condition dit que les deux dés sont égaux ?"

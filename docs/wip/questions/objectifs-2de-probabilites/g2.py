@@ -137,28 +137,31 @@ modele('O9b-probabilite-renvoyee', 'Dire quelle expérience simule une fonction 
 
 # --- Objectifs 10 et 11 : programmes à compléter ------------------------------------------------------------------------------
 GARDE = 'Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.'
+# Le juge repart de la même graine à CHAQUE essai : un dé lancé une seule fois donne toujours le même résultat. Ce qui
+# décide du cas (le seuil, le nombre de faces, la probabilité) est donc un paramètre, que les essais font varier.
 modele('O10a-randint', 'Écrire une fonction Python qui simule une expérience : cas 1', 'Avec randint et une condition.', SIMULATION, '2-234',
-       [programme('On lance un dé à six faces. Si on obtient $6$, on gagne `g` euros ; sinon, on perd $1$ euro.\n\nComplète la fonction `gain(g)` : elle renvoie `g` ou `-1`. ' + GARDE, 'gain',
-                  'from random import randint\n\ndef gain(g):\n    de = randint(1, 6)\n    ...', 'from random import randint\n\ndef gain(g):\n    de = randint(1, 6)\n    if de == 6:\n        return g\n    else:\n        return -1',
-                  ['gain(%d)' % i for i in range(2, 14)], ['On compare le résultat du dé à $6$ : `if de == 6:`, avec deux signes égal.', 'Si c\'est vrai, `return g` ; sinon (`else:`), `return -1`.'], 'Il y a deux cas : écris un `if … else`, avec un `return` dans chacun.'),
+       [programme('On choisit un nombre `m`, puis on lance un dé à six faces. Si le résultat est supérieur ou égal à `m`, on gagne ${{g}}$ euros ; sinon, on perd $1$ euro.\n\nComplète la fonction `gain(m)` : elle renvoie `{{g}}` ou `-1`. ' + GARDE, 'gain',
+                  'from random import randint\n\ndef gain(m):\n    de = randint(1, 6)\n    ...', 'from random import randint\n\ndef gain(m):\n    de = randint(1, 6)\n    if de >= m:\n        return {{g}}\n    else:\n        return -1',
+                  ['gain(%d)' % i for i in range(1, 7)], ['On compare le résultat du dé à `m` : `if de >= m:`.', 'Si c\'est vrai, `return {{g}}` ; sinon (`else:`), `return -1`.'], 'Il y a deux cas : écris un `if … else`, avec un `return` dans chacun.', [var('g', '2..5')]),
         programme('Une urne contient `r` boules rouges et `v` boules vertes. On numérote les boules, les rouges d\'abord, et on tire un numéro `x`.\n\nComplète la fonction `tirage(r, v)` : elle renvoie $1$ si la boule est rouge, $0$ si elle est verte. ' + GARDE, 'tirage',
                   'from random import randint\n\ndef tirage(r, v):\n    x = randint(1, r + v)\n    ...', 'from random import randint\n\ndef tirage(r, v):\n    x = randint(1, r + v)\n    if x <= r:\n        return 1\n    else:\n        return 0',
-                  ['tirage(%d, %d)' % (r, v) for r, v in ((3, 2), (2, 3), (1, 1), (5, 4), (4, 5), (2, 1), (1, 2), (6, 5), (3, 3), (1, 4), (4, 1), (7, 6))],
+                  ['tirage(%d, %d)' % (r, n - r) for n in (6, 9) for r in range(1, n)],
                   ['Les boules rouges portent les numéros de $1$ à `r`.', 'La boule est rouge quand `x <= r` : `return 1` ; sinon, `return 0`.'], 'Quels numéros portent les boules rouges ?'),
-        programme('On lance deux dés à six faces. On marque `p` points si les deux dés donnent le même nombre, et $0$ point sinon.\n\nComplète la fonction `points(p)`. ' + GARDE.replace('la ligne qui tire', 'les lignes qui tirent'), 'points',
-                  'from random import randint\n\ndef points(p):\n    a = randint(1, 6)\n    b = randint(1, 6)\n    ...', 'from random import randint\n\ndef points(p):\n    a = randint(1, 6)\n    b = randint(1, 6)\n    if a == b:\n        return p\n    else:\n        return 0',
-                  ['points(%d)' % i for i in range(1, 21)], ['Les deux dés donnent le même nombre quand `a == b`.', 'Dans ce cas, `return p` ; sinon, `return 0`.'], 'Quelle condition dit que les deux dés sont égaux ?')],
-       [{}, {}, {}], delay=150)
+        programme('On lance deux dés à `f` faces. On marque ${{p}}$ points si les deux dés donnent le même nombre, et $0$ point sinon.\n\nComplète la fonction `points(f)`. ' + GARDE.replace('la ligne qui tire', 'les lignes qui tirent'), 'points',
+                  'from random import randint\n\ndef points(f):\n    a = randint(1, f)\n    b = randint(1, f)\n    ...', 'from random import randint\n\ndef points(f):\n    a = randint(1, f)\n    b = randint(1, f)\n    if a == b:\n        return {{p}}\n    else:\n        return 0',
+                  ['points(%d)' % i for i in range(2, 21)], ['Les deux dés donnent le même nombre quand `a == b`.', 'Dans ce cas, `return {{p}}` ; sinon, `return 0`.'], 'Quelle condition dit que les deux dés sont égaux ?', [var('p', '5|10|20')])],
+       [{'g': 3}, {}, {'p': 10}], delay=150)
 
 PETIT = 'Le succès correspond aux petites valeurs de `u`.'
+PROBAS = ('0.05', '0.1', '0.2', '0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.84', '0.85', '0.9', '0.95')
 modele('O10b-random', 'Écrire une fonction Python qui simule une expérience : cas 2', 'Avec random et une probabilité donnée.', SIMULATION, '2-234',
        [programme(RANDOM + '\n\nUne expérience réussit avec la probabilité `p`. Complète la fonction `essai(p)` : elle renvoie $1$ en cas de succès, $0$ sinon. ' + PETIT + ' ' + GARDE, 'essai',
                   'from random import random\n\ndef essai(p):\n    u = random()\n    ...', 'from random import random\n\ndef essai(p):\n    u = random()\n    if u < p:\n        return 1\n    else:\n        return 0',
-                  ['essai(0.%d)' % i for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 25, 35, 45, 55, 65, 75)], ['`u` est plus petit que `p` avec la probabilité `p`.', 'Donc `if u < p:`, `return 1` ; sinon, `return 0`.'], 'Quelle condition sur `u` est vraie avec la probabilité `p` ?'),
-        programme(RANDOM + '\n\nUne basketteuse réussit un tir avec la probabilité $0{,}{{p}}$. Un tir réussi rapporte `m` points, un tir manqué $0$ point.\n\nComplète la fonction `tir(m)`, qui renvoie le nombre de points. ' + PETIT.replace('Le succès', 'Un tir réussi') + ' ' + GARDE, 'tir',
-                  'from random import random\n\ndef tir(m):\n    u = random()\n    ...', 'from random import random\n\ndef tir(m):\n    u = random()\n    if u < 0.{{p}}:\n        return m\n    else:\n        return 0',
-                  ['tir(%d)' % i for i in range(1, 21)], ['`u` est plus petit que $0{,}{{p}}$ avec la probabilité $0{,}{{p}}$.', 'Donc `if u < 0.{{p}}:`, `return m` ; sinon, `return 0`.'], 'Quelle condition sur `u` est vraie avec la probabilité demandée ? En Python, la virgule s\'écrit avec un point.', [var('p', '35|45|55|65')])],
-       [{}, {'p': 45}], delay=150)
+                  ['essai(%s)' % p for p in PROBAS], ['`u` est plus petit que `p` avec la probabilité `p`.', 'Donc `if u < p:`, `return 1` ; sinon, `return 0`.'], 'Quelle condition sur `u` est vraie avec la probabilité `p` ?'),
+        programme(RANDOM + '\n\nUne basketteuse réussit un tir avec la probabilité `p`. Un tir réussi rapporte `m` points, un tir manqué $0$ point.\n\nComplète la fonction `tir(p, m)`, qui renvoie le nombre de points. ' + PETIT.replace('Le succès', 'Un tir réussi') + ' ' + GARDE, 'tir',
+                  'from random import random\n\ndef tir(p, m):\n    u = random()\n    ...', 'from random import random\n\ndef tir(p, m):\n    u = random()\n    if u < p:\n        return m\n    else:\n        return 0',
+                  ['tir(%s, %d)' % (p, 2 + i % 2) for i, p in enumerate(PROBAS)], ['`u` est plus petit que `p` avec la probabilité `p`.', 'Donc `if u < p:`, `return m` ; sinon, `return 0`.'], 'Quelle condition sur `u` est vraie avec la probabilité `p` ?')],
+       [{}, {}], delay=150)
 
 H11 = 'Compte les succès dans la boucle. Que faut-il diviser à la fin ?'
 modele('O11a-experience-dans-la-boucle', 'Écrire une fonction Python qui renvoie une fréquence : cas 1', 'L\'expérience est écrite dans la boucle.', SIMULATION, '2-234',

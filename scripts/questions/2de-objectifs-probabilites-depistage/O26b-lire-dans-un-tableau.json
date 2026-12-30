@@ -1,0 +1,240 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 2",
+	"description": "Trouver les faux positifs ou les faux négatifs dans un tableau.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un test de dépistage est essayé sur un groupe de personnes.\n\n```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```\n\nLe nombre de faux positifs est $?$.",
+			"variables": [
+				{
+					"name": "vp",
+					"expression": "80..190"
+				},
+				{
+					"name": "fn",
+					"expression": "5..30"
+				},
+				{
+					"name": "fp",
+					"expression": "40..75"
+				},
+				{
+					"name": "vn",
+					"expression": "700..900"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{fn}}",
+							"label": "Faux négatifs",
+							"message": "Le test de ces personnes est négatif : ce sont les faux négatifs."
+						},
+						{
+							"answer": "{{vp}}",
+							"label": "Vrais positifs",
+							"message": "Ces personnes sont malades et leur test est positif : le test a raison."
+						},
+						{
+							"answer": "{{vn}}",
+							"label": "Vrais négatifs",
+							"message": "Ces personnes ne sont pas malades et leur test est négatif : le test a raison."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un faux positif a un test positif, mais n'est pas malade : ligne « Non malades », colonne « Positif ». Il y en a ${{fp}}$."
+				]
+			},
+			"hint": "« Positif » ou « négatif » : ce que dit le test. « Vrai » ou « faux » : le test a-t-il raison ?"
+		},
+		{
+			"statement": "Un test de dépistage est essayé sur un groupe de personnes.\n\n```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```\n\nLe nombre de faux négatifs est $?$.",
+			"variables": [
+				{
+					"name": "vp",
+					"expression": "80..190"
+				},
+				{
+					"name": "fn",
+					"expression": "5..30"
+				},
+				{
+					"name": "fp",
+					"expression": "40..75"
+				},
+				{
+					"name": "vn",
+					"expression": "700..900"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{fn}}",
+					"expectedErrors": [
+						{
+							"answer": "{{fp}}",
+							"label": "Faux positifs",
+							"message": "Le test de ces personnes est positif : ce sont les faux positifs."
+						},
+						{
+							"answer": "{{vn}}",
+							"label": "Vrais négatifs",
+							"message": "Ces personnes ne sont pas malades et leur test est négatif : le test a raison."
+						},
+						{
+							"answer": "{{vp}}",
+							"label": "Vrais positifs",
+							"message": "Ces personnes sont malades et leur test est positif : le test a raison."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un faux négatif a un test négatif, mais est malade : ligne « Malades », colonne « Négatif ». Il y en a ${{fn}}$."
+				]
+			},
+			"hint": "« Positif » ou « négatif » : ce que dit le test. « Vrai » ou « faux » : le test a-t-il raison ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Faux négatifs",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le test de ces personnes est négatif : ce sont les faux négatifs."
+			}
+		},
+		{
+			"description": "Vrais positifs",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces personnes sont malades et leur test est positif : le test a raison."
+			}
+		},
+		{
+			"description": "Vrais négatifs",
+			"variationIndex": 0,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["793"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces personnes ne sont pas malades et leur test est négatif : le test a raison."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Faux positifs",
+			"variationIndex": 1,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le test de ces personnes est positif : ce sont les faux positifs."
+			}
+		},
+		{
+			"description": "Vrais négatifs",
+			"variationIndex": 1,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["793"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces personnes ne sont pas malades et leur test est négatif : le test a raison."
+			}
+		},
+		{
+			"description": "Vrais positifs",
+			"variationIndex": 1,
+			"variables": {
+				"vp": "140",
+				"fn": "12",
+				"fp": "55",
+				"vn": "793"
+			},
+			"answers": ["140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces personnes sont malades et leur test est positif : le test a raison."
+			}
+		}
+	]
+}

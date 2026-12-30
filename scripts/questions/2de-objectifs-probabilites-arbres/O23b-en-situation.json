@@ -1,0 +1,384 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-399"
+	},
+	"title": "Calculer la probabilité d'un chemin : cas 2",
+	"description": "La question est posée par une phrase, sans notation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un club, on choisit un adhérent au hasard. On note $F$ l'évènement « c'est une fille », $G$ « c'est un garçon » et $C$ « l'adhérent fait de la compétition ».\n\n```probtree\nF:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{eval:10-b}}\nG:0.{{eval:10-a}}\n  C:0.{{c}}\n  \\overline{C}:0.{{eval:10-c}}\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que ce soit une fille qui fait de la compétition est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(a)*(b) - (10-a)*(c) != 0",
+				"(10-a)*(c) - 10*(b) != 0",
+				"(10-a)*(c) - 10*((a)+(b)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*(b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((a)+(b))/10}}",
+							"label": "Somme au lieu du produit",
+							"message": "Tu as additionné : le long d'un chemin, les probabilités se multiplient."
+						},
+						{
+							"answer": "{{eval:(b)/10}}",
+							"label": "Deuxième branche seule",
+							"message": "Tu as gardé seulement la deuxième branche : le chemin en a deux."
+						},
+						{
+							"answer": "{{eval:(10-a)*(c)/100}}",
+							"label": "Autre chemin",
+							"message": "Tu as pris un autre chemin : relis la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chemin est $F$ puis $C$. On multiplie les probabilités de ses branches.",
+					"${{eval:(a)/10;d}}\\times{{eval:(b)/10;d}}={{eval:(a)*(b)/100;d}}$."
+				]
+			},
+			"hint": "Quel chemin de l'arbre correspond à la phrase ? Que fait-on des probabilités de ses branches ?"
+		},
+		{
+			"statement": "Dans un club, on choisit un adhérent au hasard. On note $F$ l'évènement « c'est une fille », $G$ « c'est un garçon » et $C$ « l'adhérent fait de la compétition ».\n\n```probtree\nF:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{eval:10-b}}\nG:0.{{eval:10-a}}\n  C:0.{{c}}\n  \\overline{C}:0.{{eval:10-c}}\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que ce soit un garçon qui fait de la compétition est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(10-a)*(c) - (a)*(b) != 0",
+				"(a)*(b) - 10*(c) != 0",
+				"(a)*(b) - 10*((10-a)+(c)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10-a)*(c)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((10-a)+(c))/10}}",
+							"label": "Somme au lieu du produit",
+							"message": "Tu as additionné : le long d'un chemin, les probabilités se multiplient."
+						},
+						{
+							"answer": "{{eval:(c)/10}}",
+							"label": "Deuxième branche seule",
+							"message": "Tu as gardé seulement la deuxième branche : le chemin en a deux."
+						},
+						{
+							"answer": "{{eval:(a)*(b)/100}}",
+							"label": "Autre chemin",
+							"message": "Tu as pris un autre chemin : relis la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chemin est $G$ puis $C$. On multiplie les probabilités de ses branches.",
+					"${{eval:(10-a)/10;d}}\\times{{eval:(c)/10;d}}={{eval:(10-a)*(c)/100;d}}$."
+				]
+			},
+			"hint": "Quel chemin de l'arbre correspond à la phrase ? Que fait-on des probabilités de ses branches ?"
+		},
+		{
+			"statement": "Dans un club, on choisit un adhérent au hasard. On note $F$ l'évènement « c'est une fille », $G$ « c'est un garçon » et $C$ « l'adhérent fait de la compétition ».\n\n```probtree\nF:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{eval:10-b}}\nG:0.{{eval:10-a}}\n  C:0.{{c}}\n  \\overline{C}:0.{{eval:10-c}}\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que ce soit une fille qui ne fait pas de compétition est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(a)*(10-b) - (a)*(b) != 0",
+				"(a)*(b) - 10*(10-b) != 0",
+				"(a)*(b) - 10*((a)+(10-b)) != 0",
+				"b != 5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*(10-b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((a)+(10-b))/10}}",
+							"label": "Somme au lieu du produit",
+							"message": "Tu as additionné : le long d'un chemin, les probabilités se multiplient."
+						},
+						{
+							"answer": "{{eval:(10-b)/10}}",
+							"label": "Deuxième branche seule",
+							"message": "Tu as gardé seulement la deuxième branche : le chemin en a deux."
+						},
+						{
+							"answer": "{{eval:(a)*(b)/100}}",
+							"label": "Autre chemin",
+							"message": "Tu as pris un autre chemin : relis la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chemin est $F$ puis $\\overline{C}$. On multiplie les probabilités de ses branches.",
+					"${{eval:(a)/10;d}}\\times{{eval:(10-b)/10;d}}={{eval:(a)*(10-b)/100;d}}$."
+				]
+			},
+			"hint": "Quel chemin de l'arbre correspond à la phrase ? Que fait-on des probabilités de ses branches ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le long d'un chemin, les probabilités se multiplient."
+			}
+		},
+		{
+			"description": "Deuxième branche seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement la deuxième branche : le chemin en a deux."
+			}
+		},
+		{
+			"description": "Autre chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{9}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre chemin : relis la phrase."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{9}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{6}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le long d'un chemin, les probabilités se multiplient."
+			}
+		},
+		{
+			"description": "Deuxième branche seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement la deuxième branche : le chemin en a deux."
+			}
+		},
+		{
+			"description": "Autre chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre chemin : relis la phrase."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{7}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{11}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le long d'un chemin, les probabilités se multiplient."
+			}
+		},
+		{
+			"description": "Deuxième branche seule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement la deuxième branche : le chemin en a deux."
+			}
+		},
+		{
+			"description": "Autre chemin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre chemin : relis la phrase."
+			}
+		}
+	]
+}
