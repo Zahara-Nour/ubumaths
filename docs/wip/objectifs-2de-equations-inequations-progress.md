@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 24 objectifs validée ; étape 2, paquets du groupe 1 validés (10 modèles à créer).
-- **Prochaine action** : proposer les paquets du groupe 2 (produit nul et carrés).
-- **En attente de David** : rien.
+- **État** : liste validée ; étape 2, groupe 1 validé (10 modèles à créer), groupe 2 (produit nul et carrés) proposé.
+- **Prochaine action** : les paquets du groupe 3 (implication et équivalence), après la validation du groupe 2.
+- **En attente de David** : la validation des paquets du groupe 2 (16 modèles à créer).
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -106,3 +106,31 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - Pas pris : `911fab6d` (mêle une astuce de calcul et une inéquation) ; `70e48e00` reste dans la série « Méthodes » ; les
   équations de 4e (`c81c5852`, `779ee55a`, `dcf060e6`…), déjà dans « Préparation ».
 - `834c734f` seulement pour s'entraîner : ses 7 variations mêlent les n° 3 et 4, et x² + a = (x + b)².
+
+**Produit nul et carrés : proposé le 2026-12-30, PAS encore validé.** 16 modèles à créer.
+
+6. Produit nul
+   - M'entraîner : O6a, O6b, O6c.
+   - Me tester, à créer, même énoncé : O6a, (2x − 1)(x + 3) = 0 ; O6b, un facteur x, 3x(2x + 5) = 0 ; O6c, un facteur au
+     carré, (2x − 3)² = 0, une seule solution.
+7. x² = a
+   - M'entraîner : O7a, O7b, O7c.
+   - Me tester, à créer, même énoncé : O7a, a carré parfait ou quotient de carrés (9/4) ; O7b, a qui n'est pas un carré,
+     valeurs exactes ; O7c, a négatif ou nul.
+8. 3x² − 12 = 0 ou (x − 1)² = 5
+   - M'entraîner : `ac9579d6`, O8a, O8b, O8c.
+   - Me tester, à créer, même énoncé : O8a, ax² − b = 0, deux solutions ; O8b, ax² + b = 0, aucune solution ; O8c,
+     (x − c)² = k, k carré parfait ou non.
+9. x² = 3x
+   - M'entraîner : `bb3b8e76`, O9a, O9b.
+   - Me tester, à créer, même énoncé : O9a, ax² = bx, la solution 0 à ne pas perdre ; O9b, un facteur commun entre
+     parenthèses, (x + 1)(x − 2) = (x + 1)(2x + 3).
+10. Choisir la méthode
+    - M'entraîner : `13bd1001`, O10a à O10e.
+    - Me tester, à créer, même énoncé et mêmes cinq choix partout : O10a, écrire que l'un des facteurs est nul ; O10b,
+      chercher les nombres qui ont ce carré ; O10c, regrouper les x puis isoler x ; O10d, tout passer à gauche puis
+      factoriser ; O10e, développer d'abord, (x − 1)(x + 2) = x² + 5.
+
+- `ac9579d6` et `bb3b8e76` seulement pour s'entraîner, aux n° 8 et 9 : leurs variations mêlent les n° 7 et 8, 6 et 9.
+- Pas pris : `2ab49a6f` et `3806ee3d` (3e), mêmes questions que les modèles de 2de ; `380089fb` et `f702d75c` (3e), des
+  problèmes ; `f5ba9615` et `f398f591` (3e), méthodes de 3e.
