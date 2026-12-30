@@ -8,13 +8,15 @@ status: étape 3, 27 brouillons en prod, à ranger puis à relire
 
 ## Reprendre ici
 
-- **État** : liste (30 objectifs) et paquets validés le 2026-12-30 ; les 27 modèles neufs sont écrits
-  (`scripts/questions/tcomp-objectifs-continuite-*`), specs vertes, toutes les variations vues à l'écran (iPhone).
-- **Prochaine action** : les 27 brouillons sont en prod (ids commités) ; migration de rangement `20261230154736` à merger puis
-  `pnpm db:migrate`, relecture dans `/dev/modeles`, publication par David (`publier-lot.ts`) ; ensuite étape 4.
-- **En attente de David** : relire les 27 modèles dans `/dev/modeles` une fois la migration appliquée.
+- **État** : liste (30 objectifs) et paquets validés ; 27 modèles neufs en prod, en brouillon, ids commités (#4901 mergée).
+  PR #4904 (rangement, migration `20261230154736`) ouverte : audit sans point bloquant, test d'intégration vert.
+- **Prochaine action** : #4904 mergée (sinon `pnpm pr:merger 4904`) → `migration list --linked` : si elle est seule en attente,
+  `pnpm db:migrate` depuis `main` à jour → vérifier en base → donner à David les adresses `/dev/modeles` des 27 modèles.
+  Puis publication par David (`publier-lot.ts`, après simulation) et étape 4 (`scripts/objectifs/chapitres/T_COMP-continuite.json`).
+- **En attente de David** : rien avant la migration ; ensuite, sa relecture. Textes raccourcis après l'essai à l'écran
+  (O6b, O11a, O13a/b, O16d, O27a-c) : largeur remesurée, images non regardées de nouveau ; le lui dire.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
-- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-ids`, branche `feat/objectifs-tcomp-continuite-ids`.
+- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-fichier`, branche `feat/objectifs-tcomp-continuite-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objectifs-tspe-continuite-progress.md).
