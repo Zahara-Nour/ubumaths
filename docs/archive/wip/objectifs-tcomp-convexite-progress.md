@@ -1,23 +1,22 @@
 ---
 title: Objectifs de « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
 date: 2026-12-30
-status: étape 5, retrait des séries validé
+status: terminé le 2026-12-30
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : 11 objectifs écrits en prod par David le 2026-12-30, relus en base (4 + 7, section « Les exercices », 0 modèle non
-  publié). Fichier : #4917.
-- **Prochaine action** : une fois les séries retirées en prod, vérifier en base, puis clore (étape 6).
-- **En attente de David** : lancer `retirer-series-remplacees.ts --publier` (retrait de quatre séries validé le 2026-12-30).
+- **État** : terminé le 2026-12-30. En prod : 11 objectifs en deux groupes dans « Les exercices », aucun modèle neuf (50 modèles
+  repris), 4 séries en double détachées du modèle de chapitre, 6 restent (vérifié en base). PR #4917, #4920.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : presque tous les modèles servent aussi à la Tle spé, dont le chapitre a une classe liée : ne pas les modifier
   sur place. Le logarithme est déjà vu (chapitre 4) : il est permis ici, contrairement à la Tle spé.
-- **Worktree** : aucun (retiré au merge de #4917) ; en rouvrir un pour le retrait des séries.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre voisin de Tle spé, à reprendre en grande partie :
-[objectifs-tspe-convexite](../archive/wip/objectifs-tspe-convexite-progress.md).
+[objectifs-tspe-convexite](objectifs-tspe-convexite-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
