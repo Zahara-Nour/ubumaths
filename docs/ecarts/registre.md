@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V444 · L287 · M85 · C72 · D67 · T63 · E128
+Derniers numéros : V445 · L287 · M85 · C72 · D67 · T63 · E128
 
 ## Écarts
 
@@ -953,3 +953,4 @@ Derniers numéros : V444 · L287 · M85 · C72 · D67 · T63 · E128
 - V443 · bug visible · affichage des formules · Sur téléphone, le point, la virgule ou le deux-points qui suit une formule dans une phrase peut passer seul à la ligne suivante : la formule est un bloc à part (display: inline-block de .inline-math-static, MathInline.svelte) et ParagraphNode.svelte ne lie pas la ponctuation qui la suit. Vu à l'écran de 390 px sur des énoncés et corrections de vecteurs de 2de (« … et C(−1 ; −2) » puis « . » seul). Contourné modèle par modèle en finissant la phrase par un mot. Relevé par objectifs-2de-vecteurs, 2026-12-30 · preuve : à la main · à faire
 - L287 · bug latent · questions · Publication d'un lot de modèles : le script affiche « la modification n'a pas été enregistrée par la base (droits insuffisants ?) » pour des modèles pourtant publiés (16 sur 16, vu en prod le 2026-12-30). Cause probable, non reproduite : première écriture réussie, réponse perdue, seconde tentative sans brouillon restant (`updateStatus`, `src/lib/server/questions-bulk-status.ts`). À faire : relire le statut avant de parler de refus. · preuve : à la main · à faire
 - V444 · bug visible · modèles de questions · Deux modèles publiés de 1re générale, « Calculer une fréquence conditionnelle : cas 1 » et « cas 2 » (da6cc44d, 51fb2b84) : l'élève qui donne la part du groupe dans la population au lieu de la fréquence conditionnelle ne reçoit jamais le message prévu. La valeur attendue s'écrit round(1000*b1+b2/(…))/10, sans parenthèses autour de b1+b2 (3 variations sur chacun ; la condition de tirage a la même faute). Cause : la fonction part de docs/wip/questions/objectifs-1gen-ajustement-frequences.py. Cherché en prod et dans scripts/questions : aucun autre modèle. Relevé par objectifs-2de-tableaux-croises, 2026-12-30 · preuve : à la main · à faire
+- V445 · bug visible · modèles · Quatre modèles publiés écrivent la limite d'un seul côté avec \substack, que MathLive ne connaît pas : la commande s'affiche en rouge. 072cd561 (v1, énoncé), et les cartes de cours 4be65e20, c359ce23, 0631932e ; récrire « à gauche de a », « à droite de a » · preuve : à la main · à faire

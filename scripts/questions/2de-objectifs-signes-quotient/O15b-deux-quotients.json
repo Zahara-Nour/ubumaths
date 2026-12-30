@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > équation quotient",
+		"point": "2-269"
+	},
+	"title": "Résoudre une équation avec un quotient : cas 2",
+	"description": "Deux quotients égaux.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{u}} }{ x{{a;+}} }=\\dfrac{ {{w}} }{ x{{b;+}} }$$\n\n$S=?$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..6!u"
+				},
+				{
+					"name": "t",
+					"expression": "1|2|-1|-2"
+				},
+				{
+					"name": "s",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "a",
+					"expression": "eval:u*t-s"
+				},
+				{
+					"name": "b",
+					"expression": "eval:w*t-s"
+				}
+			],
+			"conditions": ["a != 0", "b != 0", "u-w != 0", "(s) - ((w*b-u*a)/(u-w)) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{s}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(w*b-u*a)/(u-w)}} \\}",
+							"label": "Produit en croix",
+							"message": "Vérifie ton produit en croix : chaque numérateur multiplie le dénominateur de l'autre quotient."
+						},
+						{
+							"answer": "\\{ {{eval:-a}} ; {{eval:-b}} \\}",
+							"label": "Valeurs interdites",
+							"message": "Ces valeurs annulent un dénominateur : elles sont interdites."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeurs interdites : ${{eval:-a}}$ et ${{eval:-b}}$, qui annulent les dénominateurs.",
+					"Produit en croix : ${{u}}(x{{b;+}})={{w}}(x{{a;+}})$.",
+					"On développe : ${{u}}x{{eval:u*b;+}}={{w}}x{{eval:w*a;+}}$, donc ${{eval:u-w}}x={{eval:w*a-u*b}}$ et $x={{s}}$, qui n'est pas interdite.",
+					"$S=\\{ {{s}} \\}$."
+				]
+			},
+			"hint": "Écarte d'abord les valeurs interdites. Puis fais disparaître les dénominateurs : le produit en croix garde les parenthèses."
+		},
+		{
+			"statement": "$$\\dfrac{ {{u}} }{ {{c}}x{{a;+}} }=\\dfrac{ {{w}} }{ x{{b;+}} }$$\n\n$S=?$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..3"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "1|2|-1|-2"
+				},
+				{
+					"name": "s",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "a",
+					"expression": "eval:u*t-c*s"
+				},
+				{
+					"name": "b",
+					"expression": "eval:w*t-s"
+				}
+			],
+			"conditions": [
+				"a != 0",
+				"b != 0",
+				"u-w*c != 0",
+				"c*u-w != 0",
+				"a-c*b != 0",
+				"(s) - ((w*b-u*a)/(c*u-w)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{s}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(w*b-u*a)/(c*u-w)}} \\}",
+							"label": "Produit en croix",
+							"message": "Vérifie ton produit en croix : chaque numérateur multiplie le dénominateur de l'autre quotient."
+						},
+						{
+							"answer": "\\{ {{eval:-a/c}} ; {{eval:-b}} \\}",
+							"label": "Valeurs interdites",
+							"message": "Ces valeurs annulent un dénominateur : elles sont interdites."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Valeurs interdites : ${{eval:-a/c}}$ et ${{eval:-b}}$, qui annulent les dénominateurs.",
+					"Produit en croix : ${{u}}(x{{b;+}})={{w}}({{c}}x{{a;+}})$.",
+					"On développe : ${{u}}x{{eval:u*b;+}}={{eval:w*c}}x{{eval:w*a;+}}$, donc ${{eval:u-w*c}}x={{eval:w*a-u*b}}$ et $x={{s}}$, qui n'est pas interdite.",
+					"$S=\\{ {{s}} \\}$."
+				]
+			},
+			"hint": "Écarte d'abord les valeurs interdites. Puis fais disparaître les dénominateurs : le produit en croix garde les parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"w": "3",
+				"t": "1",
+				"s": "2",
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit en croix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"w": "3",
+				"t": "1",
+				"s": "2",
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\{ -6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ton produit en croix : chaque numérateur multiplie le dénominateur de l'autre quotient."
+			}
+		},
+		{
+			"description": "Valeurs interdites",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"w": "3",
+				"t": "1",
+				"s": "2",
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\{ -3 ; -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces valeurs annulent un dénominateur : elles sont interdites."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"u": "5",
+				"w": "3",
+				"t": "1",
+				"s": "2",
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit en croix",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"u": "5",
+				"w": "3",
+				"t": "1",
+				"s": "2",
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["\\{ -\\frac{2}{7} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ton produit en croix : chaque numérateur multiplie le dénominateur de l'autre quotient."
+			}
+		},
+		{
+			"description": "Valeurs interdites",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"u": "5",
+				"w": "3",
+				"t": "1",
+				"s": "2",
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["\\{ -\\frac{1}{2} ; -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces valeurs annulent un dénominateur : elles sont interdites."
+			}
+		}
+	]
+}
