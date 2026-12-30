@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets des groupes 1 à 4 validés ; paquets du groupe 5 (le dernier) proposés, pas encore validés.
-- **Prochaine action** : après la validation, étape 3 : écrire les 42 modèles, un dossier par groupe, en commençant par le groupe 1.
-- **En attente de David** : la validation des paquets du groupe 5.
+- **État** : liste des 23 objectifs validée ; paquets des 5 groupes validés ; 42 modèles à écrire, aucun écrit.
+- **Prochaine action** : étape 3 : écrire les 42 modèles, un dossier par groupe, en commençant par le groupe 1.
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -195,7 +195,7 @@ du programme de 2de.
   (m positif une fois sur deux), `2d014bcb` (étapes données).
 - Pas pris : `bba95c2d` (tableaux de signes en images : chapitre « tableaux de signes »).
 
-**Boucle while en Python : proposé le 2026-12-30, PAS validé.** 4 modèles à créer.
+**Boucle while en Python : validé par David le 2026-12-30.** 4 modèles à créer.
 
 22. Trouver le résultat d'une boucle while
     - M'entraîner : `3cacefc5`, `7c711c94`, O22a, O22b.
