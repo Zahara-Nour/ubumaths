@@ -1,0 +1,406 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "2-401"
+	},
+	"title": "Calculer le périmètre d'un polygone : cas 3",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{eval:ax+p}}\\,;\\,{{ay}})$ et $C({{ax}}\\,;\\,{{eval:ay+q}})$.\n\nCalcule le périmètre du triangle $ABC$.\n\n$$P=?$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..2"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..2"
+				},
+				{
+					"name": "m",
+					"expression": "1|3"
+				},
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "p",
+					"expression": "eval:(3+t)*m"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(4-t)*m"
+				}
+			],
+			"conditions": ["ax != 0", "ay != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:12*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:7*m}}",
+							"label": "Côté oublié",
+							"message": "Il manque le côté penché : calcule sa longueur."
+						},
+						{
+							"answer": "{{eval:6*m^2}}",
+							"label": "Aire",
+							"message": "Tu as calculé une aire : le périmètre est la somme des longueurs des côtés."
+						},
+						{
+							"answer": "{{eval:14*m}}",
+							"label": "Écarts ajoutés",
+							"message": "La longueur $BC$ n'est pas la somme des deux écarts : prends la racine carrée de la somme de leurs carrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB={{eval:p}}$, $AC={{eval:q}}$ et $BC=\\sqrt{ {{eval:p}}^2+{{eval:q}}^2 }={{eval:5*m}}$.",
+					"$P={{eval:p}}+{{eval:q}}+{{eval:5*m}}={{eval:12*m}}$."
+				]
+			},
+			"hint": "Calcule la longueur de chacun des trois côtés, puis ajoute."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{eval:ax+l}}\\,;\\,{{ay}})$, $C({{eval:ax+l+p}}\\,;\\,{{eval:ay+q}})$ et $D({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$.\n\nCalcule le périmètre du parallélogramme $ABCD$.\n\n$$P=?$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..2"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..2"
+				},
+				{
+					"name": "l",
+					"expression": "3|4|6|7|8"
+				},
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "p",
+					"expression": "eval:3+t"
+				},
+				{
+					"name": "q",
+					"expression": "eval:4-t"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"(2*(l+5)) - (2*(l+q)) != 0",
+				"(2*(l+5)) - (l+5) != 0",
+				"(2*(l+5)) - (l*q) != 0",
+				"(2*(l+q)) - (l+5) != 0",
+				"(2*(l+q)) - (l*q) != 0",
+				"(l+5) - (l*q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(l+5)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(l+q)}}",
+							"label": "Hauteur prise pour un côté",
+							"message": "Le côté qui joint $A$ à $D$ est penché : calcule sa longueur avec les coordonnées de ces deux points."
+						},
+						{
+							"answer": "{{eval:l+5}}",
+							"label": "Moitié",
+							"message": "Un parallélogramme a quatre côtés, égaux deux à deux."
+						},
+						{
+							"answer": "{{eval:l*q}}",
+							"label": "Aire",
+							"message": "Tu as calculé une aire : le périmètre est la somme des longueurs des côtés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB={{l}}$ et $AD=\\sqrt{ {{p}}^2+{{q}}^2 }=5$.",
+					"Les côtés opposés sont égaux : $P=2\\times{{l}}+2\\times5={{eval:2*(l+5)}}$."
+				]
+			},
+			"hint": "Dans un parallélogramme, les côtés opposés ont la même longueur : calcule $AB$ et $AD$."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{eval:ax+p}}\\,;\\,{{eval:ay+q}})$, $C({{eval:ax+p+q}}\\,;\\,{{eval:ay+q+p}})$ et $D({{eval:ax+q}}\\,;\\,{{eval:ay+p}})$. Le quadrilatère $ABCD$ est un losange.\n\nCalcule son périmètre (valeur exacte, sous la forme la plus simple).\n\n$$P=?$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..2"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..2"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:p^2+q^2"
+				}
+			],
+			"conditions": [
+				"p != q",
+				"ax != 0",
+				"ay != 0",
+				"mod(c,4) != 0",
+				"mod(c,9) != 0",
+				"mod(c,25) != 0",
+				"mod(c,49) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "4\\sqrt{ {{c}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{c}} }",
+							"label": "Un seul côté",
+							"message": "C'est la longueur d'un côté : un losange a quatre côtés de même longueur."
+						},
+						{
+							"answer": "{{eval:4*c}}",
+							"label": "Racine oubliée",
+							"message": "La longueur du côté est une racine carrée."
+						},
+						{
+							"answer": "{{eval:4*(p+q)}}",
+							"label": "Écarts ajoutés",
+							"message": "La longueur d'un côté n'est pas la somme des deux écarts : prends la racine carrée de la somme de leurs carrés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB=\\sqrt{ {{p}}^2+{{q}}^2 }=\\sqrt{ {{c}} }$.",
+					"Les quatre côtés d'un losange ont la même longueur : $P=4\\sqrt{ {{c}} }$."
+				]
+			},
+			"hint": "Les quatre côtés d'un losange ont la même longueur : calcule $AB$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"m": "1",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"m": "1",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le côté penché : calcule sa longueur."
+			}
+		},
+		{
+			"description": "Aire",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"m": "1",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une aire : le périmètre est la somme des longueurs des côtés."
+			}
+		},
+		{
+			"description": "Écarts ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"m": "1",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur $BC$ n'est pas la somme des deux écarts : prends la racine carrée de la somme de leurs carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"l": "7",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hauteur prise pour un côté",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"l": "7",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté qui joint $A$ à $D$ est penché : calcule sa longueur avec les coordonnées de ces deux points."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"l": "7",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un parallélogramme a quatre côtés, égaux deux à deux."
+			}
+		},
+		{
+			"description": "Aire",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"l": "7",
+				"t": "0",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une aire : le périmètre est la somme des longueurs des côtés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"p": "2",
+				"q": "5",
+				"c": "29"
+			},
+			"answers": ["4\\sqrt{ 29 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul côté",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"p": "2",
+				"q": "5",
+				"c": "29"
+			},
+			"answers": ["\\sqrt{ 29 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'un côté : un losange a quatre côtés de même longueur."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"p": "2",
+				"q": "5",
+				"c": "29"
+			},
+			"answers": ["116"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur du côté est une racine carrée."
+			}
+		},
+		{
+			"description": "Écarts ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-2",
+				"ay": "1",
+				"p": "2",
+				"q": "5",
+				"c": "29"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur d'un côté n'est pas la somme des deux écarts : prends la racine carrée de la somme de leurs carrés."
+			}
+		}
+	]
+}

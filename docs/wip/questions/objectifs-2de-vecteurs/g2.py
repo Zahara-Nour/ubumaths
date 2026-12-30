@@ -175,7 +175,7 @@ def milieu(justes, faux, preuve):
 
 
 FIN = 'Une égalité de longueurs ne dit rien de la direction : elle ne suffit pas.'
-modele('O9a-milieu-egalites', 'Traduire un milieu par une égalité de vecteurs : cas 1', 'Reconnaître les bonnes égalités.', '2-287',
+modele('O9a-milieu-egalites', 'Traduire un milieu par une égalité de vecteurs : cas 1', 'Reconnaître les bonnes égalités.', '2-296',
        [milieu(['AI = IB', 'IA+IB = 0'], [('IA = IB', OPPOSE), ('|AI| = |IB|', LONGUEUR), ('AB = ½AI', RAPPORT)],
                [f'Au milieu, on fait deux fois le même déplacement : ${math9("AI = IB")}$, ce qui s\'écrit aussi ${math9("IA+IB = 0")}$.', FIN]),
         milieu(['AB = 2AI', 'IA = -IB'], [('AI = BI', OPPOSE), ('|IA| = |IB|', LONGUEUR), ('BA = 2AI', OPPOSE)],
@@ -194,7 +194,7 @@ def complete(g, d, x, faux):
 
 H, MH = '\\frac{1}{2}', '-\\frac{1}{2}'
 MEME = 'Signe en trop', 'Les deux flèches ont le même sens : le nombre est positif.'
-modele('O9b-milieu-nombre', 'Traduire un milieu par une égalité de vecteurs : cas 2', 'Compléter le nombre.', '2-289',
+modele('O9b-milieu-nombre', 'Traduire un milieu par une égalité de vecteurs : cas 2', 'Compléter le nombre.', '2-296',
        [complete('AB', 'IB', '2', [('-2', *MEME), (H, *RAPPORT)]), complete('BA', 'AI', '-2', [('2', *OPPOSE), (MH, *RAPPORT)]),
         complete('IA', 'AB', MH, [(H, *OPPOSE), ('-2', *RAPPORT)]), complete('BI', 'BA', H, [(MH, *MEME), ('2', *RAPPORT)]),
         complete('AI', 'BI', '-1', [('1', *OPPOSE), (MH, 'Un demi', 'Au milieu, ces deux vecteurs ont la même longueur.')])],

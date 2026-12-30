@@ -79,3 +79,34 @@ def alphabet(*jeux):
     def L(mot):
         return ''.join(''.join(f'{{{{if:j=={i}|{jeu[jeux[0].index(c)]}|}}}}' for i, jeu in enumerate(jeux)) for c in mot)
     return L, lambda mot: f'\\overrightarrow{{ {L(mot)} }}', var('j', f'0..{len(jeux) - 1}')
+
+
+NORME = VEC + ' > norme'
+DISTANCE = 'Géométrie > Géométrie repérée > milieu et distance'
+REPERE = 'Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère '
+ORTHO = 'Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère '
+
+
+def E(x, fmt=''):
+    return f'{{{{eval:{x}{";" + fmt if fmt else ""}}}}}'
+
+
+def col(x, y):
+    return f'\\begin{{pmatrix}}{x}\\\\{y}\\end{{pmatrix}}'
+
+
+def point(nom, x, y):
+    return f'{nom}({x}\\,;\\,{y})'
+
+
+def couple(x, y, erreurs):
+    """Deux cases (abscisse, ordonnée) ; `erreurs` : [(abscisse, ordonnée, nom, message)]. Rend (cases, conditions).
+
+    Une erreur `None` sur une coordonnée n'y est pas prévue. Les conditions gardent chaque erreur différente de la réponse et des autres.
+    """
+    cases, conditions = [], []
+    for i, bon in enumerate((x, y)):
+        prevues = [(e[i], e[2], e[3]) for e in erreurs if e[i] is not None]
+        cases.append(nombre(E(bon), [err(E(a), n, m) for a, n, m in prevues]))
+        conditions += distinctes(bon, *[p[0] for p in prevues])
+    return cases, conditions

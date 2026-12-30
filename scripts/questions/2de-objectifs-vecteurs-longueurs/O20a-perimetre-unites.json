@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "2-401"
+	},
+	"title": "Calculer le périmètre d'un polygone : cas 1",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Calcule le périmètre du triangle ci-dessous.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ntaille: moyenne\ndescription: Un triangle, la longueur de chaque côté écrite le long du côté ; l'une est en millimètres.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(10, 1, etiquette=\"bas-droite\")\nC = point(4, 7, etiquette=\"haut\")\npolygone(A, B, C)\ntexte(5.5, 0.4, \"{{eval:n1/10;d}} cm\")\ntexte(8.2, 4.4, \"{{n2}} mm\")\ntexte(1.2, 4.4, \"{{eval:n3/10;d}} cm\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "n1",
+					"expression": "41..79"
+				},
+				{
+					"name": "n2",
+					"expression": "41..79"
+				},
+				{
+					"name": "n3",
+					"expression": "41..79"
+				}
+			],
+			"conditions": ["mod(n1,10) != 0", "mod(n2,10) != 0", "mod(n3,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n1+n2+n3)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n1/10+n2+n3/10;d}}",
+							"label": "Unités mélangées",
+							"message": "Les longueurs ne sont pas toutes dans la même unité : convertis d'abord."
+						},
+						{
+							"answer": "{{eval:n1+n2+n3}}",
+							"label": "Réponse en millimètres",
+							"message": "Ce périmètre est en millimètres : on le demande en centimètres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit : ${{n2}}~\\text{mm}={{eval:n2/10;d}}~\\text{cm}$.",
+					"$P={{eval:n1/10;d}}+{{eval:n2/10;d}}+{{eval:n3/10;d}}={{eval:(n1+n2+n3)/10;d}}~\\text{cm}$."
+				]
+			},
+			"hint": "Mets toutes les longueurs en centimètres, puis ajoute-les."
+		},
+		{
+			"statement": "Calcule le périmètre du quadrilatère ci-dessous.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ntaille: moyenne\ndescription: Un quadrilatère, la longueur de chaque côté écrite le long du côté ; deux sont en centimètres.\n---\nA = point(0, 1, etiquette=\"bas-gauche\")\nB = point(8, 0, etiquette=\"bas-droite\")\nC = point(10, 5, etiquette=\"haut-droite\")\nD = point(3, 8, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\ntexte(4, -0.3, \"{{eval:n1/10;d}} m\")\ntexte(10.3, 2.3, \"{{eval:10*n2}} cm\")\ntexte(7.4, 7.2, \"{{eval:n3/10;d}} m\")\ntexte(0.2, 5, \"{{eval:10*n4}} cm\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{m}$",
+			"variables": [
+				{
+					"name": "n1",
+					"expression": "41..79"
+				},
+				{
+					"name": "n2",
+					"expression": "41..79"
+				},
+				{
+					"name": "n3",
+					"expression": "41..79"
+				},
+				{
+					"name": "n4",
+					"expression": "41..79"
+				}
+			],
+			"conditions": ["mod(n1,10) != 0", "mod(n2,10) != 0", "mod(n3,10) != 0", "mod(n4,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n1+n2+n3+n4)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n1/10+10*n2+n3/10+10*n4;d}}",
+							"label": "Unités mélangées",
+							"message": "Les longueurs ne sont pas toutes dans la même unité : convertis d'abord."
+						},
+						{
+							"answer": "{{eval:n1/10+n2+n3/10+n4;d}}",
+							"label": "Conversion fausse",
+							"message": "Un mètre vaut cent centimètres : divise par cent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On convertit : ${{eval:10*n2}}~\\text{cm}={{eval:n2/10;d}}~\\text{m}$ et ${{eval:10*n4}}~\\text{cm}={{eval:n4/10;d}}~\\text{m}$.",
+					"$P={{eval:n1/10;d}}+{{eval:n2/10;d}}+{{eval:n3/10;d}}+{{eval:n4/10;d}}={{eval:(n1+n2+n3+n4)/10;d}}~\\text{m}$."
+				]
+			},
+			"hint": "Mets toutes les longueurs en mètres, puis ajoute-les."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "52",
+				"n2": "47",
+				"n3": "63"
+			},
+			"answers": ["16.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités mélangées",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "52",
+				"n2": "47",
+				"n3": "63"
+			},
+			"answers": ["58.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les longueurs ne sont pas toutes dans la même unité : convertis d'abord."
+			}
+		},
+		{
+			"description": "Réponse en millimètres",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "52",
+				"n2": "47",
+				"n3": "63"
+			},
+			"answers": ["162"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce périmètre est en millimètres : on le demande en centimètres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n1": "52",
+				"n2": "47",
+				"n3": "63",
+				"n4": "58"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités mélangées",
+			"variationIndex": 1,
+			"variables": {
+				"n1": "52",
+				"n2": "47",
+				"n3": "63",
+				"n4": "58"
+			},
+			"answers": ["1061.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les longueurs ne sont pas toutes dans la même unité : convertis d'abord."
+			}
+		},
+		{
+			"description": "Conversion fausse",
+			"variationIndex": 1,
+			"variables": {
+				"n1": "52",
+				"n2": "47",
+				"n3": "63",
+				"n4": "58"
+			},
+			"answers": ["116.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre vaut cent centimètres : divise par cent."
+			}
+		}
+	]
+}
