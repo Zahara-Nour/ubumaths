@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1).
-- **Prochaine action** : composer les paquets du premier groupe, « Dresser un tableau de signes » (étape 2).
-- **En attente de David** : rien.
+- **Prochaine action** : après validation des paquets de « Dresser un tableau de signes », composer ceux de « Inéquations avec un produit ».
+- **En attente de David** : la validation des paquets du premier groupe, « Dresser un tableau de signes ».
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
 
@@ -74,3 +74,44 @@ Démarche : skill `/objectifs-chapitre`.
   du programme dit « lorsque f est un produit ou un quotient ». Les fiches « Méthode » du chapitre le font déjà.
 - Le n° 1 recoupe « Dire où une fonction affine est positive » (« variations et extrémums ») ; ici, l'élève remplit le
   tableau. L'équation produit nul est au chapitre « équations et inéquations ».
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Dresser un tableau de signes : proposé, PAS encore validé.** 14 modèles à créer.
+
+1. Tableau d'une expression comme −2x + 6
+   - M'entraîner : `0f673c27`, O1a, O1b.
+   - Me tester, à créer, même énoncé, tout est à remplir : O1a, coefficient de x négatif, valeur entière ; O1b, valeur
+     en fraction, coefficient positif ou négatif.
+2. Signe d'un produit ou d'un quotient pour une valeur de x
+   - M'entraîner : `6bb5ff09`, `80826238`, O2a, O2b.
+   - Me tester, à créer, même énoncé et mêmes choix (strictement positif, strictement négatif, nul, n'existe pas) : O2a,
+     la règle des signes ; O2b, la valeur annule un facteur, le numérateur ou le dénominateur.
+3. Tableau d'un produit comme (2x − 4)(x + 3)
+   - M'entraîner : `f0163416`, O3a, O3b.
+   - Me tester, à créer, même énoncé, tout est à remplir : O3a, un des deux coefficients de x est négatif ; O3b, un facteur
+     est x seul, l'autre s'annule en une fraction.
+4. Tableau d'un produit comme −3(x − 2)(x + 1) ou (x − 1)²(x + 4)
+   - M'entraîner : `f0163416`, O4a, O4b.
+   - Me tester, à créer, même énoncé : O4a, un nombre négatif devant ; O4b, un facteur au carré.
+5. Factoriser pour dresser le tableau
+   - M'entraîner : `cb5d24e6`, `0b5105fa` (factoriser seulement), O5a, O5b.
+   - Me tester, à créer, même énoncé, le tableau n'a que la ligne de f(x), pour ne pas donner les facteurs : O5a,
+     différence de deux carrés (x² − 4, 9 − x²) ; O5b, facteur commun (2x² − 6x, 6x − 2x²).
+6. Tableau d'un quotient comme (2x − 4)/(x + 3)
+   - M'entraîner : `9c7ab1c7`, O6a, O6b.
+   - Me tester, à créer, même énoncé, tout est à remplir : O6a, un des deux coefficients de x est négatif ; O6b,
+     numérateur constant (−4/(x − 3)), donc aucun 0 dans la ligne du quotient.
+7. Retrouver l'expression d'un tableau
+   - M'entraîner : `0f673c27`, O7a, O7b.
+   - Me tester, à créer, même énoncé, quatre expressions dont des produits et des quotients : O7a, la réponse est un
+     produit ; O7b, un quotient. Pièges : valeurs de signe opposé, signes inversés, 0 et double barre confondus.
+
+- Modèles partagés, donc jamais modifiés ici : `6bb5ff09`, `f0163416` (préparation de 1re spé et de 1re générale), `cb5d24e6`
+  et `0b5105fa` (calcul algébrique).
+- Pas dans « Me tester » : `0f673c27`, `f0163416`, `9c7ab1c7` (chacun mélange des tableaux entiers et des questions plus courtes) ;
+  `6bb5ff09` et `80826238` (deux choix seulement dans certaines variations).
+- Pas pris : `bba95c2d` (deux images figées au choix : une chance sur deux) ; `4cc21ccd` et `c7cdca01` (« si x est positif,
+  quel est le signe de… », sans tableau) ; les fiches « Méthode », qui restent dans leurs séries.
