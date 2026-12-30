@@ -19,10 +19,15 @@ _Mis à jour le 2026-12-30._
   ids écrits dans les 96 fichiers.
 - **Rangement fait en prod** le 2026-12-30 (PR #4864, `db:migrate` joué) : 96 nœuds et 96 points vérifiés, tous en brouillon.
 - **Relecture** : les 96 modèles validés par David le 2026-12-30, aucun « À revoir ». Simulation de publication : 96 passent.
-- **Prochaine action** : quand ils sont publiés (vérifier le statut en prod), étape 4 : fichier des objectifs
-  `scripts/objectifs/chapitres/2-….json`, simulé, puis lancé par David.
-- **En attente de David** : lancer la publication (il tape `!` puis) :
-  `for d in puissances racines fractions developper formules python; do pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2de-objectifs-calcul-algebrique-$d --publier || break; done`
+- **Publiés** par David le 2026-12-30 (96/96, statuts relus en base).
+- **Étape 4** : `scripts/objectifs/chapitres/2-calcul-algebrique.json` généré depuis ce journal, 35 objectifs, simulation
+  en prod « prêt à écrire », les 96 modèles neufs tous utilisés.
+- **Prochaine action** : vérifier les objectifs en base une fois écrits, puis étape 5 : montrer à David les 11 séries de
+  `seriesRemplacees` (8 Applications, 2 Problèmes, et « Variables en Python · Algorithmes » : aucun autre chapitre
+  n'a retiré d'Algorithmes) et demander son accord.
+  Deux modèles quitteraient le chapitre : `9882dc64` et `304f7238`, hors de tous les paquets.
+- **En attente de David** : écrire les objectifs, depuis le dépôt principal à jour (il tape `!` puis) :
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-calcul-algebrique.json --publier`
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
@@ -31,8 +36,7 @@ _Mis à jour le 2026-12-30._
   seule racine carrée » dans `O28d`.
   Contrôles du lot : `verifier.ts` (specs, tirages), `entiers.ts` (réponse entière là où l'on demande une fraction),
   `gestes.ts` (« pas factorisable », programme Python), à côté des `gN.py`.
-- **Worktree** : retiré après le merge ; en ouvrir un pour les corrections et l'étape 4
-  (branche `feat/objectifs-2de-calcul-algebrique-ecriture`).
+- **Worktree** : retiré après le merge de la PR de l'étape 4 ; en ouvrir un pour l'étape 5 si un fichier change.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
