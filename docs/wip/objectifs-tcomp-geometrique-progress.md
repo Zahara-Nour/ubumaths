@@ -10,7 +10,7 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets des groupes 1 et 2 validés, groupe 3 proposé.
+- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets des groupes 1 à 3 validés, groupe 4 proposé.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2 du skill).
 - **En attente de David** : valider les paquets (étape 2).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
@@ -121,7 +121,7 @@ donnée, sans indice.
     - M'entraîner, **1 à créer**, avec coup de pouce : aucun modèle publié ne le travaille.
     - Me tester, **1 à créer** : « entre a et b essais, compris », piège de la borne a.
 
-**Espérance et seuils : proposé le 2026-12-30, à valider.** 6 modèles neufs.
+**Espérance et seuils : validé par David le 2026-12-30.** 6 modèles neufs.
 
 11. Calculer le nombre moyen d'essais jusqu'au premier succès
     - M'entraîner : `f9c2527c`, `76b4061b`.
@@ -137,3 +137,21 @@ donnée, sans indice.
     - Me tester, **2 à créer** : « au moins 95 % de chances d'avoir réussi » ; « moins de 1 % de risque de n'avoir aucun succès ».
 
 Écarté : `fea56448`, dont v1, v3 et v4 portent sur les lois binomiale, uniforme et de Bernoulli (déjà écarté au chapitre binomiale).
+
+**Absence de mémoire et problèmes : proposé le 2026-12-30, à valider.** 8 modèles neufs (34 en tout).
+
+15. Calculer une probabilité quand on sait que les premiers essais ont échoué
+    - M'entraîner : `7d3632bb`, `ccf9d5b4`.
+    - Me tester, **2 à créer**, situation concrète, sans la notation P_{X>m} : « encore plus de n essais » ; « réussir pendant les
+      n prochains essais ».
+16. Dire si des échecs passés changent les chances de réussir ensuite
+    - M'entraîner : `c8e91340`.
+    - Me tester, **2 à créer**, même question et mêmes choix (elles augmentent, elles diminuent, elles ne changent pas) : essais
+      indépendants ; tirages sans remise, où les échecs changent vraiment les chances.
+17. Trouver la loi d'une durée de vie sans mémoire
+    - M'entraîner, **1 à créer**, avec coup de pouce : aucun modèle publié ne le travaille.
+    - Me tester, **1 à créer** : trouver p d'après une probabilité de survie, puis calculer une probabilité.
+18. Résoudre un problème concret de temps d'attente avec une loi géométrique
+    - M'entraîner : `3f48b2c0`.
+    - Me tester, **2 à créer** : durée moyenne, probabilité et conclusion à critiquer (crue, panne) ; nombre d'essais à prévoir,
+      puis probabilité après des échecs.
