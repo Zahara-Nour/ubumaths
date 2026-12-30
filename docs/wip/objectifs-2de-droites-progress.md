@@ -10,7 +10,7 @@ status: en cours (étape 2, paquets)
 
 - **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 en cours.
 - **Prochaine action** : étape 2 : les deux paquets, groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe « Utiliser une équation de droite » (le 1er groupe est validé).
+- **En attente de David** : la validation des paquets du groupe « Droites et graphiques » (les groupes 1 et 2 sont validés).
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
@@ -127,7 +127,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 Pas pris : `4542a3e5` (méthode, reste dans sa série) ; `09f0c9ec` (30 images fixes) ; `272665a9` (signes de m et p) ;
 `ddb2bf4e` (taux d'accroissement, chapitre des fonctions).
 
-**Utiliser une équation de droite : PROPOSÉ le 2026-12-30, pas encore validé.** 14 modèles à créer.
+**Utiliser une équation de droite : validé par David le 2026-12-30.** 14 modèles à créer.
 
 6. Dire si un point est sur une droite
    - M'entraîner : `7f308eb4`, `7c0f1c1a`, O6a, O6b.
@@ -151,3 +151,22 @@ Pas pris : `4542a3e5` (méthode, reste dans sa série) ; `09f0c9ec` (30 images f
       à coefficients entiers, en partant d'une fraction. Toute équation cartésienne juste est acceptée.
 
 Pas pris : `2b8bcfaf` (méthode, reste dans sa série) ; `ddc60d24` (second degré, chapitre des fonctions).
+
+**Droites et graphiques : PROPOSÉ le 2026-12-30, pas encore validé.** 10 modèles à créer.
+
+11. Tracer une droite avec son équation réduite
+    - M'entraîner : `8d4bd94d`, O11a, O11b, O11c.
+    - Me tester, à créer, même énoncé : O11a, pente entière ; O11b, pente en fraction ; O11c, y = k ou x = k.
+12. Tracer une droite avec une équation cartésienne
+    - M'entraîner : `2cfae58d`, O12a, O12b.
+    - Me tester, à créer, même énoncé : O12a, droite oblique ; O12b, x ou y absent de l'équation.
+13. Tracer une droite avec un point et sa pente, ou un point et un vecteur directeur
+    - M'entraîner : `1354f768`, `7d605742` (sa 3e variation), O13a, O13b.
+    - Me tester, à créer : O13a, un point et la pente, entière ou fraction, positive ou négative ; O13b, un point et un
+      vecteur directeur, droites parallèles à un axe comprises.
+14. Lire l'équation réduite sur un graphique
+    - M'entraîner : `f5585668`, `51a8db37` (3e, expression d'une fonction affine), O14a, O14b, O14c.
+    - Me tester, à créer, même énoncé, aucun point marqué : O14a, pente entière ; O14b, pente en fraction ; O14c,
+      droite horizontale ou verticale.
+
+Pas pris : `dc5d7cb6` (tracer avec un point et la pente) : ses niveaux sont ceux de 1re, sans la 2de.
