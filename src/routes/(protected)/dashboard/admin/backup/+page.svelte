@@ -10,10 +10,12 @@
 	import * as Alert from '#lib/components/ui/alert/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import TypedConfirmDialog from '#lib/components/admin/TypedConfirmDialog.svelte';
+	import QuestionBankBackup from '#lib/components/admin/QuestionBankBackup.svelte';
 	import {
 		Download,
 		Upload,
 		Database,
+		FileArchive,
 		FileJson,
 		FileCode,
 		Loader2,
@@ -22,6 +24,13 @@
 		RefreshCw
 	} from '@lucide/svelte';
 	import { mergeRestoreResults, splitBackup } from '#lib/utils/backup-batches.ts';
+	import { buildBankArchive, readBankArchive, type ArchiveImage } from '#lib/utils/bank-archive.ts';
+	import {
+		fetchBankImages,
+		fileTimestamp,
+		restoreBankImages,
+		type ImageRestoreSummary
+	} from '#lib/utils/bank-backup-client.ts';
 	import type { BackupStats, RestoreResult } from '#lib/server/validation/backup.ts';
 
 	let { data } = $props();
@@ -35,6 +44,9 @@
 	// Export state
 	let exportingJson = $state(false);
 	let exportingSql = $state(false);
+	let exportingZip = $state(false);
+	/** Avancement de la lecture ou de la remise des images */
+	let imageStep = $state<{ label: string; done: number; total: number } | null>(null);
 
 	// Import state
 	let importFile = $state<File | null>(null);
@@ -47,6 +59,7 @@
 
 	// Result state
 	let restoreResult = $state<RestoreResult | null>(null);
+	let imageSummary = $state<ImageRestoreSummary | null>(null);
 
 	// Stats from server
 	let stats = $state<BackupStats>(initialData.stats);
@@ -108,6 +121,34 @@
 		}
 	}
 
+	// Sauvegarde complète : le JSON des exercices et leurs images, dans une archive
+	async function exportZip() {
+		exportingZip = true;
+		try {
+			const response = await fetch('/api/admin/exercises/backup?format=json');
+			if (!response.ok) throw new Error('Impossible d’exporter la sauvegarde');
+			const backup: { data?: { exercises?: unknown[] } } = await response.json();
+
+			const images = await fetchBankImages('exercises', (done, total) => {
+				imageStep = { label: 'Lecture des images', done, total };
+			});
+			imageStep = { label: 'Assemblage de l’archive', done: 0, total: 0 };
+			const blob = await buildBankArchive(
+				'exercises',
+				backup,
+				backup.data?.exercises?.length ?? 0,
+				images
+			);
+			downloadBlob(blob, `chiphre-exercises-backup-${fileTimestamp()}.zip`);
+			toaster.success(`Sauvegarde complète téléchargée (${images.length} images)`);
+		} catch (err) {
+			toaster.error(err instanceof Error && err.message ? err.message : 'Sauvegarde impossible');
+		} finally {
+			exportingZip = false;
+			imageStep = null;
+		}
+	}
+
 	// Export SQL
 	async function exportSql() {
 		exportingSql = true;
@@ -142,11 +183,12 @@
 		const files = event.dataTransfer?.files;
 		if (files && files.length > 0) {
 			const file = files[0];
-			if (file.name.endsWith('.json')) {
+			if (file.name.endsWith('.json') || file.name.endsWith('.zip')) {
 				importFile = file;
 				restoreResult = null;
+				imageSummary = null;
 			} else {
-				toaster.error('Seuls les fichiers JSON sont acceptés');
+				toaster.error('Seuls les fichiers JSON et les archives .zip sont acceptés');
 			}
 		}
 	}
@@ -158,6 +200,7 @@
 		if (files && files.length > 0) {
 			importFile = files[0];
 			restoreResult = null;
+			imageSummary = null;
 		}
 	}
 
@@ -171,11 +214,19 @@
 
 		importing = true;
 		restoreResult = null;
+		imageSummary = null;
 
 		try {
-			// Read file content
-			const content = await importFile.text();
-			const backup: unknown = JSON.parse(content);
+			// Une archive porte aussi les images ; un fichier JSON, les exercices seuls
+			let backup: unknown;
+			let images: ArchiveImage[] = [];
+			if (importFile.name.endsWith('.zip')) {
+				const archive = await readBankArchive(importFile, 'exercises');
+				backup = archive.data;
+				images = archive.images;
+			} else {
+				backup = JSON.parse(await importFile.text());
+			}
 
 			// Un envoi après l'autre : les liens de partage suivent leurs exercices
 			const results: RestoreResult[] = [];
@@ -206,6 +257,18 @@
 
 			const result = mergeRestoreResults(results);
 
+			if (images.length > 0) {
+				imageSummary = await restoreBankImages(
+					'exercises',
+					images,
+					RESTORE_CONFIRM_KEYWORD,
+					(done, total) => {
+						imageStep = { label: 'Remise des images', done, total };
+					}
+				);
+				if (imageSummary.failed.length > 0) toaster.warning('Des images n’ont pas pu être remises');
+			}
+
 			if (result.success) {
 				await refreshStats();
 			} else {
@@ -216,6 +279,7 @@
 			}
 		} finally {
 			importing = false;
+			imageStep = null;
 		}
 	}
 
@@ -223,6 +287,7 @@
 	function clearImport() {
 		importFile = null;
 		restoreResult = null;
+		imageSummary = null;
 	}
 
 	// Compute total stats from result
@@ -315,13 +380,26 @@
 				Exporter un backup
 			</Card.Title>
 			<Card.Description>
-				Téléchargez une sauvegarde complète des {lore.learning.exercise}s. Le format JSON peut être
-				restauré via cette interface, le SQL est pour backup technique.
+				La sauvegarde complète (.zip) contient les {lore.learning.exercise}s et leurs
+				{data.exerciseImageCount} images ; elle se restaure ici, comme le JSON seul. Le SQL est pour backup
+				technique.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
 			<div class="flex flex-wrap gap-4">
-				<Button onclick={exportJson} disabled={exportingJson || exportingSql}>
+				<Button onclick={exportZip} disabled={exportingJson || exportingSql || exportingZip}>
+					{#if exportingZip}
+						<Loader2 class="mr-2 h-4 w-4 animate-spin" />
+					{:else}
+						<FileArchive class="mr-2 h-4 w-4" />
+					{/if}
+					Télécharger la sauvegarde complète
+				</Button>
+				<Button
+					variant="outline"
+					onclick={exportJson}
+					disabled={exportingJson || exportingSql || exportingZip}
+				>
 					{#if exportingJson}
 						<Loader2 class="mr-2 h-4 w-4 animate-spin" />
 					{:else}
@@ -329,7 +407,11 @@
 					{/if}
 					Télécharger JSON
 				</Button>
-				<Button variant="outline" onclick={exportSql} disabled={exportingJson || exportingSql}>
+				<Button
+					variant="outline"
+					onclick={exportSql}
+					disabled={exportingJson || exportingSql || exportingZip}
+				>
 					{#if exportingSql}
 						<Loader2 class="mr-2 h-4 w-4 animate-spin" />
 					{:else}
@@ -338,6 +420,11 @@
 					Télécharger SQL
 				</Button>
 			</div>
+			{#if imageStep}
+				<p class="mt-4 text-sm text-muted-foreground" role="status">
+					{imageStep.label}{#if imageStep.total > 0}&nbsp;: {imageStep.done} / {imageStep.total}{/if}
+				</p>
+			{/if}
 			<p class="mt-4 text-sm text-muted-foreground">
 				<Database class="mr-1 inline h-4 w-4" />
 				Total: {stats.total} enregistrements dans 4 tables
@@ -353,7 +440,9 @@
 				Restaurer depuis un backup
 			</Card.Title>
 			<Card.Description>
-				Importez un fichier de backup JSON pour restaurer les {lore.learning.exercise}s.
+				Importez une sauvegarde complète (.zip) ou un fichier JSON pour restaurer les
+				{lore.learning.exercise}s. Les images absentes du stockage sont remises, les autres ne sont
+				pas touchées.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content class="space-y-4">
@@ -370,7 +459,7 @@
 				ondrop={handleDrop}
 				role="button"
 				tabindex="0"
-				aria-label="Zone de dépôt pour fichier JSON de backup"
+				aria-label="Zone de dépôt pour une sauvegarde (.zip ou .json)"
 				onkeydown={(e) => {
 					if (e.key === 'Enter' || e.key === ' ') {
 						document.getElementById('file-input')?.click();
@@ -390,13 +479,13 @@
 					<div class="space-y-2">
 						<Upload class="mx-auto h-12 w-12 text-muted-foreground" />
 						<p class="text-muted-foreground">
-							Glissez un fichier JSON ici ou
+							Glissez une sauvegarde (.zip ou .json) ici ou
 							<label class="cursor-pointer text-primary underline">
 								parcourez
 								<input
 									id="file-input"
 									type="file"
-									accept=".json"
+									accept=".json,.zip"
 									class="hidden"
 									onchange={handleFileChange}
 								/>
@@ -519,6 +608,20 @@
 				</div>
 				<p class="text-xs text-muted-foreground">Format: importés / ignorés / remplacés / échecs</p>
 
+				{#if imageSummary}
+					<p class="text-sm" data-testid="exercise-image-summary">
+						Images : {imageSummary.restored} remises, {imageSummary.kept} déjà en place, {imageSummary
+							.failed.length} en échec.
+					</p>
+					{#if imageSummary.failed.length > 0}
+						<ul class="max-h-40 list-inside list-disc overflow-y-auto text-sm text-destructive">
+							{#each imageSummary.failed as failure (failure.path)}
+								<li><span class="font-mono text-xs">{failure.path}</span> : {failure.error}</li>
+							{/each}
+						</ul>
+					{/if}
+				{/if}
+
 				<!-- Errors -->
 				{#if restoreResult.errors.length > 0}
 					<Alert.Root variant="destructive">
@@ -547,4 +650,5 @@
 			</Card.Content>
 		</Card.Root>
 	{/if}
+	<QuestionBankBackup stats={data.questionStats} imageCount={data.questionImageCount} />
 </div>
