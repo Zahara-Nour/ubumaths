@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste validée ; étape 2, groupes 1 à 4 validés (49 modèles à créer), groupe 5 (problèmes) proposé.
-- **Prochaine action** : après la validation du groupe 5, étape 3 : écrire les 60 modèles, un dossier par groupe.
-- **En attente de David** : la validation des paquets du groupe 5 (11 modèles à créer).
+- **État** : liste et paquets validés ; étape 3, écriture des 60 modèles commencée.
+- **Prochaine action** : écrire les modèles, un dossier `scripts/questions/2de-objectifs-equations-<groupe>/` par groupe.
+- **En attente de David** : rien.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -186,7 +186,7 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - `bb5fa6ef` seulement pour s'entraîner, au n° 20 : ses 5 variations mêlent les n° 19 et 20.
 - Pas pris : `24aff7b0`, `320f5ac7`, `06601c87` (3e) ; `57ed76c5` et `2f757541` restent dans les séries « Méthodes ».
 
-**Problèmes : proposé le 2026-12-30, PAS encore validé.** 11 modèles à créer (60 en tout pour le chapitre).
+**Problèmes : validé par David le 2026-12-30.** 11 modèles à créer (60 en tout pour le chapitre).
 
 21. Traduire un problème par une équation
     - M'entraîner : `5e2db3d1` (4e), O21a, O21b, O21c.
