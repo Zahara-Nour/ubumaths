@@ -9,8 +9,8 @@ status: étape 2, les paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 23 objectifs validée.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe, en commençant par « Courbe, signe et variations ».
-- **En attente de David** : les paquets du groupe « Courbe, signe et variations ».
+- **Prochaine action** : étape 2, les deux paquets : groupe 1 validé, groupe 2 proposé, puis groupes 3 à 5.
+- **En attente de David** : les paquets du groupe « Comparer et encadrer ».
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
@@ -88,7 +88,7 @@ Démarche : skill `/objectifs-chapitre`.
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Courbe, signe et variations : proposé le 2026-12-30, pas validé.** 13 modèles à créer.
+**Courbe, signe et variations : validé par David le 2026-12-30** (racine carrée et cube compris). 13 modèles à créer.
 
 1. Reconnaître la courbe
    - M'entraîner : `5eec6d7d`, `1be27ddc`, O1a, O1b.
@@ -113,3 +113,23 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 Pas pris : `602bd8d7` et `1048e462` mélangent courbe, image, définition et variations ; ils restent dans Cours et Bilan.
 `e372112e` donne le tableau de variations : chapitre « variations et extrémums ». `7407f328` est de 3e (Préparation).
+
+**Comparer et encadrer : proposé le 2026-12-30, pas validé.** 11 modèles à créer.
+
+6. Comparer les images de deux nombres
+   - M'entraîner : `275cb665` (sur la courbe), `4f887f53`, `4a9d6e7c`, O6a à O6d.
+   - Me tester, à créer, même énoncé (« Sans calculer, compare f(u) et f(v) ») : O6a, carré ou valeur absolue, deux nombres
+     de même signe ; O6b, carré ou valeur absolue, signes contraires ; O6c, inverse, même signe ou signes contraires ;
+     O6d, racine carrée ou cube.
+7. Ranger x, x², x³ et √x
+   - M'entraîner : `c7840c10`, O7a, O7b.
+   - Me tester, à créer, même énoncé : O7a, nombre entre 0 et 1 ; O7b, nombre plus grand que 1.
+8. Encadrer x²
+   - M'entraîner : `70828a15`, O8a à O8c.
+   - Me tester, à créer, même énoncé : O8a, x positif ; O8b, x négatif ; O8c, x entre un négatif et un positif.
+9. Encadrer 1/x
+   - M'entraîner : O9a, O9b (aucun modèle existant).
+   - Me tester, à créer, même énoncé : O9a, x positif ; O9b, x négatif.
+
+`4f887f53` sert aussi au chapitre « variations et extrémums » (une variation affine) : ne pas le modifier. `852e04db` donne
+un tableau de variations : même chapitre.
