@@ -10,11 +10,11 @@ status: étape 3, 27 modèles écrits, à créer en prod
 
 - **État** : liste (30 objectifs) et paquets validés le 2026-12-30 ; les 27 modèles neufs sont écrits
   (`scripts/questions/tcomp-objectifs-continuite-*`), specs vertes, toutes les variations vues à l'écran (iPhone).
-- **Prochaine action** : PR des modèles, puis création des brouillons en prod par David, ids commités, migration de
-  rangement, relecture dans `/dev/modeles`, publication ; ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : rien avant le merge de la PR des modèles.
+- **Prochaine action** : PR #4901 mergée. Une fois les brouillons créés en prod : commiter les ids, migration de rangement
+  (`scripts/questions/migration-rangement.ts`), relecture dans `/dev/modeles`, publication ; ensuite étape 4.
+- **En attente de David** : lancer la création des 27 brouillons en prod (`create-questions.ts --publier`, six dossiers).
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
-- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
+- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-ids`, branche `feat/objectifs-tcomp-continuite-ids`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objectifs-tspe-continuite-progress.md).
