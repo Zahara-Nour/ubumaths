@@ -10,16 +10,16 @@ status: étape 5, retrait de 14 séries accepté, à lancer par David
 
 - **État** : les 30 objectifs sont en prod (écrits par David le 2026-12-30), vérifiés : 7 groupes, section « Les exercices »,
   0 modèle non publié, « conformes au fichier » (#4910).
-- **Prochaine action** (accord de David donné le 2026-12-30), worktree `ubumaths-wt-objectifs-tcomp-continuite-series` : remplir `seriesRemplacees` avec les 14 séries, les ôter de
-  `scripts/series/chapitres/T_COMP-continuite.json`, PR, merge, puis donner à David la commande `retirer-series-remplacees.ts --publier`.
-  Dans la même PR, exclure ln des deux Bilans gardés, par `variations` : `04f3fc54` → [0, 2, 3, 4, 5] (Bilan `b80acf59`),
-  `2491dd75` → [0, 1, 2, 4] (Bilan `ee8f8bf0`) ; puis `creer-series-chapitre.ts --retoucher <id>,<id>`.
-- **En attente de David** : lancer le retrait après le merge. Les 14 séries, retrait accepté : 9050866b, ecb16779, af0a72e8, 419125e3, 98a59c4e, 38e5b37b,
-  8abab34e, 3d9e708f, 78ba69db, 008184e8, 561914f5, e9ef678e (Applications), 5b0d24ed, 474294b3 (Problèmes). Relevé en prod : aucun
-  autre rattachement, 0 évaluation, devoir, course ou bataille, 0 classe liée. Simulation : 14 à retirer, 24 restent.
+- **Prochaine action** : après la commande de David, vérifier en base (24 séries rattachées, variations des deux Bilans), regarder
+  l'aperçu, puis étape 6 (`objectifs-lots.md`, pièges dans la skill, journal archivé).
+- **En attente de David** : lancer le retrait des 14 séries (accord donné le 2026-12-30, #4915 mergée, simulations vertes) et la
+  correction des deux Bilans, depuis le dépôt principal : `retirer-series-remplacees.ts --fichier
+scripts/objectifs/chapitres/T_COMP-continuite.json --publier`, puis `creer-series-chapitre.ts --fichier
+scripts/series/chapitres/T_COMP-continuite.json --retoucher
+b80acf59-509a-4c24-a98f-b39e7efc6efc,ee8f8bf0-6afe-408b-ad33-9988d504361c --publier`.
 - **Pas revu à l'écran** : les textes raccourcis après l'essai (O6b, O11a, O13a/b, O16d, O27a-c) ; largeur remesurée seulement.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
-- **Worktree** : aucun (retiré au merge de #4910) ; en créer un pour l'étape 5.
+- **Worktree** : aucun (retiré au merge de #4915).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objectifs-tspe-continuite-progress.md).
