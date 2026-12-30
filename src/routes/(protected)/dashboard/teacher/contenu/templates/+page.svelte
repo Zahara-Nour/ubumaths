@@ -36,8 +36,9 @@
 
 	let { data }: { data: PageData } = $props();
 
-	let searchQuery = $state('');
-	let selectedGrades = $state<GradeCode[]>([]);
+	// Les filtres partent de l'adresse, et la suivent (lien direct, retour du navigateur).
+	let searchQuery = $derived(data.filters.search);
+	let selectedGrades = $derived<GradeCode[]>(data.filters.grades);
 
 	/**
 	 * Le filtre suit le référentiel commun.
@@ -114,6 +115,7 @@
 						type="text"
 						placeholder="Rechercher par titre..."
 						bind:value={searchQuery}
+						maxlength={100}
 						onkeydown={(e) => {
 							if (e.key === 'Enter') applyFilters();
 						}}
