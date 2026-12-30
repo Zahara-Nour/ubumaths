@@ -1,0 +1,447 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 1",
+	"description": "Un pourcentage est donné par une phrase.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Parmi les personnes malades, ${{s}}\\,\\%$ ont un test positif.\n\nCe pourcentage est…\n\n```choix\nmelanger: non\n- la sensibilité du test\n- la spécificité du test\n- la part des malades dans la population\n- la probabilité d'être malade quand le test est positif\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "85..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle des malades, et de ceux que le test repère : c'est la sensibilité."
+				]
+			},
+			"hint": "De quel groupe parle la phrase : les malades, les non malades, les tests positifs, ou toute la population ?"
+		},
+		{
+			"statement": "Parmi les personnes qui ne sont pas malades, ${{s}}\\,\\%$ ont un test négatif.\n\nCe pourcentage est…\n\n```choix\nmelanger: non\n- la sensibilité du test\n- la spécificité du test\n- la part des malades dans la population\n- la probabilité d'être malade quand le test est positif\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "85..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "La sensibilité concerne les malades seulement : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle des personnes non malades, et de celles que le test ne signale pas : c'est la spécificité."
+				]
+			},
+			"hint": "De quel groupe parle la phrase : les malades, les non malades, les tests positifs, ou toute la population ?"
+		},
+		{
+			"statement": "${{s}}\\,\\%$ des habitants d'un pays ont la maladie.\n\nCe pourcentage est…\n\n```choix\nmelanger: non\n- la sensibilité du test\n- la spécificité du test\n- la part des malades dans la population\n- la probabilité d'être malade quand le test est positif\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "La sensibilité concerne les malades seulement : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle de tous les habitants : c'est la part des malades dans la population."
+				]
+			},
+			"hint": "De quel groupe parle la phrase : les malades, les non malades, les tests positifs, ou toute la population ?"
+		},
+		{
+			"statement": "Parmi les personnes dont le test est positif, ${{s}}\\,\\%$ sont malades.\n\nCe pourcentage est…\n\n```choix\nmelanger: non\n- la sensibilité du test\n- la spécificité du test\n- la part des malades dans la population\n- la probabilité d'être malade quand le test est positif\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "15..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix 1",
+							"message": "La sensibilité concerne les malades seulement : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle des tests positifs : c'est la probabilité d'être malade quand le test est positif."
+				]
+			},
+			"hint": "De quel groupe parle la phrase : les malades, les non malades, les tests positifs, ou toute la population ?"
+		},
+		{
+			"statement": "Le test est positif pour ${{s}}\\,\\%$ des malades.\n\nCe pourcentage est…\n\n```choix\nmelanger: non\n- la sensibilité du test\n- la spécificité du test\n- la part des malades dans la population\n- la probabilité d'être malade quand le test est positif\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "85..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle des malades, et de ceux que le test repère : c'est la sensibilité."
+				]
+			},
+			"hint": "De quel groupe parle la phrase : les malades, les non malades, les tests positifs, ou toute la population ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "95"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"s": "95"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"s": "95"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"s": "95"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "92"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 1,
+			"variables": {
+				"s": "92"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sensibilité concerne les malades seulement : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"s": "92"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"s": "92"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sensibilité concerne les malades seulement : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"s": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 1",
+			"variationIndex": 3,
+			"variables": {
+				"s": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La sensibilité concerne les malades seulement : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 3,
+			"variables": {
+				"s": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 3,
+			"variables": {
+				"s": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 4,
+			"variables": {
+				"s": "90"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 4,
+			"variables": {
+				"s": "90"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La spécificité concerne les personnes non malades : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 4,
+			"variables": {
+				"s": "90"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part des malades se calcule sur toute la population : relis de quel groupe parle la phrase."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 4,
+			"variables": {
+				"s": "90"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette probabilité concerne les personnes dont le test est positif : relis de quel groupe parle la phrase."
+			}
+		}
+	]
+}

@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "2-498"
+	},
+	"title": "Calculer la probabilité de l'évènement contraire : cas 1",
+	"description": "La probabilité de l'évènement est donnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La probabilité qu'un train soit en retard est ${{eval:a/1000;d}}$. Réponds par un nombre décimal.\n\nLa probabilité qu'il ne soit pas en retard est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "21..189"
+				}
+			],
+			"conditions": ["mod(a,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/1000;d}}",
+							"label": "Probabilité recopiée",
+							"message": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:1+a/1000;d}}",
+							"label": "Ajoutée à 1",
+							"message": "Ce résultat dépasse 1 : il faut retirer la probabilité de 1."
+						},
+						{
+							"answer": "{{eval:100-a/1000;d}}",
+							"label": "Retirée de 100",
+							"message": "La somme des deux probabilités est égale à 1, pas à 100."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux évènements sont contraires : la somme de leurs probabilités est égale à $1$.",
+					"$1-{{eval:a/1000;d}}={{eval:1-a/1000;d}}$."
+				]
+			},
+			"hint": "Quelle est la somme des probabilités d'un évènement et de son contraire ?"
+		},
+		{
+			"statement": "Un évènement $A$ a pour probabilité $P(A)=\\dfrac{ {{n}} }{ {{d}} }$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(\\overline{A})=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..19"
+				},
+				{
+					"name": "n",
+					"expression": "2..17"
+				}
+			],
+			"conditions": ["n < d-1", "gcd(n,d) = 1", "2*n != d", "d*d-n*d != n*d", "d*d-n*d != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-n)/d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/d}}",
+							"label": "Probabilité recopiée",
+							"message": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:d/n}}",
+							"label": "Fraction retournée",
+							"message": "Tu as retourné la fraction : ce résultat dépasse 1."
+						},
+						{
+							"answer": "{{eval:(d+n)/d}}",
+							"label": "Ajoutée à 1",
+							"message": "Ce résultat dépasse 1 : il faut retirer la probabilité de 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(\\overline{A})=1-P(A)$.",
+					"$1-\\dfrac{ {{n}} }{ {{d}} }=\\dfrac{ {{d}}-{{n}} }{ {{d}} }={{eval:(d-n)/d}}$."
+				]
+			},
+			"hint": "Quelle est la somme des probabilités d'un évènement et de son contraire ?"
+		},
+		{
+			"statement": "Un vaccin protège ${{eval:a/10;d}}\\,\\%$ des personnes vaccinées. On choisit au hasard une personne vaccinée.\n\nLa probabilité qu'elle ne soit pas protégée est $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "712..988"
+				}
+			],
+			"conditions": ["mod(a,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100-a/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10;d}}",
+							"label": "Probabilité recopiée",
+							"message": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:1-a/1000;d}}",
+							"label": "Écriture décimale",
+							"message": "La réponse est demandée en pourcentage."
+						},
+						{
+							"answer": "{{eval:110-a/10;d}}",
+							"label": "Erreur de soustraction",
+							"message": "Vérifie la soustraction : la somme des deux pourcentages doit être égale à 100."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux évènements sont contraires : la somme de leurs probabilités est égale à $100\\,\\%$.",
+					"$100-{{eval:a/10;d}}={{eval:100-a/10;d}}$."
+				]
+			},
+			"hint": "Quelle est la somme des probabilités d'un évènement et de son contraire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "85"
+			},
+			"answers": ["0{,}915"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "85"
+			},
+			"answers": ["0{,}085"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Ajoutée à 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "85"
+			},
+			"answers": ["1{,}085"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat dépasse 1 : il faut retirer la probabilité de 1."
+			}
+		},
+		{
+			"description": "Retirée de 100",
+			"variationIndex": 0,
+			"variables": {
+				"a": "85"
+			},
+			"answers": ["99{,}915"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme des deux probabilités est égale à 1, pas à 100."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"n": "5"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"n": "5"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Fraction retournée",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"n": "5"
+			},
+			"answers": ["\\frac{12}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retourné la fraction : ce résultat dépasse 1."
+			}
+		},
+		{
+			"description": "Ajoutée à 1",
+			"variationIndex": 1,
+			"variables": {
+				"d": "12",
+				"n": "5"
+			},
+			"answers": ["\\frac{17}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat dépasse 1 : il faut retirer la probabilité de 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "945"
+			},
+			"answers": ["5{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "945"
+			},
+			"answers": ["94{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"a": "945"
+			},
+			"answers": ["0{,}055"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réponse est demandée en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur de soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"a": "945"
+			},
+			"answers": ["15{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la soustraction : la somme des deux pourcentages doit être égale à 100."
+			}
+		}
+	]
+}

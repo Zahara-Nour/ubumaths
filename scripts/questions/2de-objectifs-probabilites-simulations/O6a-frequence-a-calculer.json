@@ -1,0 +1,356 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "2-389"
+	},
+	"title": "Estimer une probabilité à partir de résultats observés : cas 1",
+	"description": "Les effectifs sont donnés, la fréquence est à calculer.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une punaise lancée ${{N}}$ fois est tombée ${{k}}$ fois pointe en haut. Réponds par un nombre décimal.\n\nUne estimation de la probabilité qu'elle tombe pointe en haut est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1000|2000|5000"
+				},
+				{
+					"name": "m",
+					"expression": "31..69"
+				},
+				{
+					"name": "k",
+					"expression": "eval:N*m/100"
+				}
+			],
+			"conditions": ["m != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Effectif donné",
+							"message": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+						},
+						{
+							"answer": "1/2",
+							"label": "Une chance sur deux",
+							"message": "Les deux issues n'ont pas forcément la même chance : sers-toi des résultats observés."
+						},
+						{
+							"answer": "{{eval:1-m/100;d}}",
+							"label": "Pointe en bas",
+							"message": "C'est l'estimation pour « pointe en bas »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule la fréquence de « pointe en haut ».",
+					"$\\dfrac{ {{k}} }{ {{N}} }={{eval:m/100;d}}$."
+				]
+			},
+			"hint": "Sur un grand nombre d'essais, la fréquence observée est proche de la probabilité."
+		},
+		{
+			"statement": "Un basketteur s'entraîne aux lancers francs : il a réussi ${{r}}$ tirs et en a manqué ${{q}}$ autres. Réponds par un nombre décimal.\n\nUne estimation de la probabilité qu'il réussisse un lancer franc est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "400|500|800"
+				},
+				{
+					"name": "m",
+					"expression": "55..90"
+				},
+				{
+					"name": "r",
+					"expression": "eval:N*m/100"
+				},
+				{
+					"name": "q",
+					"expression": "eval:N-r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-m/100;d}}",
+							"label": "Lancers manqués",
+							"message": "C'est la fréquence des lancers manqués."
+						},
+						{
+							"answer": "1/2",
+							"label": "Une chance sur deux",
+							"message": "Les deux issues n'ont pas forcément la même chance : sers-toi des résultats observés."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "Effectif donné",
+							"message": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il a tiré ${{r}}+{{q}}={{N}}$ fois.",
+					"Fréquence des lancers réussis : $\\dfrac{ {{r}} }{ {{N}} }={{eval:m/100;d}}$."
+				]
+			},
+			"hint": "Sur un grand nombre d'essais, la fréquence observée est proche de la probabilité."
+		},
+		{
+			"statement": "On a lancé de nombreuses fois un dé truqué à quatre faces. Voici les résultats.\n\n| Face | Effectif |\n| --- | --- |\n| $1$ | ${{a}}$ |\n| $2$ | ${{b}}$ |\n| $3$ | ${{c}}$ |\n| $4$ | ${{d}}$ |\n\nRéponds par un nombre décimal.\n\nUne estimation de la probabilité d'obtenir $4$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "30..48"
+				},
+				{
+					"name": "d",
+					"expression": "eval:10*m"
+				},
+				{
+					"name": "a",
+					"expression": "150..210"
+				},
+				{
+					"name": "b",
+					"expression": "120..180"
+				},
+				{
+					"name": "c",
+					"expression": "eval:1000-a-b-d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "1/4",
+							"label": "Dé équilibré",
+							"message": "Le dé est truqué : ses faces n'ont pas la même chance."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Effectif donné",
+							"message": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+						},
+						{
+							"answer": "{{eval:1-m/100;d}}",
+							"label": "Évènement contraire",
+							"message": "C'est l'estimation pour les trois autres faces."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On a fait ${{a}}+{{b}}+{{c}}+{{d}}=1\\,000$ lancers.",
+					"Fréquence de la face $4$ : $\\dfrac{ {{d}} }{1\\,000}={{eval:m/100;d}}$."
+				]
+			},
+			"hint": "Sur un grand nombre d'essais, la fréquence observée est proche de la probabilité. Commence par compter les lancers."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2000",
+				"m": "62",
+				"k": "1240"
+			},
+			"answers": ["0{,}62"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Effectif donné",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2000",
+				"m": "62",
+				"k": "1240"
+			},
+			"answers": ["1240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2000",
+				"m": "62",
+				"k": "1240"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux issues n'ont pas forcément la même chance : sers-toi des résultats observés."
+			}
+		},
+		{
+			"description": "Pointe en bas",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2000",
+				"m": "62",
+				"k": "1240"
+			},
+			"answers": ["0{,}38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'estimation pour « pointe en bas »."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "500",
+				"m": "78",
+				"r": "390",
+				"q": "110"
+			},
+			"answers": ["0{,}78"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lancers manqués",
+			"variationIndex": 1,
+			"variables": {
+				"N": "500",
+				"m": "78",
+				"r": "390",
+				"q": "110"
+			},
+			"answers": ["0{,}22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence des lancers manqués."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 1,
+			"variables": {
+				"N": "500",
+				"m": "78",
+				"r": "390",
+				"q": "110"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux issues n'ont pas forcément la même chance : sers-toi des résultats observés."
+			}
+		},
+		{
+			"description": "Effectif donné",
+			"variationIndex": 1,
+			"variables": {
+				"N": "500",
+				"m": "78",
+				"r": "390",
+				"q": "110"
+			},
+			"answers": ["390"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "36",
+				"a": "190",
+				"b": "150",
+				"d": "360",
+				"c": "300"
+			},
+			"answers": ["0{,}36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dé équilibré",
+			"variationIndex": 2,
+			"variables": {
+				"m": "36",
+				"a": "190",
+				"b": "150",
+				"d": "360",
+				"c": "300"
+			},
+			"answers": ["1/4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : ses faces n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Effectif donné",
+			"variationIndex": 2,
+			"variables": {
+				"m": "36",
+				"a": "190",
+				"b": "150",
+				"d": "360",
+				"c": "300"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre de fois : une probabilité s'estime par une fréquence, entre 0 et 1."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 2,
+			"variables": {
+				"m": "36",
+				"a": "190",
+				"b": "150",
+				"d": "360",
+				"c": "300"
+			},
+			"answers": ["0{,}64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'estimation pour les trois autres faces."
+			}
+		}
+	]
+}

@@ -1,0 +1,435 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "2-500"
+	},
+	"title": "Calculer une probabilité quand les issues ont la même chance : cas 3",
+	"description": "« A ou B », « A et B » : des issues communes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. On note $A$ l'évènement « le numéro est pair » et $B$ l'évènement « le numéro est supérieur ou égal à ${{s}}$ ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que $A$ ou $B$ se réalise est $?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "5..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2*h"
+				},
+				{
+					"name": "s",
+					"expression": "4..20"
+				},
+				{
+					"name": "u",
+					"expression": "eval:n-s+1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h-floor((s-1)/2)"
+				}
+			],
+			"conditions": [
+				"u > 2",
+				"c > 1",
+				"s > 3",
+				"(h+u-c) - (h+u) != 0",
+				"(h+u-c) - (c) != 0",
+				"(h+u-c) - (u) != 0",
+				"(h+u-c) - (n) != 0",
+				"(h+u) - (c) != 0",
+				"(h+u) - (u) != 0",
+				"(h+u) - (n) != 0",
+				"(c) - (u) != 0",
+				"(c) - (n) != 0",
+				"(u) - (n) != 0",
+				"h != u",
+				"h != c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(h+u-c)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(h+u)/n}}",
+							"label": "Issues communes comptées deux fois",
+							"message": "Tu as compté deux fois les issues qui sont à la fois dans A et dans B."
+						},
+						{
+							"answer": "{{eval:c/n}}",
+							"label": "Et au lieu de ou",
+							"message": "Tu as compté les numéros qui sont dans A et dans B : ici, il suffit d'être dans l'un des deux."
+						},
+						{
+							"answer": "{{eval:u/n}}",
+							"label": "B seulement",
+							"message": "Ajoute les numéros pairs plus petits que la borne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{h}}$ numéros pairs et ${{u}}$ numéros supérieurs ou égaux à ${{s}}$. Parmi eux, ${{c}}$ sont dans les deux à la fois.",
+					"Numéros qui conviennent : ${{h}}+{{u}}-{{c}}={{eval:h+u-c}}$.",
+					"La probabilité est $\\dfrac{ {{eval:h+u-c}} }{ {{n}} }{{if:gcd(h+u-c,n)>1|={{eval:(h+u-c)/n}}|}}$."
+				]
+			},
+			"hint": "« Ou » : le numéro est dans $A$, dans $B$, ou dans les deux. Compte chaque numéro une seule fois."
+		},
+		{
+			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. On note $A$ l'évènement « le numéro est pair » et $B$ l'évènement « le numéro est supérieur ou égal à ${{s}}$ ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que $A$ et $B$ se réalisent tous les deux est $?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "5..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2*h"
+				},
+				{
+					"name": "s",
+					"expression": "4..20"
+				},
+				{
+					"name": "u",
+					"expression": "eval:n-s+1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h-floor((s-1)/2)"
+				}
+			],
+			"conditions": [
+				"u > 2",
+				"c > 1",
+				"s > 3",
+				"(h+u-c) - (h+u) != 0",
+				"(h+u-c) - (c) != 0",
+				"(h+u-c) - (u) != 0",
+				"(h+u-c) - (n) != 0",
+				"(h+u) - (c) != 0",
+				"(h+u) - (u) != 0",
+				"(h+u) - (n) != 0",
+				"(c) - (u) != 0",
+				"(c) - (n) != 0",
+				"(u) - (n) != 0",
+				"h != u",
+				"h != c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(h+u-c)/n}}",
+							"label": "Ou au lieu de et",
+							"message": "Tu as compté les numéros qui sont dans A ou dans B : ici, il faut être dans les deux."
+						},
+						{
+							"answer": "{{eval:u/n}}",
+							"label": "B seulement",
+							"message": "Le numéro doit aussi être pair."
+						},
+						{
+							"answer": "{{eval:h/n}}",
+							"label": "A seulement",
+							"message": "Le numéro doit aussi atteindre la borne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte les numéros pairs supérieurs ou égaux à ${{s}}$ : il y en a ${{c}}$.",
+					"La probabilité est $\\dfrac{ {{c}} }{ {{n}} }{{if:gcd(c,n)>1|={{eval:(c)/n}}|}}$."
+				]
+			},
+			"hint": "« Et » : le numéro doit être dans $A$ et dans $B$ à la fois."
+		},
+		{
+			"statement": "Dans une classe de ${{n}}$ élèves, ${{a}}$ font du sport, ${{b}}$ font de la musique et ${{c}}$ font les deux. On choisit un élève au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il fasse du sport ou de la musique est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "24..36"
+				},
+				{
+					"name": "a",
+					"expression": "10..18"
+				},
+				{
+					"name": "b",
+					"expression": "6..14"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a+b < n", "c < b-1", "a+b-3*c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b-c)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/n}}",
+							"label": "Les deux comptés deux fois",
+							"message": "Tu as compté deux fois les élèves qui font les deux."
+						},
+						{
+							"answer": "{{eval:c/n}}",
+							"label": "Et au lieu de ou",
+							"message": "Ce sont les élèves qui font les deux : ici, une seule activité suffit."
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/n}}",
+							"label": "Les deux retirés",
+							"message": "Les élèves qui font les deux conviennent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Élèves qui font au moins une des deux activités : ${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$.",
+					"La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{n}} }{{if:gcd(a+b-c,n)>1|={{eval:(a+b-c)/n}}|}}$."
+				]
+			},
+			"hint": "Les élèves qui font les deux sont comptés dans les deux nombres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Issues communes comptées deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{9}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les issues qui sont à la fois dans A et dans B."
+			}
+		},
+		{
+			"description": "Et au lieu de ou",
+			"variationIndex": 0,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les numéros qui sont dans A et dans B : ici, il suffit d'être dans l'un des deux."
+			}
+		},
+		{
+			"description": "B seulement",
+			"variationIndex": 0,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les numéros pairs plus petits que la borne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ou au lieu de et",
+			"variationIndex": 1,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les numéros qui sont dans A ou dans B : ici, il faut être dans les deux."
+			}
+		},
+		{
+			"description": "B seulement",
+			"variationIndex": 1,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numéro doit aussi être pair."
+			}
+		},
+		{
+			"description": "A seulement",
+			"variationIndex": 1,
+			"variables": {
+				"h": "10",
+				"s": "13",
+				"n": "20",
+				"u": "8",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numéro doit aussi atteindre la borne."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"a": "14",
+				"b": "9",
+				"c": "4"
+			},
+			"answers": ["\\frac{19}{30}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les deux comptés deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"a": "14",
+				"b": "9",
+				"c": "4"
+			},
+			"answers": ["\\frac{23}{30}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les élèves qui font les deux."
+			}
+		},
+		{
+			"description": "Et au lieu de ou",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"a": "14",
+				"b": "9",
+				"c": "4"
+			},
+			"answers": ["\\frac{2}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les élèves qui font les deux : ici, une seule activité suffit."
+			}
+		},
+		{
+			"description": "Les deux retirés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"a": "14",
+				"b": "9",
+				"c": "4"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les élèves qui font les deux conviennent aussi."
+			}
+		}
+	]
+}

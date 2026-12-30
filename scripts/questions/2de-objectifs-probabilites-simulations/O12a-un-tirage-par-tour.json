@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-392"
+	},
+	"title": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 1",
+	"description": "Un seul tirage à chaque tour.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef f(n):\n    s = 0\n    for k in range(n):\n        x = randint(1, {{n}})\n        if x > {{m}}:\n            s = s + 1\n    return s / n\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nQuand `n` est très grand, `f(n)` renvoie, sauf exception, un nombre proche de $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|8|10|12"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m < n-1", "2*m != n", "2*m != n+1", "2*m != n+2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n-m)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/n}}",
+							"label": "Évènement contraire",
+							"message": "Tu as compté les valeurs qui ne vérifient pas la condition."
+						},
+						{
+							"answer": "{{eval:(n-m+1)/n}}",
+							"label": "Borne comptée",
+							"message": "Le signe `>` est strict : la borne ne convient pas."
+						},
+						{
+							"answer": "1/2",
+							"label": "Une chance sur deux",
+							"message": "La condition est vraie ou fausse, mais ces deux cas n'ont pas la même chance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un succès a lieu quand `x > {{m}}` : ${{eval:n-m}}$ valeurs sur ${{n}}$.",
+					"`f(n)` est une fréquence, proche de la probabilité : $\\dfrac{ {{eval:n-m}} }{ {{n}} }{{if:gcd(m,n)>1|={{eval:(n-m)/n}}|}}$."
+				]
+			},
+			"hint": "La fonction compte des succès et divise par `n` : quelle est la probabilité d'un succès ?"
+		},
+		{
+			"statement": "`random()` renvoie un nombre au hasard entre $0$ et $1$.\n\n```python\ndef f(n):\n    s = 0\n    for k in range(n):\n        u = random()\n        if u < 0.{{p}}:\n            s = s + 1\n    return s / n\n```\n\nRéponds par un nombre décimal.\n\nQuand `n` est très grand, `f(n)` renvoie, sauf exception, un nombre proche de $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "15|25|35|45|65|75|85"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/100;d}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que la condition soit fausse."
+						},
+						{
+							"answer": "1/2",
+							"label": "Une chance sur deux",
+							"message": "La condition est vraie ou fausse, mais ces deux cas n'ont pas la même chance."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Nombre de succès",
+							"message": "La fonction renvoie une fréquence, pas un nombre de succès : elle divise par `n`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un succès a lieu quand `u < 0.{{p}}`, avec la probabilité $0{,}{{p}}$.",
+					"`f(n)` est une fréquence, proche de cette probabilité."
+				]
+			},
+			"hint": "La fonction compte des succès et divise par `n` : quelle est la probabilité d'un succès ?"
+		},
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef f(n):\n    s = 0\n    for k in range(n):\n        x = randint(1, 6)\n        if x != {{m}}:\n            s = s + 1\n    return s / n\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nQuand `n` est très grand, `f(n)` renvoie, sauf exception, un nombre proche de $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/6}}",
+							"label": "Égal au lieu de différent",
+							"message": "Le signe `!=` veut dire « différent de »."
+						},
+						{
+							"answer": "1/2",
+							"label": "Une chance sur deux",
+							"message": "Une face est exclue, les cinq autres conviennent."
+						},
+						{
+							"answer": "5",
+							"label": "Nombre de faces",
+							"message": "La fonction renvoie une fréquence, pas un nombre de succès : elle divise par `n`."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un succès a lieu quand le dé ne donne pas ${{m}}$. Cela fait $5$ faces sur $6$.",
+					"`f(n)` est une fréquence, proche de la probabilité $\\dfrac56$."
+				]
+			},
+			"hint": "La fonction compte des succès et divise par `n` : quelle est la probabilité d'un succès ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les valeurs qui ne vérifient pas la condition."
+			}
+		},
+		{
+			"description": "Borne comptée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe `>` est strict : la borne ne convient pas."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est vraie ou fausse, mais ces deux cas n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["0{,}35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["0{,}65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la condition soit fausse."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est vraie ou fausse, mais ces deux cas n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Nombre de succès",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction renvoie une fréquence, pas un nombre de succès : elle divise par `n`."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Égal au lieu de différent",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe `!=` veut dire « différent de »."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une face est exclue, les cinq autres conviennent."
+			}
+		},
+		{
+			"description": "Nombre de faces",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction renvoie une fréquence, pas un nombre de succès : elle divise par `n`."
+			}
+		}
+	]
+}

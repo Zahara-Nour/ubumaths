@@ -1,0 +1,329 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-391"
+	},
+	"title": "Calculer une probabilité quand on fait deux tirages à la suite : cas 2",
+	"description": "Avec remise, un seul chemin.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet, puis on en tire une seconde. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de tirer une rouge, puis une verte, est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*v/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*v/(n*(n-1))}}",
+							"label": "Sans remise",
+							"message": "La première boule est remise : au second tirage, l'urne n'a pas changé."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Tu as additionné : pour deux tirages à la suite, les probabilités se multiplient."
+						},
+						{
+							"answer": "{{eval:r/n}}",
+							"label": "Un seul tirage",
+							"message": "C'est la probabilité d'un seul tirage : il y en a deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boule est remise : l'urne est la même aux deux tirages.",
+					"$\\dfrac{ {{r}} }{ {{n}} }\\times\\dfrac{ {{v}} }{ {{n}} }={{eval:r*v/(n*n)}}$."
+				]
+			},
+			"hint": "La boule est remise : que contient l'urne au second tirage ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire une boule au hasard, on la remet, puis on en tire une seconde. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de tirer deux boules rouges est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r+v"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*r/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*(r-1)/(n*(n-1))}}",
+							"label": "Sans remise",
+							"message": "La première boule est remise : au second tirage, l'urne n'a pas changé."
+						},
+						{
+							"answer": "{{eval:2*r/n}}",
+							"label": "Somme",
+							"message": "Tu as additionné : pour deux tirages à la suite, les probabilités se multiplient."
+						},
+						{
+							"answer": "{{eval:r/n}}",
+							"label": "Un seul tirage",
+							"message": "C'est la probabilité d'un seul tirage : il y en a deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boule est remise : l'urne est la même aux deux tirages.",
+					"$\\dfrac{ {{r}} }{ {{n}} }\\times\\dfrac{ {{r}} }{ {{n}} }={{eval:r*r/(n*n)}}$."
+				]
+			},
+			"hint": "La boule est remise : que contient l'urne au second tirage ?"
+		},
+		{
+			"statement": "On lance deux fois un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité d'obtenir $1$ au premier lancer, puis un autre nombre au second, est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n-1)/(n*n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Un seul lancer",
+							"message": "C'est la probabilité du premier lancer seulement : il y en a deux."
+						},
+						{
+							"answer": "{{eval:1/(n*n)}}",
+							"label": "Deux fois 1",
+							"message": "C'est la probabilité d'obtenir un aux deux lancers."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Tu as additionné : pour deux lancers à la suite, les probabilités se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier lancer : $\\dfrac{1}{ {{n}} }$. Second lancer : $\\dfrac{ {{eval:n-1}} }{ {{n}} }$.",
+					"$\\dfrac{1}{ {{n}} }\\times\\dfrac{ {{eval:n-1}} }{ {{n}} }={{eval:(n-1)/(n*n)}}$."
+				]
+			},
+			"hint": "Le premier lancer change-t-il quelque chose au second ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{15}{64}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["0{,}234375"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{15}{56}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première boule est remise : au second tirage, l'urne n'a pas changé."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : pour deux tirages à la suite, les probabilités se multiplient."
+			}
+		},
+		{
+			"description": "Un seul tirage",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"v": "3",
+				"n": "8"
+			},
+			"answers": ["\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul tirage : il y en a deux."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{16}{49}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première boule est remise : au second tirage, l'urne n'a pas changé."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{8}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : pour deux tirages à la suite, les probabilités se multiplient."
+			}
+		},
+		{
+			"description": "Un seul tirage",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"v": "3",
+				"n": "7"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul tirage : il y en a deux."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\frac{5}{36}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul lancer",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du premier lancer seulement : il y en a deux."
+			}
+		},
+		{
+			"description": "Deux fois 1",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'obtenir un aux deux lancers."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : pour deux lancers à la suite, les probabilités se multiplient."
+			}
+		}
+	]
+}

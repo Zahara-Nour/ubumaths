@@ -1,0 +1,317 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Construire le tableau d'effectifs d'un test : cas 1",
+	"description": "Test médical : sensibilité et spécificité données.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une maladie touche ${{p}}\\,\\%$ d'une population. La sensibilité d'un test est ${{s}}\\,\\%$ et sa spécificité est ${{t}}\\,\\%$. On imagine $10\\,000$ personnes testées.\n\n```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\nmasquer: Malades/Positif ; Malades/Négatif ; Malades/Total ; Non malades/Positif ; Non malades/Négatif ; Non malades/Total ; Total/Positif ; Total/Négatif ; Total/Total\n```\n\nComplète le tableau.\n\nMalades au test positif : $?$\n\nNon malades au test positif : $?$\n\nTotal des tests positifs : $?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "80..98"
+				},
+				{
+					"name": "t",
+					"expression": "85..97"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:p*(100-s)"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-p)*(100-t)"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:(100-p)*t"
+				}
+			],
+			"conditions": [
+				"s != t",
+				"s+t != 180",
+				"fp != vp",
+				"fp != fn",
+				"100*p != fp",
+				"100*p != 10000-100*t"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{vp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*s}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"label": "Total de la ligne",
+							"message": "C'est l'effectif total de ce groupe : prends-en le pourcentage."
+						},
+						{
+							"answer": "{{fn}}",
+							"label": "Autre colonne",
+							"message": "Tu as compté les tests négatifs du même groupe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*(100-t)}}",
+							"label": "Pourcentage pris sur le total",
+							"message": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+						},
+						{
+							"answer": "{{vn}}",
+							"label": "Autre colonne",
+							"message": "Ce sont les non malades au test négatif : la spécificité compte les tests négatifs."
+						},
+						{
+							"answer": "{{eval:p*(100-t)}}",
+							"label": "Mauvais groupe",
+							"message": "Tu as pris le pourcentage du mauvais groupe : il porte sur les non malades."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:vp+fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{vp}}",
+							"label": "Une seule ligne",
+							"message": "Ajoute les tests positifs qui viennent de l'autre groupe."
+						},
+						{
+							"answer": "{{eval:fn+vn}}",
+							"label": "Autre colonne",
+							"message": "C'est le nombre total : les tests négatifs."
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"label": "Total de la ligne",
+							"message": "C'est le nombre total : les malades."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux groupes : ${{p}}\\,\\%$ de $10\\,000$, soit ${{eval:100*p}}$, et les autres, soit ${{eval:10000-100*p}}$.",
+					"Malades au test positif : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$.",
+					"Non malades au test positif : $100-{{t}}={{eval:100-t}}$, donc ${{eval:100-t}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$.",
+					"```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```"
+				]
+			},
+			"hint": "Calcule d'abord les deux groupes, puis applique à chacun son pourcentage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["190", "980", "1170"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["9500", "980", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["200", "980", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif total de ce groupe : prends-en le pourcentage."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["10", "980", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les tests négatifs du même groupe."
+			}
+		},
+		{
+			"description": "Pourcentage pris sur le total",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["190", "1000", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de tout l'effectif : il porte sur un seul groupe."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["190", "8820", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les non malades au test négatif : la spécificité compte les tests négatifs."
+			}
+		},
+		{
+			"description": "Mauvais groupe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["190", "20", "1170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage du mauvais groupe : il porte sur les non malades."
+			}
+		},
+		{
+			"description": "Une seule ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["190", "980", "190"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les tests positifs qui viennent de l'autre groupe."
+			}
+		},
+		{
+			"description": "Autre colonne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["190", "980", "8830"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total : les tests négatifs."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "90",
+				"vp": "190",
+				"fn": "10",
+				"fp": "980",
+				"vn": "8820"
+			},
+			"answers": ["190", "980", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total : les malades."
+			}
+		}
+	]
+}

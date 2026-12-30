@@ -1,0 +1,346 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "2-389"
+	},
+	"title": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 2",
+	"description": "Choisir l'affirmation juste.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une pièce équilibrée vient de tomber ${{k}}$ fois de suite sur Pile. On la lance encore une fois.\n\nQuelle affirmation est juste ?\n\n```choix\n- Pile et Face ont la même probabilité.\n- Face est plus probable, pour rattraper le retard.\n- Pile est plus probable, car la série continue.\n- On obtiendra Face à coup sûr.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La pièce n'a pas de mémoire : elle ne rattrape rien."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Les lancers passés ne changent pas les chances du lancer suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Aucun résultat n'est certain : Pile peut encore sortir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pièce n'a pas de mémoire : à chaque lancer, Pile et Face ont la probabilité $\\dfrac12$."
+				]
+			},
+			"hint": "Les lancers passés changent-ils la pièce ?"
+		},
+		{
+			"statement": "On va lancer $10\\,000$ fois un dé équilibré à six faces. On s'intéresse à la fréquence du $6$.\n\nQuelle affirmation est juste ?\n\n```choix\n- Elle sera, sauf exception, proche de $\\dfrac16$.\n- Elle sera exactement égale à $\\dfrac16$.\n- On ne peut rien dire : c'est le hasard.\n- Elle sera proche de $\\dfrac12$ : le $6$ sort ou ne sort pas.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Proche ne veut pas dire égale : la fréquence varie un peu d'une série à l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Un seul lancer est imprévisible, mais pas la fréquence sur un très grand nombre de lancers."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Il y a bien deux cas, mais ils n'ont pas la même chance : une face sur six convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité d'obtenir $6$ est $\\dfrac16$.",
+					"Sur un grand nombre de lancers, la fréquence est, sauf exception, proche de la probabilité, sans lui être forcément égale."
+				]
+			},
+			"hint": "Plus les essais sont nombreux, plus la fréquence est, en général, proche de la probabilité."
+		},
+		{
+			"statement": "On lance ${{N}}$ fois une pièce et on obtient ${{k}}$ fois Pile.\n\nQuelle affirmation est juste ?\n\n```choix\n- On ne peut pas conclure : la série est trop courte.\n- La pièce est truquée, car on n'a pas eu autant de Pile que de Face.\n- La pièce est équilibrée, c'est certain.\n- La probabilité d'obtenir Pile est exactement ${{eval:k/N;d}}$.\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "10|20"
+				},
+				{
+					"name": "k",
+					"expression": "eval:6*N/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Même une pièce équilibrée donne rarement autant de Pile que de Face."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Quelques lancers ne suffisent pas pour être certain que la pièce est équilibrée."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "C'est la fréquence observée sur quelques lancers, pas la probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur ${{N}}$ lancers, la fréquence varie beaucoup, même avec une pièce équilibrée.",
+					"Il faut un grand nombre de lancers pour conclure."
+				]
+			},
+			"hint": "Le nombre de lancers est-il assez grand pour que la fréquence soit proche de la probabilité ?"
+		},
+		{
+			"statement": "On ne connaît pas la probabilité qu'une punaise tombe pointe en haut.\n\nQuelle affirmation est juste ?\n\n```choix\n- On peut l'estimer en lançant la punaise un grand nombre de fois.\n- Elle est égale à $\\dfrac12$, car il y a deux issues.\n- On peut la trouver exactement avec $10$ lancers.\n- On ne pourra jamais en avoir une idée.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Deux issues n'ont pas toujours la même chance : la punaise n'est pas symétrique."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Dix lancers donnent une fréquence peu fiable, et jamais une valeur exacte."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "La fréquence sur un grand nombre de lancers en donne une bonne idée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur un grand nombre de lancers, la fréquence de « pointe en haut » est, sauf exception, proche de la probabilité."
+				]
+			},
+			"hint": "Plus les essais sont nombreux, plus la fréquence est, en général, proche de la probabilité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce n'a pas de mémoire : elle ne rattrape rien."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les lancers passés ne changent pas les chances du lancer suivant."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun résultat n'est certain : Pile peut encore sortir."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Proche ne veut pas dire égale : la fréquence varie un peu d'une série à l'autre."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul lancer est imprévisible, mais pas la fréquence sur un très grand nombre de lancers."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a bien deux cas, mais ils n'ont pas la même chance : une face sur six convient."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"N": "10",
+				"k": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"N": "10",
+				"k": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même une pièce équilibrée donne rarement autant de Pile que de Face."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"N": "10",
+				"k": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quelques lancers ne suffisent pas pour être certain que la pièce est équilibrée."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"N": "10",
+				"k": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence observée sur quelques lancers, pas la probabilité."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux issues n'ont pas toujours la même chance : la punaise n'est pas symétrique."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dix lancers donnent une fréquence peu fiable, et jamais une valeur exacte."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fréquence sur un grand nombre de lancers en donne une bonne idée."
+			}
+		}
+	]
+}
