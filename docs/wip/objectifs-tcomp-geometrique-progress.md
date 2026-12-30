@@ -10,7 +10,7 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets du groupe 1 validés, groupe 2 proposé.
+- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets des groupes 1 et 2 validés, groupe 3 proposé.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2 du skill).
 - **En attente de David** : valider les paquets (étape 2).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
@@ -102,7 +102,7 @@ vN = variation N du modèle publié, comptée à partir de 1.
    - M'entraîner : `162adccd`.
    - Me tester, **2 à créer** : trouver p ; calculer une probabilité comme P(X ≤ 2) ou P(X > 2).
 
-**Calculer des probabilités : proposé le 2026-12-30, à valider.** 8 modèles neufs. « Me tester » : situation concrète, loi non
+**Calculer des probabilités : validé par David le 2026-12-30.** 8 modèles neufs. « Me tester » : situation concrète, loi non
 donnée, sans indice.
 
 6. Exprimer P(X = k) en fonction de k
@@ -120,3 +120,20 @@ donnée, sans indice.
 10. Calculer P(a ≤ X ≤ b)
     - M'entraîner, **1 à créer**, avec coup de pouce : aucun modèle publié ne le travaille.
     - Me tester, **1 à créer** : « entre a et b essais, compris », piège de la borne a.
+
+**Espérance et seuils : proposé le 2026-12-30, à valider.** 6 modèles neufs.
+
+11. Calculer le nombre moyen d'essais jusqu'au premier succès
+    - M'entraîner : `f9c2527c`, `76b4061b`.
+    - Me tester, rien à créer : `76b4061b` (situation concrète, nombres tirés au hasard, aucun indice ; classé Tle spé et comp).
+12. Retrouver p quand on connait le nombre moyen d'essais
+    - M'entraîner : `f9c2527c`.
+    - Me tester, **1 à créer**.
+13. Utiliser l'espérance d'une loi géométrique pour prévoir un cout ou pour décider
+    - M'entraîner, **1 à créer**, avec coup de pouce, tiré de v2 et v5 de `fea56448`.
+    - Me tester, **2 à créer** : prévoir un cout moyen ; choisir entre deux méthodes.
+14. Trouver combien d'essais il faut pour que la probabilité d'avoir un succès atteigne une valeur donnée
+    - M'entraîner : `9418b1ee`.
+    - Me tester, **2 à créer** : « au moins 95 % de chances d'avoir réussi » ; « moins de 1 % de risque de n'avoir aucun succès ».
+
+Écarté : `fea56448`, dont v1, v3 et v4 portent sur les lois binomiale, uniforme et de Bernoulli (déjà écarté au chapitre binomiale).
