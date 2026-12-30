@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé fait, liste de 23 objectifs validée.
 - **Prochaine action** : écrire la date de chaque validation à l'étape 2 ; puis créer les 6 modèles (étape 3).
-- **En attente de David** : validation des paquets du groupe « Calculer avec ln ».
+- **En attente de David** : validation des paquets du groupe « Résoudre une équation ou une inéquation ».
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -102,7 +102,7 @@ Les 10 attendus sont couverts. Approfondissements, donc jamais objectifs : 240, 
 (vN = variation N, à partir de v0.) Proposés le 2026-12-30, variations lues ; chaque groupe porte sa date de validation. Les
 « cas N » viennent des objectifs de Tle spé, niveau Tle spé seulement : repris tels quels. 6 modèles à créer en tout.
 
-**Calculer avec ln : à valider.** Rien à créer.
+**Calculer avec ln : validé par David le 2026-12-30.** Rien à créer.
 
 1. Valeur exacte, ln et exponentielle
    - M'entraîner : `1a57c0a4`.
