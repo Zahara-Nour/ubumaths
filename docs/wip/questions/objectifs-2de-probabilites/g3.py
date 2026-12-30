@@ -115,7 +115,7 @@ def lecture(texte, juste, erreurs, etapes, conditions):
 
 CELLULE = 'Tu as pris une seule case : additionne les deux cases de la ligne ou de la colonne.'
 RAPPORT = 'Tu as divisé par les autres élèves : divise par le nombre total d\'élèves.'
-modele('O18a-un-evenement', 'Calculer une probabilité dans un tableau croisé : cas 1', 'Probabilité d\'un évènement, total à calculer.', TABLEAUX, '2-396',
+modele('O18a-un-evenement', 'Calculer une probabilité dans un tableau croisé : cas 1', 'Probabilité d\'un évènement, total à calculer.', TABLEAUX, '2-488',
        [lecture('$P(I)=?$', '{{eval:(a+b)/(a+b+c+d)}}', [err('{{eval:a/(a+b+c+d)}}', 'Une seule case', CELLULE), err('{{eval:(a+b)/(c+d)}}', 'Divisé par les autres', RAPPORT), err('{{eval:(a+c)/(a+b+c+d)}}', 'Mauvais total', 'Tu as additionné la colonne « Sport » : les internes sont sur une ligne.')],
                 ['Internes : ${{a}}+{{b}}={{eval:a+b}}$. Élèves : ${{a}}+{{b}}+{{c}}+{{d}}={{eval:a+b+c+d}}$.', '$P(I)=\\dfrac{ {{eval:a+b}} }{ {{eval:a+b+c+d}} }{{if:gcd(a+b,a+b+c+d)>1|={{eval:(a+b)/(a+b+c+d)}}|}}$.'], ['b != c']),
         lecture('$P(S)=?$', '{{eval:(a+c)/(a+b+c+d)}}', [err('{{eval:a/(a+b+c+d)}}', 'Une seule case', CELLULE), err('{{eval:(a+c)/(b+d)}}', 'Divisé par les autres', RAPPORT), err('{{eval:(a+b)/(a+b+c+d)}}', 'Mauvais total', 'Tu as additionné la ligne « Internes » : les élèves qui font du sport sont dans une colonne.')],
@@ -135,7 +135,7 @@ def cellule(texte, x, ligne, colonne, autre, message, etape):
 
 
 TROP = 'Tu as compté trop d\'élèves : les deux conditions doivent être vraies à la fois.'
-modele('O18b-a-et-b', 'Calculer une probabilité dans un tableau croisé : cas 2', 'Probabilité de « A et B ».', TABLEAUX, '2-396',
+modele('O18b-a-et-b', 'Calculer une probabilité dans un tableau croisé : cas 2', 'Probabilité de « A et B ».', TABLEAUX, '2-488',
        [cellule('$P(I\\cap S)=?$', 'a', 'a+b', 'a+c', 'a+b+c', TROP, '$I\\cap S$ : l\'élève est interne et fait du sport. C\'est la case à la ligne « Internes », colonne « Sport ».'),
         cellule('$P(\\overline{I}\\cap S)=?$', 'c', 'c+d', 'a+c', 'a+c+d', TROP, '$\\overline{I}\\cap S$ : l\'élève est externe et fait du sport. C\'est la case à la ligne « Externes », colonne « Sport ».'),
         cellule('La probabilité que l\'élève soit interne et ne fasse pas de sport est $?$.', 'b', 'a+b', 'b+d', 'a+b+d', TROP, 'On lit la case à la ligne « Internes », colonne « Pas de sport ».')],
