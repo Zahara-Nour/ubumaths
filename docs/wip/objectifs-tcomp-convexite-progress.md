@@ -8,9 +8,9 @@ status: étape 2, paquets
 
 ## Reprendre ici
 
-- **État** : liste de 11 objectifs validée ; paquets du premier groupe proposés.
-- **Prochaine action** : paquets du second groupe (lire les variations des modèles des objectifs 15 à 20 et 23 de Tle spé).
-- **En attente de David** : validation 2, groupe « Étudier la convexité par le calcul ».
+- **État** : liste de 11 objectifs et paquets du premier groupe validés ; paquets du second groupe proposés. 0 modèle à créer.
+- **Prochaine action** : après la validation, générer `scripts/objectifs/chapitres/T_COMP-convexite.json` (étape 4 ; pas d'étape 3).
+- **En attente de David** : validation 2, groupe « Lire et interpréter la convexité ».
 - **Pièges** : presque tous les modèles servent aussi à la Tle spé, dont le chapitre a une classe liée : ne pas les modifier
   sur place. Le logarithme est déjà vu (chapitre 4) : il est permis ici, contrairement à la Tle spé.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-convexite`, branche `feat/objectifs-tcomp-convexite`.
@@ -67,7 +67,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre voisin de Tle spé, à reprend
 
 ## Étape 2 : les deux paquets
 
-**Étudier la convexité par le calcul : proposé le 2026-12-30, à valider.** Aucun modèle à créer. Les modèles « cas N » et ceux avec ln
+**Étudier la convexité par le calcul : validé par David le 2026-12-30**, ln compris dans « Me tester ». Aucun modèle à créer. Les modèles « cas N » et ceux avec ln
 viennent des objectifs de Tle spé (chapitres « convexité » et « logarithme »), niveau Tle spé seulement : repris tels quels.
 
 1. Calculer une dérivée seconde
@@ -84,3 +84,29 @@ viennent des objectifs de Tle spé (chapitres « convexité » et « logarithme 
    - M'entraîner : `08f9ad7b`, `ec3e3311`.
    - Me tester : `1eeac545` (degré 3), `411dfa4c` (f″ s'annule deux fois, un seul changement de signe), `78a5543a` (avec une
      exponentielle), `b1708009` (avec ln).
+
+**Lire et interpréter la convexité : proposé le 2026-12-30, à valider.** Aucun modèle à créer. Paquets identiques à ceux de la Tle spé
+(objectifs 15 à 20 et 23), variations relues : tout est au programme de complémentaires, ni sinus ni cosinus dans un énoncé.
+
+5. Courbe de f
+   - M'entraîner : `37ce7759`, `98f9d4b2`.
+   - Me tester : `d6455135` (un point d'inflexion), `4b10bd45` (deux points d'inflexion).
+6. Courbe de f′
+   - M'entraîner : `e3e19d28`, `9102bbb0`.
+   - Me tester : `199b8cd7` (f′ a un sommet), `b4b84999` (f′ a deux sommets).
+7. Courbe de f″
+   - M'entraîner : `225c8682`, `5ffe398a`.
+   - Me tester : `bd914893` (f″ coupe l'axe deux fois), `536f3960` (f″ touche l'axe sans le traverser).
+8. Signes de f′(a) et de f″(a)
+   - M'entraîner : `91841156`.
+   - Me tester : `0f5241e8`.
+9. Allure d'une courbe à partir d'un tableau
+   - M'entraîner : `21840f6c`, `02253f0a`.
+   - Me tester : `e97611e1` (tableau de f), `e4f1c843` (tableau de f′), `3e012314` (tableau de f″).
+10. Courbe, tangente, sécante
+    - M'entraîner : `12ed13ec`, `eeb72d3a`.
+    - Me tester : `221ebc11` (fonction convexe ou concave partout), `c79ce0b9` (près d'un point, dont un point d'inflexion).
+11. Situation concrète
+    - M'entraîner : `7b5a733c`, `08a60264`.
+    - Me tester : `de3f41f9` (traduire un rythme par les signes de f′ et de f″), `dd6d2b44` (calculer le point d'inflexion et
+      dire ce qu'il signifie).
