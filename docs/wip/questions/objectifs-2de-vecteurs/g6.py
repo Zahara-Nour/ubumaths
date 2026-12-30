@@ -226,7 +226,7 @@ CO = 'Dans un repère orthonormé, on connaît les coordonnées des points.'
 SANS = 'Sur une figure sans repère, on n\'a aucune coordonnée.'
 
 
-def methodes(nom, n, cas, noeud=VEC, pt_='2-493'):
+def methodes(nom, n, cas, noeud=VEC, pt_='2-494'):
     modele(nom, f'Choisir la méthode adaptée : cas {n}', None, pt_, cas, [[{'j': i % 3}] for i in range(len(cas))], noeud=noeud, delay=45)
 
 
