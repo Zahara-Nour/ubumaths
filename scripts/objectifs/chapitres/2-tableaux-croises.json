@@ -1,0 +1,359 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Croiser deux caractères : les tableaux croisés",
+		"id": "2bd7ed41-9e2d-4a0f-af85-c648ecf52208"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "69b85e24-e6b3-4522-b691-c3d5fb64f721",
+			"titre": "2nde · Tableau croisé d'effectifs · Applications"
+		},
+		{
+			"id": "3769af68-58e1-4b01-87b1-45639471eb1e",
+			"titre": "2nde · Fichier des individus · Applications"
+		},
+		{
+			"id": "4e945ab6-cf8f-4722-b389-bb1c37f6f4b3",
+			"titre": "2nde · Fréquences marginales et conditionnelles · Applications"
+		},
+		{
+			"id": "debbd0e5-12d9-416c-82d8-a522235baffb",
+			"titre": "2nde · Fréquences marginales et conditionnelles · Problèmes"
+		},
+		{
+			"id": "885e5e83-ef10-4d71-b36e-e4094a3f77b4",
+			"titre": "2nde · Comparer deux groupes · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Lire un effectif ou un total dans un tableau croisé",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "eb0dcd85-af63-442c-9bf4-3848b15891ea",
+					"modele": "Lire un tableau croisé d'effectifs"
+				},
+				{
+					"templateId": "9790fed2-8f51-495b-84a8-e48898d3b6a7",
+					"modele": "Lire un effectif dans un tableau croisé : cas 1"
+				},
+				{
+					"templateId": "7119b414-d100-452c-813b-338d6f47034d",
+					"modele": "Lire un effectif dans un tableau croisé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9790fed2-8f51-495b-84a8-e48898d3b6a7",
+					"modele": "Lire un effectif dans un tableau croisé : cas 1"
+				},
+				{
+					"templateId": "7119b414-d100-452c-813b-338d6f47034d",
+					"modele": "Lire un effectif dans un tableau croisé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter les individus qui vérifient une condition avec « et », « ou », « non »",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "6fc7ef68-55aa-4bbe-a277-bbb2b3a22f5b",
+					"modele": "Tableau croisé : compter avec ET, OU, NON"
+				},
+				{
+					"templateId": "1fd969a7-fdb0-413e-9d7c-85e905fd3c43",
+					"modele": "Compter avec « et », « ou », « non » : cas 1"
+				},
+				{
+					"templateId": "8d3261b7-1137-426b-b0e6-83e61c63f4c5",
+					"modele": "Compter avec « et », « ou », « non » : cas 2"
+				},
+				{
+					"templateId": "4605031e-8120-4720-a81a-4ff296e6c79a",
+					"modele": "Compter avec « et », « ou », « non » : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1fd969a7-fdb0-413e-9d7c-85e905fd3c43",
+					"modele": "Compter avec « et », « ou », « non » : cas 1"
+				},
+				{
+					"templateId": "8d3261b7-1137-426b-b0e6-83e61c63f4c5",
+					"modele": "Compter avec « et », « ou », « non » : cas 2"
+				},
+				{
+					"templateId": "4605031e-8120-4720-a81a-4ff296e6c79a",
+					"modele": "Compter avec « et », « ou », « non » : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Construire un tableau croisé à partir d'une liste d'individus",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"modele": "Tableau croisé d'après des données brutes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"modele": "Tableau croisé d'après des données brutes"
+				}
+			]
+		},
+		{
+			"content": "Compléter un tableau croisé à l'aide des totaux",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "6543f7c7-c513-472a-9a92-4425488371fd",
+					"modele": "Méthode : compléter un tableau croisé, quel calcul ?"
+				},
+				{
+					"templateId": "89e928a4-e0bf-4ba7-a3b8-46ff8abae375",
+					"modele": "Compléter un tableau croisé par les effectifs"
+				},
+				{
+					"templateId": "db0a9e2b-b6fb-4a6f-90e5-adbe3fdbf5f1",
+					"modele": "Compléter un tableau croisé à l'aide des totaux : cas 1"
+				},
+				{
+					"templateId": "18b53636-6d63-45ea-8ad2-7780cc642b9d",
+					"modele": "Compléter un tableau croisé à l'aide des totaux : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db0a9e2b-b6fb-4a6f-90e5-adbe3fdbf5f1",
+					"modele": "Compléter un tableau croisé à l'aide des totaux : cas 1"
+				},
+				{
+					"templateId": "18b53636-6d63-45ea-8ad2-7780cc642b9d",
+					"modele": "Compléter un tableau croisé à l'aide des totaux : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compléter un tableau croisé à l'aide d'une fréquence",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "b6ab5599-6995-4eea-9701-cde577c43541",
+					"modele": "Compléter un tableau croisé avec une fréquence conditionnelle"
+				},
+				{
+					"templateId": "bb4cde4e-bcb7-486d-90e1-f0c3a455105f",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 1"
+				},
+				{
+					"templateId": "4b6917bf-0075-4e0c-8bbc-20a50529a3d8",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 2"
+				},
+				{
+					"templateId": "679c7df6-21cd-4b3b-8a13-357fda37d27f",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bb4cde4e-bcb7-486d-90e1-f0c3a455105f",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 1"
+				},
+				{
+					"templateId": "4b6917bf-0075-4e0c-8bbc-20a50529a3d8",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 2"
+				},
+				{
+					"templateId": "679c7df6-21cd-4b3b-8a13-357fda37d27f",
+					"modele": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Construire un tableau croisé à partir d'un texte",
+			"group_name": "Le tableau croisé",
+			"entrainer": [
+				{
+					"templateId": "d4e19afb-35ca-4304-a75e-d3c51a8183ce",
+					"modele": "Problème : un tableau croisé à partir d'un texte"
+				},
+				{
+					"templateId": "4860e103-b2a9-4a50-ab1b-71fa356ab8b4",
+					"modele": "Construire un tableau croisé à partir d'un texte : cas 1"
+				},
+				{
+					"templateId": "bc6ef2e6-6a40-4f65-94e4-3b325d0d2bc1",
+					"modele": "Construire un tableau croisé à partir d'un texte : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4860e103-b2a9-4a50-ab1b-71fa356ab8b4",
+					"modele": "Construire un tableau croisé à partir d'un texte : cas 1"
+				},
+				{
+					"templateId": "bc6ef2e6-6a40-4f65-94e4-3b325d0d2bc1",
+					"modele": "Construire un tableau croisé à partir d'un texte : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire par quel effectif diviser pour calculer la fréquence décrite par une phrase",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "493cd55b-ab0b-4237-be6e-ac8aba6d0ce2",
+					"modele": "Méthode : une phrase des médias, on divise par qui ?"
+				},
+				{
+					"templateId": "0757d69d-2f87-4f25-aa62-ad1785fc35d8",
+					"modele": "Cours : fréquence marginale ou conditionnelle ?"
+				},
+				{
+					"templateId": "76c85e01-da91-47a3-80f6-68b67e2702cc",
+					"modele": "Dire par quel effectif on divise : cas 1"
+				},
+				{
+					"templateId": "22dd753a-68d5-45fa-b334-02eeed064340",
+					"modele": "Dire par quel effectif on divise : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "76c85e01-da91-47a3-80f6-68b67e2702cc",
+					"modele": "Dire par quel effectif on divise : cas 1"
+				},
+				{
+					"templateId": "22dd753a-68d5-45fa-b334-02eeed064340",
+					"modele": "Dire par quel effectif on divise : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une fréquence marginale (une part de toute la population)",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "d64946e4-9383-484b-a9e8-41c9d8e208c3",
+					"modele": "Reconnaître une fréquence marginale"
+				},
+				{
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"modele": "Calculer une fréquence marginale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"modele": "Calculer une fréquence marginale"
+				}
+			]
+		},
+		{
+			"content": "Calculer une fréquence conditionnelle (une part d'un seul groupe)",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "ba16b4f4-65d2-4850-8a9c-2b543f8cb379",
+					"modele": "Reconnaître une fréquence conditionnelle"
+				},
+				{
+					"templateId": "ed96107e-a0ba-49a2-afad-e5c75d5c4c3e",
+					"modele": "Calculer une fréquence conditionnelle"
+				},
+				{
+					"templateId": "da6cc44d-2d95-44c5-9a1f-b55752a20005",
+					"modele": "Calculer une fréquence conditionnelle : cas 1"
+				},
+				{
+					"templateId": "51fb2b84-a73b-40f3-9a16-34c31665953f",
+					"modele": "Calculer une fréquence conditionnelle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "da6cc44d-2d95-44c5-9a1f-b55752a20005",
+					"modele": "Calculer une fréquence conditionnelle : cas 1"
+				},
+				{
+					"templateId": "51fb2b84-a73b-40f3-9a16-34c31665953f",
+					"modele": "Calculer une fréquence conditionnelle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la phrase qui décrit correctement une fréquence",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "adea0f2c-559f-4512-aca3-99926bc4ec75",
+					"modele": "Choisir la phrase qui décrit une fréquence : cas 1"
+				},
+				{
+					"templateId": "c0c6f3f0-83be-428e-ae70-f1208fec90bf",
+					"modele": "Choisir la phrase qui décrit une fréquence : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "adea0f2c-559f-4512-aca3-99926bc4ec75",
+					"modele": "Choisir la phrase qui décrit une fréquence : cas 1"
+				},
+				{
+					"templateId": "c0c6f3f0-83be-428e-ae70-f1208fec90bf",
+					"modele": "Choisir la phrase qui décrit une fréquence : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir les fréquences qui permettent de comparer deux groupes",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux groupes à partir d'un tableau croisé",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"modele": "Problème : comparer deux groupes avec un tableau croisé"
+				},
+				{
+					"templateId": "3aa81edd-bb2e-45ee-a1db-048d74356695",
+					"modele": "Comparer deux groupes avec un tableau croisé"
+				},
+				{
+					"templateId": "89c00d7b-2e93-4c16-9fae-29b46dd97263",
+					"modele": "Problème : lire une statistique dans les deux sens"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"modele": "Problème : comparer deux groupes avec un tableau croisé"
+				},
+				{
+					"templateId": "3aa81edd-bb2e-45ee-a1db-048d74356695",
+					"modele": "Comparer deux groupes avec un tableau croisé"
+				}
+			]
+		}
+	]
+}

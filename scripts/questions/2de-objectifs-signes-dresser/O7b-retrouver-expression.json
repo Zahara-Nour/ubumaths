@@ -1,0 +1,431 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-446"
+	},
+	"title": "Retrouver l'expression qui correspond à un tableau de signes : cas 2",
+	"description": "C'est un quotient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: ||\n  {{q}},+inf: +\n```\n\nL'expression de $f(x)$ peut être :\n\n```choix\n- $\\dfrac{ x{{eval:-(p);+}} }{ x{{eval:-(q);+}} }$\n- $\\dfrac{ x{{eval:-(q);+}} }{ x{{eval:-(p);+}} }$\n- $\\dfrac{ x{{eval:-(p);+}} }{ -x{{q;+}} }$\n- $(x{{eval:-(p);+}})(x{{eval:-(q);+}})$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "0 et double barre échangés",
+							"message": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+						},
+						{
+							"answer": "2",
+							"label": "Signes inversés",
+							"message": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "La double barre montre une valeur interdite : un produit n'en a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule le numérateur.",
+					"La double barre placée sous ${{q}}$ montre une valeur qui annule le dénominateur.",
+					"Pour un grand nombre $x$, $f(x)$ est positif : c'est le cas de $\\dfrac{ x{{eval:-(p);+}} }{ x{{eval:-(q);+}} }$."
+				]
+			},
+			"hint": "Quelles valeurs annulent l'expression ? Y a-t-il une valeur interdite ? Puis vérifie le signe pour un grand nombre."
+		},
+		{
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: ||\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```\n\nL'expression de $f(x)$ peut être :\n\n```choix\n- $\\dfrac{ -x{{q;+}} }{ x{{eval:-(p);+}} }$\n- $\\dfrac{ x{{eval:-(p);+}} }{ -x{{q;+}} }$\n- $\\dfrac{ -x{{eval:-q;+}} }{ x{{p;+}} }$\n- $(x{{eval:-(p);+}})(-x{{q;+}})$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "0 et double barre échangés",
+							"message": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+						},
+						{
+							"answer": "2",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "La double barre montre une valeur interdite : un produit n'en a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La double barre placée sous ${{p}}$ montre une valeur qui annule le dénominateur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule le numérateur.",
+					"Pour un grand nombre $x$, $f(x)$ est négatif : c'est le cas de $\\dfrac{ -x{{q;+}} }{ x{{eval:-(p);+}} }$."
+				]
+			},
+			"hint": "Quelles valeurs annulent l'expression ? Y a-t-il une valeur interdite ? Puis vérifie le signe pour un grand nombre."
+		},
+		{
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: ||\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```\n\nL'expression de $f(x)$ peut être :\n\n```choix\n- $\\dfrac{ x{{eval:-(q);+}} }{ x{{eval:-(p);+}} }$\n- $\\dfrac{ x{{eval:-(p);+}} }{ x{{eval:-(q);+}} }$\n- $\\dfrac{ x{{q;+}} }{ x{{p;+}} }$\n- $(x{{eval:-(p);+}})(x{{eval:-(q);+}})$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "0 et double barre échangés",
+							"message": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+						},
+						{
+							"answer": "2",
+							"label": "Signe des valeurs",
+							"message": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "La double barre montre une valeur interdite : un produit n'en a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La double barre placée sous ${{p}}$ montre une valeur qui annule le dénominateur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule le numérateur.",
+					"Pour un grand nombre $x$, $f(x)$ est positif : c'est le cas de $\\dfrac{ x{{eval:-(q);+}} }{ x{{eval:-(p);+}} }$."
+				]
+			},
+			"hint": "Quelles valeurs annulent l'expression ? Y a-t-il une valeur interdite ? Puis vérifie le signe pour un grand nombre."
+		},
+		{
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```\n\nL'expression de $f(x)$ peut être :\n\n```choix\n- $\\dfrac{ x{{eval:-(p);+}} }{ -x{{q;+}} }$\n- $\\dfrac{ -x{{q;+}} }{ x{{eval:-(p);+}} }$\n- $\\dfrac{ x{{eval:-(p);+}} }{ x{{eval:-(q);+}} }$\n- $(x{{eval:-(p);+}})(-x{{q;+}})$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-7..3!0"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				}
+			],
+			"conditions": ["q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "0 et double barre échangés",
+							"message": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+						},
+						{
+							"answer": "2",
+							"label": "Signes inversés",
+							"message": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "La double barre montre une valeur interdite : un produit n'en a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule le numérateur.",
+					"La double barre placée sous ${{q}}$ montre une valeur qui annule le dénominateur.",
+					"Pour un grand nombre $x$, $f(x)$ est négatif : c'est le cas de $\\dfrac{ x{{eval:-(p);+}} }{ -x{{q;+}} }$."
+				]
+			},
+			"hint": "Quelles valeurs annulent l'expression ? Y a-t-il une valeur interdite ? Puis vérifie le signe pour un grand nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 et double barre échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+			}
+		},
+		{
+			"description": "Signes inversés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre montre une valeur interdite : un produit n'en a pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 et double barre échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre montre une valeur interdite : un produit n'en a pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 et double barre échangés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+			}
+		},
+		{
+			"description": "Signe des valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les valeurs qui annulent chaque facteur : remplace $x$ par ces valeurs."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre montre une valeur interdite : un produit n'en a pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 et double barre échangés",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre est sous la valeur qui annule le dénominateur, le $0$ sous celle qui annule le numérateur."
+			}
+		},
+		{
+			"description": "Signes inversés",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un grand nombre : le signe de l'expression est-il celui de la dernière colonne ?"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"g": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La double barre montre une valeur interdite : un produit n'en a pas."
+			}
+		}
+	]
+}

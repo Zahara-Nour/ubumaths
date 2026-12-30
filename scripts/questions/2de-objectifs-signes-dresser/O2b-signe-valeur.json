@@ -1,0 +1,459 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-426"
+	},
+	"title": "Donner le signe d'un produit ou d'un quotient pour une valeur de x : cas 2",
+	"description": "Un facteur, le numérateur ou le dénominateur est nul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=({{a}}x{{eval:(-m)-a*t;+}})({{c}}x{{eval:(0)-c*t;+}})$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "-m-a*t != 0", "m-c*t != 0", "-m-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "3",
+							"label": "N'existe pas",
+							"message": "Un produit existe toujours."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, la première parenthèse vaut ${{eval:-m}}$ et la deuxième parenthèse vaut $0$.",
+					"Un facteur est nul : le produit est nul."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{a}}x{{eval:(0)-a*t;+}} }{ {{c}}x{{eval:(-m)-c*t;+}} }$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "-m-a*t != 0", "m-c*t != 0", "-m-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "3",
+							"label": "N'existe pas",
+							"message": "C'est le numérateur qui est nul, pas le dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, le numérateur vaut $0$ et le dénominateur vaut ${{eval:-m}}$.",
+					"Le numérateur est nul, pas le dénominateur : le quotient est nul."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{a}}x{{eval:(m)-a*t;+}} }{ {{c}}x{{eval:(0)-c*t;+}} }$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "-m-a*t != 0", "m-c*t != 0", "-m-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "C'est le dénominateur qui est nul : peut-on diviser par $0$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, le numérateur vaut ${{m}}$ et le dénominateur vaut $0$.",
+					"Le dénominateur est nul : on ne peut pas diviser par $0$, le nombre n'existe pas."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=\\dfrac{ {{a}}x{{eval:(-m)-a*t;+}} }{ {{c}}x{{eval:(0)-c*t;+}} }$.\n\nLe signe de $f({{t}})$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- strictement négatif\n- nul\n- impossible à donner : $f({{t}})$ n'existe pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["m-a*t != 0", "-m-a*t != 0", "m-c*t != 0", "-m-c*t != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Positif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "1",
+							"label": "Négatif",
+							"message": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "C'est le dénominateur qui est nul : peut-on diviser par $0$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{t}}$, le numérateur vaut ${{eval:-m}}$ et le dénominateur vaut $0$.",
+					"Le dénominateur est nul : on ne peut pas diviser par $0$, le nombre n'existe pas."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$ dans chaque parenthèse, ou dans le numérateur et le dénominateur. Seul le signe compte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "N'existe pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit existe toujours."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "N'existe pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui est nul, pas le dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui est nul : peut-on diviser par $0$ ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Négatif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque partie pour cette valeur de $x$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "4",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui est nul : peut-on diviser par $0$ ?"
+			}
+		}
+	]
+}

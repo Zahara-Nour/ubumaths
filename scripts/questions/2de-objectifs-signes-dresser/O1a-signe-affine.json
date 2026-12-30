@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-328"
+	},
+	"title": "Dresser le tableau de signes d'une expression du premier degré : cas 1",
+	"description": "Coefficient de x négatif, valeur entière.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)=-{{a}}x{{eval:a*(r);+}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: ?+\n  {{r}}: ?z\n  {{r}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "-9..9!0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ l'expression est-elle nulle ? Ensuite, essaie un nombre plus grand que cette valeur."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{eval:a*(r)}}-{{a}}x$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: ?+\n  {{r}}: ?z\n  {{r}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Pas divisé",
+							"message": "Il reste à diviser par le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a*(r)}}-{{a}}x=0$ pour $x={{r}}$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ l'expression est-elle nulle ? Ensuite, essaie un nombre plus grand que cette valeur."
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=-x{{r;+}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: ?+\n  {{r}}: ?z\n  {{r}},+inf: ?-\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-9..9!0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-x{{r;+}}=0$ pour $x={{r}}$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ l'expression est-elle nulle ? Ensuite, essaie un nombre plus grand que cette valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["-2", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["6", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["5", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["-5", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "Pas divisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["10", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-4"
+			},
+			"answers": ["-4", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-4"
+			},
+			"answers": ["4", "+", "z", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : remplace $x$ par ta valeur, l'expression doit être nulle."
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5"
+			},
+			"answers": ["5", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signes de la dernière ligne inversés",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-4"
+			},
+			"answers": ["-4", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

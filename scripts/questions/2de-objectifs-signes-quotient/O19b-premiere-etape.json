@@ -1,0 +1,406 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Choisir la première étape pour résoudre une équation ou une inéquation : cas 2",
+	"description": "Factoriser.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions ?\n\n$${{a}}x^2<{{k}}x$$\n\n```choix\nmelanger: non\n- Dresser tout de suite un tableau de signes.\n- Tout passer à gauche, puis factoriser.\n- Tout passer à gauche, puis réduire au même dénominateur.\n- Écarter la valeur interdite, puis multiplier par le dénominateur.\n- Développer, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Tableau de signes",
+							"message": "Le tableau de signes sert à comparer à $0$ : ici, le membre de droite n'est pas $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Même dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplier par le dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "4",
+							"label": "Développer",
+							"message": "Une fois l'expression développée, on ne voit plus son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut comparer à $0$ et obtenir un produit : on passe tout à gauche, puis on factorise."
+				]
+			},
+			"hint": "Le membre de droite est-il $0$ ? Est-ce une équation ou une inéquation ? Y a-t-il un dénominateur, un facteur commun ?"
+		},
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions ?\n\n$$({{a}}x{{b;+}})(x{{d;+}})\\geqslant {{k}}(x{{d;+}})$$\n\n```choix\nmelanger: non\n- Dresser tout de suite un tableau de signes.\n- Tout passer à gauche, puis factoriser.\n- Tout passer à gauche, puis réduire au même dénominateur.\n- Écarter la valeur interdite, puis multiplier par le dénominateur.\n- Développer, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b-a*d != 0", "b-d != 0", "b+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Tableau de signes",
+							"message": "Le tableau de signes sert à comparer à $0$ : ici, le membre de droite n'est pas $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Même dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplier par le dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "4",
+							"label": "Développer",
+							"message": "Une fois l'expression développée, on ne voit plus son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut comparer à $0$ et obtenir un produit : on passe tout à gauche, puis on factorise."
+				]
+			},
+			"hint": "Le membre de droite est-il $0$ ? Est-ce une équation ou une inéquation ? Y a-t-il un dénominateur, un facteur commun ?"
+		},
+		{
+			"statement": "Quelle première étape mène le plus vite aux solutions ?\n\n$$(x{{d;+}})^2>{{eval:k^2}}$$\n\n```choix\nmelanger: non\n- Dresser tout de suite un tableau de signes.\n- Tout passer à gauche, puis factoriser.\n- Tout passer à gauche, puis réduire au même dénominateur.\n- Écarter la valeur interdite, puis multiplier par le dénominateur.\n- Développer, puis réduire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b-a*d != 0", "b-d != 0", "b+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Tableau de signes",
+							"message": "Le tableau de signes sert à comparer à $0$ : ici, le membre de droite n'est pas $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Même dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "3",
+							"label": "Multiplier par le dénominateur",
+							"message": "Il n'y a pas de dénominateur ici."
+						},
+						{
+							"answer": "4",
+							"label": "Développer",
+							"message": "Une fois l'expression développée, on ne voit plus son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut comparer à $0$ et obtenir un produit : on passe tout à gauche, puis on factorise."
+				]
+			},
+			"hint": "Le membre de droite est-il $0$ ? Est-ce une équation ou une inéquation ? Y a-t-il un dénominateur, un facteur commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tableau de signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tableau de signes sert à comparer à $0$ : ici, le membre de droite n'est pas $0$."
+			}
+		},
+		{
+			"description": "Même dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Multiplier par le dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fois l'expression développée, on ne voit plus son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tableau de signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tableau de signes sert à comparer à $0$ : ici, le membre de droite n'est pas $0$."
+			}
+		},
+		{
+			"description": "Même dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Multiplier par le dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fois l'expression développée, on ne voit plus son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tableau de signes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tableau de signes sert à comparer à $0$ : ici, le membre de droite n'est pas $0$."
+			}
+		},
+		{
+			"description": "Même dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Multiplier par le dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de dénominateur ici."
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "-2",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fois l'expression développée, on ne voit plus son signe."
+			}
+		}
+	]
+}

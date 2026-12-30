@@ -64,56 +64,6 @@
 			]
 		},
 		{
-			"id": "f8e9214e-aaa0-49de-ade3-f24d19c62440",
-			"title": "2nde · Sens de variation et tableau de variations · Applications",
-			"series_type": "applications",
-			"notion": "variations",
-			"notion_node_id": "34c0ff1a-0aad-407f-b7cc-5054fd3f5339",
-			"group_name": "Sens de variation et tableau de variations",
-			"part_name": "Variations et extrémums",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Croissante ou décroissante sur un intervalle",
-					"templateId": "93bc8b5e-b2a5-4793-b64e-271601504498",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				},
-				{
-					"modele": "Lire un tableau de variations",
-					"templateId": "9e35f8ba-9427-40ad-a62a-13422f50442b",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Relier courbe et tableau de variations",
-					"templateId": "3810a06c-a433-41f6-9fbc-533c2acfaf4f",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Dresser le tableau de variations d'une fonction lu sur sa courbe",
-					"templateId": "7f82d15a-1c46-4bd5-81bc-a9f5e21048ed",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1]
-				},
-				{
-					"modele": "Comparer des images avec un tableau de variations",
-					"templateId": "852e04db-97e4-43e9-885c-4f5018a444d9",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Conjecturer les variations avec la calculatrice",
-					"templateId": "69330e26-526e-4c7a-9aee-9eb937506e46",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "e9e23d05-8456-495a-95f9-f7188499f357",
 			"title": "2nde · Extrémums · Cours",
 			"series_type": "course",
@@ -151,48 +101,6 @@
 					"modele": "Méthode : où chercher le maximum ?",
 					"templateId": "cbc8cae2-4511-4084-9b2f-4eb4003ffe57",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "109232d2-5144-4a3b-a382-1fec63ad8ab4",
-			"title": "2nde · Extrémums · Applications",
-			"series_type": "applications",
-			"notion": "extremums",
-			"notion_node_id": "7b98a5c5-2d80-4889-bcc5-ca81bac3575e",
-			"group_name": "Extrémums",
-			"part_name": "Variations et extrémums",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Extremums lus sur une courbe",
-					"templateId": "39154ac5-b4b2-4995-a953-ab980156bce1",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Maximum et minimum sur un intervalle",
-					"templateId": "e372112e-c0f1-4b8d-9fad-cf84372bd1dc",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "ede37150-0fec-457c-82b1-f07d2b0a707a",
-			"title": "2nde · Extrémums · Problèmes",
-			"series_type": "problems",
-			"notion": "extremums",
-			"notion_node_id": "7b98a5c5-2d80-4889-bcc5-ca81bac3575e",
-			"group_name": "Extrémums",
-			"part_name": "Variations et extrémums",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème d'optimisation : lire un maximum",
-					"templateId": "1f0e009d-4859-4bd5-87f2-d3dbd51c6721",
-					"quantity": 3,
 					"delay": 0
 				}
 			]
@@ -375,62 +283,6 @@
 			]
 		},
 		{
-			"id": "ec1eee32-11b2-4fa1-b641-6ff9ce8b831c",
-			"title": "2nde · Coefficient directeur et ordonnée à l'origine · Applications",
-			"series_type": "applications",
-			"notion": "coefficient directeur et ordonnée à l'origine",
-			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
-			"group_name": "Coefficient directeur et ordonnée à l'origine",
-			"part_name": "Fonctions affines",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Lire l'ordonnée à l'origine",
-					"templateId": "c64028b0-2001-4320-a02b-5d0692089d1a",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Lire un coefficient directeur entier",
-					"templateId": "0d0e88f5-3825-418f-b12b-d6e541fbecba",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Lire un coefficient directeur fractionnaire",
-					"templateId": "b9771108-fe6a-4f37-8b49-671b5627f5d3",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Lire l'expression d'une fonction affine sur sa droite",
-					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Lire les coefficients d'une fonction affine sur son expression",
-					"templateId": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [3, 4, 5, 6, 7]
-				},
-				{
-					"modele": "Pente d'une droite passant par deux points",
-					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 3, 4]
-				},
-				{
-					"modele": "Coefficient directeur et taux d'accroissement",
-					"templateId": "ddb2bf4e-114c-4e84-9f46-4ac275755a38",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "251cea81-812b-4849-908c-cbe0dc748950",
 			"title": "2nde · Sens de variation et signe d'une fonction affine · Cours",
 			"series_type": "course",
@@ -486,98 +338,6 @@
 					"modele": "Démontrer le sens de variation d'une fonction affine",
 					"templateId": "6fc38e87-cafa-4ef7-bda8-c4c8e2caab28",
 					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "46c4539c-30e5-4d43-ad92-1bd9474f1975",
-			"title": "2nde · Sens de variation et signe d'une fonction affine · Applications",
-			"series_type": "applications",
-			"notion": "variations et signe",
-			"notion_node_id": "8e239f0a-1c56-4f29-a3cd-870cb2787f0c",
-			"group_name": "Sens de variation et signe d'une fonction affine",
-			"part_name": "Fonctions affines",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Déterminer le sens de variation d'une fonction affine",
-					"templateId": "7c0ee046-124a-4f90-a84a-9a41042804f7",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Signes de m et p lus sur une droite",
-					"templateId": "272665a9-d1d5-4dcd-9051-303bf671d35a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Fonction affine : variations, signe et droite",
-					"templateId": "6670b161-4120-44a4-a6fd-22c8db71d2a1",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Comparer des images par le sens de variation",
-					"templateId": "4f887f53-263e-4ef3-b497-b3b50d83ec59",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [6]
-				}
-			]
-		},
-		{
-			"id": "2e87a849-70c5-4195-b07e-ae826af03568",
-			"title": "2nde · Équations et inéquations f(x) = k · Applications",
-			"series_type": "applications",
-			"notion": "équations",
-			"notion_node_id": "4add3625-1672-4354-8e0c-8037eab0a4aa",
-			"group_name": "Équations et inéquations f(x) = k",
-			"part_name": "Fonctions affines",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre l'équation $f(x)=k$",
-					"templateId": "75fe996a-ba8e-4e72-a1c3-536078b8254e",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				},
-				{
-					"modele": "Résoudre f(x) = k (fonction affine)",
-					"templateId": "d49de3f3-05c3-4986-8825-9e13b4544161",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre graphiquement une inéquation f(x) < k (affine)",
-					"templateId": "a55ad3b4-6013-455d-83a5-7ee32516c374",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre f(x) < k (fonction affine)",
-					"templateId": "aeaff491-9215-47c0-aba1-c021a335d6d0",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "4141e1fc-65db-49ec-ac0f-65364a2002fa",
-			"title": "2nde · Équations et inéquations f(x) = k · Problèmes",
-			"series_type": "problems",
-			"notion": "équations",
-			"notion_node_id": "4add3625-1672-4354-8e0c-8037eab0a4aa",
-			"group_name": "Équations et inéquations f(x) = k",
-			"part_name": "Fonctions affines",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Modéliser une situation par une fonction affine",
-					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
-					"quantity": 3,
 					"delay": 0
 				}
 			]

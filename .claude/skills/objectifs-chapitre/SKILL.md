@@ -133,6 +133,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Courbe de x³ : donner un grand pas en y (`1 ; 10`), sinon la grille serrée devient un fond gris, specs vertes.
 - Objectif qui reprend des modèles d'un autre chapitre : `creer-objectifs-chapitre.ts` refuse tout le fichier tant qu'ils sont en
   brouillon ; prévoir leur publication avant l'étape 4.
+- Plage avec un pas (`50..150;50`) : le pas est ignoré, specs vertes ; écrire la liste `50|100|150`.
 - « Donne une fraction irréductible » : interdire par une condition (`mod(…) != 0`) les tirages au résultat entier.
 - Expression longue avant `=?` : coupée sur téléphone ; la nommer (`A = …`, puis `A = ?`).
 - Choix mélangés : ni « la première » ni « la deuxième » dans une correction ; citer la proposition.

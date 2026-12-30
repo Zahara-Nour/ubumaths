@@ -1,6 +1,6 @@
 /**
  * Mesure, au format iPhone, si la correction d'un modèle dépasse l'écran (formule coupée à droite),
- * sur 8 tirages par modèle d'un dossier (ids LOCAUX).
+ * hors tableaux de signes (ils défilent, leurs dernières colonnes ne sont pas dessinées), sur 8 tirages par modèle d'un dossier (ids LOCAUX).
  *   pnpm tsx docs/wip/questions/objectifs-2de-statistiques/largeur.ts <port> <dossier>
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -32,7 +32,7 @@ const MESURE = `(() => {
 	const v = [...document.querySelectorAll('.correction-steps')].filter((e) => e.clientWidth > 0);
 	return {
 		visibles: v.length,
-		vides: v.flatMap((e) => [...e.querySelectorAll('math-span')]).filter((m) => m.getBoundingClientRect().width === 0).length,
+		vides: v.flatMap((e) => [...e.querySelectorAll('math-span')]).filter((m) => !m.closest('table, [class*="vt-"]') && m.getBoundingClientRect().width === 0).length,
 		etat: v.map((e) => e.scrollWidth + 'x' + e.scrollHeight + ':' + e.innerHTML.length).join(),
 		trop: Math.max(0, ...v.map((e) => e.scrollWidth - e.clientWidth))
 	};

@@ -1,22 +1,21 @@
 ---
 title: Objectifs de « Repérer un maximum : variations et extrémums » (2de)
 date: 2026-12-30
-status: en cours
+status: clos
 ---
 
 # Objectifs du chapitre « Repérer un maximum : variations et extrémums » (2de)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30._
-
-- **État** : les 42 modèles sont en brouillon en prod, ids commités ; migration de rangement
-  `20261230122249_questions_2de_objectifs_variations_rangement_tags.sql` écrite, test d'intégration vert.
-- **Prochaine action** : merger la PR de rangement, `db:migrate`, puis donner à David les adresses de relecture `/dev/modeles`.
-- **En attente de David** : rien ; ensuite la relecture, puis la publication.
-- **Pièges en cours** : une fois les ids écrits, ne plus relancer `g1.py` à `g5.py`. Une plage `a..b;pas` n'est pas comprise par le
-  générateur (le pas est ignoré) : écrire la liste `50|100|150`.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums-rangement`.
+- **État** : chantier clos le 2026-12-30. En prod : 42 modèles neufs publiés, 23 objectifs dans « Les exercices », 7 séries en
+  double retirées, 13 restent (PR #4877, #4880, #4894).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Pièges** : tableau de variations à quatre valeurs à faire défiler sur téléphone. « Comparer des images par le sens de
+  variation » (`4f887f53`) n'est repris par aucun objectif, accepté par David avec le retrait des séries.
+- **Scripts** : `docs/wip/questions/objectifs-2de-variations/`, `g1.py` à `g5.py` ; ne plus les relancer, les `id` sont écrits.
+- **Worktree** : retiré.
 
 Démarche : skill `/objectifs-chapitre`.
 

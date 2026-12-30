@@ -1,0 +1,824 @@
+{
+	"id": "679c7df6-21cd-4b3b-8a13-357fda37d27f",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-487"
+	},
+	"title": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 3",
+	"description": "La case et le pourcentage sont donnés : retrouver l'effectif du groupe.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé le sexe et le régime des élèves d'un lycée. On sait que ${{p}}\\,\\%$ des filles sont internes.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{eval:na-x1}}\nGarçons = {{y1}} ; {{eval:nb-y1}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Externe ; Filles/Total ; Total/Externe ; Total/Total\n```\n\nComplète.\n\nNombre total de filles : $?$\n\nFilles externes : $?$\n\nNombre total d'élèves : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "3..15"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:r*u"
+				},
+				{
+					"name": "nb",
+					"expression": "40..160"
+				},
+				{
+					"name": "y1",
+					"expression": "5..90"
+				}
+			],
+			"conditions": [
+				"y1 < nb-3",
+				"p != 50",
+				"p != x1",
+				"(na) - (p*x1/100) != 0",
+				"(na) - (x1+y1) != 0",
+				"(p*x1/100) - (x1+y1) != 0",
+				"(na-x1) - (na) != 0",
+				"(na+nb) - (x1+nb) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:na}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*x1/100}}",
+							"label": "Pourcentage de la case",
+							"message": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche toutes les filles."
+						},
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as additionné la colonne « Interne » : on cherche le total de la ligne « Filles »."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:na-x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:na}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le total de la ligne : retire les filles internes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:na+nb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+nb}}",
+							"label": "Case au lieu du total",
+							"message": "Tu as ajouté une seule case de la ligne « Filles » : prends son total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Filles ».",
+					"Nombre total de filles : ${{x1}}\\div\\dfrac{ {{p}} }{100}=\\textcolor{{{color:primary.0}}}{ {{eval:na}} }$.",
+					"Filles externes : ${{na}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:na-x1}} }$.",
+					"Nombre total d'élèves : ${{na}}+{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:na+nb}} }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{eval:na-x1}}\nGarçons = {{y1}} ; {{eval:nb-y1}}\ncoin: Sexe \\ Régime\n```"
+				]
+			},
+			"hint": "La case connue est une partie de la ligne « Filles ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
+		},
+		{
+			"statement": "On a relevé l'âge des adhérents d'un club et s'ils font de la compétition. On sait que ${{p}}\\,\\%$ des majeurs font de la compétition.\n\n```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{eval:na-x1}}\nMineurs = {{y1}} ; {{eval:nb-y1}}\ncoin: Âge \\ Pratique\nmasquer: Majeurs/Loisir ; Majeurs/Total ; Total/Loisir ; Total/Total\n```\n\nComplète.\n\nNombre total de majeurs : $?$\n\nMajeurs en loisir : $?$\n\nNombre total d'adhérents : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "3..15"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:r*u"
+				},
+				{
+					"name": "nb",
+					"expression": "40..160"
+				},
+				{
+					"name": "y1",
+					"expression": "5..90"
+				}
+			],
+			"conditions": [
+				"y1 < nb-3",
+				"p != 50",
+				"p != x1",
+				"(na) - (p*x1/100) != 0",
+				"(na) - (x1+y1) != 0",
+				"(p*x1/100) - (x1+y1) != 0",
+				"(na-x1) - (na) != 0",
+				"(na+nb) - (x1+nb) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:na}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*x1/100}}",
+							"label": "Pourcentage de la case",
+							"message": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche tous les majeurs."
+						},
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as additionné la colonne « Compétition » : on cherche le total de la ligne « Majeurs »."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:na-x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:na}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le total de la ligne : retire les majeurs en compétition."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:na+nb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+nb}}",
+							"label": "Case au lieu du total",
+							"message": "Tu as ajouté une seule case de la ligne « Majeurs » : prends son total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Majeurs ».",
+					"Nombre total de majeurs : ${{x1}}\\div\\dfrac{ {{p}} }{100}=\\textcolor{{{color:primary.0}}}{ {{eval:na}} }$.",
+					"Majeurs en loisir : ${{na}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:na-x1}} }$.",
+					"Nombre total d'adhérents : ${{na}}+{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:na+nb}} }$.",
+					"```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{eval:na-x1}}\nMineurs = {{y1}} ; {{eval:nb-y1}}\ncoin: Âge \\ Pratique\n```"
+				]
+			},
+			"hint": "La case connue est une partie de la ligne « Majeurs ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
+		},
+		{
+			"statement": "On a relevé, pour les clients d'un magasin, le moyen de paiement et le montant. On sait que ${{p}}\\,\\%$ des clients qui paient par carte dépensent plus de 20 €.\n\n```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{eval:na-x1}}\nEspèces = {{y1}} ; {{eval:nb-y1}}\ncoin: Paiement \\ Montant\nmasquer: Carte/Moins de 20 € ; Carte/Total ; Total/Moins de 20 € ; Total/Total\n```\n\nComplète.\n\nNombre total de paiements par carte : $?$\n\nCarte, moins de 20 € : $?$\n\nNombre total de clients : $?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "3..15"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "na",
+					"expression": "eval:20*u"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:r*u"
+				},
+				{
+					"name": "nb",
+					"expression": "40..160"
+				},
+				{
+					"name": "y1",
+					"expression": "5..90"
+				}
+			],
+			"conditions": [
+				"y1 < nb-3",
+				"p != 50",
+				"p != x1",
+				"(na) - (p*x1/100) != 0",
+				"(na) - (x1+y1) != 0",
+				"(p*x1/100) - (x1+y1) != 0",
+				"(na-x1) - (na) != 0",
+				"(na+nb) - (x1+nb) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:na}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*x1/100}}",
+							"label": "Pourcentage de la case",
+							"message": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche tous les paiements par carte."
+						},
+						{
+							"answer": "{{eval:x1+y1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as additionné la colonne « Plus de 20 € » : on cherche le total de la ligne « Carte »."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:na-x1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:na}}",
+							"label": "Total de la ligne",
+							"message": "Tu as donné le total de la ligne : retire la case « Plus de 20 € »."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:na+nb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x1+nb}}",
+							"label": "Case au lieu du total",
+							"message": "Tu as ajouté une seule case de la ligne « Carte » : prends son total."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Carte ».",
+					"Nombre total de paiements par carte : ${{x1}}\\div\\dfrac{ {{p}} }{100}=\\textcolor{{{color:primary.0}}}{ {{eval:na}} }$.",
+					"Carte, moins de 20 € : ${{na}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:na-x1}} }$.",
+					"Nombre total de clients : ${{na}}+{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:na+nb}} }$.",
+					"```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{eval:na-x1}}\nEspèces = {{y1}} ; {{eval:nb-y1}}\ncoin: Paiement \\ Montant\n```"
+				]
+			},
+			"hint": "La case connue est une partie de la ligne « Carte ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "4",
+				"p": "20",
+				"na": "60",
+				"x1": "12",
+				"nb": "145",
+				"y1": "73"
+			},
+			"answers": ["60", "48", "205"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de la case",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "4",
+				"p": "20",
+				"na": "60",
+				"x1": "12",
+				"nb": "145",
+				"y1": "73"
+			},
+			"answers": ["\\frac{12}{5}", "48", "205"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche toutes les filles."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "4",
+				"p": "20",
+				"na": "60",
+				"x1": "12",
+				"nb": "145",
+				"y1": "73"
+			},
+			"answers": ["85", "48", "205"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la colonne « Interne » : on cherche le total de la ligne « Filles »."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "4",
+				"p": "20",
+				"na": "60",
+				"x1": "12",
+				"nb": "145",
+				"y1": "73"
+			},
+			"answers": ["60", "60", "205"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire les filles internes."
+			}
+		},
+		{
+			"description": "Case au lieu du total",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "4",
+				"p": "20",
+				"na": "60",
+				"x1": "12",
+				"nb": "145",
+				"y1": "73"
+			},
+			"answers": ["60", "48", "157"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté une seule case de la ligne « Filles » : prends son total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "8",
+				"p": "40",
+				"na": "60",
+				"x1": "24",
+				"nb": "114",
+				"y1": "12"
+			},
+			"answers": ["60", "36", "174"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de la case",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "8",
+				"p": "40",
+				"na": "60",
+				"x1": "24",
+				"nb": "114",
+				"y1": "12"
+			},
+			"answers": ["\\frac{48}{5}", "36", "174"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche toutes les filles."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "8",
+				"p": "40",
+				"na": "60",
+				"x1": "24",
+				"nb": "114",
+				"y1": "12"
+			},
+			"answers": ["36", "36", "174"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la colonne « Interne » : on cherche le total de la ligne « Filles »."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "8",
+				"p": "40",
+				"na": "60",
+				"x1": "24",
+				"nb": "114",
+				"y1": "12"
+			},
+			"answers": ["60", "60", "174"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire les filles internes."
+			}
+		},
+		{
+			"description": "Case au lieu du total",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"r": "8",
+				"p": "40",
+				"na": "60",
+				"x1": "24",
+				"nb": "114",
+				"y1": "12"
+			},
+			"answers": ["60", "36", "138"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté une seule case de la ligne « Filles » : prends son total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"r": "6",
+				"p": "30",
+				"na": "140",
+				"x1": "42",
+				"nb": "44",
+				"y1": "16"
+			},
+			"answers": ["140", "98", "184"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de la case",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"r": "6",
+				"p": "30",
+				"na": "140",
+				"x1": "42",
+				"nb": "44",
+				"y1": "16"
+			},
+			"answers": ["\\frac{63}{5}", "98", "184"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche tous les majeurs."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"r": "6",
+				"p": "30",
+				"na": "140",
+				"x1": "42",
+				"nb": "44",
+				"y1": "16"
+			},
+			"answers": ["58", "98", "184"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la colonne « Compétition » : on cherche le total de la ligne « Majeurs »."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"r": "6",
+				"p": "30",
+				"na": "140",
+				"x1": "42",
+				"nb": "44",
+				"y1": "16"
+			},
+			"answers": ["140", "140", "184"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire les majeurs en compétition."
+			}
+		},
+		{
+			"description": "Case au lieu du total",
+			"variationIndex": 1,
+			"variables": {
+				"u": "7",
+				"r": "6",
+				"p": "30",
+				"na": "140",
+				"x1": "42",
+				"nb": "44",
+				"y1": "16"
+			},
+			"answers": ["140", "98", "86"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté une seule case de la ligne « Majeurs » : prends son total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "6",
+				"r": "9",
+				"p": "45",
+				"na": "120",
+				"x1": "54",
+				"nb": "48",
+				"y1": "35"
+			},
+			"answers": ["120", "66", "168"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de la case",
+			"variationIndex": 1,
+			"variables": {
+				"u": "6",
+				"r": "9",
+				"p": "45",
+				"na": "120",
+				"x1": "54",
+				"nb": "48",
+				"y1": "35"
+			},
+			"answers": ["\\frac{243}{10}", "66", "168"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche tous les majeurs."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "6",
+				"r": "9",
+				"p": "45",
+				"na": "120",
+				"x1": "54",
+				"nb": "48",
+				"y1": "35"
+			},
+			"answers": ["89", "66", "168"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la colonne « Compétition » : on cherche le total de la ligne « Majeurs »."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"u": "6",
+				"r": "9",
+				"p": "45",
+				"na": "120",
+				"x1": "54",
+				"nb": "48",
+				"y1": "35"
+			},
+			"answers": ["120", "120", "168"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire les majeurs en compétition."
+			}
+		},
+		{
+			"description": "Case au lieu du total",
+			"variationIndex": 1,
+			"variables": {
+				"u": "6",
+				"r": "9",
+				"p": "45",
+				"na": "120",
+				"x1": "54",
+				"nb": "48",
+				"y1": "35"
+			},
+			"answers": ["120", "66", "102"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté une seule case de la ligne « Majeurs » : prends son total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"r": "11",
+				"p": "55",
+				"na": "60",
+				"x1": "33",
+				"nb": "94",
+				"y1": "12"
+			},
+			"answers": ["60", "27", "154"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de la case",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"r": "11",
+				"p": "55",
+				"na": "60",
+				"x1": "33",
+				"nb": "94",
+				"y1": "12"
+			},
+			"answers": ["\\frac{363}{20}", "27", "154"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche tous les paiements par carte."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"r": "11",
+				"p": "55",
+				"na": "60",
+				"x1": "33",
+				"nb": "94",
+				"y1": "12"
+			},
+			"answers": ["45", "27", "154"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la colonne « Plus de 20 € » : on cherche le total de la ligne « Carte »."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"r": "11",
+				"p": "55",
+				"na": "60",
+				"x1": "33",
+				"nb": "94",
+				"y1": "12"
+			},
+			"answers": ["60", "60", "154"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case « Plus de 20 € »."
+			}
+		},
+		{
+			"description": "Case au lieu du total",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"r": "11",
+				"p": "55",
+				"na": "60",
+				"x1": "33",
+				"nb": "94",
+				"y1": "12"
+			},
+			"answers": ["60", "27", "127"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté une seule case de la ligne « Carte » : prends son total."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "9",
+				"r": "12",
+				"p": "60",
+				"na": "180",
+				"x1": "108",
+				"nb": "55",
+				"y1": "33"
+			},
+			"answers": ["180", "72", "235"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de la case",
+			"variationIndex": 2,
+			"variables": {
+				"u": "9",
+				"r": "12",
+				"p": "60",
+				"na": "180",
+				"x1": "108",
+				"nb": "55",
+				"y1": "33"
+			},
+			"answers": ["\\frac{324}{5}", "72", "235"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage de la case connue : elle est seulement une partie du groupe. On cherche tous les paiements par carte."
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "9",
+				"r": "12",
+				"p": "60",
+				"na": "180",
+				"x1": "108",
+				"nb": "55",
+				"y1": "33"
+			},
+			"answers": ["141", "72", "235"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la colonne « Plus de 20 € » : on cherche le total de la ligne « Carte »."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"u": "9",
+				"r": "12",
+				"p": "60",
+				"na": "180",
+				"x1": "108",
+				"nb": "55",
+				"y1": "33"
+			},
+			"answers": ["180", "180", "235"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : retire la case « Plus de 20 € »."
+			}
+		},
+		{
+			"description": "Case au lieu du total",
+			"variationIndex": 2,
+			"variables": {
+				"u": "9",
+				"r": "12",
+				"p": "60",
+				"na": "180",
+				"x1": "108",
+				"nb": "55",
+				"y1": "33"
+			},
+			"answers": ["180", "72", "163"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté une seule case de la ligne « Carte » : prends son total."
+			}
+		}
+	]
+}
