@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste validée ; étape 2, groupes 1 et 2 validés (26 modèles à créer), groupe 3 (implication) proposé.
-- **Prochaine action** : les paquets du groupe 4 (inégalités et inéquations), après la validation du groupe 3.
-- **En attente de David** : la validation des paquets du groupe 3 (9 modèles à créer).
+- **État** : liste validée ; étape 2, groupes 1 à 3 validés (35 modèles à créer), groupe 4 (inégalités) proposé.
+- **Prochaine action** : les paquets du groupe 5 (problèmes), après la validation du groupe 4.
+- **En attente de David** : la validation des paquets du groupe 4 (14 modèles à créer).
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -135,7 +135,7 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - Pas pris : `2ab49a6f` et `3806ee3d` (3e), mêmes questions que les modèles de 2de ; `380089fb` et `f702d75c` (3e), des
   problèmes ; `f5ba9615` et `f398f591` (3e), méthodes de 3e.
 
-**Implication et équivalence : proposé le 2026-12-30, PAS encore validé.** 9 modèles à créer.
+**Implication et équivalence : validé par David le 2026-12-30.** 9 modèles à créer.
 
 11. Écrire sous la forme « si …, alors … »
     - M'entraîner : `214f7500`, O11a, O11b.
@@ -156,3 +156,32 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - `e05203b0` seulement pour s'entraîner : vrai ou faux, une chance sur deux au hasard.
 - Pas pris : `7eae2f19`, `42fde050`, `5426cead` (réciproque), `7bb58e76`, `bed58c24` (contraposée), au chapitre
   « multiples et diviseurs » ; `e5205176` et ses voisins (condition nécessaire, suffisante), de 1re.
+
+**Inégalités et inéquations : proposé le 2026-12-30, PAS encore validé.** 14 modèles à créer.
+
+15. Sens d'une inégalité après une multiplication
+    - M'entraîner : `d15b096f`, O15a, O15b.
+    - Me tester, à créer : O15a, « on sait que x < 3, coche les inégalités vraies » (2x < 6, −2x > −6, −x < −3…) ; O15b,
+      avec deux lettres, a < b, compléter −3a … −3b.
+16. Encadrer −2x + 3
+    - M'entraîner : `d15b096f`, O16a, O16b.
+    - Me tester, à créer, même énoncé : O16a, coefficient positif ; O16b, coefficient négatif, les bornes s'échangent.
+17. Encadrer une somme ou une différence
+    - M'entraîner : `57585d68`, O17a, O17b.
+    - Me tester, à créer : O17a, a + b ; O17b, a − b.
+18. x + 5 < 2 ou −3x ⩾ 6
+    - M'entraîner : `29d74cf6`, `cf796fab`, O18a, O18b.
+    - Me tester : `29d74cf6` (x + a < b) ; à créer, même énoncé : O18a, coefficient négatif, le sens change ; O18b,
+      coefficient positif et second membre négatif, le sens ne change pas, x/4 ⩾ −2 compris.
+19. 2x − 1 ⩽ 5x + 8
+    - M'entraîner : `75439740`, `2a98fb0b` (position de deux droites), O19a, O19b, O19c.
+    - Me tester, à créer, même énoncé : O19a, ax + b > c ; O19b, ax + b ⩽ cx + d ; O19c, les x s'éliminent, aucune
+      solution ou tous les réels.
+20. Parenthèses ou fractions
+    - M'entraîner : `bb5fa6ef`, O20a, O20b, O20c.
+    - Me tester, à créer, même énoncé : O20a, 3(x − 2) < 5x + 1 ; O20b, un signe moins devant une parenthèse ; O20c, un
+      quotient, (3 − 2x)/4 > 1.
+
+- Partout, la réponse est un intervalle, et le symbole (<, ⩽, >, ⩾) est tiré au hasard.
+- `bb5fa6ef` seulement pour s'entraîner, au n° 20 : ses 5 variations mêlent les n° 19 et 20.
+- Pas pris : `24aff7b0`, `320f5ac7`, `06601c87` (3e) ; `57ed76c5` et `2f757541` restent dans les séries « Méthodes ».
