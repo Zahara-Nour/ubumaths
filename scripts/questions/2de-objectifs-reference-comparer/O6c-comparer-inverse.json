@@ -1,0 +1,351 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-356"
+	},
+	"title": "Comparer deux images par une fonction de référence : cas 3",
+	"description": "Inverse, même signe ou signes contraires.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$. On pose $u={{eval:p/10;d}}$ et $v={{eval:q/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rangé dans l'autre sens",
+							"message": "Sur les nombres positifs, cette fonction est décroissante : l'ordre change."
+						},
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents de même signe n'ont pas la même image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont positifs, et ${{eval:p/10;d}}<{{eval:q/10;d}}$.",
+					"La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle change l'ordre. Donc $f(u)>f(v)$."
+				]
+			},
+			"hint": "Sur la courbe, place les deux abscisses : de quel côté de $0$ sont-elles ? La fonction y monte-t-elle ou y descend-elle ?"
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$. On pose $u={{eval:-q/10;d}}$ et $v={{eval:-p/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rangé dans l'autre sens",
+							"message": "Sur les nombres négatifs, cette fonction est décroissante : l'ordre change."
+						},
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents de même signe n'ont pas la même image."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont négatifs, et ${{eval:-q/10;d}}<{{eval:-p/10;d}}$.",
+					"La fonction inverse est décroissante sur $\\left]-\\infty\\,;0\\right[$ : elle change l'ordre. Donc $f(u)>f(v)$."
+				]
+			},
+			"hint": "Sur la courbe, place les deux abscisses : de quel côté de $0$ sont-elles ? La fonction y monte-t-elle ou y descend-elle ?"
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$. On pose $u={{eval:-q/10;d}}$ et $v={{eval:p/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents n'ont jamais le même inverse."
+						},
+						{
+							"answer": "2",
+							"label": "Rangé dans l'autre sens",
+							"message": "Un nombre et son inverse ont le même signe : lequel des deux inverses est négatif ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse d'un nombre négatif est négatif, celui d'un nombre positif est positif.",
+					"Donc $f(u)<f(v)$ : pas besoin du sens de variation."
+				]
+			},
+			"hint": "Commence par le signe de chaque inverse."
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$. On pose $u={{eval:q/10;d}}$ et $v={{eval:-p/10;d}}$.\n\nSans calculer les images, on peut dire que :\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..49"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["mod(p,10) != 0", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rangé dans l'autre sens",
+							"message": "Un nombre et son inverse ont le même signe : lequel des deux inverses est négatif ?"
+						},
+						{
+							"answer": "1",
+							"label": "Images égales",
+							"message": "Deux nombres différents n'ont jamais le même inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse d'un nombre négatif est négatif, celui d'un nombre positif est positif.",
+					"Donc $f(u)>f(v)$ : pas besoin du sens de variation."
+				]
+			},
+			"hint": "Commence par le signe de chaque inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur les nombres positifs, cette fonction est décroissante : l'ordre change."
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 0,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents de même signe n'ont pas la même image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur les nombres négatifs, cette fonction est décroissante : l'ordre change."
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 1,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents de même signe n'ont pas la même image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents n'ont jamais le même inverse."
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 2,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe : lequel des deux inverses est négatif ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rangé dans l'autre sens",
+			"variationIndex": 3,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe : lequel des deux inverses est négatif ?"
+			}
+		},
+		{
+			"description": "Images égales",
+			"variationIndex": 3,
+			"variables": {
+				"p": "24",
+				"d": "7",
+				"q": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres différents n'ont jamais le même inverse."
+			}
+		}
+	]
+}

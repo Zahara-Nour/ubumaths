@@ -8,8 +8,9 @@ status: étape 3, les modèles à créer
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 23 objectifs et paquets des cinq groupes validés ; aucun modèle écrit.
-- **Prochaine action** : étape 3, écrire les 56 modèles, un dossier `scripts/questions/2de-objectifs-fonctions-de-reference-<groupe>/` par groupe.
+- **État** : relevé en prod fait ; liste de 23 objectifs et paquets des cinq groupes validés ; 56 modèles écrits (specs, sonde des courbes et simulation vertes), pas encore vus à l'écran.
+- **Prochaine action** : étape 3, essai en base locale et photos (`docs/wip/questions/photos-du-lot.ts`, `essai-du-lot.ts`), puis PR. Dossiers
+  `scripts/questions/2de-objectifs-reference-<groupe>/`, générés par `docs/wip/questions/objectifs-2de-reference/g1.py` à `g5.py` (`essai.sh`).
 - **En attente de David** : rien.
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.

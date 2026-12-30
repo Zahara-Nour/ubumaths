@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-458"
+	},
+	"title": "Résoudre |x| = k : cas 1",
+	"description": "k positif : deux solutions.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\lvert x\\rvert={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{k}} ; {{k}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+						},
+						{
+							"answer": "\\{ -{{k}} \\}",
+							"label": "Solution positive oubliée",
+							"message": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Le second membre est positif : il existe des nombres à cette distance de 0."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les nombres situés à la distance ${{k}}$ de $0$ : il y en a deux, opposés.",
+					"$S=\\left\\{-{{k}}\\,;{{k}}\\right\\}$"
+				]
+			},
+			"hint": "La valeur absolue de $x$ est sa distance à $0$ : quels nombres sont à cette distance de $0$ ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert=\\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -\\frac{ {{p}} }{ {{q}} } ; \\frac{ {{p}} }{ {{q}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Solution négative oubliée",
+							"message": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+						},
+						{
+							"answer": "\\{ -\\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Solution positive oubliée",
+							"message": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Le second membre est positif : il existe des nombres à cette distance de 0."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les nombres situés à la distance $\\dfrac{ {{p}} }{ {{q}} }$ de $0$ : il y en a deux, opposés.",
+					"$S=\\left\\{-\\dfrac{ {{p}} }{ {{q}} }\\,;\\dfrac{ {{p}} }{ {{q}} }\\right\\}$"
+				]
+			},
+			"hint": "La valeur absolue de $x$ est sa distance à $0$ : quels nombres sont à cette distance de $0$ ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert={{eval:n/10;d}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(n,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{eval:n/10;d}} ; {{eval:n/10;d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:n/10;d}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+						},
+						{
+							"answer": "\\{ -{{eval:n/10;d}} \\}",
+							"label": "Solution positive oubliée",
+							"message": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Le second membre est positif : il existe des nombres à cette distance de 0."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les nombres situés à la distance ${{eval:n/10;d}}$ de $0$ : il y en a deux, opposés.",
+					"$S=\\left\\{-{{eval:n/10;d}}\\,;{{eval:n/10;d}}\\right\\}$"
+				]
+			},
+			"hint": "La valeur absolue de $x$ est sa distance à $0$ : quels nombres sont à cette distance de $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\{ -6 ; 6 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\{ 6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+			}
+		},
+		{
+			"description": "Solution positive oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\{ -6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est positif : il existe des nombres à cette distance de 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ -\\frac{ 2 }{ 3 } ; \\frac{ 2 }{ 3 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ \\frac{ 2 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+			}
+		},
+		{
+			"description": "Solution positive oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ -\\frac{ 2 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est positif : il existe des nombres à cette distance de 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["\\{ -2.5 ; 2.5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["\\{ 2.5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+			}
+		},
+		{
+			"description": "Solution positive oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["\\{ -2.5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son opposé ont la même valeur absolue : il manque une solution."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est positif : il existe des nombres à cette distance de 0."
+			}
+		}
+	]
+}

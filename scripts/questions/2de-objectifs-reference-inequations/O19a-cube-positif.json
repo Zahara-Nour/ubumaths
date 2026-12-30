@@ -1,0 +1,444 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction cube > x³ = k, x³ < k",
+		"point": "2-472"
+	},
+	"title": "Résoudre une inéquation x³ < k : cas 1",
+	"description": "k positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^3<{{eval:a^3}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-{{a}};{{a}}[",
+							"label": "Comme un carré",
+							"message": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+						},
+						{
+							"answer": "]{{a}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;{{a}}]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]-\\infty;-{{a}}[",
+							"label": "Signe de la borne",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$, et ${{a}}^3={{eval:a^3}}$. On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = {{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-100 ; {{a}}[   vert\nt(x) = 0 sur [-100 ; {{a}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\infty\\,;{{a}}\\right[$"
+				]
+			},
+			"hint": "Quel nombre a pour cube le second membre ? La fonction cube est-elle croissante ?"
+		},
+		{
+			"statement": "$$x^3\\leqslant {{eval:a^3}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-{{a}};{{a}}]",
+							"label": "Comme un carré",
+							"message": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+						},
+						{
+							"answer": "[{{a}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;{{a}}[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "]-\\infty;-{{a}}]",
+							"label": "Signe de la borne",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$, et ${{a}}^3={{eval:a^3}}$. On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = {{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-100 ; {{a}}]   vert\nt(x) = 0 sur [-100 ; {{a}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\infty\\,;{{a}}\\right]$"
+				]
+			},
+			"hint": "Quel nombre a pour cube le second membre ? La fonction cube est-elle croissante ?"
+		},
+		{
+			"statement": "$$x^3>{{eval:a^3}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-{{a}}[\\cup]{{a}};+\\infty[",
+							"label": "Comme un carré",
+							"message": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+						},
+						{
+							"answer": "]-\\infty;{{a}}[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[{{a}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]-{{a}};+\\infty[",
+							"label": "Signe de la borne",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$, et ${{a}}^3={{eval:a^3}}$. On garde les abscisses des points de la courbe situés strictement au-dessus de la droite.",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = {{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur ]{{a}} ; 100]   vert\nt(x) = 0 sur ]{{a}} ; 100]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]{{a}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Quel nombre a pour cube le second membre ? La fonction cube est-elle croissante ?"
+		},
+		{
+			"statement": "$$x^3\\geqslant {{eval:a^3}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-{{a}}]\\cup[{{a}};+\\infty[",
+							"label": "Comme un carré",
+							"message": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+						},
+						{
+							"answer": "]-\\infty;{{a}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]{{a}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[-{{a}};+\\infty[",
+							"label": "Signe de la borne",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$, et ${{a}}^3={{eval:a^3}}$. On garde les abscisses des points de la courbe situés au-dessus de la droite, points communs compris.",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = {{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [{{a}} ; 100]   vert\nt(x) = 0 sur [{{a}} ; 100]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[{{a}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Quel nombre a pour cube le second membre ? La fonction cube est-elle croissante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comme un carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-2;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Signe de la borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comme un carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[-2;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Signe de la borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comme un carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-2[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Signe de la borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comme un carré",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-2]\\cup[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Signe de la borne",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		}
+	]
+}

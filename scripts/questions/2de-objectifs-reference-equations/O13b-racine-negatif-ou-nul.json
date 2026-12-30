@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > √x = k, √x < k",
+		"point": "2-467"
+	},
+	"title": "Résoudre √x = k : cas 2",
+	"description": "k négatif ou nul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\sqrt{x}=-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:k^2}} \\}",
+							"label": "Carré du second membre",
+							"message": "Vérifie : la racine carrée de ce nombre est positive, elle n'est pas égale au second membre."
+						},
+						{
+							"answer": "\\{ -{{eval:k^2}} \\}",
+							"label": "Opposé du carré",
+							"message": "Un nombre négatif n'a pas de racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine carrée est toujours positive ou nulle : elle n'est jamais égale à un nombre négatif.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une racine carrée peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\sqrt{x}=-\\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\frac{ {{eval:p^2}} }{ {{eval:q^2}} } \\}",
+							"label": "Carré du second membre",
+							"message": "Vérifie : la racine carrée de ce nombre est positive, elle n'est pas égale au second membre."
+						},
+						{
+							"answer": "\\{ -\\frac{ {{eval:p^2}} }{ {{eval:q^2}} } \\}",
+							"label": "Opposé du carré",
+							"message": "Un nombre négatif n'a pas de racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine carrée est toujours positive ou nulle : elle n'est jamais égale à un nombre négatif.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une racine carrée peut-elle être négative ?"
+		},
+		{
+			"statement": "$$\\sqrt{x}=0$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "La racine carrée de 0 existe : combien vaut-elle ?"
+						},
+						{
+							"answer": "[0;+\\infty[",
+							"label": "Ensemble de définition",
+							"message": "Tu as donné tous les nombres qui ont une racine carrée : pour lesquels est-elle égale à 0 ?"
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": ["Le seul nombre dont la racine carrée est $0$ est $0^2=0$.", "$S=\\{ 0 \\}$"]
+			},
+			"hint": "Quel nombre a pour racine carrée le second membre ? Vérifie en remplaçant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré du second membre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ 25 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : la racine carrée de ce nombre est positive, elle n'est pas égale au second membre."
+			}
+		},
+		{
+			"description": "Opposé du carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\{ -25 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré du second membre",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ \\frac{ 4 }{ 9 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : la racine carrée de ce nombre est positive, elle n'est pas égale au second membre."
+			}
+		},
+		{
+			"description": "Opposé du carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\{ -\\frac{ 4 }{ 9 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée de 0 existe : combien vaut-elle ?"
+			}
+		},
+		{
+			"description": "Ensemble de définition",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné tous les nombres qui ont une racine carrée : pour lesquels est-elle égale à 0 ?"
+			}
+		}
+	]
+}

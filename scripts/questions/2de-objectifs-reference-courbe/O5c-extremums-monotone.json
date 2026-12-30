@@ -1,0 +1,409 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Minimum et maximum d'une fonction de référence sur un intervalle : cas 3",
+	"description": "Inverse, racine carrée ou cube.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur l'intervalle $\\left[{{a}}\\,;{{b}}\\right]$, le minimum de la fonction inverse est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{ {{a}} }",
+							"label": "Sens de variation",
+							"message": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\frac{1}{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{ {{b}} }",
+							"label": "Sens de variation",
+							"message": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : son minimum est atteint à droite, son maximum à gauche.",
+					"Le minimum est $\\dfrac{1}{ {{b}} }$ et le maximum est $\\dfrac{1}{ {{a}} }$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{b}}\\,;-{{a}}\\right]$, le minimum de la fonction inverse est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{1}{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{1}{ {{b}} }",
+							"label": "Sens de variation",
+							"message": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-\\frac{1}{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{1}{ {{a}} }",
+							"label": "Sens de variation",
+							"message": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction inverse est décroissante sur $\\left]-\\infty\\,;0\\right[$ : son minimum est atteint à droite, son maximum à gauche.",
+					"Le minimum est $-\\dfrac{1}{ {{a}} }$ et le maximum est $-\\dfrac{1}{ {{b}} }$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{eval:a^2}}\\,;{{eval:b^2}}\\right]$, le minimum de la fonction racine carrée est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Minimum en 0",
+							"message": "Le minimum est cherché sur cet intervalle : 0 n'en fait pas partie."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Cette fonction est croissante sur cet intervalle : le plus petit nombre a la plus petite image."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Cette fonction est croissante sur cet intervalle : le plus petit nombre a la plus petite image."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction racine carrée est croissante : son minimum est atteint à gauche, son maximum à droite.",
+					"Le minimum est $\\sqrt{ {{eval:a^2}} }={{a}}$ et le maximum est $\\sqrt{ {{eval:b^2}} }={{b}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{a}}\\,;{{c}}\\right]$, le minimum de la fonction cube est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a^3}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Minimum en 0",
+							"message": "Le cube d'un nombre négatif est négatif : la courbe descend plus bas que 0."
+						},
+						{
+							"answer": "{{eval:a^3}}",
+							"label": "Signe du cube",
+							"message": "Le cube d'un nombre négatif est négatif."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:c^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3}}",
+							"label": "Signe du cube",
+							"message": "Le cube d'un nombre négatif est négatif : le maximum est atteint à droite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante : son minimum est atteint à gauche, son maximum à droite.",
+					"Le minimum est $(-{{a}})^3=-{{eval:a^3}}$ et le maximum est ${{c}}^3={{eval:c^3}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{ 5 }", "\\frac{1}{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{ 2 }", "\\frac{1}{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{ 5 }", "\\frac{1}{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["-\\frac{1}{ 2 }", "-\\frac{1}{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["-\\frac{1}{ 5 }", "-\\frac{1}{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["-\\frac{1}{ 2 }", "-\\frac{1}{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse est décroissante sur cet intervalle : le plus grand nombre a la plus petite image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum en 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum est cherché sur cet intervalle : 0 n'en fait pas partie."
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction est croissante sur cet intervalle : le plus petit nombre a la plus petite image."
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction est croissante sur cet intervalle : le plus petit nombre a la plus petite image."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["-27", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum en 0",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["0", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre négatif est négatif : la courbe descend plus bas que 0."
+			}
+		},
+		{
+			"description": "Signe du cube",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["27", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Signe du cube",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["-27", "27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre négatif est négatif : le maximum est atteint à droite."
+			}
+		}
+	]
+}

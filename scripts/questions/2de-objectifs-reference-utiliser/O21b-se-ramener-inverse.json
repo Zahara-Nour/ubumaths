@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Résoudre une équation comme 2x² + 3 = 11 : cas 2",
+	"description": "Avec 1/x.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{x}{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c+t"
+				}
+			],
+			"conditions": ["gcd(a,t) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ \\frac{ {{a}} }{ {{t}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\frac{ {{t}} }{ {{a}} } \\}",
+							"label": "Quotient inversé",
+							"message": "Vérifie : remplace x par ta réponse. Le quotient est-il dans le bon sens ?"
+						},
+						{
+							"answer": "\\{ -\\frac{ {{a}} }{ {{t}} } \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles le quotient."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : $\\dfrac{ {{a}} }{x}={{eval:t}}$.",
+					"Donc $x=\\dfrac{ {{a}} }{ {{t}} }$.",
+					"$S=\\left\\{\\dfrac{ {{a}} }{ {{t}} }\\right\\}$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{x}{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c-t"
+				}
+			],
+			"conditions": ["gcd(a,t) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -\\frac{ {{a}} }{ {{t}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -\\frac{ {{t}} }{ {{a}} } \\}",
+							"label": "Quotient inversé",
+							"message": "Vérifie : remplace x par ta réponse. Le quotient est-il dans le bon sens ?"
+						},
+						{
+							"answer": "\\{ \\frac{ {{a}} }{ {{t}} } \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles le quotient."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : $\\dfrac{ {{a}} }{x}={{eval:-t}}$.",
+					"Donc $x=-\\dfrac{ {{a}} }{ {{t}} }$.",
+					"$S=\\left\\{-\\dfrac{ {{a}} }{ {{t}} }\\right\\}$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"t": "3",
+				"c": "2",
+				"k": "5"
+			},
+			"answers": ["\\{ \\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"t": "3",
+				"c": "2",
+				"k": "5"
+			},
+			"answers": ["\\{ \\frac{ 3 }{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : remplace x par ta réponse. Le quotient est-il dans le bon sens ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"t": "3",
+				"c": "2",
+				"k": "5"
+			},
+			"answers": ["\\{ -\\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles le quotient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"t": "3",
+				"c": "2",
+				"k": "-1"
+			},
+			"answers": ["\\{ -\\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"t": "3",
+				"c": "2",
+				"k": "-1"
+			},
+			"answers": ["\\{ -\\frac{ 3 }{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : remplace x par ta réponse. Le quotient est-il dans le bon sens ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"t": "3",
+				"c": "2",
+				"k": "-1"
+			},
+			"answers": ["\\{ \\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles le quotient."
+			}
+		}
+	]
+}

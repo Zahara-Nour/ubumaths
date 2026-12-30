@@ -1,0 +1,448 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > x² = k, x² < k",
+		"point": "2-463"
+	},
+	"title": "Résoudre une inéquation x² < k : cas 1",
+	"description": "k positif, signe < ou ⩽ : un intervalle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^2<{{eval:n^2}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-{{n}};{{n}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{n}}[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-{{n}}[\\cup]{{n}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[-{{n}};{{n}}]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]-{{eval:n^2}};{{eval:n^2}}[",
+							"label": "Racine carrée oubliée",
+							"message": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $x^2={{eval:n^2}}$ a deux solutions : $-{{n}}$ et ${{n}}$.",
+					"On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: {{eval:-ceil({{n}})-2}} ; {{eval:ceil({{n}})+2}}\ny: -3 ; {{eval:n^2+6}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:n^2}}   rouge   pointillé\nh(x) = x^2 sur ]-({{n}}) ; {{n}}[   vert\nt(x) = 0 sur ]-({{n}}) ; {{n}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-{{n}}\\,;{{n}}\\right[$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		},
+		{
+			"statement": "$$x^2\\leqslant {{eval:n^2}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[-{{n}};{{n}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{n}}]",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-{{n}}]\\cup[{{n}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-{{n}};{{n}}[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[-{{eval:n^2}};{{eval:n^2}}]",
+							"label": "Racine carrée oubliée",
+							"message": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $x^2={{eval:n^2}}$ a deux solutions : $-{{n}}$ et ${{n}}$.",
+					"On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: {{eval:-ceil({{n}})-2}} ; {{eval:ceil({{n}})+2}}\ny: -3 ; {{eval:n^2+6}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:n^2}}   rouge   pointillé\nh(x) = x^2 sur [-({{n}}) ; {{n}}]   vert\nt(x) = 0 sur [-({{n}}) ; {{n}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[-{{n}}\\,;{{n}}\\right]$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		},
+		{
+			"statement": "$$x^2<{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\sqrt{ {{k}} };\\sqrt{ {{k}} }[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;\\sqrt{ {{k}} }[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-\\sqrt{ {{k}} }[\\cup]\\sqrt{ {{k}} };+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[-\\sqrt{ {{k}} };\\sqrt{ {{k}} }]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]-{{k}};{{k}}[",
+							"label": "Racine carrée oubliée",
+							"message": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $x^2={{k}}$ a deux solutions : $-\\sqrt{ {{k}} }$ et $\\sqrt{ {{k}} }$.",
+					"On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: {{eval:-ceil(sqrt({{k}}))-2}} ; {{eval:ceil(sqrt({{k}}))+2}}\ny: -2 ; {{eval:k+5}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = x^2 sur ]-(sqrt({{k}})) ; sqrt({{k}})[   vert\nt(x) = 0 sur ]-(sqrt({{k}})) ; sqrt({{k}})[   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\sqrt{ {{k}} }\\,;\\sqrt{ {{k}} }\\right[$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		},
+		{
+			"statement": "$$x^2\\leqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[-\\sqrt{ {{k}} };\\sqrt{ {{k}} }]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;\\sqrt{ {{k}} }]",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-\\sqrt{ {{k}} }]\\cup[\\sqrt{ {{k}} };+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\sqrt{ {{k}} };\\sqrt{ {{k}} }[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[-{{k}};{{k}}]",
+							"label": "Racine carrée oubliée",
+							"message": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $x^2={{k}}$ a deux solutions : $-\\sqrt{ {{k}} }$ et $\\sqrt{ {{k}} }$.",
+					"On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: {{eval:-ceil(sqrt({{k}}))-2}} ; {{eval:ceil(sqrt({{k}}))+2}}\ny: -2 ; {{eval:k+5}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = x^2 sur [-(sqrt({{k}})) ; sqrt({{k}})]   vert\nt(x) = 0 sur [-(sqrt({{k}})) ; sqrt({{k}})]   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[-\\sqrt{ {{k}} }\\,;\\sqrt{ {{k}} }\\right]$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]-3;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["[-3;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]-9;9["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["[-3;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]-\\infty;-3]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]-3;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["[-9;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\sqrt{ 5 };\\sqrt{ 5 }["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\sqrt{ 5 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-\\sqrt{ 5 }[\\cup]\\sqrt{ 5 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[-\\sqrt{ 5 };\\sqrt{ 5 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-5;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[-\\sqrt{ 5 };\\sqrt{ 5 }]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\sqrt{ 5 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\infty;-\\sqrt{ 5 }]\\cup[\\sqrt{ 5 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["]-\\sqrt{ 5 };\\sqrt{ 5 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["[-5;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont les nombres dont le carré est le second membre : prends la racine carrée."
+			}
+		}
+	]
+}

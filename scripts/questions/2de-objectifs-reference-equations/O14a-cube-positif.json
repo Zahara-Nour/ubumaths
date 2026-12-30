@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction cube > x³ = k, x³ < k",
+		"point": "2-470"
+	},
+	"title": "Résoudre x³ = k : cas 1",
+	"description": "k positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^3={{eval:a^3}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{a}} ; {{a}} \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas le même cube : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ -{{a}} \\}",
+							"label": "Signe",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						},
+						{
+							"answer": "\\{ {{eval:a^3/3}} \\}",
+							"label": "Division par 3",
+							"message": "Tu as divisé par 3 : cherche le nombre dont le cube est le second membre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$ : il y a une seule solution. Or $\\left({{a}}\\right)^3={{eval:a^3}}$.",
+					"$S=\\left\\{{{a}}\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre, multiplié trois fois par lui-même, donne le second membre ? Quel est son signe ?"
+		},
+		{
+			"statement": "$$x^3=\\dfrac{ {{eval:p^3}} }{ {{eval:q^3}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ \\frac{ {{p}} }{ {{q}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -\\frac{ {{p}} }{ {{q}} } ; \\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas le même cube : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ -\\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Signe",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						},
+						{
+							"answer": "\\{ \\frac{ {{eval:p^3}} }{ {{eval:3*q^3}} } \\}",
+							"label": "Division par 3",
+							"message": "Tu as divisé par 3 : cherche le nombre dont le cube est le second membre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$ : il y a une seule solution. Or $\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^3=\\dfrac{ {{eval:p^3}} }{ {{eval:q^3}} }$.",
+					"$S=\\left\\{\\dfrac{ {{p}} }{ {{q}} }\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre, multiplié trois fois par lui-même, donne le second membre ? Quel est son signe ?"
+		},
+		{
+			"statement": "$$x^3={{eval:n^3/1000;d}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:n/10;d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{eval:n/10;d}} ; {{eval:n/10;d}} \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, deux nombres opposés n'ont pas le même cube : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ -{{eval:n/10;d}} \\}",
+							"label": "Signe",
+							"message": "Le cube d'un nombre a le même signe que ce nombre."
+						},
+						{
+							"answer": "\\{ {{eval:n/100;d}} \\}",
+							"label": "Division par 3",
+							"message": "Tu as divisé par 3 : cherche le nombre dont le cube est le second membre."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction cube est croissante sur $\\mathbb{R}$ : il y a une seule solution. Or $\\left({{eval:n/10;d}}\\right)^3={{eval:n^3/1000;d}}$.",
+					"$S=\\left\\{{{eval:n/10;d}}\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre, multiplié trois fois par lui-même, donne le second membre ? Quel est son signe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\{ -2 ; 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas le même cube : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		},
+		{
+			"description": "Division par 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\{ \\frac{8}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 3 : cherche le nombre dont le cube est le second membre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\{ \\frac{ 2 }{ 5 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\{ -\\frac{ 2 }{ 5 } ; \\frac{ 2 }{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas le même cube : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\{ -\\frac{ 2 }{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		},
+		{
+			"description": "Division par 3",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\{ \\frac{ 8 }{ 375 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 3 : cherche le nombre dont le cube est le second membre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\{ 0.2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\{ -0.2 ; 0.2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, deux nombres opposés n'ont pas le même cube : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\{ -0.2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre a le même signe que ce nombre."
+			}
+		},
+		{
+			"description": "Division par 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\{ 0.02 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 3 : cherche le nombre dont le cube est le second membre."
+			}
+		}
+	]
+}
