@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-210"
+	},
+	"title": "Trouver la limite d'une somme de termes d'une suite géométrique qui commence au rang 1",
+	"description": "Somme qui commence à u₁.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n\\geqslant1$, on pose $S_n={{eval:k/10;d}}+{{eval:k/10;d}}^2+\\cdots+{{eval:k/10;d}}^n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/(10-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10/(10-k)}}",
+							"label": "Somme prise à partir de 1",
+							"message": "Cette somme ne commence pas par $1$ : retire le terme qui manque."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "La raison est entre $0$ et $1$ : les termes ajoutés deviennent très petits, la somme a une limite finie."
+						},
+						{
+							"answer": "{{eval:k/10}}",
+							"label": "Premier terme",
+							"message": "C'est $S_1$ : ici, $n$ devient très grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1+{{eval:k/10;d}}+{{eval:k/10;d}}^2+\\cdots+{{eval:k/10;d}}^n$ tend vers $\\dfrac{1}{1-{{eval:k/10;d}}}={{eval:10/(10-k)}}$.",
+					"On retire le terme $1$ : $S_n$ tend vers ${{eval:k/(10-k)}}$."
+				]
+			},
+			"hint": "Compare avec la somme qui commence un terme plus tôt : quel terme manque ?"
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant1$, on pose $S_n=\\dfrac{1}{ {{r}} }+\\dfrac{1}{ {{r}}^2}+\\cdots+\\dfrac{1}{ {{r}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/(r-1)}}",
+							"label": "Somme prise à partir de 1",
+							"message": "Cette somme ne commence pas par $1$ : retire le terme qui manque."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "La raison est entre $0$ et $1$ : les termes ajoutés deviennent très petits, la somme a une limite finie."
+						},
+						{
+							"answer": "{{eval:1/r}}",
+							"label": "Premier terme",
+							"message": "C'est $S_1$ : ici, $n$ devient très grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est $\\dfrac{1}{ {{r}} }$. En ajoutant $1$ devant, la somme tend vers ${{eval:r/(r-1)}}$.",
+					"On retire le terme $1$ : $S_n$ tend vers ${{eval:1/(r-1)}}$."
+				]
+			},
+			"hint": "Compare avec la somme qui commence un terme plus tôt : quel terme manque ?"
+		},
+		{
+			"statement": "$(u_n)$ est la suite géométrique de premier terme $u_0={{a}}$ et de raison $q={{eval:k/10;d}}$. Pour tout entier $n\\geqslant1$, on pose $S_n=u_1+u_2+\\cdots+u_n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2|4|5|6|8"
+				}
+			],
+			"conditions": ["(a*k/(10-k)) - (10/(10-k)) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k/(10-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*a/(10-k)}}",
+							"label": "Somme prise à partir de u₀",
+							"message": "Cette somme commence à $u_1$, pas à $u_0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "La raison est entre $0$ et $1$ : les termes ajoutés deviennent très petits, la somme a une limite finie."
+						},
+						{
+							"answer": "{{eval:10/(10-k)}}",
+							"label": "Premier terme oublié",
+							"message": "C'est la limite pour une suite qui commence par $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"En partant de $u_0$, la somme tend vers $\\dfrac{ {{a}} }{1-{{eval:k/10;d}}}={{eval:10*a/(10-k)}}$.",
+					"On retire $u_0={{a}}$ : $S_n$ tend vers ${{eval:a*k/(10-k)}}$."
+				]
+			},
+			"hint": "Compare avec la somme qui commence un terme plus tôt : quel terme manque ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme prise à partir de 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette somme ne commence pas par $1$ : retire le terme qui manque."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est entre $0$ et $1$ : les termes ajoutés deviennent très petits, la somme a une limite finie."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $S_1$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme prise à partir de 1",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette somme ne commence pas par $1$ : retire le terme qui manque."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est entre $0$ et $1$ : les termes ajoutés deviennent très petits, la somme a une limite finie."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $S_1$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "8"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme prise à partir de u₀",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "8"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette somme commence à $u_1$, pas à $u_0$."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "8"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est entre $0$ et $1$ : les termes ajoutés deviennent très petits, la somme a une limite finie."
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite pour une suite qui commence par $1$."
+			}
+		}
+	]
+}

@@ -1,0 +1,99 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > escalier",
+		"point": "TCOMP-211"
+	},
+	"title": "Construire les premiers termes d'une suite sur un graphique : cas 1",
+	"description": "Fonction croissante, termes qui descendent.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:3*c+9}}$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{2}{3}x+{{c}}$.\n\nPlace $u_1$, $u_2$ et $u_3$ sur l'axe des abscisses.\n\n```courbe\nx: -0.5 ; {{eval:3*c+10}}\ny: -0.5 ; {{eval:3*c+10}}\nu(0) = {{eval:3*c+9}} ; u(n+1) = 2*u(n)/3+{{c}} pour n de 0 à 3 construire 3 nom=C_f\ntaille: moyenne\ndescription: Représentation graphique de la fonction f et droite d'équation y = x ; u_0 est marqué sur l'axe des abscisses.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $u_0$, on va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, enfin verticalement jusqu'à l'axe : c'est $u_1$.",
+					"On recommence à partir de $u_1$, puis de $u_2$.",
+					"$u_1={{eval:3*c+6}}$ et $u_2={{eval:3*c+4}}$ : les termes diminuent et se rapprochent de ${{eval:3*c}}$."
+				]
+			},
+			"hint": "De $u_0$, va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$ : tu es au-dessus de $u_1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:c-1}}$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{x^2}{ {{c}} }$.\n\nPlace $u_1$, $u_2$ et $u_3$ sur l'axe des abscisses.\n\n```courbe\nx: -0.5 ; {{eval:c+1}}\ny: -0.5 ; {{eval:c+1}}\nu(0) = {{eval:c-1}} ; u(n+1) = u(n)^2/{{c}} pour n de 0 à 3 construire 3 nom=C_f\ntaille: moyenne\ndescription: Représentation graphique de la fonction f et droite d'équation y = x ; u_0 est marqué sur l'axe des abscisses.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "5..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $u_0$, on va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, enfin verticalement jusqu'à l'axe : c'est $u_1$.",
+					"On recommence à partir de $u_1$, puis de $u_2$.",
+					"Les termes diminuent : ils s'éloignent de ${{c}}$ et se rapprochent de $0$."
+				]
+			},
+			"hint": "De $u_0$, va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$ : tu es au-dessus de $u_1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["9", "9;7", "9;7;5.67"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "termes placés à la limite",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["3", "3;3", "3;3;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3.2", "3.2;2.05", "3.2;2.05;0.84"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "termes placés à égale distance",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3", "3;2", "3;2;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,118 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques",
+		"point": "TCOMP-208"
+	},
+	"title": "Reconnaître la nature d'une suite définie par récurrence : cas 2",
+	"description": "Relations à transformer.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque relation, vraie pour tout entier naturel $n$, à la nature de la suite.\n\n```associer\ngeste: étiquettes\n- $u_{n+1}-u_n={{b}}$ -> arithmétique\n- $u_{n+1}={{a}}(u_n+{{b}})$ -> arithmético-géométrique\n- $u_{n+1}-u_n=n$ -> aucune des trois\n- $u_{n+1}-u_n={{eval:k/10;d}}u_n$ -> géométrique\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$u_{n+1}=u_n+{{b}}$ : arithmétique. $u_{n+1}={{eval:1+k/10;d}}u_n$ : géométrique.",
+					"$u_{n+1}={{a}}u_n+{{eval:a*b}}$ : arithmético-géométrique.",
+					"$u_{n+1}=u_n+n$ : le nombre ajouté change, aucune des trois."
+				]
+			},
+			"hint": "Écris d'abord chaque relation sous la forme $u_{n+1}=\\ldots$, puis développe."
+		},
+		{
+			"statement": "Associe chaque relation, vraie pour tout entier naturel $n$, à la nature de la suite.\n\n```associer\ngeste: étiquettes\n- $u_{n+1}=\\dfrac{u_n+{{b}} }{2}$ -> arithmético-géométrique\n- $u_{n+1}=(u_n+{{b}})^2$ -> aucune des trois\n- $u_{n+1}=u_n-{{eval:k/10;d}}u_n$ -> géométrique\n- $u_{n+1}=\\dfrac{2u_n+{{b}} }{2}$ -> arithmétique\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$u_{n+1}=0{,}5u_n+{{eval:b/2;d}}$ : arithmético-géométrique.",
+					"$u_{n+1}=u_n+{{eval:b/2;d}}$ : arithmétique.",
+					"$u_{n+1}={{eval:1-k/10;d}}u_n$ : géométrique.",
+					"$u_{n+1}=u_n^2+{{eval:2*b}}u_n+{{eval:b^2}}$ : aucune des trois."
+				]
+			},
+			"hint": "Développe ou réduis d'abord le membre de droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "différence prise pour une raison",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["3", "0", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "fraction non réduite",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["3", "0", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
