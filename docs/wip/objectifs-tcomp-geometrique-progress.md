@@ -10,13 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets validés ; 34 modèles neufs créés en brouillon en prod (`id` dans les fichiers), migration de rangement
-  `20261230194538` écrite et testée.
-- **Prochaine action** : PR mergée puis `db:migrate`, relecture dans `/dev/modeles`, publication, puis étape 4 (fichier des objectifs).
-- **En attente de David** : relire les 34 modèles (après `db:migrate`).
+- **État** : PR #4921 mergée ; 34 modèles neufs en brouillon en prod, rangés et tagués (migration `20261230194538` appliquée).
+- **Prochaine action** : après la relecture, faire publier les quatre lots (`publier-lot.ts --publier`, simulation verte), puis étape 4.
+- **En attente de David** : relire les 34 brouillons (adresse plus bas).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi binomiale, Tle complémentaire](../archive/wip/objectifs-tcomp-binomiale-progress.md).
@@ -172,3 +171,11 @@ Création des brouillons, par David, depuis ce worktree :
 ```bash
 cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-geometrique && for d in reconnaitre calculer esperance memoire; do pnpm tsx scripts/create-questions.ts --dir scripts/questions/tcomp-objectifs-geometrique-$d --publier; done
 ```
+
+Brouillons créés par David le 2026-12-30 (12 + 8 + 6 + 8). Migration de rangement : test rouge sans elle, vert avec ; audit de
+sécurité non bloquant ; appliquée en prod, 34 nœuds et 34 tags relus en base.
+
+## Relecture des 34 brouillons
+
+`https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd` (Probabilités). Simulation de
+publication verte : 12 + 8 + 6 + 8.
