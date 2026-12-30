@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g5.py (objectifs de l'information chiffrée, 2de).
 
-Paquets : docs/wip/objectifs-2de-information-chiffree-progress.md. Messages d'erreur en mots : le juge réécrit les formules.
+Paquets : docs/archive/wip/objectifs-2de-information-chiffree-progress.md. Messages d'erreur en mots : le juge réécrit les formules.
 """
 import os
 import sys

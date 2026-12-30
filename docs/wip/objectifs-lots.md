@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 28 faits
+status: 111 chapitres, 29 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -68,7 +68,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `2de-notion-de-fonction`            | 2      | Décrire une dépendance : la notion de fonction                                                     | objectifs-2de-notion-de-fonction (2026-12-29)     | `2-notion-de-fonction` · `cba078c0`                   |
 | `2de-multiples-et-diviseurs`        | 2      | Raisonner sur les entiers : multiples et diviseurs                                                 | objectifs-2de-multiples-et-diviseurs (2026-12-29) | `2-multiples-et-diviseurs` · `f7cfea35`               |
 | `2de-calcul-algebrique`             | 2      | Choisir la bonne écriture : le calcul algébrique                                                   | objectifs-2de-calcul-algebrique (2026-12-29)      | `2-calcul-algebrique` · `b84ee4d9`                    |
-| `2de-information-chiffree`          | 2      | Mesurer une hausse ou une baisse : l'information chiffrée                                          | objectifs-2de-information-chiffree (2026-12-29)   | `2-information-chiffree` · `35bbd2f5`                 |
+| `2de-information-chiffree`          | 2      | Mesurer une hausse ou une baisse : l'information chiffrée                                          | fait (#4870, 2026-12-30)                          | `2-information-chiffree` · `35bbd2f5`                 |
 | `2de-vecteurs`                      | 2      | Décrire un déplacement : les vecteurs                                                              |                                                   | `2-vecteurs` · `9eb23326`                             |
 | `2de-equations-inequations`         | 2      | Trouver toutes les solutions : équations et inéquations                                            |                                                   | `2-equations-inequations` · `4b91988c`                |
 | `2de-variations-extremums`          | 2      | Repérer un maximum : variations et extrémums                                                       |                                                   | `2-variations-extremums` · `c7424f00`                 |

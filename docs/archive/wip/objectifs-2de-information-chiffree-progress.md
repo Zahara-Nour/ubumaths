@@ -1,23 +1,18 @@
 ---
 title: Objectifs de « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 date: 2026-12-29
-status: étape 4, modèles validés, à publier ; fichier d'objectifs écrit
+status: terminé
 ---
 
 # Objectifs du chapitre « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 
-## Reprendre ici
+## Bilan
 
-- **État** : les 44 modèles sont validés par David (2026-12-30), simulation de publication verte sur les 5 dossiers ; O23a et
-  O23b joués dans le navigateur (26 programmes, tous bien jugés). Fichier d'objectifs écrit (23 objectifs, 83 modèles) :
-  `scripts/objectifs/chapitres/2-information-chiffree.json`.
-- **Prochaine action** : une fois les 44 publiés, simuler `creer-objectifs-chapitre.ts` (0 refus), David lance `--publier`,
-  vérifier en base. Puis étape 5 : retrait des 7 séries de `seriesRemplacees`, à ôter aussi de `scripts/series/chapitres/`.
-- **En attente de David** : publication des 5 dossiers (`publier-lot.ts --publier`) ; ensuite accord sur le retrait des
-  5 « Applications » et 2 « Problèmes » en double.
-- **Pièges** : le modèle `3326ea25` ne sert, dans ce chapitre, que dans une série à retirer : le dire à David.
-  Relancer un générateur efface les `id` des fichiers.
-- **Worktree** : retiré après le merge de la PR #4865 (fichier d'objectifs) ; en ouvrir un pour l'étape 5.
+Terminé le 2026-12-30. 23 objectifs et 83 modèles en prod, dont 44 neufs (#4854, #4857, #4865) ; quatre modèles publiés ont reçu
+un coup de pouce ; 7 séries en double retirées (#4870), 13 gardées, dont « Algorithmes ». Les deux « Écrire une boucle for » sont
+jouées dans le navigateur (`docs/wip/questions/essai-python-du-lot.ts`). Reste au registre : V441 (`b752e9ac` refuse le rapport
+pour 7/9 et 5/6). `3326ea25` ne sert plus dans ce chapitre. Jamais fait à l'écran : l'aperçu du chapitre, et taper une réponse aux 42 autres
+modèles neufs (specs seulement).
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -26,7 +21,7 @@ Démarche : skill `/objectifs-chapitre`.
 - Un seul modèle de chapitre : `35bbd2f5-fc0d-48f7-a1df-c6549c407873`, en brouillon, aucune classe liée, aucun
   document, aucun objectif. Section « Les exercices » présente.
 - 21 points du programme, tous attendus, aucun approfondissement.
-- 20 séries, aucune rattachée ailleurs : [`2-information-chiffree.json`](../../scripts/series/chapitres/2-information-chiffree.json).
+- 20 séries, aucune rattachée ailleurs : [`2-information-chiffree.json`](../../../scripts/series/chapitres/2-information-chiffree.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
