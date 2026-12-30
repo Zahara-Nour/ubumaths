@@ -1,0 +1,98 @@
+---
+title: Objectifs de « Comparer deux séries : moyenne, médiane, dispersion » (2de)
+date: 2026-12-30
+status: en cours
+---
+
+# Objectifs du chapitre « Comparer deux séries : moyenne, médiane, dispersion » (2de)
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-30._
+
+- **État** : étape 1, liste de 25 objectifs en 6 groupes proposée à David. Rien d'autre n'est commencé.
+- **En attente de David** : valider la liste, et dire si les révisions de 4e et 3e restent hors des objectifs.
+- **Prochaine action** : une fois la liste validée, les paquets, groupe par groupe (étape 2).
+- **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
+  chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
+  de 2de se limite aux classes de même amplitude.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-statistiques`, `feat/objectifs-2de-statistiques`.
+
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+
+## Relevé en prod (2026-12-30)
+
+- Un seul modèle de chapitre en 2de : `ed666574-7068-4e80-bc6e-d5007aea392a`, en brouillon, aucune classe liée, aucun
+  document, aucun objectif, 22 séries. Section « Les exercices » présente.
+- 16 points du programme, tous attendus, aucun approfondissement.
+- Séries : [`2-statistiques.json`](../../scripts/series/chapitres/2-statistiques.json).
+
+## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+
+**Moyenne et médiane d'une série qui change**
+
+1. Calculer la nouvelle moyenne quand toutes les valeurs subissent la même transformation
+2. Calculer la moyenne après l'ajout ou le retrait d'une valeur
+3. Trouver la valeur à ajouter pour obtenir une moyenne donnée
+4. Trouver la médiane après l'ajout ou le retrait d'une valeur
+5. Dire si la moyenne ou la médiane augmente, diminue ou ne change pas quand on modifie la série
+
+**Quartiles et écart type**
+
+6. Dire ce que signifie un quartile
+7. Calculer un écart interquartile
+8. Calculer l'écart type d'une série
+9. Trouver laquelle de deux séries a le plus grand écart type
+
+**Représenter une série regroupée en classes**
+
+10. Lire un histogramme
+11. Calculer des fréquences cumulées croissantes
+12. Reconnaître l'histogramme ou le polygone des fréquences cumulées d'une série
+13. Lire un pourcentage sur un polygone des fréquences cumulées
+14. Lire la médiane et les quartiles sur un polygone des fréquences cumulées
+
+**Moyenne et médiane d'une série regroupée en classes**
+
+15. Calculer la moyenne quand je connais la moyenne et l'effectif de chaque classe
+16. Calculer la moyenne quand les valeurs sont réparties uniformément dans chaque classe
+17. Trouver la classe médiane
+18. Estimer la médiane dans la classe médiane
+
+**Comparer deux séries**
+
+19. Choisir les indicateurs qui répondent à une question sur deux séries
+20. Comparer deux séries avec la moyenne et l'écart type
+21. Comparer deux séries avec la médiane et l'écart interquartile
+22. Comparer deux séries avec leurs boîtes à moustaches
+23. Comparer deux séries avec leurs histogrammes ou leurs polygones
+
+**Moyenne et écart type avec Python**
+
+24. Dire ce que calcule une fonction Python : moyenne, écart type ou autre
+25. Trouver la valeur renvoyée par une fonction qui calcule une moyenne ou un écart type
+
+### Points du programme
+
+| Objectifs  | Points (2-)      |
+| ---------- | ---------------- |
+| 1          | 369              |
+| 2, 3       | 371              |
+| 4          | 479              |
+| 5          | 371, 479         |
+| 6          | 402              |
+| 7, 21      | 483              |
+| 8, 9       | 370              |
+| 10         | 372              |
+| 11, 13, 14 | 480              |
+| 12         | 372, 480         |
+| 15         | 380              |
+| 16         | 481              |
+| 17         | 381              |
+| 18         | 482              |
+| 19         | 382, 483 (choix) |
+| 20         | 382              |
+| 22, 23     | 484              |
+| 24, 25     | 233, 417         |
+
+Les 16 points sont couverts.
