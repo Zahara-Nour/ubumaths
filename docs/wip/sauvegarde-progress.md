@@ -2,21 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, avant toute PR._
+_Mis à jour le 2026-12-30, après la PR #4907 (lot A) mergée._
 
-- **État** : lot A (les deux banques sur la page admin) codé sur `feat/sauvegarde`, phase 0 validée
-  par David le 2026-12-30 ; tests verts, rendu vérifié à l'écran sur la base locale, revues
-  `code-reviewer` et `security-auditor` traitées ; PR ouverte, CI en cours. Lot B (nuit) : phase 0
-  pas validée, aucun code.
-- **Prochaine action** : merger la PR dès la CI verte (`pnpm pr:merger`), réécrire ce bloc. Puis
-  lot B : reposer les quatre questions ouvertes, une par message.
-- **En attente de David** : (1) confirmer ou non que la restauration ne repasse PAS les modèles par
-  le schéma de l'éditeur (section « Lot A », point « à confirmer ») ; (2) lot B : les quatre
-  questions. Rien à lancer en prod : la page servira après le prochain `deploy:prod`, sur sa demande.
-- **Pièges en cours** : la restauration ne s'essaie que sur la base LOCALE, jamais en prod ; l'essai
-  « remplacer » du 2026-12-30 a réécrit `updated_at` de tous les modèles de la base locale. Lot B :
-  la procédure à trois fichiers de septembre ne suffit plus telle quelle.
-- **Worktree / branche** : `../ubumaths-wt-sauvegarde`, `feat/sauvegarde`.
+- **État** : lot A mergé (#4907) : sur la page admin, sauvegarde complète des exercices (avec
+  images) et des modèles de questions (rangement, points, images), restauration comprise. Pas de
+  migration. Pas encore en prod : la page servira après le prochain `deploy:prod`. Lot B (sauvegarde
+  de nuit du Mac mini) : phase 0 pas validée, aucun code.
+- **Prochaine action** : poser à David la question en attente n° 1 ; puis lot B, les quatre
+  questions ouvertes, une par message, avant d'ouvrir un worktree.
+- **En attente de David** : (1) garder ou non le choix « un modèle que l'éditeur refuserait revient
+  quand même, avec un avertissement » (section « Lot A », point « À confirmer ») ; (2) lot B :
+  validation de la phase 0 mise à jour, durée de conservation, mot de passe du chiffrement, Time
+  Machine (section « Questions ouvertes »).
+- **Pièges en cours** : une restauration ne s'essaie que sur la base LOCALE, jamais en prod. Lot B :
+  la procédure à trois fichiers de septembre ne suffit plus telle quelle ; la politique de
+  confidentialité parle des sauvegardes (section « Recontrôlé le 2026-12-30 »).
+- **Worktree / branche** : aucun (retirés au merge).
 
 ## Pourquoi
 
@@ -135,3 +136,4 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   lot B (nuit) après. Outil existant vérifié, phase 0 du lot A proposée.
 - 2026-12-30 — Lot A : phase 0 validée, worktree ouvert, code, tests (unitaires et intégration),
   vérification de bout en bout sur la base locale, doc système, revues lancées.
+- 2026-12-30 — PR #4907 mergée (lot A). Reste la question de l'éditeur, puis le lot B.
