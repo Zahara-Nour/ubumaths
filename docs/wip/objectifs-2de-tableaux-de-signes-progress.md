@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1), paquets des deux premiers groupes validés (étape 2).
-- **Prochaine action** : après validation des paquets du troisième groupe, écrire les 37 modèles (étape 3), un dossier par groupe.
-- **En attente de David** : la validation des paquets du troisième groupe, « Équations et inéquations avec un quotient ».
+- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1), paquets des trois groupes validés (étape 2).
+- **Prochaine action** : écrire les 37 modèles (étape 3), un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
 
@@ -145,7 +145,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
   objectifs 8, 9 et 10) ; `2a7201af` (choix, valeurs fixes).
 - Pas pris : les équations produit nul `bb3b8e76`, `ae04a28c`, `39ad8de0`, `2296fd79` (« équations et inéquations »).
 
-**Équations et inéquations avec un quotient : proposé, PAS encore validé.** 13 modèles à créer.
+**Équations et inéquations avec un quotient : validé par David le 2026-12-30.** 13 modèles à créer.
 
 13. Trouver les valeurs interdites d'un quotient
     - M'entraîner : `9723b1e4`, `9c2d6688`, `584a0f72`, `02facc0a`.
