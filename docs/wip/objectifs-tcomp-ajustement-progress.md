@@ -11,12 +11,12 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs écrits et
-  contrôlés (specs, formules, photos de toutes les variations sur téléphone), PR des fichiers ouverte.
-- **Prochaine action** : PR mergée → David crée les 18 brouillons en prod (3 dossiers), puis migration de rangement et
+  contrôlés (specs, formules, photos de toutes les variations sur téléphone), mergés (#4919).
+- **Prochaine action** : David crée les 18 brouillons en prod (3 dossiers, simulation verte), puis commiter les `id`, migration de rangement et
   migration des deux coups de pouce (`a6cc7712`, `860f59fc`, dossier `tcomp-objectifs-ajustement-publies`).
-- **En attente de David** : la création des brouillons, après le merge.
+- **En attente de David** : la création des 18 brouillons en prod.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [ajustement affine, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md).
