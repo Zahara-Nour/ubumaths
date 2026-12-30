@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Décrire une droite par un calcul : les équations de droites » (2de)
 date: 2026-12-30
-status: en cours (étape 1, liste)
+status: en cours (étape 2, paquets)
 ---
 
 # Objectifs du chapitre « Décrire une droite par un calcul : les équations de droites » (2de)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 28 objectifs proposée à David le 2026-12-30.
-- **Prochaine action** : une fois la liste validée, étape 2 : les deux paquets, groupe par groupe.
-- **En attente de David** : la validation de la liste.
+- **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 en cours.
+- **Prochaine action** : étape 2 : les deux paquets, groupe par groupe.
+- **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
@@ -23,7 +23,7 @@ Démarche : skill `/objectifs-chapitre`.
   22 séries, aucun document, aucun objectif. « Lire une droite : les fonctions affines » (`112d8ebb`) est de 3e.
 - 21 points du programme : 17 attendus, 4 approfondissements (2-321 à 2-324).
 
-## Étape 1 : la liste (PROPOSÉE le 2026-12-30, pas encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Vecteur directeur et pente**
 
@@ -97,3 +97,32 @@ Démarche : skill `/objectifs-chapitre`.
 - Le n° 20 est aussi au chapitre des vecteurs (son n° 23) : 2-317 est relié aux deux idées, et l'élève choisit sa méthode.
   Ici, les modèles partent d'une équation de droite ou des pentes.
 - Le n° 27 n'a aucun modèle existant : tout serait à créer.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Vecteur directeur et pente : PROPOSÉ le 2026-12-30, pas encore validé.** 11 modèles à créer.
+
+1. Reconnaître les vecteurs directeurs d'une droite
+   - M'entraîner : `7d605742`, O1a, O1b.
+   - Me tester, à créer, même énoncé, « coche les vecteurs directeurs de (AB) » : O1a, droite oblique (pièges :
+     coordonnées de B, coordonnées échangées, un signe changé) ; O1b, droite parallèle à un axe.
+2. Lire un vecteur directeur sur un graphique
+   - M'entraîner : `2540ca82`, O2a, O2b.
+   - Me tester, à créer, même énoncé : O2a, droite oblique, aucun point marqué ; O2b, droite horizontale ou verticale.
+     Tout vecteur directeur juste est accepté.
+3. Calculer la pente avec deux points
+   - M'entraîner : `7d6cf480`, O3a, O3b.
+   - Me tester, à créer : O3a, pente entière ou fraction, coordonnées négatives ; O3b, choix : pente nulle, pas de
+     pente, ou pente non nulle (droite horizontale, verticale, ou presque).
+4. Lire la pente sur un graphique
+   - M'entraîner : `f381c646`, `0d0e88f5` et `b9771108` (3e, « coefficient directeur »), O4a, O4b, O4c.
+   - Me tester, à créer, même énoncé : O4a, pente entière ; O4b, fraction ; O4c, axes gradués autrement que de 1 en 1
+     (piège : compter les carreaux).
+5. Passer d'un vecteur directeur à la pente, et inversement
+   - M'entraîner et me tester, à créer (aucun modèle existant) : O5a, du vecteur à la pente ; O5b, de la pente à un
+     vecteur directeur, fractions comprises.
+
+Pas pris : `4542a3e5` (méthode, reste dans sa série) ; `09f0c9ec` (30 images fixes) ; `272665a9` (signes de m et p) ;
+`ddb2bf4e` (taux d'accroissement, chapitre des fonctions).
