@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé fait, liste de 12 objectifs proposée, pas encore validée.
-- **Prochaine action** : après validation, les paquets du premier groupe (étape 2).
-- **En attente de David** : valider la liste (étape 1).
+- **État** : liste de 12 objectifs validée par David le 2026-12-30 ; paquets en préparation.
+- **Prochaine action** : proposer les paquets du groupe « Le tableau croisé » (étape 2).
+- **En attente de David** : rien.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
@@ -28,7 +28,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 - 9 points du programme : 7 attendus, 2 approfondissements (2-387 et 2-388, les deux exemples d'algorithme).
 - Séries : [`2-tableaux-croises.json`](../../scripts/series/chapitres/2-tableaux-croises.json).
 
-## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Le tableau croisé**
 
