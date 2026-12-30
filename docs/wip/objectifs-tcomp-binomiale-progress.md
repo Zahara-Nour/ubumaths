@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 et 2 validés, proposer le groupe 3.
-- **En attente de David** : rien.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 et 2 validés, groupe 3 proposé ; ensuite le groupe 4.
+- **En attente de David** : validation des paquets du groupe 3.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -156,6 +156,29 @@ neufs.
     - M'entraîner : `d8c9cb60`, `d5780995` (1re), `b535b8fd` (1re spé), `e82450c7` (Tle spé).
     - Me tester, rien à créer : `cfa45942` (« exactement un »), `22ed9bcd` (« au moins un ») (Tle spé), trois probabilités
       différentes. La même épreuve répétée est testée aux n° 16 et 17.
+
+**Coefficients binomiaux et loi binomiale : proposé le 2026-12-30, pas encore validé.** 1 modèle neuf. Le calcul de coefficients
+par les factorielles (`9cdc25f2`, `68d53698`, Tle spé) n'est pas pris : hors du programme de ce niveau.
+
+12. Compter les chemins qui donnent k succès dans un arbre
+    - M'entraîner : `4d0ee639`, `07ebdcbe`.
+    - Me tester, rien à créer : `24c08ff5` (Tle spé).
+13. Trouver un coefficient binomial avec le triangle de Pascal
+    - M'entraîner : `04e65a91`, `ef3c495c`, `98ce1795` (Tle techno).
+    - Me tester : passer d'une ligne donnée à la suivante, `55dc4adf` (Tle spé) ; aucune ligne donnée, l'élève construit le triangle
+      jusqu'à la bonne ligne, pièges d'une ligne ou d'une colonne de décalage (**à créer**).
+14. Trouver un coefficient binomial sans calcul
+    - M'entraîner : `4dcbae71`, `970dab52`.
+    - Me tester, rien à créer : `aeae81dd` (cas particuliers), `4d7c07ba` (symétrie) (Tle spé).
+15. Dire si une variable aléatoire suit une loi binomiale, et donner n et p
+    - M'entraîner : `9fa1b0e9`, `50fec39e`, `30b597c3`, `4ff9d049`.
+    - Me tester, rien à créer : `a125d2bd`, `7284b1b3`, `7f589107` (Tle spé).
+16. Calculer la probabilité d'obtenir exactement k succès
+    - M'entraîner : `e56be9b5` (Tle spé, techno), `a95a9c0d`, `a3aa8f4a` (Tle spé).
+    - Me tester, rien à créer : `067df4b5`, `3c80bd46` (Tle spé).
+17. Calculer la probabilité d'obtenir au moins un succès
+    - M'entraîner : `d8c9cb60`, `a95a9c0d`, `a3aa8f4a` (Tle spé).
+    - Me tester, rien à créer : `fc407a50`, `3f020576` (Tle spé).
 
 Écarté : `fea56448` (utiliser l'espérance), dont v2 et v5 portent sur la loi géométrique, un autre chapitre. Un objectif prend un
 modèle entier, sans choisir ses variations : à découper pour le n° 24.
