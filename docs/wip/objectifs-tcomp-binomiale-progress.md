@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 3 validés, groupe 4 proposé ; ensuite le groupe 5.
-- **En attente de David** : validation des paquets du groupe 4.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 4 validés, groupe 5 proposé ; ensuite le groupe 6.
+- **En attente de David** : validation des paquets du groupe 5.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -180,7 +180,7 @@ par les factorielles (`9cdc25f2`, `68d53698`, Tle spé) n'est pas pris : hors du
     - M'entraîner : `d8c9cb60`, `a95a9c0d`, `a3aa8f4a` (Tle spé).
     - Me tester, rien à créer : `fc407a50`, `3f020576` (Tle spé).
 
-**Probabilités cumulées et diagramme : proposé le 2026-12-30, pas encore validé.** 2 modèles neufs. « Me tester » des n° 19 à 21 : à
+**Probabilités cumulées et diagramme : validé par David le 2026-12-30** (modèles de 1re et de Tle spé compris). 2 modèles neufs. « Me tester » des n° 19 à 21 : à
 la calculatrice, sans table, dans une situation concrète.
 
 18. Traduire une phrase par une notation
@@ -199,6 +199,27 @@ la calculatrice, sans table, dans une situation concrète.
     - M'entraîner : `bacd052e` (sa v3 fait compléter le programme Python qui trace le diagramme).
     - Me tester, **2 à créer** : calculer une probabilité comme P(X ≤ 2) en ajoutant des bâtons ; retrouver p parmi trois valeurs,
       d'après la place des plus grands bâtons.
+
+**Espérance, seuils et décisions : proposé le 2026-12-30, pas encore validé.** 4 modèles neufs. `72bd0a54` (Tle spé) n'est pas
+pris : sa v1 cherche un nombre d'épreuves, ce qui n'est pas un objectif de ce chapitre.
+
+23. Calculer l'espérance et l'écart type d'une loi binomiale
+    - M'entraîner : `dbee4649`, `38001c3f`.
+    - Me tester, rien à créer : `26989834` (espérance), `19c6f263` (écart type) (Tle spé), situations concrètes.
+24. Utiliser une espérance pour prévoir ou pour décider
+    - M'entraîner : `480b58aa` ; prix équitable et gain moyen (**à créer**, tiré de v1, v3 et v4 de `fea56448`, sans la loi
+      géométrique).
+    - Me tester, **3 à créer**, loi non donnée : gain moyen d'un jeu avec une mise, loi binomiale ; prix qui rend un jeu équitable,
+      loi uniforme ou de Bernoulli ; choisir entre deux offres en comparant deux espérances.
+25. Trouver le plus petit k pour lequel P(X ≤ k) atteint une valeur donnée
+    - M'entraîner : `9c6e9e04`, `6c80b4ec`.
+    - Me tester, rien à créer : `e8694f14`, `0ceeb367` (Tle spé).
+26. Trouver un intervalle qui contient X avec une probabilité donnée
+    - M'entraîner : `9c6e9e04`, `6c80b4ec`.
+    - Me tester, rien à créer : `8d9d2c8f`, `0accc508` (Tle spé).
+27. Résoudre un problème concret avec une loi binomiale
+    - M'entraîner : `ac0b2c8f`.
+    - Me tester, rien à créer : `84edae7b` (avion), `45d7126c` (stock), `6c7e406a` (pièce) (Tle spé).
 
 Écarté : `fea56448` (utiliser l'espérance), dont v2 et v5 portent sur la loi géométrique, un autre chapitre. Un objectif prend un
 modèle entier, sans choisir ses variations : à découper pour le n° 24.
