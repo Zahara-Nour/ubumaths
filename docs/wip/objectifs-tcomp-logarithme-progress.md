@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé fait, liste de 23 objectifs validée.
 - **Prochaine action** : écrire la date de chaque validation à l'étape 2 ; puis créer les 6 modèles (étape 3).
-- **En attente de David** : validation des paquets du groupe « Résoudre une équation ou une inéquation ».
+- **En attente de David** : validation des paquets du groupe « Trouver un seuil ou une durée ».
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -117,7 +117,7 @@ Les 10 attendus sont couverts. Approfondissements, donc jamais objectifs : 240, 
    - M'entraîner : `86c59a05`.
    - Me tester : `a165b3c6` (comparer), `5e07e8ad` (signe).
 
-**Résoudre une équation ou une inéquation : à valider.** Rien à créer. `39162961`, `0fd649ce`, `37d08368` et `038b23bb` (regrouper des
+**Résoudre une équation ou une inéquation : validé par David le 2026-12-30.** Rien à créer. `39162961`, `0fd649ce`, `37d08368` et `038b23bb` (regrouper des
 exponentielles) ne sont pas pris : ln n'y sert pas, et le chapitre « continuité » les a déjà.
 
 5. Équation avec une exponentielle
