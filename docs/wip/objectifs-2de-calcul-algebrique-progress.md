@@ -18,13 +18,11 @@ _Mis à jour le 2026-12-30._
 - **PR #4858 mergée** (2026-12-29) : les 96 modèles sont sur `main`. **Brouillons créés en prod par David** le 2026-12-30,
   ids écrits dans les 96 fichiers.
 - **Rangement fait en prod** le 2026-12-30 (PR #4864, `db:migrate` joué) : 96 nœuds et 96 points vérifiés, tous en brouillon.
-- **Prochaine action** : lire les verdicts en prod (`question_template_reviews`), corriger les « À revoir », puis simuler
-  `publier-lot.ts` sur les six dossiers ; David publie. Ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : relecture des 96 brouillons :
-  `/dev/modeles?statut=draft&noeud=2~0440f40d-9150-4dc7-915d-a473affcbcae` (puissances, 21),
-  `/dev/modeles?statut=draft&noeud=2~256f3dec-faad-4447-889f-553fd4096453` (racines carrées, 16),
-  `/dev/modeles?statut=draft&noeud=2~ce9818ba-e994-4b63-bd17-80833260506d` (calcul littéral et fractions, 49),
-  `/dev/modeles?statut=draft&noeud=2~506c3771-9751-41eb-9608-6a318fc7c280` (Python, 10).
+- **Relecture** : les 96 modèles validés par David le 2026-12-30, aucun « À revoir ». Simulation de publication : 96 passent.
+- **Prochaine action** : quand ils sont publiés (vérifier le statut en prod), étape 4 : fichier des objectifs
+  `scripts/objectifs/chapitres/2-….json`, simulé, puis lancé par David.
+- **En attente de David** : lancer la publication (il tape `!` puis) :
+  `for d in puissances racines fractions developper formules python; do pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2de-objectifs-calcul-algebrique-$d --publier || break; done`
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
