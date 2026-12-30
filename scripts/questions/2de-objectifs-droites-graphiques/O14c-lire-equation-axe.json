@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-314"
+	},
+	"title": "Lire l'équation réduite d'une droite sur un graphique : cas 3",
+	"description": "Droite horizontale ou verticale.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ est tracée ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{k}}   bleu   nom=d\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes, où la droite d est tracée.\n```\n\nL'équation réduite de la droite $d$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{k}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{k}}",
+							"label": "x au lieu de y",
+							"message": "C'est l'ordonnée des points qui est toujours la même, pas leur abscisse."
+						},
+						{
+							"answer": "y={{k}}x",
+							"label": "x en trop",
+							"message": "Avec cette équation, la droite passerait par l'origine et ne serait pas horizontale."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "reduite"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite est horizontale : tous ses points ont l'ordonnée ${{k}}$. Son équation réduite est $y={{k}}$."
+				]
+			},
+			"hint": "Lis les coordonnées de deux points de la droite : qu'ont-elles en commun ?"
+		},
+		{
+			"statement": "La droite $d$ est tracée en pointillés ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nasymptotes: x={{k}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes, où la droite d est tracée.\n```\n\nL'équation réduite de la droite $d$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x={{k}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{k}}",
+							"label": "y au lieu de x",
+							"message": "C'est l'abscisse des points qui est toujours la même, pas leur ordonnée."
+						},
+						{
+							"answer": "y={{k}}x",
+							"label": "x en trop",
+							"message": "Avec cette équation, la droite passerait par l'origine et ne serait pas verticale."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "reduite"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite est verticale : tous ses points ont l'abscisse ${{k}}$. Son équation réduite est $x={{k}}$."
+				]
+			},
+			"hint": "Lis les coordonnées de deux points de la droite : qu'ont-elles en commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["y=-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x au lieu de y",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["x=-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée des points qui est toujours la même, pas leur abscisse."
+			}
+		},
+		{
+			"description": "x en trop",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["y=-3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette équation, la droite passerait par l'origine et ne serait pas horizontale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["x=4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "y au lieu de x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["y=4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse des points qui est toujours la même, pas leur ordonnée."
+			}
+		},
+		{
+			"description": "x en trop",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["y=4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette équation, la droite passerait par l'origine et ne serait pas verticale."
+			}
+		}
+	]
+}

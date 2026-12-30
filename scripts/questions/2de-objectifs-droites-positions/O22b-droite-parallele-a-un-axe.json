@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-319"
+	},
+	"title": "Calculer les coordonnées du point d'intersection de deux droites : cas 2",
+	"description": "L'une des droites est parallèle à un axe.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les droites $d$ d'équation $x={{k}}$ et $d'$ d'équation $y={{m}}x{{p;+}}$ se coupent en $I$.\n\n$$I(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"(k) - (m*k+p) != 0",
+				"(m*k+p) - (k) != 0",
+				"(m*k+p) - (-m*k+p) != 0",
+				"(k) - (-m*k+p) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*k+p}}",
+							"label": "Coordonnées échangées",
+							"message": "L'équation x = … donne directement l'abscisse du point."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:m*k+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k}}",
+							"label": "Coordonnées échangées",
+							"message": "Ce nombre est l'abscisse du point : l'ordonnée se calcule avec l'autre équation."
+						},
+						{
+							"answer": "{{eval:-m*k+p}}",
+							"label": "Signe du produit",
+							"message": "Vérifie le signe du produit."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont l'abscisse ${{k}}$, donc $x={{eval:k}}$.",
+					"$y={{m}}\\times{{k;()}}{{p;+}}={{eval:m*k+p}}$."
+				]
+			},
+			"hint": "L'une des équations donne directement une coordonnée du point : remplace-la dans l'autre équation."
+		},
+		{
+			"statement": "Les droites $d$ d'équation $y={{k}}$ et $d'$ d'équation $y={{m}}x{{p;+}}$ se coupent en $I$.\n\n$$I(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"k != p",
+				"((k-p)/m) - (m*k+p) != 0",
+				"((k-p)/m) - ((k+p)/m) != 0",
+				"(m*k+p) - ((k+p)/m) != 0",
+				"(k) - ((k-p)/m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(k-p)/m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*k+p}}",
+							"label": "Ordonnée prise pour l'abscisse",
+							"message": "L'équation y = … donne l'ordonnée du point : c'est y qu'il faut remplacer."
+						},
+						{
+							"answer": "{{eval:(k+p)/m}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : un terme qui change de membre change de signe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(k-p)/m}}",
+							"label": "Coordonnées échangées",
+							"message": "L'équation y = … donne directement l'ordonnée du point."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont l'ordonnée ${{k}}$, donc $y={{eval:k}}$.",
+					"On résout ${{k}}={{m}}x{{p;+}}$ : ${{m}}x={{eval:k-p}}$, donc $x={{eval:(k-p)/m}}$."
+				]
+			},
+			"hint": "L'une des équations donne directement une coordonnée du point : remplace-la dans l'autre équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"m": "2",
+				"p": "5"
+			},
+			"answers": ["-3", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"m": "2",
+				"p": "5"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation x = … donne directement l'abscisse du point."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"m": "2",
+				"p": "5"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est l'abscisse du point : l'ordonnée se calcule avec l'autre équation."
+			}
+		},
+		{
+			"description": "Signe du produit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"m": "2",
+				"p": "5"
+			},
+			"answers": ["-3", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"m": "3",
+				"p": "-2"
+			},
+			"answers": ["2", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée prise pour l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"m": "3",
+				"p": "-2"
+			},
+			"answers": ["10", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation y = … donne l'ordonnée du point : c'est y qu'il faut remplacer."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"m": "3",
+				"p": "-2"
+			},
+			"answers": ["\\frac{2}{3}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"m": "3",
+				"p": "-2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation y = … donne directement l'ordonnée du point."
+			}
+		}
+	]
+}

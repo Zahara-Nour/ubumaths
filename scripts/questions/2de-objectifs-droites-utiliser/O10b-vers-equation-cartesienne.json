@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-312"
+	},
+	"title": "Passer d'une équation cartésienne à l'équation réduite, et inversement : cas 2",
+	"description": "Vers une équation cartésienne.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation réduite $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(abs(n),q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}x-{{q}}y{{eval:q*p;+}}=0",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}x+{{q}}y{{eval:q*p;+}}=0",
+							"label": "Signe de y",
+							"message": "Vérifie le signe du terme en y : il change de membre, donc de signe."
+						},
+						{
+							"answer": "{{n}}x-{{q}}y{{p;+}}=0",
+							"label": "Terme constant non multiplié",
+							"message": "Quand on multiplie par le dénominateur, on multiplie tous les termes, le terme constant aussi."
+						},
+						{
+							"answer": "{{n}}x-y{{p;+}}=0",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur a disparu : il faut multiplier les deux membres."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "cartesienne"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par ${{q}}$ : ${{q}}y={{n}}x{{eval:q*p;+}}$.",
+					"On met tout dans le même membre : ${{n}}x-{{q}}y{{eval:q*p;+}}=0$."
+				]
+			},
+			"hint": "Mets tous les termes dans le même membre. Tu peux d'abord multiplier par le dénominateur pour n'avoir que des entiers."
+		},
+		{
+			"statement": "La droite $d$ a pour équation réduite $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{if:r<0|-|+}}\\dfrac{ {{eval:abs(r)}} }{ {{q}} }$.\n\nUne équation cartésienne de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(abs(n),q) == 1", "gcd(abs(r),q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}x-{{q}}y{{eval:r;+}}=0",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}x+{{q}}y{{eval:r;+}}=0",
+							"label": "Signe de y",
+							"message": "Vérifie le signe du terme en y : il change de membre, donc de signe."
+						},
+						{
+							"answer": "{{n}}x-y{{eval:r;+}}=0",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur a disparu : il faut multiplier les deux membres."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "cartesienne"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par ${{q}}$ : ${{q}}y={{n}}x{{r;+}}$.",
+					"On met tout dans le même membre : ${{n}}x-{{q}}y{{r;+}}=0$."
+				]
+			},
+			"hint": "Mets tous les termes dans le même membre. Tu peux d'abord multiplier par le dénominateur pour n'avoir que des entiers."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "4"
+			},
+			"answers": ["-2x-3y+12=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de y",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "4"
+			},
+			"answers": ["-2x+3y+12=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du terme en y : il change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Terme constant non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "4"
+			},
+			"answers": ["-2x-3y+4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on multiplie par le dénominateur, on multiplie tous les termes, le terme constant aussi."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "4"
+			},
+			"answers": ["-2x-y+4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a disparu : il faut multiplier les deux membres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"n": "3",
+				"r": "-2"
+			},
+			"answers": ["3x-5y-2=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de y",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"n": "3",
+				"r": "-2"
+			},
+			"answers": ["3x+5y-2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du terme en y : il change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"n": "3",
+				"r": "-2"
+			},
+			"answers": ["3x-y-2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a disparu : il faut multiplier les deux membres."
+			}
+		}
+	]
+}

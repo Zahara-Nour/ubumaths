@@ -1,0 +1,163 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-443"
+	},
+	"title": "Trouver un vecteur directeur d'une droite avec son équation : cas 3",
+	"description": "x = k ou y = k.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation $x={{k}}$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(0;1)",
+					"expectedErrors": [
+						{
+							"answer": "(1;0)",
+							"label": "Vecteur horizontal",
+							"message": "Ce vecteur est horizontal : ici, tous les points ont la même abscisse, la droite est verticale."
+						},
+						{
+							"answer": "({{k}};1)",
+							"label": "Nombre de l'équation",
+							"message": "Ce nombre est l'abscisse des points : il ne donne pas la direction."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont l'abscisse ${{k}}$ : la droite est verticale.",
+					"Donc $\\vec{u}\\begin{pmatrix}0\\\\1\\end{pmatrix}$ convient, comme tout vecteur non nul colinéaire."
+				]
+			},
+			"hint": "Choisis deux points de $d$ : quel déplacement fait passer de l'un à l'autre ?"
+		},
+		{
+			"statement": "La droite $d$ a pour équation $y={{k}}$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(1;0)",
+					"expectedErrors": [
+						{
+							"answer": "(0;1)",
+							"label": "Vecteur vertical",
+							"message": "Ce vecteur est vertical : ici, tous les points ont la même ordonnée, la droite est horizontale."
+						},
+						{
+							"answer": "(1;{{k}})",
+							"label": "Nombre de l'équation",
+							"message": "Ce nombre est l'ordonnée des points : il ne donne pas la direction."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont l'ordonnée ${{k}}$ : la droite est horizontale.",
+					"Donc $\\vec{u}\\begin{pmatrix}1\\\\0\\end{pmatrix}$ convient, comme tout vecteur non nul colinéaire."
+				]
+			},
+			"hint": "Choisis deux points de $d$ : quel déplacement fait passer de l'un à l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["(0;1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur horizontal",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["(1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est horizontal : ici, tous les points ont la même abscisse, la droite est verticale."
+			}
+		},
+		{
+			"description": "Nombre de l'équation",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["(4;1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est l'abscisse des points : il ne donne pas la direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["(1;0)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur vertical",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["(0;1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur est vertical : ici, tous les points ont la même ordonnée, la droite est horizontale."
+			}
+		},
+		{
+			"description": "Nombre de l'équation",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["(1;-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est l'ordonnée des points : il ne donne pas la direction."
+			}
+		}
+	]
+}

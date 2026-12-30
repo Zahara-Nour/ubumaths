@@ -1,0 +1,234 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-313"
+	},
+	"title": "Calculer la pente d'une droite passant par deux points : cas 1",
+	"description": "Pente entière ou fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nLa pente de la droite $(AB)$ est $m=?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:k*dx"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+dx"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+dy"
+				}
+			],
+			"conditions": ["ax != 0", "ay != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:dy/dx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dx/dy}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : la pente est l'écart des ordonnées divisé par l'écart des abscisses."
+						},
+						{
+							"answer": "{{eval:-dy/dx}}",
+							"label": "Différences dans deux ordres",
+							"message": "Vérifie le signe : garde le même ordre pour les ordonnées et pour les abscisses."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{by}}-{{ay;()}} }{ {{bx}}-{{ax;()}} }=\\dfrac{ {{dy}} }{ {{dx}} }={{eval:dy/dx}}$."
+				]
+			},
+			"hint": "La pente est l'écart des ordonnées divisé par l'écart des abscisses, dans le même ordre."
+		},
+		{
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nLa pente de la droite $(AB)$ est $m=?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "dy",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+dx"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+dy"
+				}
+			],
+			"conditions": ["mod(abs(dy),abs(dx)) != 0", "ax != 0", "ay != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:dy/dx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dx/dy}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : la pente est l'écart des ordonnées divisé par l'écart des abscisses."
+						},
+						{
+							"answer": "{{eval:-dy/dx}}",
+							"label": "Différences dans deux ordres",
+							"message": "Vérifie le signe : garde le même ordre pour les ordonnées et pour les abscisses."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{by}}-{{ay;()}} }{ {{bx}}-{{ax;()}} }=\\dfrac{ {{dy}} }{ {{dx}} }={{eval:dy/dx}}$."
+				]
+			},
+			"hint": "La pente est l'écart des ordonnées divisé par l'écart des abscisses, dans le même ordre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-4",
+				"dx": "-2",
+				"k": "3",
+				"dy": "-6",
+				"bx": "-1",
+				"by": "-10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-4",
+				"dx": "-2",
+				"k": "3",
+				"dy": "-6",
+				"bx": "-1",
+				"by": "-10"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : la pente est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Différences dans deux ordres",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-4",
+				"dx": "-2",
+				"k": "3",
+				"dy": "-6",
+				"bx": "-1",
+				"by": "-10"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : garde le même ordre pour les ordonnées et pour les abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"dx": "6",
+				"dy": "-4",
+				"bx": "3",
+				"by": "1"
+			},
+			"answers": ["-\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"dx": "6",
+				"dy": "-4",
+				"bx": "3",
+				"by": "1"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : la pente est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Différences dans deux ordres",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"dx": "6",
+				"dy": "-4",
+				"bx": "3",
+				"by": "1"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : garde le même ordre pour les ordonnées et pour les abscisses."
+			}
+		}
+	]
+}

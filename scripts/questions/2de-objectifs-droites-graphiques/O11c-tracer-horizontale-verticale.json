@@ -1,0 +1,119 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-316"
+	},
+	"title": "Tracer une droite avec son équation réduite : cas 3",
+	"description": "y = k ou x = k.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation $y={{k}}$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: y = {{k}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont l'ordonnée ${{eval:k}}$ : la droite est horizontale.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{eval:k}}   bleu   nom=d\npoints: A({{eval:0}} ; {{eval:k}}), B({{eval:3}} ; {{eval:k}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Cherche deux points dont les coordonnées vérifient l'équation : que valent toujours leur abscisse, ou leur ordonnée ?"
+		},
+		{
+			"statement": "La droite $d$ a pour équation $x={{k}}$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: x = {{k}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont l'abscisse ${{eval:k}}$ : la droite est verticale.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nasymptotes: x={{eval:k}}\npoints: A({{eval:k}} ; {{eval:0}}), B({{eval:k}} ; {{eval:3}})\ntaille: moyenne\ndescription: Droite verticale d, en pointillés, et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Cherche deux points dont les coordonnées vérifient l'équation : que valent toujours leur abscisse, ou leur ordonnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0;3/3;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : droite verticale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3;0/3;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite par l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0;0/1;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["-2;0/-2;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : droite horizontale",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["0;-2/3;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite par l'origine",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["0;0/1;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

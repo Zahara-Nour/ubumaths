@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-312"
+	},
+	"title": "Trouver la coordonnée manquante d'un point d'une droite : cas 4",
+	"description": "Les points où la droite coupe les axes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ coupe l'axe des ordonnées en $A(0\\,;\\,?)$ et l'axe des abscisses en $B(?\\,;\\,0)$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..12;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-c/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/b}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le terme constant change de membre, donc de signe."
+						},
+						{
+							"answer": "{{eval:-c}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le coefficient de y."
+						},
+						{
+							"answer": "{{eval:-c/a}}",
+							"label": "Points échangés",
+							"message": "C'est l'abscisse de B : pour A, on remplace x par 0."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:-c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/a}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le terme constant change de membre, donc de signe."
+						},
+						{
+							"answer": "{{eval:-c}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le coefficient de x."
+						},
+						{
+							"answer": "{{eval:-c/b}}",
+							"label": "Points échangés",
+							"message": "C'est l'ordonnée de A : pour B, on remplace y par 0."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=0$ : ${{b}}y{{c;+}}=0$, donc $y={{eval:-c/b}}$ et $A(0\\,;\\,{{eval:-c/b}})$.",
+					"Pour $y=0$ : ${{a}}x{{c;+}}=0$, donc $x={{eval:-c/a}}$ et $B({{eval:-c/a}}\\,;\\,0)$."
+				]
+			},
+			"hint": "Sur l'axe des ordonnées, l'abscisse vaut $0$ ; sur l'axe des abscisses, c'est l'ordonnée qui vaut $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6"
+			},
+			"answers": ["2", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6"
+			},
+			"answers": ["-2", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le terme constant change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6"
+			},
+			"answers": ["-6", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de y."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse de B : pour A, on remplace x par 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le terme constant change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6"
+			},
+			"answers": ["2", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de x."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée de A : pour B, on remplace y par 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["-2", "\\frac{5}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["2", "\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le terme constant change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["-10", "\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de y."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["\\frac{5}{2}", "\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse de B : pour A, on remplace x par 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["-2", "-\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le terme constant change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["-2", "-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de x."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée de A : pour B, on remplace y par 0."
+			}
+		}
+	]
+}

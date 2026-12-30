@@ -1,0 +1,402 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-319"
+	},
+	"title": "Résoudre un problème de géométrie avec des équations de droites : cas 2",
+	"description": "Le point où la parallèle à un côté coupe une autre droite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{eval:xa}}\\,;\\,{{eval:ya}})$, $B({{eval:xb}}\\,;\\,{{eval:yb}})$ et $C({{eval:xc}}\\,;\\,{{eval:yc}})$, et la droite $d$ d'équation $y={{eval:m2}}x{{eval:p2;+}}$.\n\nLa parallèle à $(BC)$ passant par $A$ coupe $d$ en $M$.\n\n$$M(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-4..4"
+				},
+				{
+					"name": "y0",
+					"expression": "-4..4"
+				},
+				{
+					"name": "m1",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "m2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "xb",
+					"expression": "-4..4"
+				},
+				{
+					"name": "yb",
+					"expression": "-4..4"
+				},
+				{
+					"name": "xa",
+					"expression": "eval:x0+s"
+				},
+				{
+					"name": "ya",
+					"expression": "eval:y0+s*m1"
+				},
+				{
+					"name": "xc",
+					"expression": "eval:xb+k"
+				},
+				{
+					"name": "yc",
+					"expression": "eval:yb+k*m1"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:y0-m1*x0"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:y0-m2*x0"
+				},
+				{
+					"name": "p3",
+					"expression": "eval:yb-m1*xb"
+				}
+			],
+			"conditions": [
+				"m1 != m2",
+				"x0 != 0",
+				"y0 != 0",
+				"p1 != 0",
+				"p2 != 0",
+				"p3 != p1",
+				"abs(ya) <= 9",
+				"xa != 0",
+				"ya != yb || xa != xb",
+				"ya != yc || xa != xc",
+				"(x0) - (-x0) != 0",
+				"(x0) - ((p2-p3)/(m1-m2)) != 0",
+				"(-x0) - ((p2-p3)/(m1-m2)) != 0",
+				"(y0) - (m2*(p2-p3)/(m1-m2)+p2) != 0",
+				"(y0) - (m1*x0+p2) != 0",
+				"(m2*(p2-p3)/(m1-m2)+p2) - (m1*x0+p2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-x0}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : un terme qui change de membre change de signe."
+						},
+						{
+							"answer": "{{eval:(p2-p3)/(m1-m2)}}",
+							"label": "Droite (BC) utilisée",
+							"message": "Tu as cherché où (BC) coupe d : c'est la parallèle passant par A qu'il faut utiliser."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m2*(p2-p3)/(m1-m2)+p2}}",
+							"label": "Droite (BC) utilisée",
+							"message": "Tu as cherché où (BC) coupe d : c'est la parallèle passant par A qu'il faut utiliser."
+						},
+						{
+							"answer": "{{eval:m1*x0+p2}}",
+							"label": "Équations mélangées",
+							"message": "Tu as mélangé les deux équations : calcule y avec une seule des deux."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente de $(BC)$ est $\\dfrac{y_C-y_B}{x_C-x_B}={{eval:m1}}$. La parallèle a la même pente.",
+					"Elle passe par $A$ : ${{eval:ya}}={{eval:m1}}\\times{{eval:xa;()}}+p$, donc $p={{eval:p1}}$. Son équation est $y={{eval:m1}}x{{eval:p1;+}}$.",
+					"On résout ${{eval:m1}}x{{eval:p1;+}}={{eval:m2}}x{{eval:p2;+}}$ : $x={{eval:x0}}$, puis $y={{eval:y0}}$."
+				]
+			},
+			"hint": "Trouve d'abord une équation de la parallèle : elle a la même pente que $(BC)$ et passe par $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-1",
+				"m1": "2",
+				"m2": "-1",
+				"s": "-1",
+				"k": "2",
+				"xb": "-3",
+				"yb": "0",
+				"xa": "1",
+				"ya": "-3",
+				"xc": "-1",
+				"yc": "4",
+				"p1": "-5",
+				"p2": "1",
+				"p3": "6"
+			},
+			"answers": ["2", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-1",
+				"m1": "2",
+				"m2": "-1",
+				"s": "-1",
+				"k": "2",
+				"xb": "-3",
+				"yb": "0",
+				"xa": "1",
+				"ya": "-3",
+				"xc": "-1",
+				"yc": "4",
+				"p1": "-5",
+				"p2": "1",
+				"p3": "6"
+			},
+			"answers": ["-2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Droite (BC) utilisée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-1",
+				"m1": "2",
+				"m2": "-1",
+				"s": "-1",
+				"k": "2",
+				"xb": "-3",
+				"yb": "0",
+				"xa": "1",
+				"ya": "-3",
+				"xc": "-1",
+				"yc": "4",
+				"p1": "-5",
+				"p2": "1",
+				"p3": "6"
+			},
+			"answers": ["-\\frac{5}{3}", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché où (BC) coupe d : c'est la parallèle passant par A qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Droite (BC) utilisée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-1",
+				"m1": "2",
+				"m2": "-1",
+				"s": "-1",
+				"k": "2",
+				"xb": "-3",
+				"yb": "0",
+				"xa": "1",
+				"ya": "-3",
+				"xc": "-1",
+				"yc": "4",
+				"p1": "-5",
+				"p2": "1",
+				"p3": "6"
+			},
+			"answers": ["2", "\\frac{8}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché où (BC) coupe d : c'est la parallèle passant par A qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Équations mélangées",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-1",
+				"m1": "2",
+				"m2": "-1",
+				"s": "-1",
+				"k": "2",
+				"xb": "-3",
+				"yb": "0",
+				"xa": "1",
+				"ya": "-3",
+				"xc": "-1",
+				"yc": "4",
+				"p1": "-5",
+				"p2": "1",
+				"p3": "6"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mélangé les deux équations : calcule y avec une seule des deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "3",
+				"m1": "-2",
+				"m2": "3",
+				"s": "2",
+				"k": "1",
+				"xb": "0",
+				"yb": "4",
+				"xa": "1",
+				"ya": "-1",
+				"xc": "1",
+				"yc": "2",
+				"p1": "1",
+				"p2": "6",
+				"p3": "4"
+			},
+			"answers": ["-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "3",
+				"m1": "-2",
+				"m2": "3",
+				"s": "2",
+				"k": "1",
+				"xb": "0",
+				"yb": "4",
+				"xa": "1",
+				"ya": "-1",
+				"xc": "1",
+				"yc": "2",
+				"p1": "1",
+				"p2": "6",
+				"p3": "4"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Droite (BC) utilisée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "3",
+				"m1": "-2",
+				"m2": "3",
+				"s": "2",
+				"k": "1",
+				"xb": "0",
+				"yb": "4",
+				"xa": "1",
+				"ya": "-1",
+				"xc": "1",
+				"yc": "2",
+				"p1": "1",
+				"p2": "6",
+				"p3": "4"
+			},
+			"answers": ["-\\frac{2}{5}", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché où (BC) coupe d : c'est la parallèle passant par A qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Droite (BC) utilisée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "3",
+				"m1": "-2",
+				"m2": "3",
+				"s": "2",
+				"k": "1",
+				"xb": "0",
+				"yb": "4",
+				"xa": "1",
+				"ya": "-1",
+				"xc": "1",
+				"yc": "2",
+				"p1": "1",
+				"p2": "6",
+				"p3": "4"
+			},
+			"answers": ["-1", "\\frac{24}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché où (BC) coupe d : c'est la parallèle passant par A qu'il faut utiliser."
+			}
+		},
+		{
+			"description": "Équations mélangées",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "3",
+				"m1": "-2",
+				"m2": "3",
+				"s": "2",
+				"k": "1",
+				"xb": "0",
+				"yb": "4",
+				"xa": "1",
+				"ya": "-1",
+				"xc": "1",
+				"yc": "2",
+				"p1": "1",
+				"p2": "6",
+				"p3": "4"
+			},
+			"answers": ["-1", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mélangé les deux équations : calcule y avec une seule des deux."
+			}
+		}
+	]
+}

@@ -1,0 +1,110 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-316"
+	},
+	"title": "Tracer une droite avec son équation réduite : cas 2",
+	"description": "Pente en fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: y = {{n}}/{{q}}x + {{p}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["gcd(abs(n),q) == 1", "abs(p+n) <= 6"],
+			"correction": {
+				"steps": [
+					"Pour $x=0$, $y={{p}}$ : la droite passe par $A(0\\,;\\,{{p}})$.",
+					"La pente est ${{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }$ : quand on avance de ${{q}}$, on {{if:n>0|monte|descend}} de ${{eval:abs(n)}}$. On arrive en $B({{q}}\\,;\\,{{eval:p+n}})$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*x+({{p}})   bleu   nom=d\npoints: A({{eval:0}} ; {{eval:p}}), B({{eval:q}} ; {{eval:p+n}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Pars du point de la droite sur l'axe des ordonnées, puis avance du dénominateur de la pente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste 1",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["0;1/3;-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste 2",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["-3;3/6;-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["0;1/2;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["0;1/3;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"p": "1"
+			},
+			"answers": ["0;1/1;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

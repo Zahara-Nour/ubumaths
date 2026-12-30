@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-445"
+	},
+	"title": "Tracer une droite avec une équation cartésienne : cas 2",
+	"description": "x ou y absent de l'équation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation ${{b}}y{{c;+}}=0$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{b}}y + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-b*k"
+				}
+			],
+			"conditions": ["abs(c) >= 6 || abs(k) < 6"],
+			"correction": {
+				"steps": [
+					"${{b}}y={{eval:-c}}$, donc $y={{k}}$. Tous les points de $d$ ont l'ordonnée ${{eval:k}}$ : la droite est horizontale.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{eval:k}}   bleu   nom=d\npoints: A({{eval:0}} ; {{eval:k}}), B({{eval:3}} ; {{eval:k}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Cherche deux points dont les coordonnées vérifient l'équation : que valent toujours leur abscisse, ou leur ordonnée ?"
+		},
+		{
+			"statement": "La droite $d$ a pour équation ${{a}}x{{c;+}}=0$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{a}}x + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-a*k"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"${{a}}x={{eval:-c}}$, donc $x={{k}}$. Tous les points de $d$ ont l'abscisse ${{eval:k}}$ : la droite est verticale.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nasymptotes: x={{eval:k}}\npoints: A({{eval:k}} ; {{eval:0}}), B({{eval:k}} ; {{eval:3}})\ntaille: moyenne\ndescription: Droite verticale d, en pointillés, et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Cherche deux points dont les coordonnées vérifient l'équation : que valent toujours leur abscisse, ou leur ordonnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste 1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["0;3/3;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["0;-3/3;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite verticale",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["3;0/3;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"k": "3"
+			},
+			"answers": ["0;6/3;6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2"
+			},
+			"answers": ["-2;0/-2;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2"
+			},
+			"answers": ["2;0/2;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite horizontale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2"
+			},
+			"answers": ["0;-2/3;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2"
+			},
+			"answers": ["-6;0/-6;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

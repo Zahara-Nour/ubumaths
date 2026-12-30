@@ -1,0 +1,266 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-317"
+	},
+	"title": "Dire si trois points sont alignés",
+	"description": "Coordonnées seules, méthode au choix.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$.\n\nCoche les coordonnées de tous les points alignés avec $A$ et $B$.\n\n```choix\nplusieurs: oui\n- $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$\n- $({{eval:xa+(3*u)}}\\,;\\,{{eval:ya+(3*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v+1)}})$\n- $({{eval:xa+(v)}}\\,;\\,{{eval:ya+(u)}})$\n- $({{eval:xa+(u)}}\\,;\\,{{eval:ya+(-v)}})$\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "u",
+					"expression": "1"
+				},
+				{
+					"name": "v",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [
+				"abs(u) != abs(v)",
+				"(xa+(-1*u)-(xa+(3*u)))*(xa+(-1*u)-(xa+(3*u)))+(ya+(-1*v)-(ya+(3*v)))*(ya+(-1*v)-(ya+(3*v))) != 0",
+				"(xa+(-1*u)-(xa+(2*u)))*(xa+(-1*u)-(xa+(2*u)))+(ya+(-1*v)-(ya+(2*v+1)))*(ya+(-1*v)-(ya+(2*v+1))) != 0",
+				"(xa+(-1*u)-(xa+(v)))*(xa+(-1*u)-(xa+(v)))+(ya+(-1*v)-(ya+(u)))*(ya+(-1*v)-(ya+(u))) != 0",
+				"(xa+(-1*u)-(xa+(u)))*(xa+(-1*u)-(xa+(u)))+(ya+(-1*v)-(ya+(-v)))*(ya+(-1*v)-(ya+(-v))) != 0",
+				"(xa+(3*u)-(xa+(2*u)))*(xa+(3*u)-(xa+(2*u)))+(ya+(3*v)-(ya+(2*v+1)))*(ya+(3*v)-(ya+(2*v+1))) != 0",
+				"(xa+(3*u)-(xa+(v)))*(xa+(3*u)-(xa+(v)))+(ya+(3*v)-(ya+(u)))*(ya+(3*v)-(ya+(u))) != 0",
+				"(xa+(3*u)-(xa+(u)))*(xa+(3*u)-(xa+(u)))+(ya+(3*v)-(ya+(-v)))*(ya+(3*v)-(ya+(-v))) != 0",
+				"(xa+(2*u)-(xa+(v)))*(xa+(2*u)-(xa+(v)))+(ya+(2*v+1)-(ya+(u)))*(ya+(2*v+1)-(ya+(u))) != 0",
+				"(xa+(2*u)-(xa+(u)))*(xa+(2*u)-(xa+(u)))+(ya+(2*v+1)-(ya+(-v)))*(ya+(2*v+1)-(ya+(-v))) != 0",
+				"(xa+(v)-(xa+(u)))*(xa+(v)-(xa+(u)))+(ya+(u)-(ya+(-v)))*(ya+(u)-(ya+(-v))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Presque aligné",
+							"message": "Ce point est tout près de la droite, mais pas dessus : vérifie par le calcul."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "Le déplacement à partir de A est échangé : horizontal et vertical ne jouent pas le même rôle."
+						},
+						{
+							"answer": "4",
+							"label": "Mauvais sens",
+							"message": "La droite qui passe par A et ce point monte quand (AB) descend, ou l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente de $(AB)$ est $\\dfrac{ {{v}} }{ {{u}} }={{eval:v/u}}$.",
+					"Pour $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$ et $({{eval:xa+(3*u)}}\\,;\\,{{eval:ya+(3*v)}})$, la pente calculée à partir de $A$ est aussi ${{eval:v/u}}$ : ces points sont alignés avec $A$ et $B$.",
+					"Pour les trois autres points, on trouve une pente différente."
+				]
+			},
+			"hint": "Compare la pente de $(AB)$ à celle de la droite qui passe par $A$ et le point proposé. Tu peux aussi utiliser une équation de $(AB)$ ou des vecteurs."
+		},
+		{
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$.\n\nCoche les coordonnées de tous les points alignés avec $A$ et $B$.\n\n```choix\nplusieurs: oui\n- $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v+1)}})$\n- $({{eval:xa+(v)}}\\,;\\,{{eval:ya+(u)}})$\n- $({{eval:xa+(u)}}\\,;\\,{{eval:ya+(-v)}})$\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [
+				"gcd(u,abs(v)) == 1",
+				"abs(u) != abs(v)",
+				"(xa+(-1*u)-(xa+(2*u)))*(xa+(-1*u)-(xa+(2*u)))+(ya+(-1*v)-(ya+(2*v)))*(ya+(-1*v)-(ya+(2*v))) != 0",
+				"(xa+(-1*u)-(xa+(2*u)))*(xa+(-1*u)-(xa+(2*u)))+(ya+(-1*v)-(ya+(2*v+1)))*(ya+(-1*v)-(ya+(2*v+1))) != 0",
+				"(xa+(-1*u)-(xa+(v)))*(xa+(-1*u)-(xa+(v)))+(ya+(-1*v)-(ya+(u)))*(ya+(-1*v)-(ya+(u))) != 0",
+				"(xa+(-1*u)-(xa+(u)))*(xa+(-1*u)-(xa+(u)))+(ya+(-1*v)-(ya+(-v)))*(ya+(-1*v)-(ya+(-v))) != 0",
+				"(xa+(2*u)-(xa+(2*u)))*(xa+(2*u)-(xa+(2*u)))+(ya+(2*v)-(ya+(2*v+1)))*(ya+(2*v)-(ya+(2*v+1))) != 0",
+				"(xa+(2*u)-(xa+(v)))*(xa+(2*u)-(xa+(v)))+(ya+(2*v)-(ya+(u)))*(ya+(2*v)-(ya+(u))) != 0",
+				"(xa+(2*u)-(xa+(u)))*(xa+(2*u)-(xa+(u)))+(ya+(2*v)-(ya+(-v)))*(ya+(2*v)-(ya+(-v))) != 0",
+				"(xa+(2*u)-(xa+(v)))*(xa+(2*u)-(xa+(v)))+(ya+(2*v+1)-(ya+(u)))*(ya+(2*v+1)-(ya+(u))) != 0",
+				"(xa+(2*u)-(xa+(u)))*(xa+(2*u)-(xa+(u)))+(ya+(2*v+1)-(ya+(-v)))*(ya+(2*v+1)-(ya+(-v))) != 0",
+				"(xa+(v)-(xa+(u)))*(xa+(v)-(xa+(u)))+(ya+(u)-(ya+(-v)))*(ya+(u)-(ya+(-v))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Presque aligné",
+							"message": "Ce point est tout près de la droite, mais pas dessus : vérifie par le calcul."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées échangées",
+							"message": "Le déplacement à partir de A est échangé : horizontal et vertical ne jouent pas le même rôle."
+						},
+						{
+							"answer": "4",
+							"label": "Mauvais sens",
+							"message": "La droite qui passe par A et ce point monte quand (AB) descend, ou l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente de $(AB)$ est $\\dfrac{ {{v}} }{ {{u}} }={{eval:v/u}}$.",
+					"Pour $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$ et $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v)}})$, la pente calculée à partir de $A$ est aussi ${{eval:v/u}}$ : ces points sont alignés avec $A$ et $B$.",
+					"Pour les trois autres points, on trouve une pente différente."
+				]
+			},
+			"hint": "Compare la pente de $(AB)$ à celle de la droite qui passe par $A$ et le point proposé. Tu peux aussi utiliser une équation de $(AB)$ ou des vecteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "1",
+				"v": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Presque aligné",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "1",
+				"v": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la droite, mais pas dessus : vérifie par le calcul."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "1",
+				"v": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déplacement à partir de A est échangé : horizontal et vertical ne jouent pas le même rôle."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "1",
+				"v": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite qui passe par A et ce point monte quand (AB) descend, ou l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "3",
+				"v": "-2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Presque aligné",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "3",
+				"v": "-2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est tout près de la droite, mais pas dessus : vérifie par le calcul."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "3",
+				"v": "-2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déplacement à partir de A est échangé : horizontal et vertical ne jouent pas le même rôle."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "4",
+				"u": "3",
+				"v": "-2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite qui passe par A et ce point monte quand (AB) descend, ou l'inverse."
+			}
+		}
+	]
+}

@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-441"
+	},
+	"title": "Trouver une équation de la parallèle à une droite passant par un point : cas 3",
+	"description": "La droite est donnée par deux points.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$, $B({{xb}}\\,;\\,{{yb}})$ et $C({{xc}}\\,;\\,{{yc}})$. La droite $d$ passe par $A$ et est parallèle à la droite $(BC)$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "xb",
+					"expression": "-6..6"
+				},
+				{
+					"name": "yb",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "dy",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "xc",
+					"expression": "eval:xb+dx"
+				},
+				{
+					"name": "yc",
+					"expression": "eval:yb+dy"
+				}
+			],
+			"conditions": [
+				"xa != 0",
+				"ya != 0",
+				"xa != ya",
+				"abs(dx) != abs(dy)",
+				"dx*ya-dy*xa != 0",
+				"dx*(yb-ya)-dy*(xb-xa) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ya)-(dy)*(xa);+}}=0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(yb)-(dy)*(xb);+}}=0",
+							"label": "Équation de (BC)",
+							"message": "C'est une équation de la droite (BC) : la parallèle doit passer par A."
+						},
+						{
+							"answer": "{{eval:dx}}x{{eval:-(dy);+}}y{{eval:(dy)*(ya)-(dx)*(xa);+}}=0",
+							"label": "Pente renversée",
+							"message": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+						},
+						{
+							"answer": "{{eval:-dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ya)-(-dy)*(xa);+}}=0",
+							"label": "Signe de la pente",
+							"message": "Vérifie le signe de la pente : garde le même ordre pour les ordonnées et les abscisses."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites sont parallèles, elles ont la même pente : $m=\\dfrac{y_C-y_B}{x_C-x_B}=\\dfrac{ {{dy}} }{ {{dx}} }={{eval:dy/dx}}$.",
+					"$A$ est sur $d$ : ${{ya}}={{eval:dy/dx}}\\times{{xa;()}}+p$, donc $p={{eval:ya-dy/dx*xa}}$.",
+					"Une équation de $d$ est $y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}$."
+				]
+			},
+			"hint": "Deux droites parallèles ont la même pente ou des vecteurs directeurs colinéaires. Il reste à passer par $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "4",
+				"xb": "-2",
+				"yb": "3",
+				"dx": "2",
+				"dy": "-6",
+				"xc": "0",
+				"yc": "-3"
+			},
+			"answers": ["-6x-2y+14=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de (BC)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "4",
+				"xb": "-2",
+				"yb": "3",
+				"dx": "2",
+				"dy": "-6",
+				"xc": "0",
+				"yc": "-3"
+			},
+			"answers": ["-6x-2y-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une équation de la droite (BC) : la parallèle doit passer par A."
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "4",
+				"xb": "-2",
+				"yb": "3",
+				"dx": "2",
+				"dy": "-6",
+				"xc": "0",
+				"yc": "-3"
+			},
+			"answers": ["2x+6y-26=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "4",
+				"xb": "-2",
+				"yb": "3",
+				"dx": "2",
+				"dy": "-6",
+				"xc": "0",
+				"yc": "-3"
+			},
+			"answers": ["6x-2y+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la pente : garde le même ordre pour les ordonnées et les abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "2",
+				"xb": "0",
+				"yb": "-1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "3",
+				"yc": "1"
+			},
+			"answers": ["2x-3y+12=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de (BC)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "2",
+				"xb": "0",
+				"yb": "-1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "3",
+				"yc": "1"
+			},
+			"answers": ["2x-3y-3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une équation de la droite (BC) : la parallèle doit passer par A."
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "2",
+				"xb": "0",
+				"yb": "-1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "3",
+				"yc": "1"
+			},
+			"answers": ["3x-2y+13=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "2",
+				"xb": "0",
+				"yb": "-1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "3",
+				"yc": "1"
+			},
+			"answers": ["-2x-3y+0=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la pente : garde le même ordre pour les ordonnées et les abscisses."
+			}
+		}
+	]
+}
