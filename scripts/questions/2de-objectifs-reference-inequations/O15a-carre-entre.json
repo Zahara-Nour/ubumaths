@@ -56,7 +56,7 @@
 				"steps": [
 					"L'équation $x^2={{eval:n^2}}$ a deux solutions : $-{{n}}$ et ${{n}}$.",
 					"On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
-					"```courbe\nx: {{eval:-ceil({{n}})-2}} ; {{eval:ceil({{n}})+2}}\ny: -3 ; {{eval:n^2+6}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:n^2}}   rouge   pointillé\nh(x) = x^2 sur ]-({{n}}) ; {{n}}[   vert\nt(x) = 0 sur ]-({{n}}) ; {{n}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-ceil({{n}})-2}} ; {{eval:ceil({{n}})+2}}\ny: -3 ; {{eval:n^2+6}}\ngrille: 1 ; 2\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:n^2}}   rouge   pointillé\nh(x) = x^2 sur ]-({{n}}) ; {{n}}[   vert\nt(x) = 0 sur ]-({{n}}) ; {{n}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left]-{{n}}\\,;{{n}}\\right[$"
 				]
 			},
@@ -104,7 +104,7 @@
 				"steps": [
 					"L'équation $x^2={{eval:n^2}}$ a deux solutions : $-{{n}}$ et ${{n}}$.",
 					"On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
-					"```courbe\nx: {{eval:-ceil({{n}})-2}} ; {{eval:ceil({{n}})+2}}\ny: -3 ; {{eval:n^2+6}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:n^2}}   rouge   pointillé\nh(x) = x^2 sur [-({{n}}) ; {{n}}]   vert\nt(x) = 0 sur [-({{n}}) ; {{n}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-ceil({{n}})-2}} ; {{eval:ceil({{n}})+2}}\ny: -3 ; {{eval:n^2+6}}\ngrille: 1 ; 2\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:n^2}}   rouge   pointillé\nh(x) = x^2 sur [-({{n}}) ; {{n}}]   vert\nt(x) = 0 sur [-({{n}}) ; {{n}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left[-{{n}}\\,;{{n}}\\right]$"
 				]
 			},
@@ -152,7 +152,7 @@
 				"steps": [
 					"L'équation $x^2={{k}}$ a deux solutions : $-\\sqrt{ {{k}} }$ et $\\sqrt{ {{k}} }$.",
 					"On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
-					"```courbe\nx: {{eval:-ceil(sqrt({{k}}))-2}} ; {{eval:ceil(sqrt({{k}}))+2}}\ny: -2 ; {{eval:k+5}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = x^2 sur ]-(sqrt({{k}})) ; sqrt({{k}})[   vert\nt(x) = 0 sur ]-(sqrt({{k}})) ; sqrt({{k}})[   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-ceil(sqrt({{k}}))-2}} ; {{eval:ceil(sqrt({{k}}))+2}}\ny: -2 ; {{eval:k+5}}\ngrille: 1 ; 2\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = x^2 sur ]-(sqrt({{k}})) ; sqrt({{k}})[   vert\nt(x) = 0 sur ]-(sqrt({{k}})) ; sqrt({{k}})[   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left]-\\sqrt{ {{k}} }\\,;\\sqrt{ {{k}} }\\right[$"
 				]
 			},
@@ -200,7 +200,7 @@
 				"steps": [
 					"L'équation $x^2={{k}}$ a deux solutions : $-\\sqrt{ {{k}} }$ et $\\sqrt{ {{k}} }$.",
 					"On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
-					"```courbe\nx: {{eval:-ceil(sqrt({{k}}))-2}} ; {{eval:ceil(sqrt({{k}}))+2}}\ny: -2 ; {{eval:k+5}}\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = x^2 sur [-(sqrt({{k}})) ; sqrt({{k}})]   vert\nt(x) = 0 sur [-(sqrt({{k}})) ; sqrt({{k}})]   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-ceil(sqrt({{k}}))-2}} ; {{eval:ceil(sqrt({{k}}))+2}}\ny: -2 ; {{eval:k+5}}\ngrille: 1 ; 2\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = x^2 sur [-(sqrt({{k}})) ; sqrt({{k}})]   vert\nt(x) = 0 sur [-(sqrt({{k}})) ; sqrt({{k}})]   vert\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left[-\\sqrt{ {{k}} }\\,;\\sqrt{ {{k}} }\\right]$"
 				]
 			},

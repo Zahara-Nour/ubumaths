@@ -55,7 +55,7 @@
 			"correction": {
 				"steps": [
 					"La fonction cube est croissante sur $\\mathbb{R}$, et $(-{{a}})^3=-{{eval:a^3}}$. On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
-					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-100 ; -{{a}}[   vert\nt(x) = 0 sur [-100 ; -{{a}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 10\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-100 ; -{{a}}[   vert\nt(x) = 0 sur [-100 ; -{{a}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left]-\\infty\\,;-{{a}}\\right[$"
 				]
 			},
@@ -102,7 +102,7 @@
 			"correction": {
 				"steps": [
 					"La fonction cube est croissante sur $\\mathbb{R}$, et $(-{{a}})^3=-{{eval:a^3}}$. On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
-					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-100 ; -{{a}}]   vert\nt(x) = 0 sur [-100 ; -{{a}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 10\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-100 ; -{{a}}]   vert\nt(x) = 0 sur [-100 ; -{{a}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left]-\\infty\\,;-{{a}}\\right]$"
 				]
 			},
@@ -149,7 +149,7 @@
 			"correction": {
 				"steps": [
 					"La fonction cube est croissante sur $\\mathbb{R}$, et $(-{{a}})^3=-{{eval:a^3}}$. On garde les abscisses des points de la courbe situés strictement au-dessus de la droite.",
-					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur ]-{{a}} ; 100]   vert\nt(x) = 0 sur ]-{{a}} ; 100]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 10\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur ]-{{a}} ; 100]   vert\nt(x) = 0 sur ]-{{a}} ; 100]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left]-{{a}}\\,;+\\infty\\right[$"
 				]
 			},
@@ -196,7 +196,7 @@
 			"correction": {
 				"steps": [
 					"La fonction cube est croissante sur $\\mathbb{R}$, et $(-{{a}})^3=-{{eval:a^3}}$. On garde les abscisses des points de la courbe situés au-dessus de la droite, points communs compris.",
-					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-{{a}} ; 100]   vert\nt(x) = 0 sur [-{{a}} ; 100]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: {{eval:-a-2}} ; {{eval:a+2}}\ny: {{eval:-a^3-10}} ; {{eval:a^3+10}}\ngrille: 1 ; 10\nf(x) = x^3   bleu   nom=C_f\ng(x) = -{{eval:a^3}}   rouge   pointillé\nh(x) = x^3 sur [-{{a}} ; 100]   vert\nt(x) = 0 sur [-{{a}} ; 100]   vert\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left[-{{a}}\\,;+\\infty\\right[$"
 				]
 			},

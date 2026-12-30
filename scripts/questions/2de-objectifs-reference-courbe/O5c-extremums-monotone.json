@@ -57,7 +57,7 @@
 			"correction": {
 				"steps": [
 					"La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : son minimum est atteint à droite, son maximum à gauche.",
-					"Le minimum est $\\dfrac{1}{ {{b}} }$ et le maximum est $\\dfrac{1}{ {{a}} }$."
+					"Le minimum est $\\dfrac{1}{ {{b}} }$, le maximum $\\dfrac{1}{ {{a}} }$."
 				]
 			},
 			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
@@ -106,7 +106,7 @@
 			"correction": {
 				"steps": [
 					"La fonction inverse est décroissante sur $\\left]-\\infty\\,;0\\right[$ : son minimum est atteint à droite, son maximum à gauche.",
-					"Le minimum est $-\\dfrac{1}{ {{a}} }$ et le maximum est $-\\dfrac{1}{ {{b}} }$."
+					"Le minimum est $-\\dfrac{1}{ {{a}} }$, le maximum $-\\dfrac{1}{ {{b}} }$."
 				]
 			},
 			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
@@ -160,7 +160,7 @@
 			"correction": {
 				"steps": [
 					"La fonction racine carrée est croissante : son minimum est atteint à gauche, son maximum à droite.",
-					"Le minimum est $\\sqrt{ {{eval:a^2}} }={{a}}$ et le maximum est $\\sqrt{ {{eval:b^2}} }={{b}}$."
+					"Le minimum est $\\sqrt{ {{eval:a^2}} }={{a}}$, le maximum $\\sqrt{ {{eval:b^2}} }={{b}}$."
 				]
 			},
 			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
@@ -210,7 +210,7 @@
 			"correction": {
 				"steps": [
 					"La fonction cube est croissante : son minimum est atteint à gauche, son maximum à droite.",
-					"Le minimum est $(-{{a}})^3=-{{eval:a^3}}$ et le maximum est ${{c}}^3={{eval:c^3}}$."
+					"Le minimum est $(-{{a}})^3=-{{eval:a^3}}$, le maximum ${{c}}^3={{eval:c^3}}$."
 				]
 			},
 			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"

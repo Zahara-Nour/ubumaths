@@ -49,7 +49,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La fonction cube est croissante sur $\\mathbb{R}$ : il y a une seule solution. Or $\\left({{a}}\\right)^3={{eval:a^3}}$.",
+					"La fonction cube est croissante sur $\\mathbb{R}$ : il y a une seule solution. Or ${{a}}^3={{eval:a^3}}$.",
 					"$S=\\left\\{{{a}}\\right\\}$"
 				]
 			},
@@ -135,7 +135,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La fonction cube est croissante sur $\\mathbb{R}$ : il y a une seule solution. Or $\\left({{eval:n/10;d}}\\right)^3={{eval:n^3/1000;d}}$.",
+					"La fonction cube est croissante sur $\\mathbb{R}$ : il y a une seule solution. Or ${{eval:n/10;d}}^3={{eval:n^3/1000;d}}$.",
 					"$S=\\left\\{{{eval:n/10;d}}\\right\\}$"
 				]
 			},

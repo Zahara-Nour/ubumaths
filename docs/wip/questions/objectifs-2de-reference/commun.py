@@ -49,7 +49,10 @@ def union(morceaux):
     return '\\cup'.join(f'{g}{u};{v}{d}' for g, u, v, d in morceaux) or VIDE
 
 
+PAS = {'x^2': '1 ; 2', 'sqrt(x)': '2 ; 1', 'x^3': '1 ; 10'}  # à un carreau par unité, la grille devient grise
+
+
 def graphique(formule, x, y, droite, morceaux, description):
     """Courbe, droite y = k en pointillés, partie de la courbe et de l'axe qui convient en vert (`droite` : None = sans)."""
     vert = ''.join(f'\n{h}(x) = {formule} sur {g}{u} ; {v}{d}   vert\n{t}(x) = 0 sur {g}{u} ; {v}{d}   vert' for h, t, (g, u, v, d) in zip('hu', 'tv', morceaux))
-    return courbe(x, y, f'f(x) = {formule}   bleu   nom=C_f' + (f'\ng(x) = {droite}   rouge   pointillé' if droite else '') + vert, description)
+    return courbe(x, y, f'f(x) = {formule}   bleu   nom=C_f' + (f'\ng(x) = {droite}   rouge   pointillé' if droite else '') + vert, description, PAS.get(formule, '1 ; 1'))

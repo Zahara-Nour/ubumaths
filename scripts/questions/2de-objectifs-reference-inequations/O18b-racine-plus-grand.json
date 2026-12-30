@@ -51,7 +51,7 @@
 				"steps": [
 					"$\\sqrt{x}$ existe seulement si $x\\geqslant 0$.",
 					"La fonction racine carrée est croissante et $\\sqrt{ {{eval:k^2}} }={{k}}$. On garde les abscisses des points de la courbe situés strictement au-dessus de la droite.",
-					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur ]{{k}}^2 ; 200]   vert\nt(x) = 0 sur ]{{k}}^2 ; 200]   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 2 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur ]{{k}}^2 ; 200]   vert\nt(x) = 0 sur ]{{k}}^2 ; 200]   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left]{{eval:k^2}}\\,;+\\infty\\right[$"
 				]
 			},
@@ -94,7 +94,7 @@
 				"steps": [
 					"$\\sqrt{x}$ existe seulement si $x\\geqslant 0$.",
 					"La fonction racine carrée est croissante et $\\sqrt{ {{eval:k^2}} }={{k}}$. On garde les abscisses des points de la courbe situés au-dessus de la droite, points communs compris.",
-					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur [{{k}}^2 ; 200]   vert\nt(x) = 0 sur [{{k}}^2 ; 200]   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 2 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur [{{k}}^2 ; 200]   vert\nt(x) = 0 sur [{{k}}^2 ; 200]   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
 					"$S=\\left[{{eval:k^2}}\\,;+\\infty\\right[$"
 				]
 			},

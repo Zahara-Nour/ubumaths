@@ -108,8 +108,9 @@ TIERS = 'Tu as divisé par 3 : cherche le nombre dont le cube est le second memb
 def cube(s, k, kd, a, ad, tiers, variables, cond=None):
     m = '' if s else '-'
     faux = [err(un('-' + a, a), 'Deux solutions', 'Contrairement au carré, deux nombres opposés n\'ont pas le même cube : il y a une seule solution.'), err(un(m + a), 'Signe', 'Le cube d\'un nombre a le même signe que ce nombre.')]
+    base = f'\\left({s}{ad}\\right)' if s or 'frac' in ad else ad  # pas de parenthèses autour d'un nombre positif
     faux += [err(VIDE, 'Aucune solution', 'Contrairement au carré, un cube peut être négatif.')] if s else [err(un(tiers), 'Division par 3', TIERS)]
-    return equation(f'x^3={s}{kd}', variables, un(s + a), faux, [f'La fonction cube est croissante sur $\\mathbb{{R}}$ : il y a une seule solution. Or $\\left({s}{ad}\\right)^3={s}{kd}$.', f'$S=\\left\\{{{s}{ad}\\right\\}}$'], H14, cond)
+    return equation(f'x^3={s}{kd}', variables, un(s + a), faux, [f'La fonction cube est croissante sur $\\mathbb{{R}}$ : il y a une seule solution. Or ${base}^3={s}{kd}$.', f'$S=\\left\\{{{s}{ad}\\right\\}}$'], H14, cond)
 
 
 def cubes(s):

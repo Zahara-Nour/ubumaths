@@ -8,11 +8,14 @@ status: étape 3, les modèles à créer
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 23 objectifs et paquets des cinq groupes validés ; 56 modèles écrits (specs, sonde des courbes et simulation vertes), pas encore vus à l'écran.
-- **Prochaine action** : étape 3, essai en base locale et photos (`docs/wip/questions/photos-du-lot.ts`, `essai-du-lot.ts`), puis PR. Dossiers
-  `scripts/questions/2de-objectifs-reference-<groupe>/`, générés par `docs/wip/questions/objectifs-2de-reference/g1.py` à `g5.py` (`essai.sh`).
-- **En attente de David** : rien.
+- **État** : 56 modèles écrits, essayés en base locale (une réponse juste et une fausse par modèle, bien jugées) et tous
+  vus à l'écran au format iPhone, une variation au moins ; rien n'est encore créé en prod.
+- **Prochaine action** : PR du contenu mergée, puis brouillons créés en prod par David
+  (`create-questions --publier`, cinq dossiers `scripts/questions/2de-objectifs-reference-<groupe>/`), commit des `id`,
+  migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : la création des brouillons, une fois la PR mergée.
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
+- **Scripts** : `docs/wip/questions/objectifs-2de-reference/g1.py` à `g5.py`, `essai.sh` ; ne plus les relancer une fois les `id` écrits.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
 Démarche : skill `/objectifs-chapitre`.
