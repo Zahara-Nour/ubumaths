@@ -1,21 +1,20 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 3, 27 modèles validés par David, à publier
+status: étape 4, 27 modèles publiés, objectifs à écrire en prod
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : liste (30 objectifs), paquets et 27 modèles neufs validés par David (2026-12-30) ; modèles en prod, rangés, en brouillon.
-  `scripts/objectifs/chapitres/T_COMP-continuite.json` généré sur la branche (30 objectifs, 165 modèles, les 27 neufs utilisés) ;
-  simulation : 27 refus, tous « pas publié ».
-- **Prochaine action** : après la publication, vérifier « n/n publiés », rejouer `creer-objectifs-chapitre.ts` (0 refus attendu),
-  PR, merge, puis donner à David la commande `--publier` des objectifs. Étape 5 : 14 séries candidates (12 Applications,
-  2 Problèmes), `seriesRemplacees` vide tant que David n'a pas donné son accord.
-- **En attente de David** : lancer `publier-lot.ts --publier` sur les six dossiers `scripts/questions/tcomp-objectifs-continuite-*`
-  (simulations vertes, 27/27), depuis le worktree.
+- **État** : 27 modèles neufs publiés en prod par David (2026-12-30, 27/27 relus en base). Le fichier
+  `scripts/objectifs/chapitres/T_COMP-continuite.json` (30 objectifs, 165 modèles) est prêt, PR en cours de merge.
+- **Prochaine action** : après l'écriture, vérifier en base (nombre, groupes, ordre, section, 0 modèle non publié) et relancer
+  sans `--publier` (« conformes »). Puis étape 5 : 14 séries candidates (12 Applications, 2 Problèmes) ; `seriesRemplacees` reste
+  vide tant que David n'a pas donné son accord.
+- **En attente de David** : depuis le dépôt principal à jour,
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-continuite.json --publier`.
 - **Pas revu à l'écran** : les textes raccourcis après l'essai (O6b, O11a, O13a/b, O16d, O27a-c) ; largeur remesurée seulement.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-fichier`, branche `feat/objectifs-tcomp-continuite-fichier`.
