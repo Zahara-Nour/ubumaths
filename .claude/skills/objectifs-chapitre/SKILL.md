@@ -128,6 +128,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   publication : `docs/wip/questions/essai-python-du-lot.ts`.
   Il attend `for k in range(n):` dans la solution ; sinon, écrire ses variantes à la main dans une copie. Lignes courtes
   (noms brefs) : une ligne longue est coupée sur téléphone.
+- Fonction Python avec du hasard : le juge repart de la graine 0 à chaque essai. Mettre le seuil ou la probabilité en paramètre et
+  prévoir des essais « toujours gagné » et « toujours perdu », sinon un programme faux passe.
 - Bloc `courbe` : fixer `fenetre_y`, sinon la courbe peut être écrasée ; solutions à lire espacées d'au moins 2 ; pas
   d'asymptote en x = 0 (cachée par l'axe).
 - Courbe de x³ : donner un grand pas en y (`1 ; 10`), sinon la grille serrée devient un fond gris, specs vertes.

@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Ne pas se laisser piéger par un test : les probabilités conditionnelles » (2de)
 date: 2026-12-30
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Ne pas se laisser piéger par un test : les probabilités conditionnelles » (2de)
@@ -10,11 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 47 modèles publiés, fichier mergé (#4911), 29 objectifs écrits en prod par David et vérifiés en base le 2026-12-30
-  (5 groupes, « Les exercices », 0 modèle non publié).
-- **Prochaine action** : David lance `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/2-probabilites.json
---publier` s'il est d'accord, vérifier en base (20 séries), puis étape 6 (lots, archivage, pièges dans le skill, aperçu).
-- **En attente de David** : son accord pour retirer les 11 séries (validation 4). Aucune ne sert ailleurs, aucune évaluation.
+- **État** : chantier clos le 2026-12-30. En prod : 47 modèles neufs publiés, 2 publiés retouchés (coup de pouce), 29 objectifs
+  dans « Les exercices », 11 séries en double retirées, 20 restent (PR #4899, #4905, #4911).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. Pas vu à l'écran : l'aperçu du chapitre avec ses objectifs.
 - **Séries** : les 8 Applications et les 3 Problèmes sont remplacées ; « Simuler en Python · Algorithmes » reste (`82607a3c` et
   `92efdd46` ne sont dans aucun objectif). Seul `776c4918` « A privé de B » ne servirait plus dans le chapitre.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
@@ -26,14 +25,14 @@ _Mis à jour le 2026-12-30._
   dernière ligne de l'éditeur ne se voit qu'en faisant défiler.
 - **Worktree** : aucun, tout est mergé.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
 - Un seul modèle de chapitre en 2de sur ce sujet : `bdd185ce-4efd-42dd-8d02-ee05c68b4548`, en brouillon, aucune classe liée,
   aucun document, aucun objectif, 31 séries. Section « Les exercices » présente.
 - 23 points du programme, tous attendus, aucun approfondissement.
-- Séries : [`2-probabilites.json`](../../scripts/series/chapitres/2-probabilites.json).
+- Séries : [`2-probabilites.json`](../../../scripts/series/chapitres/2-probabilites.json).
 
 ## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
