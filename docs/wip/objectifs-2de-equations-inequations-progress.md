@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étape 1, liste de 24 objectifs proposée, rien d'autre de commencé.
-- **Prochaine action** : après la validation de la liste, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : la validation de la liste.
+- **État** : liste de 24 objectifs validée ; étape 2, paquets du groupe « Équations du premier degré » en préparation.
+- **Prochaine action** : proposer les paquets « M'entraîner » et « Me tester », groupe par groupe.
+- **En attente de David** : rien.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
   liée, 20 séries, aucun objectif, aucun document. Celui du même titre, `d5d46267`, est de 3e.
 - 17 points du programme reliés, dont 1 approfondissement (2-286).
 
-## Étape 1 : la liste (proposée le 2026-12-30, PAS encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Équations du premier degré**
 
