@@ -1,22 +1,22 @@
 ---
 title: Objectifs de « Suivre une évolution jusqu'à l'équilibre » (Tle complémentaires)
 date: 2026-12-30
-status: étape 3, modèles neufs
+status: étape 4, écriture des objectifs
 ---
 
 # Objectifs du chapitre « Suivre une évolution jusqu'à l'équilibre : les suites » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 27 modèles neufs sont en prod, en brouillon, rangés et tagués (#4900, #4902, migration
-  `20261230154731` appliquée, 27/27 vérifiés en base le 2026-12-30).
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger les « À revoir », simuler
-  `publier-lot.ts` sur les cinq dossiers `scripts/questions/tcomp-objectifs-suites-*`, David publie ; puis étape 4
-  (`scripts/objectifs/chapitres/T_COMP-suites.json`).
-- **En attente de David** : relire les 27 modèles, tous ici :
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542`
-- **Pièges** : une fois les ids écrits, ne plus relancer le générateur sans vérifier qu'il les garde ; la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
-  positive seulement ; limites en approche intuitive, sans définition.
+- **État** : étape 4. Les 27 modèles neufs sont publiés (accord de David en bloc, 27/27 relus en base le 2026-12-30). Le
+  fichier `scripts/objectifs/chapitres/T_COMP-suites.json` est écrit, simulation verte : 22 objectifs, 92 modèles, 0 refus.
+- **Prochaine action** : David écrit les objectifs (`creer-objectifs-chapitre.ts --fichier … --publier`), vérifier en
+  base, puis étape 5 : retrait des séries en double, à faire valider.
+- **En attente de David** : cette commande, puis le retrait : les 6 Applications, et « Modéliser une évolution ·
+  Problèmes ». Cette dernière contient « Tour de Hanoï » (`77a5b60b`), dans aucun objectif ni aucune autre série. Rien n'est retiré à ce jour.
+- **Pièges** : `seriesRemplacees` liste déjà les 7 séries, à titre de proposition ; les ôter aussi de
+  `scripts/series/chapitres/T_COMP-suites.json` après l'accord. La plupart des modèles servent aussi en Tle spé ou en
+  1re spé : ne pas les découper sur place.
 - **Worktree** : retiré au merge ; en ouvrir un neuf depuis `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](../archive/wip/objectifs-tspe-suites-progress.md),
