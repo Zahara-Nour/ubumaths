@@ -9,13 +9,11 @@ status: en cours (étape 3, modèles)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : les 67 modèles sont en brouillon en prod, rangés (migration `20261230123722`, PR #4885, appliquée et contrôlée le
-  2026-12-30 : 67 nœuds, 67 points). Lire les verdicts de David (`question_template_reviews`, ids dans les JSON), corriger les JSON
-  (jamais relancer les `gN.py`, ils effacent les ids), puis simuler `publier-lot.ts` par dossier et David publie. Ensuite :
-  `python3 docs/wip/questions/objectifs-2de-vecteurs/objectifs.py` écrit `scripts/objectifs/chapitres/2-vecteurs.json` (essayé).
-- **En attente de David** : relecture des 67 brouillons dans `/dev/modeles?statut=draft&noeud=2~…` : Vecteurs (60)
-  `c3205350-1c8b-404c-bf3c-a0b59bf69318`, milieu et distance (4) `afb47328-0a7c-44c8-9428-80111f5caee4`, Périmètres (3)
-  `390f3077-a13b-4556-9e85-e304a77c71c5`.
+- **Prochaine action** : les 67 modèles sont rangés en prod et **validés par David le 2026-12-30** (« je valide », aucun commentaire en
+  base) ; simulation de publication verte sur les six dossiers. `scripts/objectifs/chapitres/2-vecteurs.json` est écrit : une fois les
+  modèles publiés, simuler `creer-objectifs-chapitre.ts` (0 refus attendu), faire valider le retrait des 9 séries, les ôter de
+  `scripts/series/chapitres/2-vecteurs.json`, PR, merge, puis David lance l'écriture et le retrait.
+- **En attente de David** : publier les 67 modèles (`publier-lot.ts --publier`, six dossiers).
 - **Séries à retirer (étape 5, à faire valider)** : les 7 « Applications » et les 2 « Problèmes » hors « Pour aller plus loin » ; tous
   leurs modèles sont dans un objectif.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
