@@ -1,0 +1,367 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-300"
+	},
+	"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 3",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$ et $C({{cx}}\\,;\\,{{cy}})$.\n\nCalcule les coordonnées du point $M$ tel que $\\overrightarrow{CM}={{k}}\\overrightarrow{AB}$.\n\n$$M(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-3|-2|2|3"
+				},
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "bx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "by",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"ax != bx",
+				"ay != by",
+				"(cx+k*(bx-ax)) - (k*(bx-ax)) != 0",
+				"(cx+k*(bx-ax)) - (ax+k*(bx-ax)) != 0",
+				"(k*(bx-ax)) - (ax+k*(bx-ax)) != 0",
+				"(cy+k*(by-ay)) - (k*(by-ay)) != 0",
+				"(cy+k*(by-ay)) - (ay+k*(by-ay)) != 0",
+				"(k*(by-ay)) - (ay+k*(by-ay)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cx+k*(bx-ax)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*(bx-ax)}}",
+							"label": "Point de départ oublié",
+							"message": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+						},
+						{
+							"answer": "{{eval:ax+k*(bx-ax)}}",
+							"label": "Mauvais point de départ",
+							"message": "Le vecteur part de $C$, pas de $A$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:cy+k*(by-ay)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*(by-ay)}}",
+							"label": "Point de départ oublié",
+							"message": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+						},
+						{
+							"answer": "{{eval:ay+k*(by-ay)}}",
+							"label": "Mauvais point de départ",
+							"message": "Le vecteur part de $C$, pas de $A$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx-ax}}\\\\{{eval:by-ay}}\\end{pmatrix}$, donc ${{k}}\\overrightarrow{AB}\\begin{pmatrix}{{eval:k*(bx-ax)}}\\\\{{eval:k*(by-ay)}}\\end{pmatrix}$.",
+					"On ajoute ces coordonnées à celles de $C$.",
+					"Donc $M({{eval:cx+k*(bx-ax)}}\\,;\\,{{eval:cy+k*(by-ay)}})$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$, puis multiplie, puis pars de $C$."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$ et $C({{cx}}\\,;\\,{{cy}})$.\n\nCalcule les coordonnées du point $M$ tel que $\\overrightarrow{AM}={{k}}\\overrightarrow{AB}-\\overrightarrow{AC}$.\n\n$$M(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "bx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "by",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"ax != bx",
+				"ay != by",
+				"(ax+k*(bx-ax)-(cx-ax)) - (k*(bx-ax)-(cx-ax)) != 0",
+				"(ax+k*(bx-ax)-(cx-ax)) - (ax+k*(bx-ax)+(cx-ax)) != 0",
+				"(k*(bx-ax)-(cx-ax)) - (ax+k*(bx-ax)+(cx-ax)) != 0",
+				"(ay+k*(by-ay)-(cy-ay)) - (k*(by-ay)-(cy-ay)) != 0",
+				"(ay+k*(by-ay)-(cy-ay)) - (ay+k*(by-ay)+(cy-ay)) != 0",
+				"(k*(by-ay)-(cy-ay)) - (ay+k*(by-ay)+(cy-ay)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+k*(bx-ax)-(cx-ax)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*(bx-ax)-(cx-ax)}}",
+							"label": "Point de départ oublié",
+							"message": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+						},
+						{
+							"answer": "{{eval:ax+k*(bx-ax)+(cx-ax)}}",
+							"label": "Signe",
+							"message": "Le second vecteur est enlevé, pas ajouté."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:ay+k*(by-ay)-(cy-ay)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*(by-ay)-(cy-ay)}}",
+							"label": "Point de départ oublié",
+							"message": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+						},
+						{
+							"answer": "{{eval:ay+k*(by-ay)+(cy-ay)}}",
+							"label": "Signe",
+							"message": "Le second vecteur est enlevé, pas ajouté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx-ax}}\\\\{{eval:by-ay}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:cx-ax}}\\\\{{eval:cy-ay}}\\end{pmatrix}$.",
+					"${{k}}\\overrightarrow{AB}-\\overrightarrow{AC}\\begin{pmatrix}{{eval:k*(bx-ax)-(cx-ax)}}\\\\{{eval:k*(by-ay)-(cy-ay)}}\\end{pmatrix}$ ; on ajoute ces coordonnées à celles de $A$.",
+					"Donc $M({{eval:ax+k*(bx-ax)-(cx-ax)}}\\,;\\,{{eval:ay+k*(by-ay)-(cy-ay)}})$."
+				]
+			},
+			"hint": "Calcule les coordonnées des deux vecteurs, puis celles de la combinaison ; enfin, pars de $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["0", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+			}
+		},
+		{
+			"description": "Mauvais point de départ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur part de $C$, pas de $A$."
+			}
+		},
+		{
+			"description": "Point de départ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["0", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+			}
+		},
+		{
+			"description": "Mauvais point de départ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur part de $C$, pas de $A$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["10", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur est enlevé, pas ajouté."
+			}
+		},
+		{
+			"description": "Point de départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["10", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur, pas celles du point : ajoute celles du point de départ."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"ax": "1",
+				"ay": "-2",
+				"bx": "3",
+				"by": "1",
+				"cx": "-4",
+				"cy": "2"
+			},
+			"answers": ["10", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur est enlevé, pas ajouté."
+			}
+		}
+	]
+}

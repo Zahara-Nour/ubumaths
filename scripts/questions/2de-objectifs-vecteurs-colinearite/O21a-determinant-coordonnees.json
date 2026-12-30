@@ -1,0 +1,196 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-295"
+	},
+	"title": "Calculer le déterminant de deux vecteurs : cas 1",
+	"description": "Vecteurs donnés par leurs coordonnées.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{c}}\\\\{{d}}\\end{pmatrix}$.\n\nCalcule $\\det(\\vec{u},\\vec{v})$.\n\n$$\\det(\\vec{u},\\vec{v})=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"min(min(a,b),min(c,d)) < 0",
+				"((a)*(d)-(b)*(c)) - ((a)*(d)+(b)*(c)) != 0",
+				"((a)*(d)-(b)*(c)) - ((b)*(c)-(a)*(d)) != 0",
+				"((a)*(d)-(b)*(c)) - ((a)*(c)-(b)*(d)) != 0",
+				"((a)*(d)+(b)*(c)) - ((b)*(c)-(a)*(d)) != 0",
+				"((a)*(d)+(b)*(c)) - ((a)*(c)-(b)*(d)) != 0",
+				"((b)*(c)-(a)*(d)) - ((a)*(c)-(b)*(d)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*(d)-(b)*(c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)*(d)+(b)*(c)}}",
+							"label": "Somme des produits",
+							"message": "Le déterminant est une différence de deux produits, pas leur somme."
+						},
+						{
+							"answer": "{{eval:(b)*(c)-(a)*(d)}}",
+							"label": "Ordre inversé",
+							"message": "On commence par la première coordonnée du premier vecteur : les deux produits sont échangés."
+						},
+						{
+							"answer": "{{eval:(a)*(c)-(b)*(d)}}",
+							"label": "Produits sur une ligne",
+							"message": "On multiplie en croix : la première coordonnée de l'un par la seconde de l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\det(\\vec{u},\\vec{v})={{eval:a;()}}\\times{{eval:d;()}}-{{eval:b;()}}\\times{{eval:c;()}}$.",
+					"$\\det(\\vec{u},\\vec{v})={{eval:(a)*(d)}}-{{eval:(b)*(c);()}}={{eval:(a)*(d)-(b)*(c)}}$."
+				]
+			},
+			"hint": "Multiplie en croix, puis fais la différence ; attention aux signes « − »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des produits",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "4"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déterminant est une différence de deux produits, pas leur somme."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "4"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On commence par la première coordonnée du premier vecteur : les deux produits sont échangés."
+			}
+		},
+		{
+			"description": "Produits sur une ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2",
+				"d": "4"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie en croix : la première coordonnée de l'un par la seconde de l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-7",
+				"b": "2",
+				"c": "3",
+				"d": "-4"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des produits",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-7",
+				"b": "2",
+				"c": "3",
+				"d": "-4"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le déterminant est une différence de deux produits, pas leur somme."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-7",
+				"b": "2",
+				"c": "3",
+				"d": "-4"
+			},
+			"answers": ["-22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On commence par la première coordonnée du premier vecteur : les deux produits sont échangés."
+			}
+		},
+		{
+			"description": "Produits sur une ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-7",
+				"b": "2",
+				"c": "3",
+				"d": "-4"
+			},
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie en croix : la première coordonnée de l'un par la seconde de l'autre."
+			}
+		}
+	]
+}

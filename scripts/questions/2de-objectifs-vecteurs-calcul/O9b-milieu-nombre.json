@@ -1,0 +1,365 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > produit par un réel",
+		"point": "2-296"
+	},
+	"title": "Traduire un milieu par une égalité de vecteurs : cas 2",
+	"description": "Compléter le nombre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=?\\,\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Signe en trop",
+							"message": "Les deux flèches ont le même sens : le nombre est positif."
+						},
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Rapport renversé",
+							"message": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même sens, longueur double : $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }=2\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$."
+				]
+			},
+			"hint": "Fais un dessin, avec les deux flèches : compare leur sens, puis leur longueur."
+		},
+		{
+			"statement": "${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n$$\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=?\\,\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens oublié",
+							"message": "Regarde le sens des deux flèches : elles sont de sens contraires."
+						},
+						{
+							"answer": "-\\frac{1}{2}",
+							"label": "Rapport renversé",
+							"message": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sens contraires, longueur double : $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=-2\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }$."
+				]
+			},
+			"hint": "Fais un dessin, avec les deux flèches : compare leur sens, puis leur longueur."
+		},
+		{
+			"statement": "${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n$$\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=?\\,\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{2}",
+							"label": "Sens oublié",
+							"message": "Regarde le sens des deux flèches : elles sont de sens contraires."
+						},
+						{
+							"answer": "-2",
+							"label": "Rapport renversé",
+							"message": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sens contraires, longueur deux fois plus petite : $\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=-\\frac{1}{2}\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$."
+				]
+			},
+			"hint": "Fais un dessin, avec les deux flèches : compare leur sens, puis leur longueur."
+		},
+		{
+			"statement": "${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n$$\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=?\\,\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{1}{2}",
+							"label": "Signe en trop",
+							"message": "Les deux flèches ont le même sens : le nombre est positif."
+						},
+						{
+							"answer": "2",
+							"label": "Rapport renversé",
+							"message": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même sens, longueur deux fois plus petite : $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=\\frac{1}{2}\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$."
+				]
+			},
+			"hint": "Fais un dessin, avec les deux flèches : compare leur sens, puis leur longueur."
+		},
+		{
+			"statement": "${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=?\\,\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens oublié",
+							"message": "Regarde le sens des deux flèches : elles sont de sens contraires."
+						},
+						{
+							"answer": "-\\frac{1}{2}",
+							"label": "Un demi",
+							"message": "Au milieu, ces deux vecteurs ont la même longueur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sens contraires, même longueur : $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }=-\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}} }$."
+				]
+			},
+			"hint": "Fais un dessin, avec les deux flèches : compare leur sens, puis leur longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe en trop",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux flèches ont le même sens : le nombre est positif."
+			}
+		},
+		{
+			"description": "Rapport renversé",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens oublié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux flèches : elles sont de sens contraires."
+			}
+		},
+		{
+			"description": "Rapport renversé",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens oublié",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux flèches : elles sont de sens contraires."
+			}
+		},
+		{
+			"description": "Rapport renversé",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe en trop",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux flèches ont le même sens : le nombre est positif."
+			}
+		},
+		{
+			"description": "Rapport renversé",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens oublié",
+			"variationIndex": 4,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux flèches : elles sont de sens contraires."
+			}
+		},
+		{
+			"description": "Un demi",
+			"variationIndex": 4,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au milieu, ces deux vecteurs ont la même longueur."
+			}
+		}
+	]
+}

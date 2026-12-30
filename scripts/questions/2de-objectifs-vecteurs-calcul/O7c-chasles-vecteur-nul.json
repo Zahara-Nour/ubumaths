@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "2-297"
+	},
+	"title": "Simplifier une somme avec la relation de Chasles : cas 3",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Simplifie.",
+	"variations": [
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$$\n\n```choix\n- $\\vec{0}$\n- $0$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $2\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombre 0",
+							"message": "Une somme de vecteurs est un vecteur : il faut une flèche au-dessus du zéro."
+						},
+						{
+							"answer": "2",
+							"label": "Un vecteur oublié",
+							"message": "Tu t'es arrêté trop tôt : il reste un vecteur à ajouter."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteurs ajoutés à tort",
+							"message": "Les deux derniers déplacements se compensent : ils sont de sens contraires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$",
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=\\vec{0}$"
+				]
+			},
+			"hint": "Suis le trajet : d'où part-il, où arrive-t-il ?"
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$$\n\n```choix\n- $\\vec{0}$\n- $0$\n- $2\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }$\n- $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombre 0",
+							"message": "Une somme de vecteurs est un vecteur : il faut une flèche au-dessus du zéro."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteurs crus égaux",
+							"message": "Ces deux vecteurs sont de sens contraires : ils ne sont pas égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Un vecteur oublié",
+							"message": "Tu t'es arrêté trop tôt : il reste un vecteur à ajouter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=\\vec{0}$"
+				]
+			},
+			"hint": "Suis le trajet : d'où part-il, où arrive-t-il ?"
+		},
+		{
+			"statement": "$$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$$\n\n```choix\n- $\\vec{0}$\n- $0$\n- $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n- $2\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombre 0",
+							"message": "Une somme de vecteurs est un vecteur : il faut une flèche au-dessus du zéro."
+						},
+						{
+							"answer": "2",
+							"label": "Un vecteur oublié",
+							"message": "Tu t'es arrêté trop tôt : il reste un vecteur à ajouter."
+						},
+						{
+							"answer": "3",
+							"label": "Signe oublié",
+							"message": "Le dernier vecteur est enlevé, pas ajouté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }-\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }$",
+					"$\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}} }+\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|P|}}{{if:j==2|G|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}} }=\\vec{0}$"
+				]
+			},
+			"hint": "Enlever un vecteur, c'est ajouter son opposé : échange ses deux lettres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre 0",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme de vecteurs est un vecteur : il faut une flèche au-dessus du zéro."
+			}
+		},
+		{
+			"description": "Un vecteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté trop tôt : il reste un vecteur à ajouter."
+			}
+		},
+		{
+			"description": "Vecteurs ajoutés à tort",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux derniers déplacements se compensent : ils sont de sens contraires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre 0",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme de vecteurs est un vecteur : il faut une flèche au-dessus du zéro."
+			}
+		},
+		{
+			"description": "Vecteurs crus égaux",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont de sens contraires : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Un vecteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté trop tôt : il reste un vecteur à ajouter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre 0",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme de vecteurs est un vecteur : il faut une flèche au-dessus du zéro."
+			}
+		},
+		{
+			"description": "Un vecteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté trop tôt : il reste un vecteur à ajouter."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier vecteur est enlevé, pas ajouté."
+			}
+		}
+	]
+}
