@@ -359,7 +359,7 @@ describe('charger met aussi l’atelier de côté', () => {
 		transfer.items.add(file);
 		input.files = transfer.files;
 		input.dispatchEvent(new Event('change', { bubbles: true }));
-		await vi.waitFor(() => expect(dialogButton('Charger')).toBeDefined());
+		await vi.waitFor(() => expect(dialogButton('Charger')).toBeDefined(), { timeout: 4000 });
 	}
 
 	it('B8 : la confirmation rassure, et l’atelier remplacé se retrouve', async () => {

@@ -22,7 +22,7 @@ import { generateInstance } from '../../src/lib/questions/generator/instance-gen
 import type { QuestionTemplate } from '../../src/lib/questions/types';
 import { readTemplateFile } from '../lib/template-file';
 import { valeurArgument } from '../lib/lot-questions';
-import { problemesDesCourbes } from '../lib/problemes-courbes';
+import { cleDuProbleme, problemesDesCourbes } from '../lib/problemes-courbes';
 
 function lireModele(chemin: string): QuestionTemplate {
 	const nom = basename(chemin);
@@ -67,10 +67,10 @@ function sonder(dossier: string, tirages: number): number {
 				const lu = problemesDesCourbes(texte);
 				blocs += lu.blocs;
 				for (const e of lu.problemes) {
-					const cle = `${f} : ${e.message} [${e.content ?? ''}]`;
+					const cle = cleDuProbleme(e);
 					if (vus.has(cle)) continue;
 					vus.add(cle);
-					console.log(`⚠️  ${cle} (graine ${graine})`);
+					console.log(`⚠️  ${f} : ${e.message} [${e.content ?? ''}] (graine ${graine})`);
 					problemes++;
 				}
 			}
