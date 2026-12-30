@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 22 objectifs en cinq groupes validée le 2026-12-30.
-- **Prochaine action** : après l'accord de David sur les paquets du groupe 2, proposer ceux du groupe 3.
-- **En attente de David** : la validation des paquets de « Suites géométriques et limites » (étape 2).
+- **Prochaine action** : après l'accord de David sur les paquets du groupe 3, proposer ceux du groupe 4.
+- **En attente de David** : la validation des paquets de « Suites uₙ₊₁ = a uₙ + b » (étape 2).
 - **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
   positive seulement ; limites en approche intuitive, sans définition.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-suites`, branche `feat/objectifs-tcomp-suites`.
@@ -105,7 +105,7 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
    - Me tester : `6edc20c6` (encadrement donné), `5f8c796f` (encadrement à trouver, avec cos n, sin n, (−1)ⁿ), `5a62e11b`
      (deux limites différentes, on ne peut pas conclure). Niveau Tle spé.
 
-**Suites géométriques et limites : proposé le 2026-12-30, à valider.** 7 modèles à créer.
+**Suites géométriques et limites : validé par David le 2026-12-30.** 7 modèles à créer.
 
 5. Limite de qⁿ, q positif
    - M'entraîner : `22d00398`.
@@ -123,3 +123,27 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
    - M'entraîner : `2895379c`.
    - Me tester, à créer, mêmes quatre choix partout : opérations ; gendarmes ; limite de qⁿ ; formule de la somme.
    - Écartés : ceux de Tle spé, dont les six choix citent la factorisation, la comparaison et la convergence monotone.
+
+**Suites uₙ₊₁ = a uₙ + b : proposé le 2026-12-30, à valider.** 5 modèles à créer.
+
+9. Nature de la suite
+   - M'entraîner : `b221ea08`, `ba3ddc52`.
+   - Me tester, à créer, associer chaque relation à « arithmétique », « géométrique », « arithmético-géométrique » ou « aucune
+     des trois » : relations écrites sous leur forme habituelle ; relations à transformer (uₙ₊₁ − uₙ = 0,2uₙ,
+     uₙ₊₁ = 3(uₙ + 2)).
+10. Suite constante
+    - M'entraîner : `81ff485d`.
+    - Me tester, à créer : a entre 0 et 1 ; a > 1 (le signe de la solution).
+11. Suite géométrique cachée
+    - M'entraîner : `f830c040`, `81ff485d`.
+    - Me tester : `93e6db06` (nombre à soustraire), `c1bff7d8` (raison et premier terme), `431dea58` (constante négative).
+      Niveau Tle spé.
+12. Exprimer uₙ en fonction de n
+    - M'entraîner : `9f14d672`.
+    - Me tester : `dacca438` (a entre 0 et 1), `c54c8c3c` (a > 1), suite vₙ donnée ; niveau Tle spé ; à créer : sans la suite
+      vₙ, l'élève trouve seul la solution constante.
+13. Limite
+    - M'entraîner : `81ff485d`, `ba3ddc52`.
+    - Me tester : `6b97f149` (a entre 0 et 1), `d2f187ee` (a > 1, le signe dépend de u₀). Niveau Tle spé.
+
+Écartés, a négatif : `54fea1c3`, `1e96b6db`.
