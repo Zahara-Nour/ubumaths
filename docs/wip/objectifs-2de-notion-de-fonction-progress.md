@@ -1,23 +1,22 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 3, 56 brouillons rangés en prod, relecture de David
+status: étape 4, 56 modèles publiés, fichier des objectifs prêt
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 3. Liste (26 objectifs, 5 groupes) et paquets validés par David le 2026-12-29. Les 56 modèles sont écrits,
-  specs vertes, vus à l'écran en base locale (énoncé et corrigé de chaque variation). PR #4856 mergée ; 56 brouillons créés en prod, ids commités.
-- **Prochaine action** : lire les verdicts en prod (`question_template_reviews`), corriger les « À revoir », puis simuler
-  `publier-lot.ts` sur les 5 dossiers ; David publie. Ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : relecture des 56 brouillons, rangés en prod le 2026-12-30 (PR #4860, 51 avec un point) :
-  `/dev/modeles?statut=draft&noeud=2~acb6a17e-fce8-4647-86bc-972dfdad0c8f` (48) et
-  `/dev/modeles?statut=draft&noeud=2~6b00cf7d-3928-4080-a857-e5a3fff307c0` (8, Python).
-- **Pièges** : les JSON sortent de `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` (`essai.sh` génère et vérifie) ;
-  les régénérer **efface les ids** : après la création en prod, retoucher en gardant l'`id`.
-- **Worktree** : retiré après le merge ; en ouvrir un pour l'étape 4 (branche `feat/objectifs-2de-notion-de-fonction-ecriture`).
+- **État** : étape 4. Les 56 modèles neufs sont validés et publiés par David (2026-12-30). Le fichier des 26 objectifs
+  (`scripts/objectifs/chapitres/2-notion-de-fonction.json`, section « Les exercices ») passe la simulation sans refus.
+- **Prochaine action** : David écrit les objectifs, depuis le dépôt principal à jour :
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-notion-de-fonction.json --publier`.
+  Ensuite les vérifier en base, puis étape 5 : son accord pour retirer les 5 séries de `seriesRemplacees` (4 Applications et
+  « Modéliser par une fonction · Problèmes ») ; après l'accord, les ôter aussi de `scripts/series/chapitres/2-notion-de-fonction.json`.
+- **En attente de David** : l'écriture des objectifs.
+- **Pièges** : régénérer les modèles par `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` **efface leurs ids**.
+- **Worktree** : retiré après le merge ; en ouvrir un pour l'étape 5 (branche `feat/objectifs-2de-notion-de-fonction-retrait`).
 
 Démarche : skill `/objectifs-chapitre`.
 
