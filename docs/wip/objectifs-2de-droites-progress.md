@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : étape 2 : les deux paquets, groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe « Points alignés, droites parallèles ou sécantes » (les groupes 1 à 4 sont validés).
+- **Prochaine action** : une fois le groupe 6 validé, étape 3 : créer les 65 modèles, groupe par groupe.
+- **En attente de David** : la validation des paquets du groupe « Résoudre un problème avec des droites » (les groupes 1 à 5 sont validés).
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
@@ -195,7 +195,7 @@ acceptée, réduite ou cartésienne.
 
 Pas pris : `10b57514` et `2fb4c1b9` (méthodes, restent dans leur série).
 
-**Points alignés, droites parallèles ou sécantes : PROPOSÉ le 2026-12-30, pas encore validé.** 9 modèles à créer.
+**Points alignés, droites parallèles ou sécantes : validé par David le 2026-12-30.** 9 modèles à créer.
 
 20. Dire si trois points sont alignés
     - M'entraîner : `6514d084`, `7a3b209d`, O20a.
@@ -217,3 +217,23 @@ Pas pris : `10b57514` et `2fb4c1b9` (méthodes, restent dans leur série).
 
 Pas pris : `2533b84a` et `b1176362` (méthodes, restent dans leur série) ; `2a98fb0b` (au-dessus, en dessous : chapitre des
 équations et inéquations).
+
+**Résoudre un problème avec des droites : PROPOSÉ le 2026-12-30, pas encore validé.** 11 modèles à créer.
+
+25. Représenter une situation par une droite et s'en servir
+    - M'entraîner : `6d2e92c1`, `2d014bcb` (modéliser par une fonction affine), O25a, O25b.
+    - Me tester, à créer, une seule question, sans étapes : O25a, deux relevés donnés, prévoir une valeur ; O25b, une
+      droite tracée, dire ce que représentent sa pente et son ordonnée à l'origine.
+26. Résoudre un problème où deux droites se croisent
+    - M'entraîner : `691d31b1`, O26a, O26b.
+    - Me tester, à créer : O26a, par le calcul (deux tarifs, un rattrapage) ; O26b, sur un graphique, dire quand l'un est
+      plus avantageux que l'autre.
+27. Résoudre un problème de géométrie avec des équations de droites
+    - M'entraîner et me tester, à créer (aucun modèle existant), une seule question, sans étapes : O27a, le point où se
+      coupent deux médianes d'un triangle ; O27b, le point où la parallèle à un côté coupe une autre droite ; O27c, l'aire
+      d'un triangle formé par une droite et les axes.
+28. Choisir la méthode adaptée pour un problème de droites
+    - M'entraîner : `4542a3e5`, `2b8bcfaf`, `10b57514`, `2533b84a`, `b1176362` (les cinq modèles « Méthode »), O28a à O28d.
+    - Me tester, à créer, même question et mêmes quatre choix partout : O28a, remplacer x et y par les coordonnées d'un
+      point ; O28b, comparer deux pentes ; O28c, résoudre une équation pour trouver un point commun ; O28d, calculer une
+      pente, puis l'ordonnée à l'origine. Les données de l'énoncé ne laissent qu'un choix juste.
