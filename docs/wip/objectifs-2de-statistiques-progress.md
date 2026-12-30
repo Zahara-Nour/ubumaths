@@ -99,3 +99,31 @@ série « Préparation ».
 | 24, 25     | 233, 417         |
 
 Les 16 points sont couverts.
+
+## Étape 2 : les deux paquets
+
+Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**Moyenne et médiane d'une série qui change : proposé le 2026-12-30, à valider.** 12 modèles à créer.
+
+1. Même transformation pour toutes les valeurs
+   - M'entraîner : `ba0925ce`, et les trois modèles neufs.
+   - Me tester, à créer : un même nombre ajouté ou retiré ; toutes les valeurs multipliées, ou changées d'un même
+     pourcentage ; les deux à la suite (1,8x + 32).
+2. Moyenne après un ajout ou un retrait
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : après un ajout ; après un retrait (erreurs : ancien effectif, moyenne des deux nombres).
+3. Valeur à ajouter pour une moyenne donnée
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : la série est écrite ; seuls la moyenne et l'effectif sont donnés.
+4. Médiane après un ajout ou un retrait
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : la nouvelle série a un nombre pair de valeurs ; un nombre impair (erreurs : série non rangée,
+     ancienne médiane).
+5. Augmente, diminue ou ne change pas
+   - M'entraîner : les trois modèles neufs.
+   - Me tester, à créer : la moyenne ; la médiane ; les deux à la fois, quand seule une valeur extrême change.
+
+Écartés, car un paquet prend un modèle avec toutes ses variations : `a4de4154` (mêle 2, 3 et 5), `3c411c3b` (mêle 4, 5 et une
+question ouverte), `410c104b` (mêle 2, 4 et 5, niveau 4e), `7bb351d0` (mêle 3 et 15, niveau 4e), `8a679d73` (méthodes mêlées).
+Ils restent dans les séries qui les tirent. `ba0925ce` sert aussi en Terminale complémentaire : ne pas y toucher.
