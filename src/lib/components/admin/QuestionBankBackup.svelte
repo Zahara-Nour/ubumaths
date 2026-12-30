@@ -15,6 +15,7 @@
 	import * as Alert from '#lib/components/ui/alert/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import TypedConfirmDialog from '#lib/components/admin/TypedConfirmDialog.svelte';
+	import { invalidateAll } from '$app/navigation';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
 		AlertCircle,
@@ -73,6 +74,7 @@
 	let step = $state<Step | null>(null);
 
 	// Restauration
+	let fileInput = $state<HTMLInputElement | null>(null);
 	let archiveName = $state('');
 	let archive = $state.raw<BankArchive | null>(null);
 	let reading = $state(false);
@@ -212,6 +214,12 @@
 			if (!merged.success || merged.warnings.length > 0 || imageSummary.failed.length > 0) {
 				toaster.warning('Restauration terminée, avec des points à relire dans le bilan');
 			}
+
+			// Le fichier a servi : le bilan reste, l'aperçu (devenu faux) s'en va, les comptes se relisent
+			archive = null;
+			archiveName = '';
+			preview = null;
+			await invalidateAll();
 		} finally {
 			restoring = false;
 			step = null;
@@ -316,19 +324,22 @@
 					<Button variant="ghost" onclick={clearFile} disabled={busy}>Changer de fichier</Button>
 				</div>
 			{:else}
-				<label class="block text-sm">
-					<span class="text-muted-foreground">
-						Archive <code>.zip</code> téléchargée depuis cette page
-					</span>
-					<input
-						type="file"
-						accept=".zip"
-						class="mt-2 block w-full text-sm"
-						disabled={busy}
-						onchange={chooseFile}
-						data-testid="question-archive-input"
-					/>
-				</label>
+				<p class="text-sm text-muted-foreground">
+					Archive <code>.zip</code> téléchargée depuis cette page.
+				</p>
+				<input
+					bind:this={fileInput}
+					type="file"
+					accept=".zip"
+					class="hidden"
+					aria-label="Archive de sauvegarde des modèles de questions"
+					onchange={chooseFile}
+					data-testid="question-archive-input"
+				/>
+				<Button variant="outline" onclick={() => fileInput?.click()} disabled={busy}>
+					<Upload class="mr-2 h-4 w-4" />
+					Choisir une archive
+				</Button>
 				{#if reading}
 					<p class="text-sm text-muted-foreground" role="status">
 						<Loader2 class="mr-1 inline h-4 w-4 animate-spin" />
