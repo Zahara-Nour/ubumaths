@@ -1,0 +1,767 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer une hausse ou une baisse : l'information chiffrée",
+		"id": "35bbd2f5-fc0d-48f7-a1df-c6549c407873"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "1bcfbfe9-8c37-4798-929e-418523808874",
+			"titre": "2nde · Proportions et pourcentages · Applications"
+		},
+		{
+			"id": "ef0254f6-1d89-48d2-9aef-adc45d2adb36",
+			"titre": "2nde · Pourcentage de pourcentage · Applications"
+		},
+		{
+			"id": "562f878e-f1f3-4272-a392-319118b8900b",
+			"titre": "2nde · Comparer par une différence ou un rapport · Applications"
+		},
+		{
+			"id": "e5aebc8d-2976-471e-98f9-b49b5c0889b9",
+			"titre": "2nde · Comparer par une différence ou un rapport · Problèmes"
+		},
+		{
+			"id": "06253fa2-fbb8-4ded-bbd6-6a7d7c774f9a",
+			"titre": "2nde · Variation absolue, coefficient multiplicateur, taux · Applications"
+		},
+		{
+			"id": "bfac8740-a2b9-45f7-8791-da0247f6adf7",
+			"titre": "2nde · Variation absolue, coefficient multiplicateur, taux · Problèmes"
+		},
+		{
+			"id": "a27f73b0-6bc8-459a-b2b0-a28d111aba80",
+			"titre": "2nde · Évolutions successives et réciproque · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Écrire une proportion sous forme de fraction, de nombre décimal ou de pourcentage",
+			"group_name": "Proportions",
+			"entrainer": [
+				{
+					"templateId": "8b811be1-caae-4979-824d-ae405ca530ca",
+					"modele": "Écrire une proportion en pourcentage : cas 1"
+				},
+				{
+					"templateId": "1c930300-7b7a-4f64-96a8-e8331e45aa26",
+					"modele": "Écrire un pourcentage sous une autre forme : cas 1"
+				},
+				{
+					"templateId": "7b25ae21-dab4-413f-94df-5e92748b153d",
+					"modele": "Écrire une proportion en pourcentage : cas 2"
+				},
+				{
+					"templateId": "5099823e-3fa4-4d94-9f4d-ef1d79413da8",
+					"modele": "Écrire un pourcentage sous une autre forme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8b811be1-caae-4979-824d-ae405ca530ca",
+					"modele": "Écrire une proportion en pourcentage : cas 1"
+				},
+				{
+					"templateId": "1c930300-7b7a-4f64-96a8-e8331e45aa26",
+					"modele": "Écrire un pourcentage sous une autre forme : cas 1"
+				},
+				{
+					"templateId": "7b25ae21-dab4-413f-94df-5e92748b153d",
+					"modele": "Écrire une proportion en pourcentage : cas 2"
+				},
+				{
+					"templateId": "5099823e-3fa4-4d94-9f4d-ef1d79413da8",
+					"modele": "Écrire un pourcentage sous une autre forme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la proportion d'une partie dans un tout",
+			"group_name": "Proportions",
+			"entrainer": [
+				{
+					"templateId": "ade95ae4-5374-4bb3-b31b-02b61e3c1ccc",
+					"modele": "Exprimer une proportion en pourcentage"
+				},
+				{
+					"templateId": "c8d4c7e8-0e5b-4e63-8b34-cd1b63c5167c",
+					"modele": "Quel pourcentage d'une quantité ?"
+				},
+				{
+					"templateId": "46ee9412-4662-4599-9698-57948cde5a13",
+					"modele": "Problème : les pourcentages d'une élection"
+				},
+				{
+					"templateId": "c8410ef0-146a-4871-b0a6-7a01fc53b763",
+					"modele": "Calculer une proportion en pourcentage : cas 1"
+				},
+				{
+					"templateId": "14e450ad-ce97-4cbb-8afa-c6f4ece25ffc",
+					"modele": "Calculer une proportion en pourcentage : cas 2"
+				},
+				{
+					"templateId": "2b17023f-7049-461e-8f59-1f70bf18f4f3",
+					"modele": "Calculer une proportion en pourcentage : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c8410ef0-146a-4871-b0a6-7a01fc53b763",
+					"modele": "Calculer une proportion en pourcentage : cas 1"
+				},
+				{
+					"templateId": "14e450ad-ce97-4cbb-8afa-c6f4ece25ffc",
+					"modele": "Calculer une proportion en pourcentage : cas 2"
+				},
+				{
+					"templateId": "2b17023f-7049-461e-8f59-1f70bf18f4f3",
+					"modele": "Calculer une proportion en pourcentage : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une partie quand je connais le tout et la proportion",
+			"group_name": "Proportions",
+			"entrainer": [
+				{
+					"templateId": "dfc918af-fb5d-46f9-ae7e-d9e431758008",
+					"modele": "Appliquer un pourcentage quelconque"
+				},
+				{
+					"templateId": "7eed695f-40d2-49c7-8faa-0f1863817be0",
+					"modele": "Pourcentages à virgule, au-delà de 100 % et de tête"
+				},
+				{
+					"templateId": "723c3b0b-1fce-4c9b-8f50-bed8d03a0849",
+					"modele": "Reconnaître les calculs qui donnent p % de N"
+				},
+				{
+					"templateId": "9148fa70-3a53-4540-962e-40dbd6055ef5",
+					"modele": "Calculer une partie d'un tout : cas 1"
+				},
+				{
+					"templateId": "89075b21-8972-431c-b0c4-b87f3348cc53",
+					"modele": "Calculer une partie d'un tout : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9148fa70-3a53-4540-962e-40dbd6055ef5",
+					"modele": "Calculer une partie d'un tout : cas 1"
+				},
+				{
+					"templateId": "89075b21-8972-431c-b0c4-b87f3348cc53",
+					"modele": "Calculer une partie d'un tout : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver le tout quand je connais une partie et sa proportion",
+			"group_name": "Proportions",
+			"entrainer": [
+				{
+					"templateId": "39b4823d-0241-408b-b04e-1fb6620b1951",
+					"modele": "Calculer le tout connaissant une partie"
+				},
+				{
+					"templateId": "b193d6e2-30f7-47bc-9fc3-05363b9d8997",
+					"modele": "Retrouver une quantité dont on connaît un pourcentage"
+				},
+				{
+					"templateId": "96a58d9a-cea1-4b87-abf0-e31c37640d25",
+					"modele": "Retrouver le tout : cas 1"
+				},
+				{
+					"templateId": "c30a21a9-8229-485f-bb45-0c33405fead1",
+					"modele": "Retrouver le tout : cas 2"
+				},
+				{
+					"templateId": "805c0e51-bcd0-4ad2-b3ca-dde5498dc510",
+					"modele": "Retrouver le tout : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "96a58d9a-cea1-4b87-abf0-e31c37640d25",
+					"modele": "Retrouver le tout : cas 1"
+				},
+				{
+					"templateId": "c30a21a9-8229-485f-bb45-0c33405fead1",
+					"modele": "Retrouver le tout : cas 2"
+				},
+				{
+					"templateId": "805c0e51-bcd0-4ad2-b3ca-dde5498dc510",
+					"modele": "Retrouver le tout : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Comparer des proportions écrites sous des formes différentes",
+			"group_name": "Proportions",
+			"entrainer": [
+				{
+					"templateId": "7650255d-9d11-4747-b1e3-d0c7c874c55d",
+					"modele": "Comparer des proportions écrites sous des formes différentes"
+				},
+				{
+					"templateId": "5e3a872b-0b30-4d08-8a75-383e0a1f40a1",
+					"modele": "Comparer la proportion dans deux groupes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7650255d-9d11-4747-b1e3-d0c7c874c55d",
+					"modele": "Comparer des proportions écrites sous des formes différentes"
+				},
+				{
+					"templateId": "5e3a872b-0b30-4d08-8a75-383e0a1f40a1",
+					"modele": "Comparer la proportion dans deux groupes"
+				}
+			]
+		},
+		{
+			"content": "Calculer un pourcentage de pourcentage",
+			"group_name": "Proportions",
+			"entrainer": [
+				{
+					"templateId": "11f91d46-82c7-4dca-8812-e85b7bd93ae2",
+					"modele": "Pourcentage d'un pourcentage"
+				},
+				{
+					"templateId": "afbfa8c6-ad87-40ed-83e9-2e29cec24480",
+					"modele": "Pourcentages de pourcentages : effectifs"
+				},
+				{
+					"templateId": "674159cc-e304-43a0-a125-1602b66b7dbd",
+					"modele": "Calculer un pourcentage de pourcentage : cas 1"
+				},
+				{
+					"templateId": "5157184d-f310-4a94-82fb-b48f73c4678d",
+					"modele": "Calculer un pourcentage de pourcentage : cas 2"
+				},
+				{
+					"templateId": "1b9457f0-8108-4eba-ad75-c48e68b0bd25",
+					"modele": "Calculer un pourcentage de pourcentage : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "674159cc-e304-43a0-a125-1602b66b7dbd",
+					"modele": "Calculer un pourcentage de pourcentage : cas 1"
+				},
+				{
+					"templateId": "5157184d-f310-4a94-82fb-b48f73c4678d",
+					"modele": "Calculer un pourcentage de pourcentage : cas 2"
+				},
+				{
+					"templateId": "1b9457f0-8108-4eba-ad75-c48e68b0bd25",
+					"modele": "Calculer un pourcentage de pourcentage : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux quantités en calculant leur différence",
+			"group_name": "Comparer deux quantités",
+			"entrainer": [
+				{
+					"templateId": "5ffcde13-e2e7-43a6-8cfb-0004e7f2295d",
+					"modele": "Comparer deux quantités par leur différence"
+				},
+				{
+					"templateId": "9660771f-b3e2-47ad-8f11-9afc4a0f3927",
+					"modele": "Comparer deux nombres par leur différence"
+				},
+				{
+					"templateId": "c8cc0130-e0fd-4b05-b8a2-cb338fd473d1",
+					"modele": "Comparer deux nombres par leur différence : cas 1"
+				},
+				{
+					"templateId": "bdbdd14b-0ffb-490c-954d-4ce52bd1a819",
+					"modele": "Comparer deux nombres par leur différence : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5ffcde13-e2e7-43a6-8cfb-0004e7f2295d",
+					"modele": "Comparer deux quantités par leur différence"
+				},
+				{
+					"templateId": "c8cc0130-e0fd-4b05-b8a2-cb338fd473d1",
+					"modele": "Comparer deux nombres par leur différence : cas 1"
+				},
+				{
+					"templateId": "bdbdd14b-0ffb-490c-954d-4ce52bd1a819",
+					"modele": "Comparer deux nombres par leur différence : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux quantités positives en calculant leur rapport",
+			"group_name": "Comparer deux quantités",
+			"entrainer": [
+				{
+					"templateId": "313ae1a2-1bfb-4da6-bcdd-8487bc4a84a2",
+					"modele": "Comparer deux quantités par leur rapport"
+				},
+				{
+					"templateId": "d8b9e814-6dd9-4719-bc1f-a14d1bbfcdc2",
+					"modele": "Comparer deux nombres positifs par leur rapport"
+				},
+				{
+					"templateId": "41b58e9a-d334-40fc-9106-c0eed54d1907",
+					"modele": "Comparer deux nombres par leur rapport"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "313ae1a2-1bfb-4da6-bcdd-8487bc4a84a2",
+					"modele": "Comparer deux quantités par leur rapport"
+				},
+				{
+					"templateId": "41b58e9a-d334-40fc-9106-c0eed54d1907",
+					"modele": "Comparer deux nombres par leur rapport"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre la différence et le rapport pour comparer",
+			"group_name": "Comparer deux quantités",
+			"entrainer": [
+				{
+					"templateId": "b752e9ac-634a-45f8-84b5-e8a51f4edd24",
+					"modele": "Méthode : comparer par une différence ou par un rapport"
+				},
+				{
+					"templateId": "c6ed47d0-3146-404a-a999-b9b185e902fc",
+					"modele": "Choisir entre la différence et le rapport"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c6ed47d0-3146-404a-a999-b9b185e902fc",
+					"modele": "Choisir entre la différence et le rapport"
+				}
+			]
+		},
+		{
+			"content": "Dire ce que signifie une différence ou un rapport dans une situation",
+			"group_name": "Comparer deux quantités",
+			"entrainer": [
+				{
+					"templateId": "52516a54-40e9-48e9-ac86-8a91d388dd46",
+					"modele": "Interpréter une différence"
+				},
+				{
+					"templateId": "1d25a492-f7c9-4108-bbf7-5fbd512c0813",
+					"modele": "Interpréter un rapport"
+				},
+				{
+					"templateId": "59e748a4-ec66-4d67-9db2-3883d766e1fe",
+					"modele": "Interpréter le rapport de deux quantités"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "52516a54-40e9-48e9-ac86-8a91d388dd46",
+					"modele": "Interpréter une différence"
+				},
+				{
+					"templateId": "1d25a492-f7c9-4108-bbf7-5fbd512c0813",
+					"modele": "Interpréter un rapport"
+				},
+				{
+					"templateId": "59e748a4-ec66-4d67-9db2-3883d766e1fe",
+					"modele": "Interpréter le rapport de deux quantités"
+				}
+			]
+		},
+		{
+			"content": "Dire si un pourcentage exprime une proportion ou une évolution",
+			"group_name": "Évolutions",
+			"entrainer": [
+				{
+					"templateId": "698b2684-e67d-46f7-8b26-b54ed260e13b",
+					"modele": "Cours : un pourcentage, proportion ou évolution"
+				},
+				{
+					"templateId": "9a089671-8d61-41b0-804a-dc1b5886bbdb",
+					"modele": "Dire si un pourcentage exprime une proportion ou une évolution"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9a089671-8d61-41b0-804a-dc1b5886bbdb",
+					"modele": "Dire si un pourcentage exprime une proportion ou une évolution"
+				}
+			]
+		},
+		{
+			"content": "Passer d'un pourcentage d'évolution au coefficient multiplicateur, et inversement",
+			"group_name": "Évolutions",
+			"entrainer": [
+				{
+					"templateId": "d727be44-bd71-4697-ba1e-c56167b8ac63",
+					"modele": "Le coefficient multiplicateur"
+				},
+				{
+					"templateId": "e12e58cb-1630-4bfe-bb43-5726c325a918",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "d98aa53a-2a3f-4c2f-b702-9abbc5065e6a",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "2562438e-4ad7-4c95-b9a4-0b3534ceaed0",
+					"modele": "Trouver le pourcentage d'augmentation"
+				},
+				{
+					"templateId": "e05bb79b-f304-4bab-a856-ee73b5a20e6a",
+					"modele": "Trouver le pourcentage de diminution"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e12e58cb-1630-4bfe-bb43-5726c325a918",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "d98aa53a-2a3f-4c2f-b702-9abbc5065e6a",
+					"modele": "Trouver le coefficient multiplicateur"
+				},
+				{
+					"templateId": "2562438e-4ad7-4c95-b9a4-0b3534ceaed0",
+					"modele": "Trouver le pourcentage d'augmentation"
+				},
+				{
+					"templateId": "e05bb79b-f304-4bab-a856-ee73b5a20e6a",
+					"modele": "Trouver le pourcentage de diminution"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variation absolue et le taux d'évolution entre deux valeurs",
+			"group_name": "Évolutions",
+			"entrainer": [
+				{
+					"templateId": "de146ac1-f0fb-413c-996e-3132a1f02f7e",
+					"modele": "Variation absolue d'une grandeur"
+				},
+				{
+					"templateId": "60fbf773-c98e-4f82-bd47-62a8e175b0c5",
+					"modele": "Calculer un taux d'évolution entre deux valeurs"
+				},
+				{
+					"templateId": "d470d26a-d7f0-4da8-8524-a084fcd22c34",
+					"modele": "Calculer une variation absolue et un taux d'évolution : cas 1"
+				},
+				{
+					"templateId": "da7b4bef-33e7-45d0-979a-86aaf6e6bca8",
+					"modele": "Calculer une variation absolue et un taux d'évolution : cas 2"
+				},
+				{
+					"templateId": "888a7c8e-8410-484a-aeb2-74e38cf80505",
+					"modele": "Comparer deux hausses, en euros et en pourcentage"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d470d26a-d7f0-4da8-8524-a084fcd22c34",
+					"modele": "Calculer une variation absolue et un taux d'évolution : cas 1"
+				},
+				{
+					"templateId": "da7b4bef-33e7-45d0-979a-86aaf6e6bca8",
+					"modele": "Calculer une variation absolue et un taux d'évolution : cas 2"
+				},
+				{
+					"templateId": "888a7c8e-8410-484a-aeb2-74e38cf80505",
+					"modele": "Comparer deux hausses, en euros et en pourcentage"
+				}
+			]
+		},
+		{
+			"content": "Calculer une valeur après une hausse ou une baisse en pourcentage",
+			"group_name": "Évolutions",
+			"entrainer": [
+				{
+					"templateId": "c4372fd8-eb9d-4d62-a01a-7ab7618eed4b",
+					"modele": "Appliquer une évolution en pourcentage"
+				},
+				{
+					"templateId": "290dcf6f-02ee-4c2b-a38f-fa4e860e601c",
+					"modele": "Augmentation"
+				},
+				{
+					"templateId": "1cc70556-3453-4b27-a010-e3db1c5fbbe8",
+					"modele": "Problème : TVA, population, soldes et salaire"
+				},
+				{
+					"templateId": "28c649de-2571-4796-adbd-611079b1f684",
+					"modele": "Calculer une valeur après une évolution : cas 1"
+				},
+				{
+					"templateId": "a5e85466-5e8a-4c29-bdcb-b82c04e22271",
+					"modele": "Calculer une valeur après une évolution : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "28c649de-2571-4796-adbd-611079b1f684",
+					"modele": "Calculer une valeur après une évolution : cas 1"
+				},
+				{
+					"templateId": "a5e85466-5e8a-4c29-bdcb-b82c04e22271",
+					"modele": "Calculer une valeur après une évolution : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver la valeur de départ avant une hausse ou une baisse en pourcentage",
+			"group_name": "Évolutions",
+			"entrainer": [
+				{
+					"templateId": "1c443c35-ef93-4dc5-8635-b7ddcea32b77",
+					"modele": "Retrouver la valeur initiale avant une évolution"
+				},
+				{
+					"templateId": "fc798c3d-569a-420c-bb17-6c337c9bee95",
+					"modele": "Retrouver une valeur de départ : cas 1"
+				},
+				{
+					"templateId": "9681eb85-da40-47f4-874d-55b0cfc5d345",
+					"modele": "Retrouver une valeur de départ : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fc798c3d-569a-420c-bb17-6c337c9bee95",
+					"modele": "Retrouver une valeur de départ : cas 1"
+				},
+				{
+					"templateId": "9681eb85-da40-47f4-874d-55b0cfc5d345",
+					"modele": "Retrouver une valeur de départ : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire un graphique de taux d'évolution",
+			"group_name": "Évolutions",
+			"entrainer": [
+				{
+					"templateId": "45c55dcc-182d-468a-8c08-d0aef417b62a",
+					"modele": "Lire un taux d'évolution sur un graphique"
+				},
+				{
+					"templateId": "3bea33e6-96f4-4eef-9b6b-2d0cf68d8ace",
+					"modele": "Lire un graphique de taux d'évolution : cas 1"
+				},
+				{
+					"templateId": "8dbe12ac-3325-4776-9e4e-83e692b28512",
+					"modele": "Lire un graphique de taux d'évolution : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3bea33e6-96f4-4eef-9b6b-2d0cf68d8ace",
+					"modele": "Lire un graphique de taux d'évolution : cas 1"
+				},
+				{
+					"templateId": "8dbe12ac-3325-4776-9e4e-83e692b28512",
+					"modele": "Lire un graphique de taux d'évolution : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer le taux d'évolution global de plusieurs évolutions successives",
+			"group_name": "Évolutions successives et réciproque",
+			"entrainer": [
+				{
+					"templateId": "eb0a9cb2-9fef-4a82-b6bc-e46650710da9",
+					"modele": "Reconnaître le calcul de deux évolutions successives"
+				},
+				{
+					"templateId": "3a35837c-8ca2-4809-900c-766f2aec4378",
+					"modele": "Calculer un taux d'évolution global : cas 1"
+				},
+				{
+					"templateId": "98b71b57-f7ef-41f4-8606-ea6b204254f3",
+					"modele": "Calculer un taux d'évolution global : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3a35837c-8ca2-4809-900c-766f2aec4378",
+					"modele": "Calculer un taux d'évolution global : cas 1"
+				},
+				{
+					"templateId": "98b71b57-f7ef-41f4-8606-ea6b204254f3",
+					"modele": "Calculer un taux d'évolution global : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver une évolution quand je connais l'autre et l'évolution globale",
+			"group_name": "Évolutions successives et réciproque",
+			"entrainer": [
+				{
+					"templateId": "2dec310f-86f4-4fc3-9c74-656ed4ac1299",
+					"modele": "Coefficients multiplicateurs successifs"
+				},
+				{
+					"templateId": "d21ebbff-28be-4452-92b3-9e0be159d56c",
+					"modele": "Retrouver une évolution quand on connaît l'évolution globale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d21ebbff-28be-4452-92b3-9e0be159d56c",
+					"modele": "Retrouver une évolution quand on connaît l'évolution globale"
+				}
+			]
+		},
+		{
+			"content": "Calculer le taux d'évolution réciproque",
+			"group_name": "Évolutions successives et réciproque",
+			"entrainer": [
+				{
+					"templateId": "7a763528-d666-4d02-95ed-7fff218b9b7b",
+					"modele": "Coefficient multiplicateur réciproque"
+				},
+				{
+					"templateId": "bbd511cb-73fe-4b91-9b50-06d001f5b666",
+					"modele": "Trouver le taux d'évolution réciproque"
+				},
+				{
+					"templateId": "1b3711bd-7799-4292-b554-43d730eefe4e",
+					"modele": "Calculer un taux d'évolution réciproque : cas 1"
+				},
+				{
+					"templateId": "52b70335-9d8f-4808-93e2-e6a4a25cf35d",
+					"modele": "Calculer un taux d'évolution réciproque : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1b3711bd-7799-4292-b554-43d730eefe4e",
+					"modele": "Calculer un taux d'évolution réciproque : cas 1"
+				},
+				{
+					"templateId": "52b70335-9d8f-4808-93e2-e6a4a25cf35d",
+					"modele": "Calculer un taux d'évolution réciproque : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une valeur a augmenté ou baissé après deux évolutions",
+			"group_name": "Évolutions successives et réciproque",
+			"entrainer": [
+				{
+					"templateId": "2b2fe947-9b44-432e-bfcb-38868a9da9c6",
+					"modele": "Deux évolutions : plus haut, égal ou plus bas ?"
+				},
+				{
+					"templateId": "21ded8ef-9efe-4df2-85c1-a0349d03acfc",
+					"modele": "Dire si une valeur a augmenté ou baissé : cas 1"
+				},
+				{
+					"templateId": "58f74f50-9456-4549-aa4e-3a1dee46694c",
+					"modele": "Dire si une valeur a augmenté ou baissé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "21ded8ef-9efe-4df2-85c1-a0349d03acfc",
+					"modele": "Dire si une valeur a augmenté ou baissé : cas 1"
+				},
+				{
+					"templateId": "58f74f50-9456-4549-aa4e-3a1dee46694c",
+					"modele": "Dire si une valeur a augmenté ou baissé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'effet d'une même évolution répétée plusieurs fois",
+			"group_name": "Évolutions successives et réciproque",
+			"entrainer": [
+				{
+					"templateId": "8b59ca4b-9a09-49df-a10c-4f3772176d46",
+					"modele": "Coefficient multiplicateur d'une évolution répétée"
+				},
+				{
+					"templateId": "e10b4dee-9b5b-4ee7-b132-7388d2e0f3b8",
+					"modele": "Calculer l'effet d'une évolution répétée : cas 1"
+				},
+				{
+					"templateId": "e041088b-54fe-429f-963b-56b3253eb812",
+					"modele": "Calculer l'effet d'une évolution répétée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e10b4dee-9b5b-4ee7-b132-7388d2e0f3b8",
+					"modele": "Calculer l'effet d'une évolution répétée : cas 1"
+				},
+				{
+					"templateId": "e041088b-54fe-429f-963b-56b3253eb812",
+					"modele": "Calculer l'effet d'une évolution répétée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la valeur calculée par une boucle for",
+			"group_name": "Répéter un calcul avec Python",
+			"entrainer": [
+				{
+					"templateId": "2ffa6d80-d62d-4de5-87f1-fcbb3fea7438",
+					"modele": "Boucle bornée (for)"
+				},
+				{
+					"templateId": "bc51ba6e-9359-4364-8b1e-d4b53a1f8a36",
+					"modele": "Trouver la valeur calculée par une boucle : cas 1"
+				},
+				{
+					"templateId": "5d1bbc87-4e5b-421f-a5b5-9167f7b0a5a6",
+					"modele": "Trouver la valeur calculée par une boucle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bc51ba6e-9359-4364-8b1e-d4b53a1f8a36",
+					"modele": "Trouver la valeur calculée par une boucle : cas 1"
+				},
+				{
+					"templateId": "5d1bbc87-4e5b-421f-a5b5-9167f7b0a5a6",
+					"modele": "Trouver la valeur calculée par une boucle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une boucle for en Python",
+			"group_name": "Répéter un calcul avec Python",
+			"entrainer": [
+				{
+					"templateId": "333c2268-ded8-4f0e-a049-a2bc3049dcd3",
+					"modele": "Écrire une boucle bornée en Python"
+				},
+				{
+					"templateId": "fa54ca0e-9984-4ae9-ab1a-aa71bf3e5ea9",
+					"modele": "Écrire une boucle for : cas 1"
+				},
+				{
+					"templateId": "73c3d27a-6b0f-4538-9d3c-f881bc863eb8",
+					"modele": "Écrire une boucle for : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fa54ca0e-9984-4ae9-ab1a-aa71bf3e5ea9",
+					"modele": "Écrire une boucle for : cas 1"
+				},
+				{
+					"templateId": "73c3d27a-6b0f-4538-9d3c-f881bc863eb8",
+					"modele": "Écrire une boucle for : cas 2"
+				}
+			]
+		}
+	]
+}

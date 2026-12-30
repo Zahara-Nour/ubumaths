@@ -1,0 +1,863 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire une dépendance : la notion de fonction",
+		"id": "cba078c0-df82-4a8c-bc3f-8be528108081"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "d1b7dc5d-8ffc-432a-93df-6ed33d8ea7f6",
+			"titre": "2nde · Images et antécédents · Applications"
+		},
+		{
+			"id": "6df2ec4c-3b84-4efb-b287-fc99b648bcb5",
+			"titre": "2nde · Ensemble de définition · Applications"
+		},
+		{
+			"id": "ee26155d-c4dd-4722-a831-e52031cfd8d8",
+			"titre": "2nde · Courbe représentative · Applications"
+		},
+		{
+			"id": "fa729066-194a-4197-8d17-edab901fe8b5",
+			"titre": "2nde · Équations et inéquations · Applications"
+		},
+		{
+			"id": "f648df27-7236-46ed-ba3e-5afab58ae104",
+			"titre": "2nde · Modéliser par une fonction · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Traduire une égalité comme f(2) = 5 avec les mots « image » et « antécédent », ou par un point de la courbe",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "6897aa8b-6685-4a6a-95ff-25c155e1578d",
+					"modele": "Traduire f(a) = b avec image et antécédent"
+				},
+				{
+					"templateId": "42c19a19-4533-4dc5-81a3-2dba70b5cdb4",
+					"modele": "Point d'une courbe : image et antécédent"
+				},
+				{
+					"templateId": "15bffb49-d09b-4c3f-9bb2-635ab3ced0e0",
+					"modele": "Écrire une égalité f(a) = b à partir d'une phrase"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "42c19a19-4533-4dc5-81a3-2dba70b5cdb4",
+					"modele": "Point d'une courbe : image et antécédent"
+				},
+				{
+					"templateId": "15bffb49-d09b-4c3f-9bb2-635ab3ced0e0",
+					"modele": "Écrire une égalité f(a) = b à partir d'une phrase"
+				}
+			]
+		},
+		{
+			"content": "Lire une image sur une courbe",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "cc88ebd3-411a-4a86-80f9-084b9840f863",
+					"modele": "Déterminer graphiquement des images"
+				},
+				{
+					"templateId": "a399d3c0-26fe-492f-9f35-f45affd29de6",
+					"modele": "Lire une image sur une courbe : cas 1"
+				},
+				{
+					"templateId": "a03dec0a-c449-4656-a96e-95c427f24bf2",
+					"modele": "Lire une image sur une courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a399d3c0-26fe-492f-9f35-f45affd29de6",
+					"modele": "Lire une image sur une courbe : cas 1"
+				},
+				{
+					"templateId": "a03dec0a-c449-4656-a96e-95c427f24bf2",
+					"modele": "Lire une image sur une courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire les antécédents d'un nombre sur une courbe",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "47574c36-2fe9-4239-b356-e694330be133",
+					"modele": "Méthode : lire une image ou des antécédents sur une courbe"
+				},
+				{
+					"templateId": "17809937-5109-4af9-87a6-988f33bb33fc",
+					"modele": "Déterminer graphiquement des antécédents"
+				},
+				{
+					"templateId": "4b80957a-8746-4b64-8c9c-99786a6c5e06",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 1"
+				},
+				{
+					"templateId": "c2882548-63e1-4529-8b04-00f7f5bf2835",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 2"
+				},
+				{
+					"templateId": "a20eb3a4-f9ef-498c-989f-9074ce863260",
+					"modele": "Équation f(x) = k : lire les solutions sur la courbe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4b80957a-8746-4b64-8c9c-99786a6c5e06",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 1"
+				},
+				{
+					"templateId": "c2882548-63e1-4529-8b04-00f7f5bf2835",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 2"
+				},
+				{
+					"templateId": "a20eb3a4-f9ef-498c-989f-9074ce863260",
+					"modele": "Équation f(x) = k : lire les solutions sur la courbe"
+				}
+			]
+		},
+		{
+			"content": "Calculer une image avec la formule d'une fonction",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "21340b60-5820-4c9e-bdff-b68d1e2af3fa",
+					"modele": "Méthode : calculer une image, les étapes"
+				},
+				{
+					"templateId": "af6aa5ef-764d-4c7b-9c18-16cbdbd36050",
+					"modele": "Calculer f(n + 1)"
+				},
+				{
+					"templateId": "b0e71751-4f5f-4e46-ab0b-a5e9c82d2ada",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 1"
+				},
+				{
+					"templateId": "6bbd1e37-5759-4893-9c6d-c1371fdeceb4",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 2"
+				},
+				{
+					"templateId": "53bd0991-9f71-42b9-a024-275b877dae29",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 3"
+				},
+				{
+					"templateId": "c7e56cf5-5eef-4da6-a2e0-ea6887119826",
+					"modele": "Calculer f(n + 1) pour une fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0e71751-4f5f-4e46-ab0b-a5e9c82d2ada",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 1"
+				},
+				{
+					"templateId": "6bbd1e37-5759-4893-9c6d-c1371fdeceb4",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 2"
+				},
+				{
+					"templateId": "53bd0991-9f71-42b9-a024-275b877dae29",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 3"
+				},
+				{
+					"templateId": "c7e56cf5-5eef-4da6-a2e0-ea6887119826",
+					"modele": "Calculer f(n + 1) pour une fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Calculer les antécédents d'un nombre avec la formule d'une fonction",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "a5148699-26e3-4a21-b7b0-49839195ebf1",
+					"modele": "Méthode : image ou antécédents d'un nombre par une formule"
+				},
+				{
+					"templateId": "f12528c8-429e-40ed-9e8f-4eceef11e15d",
+					"modele": "Calculer l'antécédent d'un nombre : fonction affine"
+				},
+				{
+					"templateId": "13287e50-0a55-406b-aaa8-5e57d00a07c1",
+					"modele": "Calculer les antécédents d'un nombre : fonction x² + c"
+				},
+				{
+					"templateId": "e5ef7fc4-adf1-449d-91cd-d375d6eeb271",
+					"modele": "Calculer l'antécédent d'un nombre : formule avec parenthèses"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f12528c8-429e-40ed-9e8f-4eceef11e15d",
+					"modele": "Calculer l'antécédent d'un nombre : fonction affine"
+				},
+				{
+					"templateId": "13287e50-0a55-406b-aaa8-5e57d00a07c1",
+					"modele": "Calculer les antécédents d'un nombre : fonction x² + c"
+				}
+			]
+		},
+		{
+			"content": "Lire l'ensemble de définition d'une fonction sur sa courbe",
+			"group_name": "Ensemble de définition et courbe",
+			"entrainer": [
+				{
+					"templateId": "345beb60-d98f-4392-8470-cfe1414a6e03",
+					"modele": "Lire l'ensemble de définition sur une courbe"
+				},
+				{
+					"templateId": "d53d2874-7137-4265-82cf-7cb2ee8fc355",
+					"modele": "Ensemble de définition lu sur la courbe : cas 1"
+				},
+				{
+					"templateId": "513ea6c0-8ffd-44ba-8c03-e17036d1bc4c",
+					"modele": "Ensemble de définition lu sur la courbe : cas 2"
+				},
+				{
+					"templateId": "6bbe82ba-d0ce-4c4d-82c3-e7f876dfdcd7",
+					"modele": "Ensemble de définition lu sur la courbe : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d53d2874-7137-4265-82cf-7cb2ee8fc355",
+					"modele": "Ensemble de définition lu sur la courbe : cas 1"
+				},
+				{
+					"templateId": "513ea6c0-8ffd-44ba-8c03-e17036d1bc4c",
+					"modele": "Ensemble de définition lu sur la courbe : cas 2"
+				},
+				{
+					"templateId": "6bbe82ba-d0ce-4c4d-82c3-e7f876dfdcd7",
+					"modele": "Ensemble de définition lu sur la courbe : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'ensemble de définition d'un quotient",
+			"group_name": "Ensemble de définition et courbe",
+			"entrainer": [
+				{
+					"templateId": "9723b1e4-ff05-4b08-961a-5207bc879cce",
+					"modele": "Ensemble de définition d'un quotient"
+				},
+				{
+					"templateId": "9c2d6688-9650-4614-af11-e36c98fa5dbb",
+					"modele": "Valeurs interdites d'un quotient : cas 1"
+				},
+				{
+					"templateId": "584a0f72-6a98-4f05-92f7-10b99756d148",
+					"modele": "Valeurs interdites d'un quotient : cas 2"
+				},
+				{
+					"templateId": "02facc0a-fe0e-427f-8ea7-200f2c0fed88",
+					"modele": "Valeurs interdites d'un quotient : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9c2d6688-9650-4614-af11-e36c98fa5dbb",
+					"modele": "Valeurs interdites d'un quotient : cas 1"
+				},
+				{
+					"templateId": "584a0f72-6a98-4f05-92f7-10b99756d148",
+					"modele": "Valeurs interdites d'un quotient : cas 2"
+				},
+				{
+					"templateId": "02facc0a-fe0e-427f-8ea7-200f2c0fed88",
+					"modele": "Valeurs interdites d'un quotient : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur la courbe d'une fonction",
+			"group_name": "Ensemble de définition et courbe",
+			"entrainer": [
+				{
+					"templateId": "effef972-112a-4250-bf51-9ec75f761aa1",
+					"modele": "Méthode : quel calcul pour un point de la courbe ?"
+				},
+				{
+					"templateId": "bcfbf5f8-367e-4927-8041-489acaeb9831",
+					"modele": "Un point est-il sur la courbe ? (par le calcul)"
+				},
+				{
+					"templateId": "b941b068-7ceb-466d-b520-783ed89ef4a2",
+					"modele": "Repérer les points de la courbe d'une fonction : cas 1"
+				},
+				{
+					"templateId": "67bbbc20-45ee-4078-888b-0e103358304f",
+					"modele": "Repérer les points de la courbe d'une fonction : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b941b068-7ceb-466d-b520-783ed89ef4a2",
+					"modele": "Repérer les points de la courbe d'une fonction : cas 1"
+				},
+				{
+					"templateId": "67bbbc20-45ee-4078-888b-0e103358304f",
+					"modele": "Repérer les points de la courbe d'une fonction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la coordonnée manquante d'un point d'une courbe",
+			"group_name": "Ensemble de définition et courbe",
+			"entrainer": [
+				{
+					"templateId": "effef972-112a-4250-bf51-9ec75f761aa1",
+					"modele": "Méthode : quel calcul pour un point de la courbe ?"
+				},
+				{
+					"templateId": "ddc60d24-ddce-473b-8e23-58af62ec8b78",
+					"modele": "Coordonnées d'un point de la courbe"
+				},
+				{
+					"templateId": "0701b214-1aa6-47c9-b6e3-8ce7b9dfc212",
+					"modele": "Trouver une coordonnée d'un point de la courbe : cas 1"
+				},
+				{
+					"templateId": "9ce9fd8d-5b67-4a9a-804f-d51e5e0e2b3d",
+					"modele": "Trouver une coordonnée d'un point de la courbe : cas 2"
+				},
+				{
+					"templateId": "99c5e3bc-9bdf-4c50-9e0b-14da298482ce",
+					"modele": "Trouver où la courbe coupe les axes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0701b214-1aa6-47c9-b6e3-8ce7b9dfc212",
+					"modele": "Trouver une coordonnée d'un point de la courbe : cas 1"
+				},
+				{
+					"templateId": "9ce9fd8d-5b67-4a9a-804f-d51e5e0e2b3d",
+					"modele": "Trouver une coordonnée d'un point de la courbe : cas 2"
+				},
+				{
+					"templateId": "99c5e3bc-9bdf-4c50-9e0b-14da298482ce",
+					"modele": "Trouver où la courbe coupe les axes"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est au-dessus ou en dessous d'une courbe",
+			"group_name": "Ensemble de définition et courbe",
+			"entrainer": [
+				{
+					"templateId": "effef972-112a-4250-bf51-9ec75f761aa1",
+					"modele": "Méthode : quel calcul pour un point de la courbe ?"
+				},
+				{
+					"templateId": "0eb2056b-1888-4206-adde-9a6fbb684594",
+					"modele": "Point au-dessus, sur ou en dessous d'une courbe"
+				},
+				{
+					"templateId": "d94c8a86-db9e-4b6b-b976-ccdd58234919",
+					"modele": "Placer un point par rapport à une courbe, par le calcul"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d94c8a86-db9e-4b6b-b976-ccdd58234919",
+					"modele": "Placer un point par rapport à une courbe, par le calcul"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître les couples d'un produit cartésien A × B",
+			"group_name": "Ensemble de définition et courbe",
+			"entrainer": [
+				{
+					"templateId": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+					"modele": "Un couple appartient-il à A × B ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+					"modele": "Un couple appartient-il à A × B ?"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement une équation f(x) = g(x)",
+			"group_name": "Équations et inéquations",
+			"entrainer": [
+				{
+					"templateId": "406fd9a8-ad71-4c24-ab35-5029ddc1b18b",
+					"modele": "Résoudre graphiquement une équation f(x) = g(x)"
+				},
+				{
+					"templateId": "62ff3ff7-af77-4676-af29-863917abe2de",
+					"modele": "Équation f(x) = g(x), lue sur les courbes : cas 1"
+				},
+				{
+					"templateId": "c4b0caba-874e-4b77-afd7-6d7062523039",
+					"modele": "Équation f(x) = g(x), lue sur les courbes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "62ff3ff7-af77-4676-af29-863917abe2de",
+					"modele": "Équation f(x) = g(x), lue sur les courbes : cas 1"
+				},
+				{
+					"templateId": "c4b0caba-874e-4b77-afd7-6d7062523039",
+					"modele": "Équation f(x) = g(x), lue sur les courbes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement une inéquation comme f(x) < k",
+			"group_name": "Équations et inéquations",
+			"entrainer": [
+				{
+					"templateId": "2e6abac2-7d0e-451a-9cab-ddf943238433",
+					"modele": "Méthode : quelle partie du graphique lire pour une inéquation ?"
+				},
+				{
+					"templateId": "95ee57c8-4e16-4554-add5-cb8f72ee6f28",
+					"modele": "Résoudre graphiquement une inéquation f(x) < k sur une courbe"
+				},
+				{
+					"templateId": "a6ba770f-48f7-4c40-95dc-246d501bf8f7",
+					"modele": "Inéquation f(x) < k, lue sur la courbe : cas 1"
+				},
+				{
+					"templateId": "79c05306-e5db-451a-a303-57bde2fe6da0",
+					"modele": "Inéquation f(x) < k, lue sur la courbe : cas 2"
+				},
+				{
+					"templateId": "e74d5f73-9b5b-4e7a-98ff-16519fdb846a",
+					"modele": "Inéquation f(x) < k, lue sur la courbe : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a6ba770f-48f7-4c40-95dc-246d501bf8f7",
+					"modele": "Inéquation f(x) < k, lue sur la courbe : cas 1"
+				},
+				{
+					"templateId": "79c05306-e5db-451a-a303-57bde2fe6da0",
+					"modele": "Inéquation f(x) < k, lue sur la courbe : cas 2"
+				},
+				{
+					"templateId": "e74d5f73-9b5b-4e7a-98ff-16519fdb846a",
+					"modele": "Inéquation f(x) < k, lue sur la courbe : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre graphiquement une inéquation comme f(x) < g(x)",
+			"group_name": "Équations et inéquations",
+			"entrainer": [
+				{
+					"templateId": "2e6abac2-7d0e-451a-9cab-ddf943238433",
+					"modele": "Méthode : quelle partie du graphique lire pour une inéquation ?"
+				},
+				{
+					"templateId": "7efd2e76-f27c-4b9c-b8f0-71dfa86265e2",
+					"modele": "Résoudre graphiquement une inéquation f(x) < g(x)"
+				},
+				{
+					"templateId": "2baf1e14-79ca-488c-85b4-d59b9ef293f9",
+					"modele": "Inéquation f(x) < g(x), lue sur les courbes : cas 1"
+				},
+				{
+					"templateId": "5966b56f-54ec-446e-b37a-df3a2b63c280",
+					"modele": "Inéquation f(x) < g(x), lue sur les courbes : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2baf1e14-79ca-488c-85b4-d59b9ef293f9",
+					"modele": "Inéquation f(x) < g(x), lue sur les courbes : cas 1"
+				},
+				{
+					"templateId": "5966b56f-54ec-446e-b37a-df3a2b63c280",
+					"modele": "Inéquation f(x) < g(x), lue sur les courbes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Encadrer la solution d'une équation avec un tableau de valeurs",
+			"group_name": "Équations et inéquations",
+			"entrainer": [
+				{
+					"templateId": "9f46a440-a75d-42b0-9efb-da2114bd64a5",
+					"modele": "Encadrer la solution de f(x) = g(x) avec un tableau de valeurs"
+				},
+				{
+					"templateId": "9e501467-6224-451e-9374-dcbcdc505fc8",
+					"modele": "Encadrer la solution de f(x) = k avec un tableau de valeurs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9f46a440-a75d-42b0-9efb-da2114bd64a5",
+					"modele": "Encadrer la solution de f(x) = g(x) avec un tableau de valeurs"
+				},
+				{
+					"templateId": "9e501467-6224-451e-9374-dcbcdc505fc8",
+					"modele": "Encadrer la solution de f(x) = k avec un tableau de valeurs"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation avec un tableau de valeurs",
+			"group_name": "Équations et inéquations",
+			"entrainer": [
+				{
+					"templateId": "6f84bbd9-24dc-43c4-8a69-cd6bf8c6f563",
+					"modele": "Résoudre f(x) < g(x) avec un tableau de valeurs"
+				},
+				{
+					"templateId": "2405f6a6-1fe1-462d-86a7-1ee879b9db6e",
+					"modele": "Résoudre f(x) < k avec un tableau de valeurs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6f84bbd9-24dc-43c4-8a69-cd6bf8c6f563",
+					"modele": "Résoudre f(x) < g(x) avec un tableau de valeurs"
+				},
+				{
+					"templateId": "2405f6a6-1fe1-462d-86a7-1ee879b9db6e",
+					"modele": "Résoudre f(x) < k avec un tableau de valeurs"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode adaptée pour résoudre une équation ou une inéquation",
+			"group_name": "Équations et inéquations",
+			"entrainer": [
+				{
+					"templateId": "02977291-4677-4664-9483-13bf2d4e502a",
+					"modele": "Méthode : résoudre graphiquement, par le calcul ou avec un outil numérique ?"
+				},
+				{
+					"templateId": "3aac6e83-bd8d-4263-8cce-9593514da0d4",
+					"modele": "Choisir une méthode pour résoudre f(x) = k : cas 1"
+				},
+				{
+					"templateId": "e119b4e7-f1a4-4294-896c-c537018afe37",
+					"modele": "Choisir une méthode pour résoudre f(x) = k : cas 2"
+				},
+				{
+					"templateId": "c13bb078-ebac-4c6e-a716-b27f274731fd",
+					"modele": "Choisir une méthode pour résoudre f(x) = k : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3aac6e83-bd8d-4263-8cce-9593514da0d4",
+					"modele": "Choisir une méthode pour résoudre f(x) = k : cas 1"
+				},
+				{
+					"templateId": "e119b4e7-f1a4-4294-896c-c537018afe37",
+					"modele": "Choisir une méthode pour résoudre f(x) = k : cas 2"
+				},
+				{
+					"templateId": "c13bb078-ebac-4c6e-a716-b27f274731fd",
+					"modele": "Choisir une méthode pour résoudre f(x) = k : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Exprimer une grandeur en fonction d'une autre",
+			"group_name": "Modéliser par une fonction",
+			"entrainer": [
+				{
+					"templateId": "2c7c2bc1-7130-4aa5-8591-4e80c0b1621b",
+					"modele": "Méthode : écrire une formule à partir d'une situation"
+				},
+				{
+					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
+					"modele": "Produire une formule"
+				},
+				{
+					"templateId": "0b8bc905-fda6-4bec-8801-b91926edbe2c",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 1"
+				},
+				{
+					"templateId": "8b0c4cbd-11a5-4192-92f1-f6c1b8936169",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 2"
+				},
+				{
+					"templateId": "cf57d03f-9643-44ef-98bc-10d49a8597af",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b8bc905-fda6-4bec-8801-b91926edbe2c",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 1"
+				},
+				{
+					"templateId": "8b0c4cbd-11a5-4192-92f1-f6c1b8936169",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 2"
+				},
+				{
+					"templateId": "cf57d03f-9643-44ef-98bc-10d49a8597af",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire quelles valeurs la variable peut prendre dans un problème",
+			"group_name": "Modéliser par une fonction",
+			"entrainer": [
+				{
+					"templateId": "eb9221a0-9e6f-40f9-bf85-74a7357962a3",
+					"modele": "Trouver les valeurs possibles de la variable : cas 1"
+				},
+				{
+					"templateId": "d5578796-4272-4224-9f6d-83871c25b182",
+					"modele": "Trouver les valeurs possibles de la variable : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eb9221a0-9e6f-40f9-bf85-74a7357962a3",
+					"modele": "Trouver les valeurs possibles de la variable : cas 1"
+				},
+				{
+					"templateId": "d5578796-4272-4224-9f6d-83871c25b182",
+					"modele": "Trouver les valeurs possibles de la variable : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Traduire un programme de calcul par une fonction",
+			"group_name": "Modéliser par une fonction",
+			"entrainer": [
+				{
+					"templateId": "e75e03f3-2c1d-4405-a772-24ca601cab18",
+					"modele": "Méthode : traduire un programme de calcul"
+				},
+				{
+					"templateId": "15dd2a0f-2dc0-45af-974e-e58af07f468a",
+					"modele": "Programme de calcul et lettre"
+				},
+				{
+					"templateId": "7948c26b-4806-497e-95da-20d5b2bbda32",
+					"modele": "Traduire un programme de calcul par une fonction : cas 1"
+				},
+				{
+					"templateId": "5d405174-a7d2-4674-8be5-cac34ed740b7",
+					"modele": "Traduire un programme de calcul par une fonction : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7948c26b-4806-497e-95da-20d5b2bbda32",
+					"modele": "Traduire un programme de calcul par une fonction : cas 1"
+				},
+				{
+					"templateId": "5d405174-a7d2-4674-8be5-cac34ed740b7",
+					"modele": "Traduire un programme de calcul par une fonction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Interpréter la courbe d'une situation concrète",
+			"group_name": "Modéliser par une fonction",
+			"entrainer": [
+				{
+					"templateId": "4e2defd2-ad85-444a-8338-52319feee2a9",
+					"modele": "Problème : hauteur d'une balle lue sur sa courbe"
+				},
+				{
+					"templateId": "1101af87-7b97-4ff3-b35f-cd3ea360dedd",
+					"modele": "Problème : une grandeur qui dépend du temps, lue sur sa courbe"
+				},
+				{
+					"templateId": "d7283f95-3122-4f6c-81f4-fddacc9de099",
+					"modele": "Interpréter la courbe d'une situation : cas 1"
+				},
+				{
+					"templateId": "ee6c678b-73b2-4f78-bbd7-8d9e8d7ac15c",
+					"modele": "Interpréter la courbe d'une situation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d7283f95-3122-4f6c-81f4-fddacc9de099",
+					"modele": "Interpréter la courbe d'une situation : cas 1"
+				},
+				{
+					"templateId": "ee6c678b-73b2-4f78-bbd7-8d9e8d7ac15c",
+					"modele": "Interpréter la courbe d'une situation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une fonction",
+			"group_name": "Modéliser par une fonction",
+			"entrainer": [
+				{
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"modele": "Modéliser une situation par une fonction affine"
+				},
+				{
+					"templateId": "2067e731-3173-4950-ab5b-e5791c65e8b3",
+					"modele": "Problème : une aire en fonction d'une longueur"
+				},
+				{
+					"templateId": "4bada881-3358-4e4c-ab5f-34b26c4150aa",
+					"modele": "Résoudre un problème avec une fonction : cas 1"
+				},
+				{
+					"templateId": "aea05f77-ca5f-46a6-aa5f-aea9e3531810",
+					"modele": "Résoudre un problème avec une fonction : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4bada881-3358-4e4c-ab5f-34b26c4150aa",
+					"modele": "Résoudre un problème avec une fonction : cas 1"
+				},
+				{
+					"templateId": "aea05f77-ca5f-46a6-aa5f-aea9e3531810",
+					"modele": "Résoudre un problème avec une fonction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Prévoir ce que renvoie l'appel d'une fonction Python",
+			"group_name": "Fonctions en Python",
+			"entrainer": [
+				{
+					"templateId": "da04078f-0afb-4ca3-910e-45cb480e3b48",
+					"modele": "Fonction Python à un ou plusieurs arguments"
+				},
+				{
+					"templateId": "8d46dd50-34ea-4504-b92f-d269a84f0179",
+					"modele": "Appeler une fonction Python"
+				},
+				{
+					"templateId": "f48b3f4a-384e-44c1-b601-0bb8d9d0940a",
+					"modele": "Prévoir ce que renvoie un appel de fonction : cas 1"
+				},
+				{
+					"templateId": "e684c294-b36b-48e9-bcc5-64fecfc9fea8",
+					"modele": "Prévoir ce que renvoie un appel de fonction : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f48b3f4a-384e-44c1-b601-0bb8d9d0940a",
+					"modele": "Prévoir ce que renvoie un appel de fonction : cas 1"
+				},
+				{
+					"templateId": "e684c294-b36b-48e9-bcc5-64fecfc9fea8",
+					"modele": "Prévoir ce que renvoie un appel de fonction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fonction Python simple",
+			"group_name": "Fonctions en Python",
+			"entrainer": [
+				{
+					"templateId": "c84a1b13-294a-4f13-b4cd-01fda1b981ff",
+					"modele": "Écrire une formule en Python"
+				},
+				{
+					"templateId": "6afa0305-d8cd-4847-88e9-36ab8c21a26e",
+					"modele": "Écrire une fonction simple en Python"
+				},
+				{
+					"templateId": "c86bd344-c35d-4048-a850-47f556efb840",
+					"modele": "Écrire une fonction Python avec une condition"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c84a1b13-294a-4f13-b4cd-01fda1b981ff",
+					"modele": "Écrire une formule en Python"
+				},
+				{
+					"templateId": "c86bd344-c35d-4048-a850-47f556efb840",
+					"modele": "Écrire une fonction Python avec une condition"
+				}
+			]
+		},
+		{
+			"content": "Comprendre une fonction Python avec une boucle ou une condition",
+			"group_name": "Fonctions en Python",
+			"entrainer": [
+				{
+					"templateId": "e4784c78-13d5-49ac-b50b-b07efca03d19",
+					"modele": "Lire une fonction Python plus complexe"
+				},
+				{
+					"templateId": "8bddbc45-09a3-43d7-b7fa-9d8f807cea24",
+					"modele": "Trouver ce que renvoie une fonction Python : cas 1"
+				},
+				{
+					"templateId": "4066b69f-66c8-4ac3-a029-004e00d9e09a",
+					"modele": "Trouver ce que renvoie une fonction Python : cas 2"
+				},
+				{
+					"templateId": "7c711c94-b242-4074-8803-df30c5e71bb2",
+					"modele": "Trouver ce que renvoie une fonction Python : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8bddbc45-09a3-43d7-b7fa-9d8f807cea24",
+					"modele": "Trouver ce que renvoie une fonction Python : cas 1"
+				},
+				{
+					"templateId": "4066b69f-66c8-4ac3-a029-004e00d9e09a",
+					"modele": "Trouver ce que renvoie une fonction Python : cas 2"
+				},
+				{
+					"templateId": "7c711c94-b242-4074-8803-df30c5e71bb2",
+					"modele": "Trouver ce que renvoie une fonction Python : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compléter ou modifier une fonction Python",
+			"group_name": "Fonctions en Python",
+			"entrainer": [
+				{
+					"templateId": "333c2268-ded8-4f0e-a049-a2bc3049dcd3",
+					"modele": "Écrire une boucle bornée en Python"
+				},
+				{
+					"templateId": "5a0a2ea8-545e-435d-addb-47b6180cb04f",
+					"modele": "Écrire une boucle non bornée en Python"
+				},
+				{
+					"templateId": "a7917d8c-30f3-4de4-ba41-9410db15cf4d",
+					"modele": "Compléter une fonction Python avec une boucle"
+				},
+				{
+					"templateId": "6a656dff-ea04-4b9b-8e02-8eaaa3c31895",
+					"modele": "Corriger une fonction Python qui se trompe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a7917d8c-30f3-4de4-ba41-9410db15cf4d",
+					"modele": "Compléter une fonction Python avec une boucle"
+				},
+				{
+					"templateId": "6a656dff-ea04-4b9b-8e02-8eaaa3c31895",
+					"modele": "Corriger une fonction Python qui se trompe"
+				}
+			]
+		}
+	]
+}

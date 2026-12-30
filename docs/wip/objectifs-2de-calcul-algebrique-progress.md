@@ -8,26 +8,33 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29._
+_Mis à jour le 2026-12-30._
 
 - **État** : étapes 1 et 2 validées par David le 2026-12-29. Étape 3 : les 96 modèles neufs sont écrits, six dossiers
   `scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/` (puissances 21, racines 16, fractions 16, developper 16,
   formules 17, python 10), créés par les scripts `docs/wip/questions/objectifs-2de-calcul-algebrique/g1.py` à `g6.py`.
 - **Essai fait en base locale** (2026-12-29) : 96 modèles joués, une réponse juste et une fausse, bien jugés ; 213
-  variations photographiées au format téléphone, débordements mesurés sur toutes ; environ 60 regardées une à une.
-- **Prochaine action** : la PR des 96 modèles mergée, ouvrir un worktree de suite, simuler `create-questions --dir` des six
-  dossiers, puis donner à David la commande `--publier` (chemin absolu du worktree : les ids s'écrivent dans les fichiers).
-  Ensuite : commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication, étape 4.
-- **En attente de David** : rien.
+  variations photographiées au format téléphone, débordements mesurés sur toutes ; une cinquantaine regardées une à une.
+- **PR #4858 mergée** (2026-12-29) : les 96 modèles sont sur `main`. **Brouillons créés en prod par David** le 2026-12-30,
+  ids écrits dans les 96 fichiers.
+- **Rangement fait en prod** le 2026-12-30 (PR #4864, `db:migrate` joué) : 96 nœuds et 96 points vérifiés, tous en brouillon.
+- **Prochaine action** : lire les verdicts en prod (`question_template_reviews`), corriger les « À revoir », puis simuler
+  `publier-lot.ts` sur les six dossiers ; David publie. Ensuite étape 4 (fichier des objectifs).
+- **En attente de David** : relecture des 96 brouillons :
+  `/dev/modeles?statut=draft&noeud=2~0440f40d-9150-4dc7-915d-a473affcbcae` (puissances, 21),
+  `/dev/modeles?statut=draft&noeud=2~256f3dec-faad-4447-889f-553fd4096453` (racines carrées, 16),
+  `/dev/modeles?statut=draft&noeud=2~ce9818ba-e994-4b63-bd17-80833260506d` (calcul littéral et fractions, 49),
+  `/dev/modeles?statut=draft&noeud=2~506c3771-9751-41eb-9608-6a318fc7c280` (Python, 10).
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
-  Un modèle se corrige dans son script `gN.py`, puis se régénère (jamais dans le JSON seul, tant qu'il n'a pas d'id).
+  Les modèles ont leur id : **ne plus lancer les `gN.py`** (l'id serait effacé), corriger dans le JSON.
   `exactReduced` accepte l'énoncé recopié. `√A/√6` pour `√(A/6)` est refusé par le moteur (V442) : consigne « avec une
   seule racine carrée » dans `O28d`.
   Contrôles du lot : `verifier.ts` (specs, tirages), `entiers.ts` (réponse entière là où l'on demande une fraction),
   `gestes.ts` (« pas factorisable », programme Python), à côté des `gN.py`.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique`.
+- **Worktree** : retiré après le merge ; en ouvrir un pour les corrections et l'étape 4
+  (branche `feat/objectifs-2de-calcul-algebrique-ecriture`).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
