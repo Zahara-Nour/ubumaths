@@ -10,12 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étapes 1 et 2 validées. Étape 3 : les 49 modèles sont en brouillon en prod (créés par David le 2026-12-30,
-  ids dans les fichiers). PR ouverte avec deux migrations : contenu des 5 publiés retouchés (`20261230124957`) et rangement
-  des 49 (`20261230125003`) ; `security-auditor` sans bloquant.
-- **En attente de David** : rien avant la relecture.
-- **Prochaine action** : merger, `db:migrate`, contrôler en prod, puis donner à David les adresses de relecture
-  (`/dev/modeles`) ; il publie ensuite lot par lot (`publier-lot.ts --publier`, après simulation).
+- **État** : étape 3, PR #4883 mergée le 2026-12-30. En prod : 49 modèles en brouillon, rangés (un point chacun) ; les 5
+  publiés retouchés, toujours publiés. Simulation de `publier-lot.ts` verte pour les 6 dossiers.
+- **En attente de David** : relire les 49 brouillons dans `/dev/modeles` (filtre statut brouillon), puis lancer
+  `publier-lot.ts --dir scripts/questions/2de-objectifs-statistiques-<groupe> --publier` depuis le dépôt principal.
+- **Prochaine action** : corriger ce que la relecture demande, puis étape 4 (fichier des objectifs, généré).
 - **Ne plus lancer g1.py à g6.py ni publies.py** : ils effaceraient les ids ; corriger le JSON.
 - **Vu à l'écran** (format iPhone) : tous les énoncés, un tirage ; largeur des corrections, 8 tirages, 54 modèles, 0 trop
   large. Pas toutes les corrections lues à l'écran.
@@ -23,7 +22,7 @@ _Mis à jour le 2026-12-30._
   chapitres de ces niveaux : créer à côté, jamais découper sur place. Graphique de statistiques dans une proposition de choix :
   coupé à droite sur téléphone ; les mettre dans l'énoncé, « Graphique 1, 2, 3 » (O12a, O12b). `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-statistiques`, `feat/objectifs-2de-statistiques`.
+- **Worktree / branche** : retirés après le merge ; en ouvrir un pour l'étape 4 (`feat/objectifs-2de-statistiques-suite`).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
