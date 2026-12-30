@@ -10,14 +10,12 @@ status: étape 5, retrait des séries en double
 
 - **État** : étape 5. Les 22 objectifs sont en prod (22/22, 5 groupes, section « Les exercices », 0 modèle non publié,
   relus en base le 2026-12-30). Simulation du retrait verte : 7 séries à retirer, 16 restent.
-- **Prochaine action** : après l'accord, ôter les 7 séries de `scripts/series/chapitres/T_COMP-suites.json` (PR), David
-  lance `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-suites.json --publier` ; puis étape 6.
-- **En attente de David** : son accord pour retirer les 6 Applications et « Modéliser une évolution · Problèmes ». Elles ne
-  servent qu'à ce modèle de chapitre (aucune classe, évaluation, aucun devoir ni jeu). « Tour de Hanoï » (`77a5b60b`), dans aucun
-  objectif, reste dans le Bilan « Suites arithmético-géométriques » (`7edbaf87`).
-- **Pièges** : `seriesRemplacees` liste déjà les 7 séries, à titre de proposition ; les ôter aussi de
-  `scripts/series/chapitres/T_COMP-suites.json` après l'accord. La plupart des modèles servent aussi en Tle spé ou en
-  1re spé : ne pas les découper sur place.
+- **Prochaine action** : vérifier en base que les 7 séries sont retirées (16 restent), puis étape 6 : aperçu à l'écran,
+  `objectifs-lots.md` à « fait », journal archivé.
+- **En attente de David** : lancer
+  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-suites.json --publier`
+  (accord donné le 2026-12-30 ; les 7 sont déjà ôtées de `scripts/series/chapitres/T_COMP-suites.json`).
+- **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place.
 - **Worktree** : retiré ; en ouvrir un neuf depuis `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](../archive/wip/objectifs-tspe-suites-progress.md),
@@ -195,3 +193,17 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
       valeur). Niveau Tle spé.
 
 **Total : 27 modèles à créer** (3, 7, 5, 7, 5).
+
+## Étape 5 : séries à retirer (validé par David le 2026-12-30)
+
+Rattachées à ce seul modèle de chapitre ; aucune classe, évaluation, aucun devoir ni jeu ne les utilise.
+
+- Notion de limite · Applications : `42b9ff57`
+- Opérations sur les limites · Applications : `c996e40c`
+- Inégalités et gendarmes · Applications : `dd17ff3e`
+- Suites géométriques · Applications : `9598ee16`
+- Suites arithmético-géométriques · Applications : `3d54421f`
+- Représenter et conjecturer · Applications : `5753c06b`
+- Modéliser une évolution · Problèmes : `6735f4a6` (« Tour de Hanoï », dans aucun objectif, reste dans un Bilan)
+
+Restent 16 séries : Préparation, Cours, Méthodes, Démonstrations, Algorithmes, Bilans.
