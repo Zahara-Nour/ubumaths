@@ -1,0 +1,673 @@
+{
+	"migration": "supabase/migrations/20261230063500_questions_2de_objectifs_reels_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "54dfd011-39ef-4b40-8dcd-fd9866f4f097",
+			"title": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 1",
+			"fichier": "2de-objectifs-reels-ensembles/O1a-nombre-et-ensemble-fini.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "appartenance et inclusion",
+			"points": ["2-201"]
+		},
+		{
+			"id": "12bbb44f-2fb8-46c3-963a-e75da6406604",
+			"title": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 2",
+			"fichier": "2de-objectifs-reels-ensembles/O1b-deux-ensembles-finis.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "appartenance et inclusion",
+			"points": ["2-403"]
+		},
+		{
+			"id": "efd8d203-72aa-441d-9eeb-1d18cd402d1d",
+			"title": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 3",
+			"fichier": "2de-objectifs-reels-ensembles/O1c-deux-ensembles-de-nombres.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "appartenance et inclusion",
+			"points": ["2-403"]
+		},
+		{
+			"id": "63ad921d-415b-4781-8f33-62ecb939ecc3",
+			"title": "Écrire la liste des éléments d'un ensemble : cas 1",
+			"fichier": "2de-objectifs-reels-ensembles/O2a-entiers-entre-deux-bornes.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "appartenance et inclusion",
+			"points": ["2-201"]
+		},
+		{
+			"id": "f32bb8de-ee9d-4460-8672-f12b4b84230f",
+			"title": "Écrire la liste des éléments d'un ensemble : cas 2",
+			"fichier": "2de-objectifs-reels-ensembles/O2b-diviseurs.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "appartenance et inclusion",
+			"points": ["2-201"]
+		},
+		{
+			"id": "7f3dcd5c-90a5-4ae6-bacc-f1fcc150359b",
+			"title": "Écrire la liste des éléments d'un ensemble : cas 3",
+			"fichier": "2de-objectifs-reels-ensembles/O2c-multiples.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "appartenance et inclusion",
+			"points": ["2-201"]
+		},
+		{
+			"id": "17c98db8-c579-4381-b3dc-641bc6548616",
+			"title": "Trouver la réunion et l'intersection de deux ensembles : cas 1",
+			"fichier": "2de-objectifs-reels-ensembles/O3a-ensembles-donnes-par-leur-liste.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-405"]
+		},
+		{
+			"id": "95a093de-03fe-45d6-9126-964cbec57915",
+			"title": "Trouver la réunion et l'intersection de deux ensembles : cas 2",
+			"fichier": "2de-objectifs-reels-ensembles/O3b-ensembles-decrits-par-une-phrase.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-404"]
+		},
+		{
+			"id": "e716b90e-8360-401f-9b49-e5c0ff6d7519",
+			"title": "Reconnaître un ensemble vide : cas 1",
+			"fichier": "2de-objectifs-reels-ensembles/O4a-cocher-les-ensembles-vides.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-202"]
+		},
+		{
+			"id": "b47ef87c-ce7f-4bbd-a635-4cab967fa996",
+			"title": "Reconnaître un ensemble vide : cas 2",
+			"fichier": "2de-objectifs-reels-ensembles/O4b-ecrire-un-ensemble-peut-etre-vide.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-202"]
+		},
+		{
+			"id": "9d6feffd-e01f-4583-974e-73b46542ac2b",
+			"title": "Compléter un raisonnement par l'absurde : cas 1",
+			"fichier": "2de-objectifs-reels-nombres/O10a-phrase-de-depart.json",
+			"branche": "Logique",
+			"notion": "Raisonnements",
+			"sousNotion": "par l'absurde",
+			"points": ["2-217"]
+		},
+		{
+			"id": "2e9a98fd-5975-4f2c-bcca-a87226c8c399",
+			"title": "Compléter un raisonnement par l'absurde : cas 2",
+			"fichier": "2de-objectifs-reels-nombres/O10b-remettre-dans-l-ordre.json",
+			"branche": "Logique",
+			"notion": "Raisonnements",
+			"sousNotion": "par l'absurde",
+			"points": ["2-217"]
+		},
+		{
+			"id": "0cf4b8d4-03f6-4b69-a557-5ec6d11033e4",
+			"title": "Trouver tous les ensembles de nombres auxquels un nombre appartient : cas 1",
+			"fichier": "2de-objectifs-reels-nombres/O5a-fraction-non-entiere.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-247"]
+		},
+		{
+			"id": "0e064275-e141-4e6b-94fa-44bc6e14018d",
+			"title": "Trouver tous les ensembles de nombres auxquels un nombre appartient : cas 2",
+			"fichier": "2de-objectifs-reels-nombres/O5b-fraction-egale-a-un-entier.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-248"]
+		},
+		{
+			"id": "a5a6948e-c539-4a26-9fc1-2535e91e49bd",
+			"title": "Trouver tous les ensembles de nombres auxquels un nombre appartient : cas 3",
+			"fichier": "2de-objectifs-reels-nombres/O5c-racine-carree.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-243"]
+		},
+		{
+			"id": "449b5252-1b8d-4f77-bd06-5bd8c9aacf00",
+			"title": "Trouver le plus petit ensemble de nombres qui contient un nombre : cas 1",
+			"fichier": "2de-objectifs-reels-nombres/O6a-fraction.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-248"]
+		},
+		{
+			"id": "1fbcdc20-fe8b-4aaf-9d26-c00670ba5f0a",
+			"title": "Trouver le plus petit ensemble de nombres qui contient un nombre : cas 2",
+			"fichier": "2de-objectifs-reels-nombres/O6b-racine-carree.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-243"]
+		},
+		{
+			"id": "d1149b21-735d-49d4-990d-16126f2d2a6d",
+			"title": "Trouver le plus petit ensemble de nombres qui contient un nombre : cas 3",
+			"fichier": "2de-objectifs-reels-nombres/O6c-resultat-d-un-calcul.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-243"]
+		},
+		{
+			"id": "ac829763-7c1c-4ea3-89b2-6c0bc32f8ce2",
+			"title": "Dire si une fraction est un nombre décimal : cas 1",
+			"fichier": "2de-objectifs-reels-nombres/O7a-fractions-irreductibles.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-247"]
+		},
+		{
+			"id": "f5a2bfa7-1f5b-49af-9ac8-18d9bd6d51ba",
+			"title": "Dire si une fraction est un nombre décimal : cas 2",
+			"fichier": "2de-objectifs-reels-nombres/O7b-fractions-a-simplifier.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-247"]
+		},
+		{
+			"id": "df92b5a6-f3e4-46f5-ae00-3fc9417182fb",
+			"title": "Écrire un nombre décimal sous la forme d'une fraction irréductible : cas 1",
+			"fichier": "2de-objectifs-reels-nombres/O8a-un-chiffre-apres-la-virgule.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-248"]
+		},
+		{
+			"id": "93b216e4-655f-4b10-ada2-7db963dbb7d9",
+			"title": "Écrire un nombre décimal sous la forme d'une fraction irréductible : cas 2",
+			"fichier": "2de-objectifs-reels-nombres/O8b-avec-un-zero.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-248"]
+		},
+		{
+			"id": "44f9ba34-55be-41c5-bc5f-2b460fd27833",
+			"title": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 1",
+			"fichier": "2de-objectifs-reels-nombres/O9a-hypotenuse.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "nombres irrationnels",
+			"points": ["2-422"]
+		},
+		{
+			"id": "018861ee-7f2d-48b6-ae00-c4b0c31bfe11",
+			"title": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 2",
+			"fichier": "2de-objectifs-reels-nombres/O9b-cote-d-un-carre.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "nombres irrationnels",
+			"points": ["2-422"]
+		},
+		{
+			"id": "c529bd24-19fa-4622-821c-9f20a6d4ddaf",
+			"title": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 3",
+			"fichier": "2de-objectifs-reels-nombres/O9c-perimetre-d-un-cercle.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "nombres irrationnels",
+			"points": ["2-422"]
+		},
+		{
+			"id": "fe6cbb92-42fe-469d-8964-1de75a82ea6e",
+			"title": "Lire l'abscisse d'un point sur une droite graduée : cas 1",
+			"fichier": "2de-objectifs-reels-intervalles/O11a-graduee-en-dixiemes.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-249"]
+		},
+		{
+			"id": "8877777d-fc00-4507-b395-f79bf9aea463",
+			"title": "Lire l'abscisse d'un point sur une droite graduée : cas 2",
+			"fichier": "2de-objectifs-reels-intervalles/O11b-reponse-en-fraction.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-249"]
+		},
+		{
+			"id": "5241bfeb-c2de-426e-bab0-1e61c02d670c",
+			"title": "Lire l'abscisse d'un point sur une droite graduée : cas 3",
+			"fichier": "2de-objectifs-reels-intervalles/O11c-graduation-fine.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-249"]
+		},
+		{
+			"id": "1f44f58e-2763-4ea2-9c7f-e067b8f9c066",
+			"title": "Placer un nombre sur une droite graduée : cas 1",
+			"fichier": "2de-objectifs-reels-intervalles/O12a-decimal-negatif.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-250"]
+		},
+		{
+			"id": "aeb94321-55ea-4c5a-bb1f-c3ad7f46ddf5",
+			"title": "Placer un nombre sur une droite graduée : cas 2",
+			"fichier": "2de-objectifs-reels-intervalles/O12b-fraction.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-250"]
+		},
+		{
+			"id": "b1eea26d-f73b-4e44-a8da-e9b18c3ab4ae",
+			"title": "Passer d'une inégalité à un intervalle, et inversement : cas 1",
+			"fichier": "2de-objectifs-reels-intervalles/O13a-encadrement-vers-intervalle.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-407"]
+		},
+		{
+			"id": "66e89599-48cc-4176-ba3c-e32b22207b4b",
+			"title": "Passer d'une inégalité à un intervalle, et inversement : cas 2",
+			"fichier": "2de-objectifs-reels-intervalles/O13b-une-inegalite.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-407"]
+		},
+		{
+			"id": "72f6f508-88e9-437b-bc61-4507ca65a6e8",
+			"title": "Passer d'une inégalité à un intervalle, et inversement : cas 3",
+			"fichier": "2de-objectifs-reels-intervalles/O13c-intervalle-vers-inegalite.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-407"]
+		},
+		{
+			"id": "dbd763cd-fecd-4aae-8fdc-004aaad428d5",
+			"title": "Représenter un intervalle sur une droite graduée : cas 1",
+			"fichier": "2de-objectifs-reels-intervalles/O14a-intervalle-borne.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-251"]
+		},
+		{
+			"id": "4948c98c-ebb3-4088-ab0d-734a1fbb5d73",
+			"title": "Représenter un intervalle sur une droite graduée : cas 2",
+			"fichier": "2de-objectifs-reels-intervalles/O14b-avec-l-infini.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-251"]
+		},
+		{
+			"id": "7af10a22-c568-4fd3-9726-8f7758ed22a7",
+			"title": "Dire si un nombre appartient à un intervalle : cas 1",
+			"fichier": "2de-objectifs-reels-intervalles/O15a-entiers-et-decimaux.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-252"]
+		},
+		{
+			"id": "4b3726ee-e230-4c2c-98e4-3ce72adfe536",
+			"title": "Dire si un nombre appartient à un intervalle : cas 2",
+			"fichier": "2de-objectifs-reels-intervalles/O15b-fractions-racines-et-pi.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-252"]
+		},
+		{
+			"id": "f7e43986-34b9-4f43-888a-0d781a681f75",
+			"title": "Trouver la réunion et l'intersection de deux intervalles : cas 1",
+			"fichier": "2de-objectifs-reels-intervalles/O16a-qui-se-chevauchent.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-405"]
+		},
+		{
+			"id": "5f10b256-9b23-469a-9f3a-7e8ccb07e277",
+			"title": "Trouver la réunion et l'intersection de deux intervalles : cas 2",
+			"fichier": "2de-objectifs-reels-intervalles/O16b-disjoints-ou-l-un-dans-l-autre.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-404"]
+		},
+		{
+			"id": "3eca13bc-57ad-4e33-84df-31e4a64b5b94",
+			"title": "Trouver la réunion et l'intersection de deux intervalles : cas 3",
+			"fichier": "2de-objectifs-reels-intervalles/O16c-avec-l-infini.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-405"]
+		},
+		{
+			"id": "2e00b928-2631-4aee-a0fd-4755e3768a55",
+			"title": "Traduire « et », « ou » par un ensemble de réels : cas 1",
+			"fichier": "2de-objectifs-reels-intervalles/O17a-et-sens-contraires.json",
+			"branche": "Logique",
+			"notion": "Proposition mathématique",
+			"sousNotion": "et, ou, non",
+			"points": ["2-210"]
+		},
+		{
+			"id": "c973b1bd-f8fe-4663-914b-75717c693491",
+			"title": "Traduire « et », « ou » par un ensemble de réels : cas 2",
+			"fichier": "2de-objectifs-reels-intervalles/O17b-ou-sens-contraires.json",
+			"branche": "Logique",
+			"notion": "Proposition mathématique",
+			"sousNotion": "et, ou, non",
+			"points": ["2-408"]
+		},
+		{
+			"id": "e22b30e0-b5bd-438b-86d6-896c6a191529",
+			"title": "Traduire « et », « ou » par un ensemble de réels : cas 3",
+			"fichier": "2de-objectifs-reels-intervalles/O17c-meme-sens.json",
+			"branche": "Logique",
+			"notion": "Proposition mathématique",
+			"sousNotion": "et, ou, non",
+			"points": ["2-210"]
+		},
+		{
+			"id": "31722a21-8b49-416e-965d-851b40f83dec",
+			"title": "Calculer la distance entre deux nombres : cas 1",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O18a-signes-contraires.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-420"]
+		},
+		{
+			"id": "7b7f15b9-f0c0-4f1a-8aa0-5c041f15d133",
+			"title": "Calculer la distance entre deux nombres : cas 2",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O18b-deux-negatifs.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-420"]
+		},
+		{
+			"id": "d8b2e7d3-ed5b-4dd0-acdd-d7a058252969",
+			"title": "Calculer la distance entre deux nombres : cas 3",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O18c-fractions.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-420"]
+		},
+		{
+			"id": "3ef15b69-e9e0-4370-a2c7-f9773cdc9e07",
+			"title": "Calculer une valeur absolue : cas 1",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O19a-calcul-entre-les-barres.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-245"]
+		},
+		{
+			"id": "293d6145-df93-481c-bb1d-d9c37961dd40",
+			"title": "Calculer une valeur absolue : cas 2",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O19b-avec-une-racine-ou-pi.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-245"]
+		},
+		{
+			"id": "8eb6931b-dd52-430c-8172-165e40c26ab5",
+			"title": "Lire une valeur absolue comme une distance : cas 1",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O20a-distance-entre-x-et-quel-nombre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-245"]
+		},
+		{
+			"id": "98f8b6b4-bed2-4899-8738-d86f95ff5eb1",
+			"title": "Lire une valeur absolue comme une distance : cas 2",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O20b-ecrire-une-distance.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-420"]
+		},
+		{
+			"id": "f84ef0c9-5c7f-4be8-8f34-6b99c4d4720c",
+			"title": "Lire une valeur absolue comme une distance : cas 3",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O20c-traduire-une-phrase.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "27dc5994-ad8e-4b79-a999-973f804890a9",
+			"title": "Trouver les nombres situés à une distance donnée d'un nombre : cas 1",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O21a-question-en-phrase.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-420"]
+		},
+		{
+			"id": "c4c33667-1ea7-43f7-8a4d-08fd3ca59c75",
+			"title": "Trouver les nombres situés à une distance donnée d'un nombre : cas 2",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O21b-equation.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "0242d128-9b2b-43c7-8b61-72d03bbb65ef",
+			"title": "Résoudre une inéquation avec une valeur absolue : cas 1",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O22a-inegalite-large.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "940ca40d-caab-43c5-9343-b367008a7715",
+			"title": "Résoudre une inéquation avec une valeur absolue : cas 2",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O22b-inegalite-stricte.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "cba265e8-4a7a-4c60-844d-7a1ee5ee79c4",
+			"title": "Résoudre une inéquation avec une valeur absolue : cas 3",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O22c-representer-les-solutions.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "3e726b63-9423-4d75-9116-595c6975f2cb",
+			"title": "Trouver le centre et le rayon d'un intervalle",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O23a-centre-et-rayon.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "ed6dadf0-c706-4694-b2b7-4a8615b7e1b1",
+			"title": "Écrire un intervalle à l'aide d'une valeur absolue : cas 1",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O23b-donner-a-et-r.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "190dad79-326f-4dbc-9a8e-f2fd48227eee",
+			"title": "Écrire un intervalle à l'aide d'une valeur absolue : cas 2",
+			"fichier": "2de-objectifs-reels-valeur-absolue/O23c-ecrire-l-inequation.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "c9630d09-6885-42cd-9b45-78c77d00ecf3",
+			"title": "Encadrer un nombre réel par deux décimaux : cas 1",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O24a-nombre-positif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["2-421"]
+		},
+		{
+			"id": "04110783-12de-41b8-97e4-00c590923b9a",
+			"title": "Encadrer un nombre réel par deux décimaux : cas 2",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O24b-nombre-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["2-421"]
+		},
+		{
+			"id": "ca703094-34b8-4368-a608-9697b3805e53",
+			"title": "Encadrer un nombre réel par deux décimaux : cas 3",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O24c-racine-entre-deux-entiers.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["2-253"]
+		},
+		{
+			"id": "5f3dbca3-e716-4012-91ae-23aedd375ad0",
+			"title": "Arrondir un nombre au rang demandé : cas 1",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O25a-decimal-au-rang-demande.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "4a2e9b26-11ff-4ea9-a324-737bd3d3837e",
+			"title": "Arrondir un nombre au rang demandé : cas 2",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O25b-avec-retenue.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "3170856a-dd8c-432b-abe1-ad93af07f0e6",
+			"title": "Arrondir un nombre au rang demandé : cas 3",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O25c-a-la-calculatrice.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "0e25dc07-e092-46f7-a42e-9f915798b566",
+			"title": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 1",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O26a-arrondir-a-n-chiffres-significatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "c227c794-33bc-4f28-bd45-9df56af4259e",
+			"title": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 2",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O26b-mesure-physique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "ef57606b-0167-49d6-b6e6-3d091e139e82",
+			"title": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 3",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O26c-longueur-ou-aire.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "7f7d7a5e-2574-4d1d-9d01-fca0154184a1",
+			"title": "Donner un ordre de grandeur : cas 1",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O27a-produit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-502"]
+		},
+		{
+			"id": "38f1809c-a951-4155-adcc-149e5303cb87",
+			"title": "Donner un ordre de grandeur : cas 2",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O27b-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-502"]
+		},
+		{
+			"id": "629c2b32-782e-4b36-b028-d447557e3c0e",
+			"title": "Donner un ordre de grandeur : cas 3",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O27c-puissances-de-10.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-502"]
+		},
+		{
+			"id": "c6389f69-aee0-415d-b382-abd4f19b9645",
+			"title": "Dire si un résultat est vraisemblable : cas 1",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O28a-un-calcul-au-resultat-faux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-503"]
+		},
+		{
+			"id": "9b7eb9fc-b7ef-4e9a-8b98-1ab1a22cd82d",
+			"title": "Dire si un résultat est vraisemblable : cas 2",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O28b-valeur-d-une-grandeur.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-503"]
+		},
+		{
+			"id": "8f18bf00-aa01-4279-9bb1-ed8e47e6cff7",
+			"title": "Dire si un résultat est vraisemblable : cas 3",
+			"fichier": "2de-objectifs-reels-encadrer-arrondir/O28c-resultat-impossible.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-503"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
