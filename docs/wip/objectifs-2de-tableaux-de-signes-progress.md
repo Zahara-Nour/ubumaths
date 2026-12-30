@@ -10,14 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étapes 1 et 2 validées ; les 37 modèles neufs (étape 3) sont dans `main` (#4897), pas encore en prod.
-- **Prochaine action** : une fois les brouillons créés, commiter les ids écrits dans les JSON, puis migration de rangement
-  (`migration-rangement.ts`), `db:migrate`, relecture dans `/dev/modeles`.
-- **En attente de David** : lancer la création des 37 brouillons (`create-questions.ts --dir <chemin absolu> --publier`, trois
-  dossiers `scripts/questions/2de-objectifs-signes-{dresser,produit,quotient}`).
-- **Pièges en cours** : ids écrits → ne plus relancer `g1.py` à `g3.py` (ils les effacent). `largeur.ts` (lot des statistiques) ignore les tableaux
-  de signes : au-delà d'une valeur, ils défilent sur téléphone (comportement voulu du composant).
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes-suite`.
+- **État** : 37 modèles neufs publiés en prod (« je valide » de David le 2026-12-30, aucun commentaire). Fichier des 19 objectifs
+  écrit, simulé sans refus ; les 8 séries en double ôtées du fichier des séries.
+- **Prochaine action** : après l'écriture par David, vérifier en base (19 objectifs, 3 groupes, une section), puis étape 5.
+- **En attente de David** : `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-tableaux-de-signes.json --publier`
+  (dépôt principal à jour) ; ensuite son accord pour retirer les 8 séries (`retirer-series-remplacees.ts`, même fichier).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun après le merge.
 
 Démarche : skill `/objectifs-chapitre`.
 
@@ -192,3 +191,19 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
   soixantaine d'images lues. Aucune réponse n'a été tapée à la main dans le navigateur : les réponses sont jugées par les specs.
 - Écart assumé avec la liste : l'objectif 1 n'a qu'une ligne f(x) dans son tableau (la ligne de l'expression faisait doublon).
 - Objectif 18 : taxi, sirop, perfusion (grandeurs continues, pour que la réponse soit un intervalle).
+
+### Relecture : adresses (`/dev/modeles`, brouillons seulement)
+
+| Sous-notion                                        | Modèles | Adresse                                                      |
+| -------------------------------------------------- | ------- | ------------------------------------------------------------ |
+| Fonctions affines, variations et signe             | 2       | `?noeud=2~8e239f0a-1c56-4f29-a3cd-870cb2787f0c&statut=draft` |
+| Inéquations produit et quotient, tableau de signes | 30      | `?noeud=2~38aa84a9-03fc-4cbe-8ea6-d9035e251b4d&statut=draft` |
+| Équations, équation quotient                       | 5       | `?noeud=2~401e157f-9477-41ab-b86d-4e8b3b45eb40&statut=draft` |
+
+## Étape 4 : le fichier des objectifs (2026-12-30)
+
+- `scripts/objectifs/chapitres/2-tableaux-de-signes.json` : 19 objectifs, 61 modèles, section « Les exercices » ; chaque modèle neuf
+  sert dans les deux paquets.
+- Séries à retirer (étape 5) : les Applications de « Signe de mx + p », « Signe d'un produit », « Signe d'un quotient »,
+  « Équations et inéquations produit », « Inéquations quotient », « Équation quotient », et les deux Problèmes. Restent 12 séries :
+  Cours, Méthodes, Bilans, Préparation.
