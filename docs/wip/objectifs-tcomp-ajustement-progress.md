@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe C.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -119,3 +119,23 @@ les n° 2 et 3) et `4f328c8c` (sa v2, trouver b, relève du n° 12) ; ils resten
 
 Un coup de pouce à ajouter : `a6cc7712`, `860f59fc`. Pas dans « Me tester » : `860f59fc` (deux cas seulement), `c8ab29ff` (la
 bonne réponse se reconnait à sa forme). Dans aucun paquet : `a7bd6deb` (Cours).
+
+**C. La droite des moindres carrés : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** 3 à créer, aucun coup de pouce à ajouter.
+
+9. Calculer la somme des carrés des écarts entre un nuage et une droite
+   - M'entraîner et me tester, **1 à créer** : trois ou quatre points en tableau et l'équation d'une droite. Erreurs prévues : écarts
+     sans carré, écarts horizontaux, somme divisée par le nombre de points.
+10. Choisir, parmi plusieurs droites, la meilleure au sens des moindres carrés
+    - M'entraîner et me tester, **1 à créer** : une série et deux droites, l'élève écrit les deux sommes puis choisit (sinon une
+      chance sur deux).
+11. Déterminer l'équation de la droite des moindres carrés
+    - M'entraîner : `e65efb64` (affichage de la calculatrice, tableur, calcul guidé) et le modèle neuf ci-dessous, avec indice.
+    - Me tester, **1 à créer** : un tableau de données, a et b arrondis au centième, par n'importe quelle méthode.
+12. Déterminer l'équation d'une droite d'ajustement qui passe par le point moyen
+    - M'entraîner et me tester : point moyen donné, `b77b1738` ; point moyen à calculer, `4d16a1fa`.
+13. Interpréter les coefficients d'une droite d'ajustement
+    - M'entraîner : `49fac266`.
+    - Me tester : que signifie a, `6c84d34c` ; que signifie b, `3f955032`.
+
+`grades` sans `T_COMP` : `b77b1738`, `4d16a1fa`, `6c84d34c`, `3f955032` (`1_GEN`). Dans aucun paquet : `f88cc70d` et `43f1fd84`
+(`T_TECHNO`, mélangent calcul, Python et tableur), `48e2e682` (Cours), `726c15b3` (Méthodes), `582f94b1` (démonstration).
