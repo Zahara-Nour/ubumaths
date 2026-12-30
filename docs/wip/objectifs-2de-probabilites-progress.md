@@ -10,13 +10,16 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont en prod, en brouillon (#4899), `id`
-  dans les JSON des dossiers `scripts/questions/2de-objectifs-probabilites-{calculer,simulations,conditionnelles,arbres,depistage}`.
-  Deux migrations prêtes : `20261230154821` (nœud et point des 47) et `20261230154757` (coups de pouce de `994437aa` et
-  `5676627b`, publiés).
-- **Prochaine action** : PR des migrations mergée → lister les migrations en attente, `pnpm db:migrate`, vérifier en prod ; donner
-  à David les adresses de relecture `/dev/modeles` ; publication (simuler `publier-lot.ts` d'abord), puis étape 4 du skill.
-- **En attente de David** : la relecture des 47 modèles, après la migration.
+- **État** : 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont en prod, en brouillon, rangés et
+  rattachés à leur point (#4899, #4905, migrations appliquées et vérifiées) ; coups de pouce de `994437aa` et `5676627b` posés.
+- **Prochaine action** : relecture finie → corriger s'il le faut (JSON, puis `create-questions.ts --publier --mettre-a-jour`,
+  David), simuler `publier-lot.ts` dossier par dossier, David publie ; puis étape 4 du skill (fichier
+  `scripts/objectifs/chapitres/2-probabilites.json`).
+- **En attente de David** : la relecture des 47 brouillons, `https://www.chiph.re/dev/modeles?statut=draft&noeud=2~<notion>` :
+  - Expériences aléatoires (11) : `ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb` ;
+  - Cardinal (1) : `5384bd2c-38a3-4689-83c8-f9caac606736` ;
+  - Échantillonnage (14) : `392180f1-d2ad-492b-bec2-6a70380a9818` ;
+  - Probabilités conditionnelles (21) : `87b911ae-e40a-4459-b9cc-a6fd1115c8b2`.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -24,7 +27,7 @@ _Mis à jour le 2026-12-30._
 - **Pièges (suite)** : le juge Python repart de la graine 0 à chaque essai : le seuil ou la probabilité est un paramètre que les
   essais font varier. Une fois les `id` écrits, corriger les JSON, ne plus relancer `g1.py` à `g5.py`. O11b, variation `tir()` : la
   dernière ligne de l'éditeur ne se voit qu'en faisant défiler.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-probabilites`, branche `feat/objectifs-2de-probabilites-suite`.
+- **Worktree** : retiré après #4905 ; en rouvrir un sur `origin/main`, branche `feat/objectifs-2de-probabilites-objectifs`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
