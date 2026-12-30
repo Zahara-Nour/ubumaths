@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Se faire un répertoire de courbes : les fonctions de référence » (2de)
 date: 2026-12-30
-status: étape 2, les paquets
+status: étape 3, les modèles à créer
 ---
 
 # Objectifs du chapitre « Se faire un répertoire de courbes : les fonctions de référence » (2de)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 23 objectifs validée.
-- **Prochaine action** : étape 2, les deux paquets : groupes 1 à 4 validés, groupe 5 proposé ; puis étape 3, écrire les 56 modèles.
-- **En attente de David** : les paquets du groupe « Utiliser les fonctions de référence ».
+- **État** : relevé en prod fait ; liste de 23 objectifs et paquets des cinq groupes validés ; aucun modèle écrit.
+- **Prochaine action** : étape 3, écrire les 56 modèles, un dossier `scripts/questions/2de-objectifs-fonctions-de-reference-<groupe>/` par groupe.
+- **En attente de David** : rien.
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
@@ -182,7 +182,7 @@ l'inéquation … » ; les quatre signes tirés au hasard quand le cas le permet
 
 `0242d128`, `940ca40d` et `cba265e8` (|x − a| ⩽ r) servent au chapitre « nombres réels » : pas pris.
 
-**Utiliser les fonctions de référence : proposé le 2026-12-30, pas validé.** 11 modèles à créer.
+**Utiliser les fonctions de référence : validé par David le 2026-12-30.** 11 modèles à créer.
 
 20. Dire combien de solutions a f(x) = k
     - M'entraîner : O20a, O20b (aucun modèle de 2de).
