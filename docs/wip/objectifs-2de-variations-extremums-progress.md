@@ -10,13 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : les 42 modèles sont en brouillon en prod, ids commités ; migration de rangement
-  `20261230122249_questions_2de_objectifs_variations_rangement_tags.sql` écrite, test d'intégration vert.
-- **Prochaine action** : merger la PR de rangement, `db:migrate`, puis donner à David les adresses de relecture `/dev/modeles`.
-- **En attente de David** : rien ; ensuite la relecture, puis la publication.
+- **État** : 42 modèles publiés par David le 2026-12-30 ; fichier des 23 objectifs et retrait des 7 séries dans la PR #4894.
+  Retrait accepté par David le 2026-12-30 : 5 Applications, « Extrémums · Problèmes », « Équations et inéquations · Problèmes ».
+- **Prochaine action** : PR mergée, David écrit les objectifs, puis retire les séries ; vérifier en base ; étape 6.
+- **En attente de David** : `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`, dans cet ordre,
+  depuis le dépôt principal à jour.
 - **Pièges en cours** : une fois les ids écrits, ne plus relancer `g1.py` à `g5.py`. Une plage `a..b;pas` n'est pas comprise par le
   générateur (le pas est ignoré) : écrire la liste `50|100|150`.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums-rangement`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums-ecriture`.
 
 Démarche : skill `/objectifs-chapitre`.
 
