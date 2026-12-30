@@ -22,12 +22,13 @@ _Mis à jour le 2026-12-30._
 - **Publiés** par David le 2026-12-30 (96/96, statuts relus en base).
 - **Étape 4** : `scripts/objectifs/chapitres/2-calcul-algebrique.json` généré depuis ce journal, 35 objectifs, simulation
   en prod « prêt à écrire », les 96 modèles neufs tous utilisés.
-- **Prochaine action** : vérifier les objectifs en base une fois écrits, puis étape 5 : montrer à David les 11 séries de
-  `seriesRemplacees` (8 Applications, 2 Problèmes, et « Variables en Python · Algorithmes » : aucun autre chapitre
-  n'a retiré d'Algorithmes) et demander son accord.
+- **35 objectifs écrits en prod** par David le 2026-12-30 (PR #4868), relus en base.
+- **Prochaine action** : avec l'accord de David, il lance le retrait des 11 séries ; puis les ôter de
+  `scripts/series/chapitres/2-calcul-algebrique.json`, simuler `creer-series-chapitre.ts`, et étape 6 (clôture).
   Deux modèles quitteraient le chapitre : `9882dc64` et `304f7238`, hors de tous les paquets.
-- **En attente de David** : écrire les objectifs, depuis le dépôt principal à jour (il tape `!` puis) :
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-calcul-algebrique.json --publier`
+- **En attente de David** : son accord sur les 11 séries de `seriesRemplacees` (8 Applications, 2 Problèmes, et
+  « Variables et affectations en Python · Algorithmes » : aucun autre chapitre n'a retiré d'Algorithmes). Puis, avec `!` :
+  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/2-calcul-algebrique.json --publier`
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
