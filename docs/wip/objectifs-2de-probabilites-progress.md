@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 29 objectifs proposée, rien de validé.
-- **Prochaine action** : après la validation de la liste, les paquets du premier groupe (étape 2 du skill).
-- **En attente de David** : valider la liste des objectifs.
+- **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
+- **Prochaine action** : proposer les paquets du groupe « Calculer une probabilité » (étape 2 du skill).
+- **En attente de David** : rien.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -28,7 +28,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 - 23 points du programme, tous attendus, aucun approfondissement.
 - Séries : [`2-probabilites.json`](../../scripts/series/chapitres/2-probabilites.json).
 
-## Étape 1 : la liste (proposée le 2026-12-30, pas encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Calculer une probabilité**
 
