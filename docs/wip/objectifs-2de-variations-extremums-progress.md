@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des objectifs proposée, pas encore validée.
-- **Prochaine action** : après la validation, inventaire des modèles publiés et paquets du groupe 1 (étape 2 de la skill).
-- **En attente de David** : la validation de la liste (étape 1).
+- **État** : liste des 23 objectifs validée ; paquets du groupe 1 en préparation.
+- **Prochaine action** : inventaire des modèles publiés et paquets du groupe 1 (étape 2 de la skill).
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`.
   20 séries, aucun document, aucun objectif.
 - 20 points du programme : 18 attendus, 2 approfondissements (361 balayage et dichotomie, 362 longueur d'une courbe).
 
-## Étape 1 : la liste (proposée le 2026-12-30, PAS validée)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Variations et tableau de variations**
 
