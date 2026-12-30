@@ -1,0 +1,315 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-294"
+	},
+	"title": "Calculer les coordonnées du vecteur AB avec celles de A et de B",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nDonne les coordonnées du vecteur $\\overrightarrow{AB}$.\n\n$$\\overrightarrow{AB}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ay",
+					"expression": "-9..9"
+				},
+				{
+					"name": "bx",
+					"expression": "-9..9"
+				},
+				{
+					"name": "by",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"bx != 0",
+				"by != 0",
+				"(bx-ax) - (ax-bx) != 0",
+				"(bx-ax) - (bx+ax) != 0",
+				"(ax-bx) - (bx+ax) != 0",
+				"(by-ay) - (ay-by) != 0",
+				"(by-ay) - (by+ay) != 0",
+				"(ay-by) - (by+ay) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:bx-ax}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax-bx}}",
+							"label": "Vecteur à l'envers",
+							"message": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+						},
+						{
+							"answer": "{{eval:bx+ax}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:by-ay}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay-by}}",
+							"label": "Vecteur à l'envers",
+							"message": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+						},
+						{
+							"answer": "{{eval:by+ay}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retranche les coordonnées de l'origine $A$ à celles de l'extrémité $B$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{bx}}-{{ax;()}}\\\\{{by}}-{{ay;()}}\\end{pmatrix}$, donc $\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx-ax}}\\\\{{eval:by-ay}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "Extrémité moins origine : pour l'abscisse, puis pour l'ordonnée. Attention aux signes « − »."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nDonne les coordonnées du vecteur $\\overrightarrow{BA}$.\n\n$$\\overrightarrow{BA}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ay",
+					"expression": "-9..9"
+				},
+				{
+					"name": "bx",
+					"expression": "-9..9"
+				},
+				{
+					"name": "by",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"ax != 0",
+				"ay != 0",
+				"bx != 0",
+				"by != 0",
+				"(ax-bx) - (bx-ax) != 0",
+				"(ax-bx) - (ax+bx) != 0",
+				"(bx-ax) - (ax+bx) != 0",
+				"(ay-by) - (by-ay) != 0",
+				"(ay-by) - (ay+by) != 0",
+				"(by-ay) - (ay+by) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax-bx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:bx-ax}}",
+							"label": "Vecteur à l'envers",
+							"message": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+						},
+						{
+							"answer": "{{eval:ax+bx}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:ay-by}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:by-ay}}",
+							"label": "Vecteur à l'envers",
+							"message": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+						},
+						{
+							"answer": "{{eval:ay+by}}",
+							"label": "Coordonnées ajoutées",
+							"message": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retranche les coordonnées de l'origine $B$ à celles de l'extrémité $A$.",
+					"$\\overrightarrow{BA}\\begin{pmatrix}{{ax}}-{{bx;()}}\\\\{{ay}}-{{by;()}}\\end{pmatrix}$, donc $\\overrightarrow{BA}\\begin{pmatrix}{{eval:ax-bx}}\\\\{{eval:ay-by}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "Extrémité moins origine : pour l'abscisse, puis pour l'ordonnée. Attention aux signes « − ». Ici, l'origine est $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "4",
+				"by": "-2"
+			},
+			"answers": ["7", "-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "4",
+				"by": "-2"
+			},
+			"answers": ["-7", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "4",
+				"by": "-2"
+			},
+			"answers": ["1", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "4",
+				"by": "-2"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "5",
+				"bx": "4",
+				"by": "-2"
+			},
+			"answers": ["7", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-6",
+				"bx": "-5",
+				"by": "1"
+			},
+			"answers": ["7", "-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-6",
+				"bx": "-5",
+				"by": "1"
+			},
+			"answers": ["-7", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-6",
+				"bx": "-5",
+				"by": "1"
+			},
+			"answers": ["-3", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-6",
+				"bx": "-5",
+				"by": "1"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de l'origine à celles de l'extrémité, pas le contraire."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-6",
+				"bx": "-5",
+				"by": "1"
+			},
+			"answers": ["7", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées des deux points : il faut faire une différence."
+			}
+		}
+	]
+}

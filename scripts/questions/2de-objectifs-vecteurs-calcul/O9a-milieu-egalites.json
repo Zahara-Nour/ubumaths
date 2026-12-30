@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "2-296"
+	},
+	"title": "Traduire un milieu par une égalité de vecteurs : cas 1",
+	"description": "Reconnaître les bonnes égalités.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche **toutes** les égalités qui veulent dire que ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}=\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$\n- $\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}+\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}=\\vec{0}$\n- $\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}=\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}={{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}$\n- $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}=\\dfrac{1}{2}\\,\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens oublié",
+							"message": "Regarde le sens des deux flèches : elles sont de sens contraires."
+						},
+						{
+							"answer": "3",
+							"label": "Longueurs",
+							"message": "Une égalité de longueurs ne suffit pas : le point peut être ailleurs que sur le segment."
+						},
+						{
+							"answer": "4",
+							"label": "Rapport renversé",
+							"message": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au milieu, on fait deux fois le même déplacement : $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}=\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$, ce qui s'écrit aussi $\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}+\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}=\\vec{0}$.",
+					"Une égalité de longueurs ne dit rien de la direction : elle ne suffit pas."
+				]
+			},
+			"hint": "Fais un dessin du segment et de son milieu, et mets les flèches : compare le sens, puis la longueur."
+		},
+		{
+			"statement": "Coche **toutes** les égalités qui veulent dire que ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}=2\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}$\n- $\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}=-\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$\n- $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}=\\overrightarrow{{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}$\n- ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}={{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}$\n- $\\overrightarrow{{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}=2\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens oublié",
+							"message": "Regarde le sens des deux flèches : elles sont de sens contraires."
+						},
+						{
+							"answer": "3",
+							"label": "Longueurs",
+							"message": "Une égalité de longueurs ne suffit pas : le point peut être ailleurs que sur le segment."
+						},
+						{
+							"answer": "4",
+							"label": "Sens oublié",
+							"message": "Regarde le sens des deux flèches : elles sont de sens contraires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au milieu, le déplacement entier est le double du premier : $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}=2\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}$ ; et $\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}=-\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$, car ces vecteurs sont opposés.",
+					"Une égalité de longueurs ne dit rien de la direction : elle ne suffit pas."
+				]
+			},
+			"hint": "Fais un dessin du segment et de son milieu, et mets les flèches : compare le sens, puis la longueur."
+		},
+		{
+			"statement": "Coche **toutes** les égalités qui veulent dire que ${{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}]$.\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}=\\dfrac{1}{2}\\,\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$\n- $\\overrightarrow{{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}=\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}$\n- $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}+\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}=\\vec{0}$\n- ${{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}=2{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}$\n- $\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}=\\dfrac{1}{2}\\,\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs crus opposés",
+							"message": "Ces deux vecteurs ont le même sens : leur somme n'est pas nulle."
+						},
+						{
+							"answer": "3",
+							"label": "Longueurs",
+							"message": "Une égalité de longueurs ne suffit pas : le point peut être ailleurs que sur le segment."
+						},
+						{
+							"answer": "4",
+							"label": "Sens oublié",
+							"message": "Regarde le sens des deux flèches : elles sont de sens contraires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu est à la moitié du déplacement : $\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}=\\dfrac{1}{2}\\,\\overrightarrow{{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}}$ ; et, dans l'autre sens, $\\overrightarrow{{{if:j==0|B|}}{{if:j==1|N|}}{{if:j==2|F|}}{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}}=\\overrightarrow{{{if:j==0|I|}}{{if:j==1|K|}}{{if:j==2|J|}}{{if:j==0|A|}}{{if:j==1|M|}}{{if:j==2|E|}}}$.",
+					"Une égalité de longueurs ne dit rien de la direction : elle ne suffit pas."
+				]
+			},
+			"hint": "Fais un dessin du segment et de son milieu, et mets les flèches : compare le sens, puis la longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux flèches : elles sont de sens contraires."
+			}
+		},
+		{
+			"description": "Longueurs",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une égalité de longueurs ne suffit pas : le point peut être ailleurs que sur le segment."
+			}
+		},
+		{
+			"description": "Rapport renversé",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les longueurs : le segment entier est deux fois plus long que sa moitié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens oublié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux flèches : elles sont de sens contraires."
+			}
+		},
+		{
+			"description": "Longueurs",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une égalité de longueurs ne suffit pas : le point peut être ailleurs que sur le segment."
+			}
+		},
+		{
+			"description": "Sens oublié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux flèches : elles sont de sens contraires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs crus opposés",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs ont le même sens : leur somme n'est pas nulle."
+			}
+		},
+		{
+			"description": "Longueurs",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une égalité de longueurs ne suffit pas : le point peut être ailleurs que sur le segment."
+			}
+		},
+		{
+			"description": "Sens oublié",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des deux flèches : elles sont de sens contraires."
+			}
+		}
+	]
+}

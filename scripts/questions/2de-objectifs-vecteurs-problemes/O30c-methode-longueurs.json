@@ -1,0 +1,360 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs",
+		"point": "2-494"
+	},
+	"title": "Choisir la méthode adaptée : cas 3",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées des points. On veut démontrer que le triangle ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ est rectangle en ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calculer un déterminant",
+							"message": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Ici, on n'a pas besoin de deux vecteurs égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Utiliser la relation de chasles",
+							"message": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}^2$, ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}^2$ et ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}^2$.",
+					"On conclut avec la réciproque du théorème de Pythagore."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées des points. On veut démontrer que le triangle ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ est isocèle en ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calculer un déterminant",
+							"message": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Ici, on n'a pas besoin de deux vecteurs égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Utiliser la relation de chasles",
+							"message": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle est isocèle en ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ quand ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}={{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ : ce sont deux longueurs."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées des points. On veut démontrer que le point ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}$ est sur le cercle de centre ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}$ qui passe par ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calculer un déterminant",
+							"message": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Ici, on n'a pas besoin de deux vecteurs égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Utiliser la relation de chasles",
+							"message": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point est sur le cercle quand ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}={{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ : ce sont deux longueurs."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées des points. On veut démontrer que le point ${{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}$ est sur la médiatrice du segment $[{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}]$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calculer un déterminant",
+							"message": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Ici, on n'a pas besoin de deux vecteurs égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Utiliser la relation de chasles",
+							"message": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point est sur la médiatrice quand ${{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}={{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}$ : ce sont deux longueurs."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calculer un déterminant",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on n'a pas besoin de deux vecteurs égaux."
+			}
+		},
+		{
+			"description": "Utiliser la relation de chasles",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calculer un déterminant",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on n'a pas besoin de deux vecteurs égaux."
+			}
+		},
+		{
+			"description": "Utiliser la relation de chasles",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calculer un déterminant",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on n'a pas besoin de deux vecteurs égaux."
+			}
+		},
+		{
+			"description": "Utiliser la relation de chasles",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calculer un déterminant",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un déterminant nul dit seulement que deux vecteurs ont la même direction : ce n'est pas ce qu'on cherche ici."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on n'a pas besoin de deux vecteurs égaux."
+			}
+		},
+		{
+			"description": "Utiliser la relation de chasles",
+			"variationIndex": 3,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles sert à transformer une somme de vecteurs ; ici, on a des coordonnées et rien à transformer."
+			}
+		}
+	]
+}

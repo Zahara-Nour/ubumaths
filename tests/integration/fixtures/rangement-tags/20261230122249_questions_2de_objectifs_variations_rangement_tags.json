@@ -1,0 +1,385 @@
+{
+	"migration": "supabase/migrations/20261230122249_questions_2de_objectifs_variations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "0c6e86f8-a937-46da-b990-b7372140f18f",
+			"title": "Lire où une fonction est croissante sur sa courbe : cas 1",
+			"fichier": "2de-objectifs-variations-tableau/O1a-sens-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-345"]
+		},
+		{
+			"id": "2b7ebec8-22e8-48b3-a0ae-e080da672ada",
+			"title": "Lire où une fonction est croissante sur sa courbe : cas 2",
+			"fichier": "2de-objectifs-variations-tableau/O1b-sens-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-345"]
+		},
+		{
+			"id": "abccafcf-f4d0-4a90-a90a-cda8fa5dd463",
+			"title": "Dresser un tableau de variations avec la courbe : cas 1",
+			"fichier": "2de-objectifs-variations-tableau/O2a-dresser-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-349"]
+		},
+		{
+			"id": "6b6d9098-c001-4954-aa03-e67e7acbd3ea",
+			"title": "Dresser un tableau de variations avec la courbe : cas 2",
+			"fichier": "2de-objectifs-variations-tableau/O2b-dresser-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-349"]
+		},
+		{
+			"id": "993e1f45-2e62-4423-8688-aa7441ecf52d",
+			"title": "Cocher les phrases vraies avec un tableau de variations",
+			"fichier": "2de-objectifs-variations-tableau/O3a-phrases-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-473"]
+		},
+		{
+			"id": "94ebaf83-0c5d-4517-8097-783f9bb017fc",
+			"title": "Reconnaître la courbe d'un tableau de variations",
+			"fichier": "2de-objectifs-variations-tableau/O4a-reconnaitre-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-349"]
+		},
+		{
+			"id": "d1995fb3-c16c-4c31-957d-6c42b2e0a150",
+			"title": "Comparer deux images avec un tableau de variations : cas 1",
+			"fichier": "2de-objectifs-variations-tableau/O5a-comparer-images.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-345"]
+		},
+		{
+			"id": "1385b31b-e9ae-44fa-b587-cc9c4d658cfb",
+			"title": "Comparer deux images avec un tableau de variations : cas 2",
+			"fichier": "2de-objectifs-variations-tableau/O5b-comparer-images.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-345"]
+		},
+		{
+			"id": "106142df-b772-4a6a-8f26-98df5dcf1ed1",
+			"title": "Comparer deux images avec un tableau de variations : cas 3",
+			"fichier": "2de-objectifs-variations-tableau/O5c-comparer-images.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-345"]
+		},
+		{
+			"id": "221ea2b2-6f24-4a3f-b703-9ade08bba14b",
+			"title": "Trouver les variations avec la calculatrice : cas 1",
+			"fichier": "2de-objectifs-variations-tableau/O6a-calculatrice.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-351"]
+		},
+		{
+			"id": "b163e2b7-77a7-4fbb-b51e-deebcccaf92a",
+			"title": "Trouver les variations avec la calculatrice : cas 2",
+			"fichier": "2de-objectifs-variations-tableau/O6b-calculatrice.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-351"]
+		},
+		{
+			"id": "2fd0ef8e-82c9-46b6-aa8c-01f1d3dbb0ab",
+			"title": "Résoudre un problème de maximum : cas 1",
+			"fichier": "2de-objectifs-variations-extremums/O10a-probleme-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-353"]
+		},
+		{
+			"id": "f09cbacf-4a1e-464c-9443-af9f800f2576",
+			"title": "Résoudre un problème de maximum : cas 2",
+			"fichier": "2de-objectifs-variations-extremums/O10b-probleme-contrainte.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-353"]
+		},
+		{
+			"id": "2eb300b4-110e-4994-aea0-db436987750b",
+			"title": "Résoudre un problème de maximum : cas 3",
+			"fichier": "2de-objectifs-variations-extremums/O10c-probleme-calculatrice.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-353"]
+		},
+		{
+			"id": "29245712-5d82-495f-b117-7064e1f623ef",
+			"title": "Lire le maximum et le minimum sur une partie d'une courbe",
+			"fichier": "2de-objectifs-variations-extremums/O7a-extremums-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-350"]
+		},
+		{
+			"id": "8bc8e2b3-13eb-457d-9300-37c429ccbf3d",
+			"title": "Trouver le maximum et le minimum avec un tableau de variations : cas 1",
+			"fichier": "2de-objectifs-variations-extremums/O8a-extremums-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "a7ee3358-4053-46f7-8e6a-534e38c1d0b6",
+			"title": "Trouver le maximum et le minimum avec un tableau de variations : cas 2",
+			"fichier": "2de-objectifs-variations-extremums/O8b-extremums-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "01598e57-7b55-4f20-a1eb-ddfef661dd20",
+			"title": "Encadrer f(x) avec un tableau de variations : cas 1",
+			"fichier": "2de-objectifs-variations-extremums/O9a-encadrer.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "4912c3d8-d9e2-4d4b-ae0c-28df32d08814",
+			"title": "Encadrer f(x) avec un tableau de variations : cas 2",
+			"fichier": "2de-objectifs-variations-extremums/O9b-encadrer.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "d91b23fc-cd4c-4e6c-b41f-d9cf01eed838",
+			"title": "Trouver m et p dans l'expression d'une fonction affine : cas 1",
+			"fichier": "2de-objectifs-variations-affine/O11a-m-et-p.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "610298b0-7924-4bda-a5d6-6025e53da42d",
+			"title": "Trouver m et p dans l'expression d'une fonction affine : cas 2",
+			"fichier": "2de-objectifs-variations-affine/O11b-m-et-p.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "78837d2d-c3ca-4120-83dc-b4948e39edae",
+			"title": "Trouver l'expression d'une fonction affine avec sa droite : cas 1",
+			"fichier": "2de-objectifs-variations-affine/O12a-expression-droite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "38d799f3-c420-47c0-b9a3-5bd55af9ab5f",
+			"title": "Trouver l'expression d'une fonction affine avec sa droite : cas 2",
+			"fichier": "2de-objectifs-variations-affine/O12b-expression-droite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "1c804f10-87f0-4f76-9a01-d23bca069f52",
+			"title": "Trouver l'expression d'une fonction affine avec sa droite : cas 3",
+			"fichier": "2de-objectifs-variations-affine/O12c-expression-droite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "637a8592-c567-4b11-b7d0-d5769e0f01be",
+			"title": "Calculer m avec deux images : cas 1",
+			"fichier": "2de-objectifs-variations-affine/O13a-m-deux-images.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-347"]
+		},
+		{
+			"id": "b235a995-b885-41e0-a61c-0677f9314c6f",
+			"title": "Calculer m avec deux images : cas 2",
+			"fichier": "2de-objectifs-variations-affine/O13b-m-deux-images.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-347"]
+		},
+		{
+			"id": "8dc55a44-cf39-4ac1-9fdf-b697ad037f8c",
+			"title": "Trouver l'expression d'une fonction affine avec deux images : cas 1",
+			"fichier": "2de-objectifs-variations-affine/O14a-expression-deux-images.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "e8880b40-79e7-4741-835c-84e1d87bba60",
+			"title": "Trouver l'expression d'une fonction affine avec deux images : cas 2",
+			"fichier": "2de-objectifs-variations-affine/O14b-expression-deux-images.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "98b38a8c-0a4c-429c-a200-77852330d57e",
+			"title": "Calculer de combien f(x) varie : cas 1",
+			"fichier": "2de-objectifs-variations-affine/O15a-variation.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-347"]
+		},
+		{
+			"id": "26f08a4a-e05b-4866-b547-2bb0ce4c87af",
+			"title": "Calculer de combien f(x) varie : cas 2",
+			"fichier": "2de-objectifs-variations-affine/O15b-variation.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-347"]
+		},
+		{
+			"id": "5addf7d5-a98a-4b3a-b694-dd5005cdb026",
+			"title": "Donner le sens de variation d'une fonction affine",
+			"fichier": "2de-objectifs-variations-affine-signe/O16a-sens-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-348"]
+		},
+		{
+			"id": "e7476d57-fb98-4d23-96ad-be2cbf03098d",
+			"title": "Donner les signes de m et de p avec la droite",
+			"fichier": "2de-objectifs-variations-affine-signe/O17a-signes-m-p.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-352"]
+		},
+		{
+			"id": "c7ac22d9-1011-4005-8c17-844f855f2830",
+			"title": "Dire où une fonction affine est positive, négative : cas 1",
+			"fichier": "2de-objectifs-variations-affine-signe/O18a-signe-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-352"]
+		},
+		{
+			"id": "b19e53b8-c3bc-491f-a887-437537ee30a8",
+			"title": "Dire où une fonction affine est positive, négative : cas 2",
+			"fichier": "2de-objectifs-variations-affine-signe/O18b-signe-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-352"]
+		},
+		{
+			"id": "53276cca-ddc5-4a91-b3db-f5cd5335d0d9",
+			"title": "Résoudre graphiquement f(x) = k (fonction affine)",
+			"fichier": "2de-objectifs-variations-affine-signe/O19a-equation-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "équations",
+			"points": ["2-339"]
+		},
+		{
+			"id": "42cf9408-f94b-45ae-aece-5cf710a4c8a2",
+			"title": "Résoudre une inéquation avec une fonction affine",
+			"fichier": "2de-objectifs-variations-affine-signe/O20a-inequation-calcul.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "équations",
+			"points": ["2-457"]
+		},
+		{
+			"id": "db8158bd-fbd3-4698-bc3c-dd9a8df832b6",
+			"title": "Résoudre un problème avec une fonction affine : cas 1",
+			"fichier": "2de-objectifs-variations-affine-signe/O21a-probleme-equation.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "équations",
+			"points": ["2-455"]
+		},
+		{
+			"id": "e004ffae-1f43-461f-b5cb-3cad00cf39f3",
+			"title": "Résoudre un problème avec une fonction affine : cas 2",
+			"fichier": "2de-objectifs-variations-affine-signe/O21b-probleme-inequation.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "équations",
+			"points": ["2-457"]
+		},
+		{
+			"id": "422ad8c2-732a-4a05-bebc-4c15301618b0",
+			"title": "Trouver le résultat d'une boucle while : cas 1",
+			"fichier": "2de-objectifs-variations-while/O22a-resultat-while.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle non bornée",
+			"points": ["2-413"]
+		},
+		{
+			"id": "f9beb085-5032-4ff3-9c9c-67d01da45c7d",
+			"title": "Trouver le résultat d'une boucle while : cas 2",
+			"fichier": "2de-objectifs-variations-while/O22b-nombre-de-tours.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle non bornée",
+			"points": ["2-413"]
+		},
+		{
+			"id": "a52c7c9f-957f-4ef3-bc7f-f964e8aaf5c1",
+			"title": "Écrire une boucle while : cas 1",
+			"fichier": "2de-objectifs-variations-while/O23a-ecrire-while.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle non bornée",
+			"points": ["2-227"]
+		},
+		{
+			"id": "8802a709-77dc-43f0-b166-6c8aa195b397",
+			"title": "Écrire une boucle while : cas 2",
+			"fichier": "2de-objectifs-variations-while/O23b-ecrire-while.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle non bornée",
+			"points": ["2-227"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

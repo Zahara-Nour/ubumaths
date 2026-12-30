@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, après l'ouverture de #4881._
+_Mis à jour le 2026-12-30, après #4881._
 
-- **État** : #4875 (tuiles des modèles) et #4876 (« Mes cours » élève et prof, filtres des modèles
-  repris de l'adresse) mergées. #4881 (liste des chapitres d'une classe, côté prof) ouverte.
-- **Prochaine action** : `pnpm pr:merger 4881` dès la CI verte, puis archiver ce journal.
-- **En attente de David** : la mise en prod (`pnpm deploy:prod`).
+- **État** : #4875, #4876 et #4881 mergées ; mise en prod demandée par David le 2026-12-30.
+- **Prochaine action** : vérifier que la version est en ligne (`pnpm deploy:prod --verifier`), puis
+  archiver ce journal.
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-titres-liste-classe`, `fix/titres-liste-classe`.
+- **Worktree / branche** : aucun, retirés au merge.
 
 ## Fait
 

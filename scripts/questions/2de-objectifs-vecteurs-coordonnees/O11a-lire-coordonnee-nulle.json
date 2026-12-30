@@ -1,0 +1,235 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-299"
+	},
+	"title": "Lire les coordonnées d'un vecteur : cas 1",
+	"description": "Flèche horizontale ou verticale.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Donne les coordonnées du vecteur $\\vec{u}$.\n\n```figure\nfenetre: -6 ; 6 ; -6 ; 6\naxes: oui\ngrille: 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6, et une flèche qui représente le vecteur u.\n---\nvecteur({{eval:a}}, {{eval:0}}, ancre=({{xa}}, {{ya}}))\ntexte({{eval:xa+a/2;d}}, {{eval:ya+0.6;d}}, \"u⃗\")\n```\n\n$$\\vec{u}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["abs(xa+a) <= 5", "ya != 0", "xa != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "Regarde le sens de la flèche : vers la gauche ou vers le bas, la coordonnée est négative."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a}}",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"De l'origine à l'extrémité, on avance de ${{eval:abs(a)}}$ {{if:a>0|à droite|à gauche}}, sans monter ni descendre : $\\vec{u}\\begin{pmatrix}{{eval:a}}\\\\{{eval:0}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "Pars de l'origine de la flèche : de combien avances-tu horizontalement, puis verticalement ?"
+		},
+		{
+			"statement": "Donne les coordonnées du vecteur $\\vec{u}$.\n\n```figure\nfenetre: -6 ; 6 ; -6 ; 6\naxes: oui\ngrille: 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6, et une flèche qui représente le vecteur u.\n---\nvecteur({{eval:0}}, {{eval:a}}, ancre=({{xa}}, {{ya}}))\ntexte({{eval:xa+0.6;d}}, {{eval:ya+a/2;d}}, \"u⃗\")\n```\n\n$$\\vec{u}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["abs(ya+a) <= 5", "xa != 0", "ya != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a}}",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées échangées",
+							"message": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "Regarde le sens de la flèche : vers la gauche ou vers le bas, la coordonnée est négative."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"De l'origine à l'extrémité, on avance de ${{eval:abs(a)}}$ {{if:a>0|vers le haut|vers le bas}}, sans aller à droite ni à gauche : $\\vec{u}\\begin{pmatrix}{{eval:0}}\\\\{{eval:a}}\\end{pmatrix}$."
+				]
+			},
+			"hint": "Pars de l'origine de la flèche : de combien avances-tu horizontalement, puis verticalement ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"answers": ["-4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la flèche : vers la gauche ou vers le bas, la coordonnée est négative."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"answers": ["-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"xa": "-2",
+				"ya": "1"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"xa": "-2",
+				"ya": "1"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"xa": "-2",
+				"ya": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première coordonnée est le déplacement horizontal, la seconde le déplacement vertical."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"xa": "-2",
+				"ya": "1"
+			},
+			"answers": ["0", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la flèche : vers la gauche ou vers le bas, la coordonnée est négative."
+			}
+		}
+	]
+}
