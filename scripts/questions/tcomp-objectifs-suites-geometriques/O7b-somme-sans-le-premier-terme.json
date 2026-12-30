@@ -131,7 +131,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$u_0+u_1+\\cdots+u_n$ tend vers $\\dfrac{ {{a}} }{1-{{eval:k/10;d}}}={{eval:10*a/(10-k)}}$.",
+					"En partant de $u_0$, la somme tend vers $\\dfrac{ {{a}} }{1-{{eval:k/10;d}}}={{eval:10*a/(10-k)}}$.",
 					"On retire $u_0={{a}}$ : $S_n$ tend vers ${{eval:a*k/(10-k)}}$."
 				]
 			},

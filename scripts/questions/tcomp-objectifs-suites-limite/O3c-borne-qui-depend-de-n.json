@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier $n\\geqslant1$, $u_n\\leqslant {{c}}+\\dfrac{ {{b}} }{n}$.\n\nPar passage à la limite, $\\ell\\leqslant ?$.",
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier $n\\geqslant1$, $u_n\\leqslant {{c}}+\\dfrac{ {{b}} }{n}$.\n\nPar passage à la limite : $\\ell\\leqslant ?$",
 			"variables": [
 				{
 					"name": "c",
@@ -52,7 +52,7 @@
 			"hint": "Vers quel nombre tend la borne quand $n$ devient très grand ?"
 		},
 		{
-			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et, pour tout entier naturel $n$, $u_n\\geqslant {{c}}-{{b}}\\times {{eval:k/10;d}}^n$.\n\nPar passage à la limite, $\\ell\\geqslant ?$.",
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et vérifie $u_n\\geqslant {{c}}-{{b}}\\times {{eval:k/10;d}}^n$ pour tout entier naturel $n$.\n\nPar passage à la limite : $\\ell\\geqslant ?$",
 			"variables": [
 				{
 					"name": "c",

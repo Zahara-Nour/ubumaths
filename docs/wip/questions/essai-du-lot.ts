@@ -1,6 +1,7 @@
 /**
  * Joue chaque modèle d'un lot créé en base LOCALE : une réponse juste puis une fausse, dans la carte
- * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer et étapes à ranger.
+ * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer, étapes à
+ * ranger, étiquettes à associer et termes à placer sur un escalier.
  *
  *   pnpm exec tsx docs/wip/questions/essai-du-lot.ts <dossier avec ids locaux> <sortie> <port> [filtre]
  */
@@ -60,6 +61,39 @@ async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void
 			const rang = juste || i > 1 ? i : 1 - i;
 			await etiquettes[Number(cases[rang].expectedAnswer)].click();
 			await cadre.locator(`[data-ranger-place="${i}"]`).click();
+			continue;
+		}
+		if (c.construire === 'associer') {
+			// Faux : la première place reçoit une autre étiquette
+			const bonne = Number(c.expectedAnswer);
+			await etiquettes[juste || i ? bonne : (bonne + 1) % etiquettes.length].click();
+			await cadre.locator(`[data-associer-place="${i}"]`).click();
+			continue;
+		}
+		if (c.construire === 'courbe') {
+			const repere = cadre.locator('[role="slider"]');
+			await cadre.locator('[aria-label="Terme à placer"] button').nth(i).click();
+			await repere.focus();
+			// La première flèche pose le terme sur le précédent ; faux : il y reste
+			await repere.press('ArrowRight');
+			const lire = async () =>
+				Number(
+					(await repere.getAttribute('aria-valuetext'))!
+						.split(' en ')[1]
+						.replace(',', '.')
+						.replace('−', '-')
+				);
+			// « escalier k=2 ; u0=12 ; marge=… ; f=2*(x)/3+1 » : le terme de rang k
+			const [, k, u0, f] = c.expectedAnswer.match(/k=(\d+) ; u0=(\S+) ;.* f=(.+)$/)!;
+			const image = new Function('x', `return ${f.replaceAll('^', '**')}`) as (x: number) => number;
+			let but = Number(u0);
+			for (let rang = 0; rang < Number(k); rang++) but = image(but);
+			for (let n = 0, x = await lire(); juste && n < 2000; n++) {
+				await repere.press(x < but ? 'ArrowRight' : 'ArrowLeft');
+				const suivant = await lire();
+				if ((suivant - but) * (x - but) <= 0) break;
+				x = suivant;
+			}
 			continue;
 		}
 		if (c.construire) throw new Error(`geste ${c.construire}`);

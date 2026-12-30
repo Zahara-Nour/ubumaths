@@ -107,7 +107,7 @@
 					"expression": "2..9"
 				}
 			],
-			"conditions": [],
+			"conditions": ["a != b"],
 			"blanks": [
 				{
 					"expectedAnswer": "3",
@@ -132,7 +132,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{a}}$ en facteur, c'est la somme des puissances successives de $\\dfrac{1}{ {{b}} }$.",
+					"Avec ${{a}}$ en facteur, c'est la somme des puissances successives de $\\dfrac{1}{ {{b}} }$.",
 					"On utilise la formule de la somme, puis la limite de la puissance."
 				]
 			},

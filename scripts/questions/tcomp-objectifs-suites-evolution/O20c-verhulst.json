@@ -50,7 +50,7 @@
 			"correction": {
 				"steps": [
 					"À l'équilibre, $N_{n+1}=N_n$ : le terme ajouté, $0{,}00{{r}}N_n({{eval:100*c}}-N_n)$, est nul.",
-					"Comme $N_n$ n'est pas nul, ${{eval:100*c}}-N_n=0$ : l'équilibre est ${{eval:100*c}}$."
+					"Comme $N_n$ n'est pas nul, ${{eval:100*c}}-N_n=0$ et l'équilibre est ${{eval:100*c}}$."
 				]
 			},
 			"hint": "À l'équilibre, $N_{n+1}=N_n$ : que vaut alors le terme ajouté ?"
@@ -94,7 +94,7 @@
 				"steps": [
 					"À l'équilibre, $x=1{,}{{c}}x-0{,}001x^2$, donc $0{,}{{c}}x-0{,}001x^2=0$.",
 					"On factorise : $x(0{,}{{c}}-0{,}001x)=0$.",
-					"La solution non nulle est $x=\\dfrac{0{,}{{c}} }{0{,}001}={{eval:100*c}}$."
+					"Comme $x$ n'est pas nul, $x$ vaut $\\dfrac{0{,}{{c}} }{0{,}001}$, soit ${{eval:100*c}}$."
 				]
 			},
 			"hint": "À l'équilibre, $N_{n+1}=N_n=x$ : écris l'équation, puis factorise par $x$."

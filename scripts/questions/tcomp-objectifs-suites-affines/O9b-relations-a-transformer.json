@@ -40,7 +40,7 @@
 			"hint": "Écris d'abord chaque relation sous la forme $u_{n+1}=\\ldots$, puis développe."
 		},
 		{
-			"statement": "Associe chaque relation, vraie pour tout entier naturel $n$, à la nature de la suite.\n\n```associer\ngeste: étiquettes\n- $u_{n+1}=\\dfrac{u_n+{{b}} }{2}$ -> arithmético-géométrique\n- $u_{n+1}=u_n(u_n+{{b}})$ -> aucune des trois\n- $u_{n+1}=u_n-{{eval:k/100;d}}u_n$ -> géométrique\n- $u_{n+1}=\\dfrac{2u_n+{{b}} }{2}$ -> arithmétique\n```",
+			"statement": "Associe chaque relation, vraie pour tout entier naturel $n$, à la nature de la suite.\n\n```associer\ngeste: étiquettes\n- $u_{n+1}=\\dfrac{u_n+{{b}} }{2}$ -> arithmético-géométrique\n- $u_{n+1}=(u_n+{{b}})^2$ -> aucune des trois\n- $u_{n+1}=u_n-{{eval:k/10;d}}u_n$ -> géométrique\n- $u_{n+1}=\\dfrac{2u_n+{{b}} }{2}$ -> arithmétique\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -54,9 +54,10 @@
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"$u_{n+1}=0{,}5u_n+{{eval:b/2;d}}$ : arithmético-géométrique. $u_{n+1}=u_n+{{eval:b/2;d}}$ : arithmétique.",
-					"$u_{n+1}={{eval:1-k/100;d}}u_n$ : géométrique.",
-					"$u_{n+1}=u_n^2+{{b}}u_n$ : aucune des trois."
+					"$u_{n+1}=0{,}5u_n+{{eval:b/2;d}}$ : arithmético-géométrique.",
+					"$u_{n+1}=u_n+{{eval:b/2;d}}$ : arithmétique.",
+					"$u_{n+1}={{eval:1-k/10;d}}u_n$ : géométrique.",
+					"$u_{n+1}=u_n^2+{{eval:2*b}}u_n+{{eval:b^2}}$ : aucune des trois."
 				]
 			},
 			"hint": "Développe ou réduis d'abord le membre de droite."

@@ -62,7 +62,7 @@
 			"hint": "Cherche d'abord la limite de la puissance, d'après sa raison."
 		},
 		{
-			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}\\times\\left(\\dfrac{ {{j}} }{ {{eval:j+1}} }\\right)^n{{b;+}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}\\left(\\dfrac{ {{j}} }{ {{eval:j+1}} }\\right)^n{{b;+}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
 			"variables": [
 				{
 					"name": "a",

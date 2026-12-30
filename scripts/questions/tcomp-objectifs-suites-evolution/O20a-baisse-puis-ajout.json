@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un club compte ${{eval:100*m+z}}$ adhérents. Chaque année, ${{p}}~\\%$ des adhérents partent et ${{eval:m*p}}$ nouveaux arrivent.\n\nÀ long terme, le nombre d'adhérents se stabilise autour de $?$.",
+			"statement": "Un club compte ${{eval:100*m+z}}$ adhérents. Chaque année, ${{p}}~\\%$ d'entre eux partent et ${{eval:m*p}}$ nouveaux arrivent.\n\nÀ long terme, le nombre d'adhérents se stabilise autour de $?$.",
 			"variables": [
 				{
 					"name": "p",
@@ -62,7 +62,7 @@
 			"hint": "À l'équilibre, ce qui est perdu est égal à ce qui est ajouté."
 		},
 		{
-			"statement": "On injecte ${{eval:m*p}}~\\unit{mg}$ d'un médicament à un patient toutes les heures. Entre deux injections, son organisme en élimine ${{p}}~\\%$. On note $u_n$ la quantité présente, en milligrammes, juste après une injection.\n\nÀ long terme, $u_n$ se stabilise autour de $?$.",
+			"statement": "On injecte ${{eval:m*p}}~\\unit{mg}$ d'un médicament à un patient toutes les heures. Entre deux injections, son organisme élimine ${{p}}~\\%$ de ce qui est présent. On note $u_n$ la quantité présente, en milligrammes, juste après une injection.\n\nÀ long terme, $u_n$ se stabilise autour de $?$.",
 			"variables": [
 				{
 					"name": "p",

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une suite vérifie $u_0={{eval:c+1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:c+6}}\ny: -1 ; {{eval:c+6}}\ngrille: 1 ; 1\nf(x) = 2*x-{{c}}   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{c}}$\n- $0$\n- la suite n'a pas de limite\n```",
+			"statement": "Une suite vérifie $u_0={{eval:c+1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:c+6}}\ny: -1 ; {{eval:c+6}}\ngrille: 1 ; 1\nf(x) = 2*x-{{c}}   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers $+\\infty$\n- tendre vers $-\\infty$\n- tendre vers ${{c}}$\n- tendre vers $0$\n- ne pas avoir de limite\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -58,7 +58,7 @@
 			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
 		},
 		{
-			"statement": "Une suite vérifie $u_0={{eval:c-1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -4 ; {{eval:c+4}}\ny: -4 ; {{eval:c+4}}\ngrille: 1 ; 1\nf(x) = 2*x-{{c}}   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{c}}$\n- $0$\n- la suite n'a pas de limite\n```",
+			"statement": "Une suite vérifie $u_0={{eval:c-1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -4 ; {{eval:c+4}}\ny: -4 ; {{eval:c+4}}\ngrille: 1 ; 1\nf(x) = 2*x-{{c}}   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers $+\\infty$\n- tendre vers $-\\infty$\n- tendre vers ${{c}}$\n- tendre vers $0$\n- ne pas avoir de limite\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -102,7 +102,7 @@
 			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
 		},
 		{
-			"statement": "Une suite vérifie $u_0=0$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; 8\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = x^2/4+{{c}} sur [0 ; 8]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{c}}$\n- $0$\n- la suite n'a pas de limite\n```",
+			"statement": "Une suite vérifie $u_0=0$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; 8\ny: -1 ; 8\ngrille: 1 ; 1\nf(x) = x^2/4+{{c}} sur [0 ; 8]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers $+\\infty$\n- tendre vers $-\\infty$\n- tendre vers ${{c}}$\n- tendre vers $0$\n- ne pas avoir de limite\n```",
 			"variables": [
 				{
 					"name": "c",

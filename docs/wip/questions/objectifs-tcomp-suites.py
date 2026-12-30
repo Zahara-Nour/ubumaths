@@ -53,13 +53,13 @@ modele('O3b-inegalite-stricte', T3 % 2, 'Inégalité stricte sur les termes, lar
             [var('m', '2..9')], ['À la limite, les deux inégalités deviennent larges : $0\\leqslant \\ell\\leqslant {{m}}$.', 'Exemple où $\\ell=0$ : la suite de terme général $\\dfrac{1}{n+1}$.'],
             'Une suite de termes strictement positifs peut-elle tendre vers $0$ ?', melanger=True)],
        [{'a': 4}, {'m': 5}], delay=45)
-PASSE = '\n\nPar passage à la limite, '
+PASSE = '\n\nPar passage à la limite : '
 PREMIER = 'C\'est la borne pour le premier terme : ici, $n$ devient très grand.'
 modele('O3c-borne-qui-depend-de-n', T3 % 3, 'Borne qui dépend de n.', 'TCOMP-332',
-       [variation(CONV % (N1, '$u_n\\leqslant {{c}}+\\dfrac{ {{b}} }{n}$') + PASSE + '$\\ell\\leqslant ?$.', [var('c', '1..9'), B],
+       [variation(CONV % (N1, '$u_n\\leqslant {{c}}+\\dfrac{ {{b}} }{n}$') + PASSE + '$\\ell\\leqslant ?$', [var('c', '1..9'), B],
                   [case('{{c}}', [err('{{eval:b+c}}', 'n remplacé par 1', PREMIER), err('0', 'Constante oubliée', 'Seul le terme divisé par $n$ tend vers $0$.')])],
                   ['$\\dfrac{ {{b}} }{n}$ tend vers $0$, donc la borne tend vers ${{c}}$.', 'Donc $\\ell\\leqslant {{c}}$.'], 'Vers quel nombre tend la borne quand $n$ devient très grand ?'),
-        variation(CONV % (NAT, '$u_n\\geqslant {{c}}-{{b}}\\times {{eval:k/10;d}}^n$') + PASSE + '$\\ell\\geqslant ?$.', [var('c', '1..9'), B, K],
+        variation('La suite $(u_n)$ converge vers un réel $\\ell$ et vérifie $u_n\\geqslant {{c}}-{{b}}\\times {{eval:k/10;d}}^n$ pour tout entier naturel $n$.' + PASSE + '$\\ell\\geqslant ?$', [var('c', '1..9'), B, K],
                   [case('{{c}}', [err('{{eval:c-b}}', 'n remplacé par 0', PREMIER), err('0', 'Constante oubliée', 'Seul le terme avec la puissance tend vers $0$.')])],
                   ['${{eval:k/10;d}}^n$ tend vers $0$, donc la borne tend vers ${{c}}$.', 'Donc $\\ell\\geqslant {{c}}$.'], 'Vers quel nombre tend la borne quand $n$ devient très grand ?', ['b != c'])],
        [{'c': 3, 'b': 5}, {'c': 3, 'b': 5, 'k': 7}], delay=45)
@@ -77,7 +77,7 @@ AS, BS = var('a', '2..9;±'), var('b', '1..9;±')
 modele('O6a-raison-entre-zero-et-un', T6 % 1, 'a × qⁿ + b, raison entre 0 et 1.', 'TCOMP-209',
        [limite('{{b}}{{a;+}}\\times {{eval:1-t/100;d}}^n', '{{b}}', [OUB, ('{{eval:a+b}}', 'Puissance remplacée par 1', U0), ('{{if:a>0|+\\infty|-\\infty}}', *INF)], [AS, BS, var('t', '1..9')],
                [S6, 'Donc $u_n$ tend vers ${{b}}$.'], H6, ['a+b != 0']),
-        limite('{{a}}\\times\\left(\\dfrac{ {{j}} }{ {{eval:j+1}} }\\right)^n{{b;+}}', '{{b}}', [OUB, ('{{eval:a+b}}', 'Puissance remplacée par 1', U0), ('{{if:a>0|+\\infty|-\\infty}}', *INF)], [AS, BS, J],
+        limite('{{a}}\\left(\\dfrac{ {{j}} }{ {{eval:j+1}} }\\right)^n{{b;+}}', '{{b}}', [OUB, ('{{eval:a+b}}', 'Puissance remplacée par 1', U0), ('{{if:a>0|+\\infty|-\\infty}}', *INF)], [var('a', '2..9;±'), BS, J],
                [S6, 'Donc $u_n$ tend vers ${{b}}$.'], H6, ['a+b != 0']),
         limite('{{c}}\\left(1-{{eval:k/10;d}}^n\\right)', '{{c}}', [('0', 'Limite de la parenthèse', 'Quand la puissance tend vers $0$, la parenthèse tend vers $1$.'), (PINF, *INF), ('1', 'Facteur oublié', 'La parenthèse tend vers $1$, mais elle est multipliée par un nombre.')], [var('c', '2..60'), K],
                [S6, 'La parenthèse tend vers $1$, donc $u_n$ tend vers ${{c}}$.'], H6)],
@@ -111,7 +111,7 @@ modele('O7b-somme-sans-le-premier-terme', 'Trouver la limite d\'une somme de ter
               ['La raison est $\\dfrac{1}{ {{r}} }$. En ajoutant $1$ devant, la somme tend vers ${{eval:r/(r-1)}}$.', 'On retire le terme $1$ : $S_n$ tend vers ${{eval:1/(r-1)}}$.']),
         somme('$(u_n)$ est la suite géométrique de premier terme $u_0={{a}}$ et de raison $q={{eval:k/10;d}}$. Pour tout entier $n\\geqslant1$, on pose $S_n=u_1+u_2+\\cdots+u_n$.', '{{eval:a*k/(10-k)}}',
               [('{{eval:10*a/(10-k)}}', 'Somme prise à partir de u₀', 'Cette somme commence à $u_1$, pas à $u_0$.'), (PINF, 'Limite infinie', SINF), ('{{eval:10/(10-k)}}', 'Premier terme oublié', 'C\'est la limite pour une suite qui commence par $1$.')], [A, var('k', '2|4|5|6|8')],
-              ['$u_0+u_1+\\cdots+u_n$ tend vers $\\dfrac{ {{a}} }{1-{{eval:k/10;d}}}={{eval:10*a/(10-k)}}$.', 'On retire $u_0={{a}}$ : $S_n$ tend vers ${{eval:a*k/(10-k)}}$.'], distinctes('a*k/(10-k)', '10/(10-k)'))],
+              ['En partant de $u_0$, la somme tend vers $\\dfrac{ {{a}} }{1-{{eval:k/10;d}}}={{eval:10*a/(10-k)}}$.', 'On retire $u_0={{a}}$ : $S_n$ tend vers ${{eval:a*k/(10-k)}}$.'], distinctes('a*k/(10-k)', '10/(10-k)'))],
        [{'k': 6}, {'r': 4}, {'a': 3, 'k': 8}], delay=75, level=2)
 
 # --- Objectif 8 : choisir la méthode ---------------------------------------------------------------------------------------
@@ -151,7 +151,7 @@ m3 = {0: 'Le nombre de termes de la somme augmente avec $n$ : on ne peut pas add
 modele('O8d-formule-de-la-somme', T8 % 4, 'Formule de la somme.', 'TCOMP-210',
        [methode(suite('1+{{eval:k/10;d}}+{{eval:k/10;d}}^2+\\cdots+{{eval:k/10;d}}^n'), 3, m3, [K], ['C\'est la somme des puissances successives de ${{eval:k/10;d}}$.', 'On utilise la formule de la somme, puis la limite de la puissance.']),
         methode('$(v_n)$ est la suite géométrique de premier terme $v_0={{a}}$ et de raison ${{eval:k/10;d}}$. Pour tout entier naturel $n$, on pose $u_n=v_0+v_1+\\cdots+v_n$.', 3, m3, [A, K], ['$u_n$ est une somme de termes d\'une suite géométrique.', 'On utilise la formule de la somme, puis la limite de la puissance.']),
-        methode(suite('{{a}}+\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{a}} }{ {{b}}^2}+\\cdots+\\dfrac{ {{a}} }{ {{b}}^n}'), 3, m3, [A, B], ['${{a}}$ en facteur, c\'est la somme des puissances successives de $\\dfrac{1}{ {{b}} }$.', 'On utilise la formule de la somme, puis la limite de la puissance.'])],
+        methode(suite('{{a}}+\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{a}} }{ {{b}}^2}+\\cdots+\\dfrac{ {{a}} }{ {{b}}^n}'), 3, m3, [A, B], ['Avec ${{a}}$ en facteur, c\'est la somme des puissances successives de $\\dfrac{1}{ {{b}} }$.', 'On utilise la formule de la somme, puis la limite de la puissance.'], ['a != b'])],
        [{'k': 7}, {'a': 3, 'k': 7}, {'a': 3, 'b': 5}], delay=45)
 
 # === Groupe 3 : suites u(n+1) = a u(n) + b ==============================================================================
@@ -187,10 +187,10 @@ modele('O9a-formes-habituelles', T9 % 1, 'Relations sous leur forme habituelle.'
         associer(I9A[1], V9[1], ['Diviser par ${{a}}$, c\'est multiplier par $\\dfrac{1}{ {{a}} }$ : géométrique.', 'On multiplie, puis on ajoute un nombre fixe : arithmético-géométrique, deux fois.', 'Dans ${{a}}u_n+n$, le nombre ajouté change avec $n$ : aucune des trois.'], H9)],
        [[], []], [*specs_associer(0, I9A[0], {'k': 8, 'b': 5}, (0, GE, 'nombre ajouté oublié')), *specs_associer(1, I9A[1], {'a': 3, 'b': 5}, (2, AGE, 'n pris pour un nombre fixe'))], delay=75)
 I9B = [[('u_{n+1}-u_n={{b}}', AR), (R + '{{a}}(u_n+{{b}})', AGE), ('u_{n+1}-u_n=n', AUC), ('u_{n+1}-u_n={{eval:k/10;d}}u_n', GE)],
-       [(R + '\\dfrac{u_n+{{b}} }{2}', AGE), (R + 'u_n(u_n+{{b}})', AUC), (R + 'u_n-{{eval:k/100;d}}u_n', GE), (R + '\\dfrac{2u_n+{{b}} }{2}', AR)]]
+       [(R + '\\dfrac{u_n+{{b}} }{2}', AGE), (R + '(u_n+{{b}})^2', AUC), (R + 'u_n-{{eval:k/10;d}}u_n', GE), (R + '\\dfrac{2u_n+{{b}} }{2}', AR)]]
 modele('O9b-relations-a-transformer', T9 % 2, 'Relations à transformer.', 'TCOMP-208',
        [associer(I9B[0], [A, B, K], ['$u_{n+1}=u_n+{{b}}$ : arithmétique. $u_{n+1}={{eval:1+k/10;d}}u_n$ : géométrique.', '$u_{n+1}={{a}}u_n+{{eval:a*b}}$ : arithmético-géométrique.', '$u_{n+1}=u_n+n$ : le nombre ajouté change, aucune des trois.'], 'Écris d\'abord chaque relation sous la forme $u_{n+1}=\\ldots$, puis développe.'),
-        associer(I9B[1], [B, K], ['$u_{n+1}=0{,}5u_n+{{eval:b/2;d}}$ : arithmético-géométrique. $u_{n+1}=u_n+{{eval:b/2;d}}$ : arithmétique.', '$u_{n+1}={{eval:1-k/100;d}}u_n$ : géométrique.', '$u_{n+1}=u_n^2+{{b}}u_n$ : aucune des trois.'], 'Développe ou réduis d\'abord le membre de droite.')],
+        associer(I9B[1], [B, K], ['$u_{n+1}=0{,}5u_n+{{eval:b/2;d}}$ : arithmético-géométrique.', '$u_{n+1}=u_n+{{eval:b/2;d}}$ : arithmétique.', '$u_{n+1}={{eval:1-k/10;d}}u_n$ : géométrique.', '$u_{n+1}=u_n^2+{{eval:2*b}}u_n+{{eval:b^2}}$ : aucune des trois.'], 'Développe ou réduis d\'abord le membre de droite.')],
        [[], []], [*specs_associer(0, I9B[0], {'a': 3, 'b': 4, 'k': 2}, (3, AR, 'différence prise pour une raison')), *specs_associer(1, I9B[1], {'b': 4, 'k': 5}, (3, AGE, 'fraction non réduite'))], delay=90, level=2)
 
 # --- Objectif 10 : suite constante ------------------------------------------------------------------------------------------
@@ -295,11 +295,11 @@ SENS_INV = 'Regarde si la courbe est au-dessus ou en dessous de la droite en $u_
 
 # --- Objectif 16 : conjecturer la limite -----------------------------------------------------------------------------------------
 T16 = 'Conjecturer la limite d\'une suite sur un graphique : cas %d'
-Q16 = '\n\nLa limite de la suite $(u_n)$ semble être :'
+Q16 = '\n\nLa suite $(u_n)$ semble :'
 
 
 def limite_lue(fonction, u0, maxi, valeurs, juste, messages, variables, etapes, conditions=None, mini='-1'):
-    options = [P, M, *(f'${v}$' for v in valeurs), 'la suite n\'a pas de limite']
+    options = ['tendre vers ' + P, 'tendre vers ' + M, *(f'tendre vers ${v}$' for v in valeurs), 'ne pas avoir de limite']
     noms = ['Vers +∞', 'Vers −∞', *('Autre nombre' for _ in valeurs), 'Pas de limite']
     return qcm(graphique(fonction, u0, maxi, mini) + Q16, options, juste, {i: (noms[i], m) for i, m in messages.items()}, variables, etapes, HG, conditions)
 
@@ -415,9 +415,9 @@ def equilibre(contexte, phrase, relation, erreurs, variables, hint):
 PCT = ('{{m}}', 'Pourcentage non converti', 'Tu as divisé par ${{p}}$ : un pourcentage se divise d\'abord par $100$.')
 H20A = 'À l\'équilibre, ce qui est perdu est égal à ce qui est ajouté.'
 modele('O20a-baisse-puis-ajout', T20 % 1, 'Baisse en pourcentage puis ajout, relation à trouver.', 'TCOMP-213',
-       [equilibre('Un club compte ${{eval:100*m+z}}$ adhérents. Chaque année, ${{p}}~\\%$ des adhérents partent et ${{eval:m*p}}$ nouveaux arrivent.', 'À long terme, le nombre d\'adhérents se stabilise autour de $?$.', '{{eval:1-p/100;d}}u_n+{{eval:m*p}}',
+       [equilibre('Un club compte ${{eval:100*m+z}}$ adhérents. Chaque année, ${{p}}~\\%$ d\'entre eux partent et ${{eval:m*p}}$ nouveaux arrivent.', 'À long terme, le nombre d\'adhérents se stabilise autour de $?$.', '{{eval:1-p/100;d}}u_n+{{eval:m*p}}',
                   [PCT, ('{{eval:100*m+z}}', 'Valeur de départ', 'C\'est la valeur de départ : elle change chaque année.'), ('{{eval:m*p}}', 'Nombre ajouté', 'C\'est le nombre d\'arrivées chaque année, pas le nombre d\'adhérents.')], [PE, M20, var('z', '20|30|40|50')], H20A),
-        equilibre('On injecte ${{eval:m*p}}~\\unit{mg}$ d\'un médicament à un patient toutes les heures. Entre deux injections, son organisme en élimine ${{p}}~\\%$. On note $u_n$ la quantité présente, en milligrammes, juste après une injection.', 'À long terme, $u_n$ se stabilise autour de $?$.', '{{eval:1-p/100;d}}u_n+{{eval:m*p}}',
+        equilibre('On injecte ${{eval:m*p}}~\\unit{mg}$ d\'un médicament à un patient toutes les heures. Entre deux injections, son organisme élimine ${{p}}~\\%$ de ce qui est présent. On note $u_n$ la quantité présente, en milligrammes, juste après une injection.', 'À long terme, $u_n$ se stabilise autour de $?$.', '{{eval:1-p/100;d}}u_n+{{eval:m*p}}',
                   [PCT, ('{{eval:m*p}}', 'Quantité injectée', 'C\'est la quantité injectée chaque heure : il en reste aussi des heures précédentes.')], [PE, M20], H20A)],
        [{'p': 20, 'm': 5, 'z': 40}, {'p': 20, 'm': 5}], noeud=CST20, delay=105)
 H20B = 'La quantité ne change pas quand la hausse compense exactement ce qui est retiré.'
@@ -432,7 +432,7 @@ DEP20 = ('{{z}}', 'Valeur de départ', 'C\'est la population de départ : calcul
 ZERO20 = ('0', 'Équilibre nul', 'Une population nulle ne change pas non plus, mais on cherche l\'autre équilibre.')
 modele('O20c-verhulst', T20 % 3, 'Modèle de Verhulst, relation donnée.', 'TCOMP-212',
        [variation(NN % 'N_n+0{,}00{{r}}N_n({{eval:100*c}}-N_n)', [var('z', '50|60|80'), var('r', '1|2'), var('c', '3..6')], [case('{{eval:100*c}}', [err(*DEP20), err(*ZERO20)])],
-                  ['À l\'équilibre, $N_{n+1}=N_n$ : le terme ajouté, $0{,}00{{r}}N_n({{eval:100*c}}-N_n)$, est nul.', 'Comme $N_n$ n\'est pas nul, ${{eval:100*c}}-N_n=0$ : l\'équilibre est ${{eval:100*c}}$.'], 'À l\'équilibre, $N_{n+1}=N_n$ : que vaut alors le terme ajouté ?'),
+                  ['À l\'équilibre, $N_{n+1}=N_n$ : le terme ajouté, $0{,}00{{r}}N_n({{eval:100*c}}-N_n)$, est nul.', 'Comme $N_n$ n\'est pas nul, ${{eval:100*c}}-N_n=0$ et l\'équilibre est ${{eval:100*c}}$.'], 'À l\'équilibre, $N_{n+1}=N_n$ : que vaut alors le terme ajouté ?'),
         variation(NN % '1{,}{{c}}N_n-0{,}001N_n^2', [var('z', '50|60|80'), var('c', '2..7')], [case('{{eval:100*c}}', [err(*DEP20), err(*ZERO20), err('{{eval:1000+100*c}}', 'Membre de droite annulé', 'Pour cette valeur, la population devient nulle : on cherche celle qui ne change pas.')])],
-                  ['À l\'équilibre, $x=1{,}{{c}}x-0{,}001x^2$, donc $0{,}{{c}}x-0{,}001x^2=0$.', 'On factorise : $x(0{,}{{c}}-0{,}001x)=0$.', 'La solution non nulle est $x=\\dfrac{0{,}{{c}} }{0{,}001}={{eval:100*c}}$.'], 'À l\'équilibre, $N_{n+1}=N_n=x$ : écris l\'équation, puis factorise par $x$.')],
+                  ['À l\'équilibre, $x=1{,}{{c}}x-0{,}001x^2$, donc $0{,}{{c}}x-0{,}001x^2=0$.', 'On factorise : $x(0{,}{{c}}-0{,}001x)=0$.', 'Comme $x$ n\'est pas nul, $x$ vaut $\\dfrac{0{,}{{c}} }{0{,}001}$, soit ${{eval:100*c}}$.'], 'À l\'équilibre, $N_{n+1}=N_n=x$ : écris l\'équation, puis factorise par $x$.')],
        [{'z': 60, 'r': 2, 'c': 5}, {'z': 60, 'c': 5}], noeud=REC + ' > point fixe', delay=120, level=2)

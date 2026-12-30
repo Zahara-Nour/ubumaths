@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une suite vérifie $u_0={{eval:c-e1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:2*c+1}}\ny: -1 ; {{eval:2*c+1}}\ngrille: 1 ; 1\nf(x) = {{eval:2*c}}-x   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{c}}$\n- ${{eval:c+e1}}$\n- la suite n'a pas de limite\n```",
+			"statement": "Une suite vérifie $u_0={{eval:c-e1}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:2*c+1}}\ny: -1 ; {{eval:2*c+1}}\ngrille: 1 ; 1\nf(x) = {{eval:2*c}}-x   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers $+\\infty$\n- tendre vers $-\\infty$\n- tendre vers ${{c}}$\n- tendre vers ${{eval:c+e1}}$\n- ne pas avoir de limite\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -62,7 +62,7 @@
 			"hint": "Construis l'escalier depuis $u_0$ : va verticalement jusqu'à la courbe, puis horizontalement jusqu'à la droite $y=x$, et recommence."
 		},
 		{
-			"statement": "Une suite vérifie $u_0={{p}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+3}}\ny: -1 ; {{eval:q+3}}\ngrille: 1 ; 1\nf(x) = {{eval:p*q}}/x sur [0.8 ; {{eval:q+3}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- ${{p}}$\n- ${{q}}$\n- la suite n'a pas de limite\n```",
+			"statement": "Une suite vérifie $u_0={{p}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+3}}\ny: -1 ; {{eval:q+3}}\ngrille: 1 ; 1\nf(x) = {{eval:p*q}}/x sur [0.8 ; {{eval:q+3}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- tendre vers $+\\infty$\n- tendre vers $-\\infty$\n- tendre vers ${{p}}$\n- tendre vers ${{q}}$\n- ne pas avoir de limite\n```",
 			"variables": [
 				{
 					"name": "p",
