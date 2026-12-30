@@ -1,0 +1,293 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TCOMP-246"
+	},
+	"title": "Vérifier si une fonction est une primitive d'une autre : cas 2",
+	"description": "Quatre fonctions au choix, F est une fonction composée.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ x }{ x^2+{{c}} }$.\n\nLaquelle de ces fonctions est une primitive de $f$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto \\dfrac{1}{2}\\ln(x^2+{{c}})$\n- $x\\mapsto \\ln(x^2+{{c}})$\n- $x\\mapsto 2\\ln(x^2+{{c}})$\n- $x\\mapsto x\\ln(x^2+{{c}})$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "u′ oublié",
+							"message": "Sa dérivée est $\\dfrac{2x}{x^2+{{c}}}$ : c'est le double de $f(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais sens",
+							"message": "Sa dérivée est $\\dfrac{4x}{x^2+{{c}}}$ : il fallait diviser par $2$, pas multiplier."
+						},
+						{
+							"answer": "3",
+							"label": "x gardé en facteur",
+							"message": "C'est un produit : sa dérivée contient encore un logarithme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $\\ln u$ est $\\dfrac{u'}{u}$, avec $u(x)=x^2+{{c}}$ et $u'(x)=2x$.",
+					"La dérivée de $x\\mapsto\\dfrac{1}{2}\\ln(x^2+{{c}})$ est donc $x\\mapsto\\dfrac{1}{2}\\times\\dfrac{2x}{x^2+{{c}}}=\\dfrac{x}{x^2+{{c}}}$."
+				]
+			},
+			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Attention, ici la dérivée est celle d'une fonction composée : n'oublie pas $u'$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{k}}x{{b;+}} }$.\n\nLaquelle de ces fonctions est une primitive de $f$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto \\dfrac{1}{ {{k}} }\\mathrm{e}^{ {{k}}x{{b;+}} }$\n- $x\\mapsto \\mathrm{e}^{ {{k}}x{{b;+}} }$\n- $x\\mapsto {{k}}\\mathrm{e}^{ {{k}}x{{b;+}} }$\n- $x\\mapsto \\mathrm{e}^{ {{eval:k/2}}x^2{{b;+}}x }$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4|6|8"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "u′ oublié",
+							"message": "Sa dérivée est ${{k}}\\mathrm{e}^{ {{k}}x{{b;+}} }$ : le facteur ${{k}}$ est en trop."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de f",
+							"message": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+						},
+						{
+							"answer": "3",
+							"label": "Primitive de l'exposant",
+							"message": "On ne prend pas une primitive de l'exposant : la dérivée de $\\mathrm{e}^{u}$ est $u'\\mathrm{e}^{u}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $\\mathrm{e}^{u}$ est $u'\\mathrm{e}^{u}$, avec $u(x)={{k}}x{{b;+}}$ et $u'(x)={{k}}$.",
+					"La dérivée de $x\\mapsto\\dfrac{1}{ {{k}} }\\mathrm{e}^{ {{k}}x{{b;+}} }$ est donc $x\\mapsto\\dfrac{1}{ {{k}} }\\times{{k}}\\mathrm{e}^{ {{k}}x{{b;+}} }=f(x)$."
+				]
+			},
+			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Attention, ici la dérivée est celle d'une fonction composée : n'oublie pas $u'$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{k}}x{{b;+}})^3$.\n\nLaquelle de ces fonctions est une primitive de $f$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto \\dfrac{({{k}}x{{b;+}})^4}{ {{eval:4*k}} }$\n- $x\\mapsto \\dfrac{({{k}}x{{b;+}})^4}{4}$\n- $x\\mapsto {{eval:3*k}}({{k}}x{{b;+}})^2$\n- $x\\mapsto ({{k}}x{{b;+}})^4$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Facteur oublié",
+							"message": "Sa dérivée est ${{k}}({{k}}x{{b;+}})^3$ : le facteur ${{k}}$ est en trop."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de f",
+							"message": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+						},
+						{
+							"answer": "3",
+							"label": "Exposant augmenté seulement",
+							"message": "Sa dérivée est ${{eval:4*k}}({{k}}x{{b;+}})^3$ : il faut encore diviser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $x\\mapsto({{k}}x{{b;+}})^4$ est $x\\mapsto{{k}}\\times4({{k}}x{{b;+}})^3={{eval:4*k}}({{k}}x{{b;+}})^3$.",
+					"En divisant par ${{eval:4*k}}$, on trouve bien $f(x)=({{k}}x{{b;+}})^3$."
+				]
+			},
+			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Pour une puissance de ${{k}}x{{b;+}}$, n'oublie pas de multiplier par ${{k}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $\\dfrac{2x}{x^2+3}$ : c'est le double de $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $\\dfrac{4x}{x^2+3}$ : il fallait diviser par $2$, pas multiplier."
+			}
+		},
+		{
+			"description": "x gardé en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un produit : sa dérivée contient encore un logarithme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $4\\mathrm{e}^{ 4x+3 }$ : le facteur $4$ est en trop."
+			}
+		},
+		{
+			"description": "Dérivée de f",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+			}
+		},
+		{
+			"description": "Primitive de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne prend pas une primitive de l'exposant : la dérivée de $\\mathrm{e}^{u}$ est $u'\\mathrm{e}^{u}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $2 \\left( 2 x + 1 \\right)^3$ : le facteur $2$ est en trop."
+			}
+		},
+		{
+			"description": "Dérivée de f",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+			}
+		},
+		{
+			"description": "Exposant augmenté seulement",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $8 \\left( 2 x + 1 \\right)^3$ : il faut encore diviser."
+			}
+		}
+	]
+}
