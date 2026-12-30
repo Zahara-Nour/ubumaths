@@ -1,22 +1,21 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 5, 26 objectifs écrits en prod, accord à demander pour retirer 5 séries
+status: étape 5, retrait des 5 séries validé, à lancer par David
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 5. Les 26 objectifs sont écrits en prod et contrôlés (2026-12-30, PR #4866) : conformes au fichier.
-- **Prochaine action** : après l'accord de David, ôter les 5 séries de `scripts/series/chapitres/2-notion-de-fonction.json`,
-  simuler `creer-series-chapitre.ts`, PR, merge ; puis David lance
+- **État** : étape 5. Les 26 objectifs sont écrits en prod et contrôlés (PR #4866). David a validé le retrait des 5 séries
+  en double (2026-12-30) ; elles sont ôtées de `scripts/series/chapitres/2-notion-de-fonction.json`.
+- **Prochaine action** : David lance
   `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/2-notion-de-fonction.json --publier`.
-  Ensuite étape 6 (aperçu, tableau des lots, journal archivé).
-- **En attente de David** : son accord pour retirer ces 5 séries du chapitre (4 Applications et « Modéliser par une
-  fonction · Problèmes »). Elles ne servent nulle part ailleurs ; la simulation du retrait passe.
+  Contrôler ensuite en base, puis étape 6 (aperçu, tableau des lots, pièges dans le skill, journal archivé).
+- **En attente de David** : cette commande.
 - **Pièges** : régénérer les modèles par `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` **efface leurs ids**.
-- **Worktree** : aucun ; en ouvrir un après l'accord (branche `feat/objectifs-2de-notion-de-fonction-retrait`).
+- **Worktree** : retiré après le merge.
 
 Démarche : skill `/objectifs-chapitre`.
 
