@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Raisonner sur les entiers : multiples et diviseurs » (2de)
 date: 2026-12-29
-status: en cours
+status: terminé le 2026-12-30
 ---
 
 # Objectifs du chapitre « Raisonner sur les entiers : multiples et diviseurs » (2de)
@@ -10,21 +10,16 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étapes 1 à 3 finies. Les 60 modèles, validés par David le 2026-12-30, sont publiés et rangés. Étape 4 : le
-  fichier `scripts/objectifs/chapitres/2-multiples-et-diviseurs.json` (29 objectifs, 7 groupes, 110 modèles, section
-  « Les exercices ») passe la simulation contre la prod.
-- **En attente de David** : PR #4872 mergée ; il lance, depuis le dépôt principal, avec
-  `--fichier scripts/objectifs/chapitres/2-multiples-et-diviseurs.json --publier` : `creer-objectifs-chapitre.ts`, puis
-  `retirer-series-remplacees.ts` (tous deux dans `scripts/objectifs/`). Retrait des 7 séries accepté le 2026-12-30.
-- **Prochaine action** : contrôler en base (29 objectifs, 7 groupes, 14 séries restantes), puis étape 6 : aperçu,
-  `objectifs-lots.md`, pièges neufs dans le skill, journal archivé, worktree retiré.
+- **État** : lot fini. 29 objectifs en 7 groupes écrits en prod et contrôlés (110 modèles, tous publiés, PR #4872) ; 7 séries
+  retirées du chapitre avec l'accord de David, 14 restent.
+- **Prochaine action** : aucune. **En attente de David** : rien.
 - **Ne plus relancer les générateurs `.py`** : ils effaceraient les ids des fichiers. Corriger les JSON, puis
   `create-questions.ts --mettre-a-jour`.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-multiples-et-diviseurs`, `feat/objectifs-2de-multiples-ecriture`.
+- **Worktree / branche** : retirés.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
