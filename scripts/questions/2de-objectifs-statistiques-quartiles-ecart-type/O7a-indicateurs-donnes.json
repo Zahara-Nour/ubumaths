@@ -1,0 +1,327 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-483"
+	},
+	"title": "Calculer un écart interquartile : cas 1",
+	"description": "Minimum, quartiles, médiane et maximum donnés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un résumé du nombre de buts marqués par les joueurs d'un club.\n\n| Indicateur | Buts |\n| --- | --- |\n| Minimum | ${{lo}}$ |\n| Premier quartile | ${{qa}}$ |\n| Médiane | ${{me}}$ |\n| Troisième quartile | ${{qc}}$ |\n| Maximum | ${{hi}}$ |\n\nL'écart interquartile est $?$.",
+			"variables": [
+				{
+					"name": "lo",
+					"expression": "2..12"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "g",
+					"expression": "3..12"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+a"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+b"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+c"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+g"
+				}
+			],
+			"conditions": [
+				"(qc-qa) - (hi-lo) != 0",
+				"(qc-qa) - (qc-me) != 0",
+				"(qc-qa) - (qa+qc) != 0",
+				"(hi-lo) - (qc-me) != 0",
+				"(hi-lo) - (qa+qc) != 0",
+				"(qc-me) - (qa+qc) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:qc-qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:hi-lo}}",
+							"label": "Étendue",
+							"message": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+						},
+						{
+							"answer": "{{eval:qc-me}}",
+							"label": "Q3 − médiane",
+							"message": "Tu es parti de la médiane : pars du premier quartile."
+						},
+						{
+							"answer": "{{eval:qa+qc}}",
+							"label": "Somme",
+							"message": "Tu as additionné les deux quartiles : on demande leur différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'écart interquartile est $Q_3-Q_1$.", "${{qc}}-{{qa}}={{eval:qc-qa}}$."]
+			},
+			"hint": "L'écart interquartile mesure l'étalement de la moitié centrale de la série : entre quelles valeurs se trouve-t-elle ?"
+		},
+		{
+			"statement": "Les temps d'attente à un guichet vont de ${{lo}}$ à ${{hi}}~\\unit{min}$. La médiane est ${{me}}~\\unit{min}$, et les quartiles sont $Q_1={{qa}}~\\unit{min}$ et $Q_3={{qc}}~\\unit{min}$.\n\nL'écart interquartile est de $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "lo",
+					"expression": "2..12"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "g",
+					"expression": "3..12"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+a"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+b"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+c"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+g"
+				}
+			],
+			"conditions": [
+				"(qc-qa) - (hi-lo) != 0",
+				"(qc-qa) - (qc-me) != 0",
+				"(qc-qa) - (qa+qc) != 0",
+				"(hi-lo) - (qc-me) != 0",
+				"(hi-lo) - (qa+qc) != 0",
+				"(qc-me) - (qa+qc) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:qc-qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:hi-lo}}",
+							"label": "Étendue",
+							"message": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+						},
+						{
+							"answer": "{{eval:qc-me}}",
+							"label": "Q3 − médiane",
+							"message": "Tu es parti de la médiane : pars du premier quartile."
+						},
+						{
+							"answer": "{{eval:qa+qc}}",
+							"label": "Somme",
+							"message": "Tu as additionné les deux quartiles : on demande leur différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["L'écart interquartile est $Q_3-Q_1$.", "${{qc}}-{{qa}}={{eval:qc-qa}}$."]
+			},
+			"hint": "L'écart interquartile mesure l'étalement de la moitié centrale de la série : entre quelles valeurs se trouve-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+			}
+		},
+		{
+			"description": "Q3 − médiane",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de la médiane : pars du premier quartile."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux quartiles : on demande leur différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+			}
+		},
+		{
+			"description": "Q3 − médiane",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de la médiane : pars du premier quartile."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"lo": "3",
+				"a": "5",
+				"b": "4",
+				"c": "6",
+				"g": "7",
+				"qa": "8",
+				"me": "12",
+				"qc": "18",
+				"hi": "25"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux quartiles : on demande leur différence."
+			}
+		}
+	]
+}

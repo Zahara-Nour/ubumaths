@@ -1,0 +1,249 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > écart-type",
+		"point": "2-370"
+	},
+	"title": "Trouver la série qui a le plus grand écart type : cas 2",
+	"description": "Deux diagrammes en barres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les notes de deux groupes au même devoir.\n\n```barres\ntitre: Groupe A\naxes: Note ; Effectif\n{{eval:x0+0}} = {{eval:t*p1+(1-t)*q1}}\n{{eval:x0+1}} = {{eval:t*p2+(1-t)*q2}}\n{{eval:x0+2}} = {{eval:t*p3+(1-t)*q3}}\n{{eval:x0+3}} = {{eval:t*p2+(1-t)*q2}}\n{{eval:x0+4}} = {{eval:t*p1+(1-t)*q1}}\ndescription: Diagramme en barres des effectifs de chaque note, groupe A.\n```\n\n```barres\ntitre: Groupe B\naxes: Note ; Effectif\n{{eval:x0+0}} = {{eval:(1-t)*p1+(1-(1-t))*q1}}\n{{eval:x0+1}} = {{eval:(1-t)*p2+(1-(1-t))*q2}}\n{{eval:x0+2}} = {{eval:(1-t)*p3+(1-(1-t))*q3}}\n{{eval:x0+3}} = {{eval:(1-t)*p2+(1-(1-t))*q2}}\n{{eval:x0+4}} = {{eval:(1-t)*p1+(1-(1-t))*q1}}\ndescription: Diagramme en barres des effectifs de chaque note, groupe B.\n```\n\nQuel groupe a le plus grand écart type ?\n\n```choix\nmelanger: non\n- le groupe A\n- le groupe B\n- aucun : ils ont le même écart type\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "x0",
+					"expression": "8..12"
+				},
+				{
+					"name": "p1",
+					"expression": "1"
+				},
+				{
+					"name": "p2",
+					"expression": "2..3"
+				},
+				{
+					"name": "p3",
+					"expression": "7..9"
+				},
+				{
+					"name": "q1",
+					"expression": "5..6"
+				},
+				{
+					"name": "q2",
+					"expression": "2..3"
+				},
+				{
+					"name": "q3",
+					"expression": "eval:2*p1+2*p2+p3-2*q1-2*q2"
+				}
+			],
+			"conditions": ["q3 >= 0", "q3 <= q1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "La hauteur des barres ne suffit pas : regarde si les notes sont regroupées au milieu ou réparties sur les bords."
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "La hauteur des barres ne suffit pas : regarde si les notes sont regroupées au milieu ou réparties sur les bords."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux groupes ont la même moyenne, ${{eval:x0+2}}$.",
+					"Dans le groupe {{if:t==0|A|B}}, beaucoup de notes sont loin de la moyenne. Dans l'autre, elles sont regroupées autour d'elle.",
+					"Le groupe {{if:t==0|A|B}} a le plus grand écart type."
+				]
+			},
+			"hint": "L'écart type ne dépend pas de la taille des valeurs, mais de leur éloignement de la moyenne."
+		},
+		{
+			"statement": "Voici les notes de deux groupes au même devoir.\n\n```barres\ntitre: Groupe A\naxes: Note ; Effectif\n{{eval:x0+0}} = {{n1}}\n{{eval:x0+1}} = {{n2}}\n{{eval:x0+2}} = {{n3}}\n{{eval:x0+3}} = {{n4}}\ndescription: Diagramme en barres des effectifs de chaque note, groupe A.\n```\n\n```barres\ntitre: Groupe B\naxes: Note ; Effectif\n{{eval:x0+u+0}} = {{n1}}\n{{eval:x0+u+1}} = {{n2}}\n{{eval:x0+u+2}} = {{n3}}\n{{eval:x0+u+3}} = {{n4}}\ndescription: Diagramme en barres des effectifs de chaque note, groupe B.\n```\n\nQuel groupe a le plus grand écart type ?\n\n```choix\nmelanger: non\n- le groupe A\n- le groupe B\n- aucun : ils ont le même écart type\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2"
+				},
+				{
+					"name": "x0",
+					"expression": "7..10"
+				},
+				{
+					"name": "u",
+					"expression": "3..5"
+				},
+				{
+					"name": "n1",
+					"expression": "2..8"
+				},
+				{
+					"name": "n2",
+					"expression": "2..8"
+				},
+				{
+					"name": "n3",
+					"expression": "2..8"
+				},
+				{
+					"name": "n4",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "Les deux diagrammes ont la même forme : que deviennent les écarts à la moyenne quand toutes les notes augmentent du même nombre ?"
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "Les deux diagrammes ont la même forme : que deviennent les écarts à la moyenne quand toutes les notes augmentent du même nombre ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le groupe B a les mêmes effectifs que le groupe A, avec des notes plus hautes de ${{u}}$ points.",
+					"Les écarts à la moyenne sont les mêmes : les deux écarts types sont égaux."
+				]
+			},
+			"hint": "L'écart type ne dépend pas de la taille des valeurs, mais de leur éloignement de la moyenne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"x0": "9",
+				"p1": "1",
+				"p2": "3",
+				"p3": "9",
+				"q1": "5",
+				"q2": "2",
+				"q3": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"x0": "9",
+				"p1": "1",
+				"p2": "3",
+				"p3": "9",
+				"q1": "5",
+				"q2": "2",
+				"q3": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur des barres ne suffit pas : regarde si les notes sont regroupées au milieu ou réparties sur les bords."
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"x0": "9",
+				"p1": "1",
+				"p2": "3",
+				"p3": "9",
+				"q1": "5",
+				"q2": "2",
+				"q3": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur des barres ne suffit pas : regarde si les notes sont regroupées au milieu ou réparties sur les bords."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"x0": "8",
+				"u": "4",
+				"n1": "3",
+				"n2": "6",
+				"n3": "5",
+				"n4": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"x0": "8",
+				"u": "4",
+				"n1": "3",
+				"n2": "6",
+				"n3": "5",
+				"n4": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux diagrammes ont la même forme : que deviennent les écarts à la moyenne quand toutes les notes augmentent du même nombre ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"x0": "8",
+				"u": "4",
+				"n1": "3",
+				"n2": "6",
+				"n3": "5",
+				"n4": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux diagrammes ont la même forme : que deviennent les écarts à la moyenne quand toutes les notes augmentent du même nombre ?"
+			}
+		}
+	]
+}

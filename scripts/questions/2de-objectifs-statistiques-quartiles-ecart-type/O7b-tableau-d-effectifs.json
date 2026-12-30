@@ -1,0 +1,483 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-483"
+	},
+	"title": "Calculer un écart interquartile : cas 2",
+	"description": "La série est donnée par un tableau d'effectifs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les notes obtenues à un devoir.\n\n| Note | Effectif |\n| --- | --- |\n| ${{x0}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ |\n\nL'écart interquartile des notes est $?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "6..9"
+				},
+				{
+					"name": "s",
+					"expression": "1|2"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:floor((c5+3)/4)"
+				},
+				{
+					"name": "rc",
+					"expression": "eval:floor((3*c5+3)/4)"
+				},
+				{
+					"name": "ia",
+					"expression": "eval:min(max(ra-c1,0),1)+min(max(ra-c2,0),1)+min(max(ra-c3,0),1)+min(max(ra-c4,0),1)"
+				},
+				{
+					"name": "ic",
+					"expression": "eval:min(max(rc-c1,0),1)+min(max(rc-c2,0),1)+min(max(rc-c3,0),1)+min(max(rc-c4,0),1)"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x0+ia*s"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x0+ic*s"
+				}
+			],
+			"conditions": [
+				"qc - qa > 0",
+				"(qc-qa) - (4*s) != 0",
+				"(qc-qa) - (rc-ra) != 0",
+				"(qc-qa) - (qa+qc) != 0",
+				"(4*s) - (rc-ra) != 0",
+				"(4*s) - (qa+qc) != 0",
+				"(rc-ra) - (qa+qc) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:qc-qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*s}}",
+							"label": "Étendue",
+							"message": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+						},
+						{
+							"answer": "{{eval:rc-ra}}",
+							"label": "Différence des rangs",
+							"message": "Tu as soustrait les rangs des quartiles : lis les valeurs qui sont à ces rangs, puis soustrais-les."
+						},
+						{
+							"answer": "{{eval:qa+qc}}",
+							"label": "Somme",
+							"message": "Tu as additionné les deux quartiles : on demande leur différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"$\\dfrac{ {{c5}} }{4}={{eval:c5/4;d}}$ : $Q_1$ est la valeur de rang ${{ra}}$, donc $Q_1={{qa}}$.",
+					"$\\dfrac{3\\times{{c5}} }{4}={{eval:3*c5/4;d}}$ : $Q_3$ est la valeur de rang ${{rc}}$, donc $Q_3={{qc}}$.",
+					"Écart interquartile : ${{qc}}-{{qa}}={{eval:qc-qa}}$."
+				]
+			},
+			"hint": "Calcule les effectifs cumulés, puis cherche les valeurs qui sont au quart et aux trois quarts de la série rangée."
+		},
+		{
+			"statement": "Voici les durées, en minutes, des films d'un festival.\n\n| Durée (min) | Effectif |\n| --- | --- |\n| ${{x0}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ |\n\nL'écart interquartile des durées est de $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "80|85|90"
+				},
+				{
+					"name": "s",
+					"expression": "5|10"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:floor((c5+3)/4)"
+				},
+				{
+					"name": "rc",
+					"expression": "eval:floor((3*c5+3)/4)"
+				},
+				{
+					"name": "ia",
+					"expression": "eval:min(max(ra-c1,0),1)+min(max(ra-c2,0),1)+min(max(ra-c3,0),1)+min(max(ra-c4,0),1)"
+				},
+				{
+					"name": "ic",
+					"expression": "eval:min(max(rc-c1,0),1)+min(max(rc-c2,0),1)+min(max(rc-c3,0),1)+min(max(rc-c4,0),1)"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x0+ia*s"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x0+ic*s"
+				}
+			],
+			"conditions": [
+				"qc - qa > 0",
+				"(qc-qa) - (4*s) != 0",
+				"(qc-qa) - (rc-ra) != 0",
+				"(qc-qa) - (qa+qc) != 0",
+				"(4*s) - (rc-ra) != 0",
+				"(4*s) - (qa+qc) != 0",
+				"(rc-ra) - (qa+qc) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:qc-qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*s}}",
+							"label": "Étendue",
+							"message": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+						},
+						{
+							"answer": "{{eval:rc-ra}}",
+							"label": "Différence des rangs",
+							"message": "Tu as soustrait les rangs des quartiles : lis les valeurs qui sont à ces rangs, puis soustrais-les."
+						},
+						{
+							"answer": "{{eval:qa+qc}}",
+							"label": "Somme",
+							"message": "Tu as additionné les deux quartiles : on demande leur différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"$\\dfrac{ {{c5}} }{4}={{eval:c5/4;d}}$ : $Q_1$ est la valeur de rang ${{ra}}$, donc $Q_1={{qa}}$.",
+					"$\\dfrac{3\\times{{c5}} }{4}={{eval:3*c5/4;d}}$ : $Q_3$ est la valeur de rang ${{rc}}$, donc $Q_3={{qc}}$.",
+					"Écart interquartile : ${{qc}}-{{qa}}={{eval:qc-qa}}$."
+				]
+			},
+			"hint": "Calcule les effectifs cumulés, puis cherche les valeurs qui sont au quart et aux trois quarts de la série rangée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "2",
+				"n1": "3",
+				"n2": "5",
+				"n3": "7",
+				"n4": "6",
+				"n5": "4",
+				"c1": "3",
+				"c2": "8",
+				"c3": "15",
+				"c4": "21",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "10",
+				"qc": "14"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "2",
+				"n1": "3",
+				"n2": "5",
+				"n3": "7",
+				"n4": "6",
+				"n5": "4",
+				"c1": "3",
+				"c2": "8",
+				"c3": "15",
+				"c4": "21",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "10",
+				"qc": "14"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+			}
+		},
+		{
+			"description": "Différence des rangs",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "2",
+				"n1": "3",
+				"n2": "5",
+				"n3": "7",
+				"n4": "6",
+				"n5": "4",
+				"c1": "3",
+				"c2": "8",
+				"c3": "15",
+				"c4": "21",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "10",
+				"qc": "14"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les rangs des quartiles : lis les valeurs qui sont à ces rangs, puis soustrais-les."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "2",
+				"n1": "3",
+				"n2": "5",
+				"n3": "7",
+				"n4": "6",
+				"n5": "4",
+				"c1": "3",
+				"c2": "8",
+				"c3": "15",
+				"c4": "21",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "10",
+				"qc": "14"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux quartiles : on demande leur différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "80",
+				"s": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "5",
+				"n4": "7",
+				"n5": "3",
+				"c1": "4",
+				"c2": "10",
+				"c3": "15",
+				"c4": "22",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "90",
+				"qc": "110"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "80",
+				"s": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "5",
+				"n4": "7",
+				"n5": "3",
+				"c1": "4",
+				"c2": "10",
+				"c3": "15",
+				"c4": "22",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "90",
+				"qc": "110"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'étendue, du minimum au maximum : l'écart interquartile va d'un quartile à l'autre."
+			}
+		},
+		{
+			"description": "Différence des rangs",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "80",
+				"s": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "5",
+				"n4": "7",
+				"n5": "3",
+				"c1": "4",
+				"c2": "10",
+				"c3": "15",
+				"c4": "22",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "90",
+				"qc": "110"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les rangs des quartiles : lis les valeurs qui sont à ces rangs, puis soustrais-les."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "80",
+				"s": "10",
+				"n1": "4",
+				"n2": "6",
+				"n3": "5",
+				"n4": "7",
+				"n5": "3",
+				"c1": "4",
+				"c2": "10",
+				"c3": "15",
+				"c4": "22",
+				"c5": "25",
+				"ra": "7",
+				"rc": "19",
+				"ia": "1",
+				"ic": "3",
+				"qa": "90",
+				"qc": "110"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux quartiles : on demande leur différence."
+			}
+		}
+	]
+}

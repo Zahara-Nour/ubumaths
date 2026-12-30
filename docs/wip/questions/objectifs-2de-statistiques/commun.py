@@ -37,3 +37,29 @@ def trois(t, message, noms=('augmente', 'ne change pas', 'diminue')):
     """Case d'un choix à trois options ; `t`, variable qui vaut 0, 1 ou 2, est l'indice de la bonne."""
     return case('{{%s}}' % t, [err('{{eval:mod(%s+1,3)}}' % t, 'Mauvais choix (option suivante)', message),
                               err('{{eval:mod(%s+2,3)}}' % t, 'Mauvais choix (option précédente)', message)])
+
+
+def tableau(entetes, lignes):
+    """Tableau en colonne : en largeur, il est coupé à droite sur téléphone."""
+    return '\n'.join('| ' + ' | '.join(ligne) + ' |' for ligne in [entetes, ['---'] * len(entetes)] + lignes)
+
+
+def arrondi(attendu, chiffres, erreurs):
+    """Case dont la réponse est arrondie à `chiffres` décimales."""
+    return case(attendu, erreurs, precision={'type': 'decimal', 'digits': chiffres})
+
+
+def deux(juste, message, nom='Mauvais choix'):
+    """Case d'un choix à deux options : `juste`, variable qui vaut 0 ou 1."""
+    return case('{{%s}}' % juste, [err('{{eval:1-%s}}' % juste, nom, message)])
+
+
+def classe(a, b, crochets=True):
+    return f'$\\left[{a}\\,;{b}\\right[$'
+
+
+import builtins  # noqa: E402
+import math  # noqa: E402
+from fractions import Fraction  # noqa: E402
+
+builtins.sqrt = lambda x: Fraction(math.sqrt(x))  # connu du calcul des specs (`_valeur`)

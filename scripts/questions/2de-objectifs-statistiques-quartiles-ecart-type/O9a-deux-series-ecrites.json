@@ -1,0 +1,392 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > écart-type",
+		"point": "2-370"
+	},
+	"title": "Trouver la série qui a le plus grand écart type : cas 1",
+	"description": "Deux séries écrites.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Série A : ${{eval:m-a}}\\ ;\\ {{eval:m-c}}\\ ;\\ {{m}}\\ ;\\ {{eval:m+c}}\\ ;\\ {{eval:m+a}}$\n\nSérie B : ${{eval:p-b}}\\ ;\\ {{eval:p-f}}\\ ;\\ {{p}}\\ ;\\ {{eval:p+f}}\\ ;\\ {{eval:p+b}}$\n\nQuelle série a le plus grand écart type ?\n\n```choix\nmelanger: non\n- la série A\n- la série B\n- aucune : elles ont le même écart type\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1|2"
+				},
+				{
+					"name": "c",
+					"expression": "3..4"
+				},
+				{
+					"name": "z",
+					"expression": "4..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+z"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "eval:min(t,1)+min(2-t,1)-1"
+				},
+				{
+					"name": "w",
+					"expression": "eval:max(1-t,0)"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c+(h-w)*k"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+(h-w)*k"
+				},
+				{
+					"name": "m",
+					"expression": "12..20"
+				},
+				{
+					"name": "u",
+					"expression": "15..40"
+				},
+				{
+					"name": "p",
+					"expression": "eval:m+u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moyennes : ${{m}}$ pour A, ${{p}}$ pour B.",
+					"Écarts à la moyenne : jusqu'à ${{a}}$ pour A, jusqu'à ${{b}}$ pour B.",
+					"{{if:t==0|Les valeurs de A sont plus éloignées de leur moyenne : A a le plus grand écart type.|{{if:t==1|Les valeurs de B sont plus éloignées de leur moyenne : B a le plus grand écart type.|Chaque valeur de B est celle de A augmentée de ${{u}}$ : les écarts à la moyenne sont les mêmes, l'écart type aussi.}}}}"
+				]
+			},
+			"hint": "L'écart type ne dépend pas de la taille des valeurs, mais de leur éloignement de la moyenne."
+		},
+		{
+			"statement": "Série A : ${{eval:m-a}}\\ ;\\ {{eval:m-t*c-(1-t)*a}}\\ ;\\ {{eval:m+t*c+(1-t)*a}}\\ ;\\ {{eval:m+a}}$\n\nSérie B : ${{eval:m-a}}\\ ;\\ {{eval:m-(1-t)*c-t*a}}\\ ;\\ {{eval:m+(1-t)*c+t*a}}\\ ;\\ {{eval:m+a}}$\n\nQuelle série a le plus grand écart type ?\n\n```choix\nmelanger: non\n- la série A\n- la série B\n- aucune : elles ont le même écart type\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "m",
+					"expression": "20..40"
+				},
+				{
+					"name": "a",
+					"expression": "6..12"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "Les deux séries ont la même étendue : compare aussi les valeurs du milieu à la moyenne."
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "Les deux séries ont la même étendue : compare aussi les valeurs du milieu à la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux séries ont la même moyenne, ${{m}}$, et la même étendue.",
+					"Au milieu, les valeurs de {{if:t==0|A|B}} sont à ${{a}}$ de la moyenne, celles de {{if:t==0|B|A}} à ${{c}}$ seulement : {{if:t==0|A|B}} a le plus grand écart type."
+				]
+			},
+			"hint": "L'écart type ne dépend pas de la taille des valeurs, mais de leur éloignement de la moyenne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "0",
+				"w": "1",
+				"f": "1",
+				"b": "5",
+				"p": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "0",
+				"w": "1",
+				"f": "1",
+				"b": "5",
+				"p": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "0",
+				"w": "1",
+				"f": "1",
+				"b": "5",
+				"p": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "1",
+				"w": "0",
+				"f": "5",
+				"b": "9",
+				"p": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "1",
+				"w": "0",
+				"f": "5",
+				"b": "9",
+				"p": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "1",
+				"w": "0",
+				"f": "5",
+				"b": "9",
+				"p": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "0",
+				"w": "0",
+				"f": "3",
+				"b": "7",
+				"p": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "0",
+				"w": "0",
+				"f": "3",
+				"b": "7",
+				"p": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"c": "3",
+				"z": "4",
+				"k": "2",
+				"m": "15",
+				"u": "20",
+				"a": "7",
+				"h": "0",
+				"w": "0",
+				"f": "3",
+				"b": "7",
+				"p": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'éloignement des valeurs par rapport à la moyenne de leur série, pas leur taille."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"m": "30",
+				"a": "8",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"m": "30",
+				"a": "8",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux séries ont la même étendue : compare aussi les valeurs du milieu à la moyenne."
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"m": "30",
+				"a": "8",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux séries ont la même étendue : compare aussi les valeurs du milieu à la moyenne."
+			}
+		}
+	]
+}
