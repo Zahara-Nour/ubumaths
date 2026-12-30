@@ -1,0 +1,771 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Situer et encadrer un nombre : les nombres réels",
+		"id": "ce0c5746-a661-42fa-9cd2-9e5f38aaec5e"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "d096fd45-5260-4693-bc1f-e9fdc8954584",
+			"titre": "2nde · Ensembles et symboles · Applications"
+		},
+		{
+			"id": "ca19d3b6-eed5-4d3c-962f-310bdfb727bb",
+			"titre": "2nde · ℕ, ℤ, 𝔻, ℚ, ℝ · Applications"
+		},
+		{
+			"id": "1495cddb-b40b-4c47-b763-b280cdbe3f8a",
+			"titre": "2nde · Droite numérique · Applications"
+		},
+		{
+			"id": "45a07a17-3593-47d3-9702-518cf208f59f",
+			"titre": "2nde · Intervalles · Applications"
+		},
+		{
+			"id": "c1f1000a-e987-45dd-aa1d-06fdd35b3e33",
+			"titre": "2nde · « Et », « ou » et intervalles · Applications"
+		},
+		{
+			"id": "fa20e87c-4e00-4dcb-a2b0-977a723057e2",
+			"titre": "2nde · Valeur absolue et distance · Applications"
+		},
+		{
+			"id": "f7c05784-385d-44cc-85ab-d87a355e1250",
+			"titre": "2nde · Encadrements décimaux · Applications"
+		},
+		{
+			"id": "7a072aa1-e24e-4c08-b25e-1b0bd420bd54",
+			"titre": "2nde · Arrondis et ordres de grandeur · Applications"
+		},
+		{
+			"id": "fb2660c6-82f4-4843-8073-9fb3dbbf04a2",
+			"titre": "2nde · Arrondis et ordres de grandeur · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄",
+			"group_name": "Ensembles et symboles",
+			"entrainer": [
+				{
+					"templateId": "e41081cc-c3ef-4881-a781-558d86142e2b",
+					"modele": "∈, ∉, ⊂ ou ⊄ ?"
+				},
+				{
+					"templateId": "c22d387e-5d6e-4da9-83eb-efc56748e1ea",
+					"modele": "Le bon symbole : ∈, ⊂, ∩, ∪"
+				},
+				{
+					"templateId": "5062197a-5ffa-47bf-805d-8ec39d4445b8",
+					"modele": "Vrai ou faux : inclusion"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "54dfd011-39ef-4b40-8dcd-fd9866f4f097",
+					"modele": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 1"
+				},
+				{
+					"templateId": "12bbb44f-2fb8-46c3-963a-e75da6406604",
+					"modele": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 2"
+				},
+				{
+					"templateId": "efd8d203-72aa-441d-9eeb-1d18cd402d1d",
+					"modele": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Écrire la liste des éléments d'un ensemble",
+			"group_name": "Ensembles et symboles",
+			"entrainer": [
+				{
+					"templateId": "99af2696-1482-43e8-bd02-714b279180ed",
+					"modele": "Élément d'un ensemble, appartenance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "63ad921d-415b-4781-8f33-62ecb939ecc3",
+					"modele": "Écrire la liste des éléments d'un ensemble : cas 1"
+				},
+				{
+					"templateId": "f32bb8de-ee9d-4460-8672-f12b4b84230f",
+					"modele": "Écrire la liste des éléments d'un ensemble : cas 2"
+				},
+				{
+					"templateId": "7f3dcd5c-90a5-4ae6-bacc-f1fcc150359b",
+					"modele": "Écrire la liste des éléments d'un ensemble : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la réunion et l'intersection de deux ensembles",
+			"group_name": "Ensembles et symboles",
+			"entrainer": [
+				{
+					"templateId": "9724dc3d-8df6-4c45-b936-439b18ed4c39",
+					"modele": "Réunion de deux ensembles finis"
+				},
+				{
+					"templateId": "0598a535-b015-4367-a775-fccf2e9b3151",
+					"modele": "Intersection de deux ensembles finis"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "17c98db8-c579-4381-b3dc-641bc6548616",
+					"modele": "Trouver la réunion et l'intersection de deux ensembles : cas 1"
+				},
+				{
+					"templateId": "95a093de-03fe-45d6-9126-964cbec57915",
+					"modele": "Trouver la réunion et l'intersection de deux ensembles : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un ensemble vide",
+			"group_name": "Ensembles et symboles",
+			"entrainer": [
+				{
+					"templateId": "e7db99fc-d513-4979-8084-e1caa0279735",
+					"modele": "L'ensemble vide"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e716b90e-8360-401f-9b49-e5c0ff6d7519",
+					"modele": "Reconnaître un ensemble vide : cas 1"
+				},
+				{
+					"templateId": "b47ef87c-ce7f-4bbd-a635-4cab967fa996",
+					"modele": "Reconnaître un ensemble vide : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver tous les ensembles de nombres auxquels un nombre appartient",
+			"group_name": "Ensembles de nombres",
+			"entrainer": [
+				{
+					"templateId": "5b20321f-e86a-4a13-b478-1cf4f441e920",
+					"modele": "À quels ensembles de nombres appartient ce nombre ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0cf4b8d4-03f6-4b69-a557-5ec6d11033e4",
+					"modele": "Trouver tous les ensembles de nombres auxquels un nombre appartient : cas 1"
+				},
+				{
+					"templateId": "0e064275-e141-4e6b-94fa-44bc6e14018d",
+					"modele": "Trouver tous les ensembles de nombres auxquels un nombre appartient : cas 2"
+				},
+				{
+					"templateId": "a5a6948e-c539-4a26-9fc1-2535e91e49bd",
+					"modele": "Trouver tous les ensembles de nombres auxquels un nombre appartient : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le plus petit ensemble de nombres qui contient un nombre",
+			"group_name": "Ensembles de nombres",
+			"entrainer": [
+				{
+					"templateId": "bfcbf381-d454-41f3-9097-939f72c0df16",
+					"modele": "Le plus petit ensemble de nombres"
+				},
+				{
+					"templateId": "da94a049-ae7d-4c2e-9239-f5b89a077dc8",
+					"modele": "Le plus petit ensemble qui contient le résultat"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "449b5252-1b8d-4f77-bd06-5bd8c9aacf00",
+					"modele": "Trouver le plus petit ensemble de nombres qui contient un nombre : cas 1"
+				},
+				{
+					"templateId": "1fbcdc20-fe8b-4aaf-9d26-c00670ba5f0a",
+					"modele": "Trouver le plus petit ensemble de nombres qui contient un nombre : cas 2"
+				},
+				{
+					"templateId": "d1149b21-735d-49d4-990d-16126f2d2a6d",
+					"modele": "Trouver le plus petit ensemble de nombres qui contient un nombre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si une fraction est un nombre décimal",
+			"group_name": "Ensembles de nombres",
+			"entrainer": [
+				{
+					"templateId": "d7392618-e2e9-4c4e-a4ff-188f4e9f6be1",
+					"modele": "Nombre décimal ou non"
+				},
+				{
+					"templateId": "a1a20304-015a-4c63-807e-aa69a58cbb7d",
+					"modele": "Valeur décimale d'une fraction simple"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ac829763-7c1c-4ea3-89b2-6c0bc32f8ce2",
+					"modele": "Dire si une fraction est un nombre décimal : cas 1"
+				},
+				{
+					"templateId": "f5a2bfa7-1f5b-49af-9ac8-18d9bd6d51ba",
+					"modele": "Dire si une fraction est un nombre décimal : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire un nombre décimal sous la forme d'une fraction irréductible",
+			"group_name": "Ensembles de nombres",
+			"entrainer": [
+				{
+					"templateId": "b6ece43a-7394-4074-83f9-ab61a7fc155e",
+					"modele": "Écrire un décimal comme quotient d'entiers"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "df92b5a6-f3e4-46f5-ae00-3fc9417182fb",
+					"modele": "Écrire un nombre décimal sous la forme d'une fraction irréductible : cas 1"
+				},
+				{
+					"templateId": "93b216e4-655f-4b10-ada2-7db963dbb7d9",
+					"modele": "Écrire un nombre décimal sous la forme d'une fraction irréductible : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle",
+			"group_name": "Ensembles de nombres",
+			"entrainer": [
+				{
+					"templateId": "30585711-5e3e-40b1-a910-7f5d60b48980",
+					"modele": "Nombres irrationnels de la géométrie"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "44f9ba34-55be-41c5-bc5f-2b460fd27833",
+					"modele": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 1"
+				},
+				{
+					"templateId": "018861ee-7f2d-48b6-ae00-c4b0c31bfe11",
+					"modele": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 2"
+				},
+				{
+					"templateId": "c529bd24-19fa-4622-821c-9f20a6d4ddaf",
+					"modele": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compléter un raisonnement par l'absurde",
+			"group_name": "Ensembles de nombres",
+			"entrainer": [
+				{
+					"templateId": "d9a627e4-4dbe-44aa-b668-ad70194d6d8e",
+					"modele": "Raisonner par l'absurde"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9d6feffd-e01f-4583-974e-73b46542ac2b",
+					"modele": "Compléter un raisonnement par l'absurde : cas 1"
+				},
+				{
+					"templateId": "2e9a98fd-5975-4f2c-bcca-a87226c8c399",
+					"modele": "Compléter un raisonnement par l'absurde : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire l'abscisse d'un point sur une droite graduée",
+			"group_name": "Droite graduée et intervalles",
+			"entrainer": [
+				{
+					"templateId": "a692569a-ec38-413b-a774-4991d8c88b94",
+					"modele": "Lire l'abscisse d'un point"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fe6cbb92-42fe-469d-8964-1de75a82ea6e",
+					"modele": "Lire l'abscisse d'un point sur une droite graduée : cas 1"
+				},
+				{
+					"templateId": "8877777d-fc00-4507-b395-f79bf9aea463",
+					"modele": "Lire l'abscisse d'un point sur une droite graduée : cas 2"
+				},
+				{
+					"templateId": "5241bfeb-c2de-426e-bab0-1e61c02d670c",
+					"modele": "Lire l'abscisse d'un point sur une droite graduée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Placer un nombre sur une droite graduée",
+			"group_name": "Droite graduée et intervalles",
+			"entrainer": [
+				{
+					"templateId": "3b0a04c0-1af8-4040-9537-0aef99b31dd0",
+					"modele": "Placer un réel sur une droite graduée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1f44f58e-2763-4ea2-9c7f-e067b8f9c066",
+					"modele": "Placer un nombre sur une droite graduée : cas 1"
+				},
+				{
+					"templateId": "aeb94321-55ea-4c5a-bb1f-c3ad7f46ddf5",
+					"modele": "Placer un nombre sur une droite graduée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Passer d'une inégalité à un intervalle, et inversement",
+			"group_name": "Droite graduée et intervalles",
+			"entrainer": [
+				{
+					"templateId": "b720edd7-fe00-4ff7-a26a-f23b4dbd72ec",
+					"modele": "Inégalités et intervalles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b1eea26d-f73b-4e44-a8da-e9b18c3ab4ae",
+					"modele": "Passer d'une inégalité à un intervalle, et inversement : cas 1"
+				},
+				{
+					"templateId": "66e89599-48cc-4176-ba3c-e32b22207b4b",
+					"modele": "Passer d'une inégalité à un intervalle, et inversement : cas 2"
+				},
+				{
+					"templateId": "72f6f508-88e9-437b-bc61-4507ca65a6e8",
+					"modele": "Passer d'une inégalité à un intervalle, et inversement : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Représenter un intervalle sur une droite graduée",
+			"group_name": "Droite graduée et intervalles",
+			"entrainer": [
+				{
+					"templateId": "2069ac7e-ce15-41f3-9b8d-b0ff52fdcb68",
+					"modele": "Représenter un intervalle sur la droite graduée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dbd763cd-fecd-4aae-8fdc-004aaad428d5",
+					"modele": "Représenter un intervalle sur une droite graduée : cas 1"
+				},
+				{
+					"templateId": "4948c98c-ebb3-4088-ab0d-734a1fbb5d73",
+					"modele": "Représenter un intervalle sur une droite graduée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un nombre appartient à un intervalle",
+			"group_name": "Droite graduée et intervalles",
+			"entrainer": [
+				{
+					"templateId": "98eee50d-af83-4663-91db-e71129ff1469",
+					"modele": "Un réel appartient-il à un intervalle ?"
+				},
+				{
+					"templateId": "c6634cf8-b7d9-42f6-b12d-a504fd32bc34",
+					"modele": "Compter les entiers d'un intervalle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7af10a22-c568-4fd3-9726-8f7758ed22a7",
+					"modele": "Dire si un nombre appartient à un intervalle : cas 1"
+				},
+				{
+					"templateId": "4b3726ee-e230-4c2c-98e4-3ce72adfe536",
+					"modele": "Dire si un nombre appartient à un intervalle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la réunion et l'intersection de deux intervalles",
+			"group_name": "Droite graduée et intervalles",
+			"entrainer": [
+				{
+					"templateId": "8c31675a-44af-48df-bb3e-cde85a8d3f35",
+					"modele": "Réunion, intersection et complémentaire d'intervalles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f7e43986-34b9-4f43-888a-0d781a681f75",
+					"modele": "Trouver la réunion et l'intersection de deux intervalles : cas 1"
+				},
+				{
+					"templateId": "5f10b256-9b23-469a-9f3a-7e8ccb07e277",
+					"modele": "Trouver la réunion et l'intersection de deux intervalles : cas 2"
+				},
+				{
+					"templateId": "3eca13bc-57ad-4e33-84df-31e4a64b5b94",
+					"modele": "Trouver la réunion et l'intersection de deux intervalles : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver les nombres qui vérifient deux inégalités reliées par « et » ou par « ou »",
+			"group_name": "Droite graduée et intervalles",
+			"entrainer": [
+				{
+					"templateId": "219c9470-ffe0-48a6-bebf-39fb814ad613",
+					"modele": "« Et » : vrai ou faux ?"
+				},
+				{
+					"templateId": "1e9a534f-b04c-4a1d-88fb-5aba696422e0",
+					"modele": "« Ou » : vrai ou faux ?"
+				},
+				{
+					"templateId": "6c3ee9e6-3c71-4ff9-943b-22691a9a92c7",
+					"modele": "« Et » et intervalles"
+				},
+				{
+					"templateId": "55341e85-6782-4ccd-84a4-8b2d3ef10a80",
+					"modele": "« Ou » et intervalles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2e00b928-2631-4aee-a0fd-4755e3768a55",
+					"modele": "Traduire « et », « ou » par un ensemble de réels : cas 1"
+				},
+				{
+					"templateId": "c973b1bd-f8fe-4663-914b-75717c693491",
+					"modele": "Traduire « et », « ou » par un ensemble de réels : cas 2"
+				},
+				{
+					"templateId": "e22b30e0-b5bd-438b-86d6-896c6a191529",
+					"modele": "Traduire « et », « ou » par un ensemble de réels : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance entre deux nombres",
+			"group_name": "Valeur absolue et distance",
+			"entrainer": [
+				{
+					"templateId": "a0018475-8694-4bfb-8823-b722394687d0",
+					"modele": "Distance entre deux nombres"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "31722a21-8b49-416e-965d-851b40f83dec",
+					"modele": "Calculer la distance entre deux nombres : cas 1"
+				},
+				{
+					"templateId": "7b7f15b9-f0c0-4f1a-8aa0-5c041f15d133",
+					"modele": "Calculer la distance entre deux nombres : cas 2"
+				},
+				{
+					"templateId": "d8b2e7d3-ed5b-4dd0-acdd-d7a058252969",
+					"modele": "Calculer la distance entre deux nombres : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une valeur absolue",
+			"group_name": "Valeur absolue et distance",
+			"entrainer": [
+				{
+					"templateId": "d540f96e-6656-434f-bdbd-72347a2232a9",
+					"modele": "Calculer la valeur d'une valeur absolue"
+				},
+				{
+					"templateId": "d03e49c0-ba65-4e1b-80ef-c595bba65d10",
+					"modele": "Calculer la valeur d'une valeur absolue"
+				},
+				{
+					"templateId": "896125d8-9c88-44e3-a1eb-9cf070077634",
+					"modele": "Calculer avec plusieurs valeurs absolues"
+				},
+				{
+					"templateId": "6ece66a6-85e6-45ff-beff-25b9954c1984",
+					"modele": "Calculer la valeur d'une valeur absolue"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3ef15b69-e9e0-4370-a2c7-f9773cdc9e07",
+					"modele": "Calculer une valeur absolue : cas 1"
+				},
+				{
+					"templateId": "293d6145-df93-481c-bb1d-d9c37961dd40",
+					"modele": "Calculer une valeur absolue : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire une valeur absolue comme une distance",
+			"group_name": "Valeur absolue et distance",
+			"entrainer": [
+				{
+					"templateId": "ee7593cb-3880-49a3-937e-730d15324963",
+					"modele": "Cours : lire une valeur absolue comme une distance"
+				},
+				{
+					"templateId": "a0018475-8694-4bfb-8823-b722394687d0",
+					"modele": "Distance entre deux nombres"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8eb6931b-dd52-430c-8172-165e40c26ab5",
+					"modele": "Lire une valeur absolue comme une distance : cas 1"
+				},
+				{
+					"templateId": "98f8b6b4-bed2-4899-8738-d86f95ff5eb1",
+					"modele": "Lire une valeur absolue comme une distance : cas 2"
+				},
+				{
+					"templateId": "f84ef0c9-5c7f-4be8-8f34-6b99c4d4720c",
+					"modele": "Lire une valeur absolue comme une distance : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver les nombres situés à une distance donnée d'un nombre",
+			"group_name": "Valeur absolue et distance",
+			"entrainer": [
+				{
+					"templateId": "939153b6-9aa8-4a59-809e-071a7d3b8b77",
+					"modele": "Résoudre une équation avec une valeur absolue"
+				},
+				{
+					"templateId": "62b99aa7-ad93-43aa-b7af-7b48c0f8af50",
+					"modele": "Résoudre une équation avec une valeur absolue"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "27dc5994-ad8e-4b79-a999-973f804890a9",
+					"modele": "Trouver les nombres situés à une distance donnée d'un nombre : cas 1"
+				},
+				{
+					"templateId": "c4c33667-1ea7-43f7-8a4d-08fd3ca59c75",
+					"modele": "Trouver les nombres situés à une distance donnée d'un nombre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation du type |x − a| ⩽ r",
+			"group_name": "Valeur absolue et distance",
+			"entrainer": [
+				{
+					"templateId": "f4a12cab-b62e-473e-92f0-b5cdc7e82d19",
+					"modele": "|x − a| ⩽ r : un intervalle centré"
+				},
+				{
+					"templateId": "87f8412c-f7f6-490e-ae7d-064aea58f90d",
+					"modele": "Méthode : résoudre une inéquation avec une valeur absolue par la distance"
+				},
+				{
+					"templateId": "7af29344-2a5e-4bb2-b32f-7d99873ed1ab",
+					"modele": "Méthode : les solutions sont-elles dans l'intervalle centré, ou en dehors ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0242d128-9b2b-43c7-8b61-72d03bbb65ef",
+					"modele": "Résoudre une inéquation avec une valeur absolue : cas 1"
+				},
+				{
+					"templateId": "940ca40d-caab-43c5-9343-b367008a7715",
+					"modele": "Résoudre une inéquation avec une valeur absolue : cas 2"
+				},
+				{
+					"templateId": "cba265e8-4a7a-4c60-844d-7a1ee5ee79c4",
+					"modele": "Résoudre une inéquation avec une valeur absolue : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Écrire un intervalle à l'aide d'une valeur absolue",
+			"group_name": "Valeur absolue et distance",
+			"entrainer": [
+				{
+					"templateId": "f4a12cab-b62e-473e-92f0-b5cdc7e82d19",
+					"modele": "|x − a| ⩽ r : un intervalle centré"
+				},
+				{
+					"templateId": "3e726b63-9423-4d75-9116-595c6975f2cb",
+					"modele": "Trouver le centre et le rayon d'un intervalle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ed6dadf0-c706-4694-b2b7-4a8615b7e1b1",
+					"modele": "Écrire un intervalle à l'aide d'une valeur absolue : cas 1"
+				},
+				{
+					"templateId": "190dad79-326f-4dbc-9a8e-f2fd48227eee",
+					"modele": "Écrire un intervalle à l'aide d'une valeur absolue : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Encadrer un nombre par deux décimaux, avec une amplitude donnée",
+			"group_name": "Encadrer, arrondir, estimer",
+			"entrainer": [
+				{
+					"templateId": "c99ae1e8-25bd-4cf4-b2ed-dbcf2b3c672d",
+					"modele": "Encadrement décimal à 10⁻ⁿ près"
+				},
+				{
+					"templateId": "7d411132-aecc-4788-bb06-9c9d27012e1f",
+					"modele": "Encadrement d'amplitude donnée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c9630d09-6885-42cd-9b45-78c77d00ecf3",
+					"modele": "Encadrer un nombre réel par deux décimaux : cas 1"
+				},
+				{
+					"templateId": "04110783-12de-41b8-97e4-00c590923b9a",
+					"modele": "Encadrer un nombre réel par deux décimaux : cas 2"
+				},
+				{
+					"templateId": "ca703094-34b8-4368-a608-9697b3805e53",
+					"modele": "Encadrer un nombre réel par deux décimaux : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Arrondir un nombre",
+			"group_name": "Encadrer, arrondir, estimer",
+			"entrainer": [
+				{
+					"templateId": "10a51999-6d45-41fb-80db-03b70dfeecb8",
+					"modele": "Arrondir un nombre décimal"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5f3dbca3-e716-4012-91ae-23aedd375ad0",
+					"modele": "Arrondir un nombre au rang demandé : cas 1"
+				},
+				{
+					"templateId": "4a2e9b26-11ff-4ea9-a324-737bd3d3837e",
+					"modele": "Arrondir un nombre au rang demandé : cas 2"
+				},
+				{
+					"templateId": "3170856a-dd8c-432b-abe1-ad93af07f0e6",
+					"modele": "Arrondir un nombre au rang demandé : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Arrondir un résultat avec le bon nombre de chiffres significatifs",
+			"group_name": "Encadrer, arrondir, estimer",
+			"entrainer": [
+				{
+					"templateId": "22a0b1d5-8f66-47e1-aa3e-fa94c08628bc",
+					"modele": "Méthode : choisir le nombre de chiffres significatifs d'un résultat"
+				},
+				{
+					"templateId": "abdbdf17-d90d-4ed6-9b62-02407936a7ab",
+					"modele": "Problème : longueurs en géométrie, arrondies selon la précision de la mesure"
+				},
+				{
+					"templateId": "da2446fe-b705-4c50-84c8-4ffb31585c08",
+					"modele": "Problème : grandeurs physiques, arrondies selon la précision des mesures"
+				},
+				{
+					"templateId": "22b0a9d6-2d43-4db8-a3be-599b9f9e3a37",
+					"modele": "Arrondir avec le bon nombre de chiffres significatifs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0e25dc07-e092-46f7-a42e-9f915798b566",
+					"modele": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 1"
+				},
+				{
+					"templateId": "c227c794-33bc-4f28-bd45-9df56af4259e",
+					"modele": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 2"
+				},
+				{
+					"templateId": "ef57606b-0167-49d6-b6e6-3d091e139e82",
+					"modele": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Estimer un ordre de grandeur",
+			"group_name": "Encadrer, arrondir, estimer",
+			"entrainer": [
+				{
+					"templateId": "76fad8ba-c075-4dac-8c8c-4185a61af099",
+					"modele": "Estimer un ordre de grandeur"
+				},
+				{
+					"templateId": "9f01ca57-6330-40b6-a423-997ff357a6f3",
+					"modele": "Encadrer entre deux puissances de 10"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7f7d7a5e-2574-4d1d-9d01-fca0154184a1",
+					"modele": "Donner un ordre de grandeur : cas 1"
+				},
+				{
+					"templateId": "38f1809c-a951-4155-adcc-149e5303cb87",
+					"modele": "Donner un ordre de grandeur : cas 2"
+				},
+				{
+					"templateId": "629c2b32-782e-4b36-b028-d447557e3c0e",
+					"modele": "Donner un ordre de grandeur : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si un résultat est vraisemblable",
+			"group_name": "Encadrer, arrondir, estimer",
+			"entrainer": [
+				{
+					"templateId": "ca1a1201-e819-4ad2-8237-dd61c3d1dbc2",
+					"modele": "Ordre de grandeur : est-ce vraisemblable ?"
+				},
+				{
+					"templateId": "c1efaedb-a44e-48b7-b9a4-0705fa76adce",
+					"modele": "S'assurer de la vraisemblance d'un résultat"
+				},
+				{
+					"templateId": "5f2ba24a-ec18-4aa2-90bc-19c57ea5b6d3",
+					"modele": "Méthode : contrôler un résultat de calculatrice"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c6389f69-aee0-415d-b382-abd4f19b9645",
+					"modele": "Dire si un résultat est vraisemblable : cas 1"
+				},
+				{
+					"templateId": "9b7eb9fc-b7ef-4e9a-8b98-1ab1a22cd82d",
+					"modele": "Dire si un résultat est vraisemblable : cas 2"
+				},
+				{
+					"templateId": "8f18bf00-aa01-4279-9bb1-ed8e47e6cff7",
+					"modele": "Dire si un résultat est vraisemblable : cas 3"
+				}
+			]
+		}
+	]
+}
