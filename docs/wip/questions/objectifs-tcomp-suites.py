@@ -1,6 +1,6 @@
 """Écrit les 27 modèles neufs des objectifs du chapitre « suites » de Tle complémentaires.
 
-Paquets validés par David le 2026-12-30 : docs/wip/objectifs-tcomp-suites-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-30 : docs/archive/wip/objectifs-tcomp-suites-progress.md, « Étape 2 ».
 Un dossier par groupe. Le titre ne dit pas le cas, la description si. Raison positive seulement.
 
 Usage : python3 docs/wip/questions/objectifs-tcomp-suites.py scripts/questions

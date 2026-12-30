@@ -1,25 +1,23 @@
 ---
 title: Objectifs de « Suivre une évolution jusqu'à l'équilibre » (Tle complémentaires)
 date: 2026-12-30
-status: étape 5, retrait des séries en double
+status: clos le 2026-12-30
 ---
 
 # Objectifs du chapitre « Suivre une évolution jusqu'à l'équilibre : les suites » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 5. Les 22 objectifs sont en prod (22/22, 5 groupes, section « Les exercices », 0 modèle non publié,
-  relus en base le 2026-12-30). Simulation du retrait verte : 7 séries à retirer, 16 restent.
-- **Prochaine action** : vérifier en base que les 7 séries sont retirées (16 restent), puis étape 6 : aperçu à l'écran,
-  `objectifs-lots.md` à « fait », journal archivé.
-- **En attente de David** : lancer
-  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-suites.json --publier`
-  (accord donné le 2026-12-30 ; les 7 sont déjà ôtées de `scripts/series/chapitres/T_COMP-suites.json`).
+- **État** : clos le 2026-12-30. En prod, relu en base : 27 modèles neufs publiés (#4900, #4902), 22 objectifs en cinq
+  groupes (#4909), sept séries en double retirées du modèle de chapitre et 16 gardées (#4912).
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données ; le geste de
+  l'escalier (objectif 14) a été essayé au clavier, pas sur un vrai téléphone.
+- **En attente de David** : rien.
 - **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place.
-- **Worktree** : retiré ; en ouvrir un neuf depuis `origin/main` pour la suite.
+- **Worktree** : aucun (retiré au merge de #4912).
 
-Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](../archive/wip/objectifs-tspe-suites-progress.md),
-[1re spé](../archive/wip/objectifs-1spe-suites-progress.md).
+Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](objectifs-tspe-suites-progress.md),
+[1re spé](objectifs-1spe-suites-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
