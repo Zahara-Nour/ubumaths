@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Développer et réduire une expression : cas 1",
+	"description": "Produit de deux parenthèses, puis un terme.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$(x+{{a}})({{b}}x-{{c}})+{{d}}x=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(b) != 0",
+				"(a*b-c+d) != 0",
+				"(-a*c) != 0",
+				"abs(b) != 1",
+				"abs(a*b-c+d) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b}}x^2{{eval:a*b-c+d;+}}x{{eval:-a*c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b}}x^2{{eval:a*b-c+d;+}}x{{eval:a*c;+}}",
+							"label": "Erreur de signe",
+							"message": "Le dernier produit est négatif : regarde le signe du second facteur."
+						},
+						{
+							"answer": "{{eval:b}}x^2{{eval:a*b+c+d;+}}x{{eval:-a*c;+}}",
+							"label": "Signe du produit croisé",
+							"message": "Le terme soustrait dans la seconde parenthèse donne un produit négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{a}})({{b}}x-{{c}})={{b}}x^2-{{c}}x+{{eval:a*b}}x-{{eval:a*c}}$.",
+					"On regroupe les termes en $x$ : $-{{c}}+{{eval:a*b}}+{{d}}={{eval:a*b-c+d}}$.",
+					"Le résultat est ${{eval:b}}x^2{{eval:a*b-c+d;+}}x{{eval:-a*c;+}}$."
+				]
+			},
+			"hint": "Multiplie chaque terme de la première parenthèse par chaque terme de la seconde, puis regroupe."
+		},
+		{
+			"statement": "$$(x+{{a}})({{b}}x-{{c}})-{{d}}x=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(b) != 0",
+				"(a*b-c-d) != 0",
+				"(-a*c) != 0",
+				"abs(b) != 1",
+				"abs(a*b-c-d) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b}}x^2{{eval:a*b-c-d;+}}x{{eval:-a*c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b}}x^2{{eval:a*b-c-d;+}}x{{eval:a*c;+}}",
+							"label": "Erreur de signe",
+							"message": "Le dernier produit est négatif : regarde le signe du second facteur."
+						},
+						{
+							"answer": "{{eval:b}}x^2{{eval:a*b+c-d;+}}x{{eval:-a*c;+}}",
+							"label": "Signe du produit croisé",
+							"message": "Le terme soustrait dans la seconde parenthèse donne un produit négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{a}})({{b}}x-{{c}})={{b}}x^2-{{c}}x+{{eval:a*b}}x-{{eval:a*c}}$.",
+					"On regroupe les termes en $x$ : $-{{c}}+{{eval:a*b}}-{{d}}={{eval:a*b-c-d}}$.",
+					"Le résultat est ${{eval:b}}x^2{{eval:a*b-c-d;+}}x{{eval:-a*c;+}}$."
+				]
+			},
+			"hint": "Multiplie chaque terme de la première parenthèse par chaque terme de la seconde, puis regroupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["2x^2+5x-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["2x^2+5x+15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier produit est négatif : regarde le signe du second facteur."
+			}
+		},
+		{
+			"description": "Signe du produit croisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["2x^2+15x-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme soustrait dans la seconde parenthèse donne un produit négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["2x^2-3x-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["2x^2-3x+15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier produit est négatif : regarde le signe du second facteur."
+			}
+		},
+		{
+			"description": "Signe du produit croisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "4"
+			},
+			"answers": ["2x^2+7x-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme soustrait dans la seconde parenthèse donne un produit négatif."
+			}
+		}
+	]
+}

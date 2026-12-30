@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Multiplier et diviser des fractions : cas 1",
+	"description": "Produit à simplifier avant de calculer.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{d}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "u",
+					"expression": "2..7"
+				},
+				{
+					"name": "v",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:p*u"
+				},
+				{
+					"name": "b",
+					"expression": "eval:q*v"
+				},
+				{
+					"name": "c",
+					"expression": "eval:r*v"
+				},
+				{
+					"name": "d",
+					"expression": "eval:s*u"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"u != v",
+				"b >= 4",
+				"d >= 4",
+				"a*c != b*d",
+				"gcd(p*r,q*s) == 1",
+				"q*s != 1",
+				"(a*c/(b*d)) - (a*d/(b*c)) != 0",
+				"(a*c/(b*d)) - ((a+c)/(b+d)) != 0",
+				"(a*d/(b*c)) - ((a+c)/(b+d)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/(b*d)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*d/(b*c)}}",
+							"label": "Seconde fraction inversée",
+							"message": "On n'inverse la seconde fraction que pour une division."
+						},
+						{
+							"answer": "{{eval:(a+c)/(b+d)}}",
+							"label": "Nombres ajoutés",
+							"message": "Pour un produit, on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On simplifie avant de multiplier : ${{a}}$ et ${{d}}$ par ${{eval:gcd(a,d)}}$, ${{c}}$ et ${{b}}$ par ${{eval:gcd(b,c)}}$.",
+					"Il reste $\\dfrac{ {{eval:a/gcd(a,d)}}\\times{{eval:c/gcd(b,c)}} }{ {{eval:b/gcd(b,c)}}\\times{{eval:d/gcd(a,d)}} }={{eval:a*c/(b*d)}}$."
+				]
+			},
+			"hint": "Avant de multiplier, cherche un diviseur commun entre un numérateur et le dénominateur de l'autre fraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"s": "3",
+				"u": "7",
+				"v": "5",
+				"a": "14",
+				"b": "15",
+				"c": "25",
+				"d": "21"
+			},
+			"answers": ["\\frac{10}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde fraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"s": "3",
+				"u": "7",
+				"v": "5",
+				"a": "14",
+				"b": "15",
+				"c": "25",
+				"d": "21"
+			},
+			"answers": ["\\frac{98}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'inverse la seconde fraction que pour une division."
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"s": "3",
+				"u": "7",
+				"v": "5",
+				"a": "14",
+				"b": "15",
+				"c": "25",
+				"d": "21"
+			},
+			"answers": ["\\frac{13}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit, on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			}
+		}
+	]
+}

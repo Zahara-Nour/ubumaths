@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > propriétés",
+		"point": "2-261"
+	},
+	"title": "Calculer avec des racines carrées : cas 1",
+	"description": "Carré d'un produit.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\left({{a}}\\sqrt{ {{b}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Nombre non élevé au carré",
+							"message": "L'exposant porte aussi sur le nombre devant la racine."
+						},
+						{
+							"answer": "{{eval:(a*b)^2}}",
+							"label": "Racine non simplifiée",
+							"message": "Le carré d'une racine carrée est le nombre sous la racine, pas son carré."
+						},
+						{
+							"answer": "{{eval:2*a*b}}",
+							"label": "Double au lieu du carré",
+							"message": "Élever au carré, ce n'est pas multiplier par deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left({{a}}\\sqrt{ {{b}} }\\right)^2={{a}}^2\\times\\left(\\sqrt{ {{b}} }\\right)^2$.",
+					"${{eval:a^2}}\\times{{b}}={{eval:a^2*b}}$."
+				]
+			},
+			"hint": "Élever un produit au carré, c'est élever chaque facteur au carré."
+		},
+		{
+			"statement": "$$\\left(-{{a}}\\sqrt{ {{b}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a^2*b}}",
+							"label": "Erreur de signe",
+							"message": "Le carré d'un nombre négatif est positif."
+						},
+						{
+							"answer": "{{eval:(a*b)^2}}",
+							"label": "Racine non simplifiée",
+							"message": "Le carré d'une racine carrée est le nombre sous la racine, pas son carré."
+						},
+						{
+							"answer": "{{eval:2*a*b}}",
+							"label": "Double au lieu du carré",
+							"message": "Élever au carré, ce n'est pas multiplier par deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(-{{a}}\\sqrt{ {{b}} }\\right)^2=(-{{a}})^2\\times\\left(\\sqrt{ {{b}} }\\right)^2$.",
+					"${{eval:a^2}}\\times{{b}}={{eval:a^2*b}}$."
+				]
+			},
+			"hint": "Élever un produit au carré, c'est élever chaque facteur au carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le nombre devant la racine."
+			}
+		},
+		{
+			"description": "Racine non simplifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une racine carrée est le nombre sous la racine, pas son carré."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élever au carré, ce n'est pas multiplier par deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "Racine non simplifiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une racine carrée est le nombre sous la racine, pas son carré."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élever au carré, ce n'est pas multiplier par deux."
+			}
+		}
+	]
+}

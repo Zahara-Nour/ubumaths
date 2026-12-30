@@ -1,0 +1,57 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "2-220"
+	},
+	"title": "Écrire une formule en Python : cas 1",
+	"description": "Parenthèses et quotient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Un cycliste fait l'aller à la vitesse $a$ et le retour, par la même route, à la vitesse $b$. Sa vitesse moyenne est $\\dfrac{2ab}{a+b}$.\n\nÉcris la fonction `vitesse_moyenne(a, b)` qui renvoie cette vitesse.\n\n```python-a-ecrire\nfonction: vitesse_moyenne\ndepart: |\n  def vitesse_moyenne(a, b):\n      return ...\nsolution: |\n  def vitesse_moyenne(a, b):\n      return 2 * a * b / (a + b)\nessais: vitesse_moyenne(15, 30) ; vitesse_moyenne(20, 20) ; vitesse_moyenne(12, 18)\ntolérance: 1e-9\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Chaque multiplication s'écrit avec `*` : `2 * a * b`.",
+					"Tout le dénominateur va entre parenthèses : `2 * a * b / (a + b)`."
+				]
+			},
+			"hint": "Comment dire à Python que l'on divise par toute la somme ?"
+		},
+		{
+			"statement": "Écris la fonction `image(x)` qui renvoie $\\dfrac{ {{a}}x+{{b}} }{ x+{{c}} }$ pour un nombre `x` positif.\n\n```python-a-ecrire\nfonction: image\ndepart: |\n  def image(x):\n      return ...\nsolution: |\n  def image(x):\n      return ({{a}} * x + {{b}}) / (x + {{c}})\nessais: image(0) ; image(1) ; image(4) ; image(2.5)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`{{a}}x` ne veut rien dire en Python : on écrit `{{a}} * x`.",
+					"Le numérateur et le dénominateur vont entre parenthèses : `({{a}} * x + {{b}}) / (x + {{c}})`."
+				]
+			},
+			"hint": "Le numérateur et le dénominateur sont des sommes : que faut-il ajouter autour ?"
+		}
+	]
+}

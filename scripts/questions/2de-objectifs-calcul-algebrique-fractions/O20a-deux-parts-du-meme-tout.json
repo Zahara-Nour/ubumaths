@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Résoudre un problème avec des fractions : cas 1",
+	"description": "Deux parts du même tout.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un jardin, les tomates occupent $\\dfrac{ {{a}} }{ {{b}} }$ de la surface et les courgettes $\\dfrac{ {{c}} }{ {{d}} }$ de la surface. Le reste est en pelouse.\n\nLa fraction du jardin occupée par la pelouse est $?$ (fraction irréductible).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"b != d",
+				"a/b+c/d < 1",
+				"(1-a/b-c/d) - (a/b+c/d) != 0",
+				"(1-a/b-c/d) - ((1-a/b)*(1-c/d)) != 0",
+				"(a/b+c/d) - ((1-a/b)*(1-c/d)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/b-c/d}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b+c/d}}",
+							"label": "Reste oublié",
+							"message": "C'est la part déjà prise : il faut encore la soustraire du tout."
+						},
+						{
+							"answer": "{{eval:(1-a/b)*(1-c/d)}}",
+							"label": "Part du reste",
+							"message": "Les deux parts sont prises sur le même tout : la seconde n'est pas une part de ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux parts du même tout s'ajoutent : $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }={{eval:a/b+c/d}}$.",
+					"Il reste $1-{{eval:a/b+c/d}}={{eval:1-a/b-c/d}}$."
+				]
+			},
+			"hint": "De quel tout chaque fraction est-elle une part ?"
+		},
+		{
+			"statement": "Une association dépense $\\dfrac{ {{a}} }{ {{b}} }$ de son budget pour le matériel et $\\dfrac{ {{c}} }{ {{d}} }$ de son budget pour les déplacements. Elle garde le reste.\n\nLa fraction du budget qu'elle garde est $?$ (fraction irréductible).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"b != d",
+				"a/b+c/d < 1",
+				"(1-a/b-c/d) - (a/b+c/d) != 0",
+				"(1-a/b-c/d) - ((1-a/b)*(1-c/d)) != 0",
+				"(a/b+c/d) - ((1-a/b)*(1-c/d)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/b-c/d}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b+c/d}}",
+							"label": "Reste oublié",
+							"message": "C'est la part déjà prise : il faut encore la soustraire du tout."
+						},
+						{
+							"answer": "{{eval:(1-a/b)*(1-c/d)}}",
+							"label": "Part du reste",
+							"message": "Les deux parts sont prises sur le même tout : la seconde n'est pas une part de ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux parts du même tout s'ajoutent : $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }={{eval:a/b+c/d}}$.",
+					"Il reste $1-{{eval:a/b+c/d}}={{eval:1-a/b-c/d}}$."
+				]
+			},
+			"hint": "De quel tout chaque fraction est-elle une part ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{7}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{13}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part déjà prise : il faut encore la soustraire du tout."
+			}
+		},
+		{
+			"description": "Part du reste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parts sont prises sur le même tout : la seconde n'est pas une part de ce qui reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{7}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{13}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part déjà prise : il faut encore la soustraire du tout."
+			}
+		},
+		{
+			"description": "Part du reste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux parts sont prises sur le même tout : la seconde n'est pas une part de ce qui reste."
+			}
+		}
+	]
+}

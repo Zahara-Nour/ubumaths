@@ -1,0 +1,168 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "2-496"
+	},
+	"title": "Calculer une grandeur avec une formule : cas 3",
+	"description": "Une unité à convertir avant.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'énergie consommée par un appareil est $W=Pt$ : $W$ est en kilowattheures (kWh), $P$ en kilowatts (kW) et $t$ en heures.\n\nUn appareil de ${{p}}$ watts fonctionne ${{t}}$ heures. Calcule l'énergie consommée, en kWh.\n\n$W=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "200|300|400|600|800|1200|1500"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*t/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*t}}",
+							"label": "Unité non convertie",
+							"message": "La puissance est donnée en watts : convertis-la en kilowatts avant d'utiliser la formule."
+						},
+						{
+							"answer": "{{eval:p*t/100;d}}",
+							"label": "Mauvaise conversion",
+							"message": "Un kilowatt vaut mille watts."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}$ W $={{eval:p/1000;d}}$ kW.",
+					"$W={{eval:p/1000;d}}\\times{{t}}={{eval:p*t/1000;d}}$."
+				]
+			},
+			"hint": "Compare les unités de l'énoncé avec celles de la formule."
+		},
+		{
+			"statement": "Le débit d'un robinet est $D=\\dfrac{V}{t}$ : $D$ est en litres par minute, $V$ en litres et $t$ en minutes.\n\nLe robinet remplit un seau de ${{v}}$ litres en ${{s}}$ secondes. Calcule son débit, en litres par minute.\n\n$D=?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "3..12"
+				},
+				{
+					"name": "s",
+					"expression": "20|30|40|90"
+				}
+			],
+			"conditions": ["mod(60*v,s) == 0", "60*v != s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:60*v/s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v/s}}",
+							"label": "Unité non convertie",
+							"message": "La durée est donnée en secondes : convertis-la en minutes avant d'utiliser la formule."
+						},
+						{
+							"answer": "{{eval:s/(60*v)}}",
+							"label": "Quotient inversé",
+							"message": "On divise le volume par la durée, pas la durée par le volume."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["${{s}}$ s $={{eval:s/60}}$ min.", "$D={{v}}\\div{{eval:s/60}}={{eval:60*v/s}}$."]
+			},
+			"hint": "Compare les unités de l'énoncé avec celles de la formule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "800",
+				"t": "3"
+			},
+			"answers": ["2.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unité non convertie",
+			"variationIndex": 0,
+			"variables": {
+				"p": "800",
+				"t": "3"
+			},
+			"answers": ["2400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est donnée en watts : convertis-la en kilowatts avant d'utiliser la formule."
+			}
+		},
+		{
+			"description": "Mauvaise conversion",
+			"variationIndex": 0,
+			"variables": {
+				"p": "800",
+				"t": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un kilowatt vaut mille watts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "6",
+				"s": "40"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unité non convertie",
+			"variationIndex": 1,
+			"variables": {
+				"v": "6",
+				"s": "40"
+			},
+			"answers": ["\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée est donnée en secondes : convertis-la en minutes avant d'utiliser la formule."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"v": "6",
+				"s": "40"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise le volume par la durée, pas la durée par le volume."
+			}
+		}
+	]
+}

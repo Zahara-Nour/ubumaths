@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Calculer la valeur d'une puissance : cas 3",
+	"description": "Exposant zéro.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$(-{{a}})^0=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "Une puissance d'exposant zéro ne vaut pas zéro."
+						},
+						{
+							"answer": "-{{a}}",
+							"label": "Exposant ignoré",
+							"message": "L'exposant est zéro, pas un."
+						},
+						{
+							"answer": "-1",
+							"label": "Erreur de signe",
+							"message": "Le signe moins est entre parenthèses : l'exposant porte aussi sur lui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tout nombre non nul à la puissance zéro vaut $1$, même un nombre négatif.",
+					"$(-{{a}})^0=1$."
+				]
+			},
+			"hint": "Que vaut un nombre non nul à la puissance zéro ? Regarde ensuite sur quoi porte l'exposant."
+		},
+		{
+			"statement": "$$-{{a}}^0=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "Une puissance d'exposant zéro ne vaut pas zéro."
+						},
+						{
+							"answer": "-{{a}}",
+							"label": "Exposant ignoré",
+							"message": "L'exposant est zéro, pas un."
+						},
+						{
+							"answer": "1",
+							"label": "Erreur de signe",
+							"message": "Sans parenthèses, l'exposant ne porte pas sur le signe moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans parenthèses, l'exposant ne porte que sur ${{a}}$ : ${{a}}^0=1$, puis on prend l'opposé.",
+					"$-{{a}}^0=-1$."
+				]
+			},
+			"hint": "Que vaut un nombre non nul à la puissance zéro ? Regarde ensuite sur quoi porte l'exposant."
+		},
+		{
+			"statement": "$${{b}}\\times{{a}}^0=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "Une puissance d'exposant zéro ne vaut pas zéro."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Exposant ignoré",
+							"message": "L'exposant est zéro, pas un."
+						},
+						{
+							"answer": "1",
+							"label": "Exposant porté sur le produit",
+							"message": "L'exposant ne porte que sur le second facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["${{a}}^0=1$.", "${{b}}\\times{{a}}^0={{b}}\\times1={{b}}$."]
+			},
+			"hint": "Que vaut un nombre non nul à la puissance zéro ? Regarde ensuite sur quoi porte l'exposant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance d'exposant zéro ne vaut pas zéro."
+			}
+		},
+		{
+			"description": "Exposant ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est zéro, pas un."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins est entre parenthèses : l'exposant porte aussi sur lui."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance d'exposant zéro ne vaut pas zéro."
+			}
+		},
+		{
+			"description": "Exposant ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est zéro, pas un."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans parenthèses, l'exposant ne porte pas sur le signe moins."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance d'exposant zéro ne vaut pas zéro."
+			}
+		},
+		{
+			"description": "Exposant ignoré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est zéro, pas un."
+			}
+		},
+		{
+			"description": "Exposant porté sur le produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne porte que sur le second facteur."
+			}
+		}
+	]
+}

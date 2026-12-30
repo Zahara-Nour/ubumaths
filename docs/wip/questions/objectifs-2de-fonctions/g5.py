@@ -35,7 +35,7 @@ modele('O23a-appel-arguments', 'Prévoir ce que renvoie un appel de fonction : c
                 ['Le premier paramètre est `y` : il vaut ${{u}}$. Le second est `x` : il vaut ${{v}}$.', '${{v}}-{{k}}\\times{{u}}={{eval:v-k*u}}$'], H23, ['u != v']),
         renvoie(['def prix(n, p, r):', '    return n * p - r'], 'prix({{u}}, {{v}}, {{k}})', '{{eval:u*v-k}}', [err('{{eval:u*(v-k)}}', 'Priorité', 'La multiplication se fait avant la soustraction.'), err('{{eval:v*k-u}}', 'Arguments échangés', ORDRE)], V23,
                 ['`n` vaut ${{u}}$, `p` vaut ${{v}}$ et `r` vaut ${{k}}$.', '${{u}}\\times{{v}}-{{k}}={{eval:u*v-k}}$'], H23, distinctes('u*v-k', 'u*(v-k)', 'v*k-u'))],
-       [{'k': 3, 'u': 4, 'v': 5}] * 3, noeud=APPELER, options=OPT, delay=45)
+       [{'k': 3, 'u': 4, 'v': 5}] * 3, noeud=DEFINIR, options=OPT, delay=45)
 H23B = 'Commence par l\'appel le plus à l\'intérieur des parenthèses.'
 ARRET = 'Tu t\'es arrêté au premier appel : il reste à appliquer la fonction au résultat.'
 V23B = [var('k', '2..4'), var('p', '1..6'), var('q', '2..6'), var('u', '1..6')]

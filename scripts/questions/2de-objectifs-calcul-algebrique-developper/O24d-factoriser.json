@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "2-262"
+	},
+	"title": "Factoriser le plus possible : cas 4",
+	"description": "Carré d'une somme ou d'une différence.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$$x^2-{{eval:2*a}}x+{{eval:a^2}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-{{a}})^2",
+					"requiredForm": {
+						"pattern": "u^2",
+						"acceptable": "u*v"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x+{{a}})^2",
+							"label": "Erreur de signe",
+							"message": "Regarde le signe du double produit."
+						},
+						{
+							"answer": "(x-{{a}})(x+{{a}})",
+							"label": "Différence de deux carrés",
+							"message": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+						}
+					],
+					"impossibleLabel": "pas factorisable"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^2}}={{a}}^2$ et ${{eval:2*a}}x=2\\times x\\times{{a}}$ : on reconnaît un carré.",
+					"Le résultat est $(x-{{a}})^2$."
+				]
+			},
+			"hint": "Cherche d'abord un facteur commun. Sinon, compare avec les identités remarquables."
+		},
+		{
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$$x^2+{{eval:2*a}}x+{{eval:a^2}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+{{a}})^2",
+					"requiredForm": {
+						"pattern": "u^2",
+						"acceptable": "u*v"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x-{{a}})^2",
+							"label": "Erreur de signe",
+							"message": "Regarde le signe du double produit."
+						},
+						{
+							"answer": "(x-{{a}})(x+{{a}})",
+							"label": "Différence de deux carrés",
+							"message": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+						}
+					],
+					"impossibleLabel": "pas factorisable"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^2}}={{a}}^2$ et ${{eval:2*a}}x=2\\times x\\times{{a}}$ : on reconnaît un carré.",
+					"Le résultat est $(x+{{a}})^2$."
+				]
+			},
+			"hint": "Cherche d'abord un facteur commun. Sinon, compare avec les identités remarquables."
+		},
+		{
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$${{eval:k^2}}x^2-{{eval:2*k*a}}x+{{eval:a^2}}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["gcd(k,a) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{k}}x-{{a}})^2",
+					"requiredForm": {
+						"pattern": "u^2",
+						"acceptable": "u*v"
+					},
+					"expectedErrors": [
+						{
+							"answer": "({{k}}x+{{a}})^2",
+							"label": "Erreur de signe",
+							"message": "Regarde le signe du double produit."
+						},
+						{
+							"answer": "({{k}}x-{{a}})({{k}}x+{{a}})",
+							"label": "Différence de deux carrés",
+							"message": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+						}
+					],
+					"impossibleLabel": "pas factorisable"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k^2}}x^2=({{k}}x)^2$, ${{eval:a^2}}={{a}}^2$ et ${{eval:2*k*a}}x=2\\times{{k}}x\\times{{a}}$ : on reconnaît un carré.",
+					"Le résultat est $({{k}}x-{{a}})^2$."
+				]
+			},
+			"hint": "Cherche d'abord un facteur commun. Sinon, compare avec les identités remarquables."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x-5)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x+5)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du double produit."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x-5)(x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x+5)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x-5)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du double produit."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(x-5)(x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["(2x-3)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["(2x+3)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du double produit."
+			}
+		},
+		{
+			"description": "Différence de deux carrés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3"
+			},
+			"answers": ["(2x-3)(2x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un double produit : c'est le carré d'une somme ou d'une différence."
+			}
+		}
+	]
+}

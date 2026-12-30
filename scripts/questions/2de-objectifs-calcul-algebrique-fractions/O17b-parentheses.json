@@ -1,0 +1,256 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Calculer une expression avec des fractions en respectant les priorités : cas 2",
+	"description": "Parenthèses, puis division.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\left(\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }\\right)\\div\\dfrac{ {{g}} }{ {{h}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "g",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"gcd(g,h) == 1",
+				"b != d",
+				"g >= 2",
+				"a/b+c/d > 0",
+				"b*d*g <= 100",
+				"mod(a*d+c*b,b*d) != 0",
+				"mod((a*d+c*b)*h,b*d*g) != 0",
+				"((a/b+c/d)*h/g) - ((a/b+c/d)*g/h) != 0",
+				"((a/b+c/d)*h/g) - (a/b+c*h/(d*g)) != 0",
+				"((a/b+c/d)*g/h) - (a/b+c*h/(d*g)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a/b+c/d)*h/g}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a/b+c/d)*g/h}}",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						},
+						{
+							"answer": "{{eval:a/b+c*h/(d*g)}}",
+							"label": "Parenthèses oubliées",
+							"message": "Le calcul entre parenthèses se fait en premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parenthèses d'abord : $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }={{eval:a/b+c/d}}$.",
+					"${{eval:a/b+c/d}}\\times\\dfrac{ {{h}} }{ {{g}} }={{eval:(a/b+c/d)*h/g}}$."
+				]
+			},
+			"hint": "Commence par les parenthèses. Diviser par une fraction, c'est multiplier par son inverse."
+		},
+		{
+			"statement": "$$\\left(\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }\\right)\\div\\dfrac{ {{g}} }{ {{h}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "g",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"gcd(g,h) == 1",
+				"b != d",
+				"g >= 2",
+				"a/b-c/d > 0",
+				"b*d*g <= 100",
+				"mod(a*d-c*b,b*d) != 0",
+				"mod((a*d-c*b)*h,b*d*g) != 0",
+				"((a/b-c/d)*h/g) - ((a/b-c/d)*g/h) != 0",
+				"((a/b-c/d)*h/g) - (a/b-c*h/(d*g)) != 0",
+				"((a/b-c/d)*g/h) - (a/b-c*h/(d*g)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a/b-c/d)*h/g}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a/b-c/d)*g/h}}",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						},
+						{
+							"answer": "{{eval:a/b-c*h/(d*g)}}",
+							"label": "Parenthèses oubliées",
+							"message": "Le calcul entre parenthèses se fait en premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parenthèses d'abord : $\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }={{eval:a/b-c/d}}$.",
+					"${{eval:a/b-c/d}}\\times\\dfrac{ {{h}} }{ {{g}} }={{eval:(a/b-c/d)*h/g}}$."
+				]
+			},
+			"hint": "Commence par les parenthèses. Diviser par une fraction, c'est multiplier par son inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"d": "3",
+				"g": "5",
+				"h": "4"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"d": "3",
+				"g": "5",
+				"h": "4"
+			},
+			"answers": ["\\frac{25}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1",
+				"d": "3",
+				"g": "5",
+				"h": "4"
+			},
+			"answers": ["\\frac{23}{30}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le calcul entre parenthèses se fait en premier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "3",
+				"g": "5",
+				"h": "4"
+			},
+			"answers": ["\\frac{26}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "3",
+				"g": "5",
+				"h": "4"
+			},
+			"answers": ["\\frac{65}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "3",
+				"g": "5",
+				"h": "4"
+			},
+			"answers": ["\\frac{67}{30}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le calcul entre parenthèses se fait en premier."
+			}
+		}
+	]
+}

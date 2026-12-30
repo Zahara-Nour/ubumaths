@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Additionner et soustraire des fractions : cas 2",
+	"description": "Un entier et une fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$${{n}}-\\dfrac{ {{a}} }{ {{b}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..13"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"(n-a/b) - ((n-a)/b) != 0",
+				"(n-a/b) - (a/b-n) != 0",
+				"((n-a)/b) - (a/b-n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n-a/b}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-a)/b}}",
+							"label": "Entier non transformé",
+							"message": "L'entier n'a pas le même dénominateur que la fraction : écris-le d'abord comme une fraction."
+						},
+						{
+							"answer": "{{eval:a/b-n}}",
+							"label": "Erreur de signe",
+							"message": "Regarde l'ordre de la soustraction : quel nombre est le plus grand ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}=\\dfrac{ {{eval:n*b}} }{ {{b}} }$.",
+					"${{n}}-\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:n*b}}-{{a}} }{ {{b}} }={{eval:n-a/b}}$."
+				]
+			},
+			"hint": "Écris l'entier comme une fraction qui a le même dénominateur que l'autre."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }-{{n}}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..13"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"(a/b-n) - ((a-n)/b) != 0",
+				"(a/b-n) - (n-a/b) != 0",
+				"((a-n)/b) - (n-a/b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b-n}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a-n)/b}}",
+							"label": "Entier non transformé",
+							"message": "L'entier n'a pas le même dénominateur que la fraction : écris-le d'abord comme une fraction."
+						},
+						{
+							"answer": "{{eval:n-a/b}}",
+							"label": "Erreur de signe",
+							"message": "Regarde l'ordre de la soustraction : quel nombre est le plus grand ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}=\\dfrac{ {{eval:n*b}} }{ {{b}} }$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }-{{n}}=\\dfrac{ {{a}}-{{eval:n*b}} }{ {{b}} }={{eval:a/b-n}}$."
+				]
+			},
+			"hint": "Écris l'entier comme une fraction qui a le même dénominateur que l'autre."
+		},
+		{
+			"statement": "$${{n}}+\\dfrac{ {{a}} }{ {{b}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..13"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"(n+a/b) - ((n+a)/b) != 0",
+				"(n+a/b) - (n-a/b) != 0",
+				"((n+a)/b) - (n-a/b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+a/b}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+a)/b}}",
+							"label": "Entier non transformé",
+							"message": "L'entier n'a pas le même dénominateur que la fraction : écris-le d'abord comme une fraction."
+						},
+						{
+							"answer": "{{eval:n-a/b}}",
+							"label": "Erreur de signe",
+							"message": "Il s'agit d'une addition, pas d'une soustraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}=\\dfrac{ {{eval:n*b}} }{ {{b}} }$.",
+					"${{n}}+\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:n*b}}+{{a}} }{ {{b}} }={{eval:n+a/b}}$."
+				]
+			},
+			"hint": "Écris l'entier comme une fraction qui a le même dénominateur que l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier non transformé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["-\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'entier n'a pas le même dénominateur que la fraction : écris-le d'abord comme une fraction."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre de la soustraction : quel nombre est le plus grand ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier non transformé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'entier n'a pas le même dénominateur que la fraction : écris-le d'abord comme une fraction."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'ordre de la soustraction : quel nombre est le plus grand ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["\\frac{19}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier non transformé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'entier n'a pas le même dénominateur que la fraction : écris-le d'abord comme une fraction."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'agit d'une addition, pas d'une soustraction."
+			}
+		}
+	]
+}

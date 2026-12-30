@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > propriétés",
+		"point": "2-423"
+	},
+	"title": "Simplifier la racine carrée d'un carré : cas 3",
+	"description": "Carré d'une expression, signe donné par une condition.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On sait que $x<{{k}}$. Écris l'expression sans racine carrée.\n\n$$\\sqrt{(x-{{k}})^2}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}-x",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x-{{k}}",
+							"label": "Racine négative",
+							"message": "Avec cette condition, ta réponse est négative, alors qu'une racine carrée est positive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x<{{k}}$, alors $x-{{k}}$ est négatif.",
+					"Une racine carrée est positive : le résultat est ${{k}}-x$."
+				]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		},
+		{
+			"statement": "On sait que $x>{{k}}$. Écris l'expression sans racine carrée.\n\n$$\\sqrt{({{k}}-x)^2}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x-{{k}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}-x",
+							"label": "Racine négative",
+							"message": "Avec cette condition, ta réponse est négative, alors qu'une racine carrée est positive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x>{{k}}$, alors ${{k}}-x$ est négatif.",
+					"Une racine carrée est positive : le résultat est $x-{{k}}$."
+				]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		},
+		{
+			"statement": "On sait que $x<-{{k}}$. Écris l'expression sans racine carrée.\n\n$$\\sqrt{(x+{{k}})^2}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-x-{{k}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x+{{k}}",
+							"label": "Racine négative",
+							"message": "Avec cette condition, ta réponse est négative, alors qu'une racine carrée est positive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x<-{{k}}$, alors $x+{{k}}$ est négatif.",
+					"Une racine carrée est positive : le résultat est $-x-{{k}}$."
+				]
+			},
+			"hint": "Une racine carrée est toujours positive : cherche le signe du nombre entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3-x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette condition, ta réponse est négative, alors qu'une racine carrée est positive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["x-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3-x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette condition, ta réponse est négative, alors qu'une racine carrée est positive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-x-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette condition, ta réponse est négative, alors qu'une racine carrée est positive."
+			}
+		}
+	]
+}

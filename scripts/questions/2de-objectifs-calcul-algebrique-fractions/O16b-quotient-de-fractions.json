@@ -1,0 +1,220 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Multiplier et diviser des fractions : cas 2",
+	"description": "Quotient de deux fractions.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }\\div\\dfrac{ {{c}} }{ {{d}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"c >= 2",
+				"b != d",
+				"mod(a*d,b*c) != 0",
+				"(a*d/(b*c)) - (a*c/(b*d)) != 0",
+				"(a*d/(b*c)) - (b*c/(a*d)) != 0",
+				"(a*c/(b*d)) - (b*c/(a*d)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*d/(b*c)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c/(b*d)}}",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						},
+						{
+							"answer": "{{eval:b*c/(a*d)}}",
+							"label": "Mauvaise fraction inversée",
+							"message": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de $\\dfrac{ {{c}} }{ {{d}} }$ est $\\dfrac{ {{d}} }{ {{c}} }$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{d}} }{ {{c}} }={{eval:a*d/(b*c)}}$."
+				]
+			},
+			"hint": "Diviser par une fraction, c'est multiplier par son inverse."
+		},
+		{
+			"statement": "$$\\dfrac{\\,\\dfrac{ {{a}} }{ {{b}} }\\,}{\\,\\dfrac{ {{c}} }{ {{d}} }\\,}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"c >= 2",
+				"b != d",
+				"mod(a*d,b*c) != 0",
+				"(a*d/(b*c)) - (a*c/(b*d)) != 0",
+				"(a*d/(b*c)) - (b*c/(a*d)) != 0",
+				"(a*c/(b*d)) - (b*c/(a*d)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*d/(b*c)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c/(b*d)}}",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						},
+						{
+							"answer": "{{eval:b*c/(a*d)}}",
+							"label": "Mauvaise fraction inversée",
+							"message": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de $\\dfrac{ {{c}} }{ {{d}} }$ est $\\dfrac{ {{d}} }{ {{c}} }$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{d}} }{ {{c}} }={{eval:a*d/(b*c)}}$."
+				]
+			},
+			"hint": "Diviser par une fraction, c'est multiplier par son inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{15}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "Mauvaise fraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{15}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "Mauvaise fraction inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+			}
+		}
+	]
+}

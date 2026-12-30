@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Multiplier et diviser des fractions : cas 3",
+	"description": "Quotient d'une fraction et d'un entier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }\\div{{n}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"(a/(b*n)) - (a*n/b) != 0",
+				"(a/(b*n)) - (b*n/a) != 0",
+				"(a*n/b) - (b*n/a) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(b*n)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n/b}}",
+							"label": "Produit au lieu du quotient",
+							"message": "Diviser par un entier, c'est multiplier par son inverse."
+						},
+						{
+							"answer": "{{eval:b*n/a}}",
+							"label": "Résultat inversé",
+							"message": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de ${{n}}$ est $\\dfrac{1}{ {{n}} }$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{1}{ {{n}} }={{eval:a/(b*n)}}$."
+				]
+			},
+			"hint": "Diviser par un entier, c'est multiplier par son inverse."
+		},
+		{
+			"statement": "$${{n}}\\div\\dfrac{ {{a}} }{ {{b}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"mod(n*b,a) != 0",
+				"(n*b/a) - (n*a/b) != 0",
+				"(n*b/a) - (a/(b*n)) != 0",
+				"(n*a/b) - (a/(b*n)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*b/a}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a/b}}",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						},
+						{
+							"answer": "{{eval:a/(b*n)}}",
+							"label": "Résultat inversé",
+							"message": "C'est la fraction qu'il faut inverser, pas l'entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de $\\dfrac{ {{a}} }{ {{b}} }$ est $\\dfrac{ {{b}} }{ {{a}} }$.",
+					"${{n}}\\times\\dfrac{ {{b}} }{ {{a}} }={{eval:n*b/a}}$."
+				]
+			},
+			"hint": "Diviser par une fraction, c'est multiplier par son inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "5"
+			},
+			"answers": ["\\frac{3}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "5"
+			},
+			"answers": ["\\frac{15}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un entier, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Résultat inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"n": "5"
+			},
+			"answers": ["\\frac{20}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{24}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "Résultat inversé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{2}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction qu'il faut inverser, pas l'entier."
+			}
+		}
+	]
+}

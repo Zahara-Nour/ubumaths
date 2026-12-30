@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Réduire une somme de racines carrées : cas 2",
+	"description": "Un terme ne se regroupe pas.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Réduis.",
+	"variations": [
+		{
+			"statement": "$${{a}}\\sqrt{ {{m}} }+{{k}}-{{b}}\\sqrt{ {{m}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": ["a-b >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}+{{eval:a-b}}\\sqrt{ {{m}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b+k}}\\sqrt{ {{m}} }",
+							"label": "Tout regroupé",
+							"message": "Un nombre sans racine carrée ne se regroupe pas avec les racines carrées."
+						},
+						{
+							"answer": "{{k}}+{{eval:a+b}}\\sqrt{ {{m}} }",
+							"label": "Erreur de signe",
+							"message": "Attention au signe devant la seconde racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les racines : ${{a}}\\sqrt{ {{m}} }-{{b}}\\sqrt{ {{m}} }={{eval:a-b}}\\sqrt{ {{m}} }$.",
+					"Le résultat est ${{k}}+{{eval:a-b}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "Quels termes contiennent la même racine carrée ?"
+		},
+		{
+			"statement": "$${{k}}+{{a}}\\sqrt{ {{m}} }-{{l}}+{{b}}\\sqrt{ {{m}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "4..9"
+				},
+				{
+					"name": "l",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": ["k > l"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k-l}}+{{eval:a+b}}\\sqrt{ {{m}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-l+a+b}}\\sqrt{ {{m}} }",
+							"label": "Tout regroupé",
+							"message": "Un nombre sans racine carrée ne se regroupe pas avec les racines carrées."
+						},
+						{
+							"answer": "{{eval:k+l}}+{{eval:a+b}}\\sqrt{ {{m}} }",
+							"label": "Erreur de signe",
+							"message": "Attention au signe devant le second nombre sans racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres : ${{k}}-{{l}}={{eval:k-l}}$.",
+					"Les racines : ${{a}}\\sqrt{ {{m}} }+{{b}}\\sqrt{ {{m}} }={{eval:a+b}}\\sqrt{ {{m}} }$.",
+					"Le résultat est ${{eval:k-l}}+{{eval:a+b}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "Regroupe d'un côté les nombres, de l'autre les racines carrées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["3+2\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout regroupé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["5\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre sans racine carrée ne se regroupe pas avec les racines carrées."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["3+6\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe devant la seconde racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"k": "7",
+				"l": "3",
+				"m": "5"
+			},
+			"answers": ["4+6\\sqrt{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout regroupé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"k": "7",
+				"l": "3",
+				"m": "5"
+			},
+			"answers": ["10\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre sans racine carrée ne se regroupe pas avec les racines carrées."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"k": "7",
+				"l": "3",
+				"m": "5"
+			},
+			"answers": ["10+6\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe devant le second nombre sans racine carrée."
+			}
+		}
+	]
+}

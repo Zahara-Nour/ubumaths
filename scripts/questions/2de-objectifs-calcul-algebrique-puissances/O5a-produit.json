@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Réduire une expression littérale avec des puissances : cas 1",
+	"description": "Produit avec un exposant négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Réduis l'expression (${{L}}\\neq0$).\n\n$$\\left({{k}}{{L}}^{ {{a}} }\\right)^2\\times{{m}}{{L}}^{ -{{b}} }=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["2*a-b >= 2", "a+2-b != 0", "a+2-b != 1", "a+2 != 2*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^2*m}}{{L}}^{ {{eval:2*a-b}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*m}}{{L}}^{ {{eval:2*a-b}} }",
+							"label": "Nombre non élevé à la puissance",
+							"message": "L'exposant de la parenthèse porte aussi sur le nombre."
+						},
+						{
+							"answer": "{{eval:k^2*m}}{{L}}^{ {{eval:2*a+b}} }",
+							"label": "Signe oublié",
+							"message": "Attention au signe de l'exposant négatif."
+						},
+						{
+							"answer": "{{eval:k^2*m}}{{L}}^{ {{eval:a+2-b}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left({{k}}{{L}}^{ {{a}} }\\right)^2={{eval:k^2}}{{L}}^{ {{eval:2*a}} }$.",
+					"Les nombres : ${{eval:k^2}}\\times{{m}}={{eval:k^2*m}}$. Les exposants : ${{eval:2*a}}-{{b}}={{eval:2*a-b}}$.",
+					"Le résultat est ${{eval:k^2*m}}{{L}}^{ {{eval:2*a-b}} }$."
+				]
+			},
+			"hint": "Commence par la puissance du produit. Regroupe ensuite les nombres d'un côté et les puissances de la lettre de l'autre."
+		},
+		{
+			"statement": "Réduis l'expression (${{L}}\\neq0$).\n\n$${{m}}{{L}}^{ -{{b}} }\\times\\left({{k}}{{L}}^{ {{a}} }\\right)^3=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["3*a-b >= 2", "a+3-b != 0", "a+3-b != 1", "a+3 != 3*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^3*m}}{{L}}^{ {{eval:3*a-b}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*m}}{{L}}^{ {{eval:3*a-b}} }",
+							"label": "Nombre non élevé à la puissance",
+							"message": "L'exposant de la parenthèse porte aussi sur le nombre."
+						},
+						{
+							"answer": "{{eval:k^3*m}}{{L}}^{ {{eval:3*a+b}} }",
+							"label": "Signe oublié",
+							"message": "Attention au signe de l'exposant négatif."
+						},
+						{
+							"answer": "{{eval:k^3*m}}{{L}}^{ {{eval:a+3-b}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left({{k}}{{L}}^{ {{a}} }\\right)^3={{eval:k^3}}{{L}}^{ {{eval:3*a}} }$.",
+					"Les nombres : ${{eval:k^3}}\\times{{m}}={{eval:k^3*m}}$. Les exposants : ${{eval:3*a}}-{{b}}={{eval:3*a-b}}$.",
+					"Le résultat est ${{eval:k^3*m}}{{L}}^{ {{eval:3*a-b}} }$."
+				]
+			},
+			"hint": "Commence par la puissance du produit. Regroupe ensuite les nombres d'un côté et les puissances de la lettre de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"a": "3",
+				"m": "2",
+				"b": "1"
+			},
+			"answers": ["18x^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non élevé à la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"a": "3",
+				"m": "2",
+				"b": "1"
+			},
+			"answers": ["6x^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant de la parenthèse porte aussi sur le nombre."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"a": "3",
+				"m": "2",
+				"b": "1"
+			},
+			"answers": ["18x^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "3",
+				"a": "3",
+				"m": "2",
+				"b": "1"
+			},
+			"answers": ["18x^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"a": "2",
+				"m": "5",
+				"b": "1"
+			},
+			"answers": ["40x^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non élevé à la puissance",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"a": "2",
+				"m": "5",
+				"b": "1"
+			},
+			"answers": ["10x^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant de la parenthèse porte aussi sur le nombre."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"a": "2",
+				"m": "5",
+				"b": "1"
+			},
+			"answers": ["40x^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"a": "2",
+				"m": "5",
+				"b": "1"
+			},
+			"answers": ["40x^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		}
+	]
+}
