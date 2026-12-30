@@ -7,7 +7,8 @@ import { describe, it, expect } from 'vitest';
 import {
 	contentMatchesExtension,
 	imageBankSchema,
-	imagePathSchema
+	imagePathSchema,
+	storedPathSchema
 } from '#lib/server/admin/backup-images.ts';
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a]);
@@ -42,6 +43,28 @@ describe('chemin d’image', () => {
 
 	it('refuse un chemin trop long', () => {
 		expect(imagePathSchema.safeParse(`${'a/'.repeat(300)}b.png`).success).toBe(false);
+	});
+});
+
+describe('chemin d’un fichier à sauvegarder', () => {
+	it.each(['dossier/photo été.avif', 'notes+v2.txt', 'a/b/c.png', 'sans-extension'])(
+		'accepte %s : tout ce que le compartiment contient se sauvegarde',
+		(path) => {
+			expect(storedPathSchema.safeParse(path).success).toBe(true);
+		}
+	);
+
+	it.each([
+		'../secret.png',
+		'a/../b.png',
+		'a/./b.png',
+		'/a.png',
+		'a//b.png',
+		'a\\b.png',
+		'a\u0000b',
+		''
+	])('refuse %s', (path) => {
+		expect(storedPathSchema.safeParse(path).success).toBe(false);
 	});
 });
 

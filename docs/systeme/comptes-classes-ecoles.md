@@ -27,7 +27,7 @@ couvre:
   - 'src/routes/api/teacher/busy-day/**'
   - src/lib/utils/lesson-calendar.ts
   - 'src/routes/(public)/agenda/**'
-  - 'src/lib/server/validation/{classes,schools,school-config,admin,backup,question-backup}.ts'
+  - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/routes/api/admin/backup/**'
   - 'src/routes/api/admin/questions/backup/**'
   - 'src/lib/components/admin/**'
@@ -35,7 +35,7 @@ couvre:
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
   - src/lib/utils/student-deletion.ts
-  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,bank-archive,bank-backup-client,class-lessons,class-holidays}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,bank-archive,bank-backup-client,question-backup-format,class-lessons,class-holidays}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
@@ -633,31 +633,47 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
     (`fetchQuestionPages`, `src/lib/utils/bank-backup-client.ts`) : la banque pèse ~45 Mo de texte,
     l'hébergeur plafonne une réponse d'un bloc.
   - Images : `GET /api/admin/backup/images?bank=exercises|questions` liste le compartiment
-    (`exercise-images`, `question-images`, dossiers parcourus), `GET …/images/file` rend un fichier,
-    `POST …/images` (formulaire, mot `RESTAURER`) remet une image **absente** : chemin et banque
-    validés par Zod (`imagePathSchema` : ni `..`, ni autre compartiment), contenu confronté à
-    l'extension, 4 Mo au plus, jamais d'écrasement (`src/lib/server/admin/backup-images.ts`). Une
-    image illisible pendant la sauvegarde l'arrête, avec son nom.
+    (`exercise-images`, `question-images`, dossiers parcourus, marqueur de dossier vide ignoré),
+    `GET …/images/file` rend un fichier (tout fichier du compartiment se sauvegarde, même s'il
+    n'est pas une image : `storedPathSchema` n'interdit que de sortir du compartiment ; type neutre,
+    jamais affiché). `POST …/images` (formulaire, mot `RESTAURER`) remet une image **absente**,
+    plus strictement : `imagePathSchema` (segments simples, extension d'image), contenu confronté à
+    l'extension, 4 Mo au plus, SVG seulement pour les exercices (qui en acceptent déjà au dépôt),
+    jamais d'écrasement (`src/lib/server/admin/backup-images.ts`). Un refus dit sa raison
+    (`ImageRefusal`). Une image illisible pendant la sauvegarde l'arrête, avec son nom.
   - Archive : assemblée et lue **dans le navigateur** (`src/lib/utils/bank-archive.ts`, jszip) :
     `sauvegarde.json` (banque, date, comptes), `donnees.json`, `images/<chemin>`. Une archive d'une
-    autre banque, abîmée, ou à qui il manque une image annoncée est refusée avant tout envoi. Pour
-    les exercices, `donnees.json` est le JSON de `exportBackupJSON`, inchangé ; un `.json` seul se
-    restaure toujours.
+    autre banque, abîmée, de plus de 500 Mo, ou à qui il manque une image annoncée est refusée avant
+    tout envoi. Pour les modèles, **tout le fichier** est validé avant le premier lot
+    (`questionBackupDefect`, schéma de `src/lib/utils/question-backup-format.ts`) : un modèle abîmé
+    au milieu ne laisse pas le début restauré. Pour les exercices, `donnees.json` est le JSON de
+    `exportBackupJSON`, inchangé ; un `.json` seul se restaure toujours.
   - Restauration : `POST /api/admin/questions/backup` par lots de 100 modèles et 3 Mo au plus
-    (`splitQuestionBackup`), format `chiphre-backup-modeles` validé par Zod
-    (`src/lib/server/validation/question-backup.ts`) : un lot invalide n'écrit rien.
-    `POST …/backup/preview` compare d'abord les identifiants du fichier à la base, sans écrire.
+    (`splitQuestionBackup`), format `chiphre-backup-modeles` revalidé par Zod côté serveur : un lot
+    invalide n'écrit rien, et la page s'arrête là. `POST …/backup/preview` compare d'abord les
+    identifiants du fichier à la base, sans écrire.
     « Remplacer » remet contenu **et** rangement comme dans le fichier (un point ajouté depuis est
     retiré), dans l'ordre que les règles de la base imposent : retirer les points en trop, écrire le
-    modèle, poser les points qui manquent. Nœud disparu ou archivé : un modèle neuf revient sans
-    rangement ni points, un modèle présent garde son rangement ; point disparu ou refusé par
-    `question_template_points_check_rules` : signalé, le modèle revient sans lui. Auteur disparu (ou
-    élève) : un modèle neuf revient sans auteur, un modèle présent garde le sien. Chaque écriture
-    relit ses lignes (`.select()`).
+    modèle, poser les points qui manquent ; si la base refuse le modèle, les points retirés sont
+    remis. `updated_at` est réécrit par la base (date du jour), pas `created_at`.
+    Nœud disparu ou archivé : un modèle neuf revient sans rangement ni points, un modèle présent
+    garde son rangement ; point disparu ou refusé par `question_template_points_check_rules` :
+    signalé, le modèle revient sans lui. Auteur disparu (ou élève) : un modèle neuf revient sans
+    auteur, un modèle présent garde le sien. Panne passagère pendant les rattachements d'un modèle
+    neuf : il est retiré et compté en échec, pour qu'une relance en « garder » le reprenne en entier
+    (présent, il serait « gardé » sans ses points). Chaque écriture relit ses lignes (`.select()`).
+  - **Le fichier n'est pas repassé par le schéma de l'éditeur** (décision à confirmer par David,
+    signalée par l'audit de sécurité du 2026-12-30) : une sauvegarde rend ce qu'elle a pris. Mesuré
+    sur la base locale, 2 modèles sur 7 132 seraient refusés par l'éditeur d'aujourd'hui (plus de
+    50 variations, énoncé vide) ; ils reviennent, avec un avertissement « l'éditeur le refuserait »
+    dans le bilan. Conséquence : restaurer en « remplacer » une archive retouchée à la main publie
+    son contenu tel quel ; seul l'admin le peut, après avoir tapé `RESTAURER`.
+  - Accès : six routes, admin seul, refus avant toute lecture et sans client service
+    (`tests/integration/sauvegarde-banques-acces.test.ts`, vraies sessions prof, élève, visiteur).
   - Mesuré le 2026-12-30 sur la base locale (7 132 modèles, 254 images) : sauvegarde 7 s, archive
     de 13,6 Mo ; « remplacer » toute la banque par elle-même : 72 lots, rien de changé.
   - Tests : `tests/integration/sauvegarde-modeles-questions.test.ts` (règles de la base et stockage
-    pour de vrai), `src/lib/utils/__tests__/bank-archive.test.ts`,
+    pour de vrai, panne simulée au milieu), `src/lib/utils/__tests__/bank-archive.test.ts`,
     `src/lib/server/admin/__tests__/backup-images.test.ts`.
 - Page `src/routes/(protected)/dashboard/admin/settings/+page.svelte` : version de l'application et
   carte de configuration des signalements de bugs. Le réglage de numérotation des listes, qui ne
@@ -864,6 +880,9 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `Reply-To`. Aucun jeton Gmail du prof n'est nécessaire. 503 si Brevo n'est pas configuré.
 - **Import d'élèves** : réservé à l'admin. Les e-mails sont mis en minuscules ; les codes de classe
   inconnus sont ignorés sans message.
+- **Archive des modèles de questions** : aucune donnée d'élève ; elle porte l'identifiant (UUID) de
+  l'auteur de chaque modèle, prof ou admin, et les chemins d'images d'exercices commencent par
+  l'identifiant du prof. À garder comme un fichier privé.
 - **Sauvegarde** : le fichier exporté contient les exercices privés du prof, ses liens de
   partage (jetons) et des e-mails (auteurs des exercices, comptes qui ont
   mis un favori). La restauration exige de taper `RESTAURER`, refuse un fichier de plus de 50 Mo,

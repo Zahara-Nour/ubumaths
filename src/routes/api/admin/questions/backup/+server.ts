@@ -15,7 +15,7 @@ import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import { assertTypedConfirmation } from '#lib/server/confirmAction.ts';
 import { exportQuestionPage, restoreQuestionBatch } from '#lib/server/admin/question-backup.ts';
 import { isBackupSizeValid, getMaxFileSizeDisplay } from '#lib/server/validation/backup.ts';
-import { questionRestoreOptionsSchema } from '#lib/server/validation/question-backup.ts';
+import { questionRestoreOptionsSchema } from '#lib/utils/question-backup-format.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/questions/backup/+server');

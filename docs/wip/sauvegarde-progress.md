@@ -5,17 +5,18 @@
 _Mis à jour le 2026-12-30, avant toute PR._
 
 - **État** : lot A (les deux banques sur la page admin) codé sur `feat/sauvegarde`, phase 0 validée
-  par David le 2026-12-30 ; tests verts, rendu vérifié à l'écran sur la base locale ; revues
-  `code-reviewer` et `security-auditor` lancées, PR pas encore ouverte. Lot B (nuit) : phase 0 pas
-  validée, aucun code.
-- **Prochaine action** : traiter les findings des deux revues, ouvrir la PR, `pnpm pr:merger`. Puis
+  par David le 2026-12-30 ; tests verts, rendu vérifié à l'écran sur la base locale, revues
+  `code-reviewer` et `security-auditor` traitées ; PR ouverte, CI en cours. Lot B (nuit) : phase 0
+  pas validée, aucun code.
+- **Prochaine action** : merger la PR dès la CI verte (`pnpm pr:merger`), réécrire ce bloc. Puis
   lot B : reposer les quatre questions ouvertes, une par message.
-- **En attente de David** : rien pour le lot A (pas de migration, rien à lancer en prod ; la page
-  sera utilisable après le prochain `deploy:prod`, sur sa demande). Lot B : les quatre questions.
+- **En attente de David** : (1) confirmer ou non que la restauration ne repasse PAS les modèles par
+  le schéma de l'éditeur (section « Lot A », point « à confirmer ») ; (2) lot B : les quatre
+  questions. Rien à lancer en prod : la page servira après le prochain `deploy:prod`, sur sa demande.
 - **Pièges en cours** : la restauration ne s'essaie que sur la base LOCALE, jamais en prod ; l'essai
   « remplacer » du 2026-12-30 a réécrit `updated_at` de tous les modèles de la base locale. Lot B :
   la procédure à trois fichiers de septembre ne suffit plus telle quelle.
-- **Worktree / branche** : `../ubumaths-wt-sauvegarde`, `feat/sauvegarde` ; serveur de dev sur 5177.
+- **Worktree / branche** : `../ubumaths-wt-sauvegarde`, `feat/sauvegarde`.
 
 ## Pourquoi
 
@@ -92,6 +93,16 @@ David le jour même, journal créé à sa demande le 2026-12-24.
 - Vérifié à l'écran le 2026-12-30 (base locale, page réelle, Chrome sans tête) : sauvegarde de
   7 132 modèles et 254 images en 7 s (13,6 Mo) ; un modèle et une image supprimés exprès reviennent
   à l'identique ; archive des exercices : 532 exercices, 95 images ; 0 erreur de console.
+- Revues du 2026-12-30, toutes traitées : accès des six routes testé par de vraies sessions ; tout
+  le fichier validé avant le premier lot ; panne au milieu des rattachements → modèle neuf retiré
+  et relançable ; points remis si « remplacer » est refusé ; marqueur de dossier vide ignoré et tout
+  fichier du compartiment sauvegardé ; SVG remis seulement côté exercices ; page tolérante à un
+  stockage illisible. Non fait, assumé : références relues à chaque lot (72 lots, mesuré court).
+- **À confirmer par David** : l'audit de sécurité demandait de repasser chaque modèle restauré par
+  le schéma de l'éditeur. Non fait : 2 modèles réels sur 7 132 (un publié à plus de 50 variations,
+  un à énoncé vide) ne reviendraient plus. À la place, ils reviennent avec un avertissement dans le
+  bilan. Si David préfère le refus, c'est `editorRefusal` dans `question-backup.ts` : passer de
+  l'avertissement à l'échec.
 
 ## Phase 0 du lot B (nuit) proposée, PAS validée par David
 

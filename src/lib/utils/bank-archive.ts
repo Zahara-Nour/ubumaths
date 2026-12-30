@@ -11,10 +11,11 @@
  */
 
 import JSZip from 'jszip';
-import type {
-	QuestionBackup,
-	QuestionRestoreResult
-} from '#lib/server/validation/question-backup.ts';
+import {
+	questionTemplateRecordSchema,
+	type QuestionBackup,
+	type QuestionRestoreResult
+} from '#lib/utils/question-backup-format.ts';
 
 // ============================================================================
 // TYPES
@@ -58,6 +59,12 @@ export const QUESTION_BATCH_BYTES = 3_000_000;
 
 /** Modèles par envoi : chacun coûte plusieurs écritures, l'envoi doit finir à temps */
 export const QUESTION_BATCH_RECORDS = 100;
+
+/** Archive la plus lourde que la page accepte de lire (celle de la banque pèse ~15 Mo) */
+export const MAX_ARCHIVE_BYTES = 500 * 1024 * 1024;
+
+/** Fichiers au plus dans une archive : au-delà, ce n'est pas une sauvegarde de banque */
+const MAX_ARCHIVE_ENTRIES = 100_000;
 
 // ============================================================================
 // FONCTIONS — archive
@@ -107,11 +114,18 @@ export async function readBankArchive(
 	file: Blob | ArrayBuffer | Uint8Array,
 	bank: ArchiveBank
 ): Promise<BankArchive> {
+	const size = file instanceof Blob ? file.size : file.byteLength;
+	if (size > MAX_ARCHIVE_BYTES) {
+		throw new Error('Fichier trop volumineux pour une sauvegarde de banque (500 Mo au plus)');
+	}
 	let zip: JSZip;
 	try {
 		zip = await JSZip.loadAsync(file);
 	} catch {
 		throw new Error('Fichier illisible : ce n’est pas une archive de sauvegarde');
+	}
+	if (Object.keys(zip.files).length > MAX_ARCHIVE_ENTRIES) {
+		throw new Error('Archive refusée : trop de fichiers pour une sauvegarde de banque');
 	}
 	const manifestText = await zip.file(MANIFEST_FILE)?.async('string');
 	const dataText = await zip.file(DATA_FILE)?.async('string');
@@ -181,6 +195,32 @@ export function questionRecords(backup: unknown): Record<string, unknown>[] | nu
 	const records = backup.data.question_templates;
 	if (!Array.isArray(records) || !records.every(isRecord)) return null;
 	return records;
+}
+
+/**
+ * Tout le fichier est-il lisible par la restauration ? À vérifier AVANT le premier envoi : un
+ * modèle abîmé au milieu ne doit pas laisser le début restauré.
+ *
+ * @returns `null` si oui, sinon le premier défaut, en français
+ */
+export function questionBackupDefect(backup: unknown): string | null {
+	const records = questionRecords(backup);
+	if (!records || !isRecord(backup)) return 'les modèles ne s’y lisent pas';
+	if (backup.format !== 'chiphre-backup-modeles' || backup.version !== '1.0') {
+		return 'ce n’est pas une sauvegarde de modèles de questions';
+	}
+	const seen = new Set<unknown>();
+	for (const [index, record] of records.entries()) {
+		const parsed = questionTemplateRecordSchema.safeParse(record);
+		if (!parsed.success) {
+			const issue = parsed.error.issues[0];
+			const title = typeof record.title === 'string' ? ` « ${record.title.slice(0, 60)} »` : '';
+			return `modèle n° ${index + 1}${title} abîmé (${issue.path.join('.') || 'forme'} : ${issue.message})`;
+		}
+		if (seen.has(parsed.data.id)) return `modèle n° ${index + 1} en double (${parsed.data.id})`;
+		seen.add(parsed.data.id);
+	}
+	return null;
 }
 
 /**

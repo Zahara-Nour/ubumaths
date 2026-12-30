@@ -36,7 +36,7 @@ import {
 	QUESTION_BACKUP_FORMAT,
 	QUESTION_BACKUP_VERSION,
 	type QuestionTemplateBackupRecord
-} from '#lib/server/validation/question-backup.ts';
+} from '#lib/utils/question-backup-format.ts';
 import {
 	cleanupAllTestData,
 	createServiceRoleClient
@@ -152,7 +152,7 @@ async function resetTemplates() {
 				title: `${TAG} rangé`,
 				status: 'published',
 				classification_node_id: spots[0].node,
-				test_specs: [{ seed: 1 }]
+				description: 'Décor du test'
 			},
 			{ ...row, id: draftId, title: `${TAG} brouillon`, status: 'draft' }
 		])
@@ -240,7 +240,7 @@ describe('sauvegarder la banque de modèles', () => {
 			classification_node_id: spots[0].node,
 			point_ids: [spots[0].point],
 			variations: [{ statement: 'Combien font 2 + 2 ?' }],
-			test_specs: [{ seed: 1 }]
+			description: 'Décor du test'
 		});
 	});
 
@@ -500,6 +500,91 @@ describe('restaurer : ce qui ne peut pas revenir est signalé', () => {
 	});
 });
 
+describe('restaurer : une panne au milieu ne laisse rien à moitié', () => {
+	/** Le client service, sauf que poser un point échoue comme une coupure (erreur sans code) */
+	function withBrokenPointInserts(): typeof service {
+		return new Proxy(service, {
+			get(target, property, receiver) {
+				if (property !== 'from') return Reflect.get(target, property, receiver);
+				return (table: string) => {
+					const builder = target.from(table as 'question_template_points');
+					if (table !== 'question_template_points') return builder;
+					return new Proxy(builder, {
+						get(inner, key, innerReceiver) {
+							if (key !== 'insert') return Reflect.get(inner, key, innerReceiver);
+							return () => ({
+								select: async () => ({ data: null, error: { message: 'coupure réseau' } })
+							});
+						}
+					});
+				};
+			}
+		});
+	}
+
+	it('rattachements coupés : le modèle neuf n’est pas gardé à moitié, la relance le finit', async () => {
+		await must(service.from('question_templates').delete().eq('id', rangedId));
+
+		const cut = await restoreQuestionBatch(
+			withBrokenPointInserts(),
+			batchOf(savedRecord(rangedId)),
+			{
+				conflict_strategy: 'skip'
+			}
+		);
+
+		expect(cut.success).toBe(false);
+		expect(cut.stats.question_templates).toMatchObject({ imported: 0, failed: 1 });
+		expect(cut.stats.points.restored).toBe(0);
+		expect(cut.errors[0].error).toContain('relancer le fichier');
+		expect(await inBase(rangedId)).toBeNull();
+
+		// Relancé en « garder », le même fichier finit le travail
+		const again = await restore([savedRecord(rangedId)]);
+		expect(again.success).toBe(true);
+		expect(await inBase(rangedId)).toMatchObject({ node: spots[0].node, points: [spots[0].point] });
+	});
+
+	it('remplacement refusé par la base : les points retirés pour lui sont remis', async () => {
+		// Le modèle porte un point que le fichier n'a pas ; le fichier porte un type que la base refuse
+		const record = { ...savedRecord(rangedId), type: 'type_inconnu', point_ids: [] };
+
+		const result = await restore([record], 'replace');
+
+		expect(result.success).toBe(false);
+		expect(result.stats.question_templates).toMatchObject({ replaced: 0, failed: 1 });
+		expect(result.stats.points.removed).toBe(0);
+		expect(await inBase(rangedId)).toMatchObject({
+			title: `${TAG} rangé`,
+			node: spots[0].node,
+			points: [spots[0].point]
+		});
+	});
+
+	it('point en double dans le fichier : posé une fois, sans échec', async () => {
+		await must(service.from('question_templates').delete().eq('id', rangedId));
+		const record = savedRecord(rangedId);
+		record.point_ids = [spots[0].point, spots[0].point];
+
+		const result = await restore([record]);
+
+		expect(result.stats.points).toMatchObject({ restored: 1, failed: 0 });
+		expect(result.warnings).toEqual([]);
+	});
+
+	it('modèle que l’éditeur refuserait aujourd’hui : il revient, et le bilan le dit', async () => {
+		await must(service.from('question_templates').delete().eq('id', draftId));
+		const record = { ...savedRecord(draftId), variations: [{ ancien: 'format' }] };
+
+		const result = await restore([record]);
+
+		expect(result.stats.question_templates.imported).toBe(1);
+		expect(result.warnings).toHaveLength(1);
+		expect(result.warnings[0].message).toContain('l’éditeur le refuserait');
+		expect(await inBase(draftId)).not.toBeNull();
+	});
+});
+
 describe('restaurer : fichier refusé avant toute écriture', () => {
 	it('fichier d’un autre format', async () => {
 		await must(service.from('question_templates').delete().eq('id', rangedId));
@@ -567,6 +652,33 @@ describe('images de la banque', () => {
 			'ne correspond pas'
 		);
 		expect(await downloadBankImage(service, 'questions', fake)).toBeNull();
+	});
+
+	it('ignore le marqueur de dossier vide, et sauvegarde un fichier qui n’est pas une image', async () => {
+		const bucket = service.storage.from(IMAGE_BANK_BUCKETS.questions);
+		const notes = `${IMAGE_FOLDER}/vide/notes+v2.txt`;
+		await bucket.upload(`${IMAGE_FOLDER}/vide/.emptyFolderPlaceholder`, new Uint8Array([0]));
+		await bucket.upload(notes, new TextEncoder().encode('note'), { contentType: 'text/plain' });
+
+		const mine = (await listBankImages(service, 'questions'))
+			.map((i) => i.path)
+			.filter((path) => path.startsWith(`${IMAGE_FOLDER}/vide/`));
+		const read = await downloadBankImage(service, 'questions', notes);
+		await bucket.remove([`${IMAGE_FOLDER}/vide/.emptyFolderPlaceholder`, notes]);
+
+		expect(mine).toEqual([notes]);
+		// Jamais servi comme une page : type neutre
+		expect(read?.contentType).toBe('application/octet-stream');
+		expect(await read?.blob.text()).toBe('note');
+	});
+
+	it('ne remet pas un SVG dans la banque de questions', async () => {
+		const svg = new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"></svg>');
+
+		await expect(
+			restoreBankImage(service, 'questions', `${IMAGE_FOLDER}/dessin.svg`, svg)
+		).rejects.toThrow('SVG');
+		expect(await downloadBankImage(service, 'questions', `${IMAGE_FOLDER}/dessin.svg`)).toBeNull();
 	});
 
 	it('rend null pour une image qui n’existe pas', async () => {

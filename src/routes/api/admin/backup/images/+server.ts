@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import { assertTypedConfirmation } from '#lib/server/confirmAction.ts';
 import {
-	MAX_RESTORE_IMAGE_BYTES,
+	ImageRefusal,
 	imageBankSchema,
 	imagePathSchema,
 	listBankImages,
@@ -23,6 +23,8 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 const logger = createServerLogger('api/admin/backup/images/+server');
 
 const RESTORE_CONFIRM_KEYWORD = 'RESTAURER';
+
+const HARD_LIMIT_BYTES = 10 * 1024 * 1024;
 
 const listQuerySchema = z.object({ bank: imageBankSchema });
 
@@ -66,16 +68,16 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	const file = form.get('file');
 	if (!(file instanceof File)) throw error(400, 'Image manquante');
-	if (file.size === 0 || file.size > MAX_RESTORE_IMAGE_BYTES) {
-		throw error(413, 'Image vide ou trop lourde (4 Mo au plus)');
-	}
+	// Au-delà, l'hébergeur a déjà refusé la requête ; la borne exacte est dans `restoreBankImage`
+	if (file.size > HARD_LIMIT_BYTES) throw error(413, 'Image trop lourde');
 
 	const bytes = new Uint8Array(await file.arrayBuffer());
 	try {
 		const outcome = await restoreBankImage(supabase, fields.data.bank, fields.data.path, bytes);
 		return Response.json({ outcome });
 	} catch (err) {
+		if (err instanceof ImageRefusal) throw error(422, err.message);
 		logger.error(`Image ${fields.data.path} non remise :`, err);
-		throw error(422, 'Image refusée : contenu inattendu ou écriture impossible');
+		throw error(500, 'Image non remise : écriture impossible');
 	}
 };

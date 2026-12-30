@@ -4,7 +4,9 @@
  * Le fichier porte les modèles (brouillons compris), leur nœud de rangement et leurs points du
  * programme. Les images voyagent à côté, dans l'archive (`backup-images.ts`).
  *
- * @module server/validation/question-backup
+ * Sans dépendance au serveur : la page admin valide tout le fichier avant le premier envoi.
+ *
+ * @module utils/question-backup-format
  */
 
 import { z } from 'zod';
@@ -55,7 +57,12 @@ export const questionTemplateRecordSchema = z.object({
 	created_at: timestamp,
 	updated_at: timestamp,
 	classification_node_id: uuid.nullable().optional(),
-	point_ids: z.array(uuid).max(200).default([])
+	/** Sans doublon : la clé (modèle, point) refuserait le second */
+	point_ids: z
+		.array(uuid)
+		.max(50)
+		.default([])
+		.transform((ids) => [...new Set(ids)])
 });
 
 export const questionBackupSchema = z.object({

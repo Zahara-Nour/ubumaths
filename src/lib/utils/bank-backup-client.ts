@@ -4,7 +4,7 @@
  */
 
 import type { ArchiveBank, ArchiveImage } from '#lib/utils/bank-archive.ts';
-import type { QuestionBackup } from '#lib/server/validation/question-backup.ts';
+import type { QuestionBackup } from '#lib/utils/question-backup-format.ts';
 
 // ============================================================================
 // TYPES

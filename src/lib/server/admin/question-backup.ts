@@ -20,6 +20,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Json } from '#lib/types/database.ts';
 import { fetchAllPages } from '#lib/server/admin/backup-pages.ts';
+import { createQuestionTemplateSchema } from '#lib/server/validation/questions.ts';
 import {
 	EXPORT_PAGE_SIZE,
 	QUESTION_BACKUP_FORMAT,
@@ -31,7 +32,7 @@ import {
 	type QuestionRestorePreview,
 	type QuestionRestoreResult,
 	type QuestionTemplateBackupRecord
-} from '#lib/server/validation/question-backup.ts';
+} from '#lib/utils/question-backup-format.ts';
 
 // ============================================================================
 // TYPES
@@ -295,38 +296,114 @@ function nodeRefusal(
 	return null;
 }
 
+/**
+ * La base a-t-elle REFUSÉ l'écriture (contrainte, clé, règle d'un déclencheur) ? Relancer ne
+ * changerait rien. Tout le reste (panne, coupure) est passager : à relancer.
+ */
+function isRuleRefusal(error: { code?: string | null } | null): boolean {
+	const code = error?.code ?? '';
+	return code.startsWith('23') || code.startsWith('P0') || code === '42501';
+}
+
+/** Ce que l'éditeur de modèles dirait de cet enregistrement ; `null` s'il l'accepte */
+function editorRefusal(record: QuestionTemplateBackupRecord): string | null {
+	const parsed = createQuestionTemplateSchema.safeParse({
+		type: record.type,
+		title: record.title,
+		description: record.description,
+		variations: record.variations,
+		exerciseInstruction: record.exercise_instruction,
+		shared: record.shared,
+		defaultDisplayOptions: record.default_display_options,
+		options: record.options,
+		grades: record.grades,
+		classification_node_id: record.classification_node_id,
+		level: record.level,
+		status: record.status,
+		delay: record.delay,
+		testSpecs: record.test_specs
+	});
+	if (parsed.success) return null;
+	const issue = parsed.error.issues[0];
+	return `${issue.path.join('.') || 'modèle'} : ${issue.message}`;
+}
+
+/**
+ * Une sauvegarde rend ce qu'elle a pris, même un modèle que l'éditeur refuserait aujourd'hui
+ * (2 modèles sur 7 132 le 2026-12-30) : il revient, et le bilan le dit.
+ */
+function warnIfEditorWouldRefuse(
+	record: QuestionTemplateBackupRecord,
+	result: QuestionRestoreResult
+): void {
+	const refusal = editorRefusal(record);
+	if (refusal === null) return;
+	result.warnings.push({
+		record_id: record.id,
+		title: record.title,
+		message: `Revenu tel que dans le fichier, mais l’éditeur le refuserait aujourd’hui : ${refusal}`
+	});
+}
+
+/**
+ * Pose des points sur un modèle : d'un bloc, puis un par un si le bloc est refusé, pour nommer
+ * le point en cause.
+ *
+ * @returns `false` si une panne passagère a empêché une écriture (à relancer)
+ */
 async function addPoints(
 	supabase: Client,
 	record: QuestionTemplateBackupRecord,
 	pointIds: string[],
 	refs: References,
 	result: QuestionRestoreResult
-): Promise<void> {
+): Promise<boolean> {
+	const known: string[] = [];
 	for (const pointId of pointIds) {
-		if (!refs.points.has(pointId)) {
-			result.stats.points.failed += 1;
-			result.warnings.push({
-				record_id: record.id,
-				title: record.title,
-				message: `Point du programme ${pointId.slice(0, 8)} disparu : rattachement non remis`
-			});
+		if (refs.points.has(pointId)) {
+			known.push(pointId);
 			continue;
 		}
+		result.stats.points.failed += 1;
+		result.warnings.push({
+			record_id: record.id,
+			title: record.title,
+			message: `Point du programme ${pointId.slice(0, 8)} disparu : rattachement non remis`
+		});
+	}
+	if (known.length === 0) return true;
+
+	const block = await supabase
+		.from('question_template_points')
+		.insert(known.map((point_id) => ({ template_id: record.id, point_id })))
+		.select('point_id');
+	if (!block.error && (block.data ?? []).length === known.length) {
+		result.stats.points.restored += known.length;
+		return true;
+	}
+
+	let complete = true;
+	for (const pointId of known) {
 		const { data, error } = await supabase
 			.from('question_template_points')
 			.insert({ template_id: record.id, point_id: pointId })
 			.select('point_id');
-		if (error || (data ?? []).length !== 1) {
-			result.stats.points.failed += 1;
+		if (!error && (data ?? []).length === 1) {
+			result.stats.points.restored += 1;
+			continue;
+		}
+		result.stats.points.failed += 1;
+		if (isRuleRefusal(error)) {
 			result.warnings.push({
 				record_id: record.id,
 				title: record.title,
-				message: `Rattachement au point ${pointId.slice(0, 8)} refusé : ${error?.message ?? 'aucune ligne écrite'}`
+				message: `Rattachement au point ${pointId.slice(0, 8)} refusé : ${error?.message ?? 'règle de la base'}`
 			});
-			continue;
+		} else {
+			complete = false;
 		}
-		result.stats.points.restored += 1;
 	}
+	return complete;
 }
 
 async function insertTemplate(
@@ -355,18 +432,44 @@ async function insertTemplate(
 		});
 		return;
 	}
-	result.stats.question_templates.imported += 1;
 
 	if (refusal) {
+		result.stats.question_templates.imported += 1;
 		result.stats.points.failed += record.point_ids.length;
 		result.warnings.push({
 			record_id: record.id,
 			title: record.title,
 			message: `Revenu sans rangement ni points du programme : ${refusal}`
 		});
+		warnIfEditorWouldRefuse(record, result);
 		return;
 	}
-	await addPoints(supabase, record, record.point_ids, refs, result);
+
+	const pointsBefore = { ...result.stats.points };
+	const complete = await addPoints(supabase, record, record.point_ids, refs, result);
+	if (complete) {
+		result.stats.question_templates.imported += 1;
+		warnIfEditorWouldRefuse(record, result);
+		return;
+	}
+
+	// Panne au milieu des rattachements : le modèle qu'on vient d'écrire est retiré, pour qu'une
+	// relance le reprenne en entier (présent, « garder » ne le compléterait pas)
+	const undone = await supabase
+		.from('question_templates')
+		.delete()
+		.eq('id', record.id)
+		.select('id');
+	result.stats.points = pointsBefore;
+	result.stats.question_templates.failed += 1;
+	result.errors.push({
+		record_id: record.id,
+		title: record.title,
+		error:
+			!undone.error && (undone.data ?? []).length === 1
+				? 'Panne pendant les rattachements : modèle non restauré, relancer le fichier'
+				: 'Panne pendant les rattachements : modèle revenu SANS tous ses points, relancer en « remplacer »'
+	});
 }
 
 async function replaceTemplate(
@@ -381,6 +484,7 @@ async function replaceTemplate(
 	const refusal = nodeRefusal(wantedNode, currentNode, refs);
 
 	let missing: string[] = [];
+	let removed: string[] = [];
 	if (!refusal) {
 		const { data: links, error: readError } = await supabase
 			.from('question_template_points')
@@ -397,13 +501,15 @@ async function replaceTemplate(
 		missing = record.point_ids.filter((id) => !current.has(id));
 
 		if (extra.length > 0) {
-			const { data: removed, error: removeError } = await supabase
+			const { data: gone, error: removeError } = await supabase
 				.from('question_template_points')
 				.delete()
 				.eq('template_id', record.id)
 				.in('point_id', extra)
 				.select('point_id');
-			if (removeError || (removed ?? []).length !== extra.length) {
+			removed = (gone ?? []).map((g) => g.point_id);
+			if (removeError || removed.length !== extra.length) {
+				await putBack(supabase, record.id, removed);
 				result.stats.question_templates.failed += 1;
 				result.errors.push({
 					record_id: record.id,
@@ -412,11 +518,10 @@ async function replaceTemplate(
 				});
 				return;
 			}
-			result.stats.points.removed += extra.length;
 		}
 	}
 
-	// Sans `id` : la clé ne se réécrit pas
+	// Sans `id` : la clé ne se réécrit pas. `updated_at` est réécrit par la base (date du jour).
 	const { id: _id, ...columns } = contentColumns(record);
 	const content = { ...columns, ...author };
 	const { data, error } = await supabase
@@ -425,15 +530,20 @@ async function replaceTemplate(
 		.eq('id', record.id)
 		.select('id');
 	if (error || (data ?? []).length !== 1) {
+		// Le modèle n'a pas changé : les points retirés pour lui faire place sont remis
+		const back = await putBack(supabase, record.id, removed);
 		result.stats.question_templates.failed += 1;
 		result.errors.push({
 			record_id: record.id,
 			title: record.title,
-			error: error?.message ?? 'Aucune ligne écrite'
+			error:
+				(error?.message ?? 'Aucune ligne écrite') +
+				(back ? '' : ' — et des points du programme retirés n’ont pas pu être remis')
 		});
 		return;
 	}
 	result.stats.question_templates.replaced += 1;
+	result.stats.points.removed += removed.length;
 
 	if (refusal) {
 		result.warnings.push({
@@ -441,9 +551,28 @@ async function replaceTemplate(
 			title: record.title,
 			message: `Contenu remplacé, rangement et points du programme laissés en place : ${refusal}`
 		});
+		warnIfEditorWouldRefuse(record, result);
 		return;
 	}
-	await addPoints(supabase, record, missing, refs, result);
+	const complete = await addPoints(supabase, record, missing, refs, result);
+	if (!complete) {
+		result.errors.push({
+			record_id: record.id,
+			title: record.title,
+			error: 'Panne pendant les rattachements : relancer le fichier en « remplacer »'
+		});
+	}
+	warnIfEditorWouldRefuse(record, result);
+}
+
+/** Remet des points retirés ; `true` si tous y sont de nouveau (ou s'il n'y avait rien à remettre) */
+async function putBack(supabase: Client, templateId: string, pointIds: string[]): Promise<boolean> {
+	if (pointIds.length === 0) return true;
+	const { data, error } = await supabase
+		.from('question_template_points')
+		.insert(pointIds.map((point_id) => ({ template_id: templateId, point_id })))
+		.select('point_id');
+	return !error && (data ?? []).length === pointIds.length;
 }
 
 /**

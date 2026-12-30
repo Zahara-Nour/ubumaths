@@ -29,6 +29,7 @@
 		assembleQuestionBackup,
 		buildBankArchive,
 		mergeQuestionResults,
+		questionBackupDefect,
 		questionRecords,
 		readBankArchive,
 		splitQuestionBackup,
@@ -46,12 +47,12 @@
 		QuestionBackupStats,
 		QuestionRestorePreview,
 		QuestionRestoreResult
-	} from '#lib/server/validation/question-backup.ts';
+	} from '#lib/utils/question-backup-format.ts';
 
 	interface Props {
 		stats: QuestionBackupStats;
 		/** Fichiers du compartiment d'images des questions */
-		imageCount: number;
+		imageCount: number | null;
 	}
 
 	interface Step {
@@ -101,7 +102,7 @@
 			});
 			const backup = assembleQuestionBackup(pages);
 
-			step = { label: 'Lecture des images', done: 0, total: imageCount };
+			step = { label: 'Lecture des images', done: 0, total: imageCount ?? 0 };
 			const images = await fetchBankImages('questions', (done, total) => {
 				step = { label: 'Lecture des images', done, total };
 			});
@@ -140,7 +141,8 @@
 		try {
 			const read = await readBankArchive(file, 'questions');
 			const records = questionRecords(read.data);
-			if (!records) throw new Error('Archive refusée : les modèles ne s’y lisent pas');
+			const defect = questionBackupDefect(read.data);
+			if (!records || defect) throw new Error(`Archive refusée, rien n’a été écrit : ${defect}`);
 
 			const ids = records.map((r) => r.id).filter((id): id is string => typeof id === 'string');
 			const response = await fetch('/api/admin/questions/backup/preview', {
@@ -193,7 +195,12 @@
 					const body = await response.json().catch(() => ({}));
 					throw new Error(body.message || 'Erreur lors de la restauration');
 				}
-				results.push(await response.json());
+				const batchResult: QuestionRestoreResult = await response.json();
+				// Lot refusé en bloc (fichier invalide) : on s'arrête là, sans écrire la suite
+				if (batchResult.errors.some((e) => e.record_id === '')) {
+					throw new Error(batchResult.errors[0].error);
+				}
+				results.push(batchResult);
 				// Affiché au fur et à mesure : une panne au milieu laisse voir ce qui est déjà revenu
 				result = mergeQuestionResults(results);
 				sent += questionRecords(batch)?.length ?? 0;
@@ -243,7 +250,12 @@
 			La sauvegarde contiendra <strong>{stats.question_templates} modèles</strong>
 			({stats.published} publiés),
 			<strong>{stats.question_template_points} rattachements</strong>
-			aux points du programme et <strong>{imageCount} images</strong>.
+			aux points du programme et
+			<strong
+				>{imageCount === null
+					? 'les images (nombre illisible pour l’instant)'
+					: `${imageCount} images`}</strong
+			>.
 		</p>
 
 		<Button onclick={save} disabled={busy}>
@@ -308,7 +320,7 @@
 							? `${preview.present} modèles seront remplacés (${preview.present_published} publiés) et ${preview.absent} reviendront.`
 							: `${preview.absent} modèles reviendront ; les ${preview.present} qui existent déjà ne seront pas touchés.`}
 						confirmLabel="Restaurer"
-						successMessage="Restauration terminée"
+						successMessage="Restauration finie : voir le bilan"
 					>
 						{#snippet trigger(props)}
 							<Button {...props} disabled={busy}>

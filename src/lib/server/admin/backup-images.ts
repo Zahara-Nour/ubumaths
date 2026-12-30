@@ -55,9 +55,27 @@ const CONTENT_TYPES: Record<string, string> = {
 
 export const imageBankSchema = z.enum(['exercises', 'questions']);
 
+/** Marqueur de dossier vide du stockage : ce n'est pas un fichier de la banque */
+const FOLDER_PLACEHOLDER = '.emptyFolderPlaceholder';
+
 /**
- * Chemin d'un fichier dans son compartiment : segments simples, jamais `..`, `.` ni segment vide,
- * extension d'image connue.
+ * Chemin d'un fichier À LIRE : tout ce que le compartiment contient se sauvegarde, pourvu que le
+ * chemin n'en sorte pas (ni `..`, ni `.`, ni segment vide, ni barre inverse, ni caractère de
+ * contrôle).
+ */
+export const storedPathSchema = z
+	.string()
+	.min(1)
+	.max(1000)
+	.refine(
+		(path) =>
+			!/[\\\u0000-\u001f\u007f]/.test(path) &&
+			path.split('/').every((segment) => segment !== '' && segment !== '.' && segment !== '..'),
+		'Chemin de fichier invalide'
+	);
+
+/**
+ * Chemin d'une image À REMETTRE, plus strict : segments simples, extension d'image connue.
  */
 export const imagePathSchema = z
 	.string()
@@ -68,7 +86,13 @@ export const imagePathSchema = z
 			path.split('/').every((segment) => /^[A-Za-z0-9_][A-Za-z0-9._ ()-]{0,199}$/.test(segment)),
 		'Chemin d’image invalide'
 	)
-	.refine((path) => extensionOf(path) in CONTENT_TYPES, 'Ce fichier n’est pas une image connue');
+	.refine(
+		(path) => extensionOf(path) in CONTENT_TYPES,
+		'Ce fichier n’est pas une image connue : il ne peut pas être remis par cette page'
+	);
+
+/** Une image que la page refuse de remettre ; son message se montre à l'admin */
+export class ImageRefusal extends Error {}
 
 // ============================================================================
 // FONCTIONS
@@ -124,6 +148,7 @@ export async function listBankImages(supabase: Client, bank: ImageBank): Promise
 			const entries = data ?? [];
 			for (const entry of entries) {
 				const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+				if (entry.name === FOLDER_PLACEHOLDER) continue;
 				// Un dossier n'a pas d'identifiant
 				if (entry.id === null) {
 					await walk(path, depth + 1);
@@ -149,7 +174,10 @@ export async function downloadBankImage(
 ): Promise<{ blob: Blob; contentType: string } | null> {
 	const { data, error } = await supabase.storage.from(IMAGE_BANK_BUCKETS[bank]).download(path);
 	if (error || !data) return null;
-	return { blob: data, contentType: CONTENT_TYPES[extensionOf(path)] };
+	return {
+		blob: data,
+		contentType: CONTENT_TYPES[extensionOf(path)] ?? 'application/octet-stream'
+	};
 }
 
 async function imageExists(supabase: Client, bank: ImageBank, path: string): Promise<boolean> {
@@ -167,7 +195,7 @@ async function imageExists(supabase: Client, bank: ImageBank, path: string): Pro
  * Remet une image à sa place si elle n'y est plus.
  *
  * @returns `restored` si elle a été écrite, `kept` si une image occupait déjà ce chemin
- * @throws si le contenu n'est pas l'image annoncée, ou si l'écriture échoue
+ * @throws `ImageRefusal` si le contenu n'est pas l'image annoncée ; une autre erreur si l'écriture échoue
  */
 export async function restoreBankImage(
 	supabase: Client,
@@ -175,11 +203,18 @@ export async function restoreBankImage(
 	path: string,
 	bytes: Uint8Array
 ): Promise<'restored' | 'kept'> {
-	if (bytes.length === 0 || bytes.length > MAX_RESTORE_IMAGE_BYTES) {
-		throw new Error('Image vide ou trop lourde (4 Mo au plus)');
+	if (bytes.length === 0) throw new ImageRefusal('Image vide');
+	if (bytes.length > MAX_RESTORE_IMAGE_BYTES) {
+		throw new ImageRefusal(
+			'Image de plus de 4 Mo : cette page ne peut pas la remettre, à déposer à la main'
+		);
+	}
+	// Un SVG peut porter du script : seule la banque qui en accepte déjà au dépôt en reprend
+	if (extensionOf(path) === 'svg' && bank !== 'exercises') {
+		throw new ImageRefusal('Les images SVG ne sont pas remises dans cette banque');
 	}
 	if (!contentMatchesExtension(path, bytes)) {
-		throw new Error('Le contenu ne correspond pas à l’extension du fichier');
+		throw new ImageRefusal('Le contenu ne correspond pas à l’extension du fichier');
 	}
 	if (await imageExists(supabase, bank, path)) return 'kept';
 

@@ -11,10 +11,10 @@ import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import {
 	downloadBankImage,
 	imageBankSchema,
-	imagePathSchema
+	storedPathSchema
 } from '#lib/server/admin/backup-images.ts';
 
-const fileQuerySchema = z.object({ bank: imageBankSchema, path: imagePathSchema });
+const fileQuerySchema = z.object({ bank: imageBankSchema, path: storedPathSchema });
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const { supabase } = await requireBackupAdmin(locals);

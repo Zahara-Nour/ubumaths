@@ -381,8 +381,8 @@
 			</Card.Title>
 			<Card.Description>
 				La sauvegarde complète (.zip) contient les {lore.learning.exercise}s et leurs
-				{data.exerciseImageCount} images ; elle se restaure ici, comme le JSON seul. Le SQL est pour backup
-				technique.
+				{data.exerciseImageCount ?? ''} images ; elle se restaure ici, comme le JSON seul. Le SQL est
+				pour backup technique.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>

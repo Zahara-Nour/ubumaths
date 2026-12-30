@@ -9,11 +9,12 @@ import JSZip from 'jszip';
 import {
 	buildBankArchive,
 	mergeQuestionResults,
+	questionBackupDefect,
 	questionRecords,
 	readBankArchive,
 	splitQuestionBackup
 } from '#lib/utils/bank-archive.ts';
-import { emptyQuestionRestoreResult } from '#lib/server/validation/question-backup.ts';
+import { emptyQuestionRestoreResult } from '#lib/utils/question-backup-format.ts';
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]);
 
@@ -147,5 +148,50 @@ describe('bilan de plusieurs envois', () => {
 		expect(merged.stats.points.restored).toBe(3);
 		expect(merged.warnings).toHaveLength(1);
 		expect(merged.errors).toHaveLength(1);
+	});
+});
+
+describe('fichier vérifié en entier avant le premier envoi', () => {
+	const record = (id: string, extra: Record<string, unknown> = {}) => ({
+		id,
+		type: 'fill_in_blanks',
+		title: 'Modèle',
+		status: 'published',
+		grades: ['6e'],
+		level: 1,
+		variations: [{ statement: 'Énoncé' }],
+		...extra
+	});
+	const file = (...records: unknown[]) => ({
+		format: 'chiphre-backup-modeles',
+		version: '1.0',
+		data: { question_templates: records }
+	});
+	const ID_A = '11111111-1111-4111-8111-111111111111';
+	const ID_B = '22222222-2222-4222-8222-222222222222';
+	const ID_C = '33333333-3333-4333-8333-333333333333';
+
+	it('accepte un fichier sain', () => {
+		expect(questionBackupDefect(file(record(ID_A), record(ID_B)))).toBeNull();
+	});
+
+	it('nomme le modèle abîmé, même au milieu du fichier', () => {
+		const defect = questionBackupDefect(
+			file(record(ID_A), record(ID_B, { title: 'Sans variation', variations: [] }), record(ID_C))
+		);
+		expect(defect).toContain('modèle n° 2 « Sans variation » abîmé');
+	});
+
+	it('refuse un identifiant en double', () => {
+		expect(questionBackupDefect(file(record(ID_A), record(ID_A)))).toContain('en double');
+	});
+
+	it('refuse la sauvegarde d’une autre banque', () => {
+		expect(questionBackupDefect({ format: 'chiphre-backup', version: '1.0', data: {} })).toBe(
+			'les modèles ne s’y lisent pas'
+		);
+		expect(questionBackupDefect({ ...file(record(ID_A)), format: 'chiphre-backup' })).toContain(
+			'pas une sauvegarde de modèles'
+		);
 	});
 });

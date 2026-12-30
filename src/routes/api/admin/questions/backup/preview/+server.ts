@@ -7,7 +7,7 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireBackupAdmin } from '#lib/server/admin/backup-access.ts';
 import { previewQuestionRestore } from '#lib/server/admin/question-backup.ts';
-import { questionPreviewSchema } from '#lib/server/validation/question-backup.ts';
+import { questionPreviewSchema } from '#lib/utils/question-backup-format.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/questions/backup/preview/+server');
