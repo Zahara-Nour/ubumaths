@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : proposer les paquets du groupe « Coordonnées d'un vecteur », puis des trois suivants (groupes 1 et 2 validés).
-- **En attente de David** : la validation des paquets du groupe « Coordonnées d'un vecteur ».
+- **Prochaine action** : proposer les paquets du groupe « Longueurs et milieux », puis des deux suivants (groupes 1 à 3 validés).
+- **En attente de David** : la validation des paquets du groupe « Longueurs et milieux ».
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -157,7 +157,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 Pas pris : `89f3b8dd` et `35f4b5cb` (3e, questions de méthode), `d4db2207` et `6bd8366f` (approfondissements).
 
-**Coordonnées d'un vecteur : proposé le 2026-12-30, à valider.** 11 modèles à créer.
+**Coordonnées d'un vecteur : validé par David le 2026-12-30.** 11 modèles à créer.
 
 11. Lire les coordonnées d'un vecteur
     - M'entraîner : `22e8272e`, `583398f7`, O11a, O11b.
@@ -179,3 +179,26 @@ Pas pris : `89f3b8dd` et `35f4b5cb` (3e, questions de méthode), `d4db2207` et `
       O15c, CM = k AB ou AM = 2 AB − AC.
 
 `5a97d95a` sert aussi aux Préparations de 1re et de Tle spé : rien à y modifier.
+
+**Longueurs et milieux : proposé le 2026-12-30, à valider.** 9 modèles à créer.
+
+16. Calculer la norme d'un vecteur
+    - M'entraîner : `cf08f061`, O16a, O16b.
+    - Me tester, à créer, même énoncé (« valeur exacte, sous la forme la plus simple ») : O16a, résultat entier ou racine qui
+      ne se simplifie pas ; O16b, racine à simplifier.
+17. Calculer la distance entre deux points
+    - M'entraîner : `576e8aed` (contient aussi isocèle, cercle et médiatrice), O17a, O17b.
+    - Me tester, à créer, même énoncé et même découpage : O17a, résultat entier ou racine qui ne se simplifie pas ; O17b,
+      racine à simplifier. Coordonnées négatives dans les deux.
+18. Calculer les coordonnées du milieu
+    - M'entraîner : `59f818c4`, O18a.
+    - Me tester, à créer : O18a, coordonnées entières de tous signes, résultat entier ou demi-entier.
+19. Retrouver une extrémité
+    - M'entraîner : `59f818c4`, O19a.
+    - Me tester, à créer : O19a, « I est le milieu de [AB] », ou « B est le symétrique de A par rapport à I ».
+20. Calculer le périmètre d'un polygone
+    - M'entraîner : `11bce2bf`, O20a à O20c.
+    - Me tester, à créer : O20a, longueurs données dans des unités différentes ; O20b, figure à angles droits où des
+      longueurs manquent ; O20c, triangle ou quadrilatère dans un repère.
+
+`cf08f061`, `576e8aed` et `59f818c4` servent aussi aux Préparations de 1re spé, `11bce2bf` à des grands prix : rien à y modifier.
