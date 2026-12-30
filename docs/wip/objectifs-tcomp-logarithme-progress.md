@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résoudre quand l'inconnue est en exposant » (Tle complémentaires)
 date: 2026-12-30
-status: en cours, étape 1
+status: en cours, étape 2
 ---
 
 # Objectifs du chapitre « Résoudre quand l'inconnue est en exposant : le logarithme » (Tle complémentaires)
@@ -10,9 +10,9 @@ status: en cours, étape 1
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé fait, liste de 23 objectifs proposée.
-- **Prochaine action** : après la validation, étape 2 (les deux paquets, groupe par groupe).
-- **En attente de David** : validation de la liste.
+- **État** : relevé fait, liste de 23 objectifs validée.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe.
+- **En attente de David** : rien.
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -28,7 +28,7 @@ Voisins : [Tle spé, logarithme](../archive/wip/objectifs-tspe-logarithme-progre
 - 30 séries, en trois parties (la fonction logarithme ; calculer avec ln ; dériver et étudier).
 - 15 points du programme : 10 attendus, 5 approfondissements.
 
-## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Calculer avec ln**
 
