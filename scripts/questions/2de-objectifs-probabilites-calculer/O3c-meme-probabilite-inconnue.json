@@ -1,0 +1,324 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "2-499"
+	},
+	"title": "Calculer une probabilité en additionnant celles des issues : cas 3",
+	"description": "Des issues ont la même probabilité inconnue.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé truqué. Les faces $5$ et $6$ ont la même probabilité $p$.\n\n| Face | Probabilité |\n| --- | --- |\n| $1$ | ${{eval:q1/100;d}}$ |\n| $2$ | ${{eval:q2/100;d}}$ |\n| $3$ | ${{eval:q3/100;d}}$ |\n| $4$ | ${{eval:q4/100;d}}$ |\n| $5$ | $p$ |\n| $6$ | $p$ |\n\nRéponds par un nombre décimal.\n\n$p=?$",
+			"variables": [
+				{
+					"name": "q1",
+					"expression": "5..22"
+				},
+				{
+					"name": "q2",
+					"expression": "5..22"
+				},
+				{
+					"name": "q3",
+					"expression": "5..22"
+				},
+				{
+					"name": "q4",
+					"expression": "5..22"
+				},
+				{
+					"name": "t",
+					"expression": "eval:100-q1-q2-q3-q4"
+				}
+			],
+			"conditions": ["t > 9", "t != 50", "mod(t,2) = 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/200;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Partage oublié",
+							"message": "C'est la probabilité des issues restantes réunies : partage-la entre elles."
+						},
+						{
+							"answer": "1/6",
+							"label": "Dé équilibré",
+							"message": "Le dé est truqué : ses faces n'ont pas toutes la même chance."
+						},
+						{
+							"answer": "{{eval:(100-t)/200;d}}",
+							"label": "Somme partagée",
+							"message": "Tu as partagé la somme des probabilités connues : partage ce qui reste pour aller jusqu'à 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des probabilités connues : ${{eval:q1/100;d}}+{{eval:q2/100;d}}+{{eval:q3/100;d}}+{{eval:q4/100;d}}={{eval:(100-t)/100;d}}$.",
+					"Il reste ${{eval:t/100;d}}$ pour les deux faces : $2p={{eval:t/100;d}}$, donc $p={{eval:t/200;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord ce qui reste pour les issues de même probabilité, puis partage."
+		},
+		{
+			"statement": "Une roue s'arrête sur rouge avec la probabilité ${{eval:r/100;d}}$. Les deux autres couleurs, vert et bleu, ont la même probabilité. Réponds par un nombre décimal.\n\nLa probabilité que la roue s'arrête sur vert est $?$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "5..44"
+				},
+				{
+					"name": "r",
+					"expression": "eval:2*h"
+				}
+			],
+			"conditions": ["r != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100-r)/200;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100-r)/100;d}}",
+							"label": "Partage oublié",
+							"message": "C'est la probabilité des issues restantes réunies : partage-la entre elles."
+						},
+						{
+							"answer": "{{eval:r/200;d}}",
+							"label": "Moitié du rouge",
+							"message": "Tu as partagé la probabilité du rouge : partage ce qui reste pour aller jusqu'à 1."
+						},
+						{
+							"answer": "1/3",
+							"label": "Une couleur sur trois",
+							"message": "Les trois couleurs n'ont pas la même chance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $1-{{eval:r/100;d}}={{eval:(100-r)/100;d}}$ pour les deux autres couleurs.",
+					"${{eval:(100-r)/100;d}}\\div 2={{eval:(100-r)/200;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord ce qui reste pour les issues de même probabilité, puis partage."
+		},
+		{
+			"statement": "Un distributeur donne au hasard un bonbon à la menthe, à la fraise, au citron ou à l'orange. La probabilité d'avoir la menthe est ${{eval:(100-3*u)/100;d}}$ ; les trois autres parfums ont la même probabilité. Réponds par un nombre décimal.\n\nLa probabilité d'avoir la fraise est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..30"
+				}
+			],
+			"conditions": ["u != 25"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*u/100;d}}",
+							"label": "Partage oublié",
+							"message": "C'est la probabilité des issues restantes réunies : partage-la entre elles."
+						},
+						{
+							"answer": "1/4",
+							"label": "Quatre parfums",
+							"message": "Les quatre parfums n'ont pas la même chance."
+						},
+						{
+							"answer": "{{eval:3*u/200;d}}",
+							"label": "Partagé en deux",
+							"message": "Il y a trois autres parfums : partage en trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $1-{{eval:(100-3*u)/100;d}}={{eval:3*u/100;d}}$ pour les trois autres parfums.",
+					"${{eval:3*u/100;d}}\\div 3={{eval:u/100;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord ce qui reste pour les issues de même probabilité, puis partage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "12",
+				"q2": "15",
+				"q3": "10",
+				"q4": "21",
+				"t": "42"
+			},
+			"answers": ["0{,}21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partage oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "12",
+				"q2": "15",
+				"q3": "10",
+				"q4": "21",
+				"t": "42"
+			},
+			"answers": ["0{,}42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité des issues restantes réunies : partage-la entre elles."
+			}
+		},
+		{
+			"description": "Dé équilibré",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "12",
+				"q2": "15",
+				"q3": "10",
+				"q4": "21",
+				"t": "42"
+			},
+			"answers": ["1/6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : ses faces n'ont pas toutes la même chance."
+			}
+		},
+		{
+			"description": "Somme partagée",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "12",
+				"q2": "15",
+				"q3": "10",
+				"q4": "21",
+				"t": "42"
+			},
+			"answers": ["0{,}29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé la somme des probabilités connues : partage ce qui reste pour aller jusqu'à 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"r": "40"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partage oublié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"r": "40"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité des issues restantes réunies : partage-la entre elles."
+			}
+		},
+		{
+			"description": "Moitié du rouge",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"r": "40"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé la probabilité du rouge : partage ce qui reste pour aller jusqu'à 1."
+			}
+		},
+		{
+			"description": "Une couleur sur trois",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"r": "40"
+			},
+			"answers": ["1/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois couleurs n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "22"
+			},
+			"answers": ["0{,}22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partage oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "22"
+			},
+			"answers": ["0{,}66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité des issues restantes réunies : partage-la entre elles."
+			}
+		},
+		{
+			"description": "Quatre parfums",
+			"variationIndex": 2,
+			"variables": {
+				"u": "22"
+			},
+			"answers": ["1/4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les quatre parfums n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Partagé en deux",
+			"variationIndex": 2,
+			"variables": {
+				"u": "22"
+			},
+			"answers": ["0{,}33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trois autres parfums : partage en trois."
+			}
+		}
+	]
+}

@@ -1,0 +1,344 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "2-497"
+	},
+	"title": "Dire si un nombre peut être une probabilité : cas 1",
+	"description": "Choisir parmi quatre nombres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un seul de ces nombres peut être la probabilité d'un évènement. Lequel ?\n\n```choix\n- $0{,}{{a}}$\n- $-0{,}{{b}}$\n- $1{,}{{c}}$\n- ${{p}}\\,\\%$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..98"
+				},
+				{
+					"name": "b",
+					"expression": "11..98"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "105..250"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Une probabilité n'est jamais négative."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Ce nombre est plus grand que 1 : une probabilité ne dépasse jamais 1."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ce pourcentage dépasse 100 % : une probabilité ne dépasse jamais 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$.",
+					"Seul $0{,}{{a}}$ convient : $-0{,}{{b}}$ est négatif, $1{,}{{c}}$ et ${{p}}\\,\\%$ dépassent $1$."
+				]
+			},
+			"hint": "Entre quels nombres une probabilité est-elle toujours comprise ?"
+		},
+		{
+			"statement": "Un seul de ces nombres ne peut pas être la probabilité d'un évènement. Lequel ?\n\n```choix\n- $\\dfrac{ {{n}} }{ {{d}} }$\n- $1$\n- $0$\n- ${{p}}\\,\\%$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:d+k"
+				},
+				{
+					"name": "p",
+					"expression": "3..97"
+				}
+			],
+			"conditions": ["gcd(n,d) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "La probabilité d'un évènement certain est égale à 1."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "La probabilité d'un évènement impossible est égale à 0."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ce pourcentage est compris entre 0 % et 100 % : il convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$, et peut être égale à $0$ ou à $1$.",
+					"Le numérateur ${{n}}$ est plus grand que le dénominateur ${{d}}$ : la fraction dépasse $1$, elle ne convient pas."
+				]
+			},
+			"hint": "Entre quels nombres une probabilité est-elle toujours comprise ?"
+		},
+		{
+			"statement": "Un seul de ces nombres peut être la probabilité d'un évènement. Lequel ?\n\n```choix\n- $\\dfrac{ {{n}} }{ {{d}} }$\n- $\\dfrac{ {{d}} }{ {{n}} }$\n- $-\\dfrac{ {{n}} }{ {{d}} }$\n- ${{n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "eval:n+k"
+				}
+			],
+			"conditions": ["gcd(n,d) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Le numérateur est plus grand que le dénominateur : cette fraction dépasse 1."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Une probabilité n'est jamais négative."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Ce nombre est plus grand que 1 : une probabilité ne dépasse jamais 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une probabilité est comprise entre $0$ et $1$.",
+					"Seule la fraction $\\dfrac{ {{n}} }{ {{d}} }$ convient : elle est positive, et son numérateur est plus petit que son dénominateur."
+				]
+			},
+			"hint": "Entre quels nombres une probabilité est-elle toujours comprise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "35",
+				"b": "42",
+				"c": "2",
+				"p": "130"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "35",
+				"b": "42",
+				"c": "2",
+				"p": "130"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité n'est jamais négative."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "35",
+				"b": "42",
+				"c": "2",
+				"p": "130"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est plus grand que 1 : une probabilité ne dépasse jamais 1."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "35",
+				"b": "42",
+				"c": "2",
+				"p": "130"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage dépasse 100 % : une probabilité ne dépasse jamais 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5",
+				"k": "3",
+				"p": "45",
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5",
+				"k": "3",
+				"p": "45",
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un évènement certain est égale à 1."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5",
+				"k": "3",
+				"p": "45",
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un évènement impossible est égale à 0."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5",
+				"k": "3",
+				"p": "45",
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage est compris entre 0 % et 100 % : il convient."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"k": "4",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"k": "4",
+				"d": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est plus grand que le dénominateur : cette fraction dépasse 1."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"k": "4",
+				"d": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité n'est jamais négative."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"k": "4",
+				"d": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est plus grand que 1 : une probabilité ne dépasse jamais 1."
+			}
+		}
+	]
+}

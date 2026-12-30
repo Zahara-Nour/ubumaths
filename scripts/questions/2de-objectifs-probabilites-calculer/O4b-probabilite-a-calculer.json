@@ -1,0 +1,351 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "2-498"
+	},
+	"title": "Calculer la probabilité de l'évènement contraire : cas 2",
+	"description": "La probabilité de l'évènement est à calculer d'abord.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On tire au hasard un jeton parmi ${{n}}$ jetons numérotés de $1$ à ${{n}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que le numéro ne soit pas un multiple de ${{k}}$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "6..12"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:m*k+r"
+				}
+			],
+			"conditions": ["m != k", "gcd(m,n) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n-m)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/n}}",
+							"label": "Contraire oublié",
+							"message": "C'est la probabilité d'obtenir un multiple : on demande le contraire."
+						},
+						{
+							"answer": "{{eval:(n-1)/n}}",
+							"label": "Un seul multiple",
+							"message": "Tu as retiré un seul numéro : il y a plusieurs multiples."
+						},
+						{
+							"answer": "{{eval:(n-k)/n}}",
+							"label": "Le nombre au lieu de ses multiples",
+							"message": "Retire le nombre de multiples, pas le nombre lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $1$ à ${{n}}$, il y a ${{m}}$ multiples de ${{k}}$ : la probabilité d'en tirer un est $\\dfrac{ {{m}} }{ {{n}} }$.",
+					"La probabilité cherchée est $1-\\dfrac{ {{m}} }{ {{n}} }=\\dfrac{ {{eval:n-m}} }{ {{n}} }$."
+				]
+			},
+			"hint": "Il est souvent plus court de calculer d'abord la probabilité de l'évènement contraire."
+		},
+		{
+			"statement": "Une boîte contient ${{r}}$ stylos rouges, ${{v}}$ stylos verts et ${{b}}$ stylos noirs. On prend un stylo au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de ne pas prendre un stylo rouge est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..14"
+				},
+				{
+					"name": "v",
+					"expression": "3..14"
+				},
+				{
+					"name": "b",
+					"expression": "3..14"
+				}
+			],
+			"conditions": [
+				"r != v+b",
+				"2*r != v+b",
+				"r != v",
+				"3*v != 2*r+2*v+2*b",
+				"3*r != 2*r+2*v+2*b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v+b)/(r+v+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/(r+v+b)}}",
+							"label": "Contraire oublié",
+							"message": "C'est la probabilité de prendre un stylo rouge : on demande le contraire."
+						},
+						{
+							"answer": "2/3",
+							"label": "Deux couleurs sur trois",
+							"message": "Les trois couleurs n'ont pas la même chance : compte les stylos."
+						},
+						{
+							"answer": "{{eval:v/(r+v+b)}}",
+							"label": "Une seule couleur",
+							"message": "Un stylo noir convient aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{eval:r+v+b}}$ stylos : la probabilité de prendre un stylo rouge est $\\dfrac{ {{r}} }{ {{eval:r+v+b}} }$.",
+					"La probabilité cherchée est $1-\\dfrac{ {{r}} }{ {{eval:r+v+b}} }={{eval:(v+b)/(r+v+b)}}$."
+				]
+			},
+			"hint": "Il est souvent plus court de calculer d'abord la probabilité de l'évènement contraire."
+		},
+		{
+			"statement": "On lance un dé truqué. La probabilité d'obtenir $1$ est ${{eval:a/100;d}}$, celle d'obtenir $2$ est ${{eval:b/100;d}}$. Réponds par un nombre décimal.\n\nLa probabilité d'obtenir un nombre strictement supérieur à $2$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..30"
+				},
+				{
+					"name": "b",
+					"expression": "5..30"
+				}
+			],
+			"conditions": ["a+b != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100-a-b)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/100;d}}",
+							"label": "Contraire oublié",
+							"message": "C'est la probabilité d'obtenir un ou deux : on demande le contraire."
+						},
+						{
+							"answer": "2/3",
+							"label": "Dé équilibré",
+							"message": "Le dé est truqué : ses faces n'ont pas la même chance."
+						},
+						{
+							"answer": "{{eval:(100-b)/100;d}}",
+							"label": "1 oublié",
+							"message": "La face un ne convient pas non plus : retire aussi sa probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire est « obtenir $1$ ou $2$ », de probabilité ${{eval:a/100;d}}+{{eval:b/100;d}}={{eval:(a+b)/100;d}}$.",
+					"$1-{{eval:(a+b)/100;d}}={{eval:(100-a-b)/100;d}}$."
+				]
+			},
+			"hint": "Il est souvent plus court de calculer d'abord la probabilité de l'évènement contraire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "4",
+				"r": "3",
+				"n": "31"
+			},
+			"answers": ["\\frac{27}{31}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "4",
+				"r": "3",
+				"n": "31"
+			},
+			"answers": ["\\frac{4}{31}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'obtenir un multiple : on demande le contraire."
+			}
+		},
+		{
+			"description": "Un seul multiple",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "4",
+				"r": "3",
+				"n": "31"
+			},
+			"answers": ["\\frac{30}{31}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré un seul numéro : il y a plusieurs multiples."
+			}
+		},
+		{
+			"description": "Le nombre au lieu de ses multiples",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "4",
+				"r": "3",
+				"n": "31"
+			},
+			"answers": ["\\frac{24}{31}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retire le nombre de multiples, pas le nombre lui-même."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "9"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "9"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "9"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de prendre un stylo rouge : on demande le contraire."
+			}
+		},
+		{
+			"description": "Deux couleurs sur trois",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "9"
+			},
+			"answers": ["2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois couleurs n'ont pas la même chance : compte les stylos."
+			}
+		},
+		{
+			"description": "Une seule couleur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"v": "5",
+				"b": "9"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un stylo noir convient aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "14",
+				"b": "23"
+			},
+			"answers": ["0{,}63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "14",
+				"b": "23"
+			},
+			"answers": ["0{,}37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'obtenir un ou deux : on demande le contraire."
+			}
+		},
+		{
+			"description": "Dé équilibré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "14",
+				"b": "23"
+			},
+			"answers": ["2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : ses faces n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "1 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "14",
+				"b": "23"
+			},
+			"answers": ["0{,}77"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La face un ne convient pas non plus : retire aussi sa probabilité."
+			}
+		}
+	]
+}

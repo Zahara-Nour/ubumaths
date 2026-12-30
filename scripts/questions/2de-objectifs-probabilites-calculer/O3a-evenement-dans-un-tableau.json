@@ -1,0 +1,380 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "2-499"
+	},
+	"title": "Calculer une probabilité en additionnant celles des issues : cas 1",
+	"description": "L'évènement se lit dans le tableau des probabilités.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé truqué. Le tableau donne la probabilité de chaque face.\n\n| Face | Probabilité |\n| --- | --- |\n| $1$ | ${{eval:q1/100;d}}$ |\n| $2$ | ${{eval:q2/100;d}}$ |\n| $3$ | ${{eval:q3/100;d}}$ |\n| $4$ | ${{eval:q4/100;d}}$ |\n| $5$ | ${{eval:q5/100;d}}$ |\n| $6$ | ${{eval:q6/100;d}}$ |\n\nRéponds par un nombre décimal.\n\nLa probabilité d'obtenir un nombre impair est $?$.",
+			"variables": [
+				{
+					"name": "q1",
+					"expression": "4..25"
+				},
+				{
+					"name": "q2",
+					"expression": "4..25"
+				},
+				{
+					"name": "q3",
+					"expression": "4..25"
+				},
+				{
+					"name": "q4",
+					"expression": "4..25"
+				},
+				{
+					"name": "q5",
+					"expression": "4..25"
+				},
+				{
+					"name": "q6",
+					"expression": "eval:100-q1-q2-q3-q4-q5"
+				}
+			],
+			"conditions": ["q6 > 3", "q6 < 40", "q1+q3+q5 != 50", "q3+q5 != 50", "q3+q5 != q2+q4+q6"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(q1+q3+q5)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Dé équilibré",
+							"message": "Le dé est truqué : ses faces n'ont pas la même chance."
+						},
+						{
+							"answer": "{{eval:(q3+q5)/100;d}}",
+							"label": "1 oublié",
+							"message": "Il manque une issue : relis l'évènement et cherche toutes celles qui le réalisent."
+						},
+						{
+							"answer": "{{eval:(q2+q4+q6)/100;d}}",
+							"label": "Nombres pairs",
+							"message": "Tu as additionné les probabilités des nombres pairs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les faces impaires sont $1$, $3$ et $5$.",
+					"${{eval:q1/100;d}}+{{eval:q3/100;d}}+{{eval:q5/100;d}}={{eval:(q1+q3+q5)/100;d}}$."
+				]
+			},
+			"hint": "Quelles issues réalisent l'évènement ? Leurs probabilités s'ajoutent."
+		},
+		{
+			"statement": "Une roue s'arrête sur une couleur. Le tableau donne la probabilité de chaque couleur.\n\n| Couleur | Probabilité |\n| --- | --- |\n| Rouge | ${{eval:q1/100;d}}$ |\n| Bleu | ${{eval:q2/100;d}}$ |\n| Vert | ${{eval:q3/100;d}}$ |\n| Jaune | ${{eval:q6/100;d}}$ |\n\nRéponds par un nombre décimal.\n\nLa probabilité que la roue s'arrête sur bleu ou sur jaune est $?$.",
+			"variables": [
+				{
+					"name": "q1",
+					"expression": "10..40"
+				},
+				{
+					"name": "q2",
+					"expression": "10..30"
+				},
+				{
+					"name": "q3",
+					"expression": "5..30"
+				},
+				{
+					"name": "q6",
+					"expression": "eval:100-q1-q2-q3"
+				}
+			],
+			"conditions": ["q6 > 4", "q2+q6 != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(q2+q6)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Deux couleurs sur quatre",
+							"message": "Les couleurs n'ont pas la même chance : lis leurs probabilités dans le tableau."
+						},
+						{
+							"answer": "{{eval:q2*q6/10000;d}}",
+							"label": "Probabilités multipliées",
+							"message": "Pour « ou », les probabilités des issues s'additionnent."
+						},
+						{
+							"answer": "{{eval:(q1+q3)/100;d}}",
+							"label": "Autres couleurs",
+							"message": "Tu as additionné les probabilités des autres couleurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On additionne les probabilités des deux issues.",
+					"${{eval:q2/100;d}}+{{eval:q6/100;d}}={{eval:(q2+q6)/100;d}}$."
+				]
+			},
+			"hint": "Quelles issues réalisent l'évènement ? Leurs probabilités s'ajoutent."
+		},
+		{
+			"statement": "On choisit au hasard une famille d'une ville. Le tableau donne la probabilité de chaque nombre d'enfants de moins de $18$ ans.\n\n| Enfants | Probabilité |\n| --- | --- |\n| $0$ | ${{eval:q1/100;d}}$ |\n| $1$ | ${{eval:q2/100;d}}$ |\n| $2$ | ${{eval:q3/100;d}}$ |\n| $3$ | ${{eval:q4/100;d}}$ |\n| $4$ ou plus | ${{eval:q6/100;d}}$ |\n\nRéponds par un nombre décimal.\n\nLa probabilité que la famille ait au moins deux enfants est $?$.",
+			"variables": [
+				{
+					"name": "q1",
+					"expression": "20..40"
+				},
+				{
+					"name": "q2",
+					"expression": "15..25"
+				},
+				{
+					"name": "q3",
+					"expression": "10..20"
+				},
+				{
+					"name": "q4",
+					"expression": "5..14"
+				},
+				{
+					"name": "q6",
+					"expression": "eval:100-q1-q2-q3-q4"
+				}
+			],
+			"conditions": ["q6 > 2", "q6 < 30", "q4+q6 != q3", "q4+q6 != q1+q2", "q4+q6 != q1+q2+q3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(q3+q4+q6)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q4+q6)/100;d}}",
+							"label": "Deux enfants oubliés",
+							"message": "« Au moins deux » comprend aussi les familles de deux enfants."
+						},
+						{
+							"answer": "{{eval:q3/100;d}}",
+							"label": "Exactement deux",
+							"message": "C'est la probabilité d'avoir exactement deux enfants."
+						},
+						{
+							"answer": "{{eval:(q1+q2+q3)/100;d}}",
+							"label": "Au plus deux",
+							"message": "Tu as pris « au plus deux » : ici, le nombre d'enfants est deux, trois, ou davantage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Au moins deux » : $2$ enfants, $3$ enfants, ou $4$ et plus.",
+					"${{eval:q3/100;d}}+{{eval:q4/100;d}}+{{eval:q6/100;d}}={{eval:(q3+q4+q6)/100;d}}$."
+				]
+			},
+			"hint": "Quelles issues réalisent l'évènement ? Leurs probabilités s'ajoutent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "12",
+				"q5": "23",
+				"q6": "20"
+			},
+			"answers": ["0{,}53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dé équilibré",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "12",
+				"q5": "23",
+				"q6": "20"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : ses faces n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "1 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "12",
+				"q5": "23",
+				"q6": "20"
+			},
+			"answers": ["0{,}43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une issue : relis l'évènement et cherche toutes celles qui le réalisent."
+			}
+		},
+		{
+			"description": "Nombres pairs",
+			"variationIndex": 0,
+			"variables": {
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "12",
+				"q5": "23",
+				"q6": "20"
+			},
+			"answers": ["0{,}47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les probabilités des nombres pairs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"q1": "30",
+				"q2": "20",
+				"q3": "15",
+				"q6": "35"
+			},
+			"answers": ["0{,}55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux couleurs sur quatre",
+			"variationIndex": 1,
+			"variables": {
+				"q1": "30",
+				"q2": "20",
+				"q3": "15",
+				"q6": "35"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les couleurs n'ont pas la même chance : lis leurs probabilités dans le tableau."
+			}
+		},
+		{
+			"description": "Probabilités multipliées",
+			"variationIndex": 1,
+			"variables": {
+				"q1": "30",
+				"q2": "20",
+				"q3": "15",
+				"q6": "35"
+			},
+			"answers": ["0{,}07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour « ou », les probabilités des issues s'additionnent."
+			}
+		},
+		{
+			"description": "Autres couleurs",
+			"variationIndex": 1,
+			"variables": {
+				"q1": "30",
+				"q2": "20",
+				"q3": "15",
+				"q6": "35"
+			},
+			"answers": ["0{,}45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les probabilités des autres couleurs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"q1": "32",
+				"q2": "22",
+				"q3": "18",
+				"q4": "12",
+				"q6": "16"
+			},
+			"answers": ["0{,}46"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux enfants oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"q1": "32",
+				"q2": "22",
+				"q3": "18",
+				"q4": "12",
+				"q6": "16"
+			},
+			"answers": ["0{,}28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au moins deux » comprend aussi les familles de deux enfants."
+			}
+		},
+		{
+			"description": "Exactement deux",
+			"variationIndex": 2,
+			"variables": {
+				"q1": "32",
+				"q2": "22",
+				"q3": "18",
+				"q4": "12",
+				"q6": "16"
+			},
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir exactement deux enfants."
+			}
+		},
+		{
+			"description": "Au plus deux",
+			"variationIndex": 2,
+			"variables": {
+				"q1": "32",
+				"q2": "22",
+				"q3": "18",
+				"q4": "12",
+				"q6": "16"
+			},
+			"answers": ["0{,}72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris « au plus deux » : ici, le nombre d'enfants est deux, trois, ou davantage."
+			}
+		}
+	]
+}

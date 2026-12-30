@@ -1,0 +1,327 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "2-498"
+	},
+	"title": "Calculer la probabilité de l'évènement contraire : cas 3",
+	"description": "« Au moins un », contraire de « aucun ».",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer tire ${{k}}$ flèches. La probabilité qu'aucune n'atteigne le centre de la cible est ${{eval:a/100;d}}$. Réponds par un nombre décimal.\n\nLa probabilité qu'au moins une flèche atteigne le centre est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..6"
+				},
+				{
+					"name": "a",
+					"expression": "11..69"
+				}
+			],
+			"conditions": [
+				"mod(a,10) != 0",
+				"mod(100-a,k) != 0",
+				"k*(100-a) != 100",
+				"k*a != 100",
+				"k*a != 100-a",
+				"100-a != 100"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100-a)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/100;d}}",
+							"label": "Probabilité recopiée",
+							"message": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:(100-a)/100/k}}",
+							"label": "Partagée entre les flèches",
+							"message": "« Au moins une » parle de toutes les flèches ensemble : ne partage pas."
+						},
+						{
+							"answer": "{{eval:1/k}}",
+							"label": "Une flèche sur toutes",
+							"message": "Le nombre de flèches ne donne pas la probabilité : pars de celle de l'énoncé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins une flèche atteint le centre » est « aucune ne l'atteint ».",
+					"$1-{{eval:a/100;d}}={{eval:(100-a)/100;d}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "On lance ${{k}}$ fois une pièce équilibrée. La probabilité de n'obtenir aucun Pile est $\\dfrac{1}{ {{d}} }$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité d'obtenir au moins un Pile est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2^k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-1)/d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/d}}",
+							"label": "Probabilité recopiée",
+							"message": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+						},
+						{
+							"answer": "1/2",
+							"label": "Un seul lancer",
+							"message": "C'est la probabilité d'obtenir Pile en un seul lancer."
+						},
+						{
+							"answer": "{{eval:k/d}}",
+							"label": "Exactement un Pile",
+							"message": "C'est la probabilité d'obtenir Pile exactement une fois : « au moins un » en permet davantage."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un Pile » est « aucun Pile ».",
+					"$1-\\dfrac{1}{ {{d}} }=\\dfrac{ {{eval:d-1}} }{ {{d}} }$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "Un magasin contrôle les ${{k}}$ lampes d'un carton. La probabilité qu'au moins une lampe soit défectueuse est ${{eval:a/1000;d}}$. Réponds par un nombre décimal.\n\nLa probabilité qu'aucune lampe ne soit défectueuse est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "6|8|10|12"
+				},
+				{
+					"name": "a",
+					"expression": "31..198"
+				}
+			],
+			"conditions": ["mod(a,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/1000;d}}",
+							"label": "Probabilité recopiée",
+							"message": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+						},
+						{
+							"answer": "0",
+							"label": "Impossible",
+							"message": "Il est possible qu'aucune lampe ne soit défectueuse : cette probabilité n'est pas nulle."
+						},
+						{
+							"answer": "{{eval:1+a/1000;d}}",
+							"label": "Ajoutée à 1",
+							"message": "Ce résultat dépasse 1 : il faut retirer la probabilité de 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins une lampe est défectueuse » est « aucune ne l'est ».",
+					"$1-{{eval:a/1000;d}}={{eval:1-a/1000;d}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "27"
+			},
+			"answers": ["0{,}73"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "27"
+			},
+			"answers": ["0{,}27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Partagée entre les flèches",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "27"
+			},
+			"answers": ["\\frac{73}{400}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au moins une » parle de toutes les flèches ensemble : ne partage pas."
+			}
+		},
+		{
+			"description": "Une flèche sur toutes",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "27"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de flèches ne donne pas la probabilité : pars de celle de l'énoncé."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"d": "8"
+			},
+			"answers": ["\\frac{7}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"d": "8"
+			},
+			"answers": ["0{,}875"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"d": "8"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Un seul lancer",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"d": "8"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'obtenir Pile en un seul lancer."
+			}
+		},
+		{
+			"description": "Exactement un Pile",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"d": "8"
+			},
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'obtenir Pile exactement une fois : « au moins un » en permet davantage."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "8",
+				"a": "115"
+			},
+			"answers": ["0{,}885"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "8",
+				"a": "115"
+			},
+			"answers": ["0{,}115"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'énoncé : on demande celle de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Impossible",
+			"variationIndex": 2,
+			"variables": {
+				"k": "8",
+				"a": "115"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il est possible qu'aucune lampe ne soit défectueuse : cette probabilité n'est pas nulle."
+			}
+		},
+		{
+			"description": "Ajoutée à 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "8",
+				"a": "115"
+			},
+			"answers": ["1{,}115"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce résultat dépasse 1 : il faut retirer la probabilité de 1."
+			}
+		}
+	]
+}
