@@ -55,7 +55,7 @@
 			"correction": {
 				"steps": [
 					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$.",
-					"Le nombre qui multiplie $x$ est négatif : $+$ puis $-$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
 				]
 			},
@@ -103,7 +103,7 @@
 			"correction": {
 				"steps": [
 					"${{eval:a*(r)}}-{{a}}x=0$ pour $x={{r}}$.",
-					"Le nombre qui multiplie $x$ est négatif : $+$ puis $-$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
 				]
 			},
@@ -142,7 +142,7 @@
 			"correction": {
 				"steps": [
 					"$-x{{r;+}}=0$ pour $x={{r}}$.",
-					"Le nombre qui multiplie $x$ est négatif : $+$ puis $-$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n```"
 				]
 			},

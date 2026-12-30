@@ -55,7 +55,7 @@
 			"correction": {
 				"steps": [
 					"${{n}}x-{{k}}=0$ pour $x={{eval:k/n}}$.",
-					"Le nombre qui multiplie $x$ est positif : $-$ puis $+$.",
+					"Le nombre qui multiplie $x$ est positif : $f(x)$ est négatif, puis positif.",
 					"```variation\nvariable: x\ndomain: -inf, {{eval:k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:k/n}}: -\n  {{eval:k/n}}: z\n  {{eval:k/n}},+inf: +\n```"
 				]
 			},
@@ -103,7 +103,7 @@
 			"correction": {
 				"steps": [
 					"${{n}}x+{{k}}=0$ pour $x={{eval:-k/n}}$.",
-					"Le nombre qui multiplie $x$ est positif : $-$ puis $+$.",
+					"Le nombre qui multiplie $x$ est positif : $f(x)$ est négatif, puis positif.",
 					"```variation\nvariable: x\ndomain: -inf, {{eval:-k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: -\n  {{eval:-k/n}}: z\n  {{eval:-k/n}},+inf: +\n```"
 				]
 			},
@@ -151,7 +151,7 @@
 			"correction": {
 				"steps": [
 					"$-{{n}}x+{{k}}=0$ pour $x={{eval:k/n}}$.",
-					"Le nombre qui multiplie $x$ est négatif : $+$ puis $-$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
 					"```variation\nvariable: x\ndomain: -inf, {{eval:k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:k/n}}: +\n  {{eval:k/n}}: z\n  {{eval:k/n}},+inf: -\n```"
 				]
 			},
@@ -199,7 +199,7 @@
 			"correction": {
 				"steps": [
 					"$-{{n}}x-{{k}}=0$ pour $x={{eval:-k/n}}$.",
-					"Le nombre qui multiplie $x$ est négatif : $+$ puis $-$.",
+					"Le nombre qui multiplie $x$ est négatif : $f(x)$ est positif, puis négatif.",
 					"```variation\nvariable: x\ndomain: -inf, {{eval:-k/n}}, +inf\n\nsign: f(x)\n  -inf,{{eval:-k/n}}: +\n  {{eval:-k/n}}: z\n  {{eval:-k/n}},+inf: -\n```"
 				]
 			},

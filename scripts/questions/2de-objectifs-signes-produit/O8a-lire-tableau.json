@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$ et celui de $f(x)>0$ est $?$.",
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$.\n\nL'ensemble des solutions de $f(x)>0$ est $?$.",
 			"variables": [
 				{
 					"name": "p",
@@ -68,7 +68,7 @@
 			"hint": "Pour l'équation, cherche les $0$ de la ligne. Pour l'inéquation, cherche les $+$ ou les $-$, puis choisis chaque crochet."
 		},
 		{
-			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$ et celui de $f(x)\\geqslant 0$ est $?$.",
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$.\n\nL'ensemble des solutions de $f(x)\\geqslant 0$ est $?$.",
 			"variables": [
 				{
 					"name": "p",
@@ -122,7 +122,7 @@
 			"hint": "Pour l'équation, cherche les $0$ de la ligne. Pour l'inéquation, cherche les $+$ ou les $-$, puis choisis chaque crochet."
 		},
 		{
-			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$ et celui de $f(x)<0$ est $?$.",
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$.\n\nL'ensemble des solutions de $f(x)<0$ est $?$.",
 			"variables": [
 				{
 					"name": "p",
@@ -176,7 +176,7 @@
 			"hint": "Pour l'équation, cherche les $0$ de la ligne. Pour l'inéquation, cherche les $+$ ou les $-$, puis choisis chaque crochet."
 		},
 		{
-			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$ et celui de $f(x)\\leqslant 0$ est $?$.",
+			"statement": "Voici le tableau de signes d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```\n\nL'ensemble des solutions de $f(x)=0$ est $?$.\n\nL'ensemble des solutions de $f(x)\\leqslant 0$ est $?$.",
 			"variables": [
 				{
 					"name": "p",

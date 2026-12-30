@@ -76,7 +76,7 @@
 			"correction": {
 				"steps": [
 					"Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.",
-					"On multiplie les deux membres par $x{{d;+}}$ : ${{a}}x{{b;+}}={{k}}(x{{d;+}})$.",
+					"On multiplie les deux membres par le dénominateur : ${{a}}x{{b;+}}={{k}}(x{{d;+}})$.",
 					"On développe : ${{a}}x{{b;+}}={{k}}x{{eval:k*d;+}}$, donc ${{eval:a-k}}x={{eval:k*d-b}}$ et $x={{s}}$, qui n'est pas interdite.",
 					"$S=\\{ {{s}} \\}$."
 				]
@@ -138,7 +138,7 @@
 			"correction": {
 				"steps": [
 					"Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.",
-					"On multiplie les deux membres par $x{{d;+}}$ : ${{u}}={{k}}(x{{d;+}})$.",
+					"On multiplie les deux membres par le dénominateur : ${{u}}={{k}}(x{{d;+}})$.",
 					"On divise par ${{k}}$ : $x{{d;+}}={{eval:s+d}}$, donc $x={{s}}$, qui n'est pas interdite.",
 					"$S=\\{ {{s}} \\}$."
 				]

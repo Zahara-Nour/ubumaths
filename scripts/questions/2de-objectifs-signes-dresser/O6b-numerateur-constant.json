@@ -68,7 +68,7 @@
 			"correction": {
 				"steps": [
 					"Le nombre $-{{k}}$ est négatif et ne s'annule jamais.",
-					"$x{{eval:-(r);+}}=0$ pour $x={{r}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(r);+}}=0$ pour $x={{r}}$ (valeur interdite).",
 					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: -{{k}}\n  -inf,{{r}}: -\n  {{r}},+inf: -\n\nsign: x{{eval:-(r);+}}\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: ||\n  {{r}},+inf: -\n```"
 				]
@@ -139,7 +139,7 @@
 			"correction": {
 				"steps": [
 					"Le nombre ${{k}}$ est positif et ne s'annule jamais.",
-					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$ : c'est la valeur interdite.",
+					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$ (valeur interdite).",
 					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: {{k}}\n  -inf,{{r}}: +\n  {{r}},+inf: +\n\nsign: -{{a}}x{{eval:a*(r);+}}\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,{{r}}: +\n  {{r}}: ||\n  {{r}},+inf: -\n```"
 				]
@@ -210,7 +210,7 @@
 			"correction": {
 				"steps": [
 					"Le nombre $-{{k}}$ est négatif et ne s'annule jamais.",
-					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$ : c'est la valeur interdite.",
+					"$-{{a}}x{{eval:a*(r);+}}=0$ pour $x={{r}}$ (valeur interdite).",
 					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: -{{k}}\n  -inf,{{r}}: -\n  {{r}},+inf: -\n\nsign: -{{a}}x{{eval:a*(r);+}}\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},+inf: -\n\nsign: f(x)\n  -inf,{{r}}: -\n  {{r}}: ||\n  {{r}},+inf: +\n```"
 				]

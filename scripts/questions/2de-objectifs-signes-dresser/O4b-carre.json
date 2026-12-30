@@ -109,7 +109,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$(x{{eval:-(q);+}})^2=0$ pour $x={{q}}$ ; un carré n'est jamais négatif.",
+					"$(x{{eval:-(q);+}})^2=0$ pour $x={{q}}$ (un carré n'est jamais négatif).",
 					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$.",
 					"Dans chaque colonne, on applique la règle des signes.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: (x{{eval:-(q);+}})^2\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n```"
@@ -217,7 +217,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$(x{{eval:-(p);+}})^2=0$ pour $x={{p}}$ ; un carré n'est jamais négatif.",
+					"$(x{{eval:-(p);+}})^2=0$ pour $x={{p}}$ (un carré n'est jamais négatif).",
 					"${{a}}x{{eval:-a*(q);+}}=0$ pour $x={{q}}$.",
 					"Dans chaque colonne, on applique la règle des signes.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: (x{{eval:-(p);+}})^2\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: {{a}}x{{eval:-a*(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```"
@@ -321,7 +321,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$(x{{eval:-(p);+}})^2=0$ pour $x={{p}}$ ; un carré n'est jamais négatif.",
+					"$(x{{eval:-(p);+}})^2=0$ pour $x={{p}}$ (un carré n'est jamais négatif).",
 					"$-x{{q;+}}=0$ pour $x={{q}}$.",
 					"Dans chaque colonne, on applique la règle des signes.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: (x{{eval:-(p);+}})^2\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: -x{{q;+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```"
@@ -430,7 +430,7 @@
 			"correction": {
 				"steps": [
 					"$-{{a}}x{{eval:a*(p);+}}=0$ pour $x={{p}}$.",
-					"$(x{{eval:-(q);+}})^2=0$ pour $x={{q}}$ ; un carré n'est jamais négatif.",
+					"$(x{{eval:-(q);+}})^2=0$ pour $x={{q}}$ (un carré n'est jamais négatif).",
 					"Dans chaque colonne, on applique la règle des signes.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -{{a}}x{{eval:a*(p);+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: (x{{eval:-(q);+}})^2\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: -\n```"
 				]

@@ -54,8 +54,8 @@
 			],
 			"correction": {
 				"steps": [
-					"La ligne porte un $0$ sous ${{p}}$ : c'est une valeur qui annule un facteur.",
-					"La ligne porte un $0$ sous ${{q}}$ : c'est une valeur qui annule un facteur.",
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule un facteur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule un facteur.",
 					"Pour un grand nombre $x$, $f(x)$ est positif : c'est le cas de $(x{{eval:-(p);+}})(x{{eval:-(q);+}})$."
 				]
 			},
@@ -102,8 +102,8 @@
 			],
 			"correction": {
 				"steps": [
-					"La ligne porte un $0$ sous ${{p}}$ : c'est une valeur qui annule un facteur.",
-					"La ligne porte un $0$ sous ${{q}}$ : c'est une valeur qui annule un facteur.",
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule un facteur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule un facteur.",
 					"Pour un grand nombre $x$, $f(x)$ est négatif : c'est le cas de $(x{{eval:-(p);+}})(-x{{q;+}})$."
 				]
 			},

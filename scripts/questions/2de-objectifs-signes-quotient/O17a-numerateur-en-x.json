@@ -68,7 +68,7 @@
 					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}} }{ x{{eval:-p;+}} }-{{k}}\\leqslant 0$.",
 					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}}-{{k}}(x{{eval:-p;+}}) }{ x{{eval:-p;+}} }\\leqslant 0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}} }{ x{{eval:-(p);+}} }\\leqslant 0$.",
 					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}=0$ pour $x={{q}}$.",
-					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: ||\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```",
 					"On lit où $f(x)$ est négatif ou nul : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left[{{q}}\\,;+\\infty\\right[$."
@@ -125,7 +125,7 @@
 					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}} }{ x{{eval:-p;+}} }-{{k}}>0$.",
 					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*q-k*p;+}}-{{k}}(x{{eval:-p;+}}) }{ x{{eval:-p;+}} }>0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}} }{ x{{eval:-(p);+}} }>0$.",
 					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}=0$ pour $x={{q}}$.",
-					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*q;+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: ||\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```",
 					"On lit où $f(x)$ est positif : $S=\\left]{{p}}\\,;{{q}}\\right[$."
@@ -187,7 +187,7 @@
 					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}} }{ x{{eval:-q;+}} }-{{k}}\\geqslant 0$.",
 					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}}-{{k}}(x{{eval:-q;+}}) }{ x{{eval:-q;+}} }\\geqslant 0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}} }{ x{{eval:-(q);+}} }\\geqslant 0$.",
 					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}=0$ pour $x={{p}}$.",
-					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
 					"On lit où $f(x)$ est positif ou nul : $S=\\left[{{p}}\\,;{{q}}\\right[$."
@@ -244,7 +244,7 @@
 					"On passe tout à gauche : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}} }{ x{{eval:-q;+}} }-{{k}}<0$.",
 					"Même dénominateur : $\\dfrac{ x{{eval:(k-1)*p-k*q;+}}-{{k}}(x{{eval:-q;+}}) }{ x{{eval:-q;+}} }<0$, soit $\\dfrac{ {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}} }{ x{{eval:-(q);+}} }<0$.",
 					"${{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}=0$ pour $x={{p}}$.",
-					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{if:k==2|-|{{eval:1-k}}}}x{{eval:(k-1)*p;+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
 					"On lit où $f(x)$ est négatif : $S=\\left]-\\infty\\,;{{p}}\\right[\\cup \\left]{{q}}\\,;+\\infty\\right[$."

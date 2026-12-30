@@ -54,8 +54,8 @@
 			],
 			"correction": {
 				"steps": [
-					"La ligne porte un $0$ sous ${{p}}$ : c'est une valeur qui annule le numérateur.",
-					"La ligne porte une double barre sous ${{q}}$ : cette valeur annule le dénominateur.",
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule le numérateur.",
+					"La double barre placée sous ${{q}}$ montre une valeur qui annule le dénominateur.",
 					"Pour un grand nombre $x$, $f(x)$ est positif : c'est le cas de $\\dfrac{ x{{eval:-(p);+}} }{ x{{eval:-(q);+}} }$."
 				]
 			},
@@ -102,8 +102,8 @@
 			],
 			"correction": {
 				"steps": [
-					"La ligne porte une double barre sous ${{p}}$ : cette valeur annule le dénominateur.",
-					"La ligne porte un $0$ sous ${{q}}$ : c'est une valeur qui annule le numérateur.",
+					"La double barre placée sous ${{p}}$ montre une valeur qui annule le dénominateur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule le numérateur.",
 					"Pour un grand nombre $x$, $f(x)$ est négatif : c'est le cas de $\\dfrac{ -x{{q;+}} }{ x{{eval:-(p);+}} }$."
 				]
 			},
@@ -150,8 +150,8 @@
 			],
 			"correction": {
 				"steps": [
-					"La ligne porte une double barre sous ${{p}}$ : cette valeur annule le dénominateur.",
-					"La ligne porte un $0$ sous ${{q}}$ : c'est une valeur qui annule le numérateur.",
+					"La double barre placée sous ${{p}}$ montre une valeur qui annule le dénominateur.",
+					"Le $0$ placé sous ${{q}}$ montre une valeur qui annule le numérateur.",
 					"Pour un grand nombre $x$, $f(x)$ est positif : c'est le cas de $\\dfrac{ x{{eval:-(q);+}} }{ x{{eval:-(p);+}} }$."
 				]
 			},
@@ -198,8 +198,8 @@
 			],
 			"correction": {
 				"steps": [
-					"La ligne porte un $0$ sous ${{p}}$ : c'est une valeur qui annule le numérateur.",
-					"La ligne porte une double barre sous ${{q}}$ : cette valeur annule le dénominateur.",
+					"Le $0$ placé sous ${{p}}$ montre une valeur qui annule le numérateur.",
+					"La double barre placée sous ${{q}}$ montre une valeur qui annule le dénominateur.",
 					"Pour un grand nombre $x$, $f(x)$ est négatif : c'est le cas de $\\dfrac{ x{{eval:-(p);+}} }{ -x{{q;+}} }$."
 				]
 			},

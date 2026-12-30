@@ -170,7 +170,7 @@ PIEGES = {'opp': ('Signe des valeurs', 'Vérifie les valeurs qui annulent chaque
 
 def retrouver(c, *autres):
     """`autres` : (Cas, piège)."""
-    fin = [f'La ligne porte un $0$ sous ${v(x)}$ : c\'est une valeur qui annule {"un facteur" if not c.den else "le numérateur"}.' if m == 'z' else f'La ligne porte une double barre sous ${v(x)}$ : cette valeur annule le dénominateur.' for x, m in zip(c.xs, c.marques)]
+    fin = [f'Le $0$ placé sous ${v(x)}$ montre une valeur qui annule {"un facteur" if not c.den else "le numérateur"}.' if m == 'z' else f'La double barre placée sous ${v(x)}$ montre une valeur qui annule le dénominateur.' for x, m in zip(c.xs, c.marques)]
     return qcm('Voici le tableau de signes d\'une fonction $f$.\n\n%s\n\nL\'expression de $f(x)$ peut être :' % c.tableau(seule=True), [f'${o.tex}$' for o in (c, *[a for a, _ in autres])], 0,
                {i + 1: PIEGES[p] for i, (_, p) in enumerate(autres)}, PQ, fin + [f'Pour un grand nombre $x$, $f(x)$ est {"positif" if c.signes[-1] > 0 else "négatif"} : c\'est le cas de ${c.tex}$.'], H7, CPQ, melanger=True)
 

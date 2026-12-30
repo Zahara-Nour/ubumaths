@@ -33,7 +33,7 @@ def lire(c, s):
     juste = '\\{ %s \\}' % ' ; '.join(zeros)
     e1 = [err(toutes, 'Valeur interdite', 'Sous la double barre, $f(x)$ n\'existe pas : cette valeur n\'est pas solution.')] if c.den else [err('\\{ %s \\}' % v(c.xs[0]), 'Une solution oubliée', 'La ligne porte un $0$ sous deux valeurs.')]
     fin = [f'$f(x)=0$ : la ligne porte un $0$ sous {" et sous ".join("$%s$" % z for z in zeros)}' + (', la double barre marque une valeur interdite.' if c.den else '.')]
-    return variation('Voici le tableau de signes d\'une fonction $f$.\n\n%s\n\nL\'ensemble des solutions de $f(x)=0$ est $?$ et celui de $f(x)%s0$ est $?$.' % (c.tableau(seule=True), SYMB[s]), PQ,
+    return variation('Voici le tableau de signes d\'une fonction $f$.\n\n%s\n\nL\'ensemble des solutions de $f(x)=0$ est $?$.\n\nL\'ensemble des solutions de $f(x)%s0$ est $?$.' % (c.tableau(seule=True), SYMB[s]), PQ,
                      [ens(juste, e1), ens(c.solutions(s), erreurs_solutions(c, s, racines=False))], fin + [conclusion(c, s).replace('On lit où', f'$f(x){SYMB[s]}0$ : on lit où')], H8, CPQ)
 
 
@@ -143,7 +143,7 @@ CB = ['k-b != 0', 'k+b != 0']
 def carres(s, faux):
     c = Cas(['-b-k', '-b+k'], [Facteur('x{{eval:b-k;+}}', 1), Facteur('x{{eval:b+k;+}}', 0)])
     r = ramener('(x{{b;+}})^2', '{{eval:k^2}}', s, c, faux, 'Une partie oubliée', M_RAC, VB, CB)
-    r['correction']['steps'][1] = f'On utilise $a^2-b^2=(a-b)(a+b)$ : $[(x{{{{b;+}}}})-{{{{k}}}}][(x{{{{b;+}}}})+{{{{k}}}}]{SYMB[s]}0$, soit ${c.tex}{SYMB[s]}0$.'
+    r['correction']['steps'][1] = f'On factorise une différence de deux carrés : $[(x{{{{b;+}}}})-{{{{k}}}}][(x{{{{b;+}}}})+{{{{k}}}}]{SYMB[s]}0$, soit ${c.tex}{SYMB[s]}0$.'
     return r
 
 
@@ -164,7 +164,7 @@ modele('O12a-probleme-a-factoriser', 'Résoudre un problème avec une inéquatio
        [probleme('Une entreprise fabrique $x$ centaines d\'objets, avec $x\\in\\left[0\\,;{{c}}\\right]$. En milliers d\'euros, sa recette est $x({{c}}-x)$ et son coût est ${{k}}x$.\n\nL\'ensemble des quantités $x$ pour lesquelles elle gagne de l\'argent est $S=?$.',
                  ']0;{{r}}[', [(']-\\infty;{{r}}[', 'Hors de la situation', M_SENS), (']0;{{c}}[', 'Coût oublié', M_COUT), ('[0;{{r}}]', 'Bornes comprises', 'Quand le bénéfice est nul, l\'entreprise ne gagne pas d\'argent.')],
                  [var('r', '3..9'), var('k', '2..9'), var('c', 'eval:r+k')],
-                 ['Elle gagne de l\'argent quand la recette dépasse le coût : $x({{c}}-x)>{{k}}x$.', 'On passe tout à gauche et on factorise : $x({{c}}-x-{{k}})>0$, soit $x({{r}}-x)>0$. On note $f(x)$ ce produit.', Cas(['0', 'r'], [XX(0), retro('1', 'r', 1)]).tableau(), 'Les quantités sont entre $0$ et ${{c}}$ : $S=\\left]0\\,;{{r}}\\right[$.']),
+                 ['Elle gagne de l\'argent quand la recette dépasse le coût : $x({{c}}-x)>{{k}}x$.', 'On passe tout à gauche et on factorise : $x({{c}}-x-{{k}})>0$, soit $x({{r}}-x)>0$. On note $f(x)$ ce produit.', Cas(['0', 'r'], [XX(0), retro('1', 'r', 1)]).tableau(), 'Les quantités possibles vont de $0$ à ${{c}}$, donc $S=\\left]0\\,;{{r}}\\right[$.']),
         probleme('Un rectangle a pour côtés $x$ et ${{c}}-x$, en cm, avec $0<x<{{c}}$. Un carré a pour côté $x$.\n\nL\'ensemble des valeurs de $x$ pour lesquelles l\'aire du rectangle est supérieure ou égale à celle du carré est $S=?$.',
                  ']0;{{r}}]', [(']-\\infty;{{r}}]', 'Hors de la situation', M_SENS), (']0;{{r}}[', 'Borne oubliée', 'Les deux aires peuvent être égales : cette valeur convient.'), ('[{{r}};{{c}}[', 'Autre sens', 'Essaie avec une petite valeur de $x$ : quelle aire est la plus grande ?')],
                  [var('r', '3..9'), var('c', 'eval:2*r')],

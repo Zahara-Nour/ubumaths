@@ -118,7 +118,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}x{{eval:-a*(p);+}}=0$ pour $x={{p}}$.",
-					"$-{{c}}x{{eval:c*(q);+}}=0$ pour $x={{q}}$ : c'est la valeur interdite.",
+					"$-{{c}}x{{eval:c*(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
 					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{a}}x{{eval:-a*(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: -{{c}}x{{eval:c*(q);+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```"
 				]
@@ -226,7 +226,7 @@
 			"correction": {
 				"steps": [
 					"$-x{{q;+}}=0$ pour $x={{q}}$.",
-					"${{a}}x{{eval:-a*(p);+}}=0$ pour $x={{p}}$ : c'est la valeur interdite.",
+					"${{a}}x{{eval:-a*(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
 					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -x{{q;+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: {{a}}x{{eval:-a*(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: ||\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```"
 				]
@@ -334,7 +334,7 @@
 			"correction": {
 				"steps": [
 					"$-{{a}}x{{eval:a*(p);+}}=0$ pour $x={{p}}$.",
-					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
 					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -{{a}}x{{eval:a*(p);+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```"
 				]
@@ -446,7 +446,7 @@
 			"correction": {
 				"steps": [
 					"${{c}}x{{eval:-c*(q);+}}=0$ pour $x={{q}}$.",
-					"$-{{a}}x{{eval:a*(p);+}}=0$ pour $x={{p}}$ : c'est la valeur interdite.",
+					"$-{{a}}x{{eval:a*(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
 					"Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{c}}x{{eval:-c*(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: -{{a}}x{{eval:a*(p);+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: ||\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```"
 				]

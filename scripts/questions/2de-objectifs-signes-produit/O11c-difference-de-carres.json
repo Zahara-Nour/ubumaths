@@ -53,7 +53,7 @@
 			"correction": {
 				"steps": [
 					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}<0$.",
-					"On utilise $a^2-b^2=(a-b)(a+b)$ : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]<0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})<0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]<0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})<0$.",
 					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
 					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
 					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
@@ -102,7 +102,7 @@
 			"correction": {
 				"steps": [
 					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}\\leqslant 0$.",
-					"On utilise $a^2-b^2=(a-b)(a+b)$ : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]\\leqslant 0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})\\leqslant 0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]\\leqslant 0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})\\leqslant 0$.",
 					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
 					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
 					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
@@ -151,7 +151,7 @@
 			"correction": {
 				"steps": [
 					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}>0$.",
-					"On utilise $a^2-b^2=(a-b)(a+b)$ : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]>0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})>0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]>0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})>0$.",
 					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
 					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
 					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",
@@ -200,7 +200,7 @@
 			"correction": {
 				"steps": [
 					"On passe tout à gauche : $(x{{b;+}})^2-{{eval:k^2}}\\geqslant 0$.",
-					"On utilise $a^2-b^2=(a-b)(a+b)$ : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]\\geqslant 0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})\\geqslant 0$.",
+					"On factorise une différence de deux carrés : $[(x{{b;+}})-{{k}}][(x{{b;+}})+{{k}}]\\geqslant 0$, soit $(x{{eval:b-k;+}})(x{{eval:b+k;+}})\\geqslant 0$.",
 					"$x{{eval:b-k;+}}=0$ pour $x={{eval:-b+k}}$.",
 					"$x{{eval:b+k;+}}=0$ pour $x={{eval:-b-k}}$.",
 					"On note $f(x)$ ce produit. Dans chaque colonne, on applique la règle des signes.",

@@ -61,7 +61,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}x{{eval:-a*(p);+}}=0$ pour $x={{p}}$.",
-					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{a}}x{{eval:-a*(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}}: ||\n  {{q}},+inf: +\n```",
 					"On lit où $f(x)$ est négatif : $S=\\left]{{p}}\\,;{{q}}\\right[$."
@@ -121,7 +121,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}x{{eval:-a*(q);+}}=0$ pour $x={{q}}$.",
-					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(p);+}}=0$ pour $x={{p}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{a}}x{{eval:-a*(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: x{{eval:-(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: +\n  {{p}}: ||\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```",
 					"On lit où $f(x)$ est négatif ou nul : $S=\\left]{{p}}\\,;{{q}}\\right]$."
@@ -180,7 +180,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}x{{eval:-a*(p);+}}=0$ pour $x={{p}}$.",
-					"$-{{c}}x{{eval:c*(q);+}}=0$ pour $x={{q}}$ : c'est la valeur interdite.",
+					"$-{{c}}x{{eval:c*(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: {{a}}x{{eval:-a*(p);+}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: -{{c}}x{{eval:c*(q);+}}\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
 					"On lit où $f(x)$ est positif : $S=\\left]{{p}}\\,;{{q}}\\right[$."
@@ -240,7 +240,7 @@
 			"correction": {
 				"steps": [
 					"$-{{a}}x{{eval:a*(p);+}}=0$ pour $x={{p}}$.",
-					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ : c'est la valeur interdite.",
+					"$x{{eval:-(q);+}}=0$ pour $x={{q}}$ (valeur interdite).",
 					"On note $f(x)$ ce quotient. Dans chaque colonne, on applique la règle des signes, la même que pour un produit.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: -{{a}}x{{eval:a*(p);+}}\n  -inf,{{p}}: +\n  {{p}}: z\n  {{p}},{{q}}: -\n  {{q}},+inf: -\n\nsign: x{{eval:-(q);+}}\n  -inf,{{p}}: -\n  {{p}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n\nsign: f(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: ||\n  {{q}},+inf: -\n```",
 					"On lit où $f(x)$ est positif ou nul : $S=\\left[{{p}}\\,;{{q}}\\right[$."

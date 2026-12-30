@@ -64,11 +64,11 @@ CK = ['s+d != 0', 'b != 0', 'a-k != 0', 'b-a*d != 0']
 S1, S2 = '(d-b)/(a-k)', '(k-b)/a'
 modele('O15a-quotient-nombre', T15 + ' : cas 1', 'Un quotient égal à un nombre.', '2-269',
        [equation(frac('{{a}}x{{b;+}}', 'x{{d;+}}') + '={{k}}', ensemble('{{s}}'), [(ensemble(v(S1)), 'Parenthèses oubliées', M_PARENTHESES), (ensemble(v(S2)), 'Dénominateur oublié', M_NUM), (ensemble('{{eval:-d}}'), 'Valeur interdite', M_INT)], VK,
-                 ['Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.', 'On multiplie les deux membres par $x{{d;+}}$ : ${{a}}x{{b;+}}={{k}}(x{{d;+}})$.', 'On développe : ${{a}}x{{b;+}}={{k}}x{{eval:k*d;+}}$, donc ${{eval:a-k}}x={{eval:k*d-b}}$ et $x={{s}}$, qui n\'est pas interdite.'], H15,
+                 ['Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.', 'On multiplie les deux membres par le dénominateur : ${{a}}x{{b;+}}={{k}}(x{{d;+}})$.', 'On développe : ${{a}}x{{b;+}}={{k}}x{{eval:k*d;+}}$, donc ${{eval:a-k}}x={{eval:k*d-b}}$ et $x={{s}}$, qui n\'est pas interdite.'], H15,
                  CK + distinctes('s', S1, S2, '-d')),
         equation(frac('{{u}}', 'x{{d;+}}') + '={{k}}', ensemble('{{s}}'), [(ensemble('{{eval:u/k}}'), 'Terme oublié', 'Tu as résolu avec $x$ seul au dénominateur : garde le dénominateur entier.'), (ensemble('{{eval:u-d}}'), 'Pas divisé', 'Il reste à diviser par le nombre du membre de droite.'), (ensemble('{{eval:-d}}'), 'Valeur interdite', M_INT)],
                  [var('k', '2..6'), var('s', '-6..6!0'), var('d', '1..6;±'), var('u', 'eval:k*(s+d)')],
-                 ['Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.', 'On multiplie les deux membres par $x{{d;+}}$ : ${{u}}={{k}}(x{{d;+}})$.', 'On divise par ${{k}}$ : $x{{d;+}}={{eval:s+d}}$, donc $x={{s}}$, qui n\'est pas interdite.'], H15, ['s+d != 0'] + distinctes('s', 'u/k', 'u-d', '-d'))],
+                 ['Valeur interdite : $x{{d;+}}=0$ pour $x={{eval:-d}}$.', 'On multiplie les deux membres par le dénominateur : ${{u}}={{k}}(x{{d;+}})$.', 'On divise par ${{k}}$ : $x{{d;+}}={{eval:s+d}}$, donc $x={{s}}$, qui n\'est pas interdite.'], H15, ['s+d != 0'] + distinctes('s', 'u/k', 'u-d', '-d'))],
        [{'a': 3, 'k': 5, 's': 2, 'd': 1}, {'k': 3, 's': 2, 'd': 2}], noeud=QUOTIENT, consigne=RESOUS, delay=150)
 # u/(x + a) = w/(x + b), solution s : s + a = u t, s + b = w t.
 VU = [var('u', '2..6'), var('w', '2..6!u'), var('t', '1|2|-1|-2'), var('s', '-6..6!0'), var('a', 'eval:u*t-s'), var('b', 'eval:w*t-s')]
@@ -162,7 +162,7 @@ def probleme(enonce, juste, erreurs, variables, etapes_, conditions=None):
 modele('O18a-probleme-quotient', 'Résoudre un problème avec une inéquation quotient à écrire', 'L\'élève écrit l\'inéquation, la réduit et revient à la situation.', '2-451',
        [probleme('Un taxi demande ${{f}}~\\unit{€}$ de prise en charge, puis ${{c}}~\\unit{€}$ par kilomètre. Pour un trajet de $x$ kilomètres ($x>0$), le prix moyen d\'un kilomètre, en euros, est $\\dfrac{ {{f}}+{{c}}x }{x}$.\n\nL\'ensemble des valeurs de $x$ pour lesquelles ce prix moyen est inférieur ou égal à ${{s}}~\\unit{€}$ est $S=?$.',
                  '[{{r}};+\\infty[', [(']0;{{r}}]', 'Autre sens', M_AUTRE), (']{{r}};+\\infty[', 'Borne oubliée', M_BORNE), ('[{{eval:f/s}};+\\infty[', 'Prix au kilomètre oublié', 'Le prix de chaque kilomètre compte aussi, pas seulement la prise en charge.')],
-                 [var('c', '2..3'), var('m', '1..2'), var('r', '4..9'), var('s', 'eval:c+m'), var('f', 'eval:m*r')],
+                 [var('c', '2..3'), var('m', '1..2'), var('r', '3..6'), var('s', 'eval:c+m'), var('f', 'eval:m*r')],
                  ['On résout $\\dfrac{ {{f}}+{{c}}x }{x}\\leqslant {{s}}$, avec $x>0$.', 'On passe tout à gauche, au même dénominateur : $\\dfrac{ {{f}}+{{c}}x-{{s}}x }{x}\\leqslant 0$, soit $\\dfrac{ {{f}}-{{if:m==1||{{m}}}}x }{x}\\leqslant 0$.', 'Comme $x>0$, le quotient a le signe de ${{f}}-{{if:m==1||{{m}}}}x$, négatif ou nul à partir de ${{r}}$.', '$S=[{{r}};+\\infty[$.']),
         probleme('On verse $x$ litres d\'eau ($x\\geqslant 0$) dans ${{n}}$ litres de sirop pur. La proportion de sirop dans le mélange est $\\dfrac{ {{n}} }{x+{{n}}}$.\n\nL\'ensemble des valeurs de $x$ pour lesquelles cette proportion est strictement inférieure à $\\dfrac{1}{ {{k}} }$ est $S=?$.',
                  ']{{r}};+\\infty[', [('[0;{{r}}[', 'Autre sens', M_AUTRE), ('[{{r}};+\\infty[', 'Borne comprise', M_BORNE), (']{{eval:k*n}};+\\infty[', 'Sirop oublié', 'Le mélange contient aussi les litres de sirop, pas seulement l\'eau.')],

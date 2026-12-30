@@ -10,10 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1), paquets des trois groupes validés (étape 2).
-- **Prochaine action** : écrire les 37 modèles (étape 3), un dossier par groupe.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
+- **État** : liste de 19 objectifs et paquets validés (étapes 1 et 2) ; les 37 modèles neufs sont écrits (étape 3), PR des
+  fichiers ouverte. Specs, simulation et mesure de largeur vertes.
+- **Prochaine action** : PR mergée, puis brouillons en prod (David), ids dans les JSON, migration de rangement, relecture.
+- **En attente de David** : lancer la création des brouillons, une fois la PR mergée.
+- **Pièges en cours** : ids écrits → ne plus relancer `g1.py` à `g3.py` (ils les effacent). `largeur.ts` du lot ignore les tableaux
+  de signes : au-delà d'une valeur, ils défilent sur téléphone (comportement voulu du composant).
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
 
 Démarche : skill `/objectifs-chapitre`.
@@ -180,3 +182,12 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
   (8 variations sur 10 donnent déjà le tableau) ; `3e94dee8`, `717ad142`, `549b656e` (valeurs fixes).
 - Pas pris : les cinq « Choisir la première étape pour résoudre une équation » (`cfd0b806` à `4f77166a`, « équations et
   inéquations ») ; leurs choix ne parlent pas de tableau de signes.
+
+## Étape 3 : les modèles (2026-12-30)
+
+- Scripts : `docs/wip/questions/objectifs-2de-signes/` (`socle.py`, `g1.py` à `g3.py`, `essai.sh`, `largeur.ts`). Dossiers :
+  `scripts/questions/2de-objectifs-signes-dresser` (14), `-produit` (10), `-quotient` (13) ; 577 specs, 128 variations.
+- Vu au format iPhone (base locale) : les 128 variations photographiées, énoncé et correction, sans formule en erreur ; une
+  soixantaine d'images lues. Aucune réponse n'a été tapée à la main dans le navigateur : les réponses sont jugées par les specs.
+- Écart assumé avec la liste : l'objectif 1 n'a qu'une ligne f(x) dans son tableau (la ligne de l'expression faisait doublon).
+- Objectif 18 : taxi, sirop, perfusion (grandeurs continues, pour que la réponse soit un intervalle).

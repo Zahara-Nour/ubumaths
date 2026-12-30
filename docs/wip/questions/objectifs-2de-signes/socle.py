@@ -192,9 +192,9 @@ def etapes(c, nom='f(x)', nommer=False):
             vals.append(f'Le nombre ${f.tex}$ est {"positif" if f.s > 0 else "négatif"} et ne s\'annule jamais.')
         else:
             t = f'${f.tex}=0$ pour $x={v(c.xs[f.i])}$' if f.tex != 'x' else 'Le facteur $x$ est nul pour $0$'
-            t += ' ; un carré n\'est jamais négatif' if f.pair else ''
-            vals.append(t + (' : c\'est la valeur interdite.' if f in c.den else '.'))
-    regle = 'Dans chaque colonne, on applique la règle des signes' + (', la même que pour un produit.' if c.den else '.') if len(c.num + c.den) > 1 else f'Le nombre qui multiplie $x$ est {"positif : $-$ puis $+$" if c.num[0].s > 0 else "négatif : $+$ puis $-$"}.'
+            t += ' (un carré n\'est jamais négatif)' if f.pair else ''
+            vals.append(t + (' (valeur interdite).' if f in c.den else '.'))
+    regle = 'Dans chaque colonne, on applique la règle des signes' + (', la même que pour un produit.' if c.den else '.') if len(c.num + c.den) > 1 else f'Le nombre qui multiplie $x$ est {"positif : $f(x)$ est négatif, puis positif" if c.num[0].s > 0 else "négatif : $f(x)$ est positif, puis négatif"}.'
     if nommer:
         regle = f'On note $f(x)$ ce {"quotient" if c.den else "produit"}. ' + regle
     return vals + [regle, c.tableau(nom=nom)]
