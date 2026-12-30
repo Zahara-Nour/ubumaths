@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Décrire une droite par un calcul : les équations de droites » (2de)
 date: 2026-12-30
-status: en cours (étape 2, paquets)
+status: en cours (étape 3, modèles)
 ---
 
 # Objectifs du chapitre « Décrire une droite par un calcul : les équations de droites » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : une fois le groupe 6 validé, étape 3 : créer les 65 modèles, groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe « Résoudre un problème avec des droites » (les groupes 1 à 5 sont validés).
+- **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 finie : les six groupes de paquets sont validés.
+- **Prochaine action** : étape 3 : créer les 65 modèles, un dossier `scripts/questions/2de-objectifs-droites-<groupe>/` par groupe.
+- **En attente de David** : rien.
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
@@ -218,7 +218,7 @@ Pas pris : `10b57514` et `2fb4c1b9` (méthodes, restent dans leur série).
 Pas pris : `2533b84a` et `b1176362` (méthodes, restent dans leur série) ; `2a98fb0b` (au-dessus, en dessous : chapitre des
 équations et inéquations).
 
-**Résoudre un problème avec des droites : PROPOSÉ le 2026-12-30, pas encore validé.** 11 modèles à créer.
+**Résoudre un problème avec des droites : validé par David le 2026-12-30.** 11 modèles à créer.
 
 25. Représenter une situation par une droite et s'en servir
     - M'entraîner : `6d2e92c1`, `2d014bcb` (modéliser par une fonction affine), O25a, O25b.
