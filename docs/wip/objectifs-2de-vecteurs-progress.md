@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Décrire un déplacement : les vecteurs » (2de)
 date: 2026-12-30
-status: en cours (étape 2, paquets)
+status: en cours (étape 3, modèles)
 ---
 
 # Objectifs du chapitre « Décrire un déplacement : les vecteurs » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : une fois le groupe 6 validé (1 à 5 le sont), étape 3 : créer les 67 modèles, groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe « Résoudre un problème de géométrie ».
+- **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
+- **Prochaine action** : étape 3, créer les 67 modèles, groupe par groupe, dans `scripts/questions/2de-objectifs-vecteurs-<groupe>/`. Commencer par « Vecteurs sur une figure » (15 modèles, O1a à O6b).
+- **En attente de David** : rien.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -231,7 +231,7 @@ réponses d'une liste.
 `6514d084` et `f53ad892` servent aussi au chapitre `2de-droites`, `84227334` et `6514d084` à la Préparation de Tle spé : rien à y
 modifier. Pas pris : `2533b84a`, `7a3b209d`, `6564c2bf` (chapitre `2de-droites`).
 
-**Résoudre un problème de géométrie : proposé le 2026-12-30, à valider.** 12 modèles à créer.
+**Résoudre un problème de géométrie : validé par David le 2026-12-30.** 12 modèles à créer.
 
 26. Trouver le quatrième sommet d'un parallélogramme
     - M'entraîner : `9bc52d3e`, O26a, O26b.
