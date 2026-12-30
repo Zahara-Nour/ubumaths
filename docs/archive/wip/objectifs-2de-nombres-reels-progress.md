@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : les 74 modèles sont publiés (2026-12-30). Étape 4 : fichier `scripts/objectifs/chapitres/2-nombres-reels.json` sur
-  `main` (#4867), simulation sans refus (28 objectifs, 123 modèles de questions).
-- **Prochaine action** : après l'écriture, contrôler en base (nombre, groupes, ordre, section, modèles publiés) ; puis étape 5
-  (`retirer-series-remplacees.ts`, 9 séries) et étape 6.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis accord sur le retrait des 9 séries.
+- **État** : chantier clos le 2026-12-30. En prod : 74 modèles neufs publiés, 28 objectifs dans « Les exercices », 9 séries en
+  double retirées, 17 restent (PR #4855, #4862, #4867).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. Pas vu à l'écran : la saisie au doigt, les coups de pouce ouverts, l'aperçu du chapitre.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : aucun, le reste se fait depuis `main`.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 

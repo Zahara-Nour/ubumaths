@@ -122,6 +122,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   la fenêtre » d'une courbe échappe à la sonde (L284) : regarder chaque variation à l'écran.
 - Programme `python-a-ecrire` : aucune spec possible. Jouer solution, variantes et programmes faux dans le navigateur, avant
   publication : `docs/wip/questions/essai-python-du-lot.ts`.
+- Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
