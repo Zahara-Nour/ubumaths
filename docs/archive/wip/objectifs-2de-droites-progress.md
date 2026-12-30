@@ -1,26 +1,22 @@
 ---
 title: Objectifs de « Décrire une droite par un calcul : les équations de droites » (2de)
 date: 2026-12-30
-status: en cours (étape 3, relecture)
+status: terminé le 2026-12-30
 ---
 
 # Objectifs du chapitre « Décrire une droite par un calcul : les équations de droites » (2de)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-30. Étape 3 : les 65 modèles sont écrits (`scripts/questions/2de-objectifs-droites-*/`,
-  générateurs `docs/wip/questions/objectifs-2de-droites/g1.py` à `g6.py`), contrôles verts, chaque variation vue en largeur de téléphone.
-- **Brouillons** : les 65 créés en prod le 2026-12-30, rangés et tagués (PR #4887, migration appliquée et contrôlée en prod).
-  Simulation de `publier-lot.ts` verte pour les six dossiers.
-- **Fichier d'objectifs** : `scripts/objectifs/chapitres/2-droites.json` écrit (28 objectifs, 7 séries remplacées, déjà ôtées de
-  `scripts/series/chapitres/2-droites.json`) ; seuls refus de la simulation, les 65 modèles non publiés.
-- **En attente de David** : la relecture dans `/dev/modeles?statut=draft&noeud=` suivi de `2~41a2f42a-5052-4826-bc3b-b67fab9c83a3`
-  (60 modèles), `2~e3f91bf9-e5d6-4edd-821c-ab6f973b7476` (3, parmi 14), `2~5fed3dde-0161-484e-9f71-97a74d00bf8d` (2).
-- **Prochaine action** : corriger ses retours, puis il publie les six lots, les objectifs, et donne son accord au retrait des séries.
-- **Après les ids** : ne plus relancer les générateurs (ils effacent l'`id`), corriger le JSON.
+- **État** : lot fini. 28 objectifs en 6 groupes écrits en prod et contrôlés (100 modèles, tous publiés, dont 65 neufs, PR #4891) ;
+  7 séries retirées du chapitre avec l'accord de David, 15 restent.
+- **Prochaine action** : aucune. **En attente de David** : rien.
+- **Ne plus relancer les générateurs `gN.py`** : ils effaceraient les ids des fichiers. Un modèle publié se corrige par
+  `migration-contenu.ts`.
+- **Pas joué à la main à l'écran** : le tracé au doigt et la saisie d'une équation (tests automatiques seulement).
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites-relecture`.
+- **Worktree / branche** : retirés.
 
 Démarche : skill `/objectifs-chapitre`.
 

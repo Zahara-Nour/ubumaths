@@ -135,6 +135,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Choix mélangés : ni « la première » ni « la deuxième » dans une correction ; citer la proposition.
 - Somme de chiffres calculée dans une correction : les zéros disparaissent (« 7+2 » pour 702) ; l'écrire en mots.
 - Contre-exemple écrit par l'élève : accepter aussi 0 et les négatifs s'ils conviennent, avec une spec pour chacun.
+- Bloc `courbe` : pas d'apostrophe dans `nom=` (`d'` refusé) : `d_1`, `d_2`. Variable `e` réservée (nombre d'Euler) : autre lettre.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
   par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.
