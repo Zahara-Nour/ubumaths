@@ -1,0 +1,918 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Calculer les valeurs d'une nouvelle variable",
+	"description": "Tableau à compléter après un changement de variable : ln(y), x² ou 1/y.",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On pose $z=\\ln(y)$. Complète le tableau (arrondis au centième).\n\n| $x$ | $y$ | $z$ |\n| --- | --- | --- |\n| ${{x1}}$ | ${{y1}}$ | $?$ |\n| ${{x2}}$ | ${{y2}}$ | $?$ |\n| ${{x3}}$ | ${{y3}}$ | $?$ |\n| ${{x4}}$ | ${{y4}}$ | $?$ |",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "1"
+				},
+				{
+					"name": "x2",
+					"expression": "2"
+				},
+				{
+					"name": "x3",
+					"expression": "3"
+				},
+				{
+					"name": "x4",
+					"expression": "4"
+				},
+				{
+					"name": "y1",
+					"expression": "12..25"
+				},
+				{
+					"name": "y2",
+					"expression": "30..60"
+				},
+				{
+					"name": "y3",
+					"expression": "70..150"
+				},
+				{
+					"name": "y4",
+					"expression": "200..450"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ln(y1);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(ln(y1)/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						},
+						{
+							"answer": "{{eval:round(100*(ln(x1)))/100}}",
+							"label": "ln(x) au lieu de ln(y)",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:ln(y2);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(ln(y2)/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						},
+						{
+							"answer": "{{eval:round(100*(ln(x2)))/100}}",
+							"label": "ln(x) au lieu de ln(y)",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:ln(y3);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(ln(y3)/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						},
+						{
+							"answer": "{{eval:round(100*(ln(x3)))/100}}",
+							"label": "ln(x) au lieu de ln(y)",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:ln(y4);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(ln(y4)/ln(10)))/100}}",
+							"label": "Touche log",
+							"message": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+						},
+						{
+							"answer": "{{eval:round(100*(ln(x4)))/100}}",
+							"label": "ln(x) au lieu de ln(y)",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule le logarithme népérien de chaque valeur de $y$.",
+					"Première ligne : $z=\\ln({{y1}})\\approx{{eval:ln(y1);a2}}$.",
+					"Dernière ligne : $z=\\ln({{y4}})\\approx{{eval:ln(y4);a2}}$."
+				]
+			},
+			"hint": "Quelle colonne sert à calculer $z$ ? Quelle touche de la calculatrice faut-il utiliser ?"
+		},
+		{
+			"statement": "On pose $t=x^2$. Complète le tableau.\n\n| $x$ | $y$ | $t$ |\n| --- | --- | --- |\n| ${{x1}}$ | ${{y1}}$ | $?$ |\n| ${{x2}}$ | ${{y2}}$ | $?$ |\n| ${{x3}}$ | ${{y3}}$ | $?$ |\n| ${{x4}}$ | ${{y4}}$ | $?$ |",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "3..4"
+				},
+				{
+					"name": "x2",
+					"expression": "5..6"
+				},
+				{
+					"name": "x3",
+					"expression": "7..8"
+				},
+				{
+					"name": "x4",
+					"expression": "9..12"
+				},
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "4..9"
+				},
+				{
+					"name": "n1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n4",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y1",
+					"expression": "{{eval:a*x1^2+b+n1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{eval:a*x2^2+b+n2}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{eval:a*x3^2+b+n3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "{{eval:a*x4^2+b+n4}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x1^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*x1}}",
+							"label": "Double",
+							"message": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+						},
+						{
+							"answer": "{{eval:y1^2}}",
+							"label": "Carré de y",
+							"message": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x2^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*x2}}",
+							"label": "Double",
+							"message": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+						},
+						{
+							"answer": "{{eval:y2^2}}",
+							"label": "Carré de y",
+							"message": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x3^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*x3}}",
+							"label": "Double",
+							"message": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+						},
+						{
+							"answer": "{{eval:y3^2}}",
+							"label": "Carré de y",
+							"message": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x4^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*x4}}",
+							"label": "Double",
+							"message": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+						},
+						{
+							"answer": "{{eval:y4^2}}",
+							"label": "Carré de y",
+							"message": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule le carré de chaque valeur de $x$.",
+					"Première ligne : $t={{x1}}^2={{eval:x1^2}}$.",
+					"Dernière ligne : $t={{x4}}^2={{eval:x4^2}}$."
+				]
+			},
+			"hint": "Quelle colonne sert à calculer $t$ ?"
+		},
+		{
+			"statement": "On pose $z=\\dfrac{1}{y}$. Complète le tableau.\n\n| $x$ | $y$ | $z$ |\n| --- | --- | --- |\n| ${{x1}}$ | ${{y1}}$ | $?$ |\n| ${{x2}}$ | ${{y2}}$ | $?$ |\n| ${{x3}}$ | ${{y3}}$ | $?$ |\n| ${{x4}}$ | ${{y4}}$ | $?$ |",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "3"
+				},
+				{
+					"name": "x2",
+					"expression": "6"
+				},
+				{
+					"name": "x3",
+					"expression": "7"
+				},
+				{
+					"name": "x4",
+					"expression": "9"
+				},
+				{
+					"name": "y1",
+					"expression": "50|40"
+				},
+				{
+					"name": "y2",
+					"expression": "25|20"
+				},
+				{
+					"name": "y3",
+					"expression": "10|8"
+				},
+				{
+					"name": "y4",
+					"expression": "5|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/y1;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y1/10}}",
+							"label": "Divisé par 10",
+							"message": "L'inverse de $y$, c'est $1$ divisé par $y$."
+						},
+						{
+							"answer": "{{eval:1/x1}}",
+							"label": "Inverse de x",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1/y2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y2/10}}",
+							"label": "Divisé par 10",
+							"message": "L'inverse de $y$, c'est $1$ divisé par $y$."
+						},
+						{
+							"answer": "{{eval:1/x2}}",
+							"label": "Inverse de x",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1/y3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y3/10}}",
+							"label": "Divisé par 10",
+							"message": "L'inverse de $y$, c'est $1$ divisé par $y$."
+						},
+						{
+							"answer": "{{eval:1/x3}}",
+							"label": "Inverse de x",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1/y4;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y4/10}}",
+							"label": "Divisé par 10",
+							"message": "L'inverse de $y$, c'est $1$ divisé par $y$."
+						},
+						{
+							"answer": "{{eval:1/x4}}",
+							"label": "Inverse de x",
+							"message": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule l'inverse de chaque valeur de $y$.",
+					"Première ligne : $z=1\\div{{y1}}={{eval:1/y1;d}}$.",
+					"Dernière ligne : $z=1\\div{{y4}}={{eval:1/y4;d}}$."
+				]
+			},
+			"hint": "Quelle colonne sert à calculer $z$ ? Que veut dire diviser $1$ par un nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["3{,}09", "4{,}04", "5{,}00", "5{,}56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Touche log (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["1{,}34", "4{,}04", "5{,}00", "5{,}56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "ln(x) au lieu de ln(y) (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["0{,}00", "4{,}04", "5{,}00", "5{,}56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		},
+		{
+			"description": "Touche log (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["3{,}09", "1{,}76", "5{,}00", "5{,}56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "ln(x) au lieu de ln(y) (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["3{,}09", "0{,}69", "5{,}00", "5{,}56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		},
+		{
+			"description": "Touche log (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["3{,}09", "4{,}04", "2{,}17", "5{,}56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "ln(x) au lieu de ln(y) (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["3{,}09", "4{,}04", "1{,}10", "5{,}56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		},
+		{
+			"description": "Touche log (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["3{,}09", "4{,}04", "5{,}00", "2{,}42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la touche log de la calculatrice : ici, il faut la touche ln."
+			}
+		},
+		{
+			"description": "ln(x) au lieu de ln(y) (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"x2": "2",
+				"x3": "3",
+				"x4": "4",
+				"y1": "22",
+				"y2": "57",
+				"y3": "148",
+				"y4": "261"
+			},
+			"answers": ["3{,}09", "4{,}04", "5{,}00", "1{,}39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["9", "25", "64", "144"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["6", "25", "64", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Carré de y (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["1225", "25", "64", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+			}
+		},
+		{
+			"description": "Double (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["9", "10", "64", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Carré de y (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["9", "6241", "64", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+			}
+		},
+		{
+			"description": "Double (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["9", "25", "16", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Carré de y (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["9", "25", "38809", "144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+			}
+		},
+		{
+			"description": "Double (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["9", "25", "64", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de $x$ est $x$ multiplié par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Carré de y (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "3",
+				"x2": "5",
+				"x3": "8",
+				"x4": "12",
+				"a": "3",
+				"b": "7",
+				"n1": "1",
+				"n2": "-3",
+				"n3": "-2",
+				"n4": "3"
+			},
+			"answers": ["9", "25", "64", "195364"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $x$, pas avec $y$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["0{,}02", "0{,}05", "0{,}125", "0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par 10 (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["5", "0{,}05", "0{,}125", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de $y$, c'est $1$ divisé par $y$."
+			}
+		},
+		{
+			"description": "Inverse de x (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["\\frac{1}{3}", "0{,}05", "0{,}125", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		},
+		{
+			"description": "Divisé par 10 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["0{,}02", "2", "0{,}125", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de $y$, c'est $1$ divisé par $y$."
+			}
+		},
+		{
+			"description": "Inverse de x (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["0{,}02", "\\frac{1}{6}", "0{,}125", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		},
+		{
+			"description": "Divisé par 10 (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["0{,}02", "0{,}05", "\\frac{4}{5}", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de $y$, c'est $1$ divisé par $y$."
+			}
+		},
+		{
+			"description": "Inverse de x (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["0{,}02", "0{,}05", "\\frac{1}{7}", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		},
+		{
+			"description": "Divisé par 10 (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["0{,}02", "0{,}05", "0{,}125", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse de $y$, c'est $1$ divisé par $y$."
+			}
+		},
+		{
+			"description": "Inverse de x (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "3",
+				"x2": "6",
+				"x3": "7",
+				"x4": "9",
+				"y1": "50",
+				"y2": "20",
+				"y3": "8",
+				"y4": "5"
+			},
+			"answers": ["0{,}02", "0{,}05", "0{,}125", "\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La nouvelle variable se calcule avec $y$, pas avec $x$."
+			}
+		}
+	]
+}

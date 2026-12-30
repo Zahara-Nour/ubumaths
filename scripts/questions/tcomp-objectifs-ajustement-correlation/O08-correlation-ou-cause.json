@@ -1,0 +1,322 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > coefficient de corrélation",
+		"point": "TCOMP-322"
+	},
+	"title": "Distinguer une corrélation d'un lien de cause à effet",
+	"description": "Une situation et son coefficient : cocher toutes les affirmations justifiées.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour des régions d'Europe, on a relevé le nombre $x$ de cigognes et le nombre $y$ de naissances. On trouve $r\\approx {{eval:R/100;d}}$.\n\nCoche toutes les affirmations justifiées.\n\n```choix\nplusieurs: oui\n- les régions qui ont le plus de cigognes ont tendance à avoir plus de naissances\n- la taille des régions peut expliquer les deux nombres\n- les cigognes font augmenter le nombre de naissances\n- si on ajoute des cigognes dans une région, il y aura plus de naissances\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "81..89"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Cause",
+							"message": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+						},
+						{
+							"answer": "3",
+							"label": "Agir sur la cause",
+							"message": "On ne peut pas l'affirmer : changer l'une ne change pas forcément l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r$ est assez proche de $1$ : les deux nombres ont tendance à augmenter ensemble.",
+					"Une grande région a plus de cigognes et aussi plus d'habitants, donc plus de naissances.",
+					"Le coefficient ne prouve pas que l'un est la cause de l'autre."
+				]
+			},
+			"hint": "Le coefficient $r$ dit comment les deux grandeurs varient ensemble. Dit-il pourquoi ?"
+		},
+		{
+			"statement": "Chaque semaine, un magasin relève le nombre $x$ de parapluies et le nombre $y$ de glaces qu'il vend. On trouve $r\\approx -{{eval:R/100;d}}$.\n\nCoche toutes les affirmations justifiées.\n\n```choix\nplusieurs: oui\n- les semaines où il vend beaucoup de parapluies, il vend en général peu de glaces\n- la météo peut expliquer les deux ventes\n- vendre un parapluie empêche de vendre une glace\n- les deux ventes ont tendance à augmenter ensemble\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "81..94"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Cause",
+							"message": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+						},
+						{
+							"answer": "3",
+							"label": "Signe ignoré",
+							"message": "$r$ est négatif : quand l'une des ventes augmente, l'autre a tendance à diminuer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r$ est assez proche de $-1$ : quand une vente augmente, l'autre a tendance à diminuer.",
+					"La pluie fait vendre des parapluies, le soleil fait vendre des glaces : la météo agit sur les deux.",
+					"Le coefficient ne prouve pas que l'une est la cause de l'autre."
+				]
+			},
+			"hint": "Le coefficient $r$ dit comment les deux grandeurs varient ensemble. Dit-il pourquoi ?"
+		},
+		{
+			"statement": "Pour plusieurs pays, on a relevé la quantité $x$ de chocolat mangée par habitant et le nombre $y$ de prix Nobel. On trouve $r\\approx {{eval:R/100;d}}$.\n\nCoche toutes les affirmations justifiées.\n\n```choix\nplusieurs: oui\n- les pays où l'on mange plus de chocolat ont tendance à avoir plus de prix Nobel\n- la richesse des pays peut expliquer les deux nombres\n- manger du chocolat aide à obtenir un prix Nobel\n- un pays qui mangera plus de chocolat aura plus de prix Nobel\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "75..84"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Cause",
+							"message": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+						},
+						{
+							"answer": "3",
+							"label": "Agir sur la cause",
+							"message": "On ne peut pas l'affirmer : changer l'une ne change pas forcément l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r$ est assez proche de $1$ : les deux nombres ont tendance à augmenter ensemble.",
+					"Un pays riche achète plus de chocolat et finance mieux la recherche.",
+					"Le coefficient ne prouve pas que l'un est la cause de l'autre."
+				]
+			},
+			"hint": "Le coefficient $r$ dit comment les deux grandeurs varient ensemble. Dit-il pourquoi ?"
+		},
+		{
+			"statement": "Pour des adultes, on a relevé la taille $x$ et le nombre $y$ de livres lus dans l'année. On trouve $r\\approx {{eval:R/100;d}}$.\n\nCoche toutes les affirmations justifiées.\n\n```choix\nplusieurs: oui\n- une droite ne permet pas de prévoir le nombre de livres lus à partir de la taille\n- les adultes les plus grands ont tendance à lire nettement plus\n- être grand fait lire davantage\n- les points du nuage sont proches d'une droite\n```",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Tendance vue à tort",
+							"message": "$r$ est proche de $0$ : on ne voit pas de tendance nette."
+						},
+						{
+							"answer": "2",
+							"label": "Cause",
+							"message": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+						},
+						{
+							"answer": "3",
+							"label": "Droite vue à tort",
+							"message": "$r$ est proche de $0$ : les points sont éloignés de toute droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r$ est proche de $0$ : les points sont éloignés de toute droite.",
+					"La taille ne permet donc pas de prévoir le nombre de livres lus."
+				]
+			},
+			"hint": "Le coefficient $r$ dit comment les deux grandeurs varient ensemble. Dit-il pourquoi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "88"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cause",
+			"variationIndex": 0,
+			"variables": {
+				"R": "88"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+			}
+		},
+		{
+			"description": "Agir sur la cause",
+			"variationIndex": 0,
+			"variables": {
+				"R": "88"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas l'affirmer : changer l'une ne change pas forcément l'autre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "90"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cause",
+			"variationIndex": 1,
+			"variables": {
+				"R": "90"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"R": "90"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est négatif : quand l'une des ventes augmente, l'autre a tendance à diminuer."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"R": "77"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cause",
+			"variationIndex": 2,
+			"variables": {
+				"R": "77"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+			}
+		},
+		{
+			"description": "Agir sur la cause",
+			"variationIndex": 2,
+			"variables": {
+				"R": "77"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas l'affirmer : changer l'une ne change pas forcément l'autre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"R": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tendance vue à tort",
+			"variationIndex": 3,
+			"variables": {
+				"R": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est proche de $0$ : on ne voit pas de tendance nette."
+			}
+		},
+		{
+			"description": "Cause",
+			"variationIndex": 3,
+			"variables": {
+				"R": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une corrélation, même forte, ne prouve pas que l'une des grandeurs agit sur l'autre."
+			}
+		},
+		{
+			"description": "Droite vue à tort",
+			"variationIndex": 3,
+			"variables": {
+				"R": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$r$ est proche de $0$ : les points sont éloignés de toute droite."
+			}
+		}
+	]
+}

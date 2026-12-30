@@ -1,0 +1,256 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Déterminer quand une valeur est dépassée, ajustement exponentiel : cas 2",
+	"description": "La quantité diminue : le sens de l'inégalité change.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a relevé la concentration $y$ d'un médicament dans le sang (en mg/L) au bout de $x$ heures. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nSelon cet ajustement, le premier nombre entier d'heures pour lequel la concentration est inférieure à ${{z}}$ mg/L est $?$.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "-29..-11"
+				},
+				{
+					"name": "B",
+					"expression": "421..519"
+				},
+				{
+					"name": "g",
+					"expression": "5..12"
+				},
+				{
+					"name": "z",
+					"expression": "{{eval:round(exp(A*(g-1/2)/100+B/100))}}"
+				}
+			],
+			"conditions": [
+				"exp(A*(g)/100+B/100) < z",
+				"exp(A*(g-1)/100+B/100) > z",
+				"z < 999",
+				"z > 9",
+				"mod(A,10) != 0",
+				"abs((ln(z)-B/100)/(A/100)-round((ln(z)-B/100)/(A/100))) > 0.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g-1}}",
+							"label": "Trop tôt",
+							"message": "Pour ce nombre, le seuil n'est pas encore franchi : cherche l'entier suivant."
+						},
+						{
+							"answer": "{{eval:g+1}}",
+							"label": "Trop tard",
+							"message": "Le seuil est déjà franchi pour le nombre entier précédent."
+						},
+						{
+							"answer": "{{eval:floor(abs((z-B/100)/(A/100)))+1}}",
+							"label": "ln oublié",
+							"message": "L'ajustement donne $\\ln(y)$ : compare-le à $\\ln({{z}})$, pas à ${{z}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $y<{{z}}$, c'est-à-dire $z<\\ln({{z}})$.",
+					"On résout ${{eval:A/100;d}}x+{{eval:B/100;d}}<\\ln({{z}})$.",
+					"On obtient $x>s$, avec $s\\approx{{eval:(ln(z)-B/100)/(A/100);a2}}$ (diviser par un nombre négatif change le sens de l'inégalité).",
+					"Le premier nombre entier qui convient est ${{g}}$."
+				]
+			},
+			"hint": "Traduis la condition sur $y$ par une condition sur $z=\\ln(y)$, puis résous l'inéquation."
+		},
+		{
+			"statement": "On a relevé le nombre $y$ de noyaux radioactifs d'un échantillon (en milliers) au bout de $x$ jours. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nSelon cet ajustement, le premier nombre entier de jours pour lequel il reste moins de ${{z}}$ milliers de noyaux est $?$.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "-24..-11"
+				},
+				{
+					"name": "B",
+					"expression": "451..589"
+				},
+				{
+					"name": "g",
+					"expression": "8..16"
+				},
+				{
+					"name": "z",
+					"expression": "{{eval:round(exp(A*(g-1/2)/100+B/100))}}"
+				}
+			],
+			"conditions": [
+				"exp(A*(g)/100+B/100) < z",
+				"exp(A*(g-1)/100+B/100) > z",
+				"z < 999",
+				"z > 9",
+				"mod(A,10) != 0",
+				"abs((ln(z)-B/100)/(A/100)-round((ln(z)-B/100)/(A/100))) > 0.1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g-1}}",
+							"label": "Trop tôt",
+							"message": "Pour ce nombre, le seuil n'est pas encore franchi : cherche l'entier suivant."
+						},
+						{
+							"answer": "{{eval:g+1}}",
+							"label": "Trop tard",
+							"message": "Le seuil est déjà franchi pour le nombre entier précédent."
+						},
+						{
+							"answer": "{{eval:floor(abs((z-B/100)/(A/100)))+1}}",
+							"label": "ln oublié",
+							"message": "L'ajustement donne $\\ln(y)$ : compare-le à $\\ln({{z}})$, pas à ${{z}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $y<{{z}}$, c'est-à-dire $z<\\ln({{z}})$.",
+					"On résout ${{eval:A/100;d}}x+{{eval:B/100;d}}<\\ln({{z}})$.",
+					"On obtient $x>s$, avec $s\\approx{{eval:(ln(z)-B/100)/(A/100);a2}}$ (diviser par un nombre négatif change le sens de l'inégalité).",
+					"Le premier nombre entier qui convient est ${{g}}$."
+				]
+			},
+			"hint": "Traduis la condition sur $y$ par une condition sur $z=\\ln(y)$, puis résous l'inéquation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "-15",
+				"B": "439",
+				"g": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"A": "-15",
+				"B": "439",
+				"g": "6"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre, le seuil n'est pas encore franchi : cherche l'entier suivant."
+			}
+		},
+		{
+			"description": "Trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"A": "-15",
+				"B": "439",
+				"g": "6"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi pour le nombre entier précédent."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "-15",
+				"B": "439",
+				"g": "6"
+			},
+			"answers": ["205"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ajustement donne $\\ln(y)$ : compare-le à $\\ln(35)$, pas à $35$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-21",
+				"B": "555",
+				"g": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-21",
+				"B": "555",
+				"g": "12"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce nombre, le seuil n'est pas encore franchi : cherche l'entier suivant."
+			}
+		},
+		{
+			"description": "Trop tard",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-21",
+				"B": "555",
+				"g": "12"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi pour le nombre entier précédent."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-21",
+				"B": "555",
+				"g": "12"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ajustement donne $\\ln(y)$ : compare-le à $\\ln(23)$, pas à $23$."
+			}
+		}
+	]
+}

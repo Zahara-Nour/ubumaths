@@ -1,0 +1,902 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-321"
+	},
+	"title": "Choisir la meilleure droite au sens des moindres carrés",
+	"description": "Deux sommes à calculer, puis la droite à choisir.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On hésite entre deux droites pour ajuster une série :\n\n- la droite $D_1$ d'équation $y={{a}}x{{b;+}}$ ;\n- la droite $D_2$ d'équation $y={{eval:a+1}}x{{eval:b-2;+}}$.\n\n| $x$ | $y$ |\n| --- | --- |\n| $1$ | ${{eval:a*1+b+d1}}$ |\n| $3$ | ${{eval:a*3+b+d2}}$ |\n| $4$ | ${{eval:a*4+b+d3}}$ |\n\nLa somme des carrés des écarts est $S_1=?$ pour $D_1$ et $S_2=?$ pour $D_2$.\n\nAu sens des moindres carrés, la meilleure des deux est :\n\n```choix\nmelanger: non\n- la droite $D_1$\n- la droite $D_2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "d1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d3",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"(d1^2+d2^2+d3^2) < ((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2)",
+				"(abs(d1)+abs(d2)+abs(d3)) != ((d1^2+d2^2+d3^2)/3)",
+				"(d1^2+d2^2+d3^2) != (abs((d1-(1)+2))+abs((d2-(3)+2))+abs((d3-(4)+2)))",
+				"(d1^2+d2^2+d3^2) != (((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2)/3)",
+				"(abs((d1-(1)+2))+abs((d2-(3)+2))+abs((d3-(4)+2))) != (((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2)/3)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d1^2+d2^2+d3^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs(d1)+abs(d2)+abs(d3)}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:(d1^2+d2^2+d3^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d1^2+d2^2+d3^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs((d1-(1)+2))+abs((d2-(3)+2))+abs((d3-(4)+2))}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Plus grande somme",
+							"message": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Écarts à $D_1$ : ${{eval:d1}}$ ; ${{eval:d2}}$ ; ${{eval:d3}}$. Donc $S_1={{eval:d1^2+d2^2+d3^2}}$.",
+					"Écarts à $D_2$ : ${{eval:(d1-(1)+2)}}$ ; ${{eval:(d2-(3)+2)}}$ ; ${{eval:(d3-(4)+2)}}$. Donc $S_2={{eval:(d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2}}$.",
+					"La plus petite somme est $S_1$ : la droite $D_1$ est la meilleure des deux."
+				]
+			},
+			"hint": "Calcule les écarts pour chaque droite. La meilleure droite est celle qui passe au plus près des points."
+		},
+		{
+			"statement": "On hésite entre deux droites pour ajuster une série :\n\n- la droite $D_1$ d'équation $y={{a}}x{{b;+}}$ ;\n- la droite $D_2$ d'équation $y={{eval:a+1}}x{{eval:b-2;+}}$.\n\n| $x$ | $y$ |\n| --- | --- |\n| $1$ | ${{eval:a*1+b+d1}}$ |\n| $3$ | ${{eval:a*3+b+d2}}$ |\n| $4$ | ${{eval:a*4+b+d3}}$ |\n\nLa somme des carrés des écarts est $S_1=?$ pour $D_1$ et $S_2=?$ pour $D_2$.\n\nAu sens des moindres carrés, la meilleure des deux est :\n\n```choix\nmelanger: non\n- la droite $D_1$\n- la droite $D_2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "d1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d3",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"(d1^2+d2^2+d3^2) > ((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2)",
+				"((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2) != (abs(d1)+abs(d2)+abs(d3))",
+				"((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2) != ((d1^2+d2^2+d3^2)/3)",
+				"(abs(d1)+abs(d2)+abs(d3)) != ((d1^2+d2^2+d3^2)/3)",
+				"(abs((d1-(1)+2))+abs((d2-(3)+2))+abs((d3-(4)+2))) != (((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2)/3)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d1^2+d2^2+d3^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs(d1)+abs(d2)+abs(d3)}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:(d1^2+d2^2+d3^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d1^2+d2^2+d3^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs((d1-(1)+2))+abs((d2-(3)+2))+abs((d3-(4)+2))}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:((d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus grande somme",
+							"message": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Écarts à $D_1$ : ${{eval:d1}}$ ; ${{eval:d2}}$ ; ${{eval:d3}}$. Donc $S_1={{eval:d1^2+d2^2+d3^2}}$.",
+					"Écarts à $D_2$ : ${{eval:(d1-(1)+2)}}$ ; ${{eval:(d2-(3)+2)}}$ ; ${{eval:(d3-(4)+2)}}$. Donc $S_2={{eval:(d1-(1)+2)^2+(d2-(3)+2)^2+(d3-(4)+2)^2}}$.",
+					"La plus petite somme est $S_2$ : la droite $D_2$ est la meilleure des deux."
+				]
+			},
+			"hint": "Calcule les écarts pour chaque droite. La meilleure droite est celle qui passe au plus près des points."
+		},
+		{
+			"statement": "On hésite entre deux droites pour ajuster une série :\n\n- la droite $D_1$ d'équation $y={{a}}x{{b;+}}$ ;\n- la droite $D_2$ d'équation $y={{eval:a+1}}x{{eval:b-2;+}}$.\n\n| $x$ | $y$ |\n| --- | --- |\n| $1$ | ${{eval:a*1+b+d1}}$ |\n| $2$ | ${{eval:a*2+b+d2}}$ |\n| $5$ | ${{eval:a*5+b+d3}}$ |\n\nLa somme des carrés des écarts est $S_1=?$ pour $D_1$ et $S_2=?$ pour $D_2$.\n\nAu sens des moindres carrés, la meilleure des deux est :\n\n```choix\nmelanger: non\n- la droite $D_1$\n- la droite $D_2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-3"
+				},
+				{
+					"name": "b",
+					"expression": "25..35"
+				},
+				{
+					"name": "d1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d3",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"(d1^2+d2^2+d3^2) < ((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2)",
+				"(abs(d1)+abs(d2)+abs(d3)) != ((d1^2+d2^2+d3^2)/3)",
+				"(d1^2+d2^2+d3^2) != (abs((d1-(1)+2))+abs((d2-(2)+2))+abs((d3-(5)+2)))",
+				"(d1^2+d2^2+d3^2) != (((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2)/3)",
+				"(abs((d1-(1)+2))+abs((d2-(2)+2))+abs((d3-(5)+2))) != (((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2)/3)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d1^2+d2^2+d3^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs(d1)+abs(d2)+abs(d3)}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:(d1^2+d2^2+d3^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d1^2+d2^2+d3^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs((d1-(1)+2))+abs((d2-(2)+2))+abs((d3-(5)+2))}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Plus grande somme",
+							"message": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Écarts à $D_1$ : ${{eval:d1}}$ ; ${{eval:d2}}$ ; ${{eval:d3}}$. Donc $S_1={{eval:d1^2+d2^2+d3^2}}$.",
+					"Écarts à $D_2$ : ${{eval:(d1-(1)+2)}}$ ; ${{eval:(d2-(2)+2)}}$ ; ${{eval:(d3-(5)+2)}}$. Donc $S_2={{eval:(d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2}}$.",
+					"La plus petite somme est $S_1$ : la droite $D_1$ est la meilleure des deux."
+				]
+			},
+			"hint": "Calcule les écarts pour chaque droite. La meilleure droite est celle qui passe au plus près des points."
+		},
+		{
+			"statement": "On hésite entre deux droites pour ajuster une série :\n\n- la droite $D_1$ d'équation $y={{a}}x{{b;+}}$ ;\n- la droite $D_2$ d'équation $y={{eval:a+1}}x{{eval:b-2;+}}$.\n\n| $x$ | $y$ |\n| --- | --- |\n| $1$ | ${{eval:a*1+b+d1}}$ |\n| $2$ | ${{eval:a*2+b+d2}}$ |\n| $5$ | ${{eval:a*5+b+d3}}$ |\n\nLa somme des carrés des écarts est $S_1=?$ pour $D_1$ et $S_2=?$ pour $D_2$.\n\nAu sens des moindres carrés, la meilleure des deux est :\n\n```choix\nmelanger: non\n- la droite $D_1$\n- la droite $D_2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-3"
+				},
+				{
+					"name": "b",
+					"expression": "25..35"
+				},
+				{
+					"name": "d1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d3",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"(d1^2+d2^2+d3^2) > ((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2)",
+				"((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2) != (abs(d1)+abs(d2)+abs(d3))",
+				"((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2) != ((d1^2+d2^2+d3^2)/3)",
+				"(abs(d1)+abs(d2)+abs(d3)) != ((d1^2+d2^2+d3^2)/3)",
+				"(abs((d1-(1)+2))+abs((d2-(2)+2))+abs((d3-(5)+2))) != (((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2)/3)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d1^2+d2^2+d3^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs(d1)+abs(d2)+abs(d3)}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:(d1^2+d2^2+d3^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d1^2+d2^2+d3^2}}",
+							"label": "Droites échangées",
+							"message": "C'est la somme pour l'autre droite."
+						},
+						{
+							"answer": "{{eval:abs((d1-(1)+2))+abs((d2-(2)+2))+abs((d3-(5)+2))}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner."
+						},
+						{
+							"answer": "{{eval:((d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus grande somme",
+							"message": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Écarts à $D_1$ : ${{eval:d1}}$ ; ${{eval:d2}}$ ; ${{eval:d3}}$. Donc $S_1={{eval:d1^2+d2^2+d3^2}}$.",
+					"Écarts à $D_2$ : ${{eval:(d1-(1)+2)}}$ ; ${{eval:(d2-(2)+2)}}$ ; ${{eval:(d3-(5)+2)}}$. Donc $S_2={{eval:(d1-(1)+2)^2+(d2-(2)+2)^2+(d3-(5)+2)^2}}$.",
+					"La plus petite somme est $S_2$ : la droite $D_2$ est la meilleure des deux."
+				]
+			},
+			"hint": "Calcule les écarts pour chaque droite. La meilleure droite est celle qui passe au plus près des points."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["14", "16", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droites échangées (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["16", "16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["6", "16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["\\frac{14}{3}", "16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Droites échangées (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["14", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["14", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["14", "\\frac{16}{3}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Plus grande somme (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"d1": "-1",
+				"d2": "-3",
+				"d3": "2"
+			},
+			"answers": ["14", "16", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["17", "5", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droites échangées (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["5", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["7", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["\\frac{17}{3}", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Droites échangées (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["17", "17", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["17", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["17", "\\frac{5}{3}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Plus grande somme (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"d1": "-2",
+				"d2": "3",
+				"d3": "2"
+			},
+			"answers": ["17", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["17", "35", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droites échangées (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["35", "35", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["7", "35", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["\\frac{17}{3}", "35", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Droites échangées (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["17", "17", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["17", "9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["17", "\\frac{35}{3}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Plus grande somme (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "27",
+				"d1": "-2",
+				"d2": "-3",
+				"d3": "-2"
+			},
+			"answers": ["17", "35", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["10", "8", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droites échangées (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["8", "8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["4", "8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["\\frac{10}{3}", "8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Droites échangées (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["10", "10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme pour l'autre droite."
+			}
+		},
+		{
+			"description": "Sans carré (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["10", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner."
+			}
+		},
+		{
+			"description": "Moyenne (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["10", "\\frac{8}{3}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "Plus grande somme (case 3)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "26",
+				"d1": "-3",
+				"d2": "0",
+				"d3": "1"
+			},
+			"answers": ["10", "8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La meilleure droite est celle dont la somme des carrés est la plus petite."
+			}
+		}
+	]
+}

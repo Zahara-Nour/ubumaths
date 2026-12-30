@@ -1,0 +1,386 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Choisir un changement de variable : cas 2",
+	"description": "Quatre coefficients de corrélation : quel changement de variable garder ?",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On calcule le coefficient de corrélation $r$ avant et après trois changements de variable.\n\n| Variables | $r$ |\n| --- | --- |\n| $x$ et $y$ | ${{eval:-t/1000;d}}$ |\n| $x$ et $z=\\ln(y)$ | ${{eval:-s/1000;d}}$ |\n| $t=x^2$ et $y$ | ${{eval:-v/1000;d}}$ |\n| $x$ et $z=1/y$ | ${{eval:u/1000;d}}$ |\n\nLe changement de variable qui permet le meilleur ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "995..999"
+				},
+				{
+					"name": "t",
+					"expression": "961..979"
+				},
+				{
+					"name": "u",
+					"expression": "921..949"
+				},
+				{
+					"name": "v",
+					"expression": "861..899"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Liaison plus faible",
+							"message": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe pris en compte",
+							"message": "C'est la plus grande valeur, mais une valeur négative plus proche de $-1$ indique un meilleur ajustement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus $r$ est proche de $1$ ou de $-1$, plus les points sont proches d'une droite.",
+					"La valeur la plus proche de $1$ ou de $-1$ est ${{eval:-s/1000;d}}$ : le changement de variable qui convient est $z=\\ln(y)$."
+				]
+			},
+			"hint": "Le signe de $r$ ne compte pas ici. Quelle valeur est la plus proche de $1$ ou de $-1$ ?"
+		},
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On calcule le coefficient de corrélation $r$ avant et après trois changements de variable.\n\n| Variables | $r$ |\n| --- | --- |\n| $x$ et $y$ | ${{eval:-t/1000;d}}$ |\n| $x$ et $z=\\ln(y)$ | ${{eval:-u/1000;d}}$ |\n| $t=x^2$ et $y$ | ${{eval:-s/1000;d}}$ |\n| $x$ et $z=1/y$ | ${{eval:v/1000;d}}$ |\n\nLe changement de variable qui permet le meilleur ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "995..999"
+				},
+				{
+					"name": "t",
+					"expression": "961..979"
+				},
+				{
+					"name": "u",
+					"expression": "921..949"
+				},
+				{
+					"name": "v",
+					"expression": "861..899"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Liaison plus faible",
+							"message": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe pris en compte",
+							"message": "C'est la plus grande valeur, mais une valeur négative plus proche de $-1$ indique un meilleur ajustement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus $r$ est proche de $1$ ou de $-1$, plus les points sont proches d'une droite.",
+					"La valeur la plus proche de $1$ ou de $-1$ est ${{eval:-s/1000;d}}$ : le changement de variable qui convient est $t=x^2$."
+				]
+			},
+			"hint": "Le signe de $r$ ne compte pas ici. Quelle valeur est la plus proche de $1$ ou de $-1$ ?"
+		},
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On calcule le coefficient de corrélation $r$ avant et après trois changements de variable.\n\n| Variables | $r$ |\n| --- | --- |\n| $x$ et $y$ | ${{eval:u/1000;d}}$ |\n| $x$ et $z=\\ln(y)$ | ${{eval:t/1000;d}}$ |\n| $t=x^2$ et $y$ | ${{eval:v/1000;d}}$ |\n| $x$ et $z=1/y$ | ${{eval:-s/1000;d}}$ |\n\nLe changement de variable qui permet le meilleur ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "995..999"
+				},
+				{
+					"name": "t",
+					"expression": "961..979"
+				},
+				{
+					"name": "u",
+					"expression": "921..949"
+				},
+				{
+					"name": "v",
+					"expression": "861..899"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe pris en compte",
+							"message": "C'est la plus grande valeur, mais une valeur négative plus proche de $-1$ indique un meilleur ajustement."
+						},
+						{
+							"answer": "1",
+							"label": "Liaison plus faible",
+							"message": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus $r$ est proche de $1$ ou de $-1$, plus les points sont proches d'une droite.",
+					"La valeur la plus proche de $1$ ou de $-1$ est ${{eval:-s/1000;d}}$ : le changement de variable qui convient est $z=\\dfrac{1}{y}$."
+				]
+			},
+			"hint": "Le signe de $r$ ne compte pas ici. Quelle valeur est la plus proche de $1$ ou de $-1$ ?"
+		},
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On calcule le coefficient de corrélation $r$ avant et après trois changements de variable.\n\n| Variables | $r$ |\n| --- | --- |\n| $x$ et $y$ | ${{eval:u/1000;d}}$ |\n| $x$ et $z=\\ln(y)$ | ${{eval:s/1000;d}}$ |\n| $t=x^2$ et $y$ | ${{eval:t/1000;d}}$ |\n| $x$ et $z=1/y$ | ${{eval:-v/1000;d}}$ |\n\nLe changement de variable qui permet le meilleur ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "995..999"
+				},
+				{
+					"name": "t",
+					"expression": "961..979"
+				},
+				{
+					"name": "u",
+					"expression": "921..949"
+				},
+				{
+					"name": "v",
+					"expression": "861..899"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Liaison plus faible",
+							"message": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+						},
+						{
+							"answer": "2",
+							"label": "Liaison plus faible",
+							"message": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus $r$ est proche de $1$ ou de $-1$, plus les points sont proches d'une droite.",
+					"La valeur la plus proche de $1$ ou de $-1$ est ${{eval:s/1000;d}}$ : le changement de variable qui convient est $z=\\ln(y)$."
+				]
+			},
+			"hint": "Le signe de $r$ ne compte pas ici. Quelle valeur est la plus proche de $1$ ou de $-1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "995",
+				"t": "976",
+				"u": "921",
+				"v": "890"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 0,
+			"variables": {
+				"s": "995",
+				"t": "976",
+				"u": "921",
+				"v": "890"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+			}
+		},
+		{
+			"description": "Signe pris en compte",
+			"variationIndex": 0,
+			"variables": {
+				"s": "995",
+				"t": "976",
+				"u": "921",
+				"v": "890"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur, mais une valeur négative plus proche de $-1$ indique un meilleur ajustement."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "997",
+				"t": "972",
+				"u": "924",
+				"v": "891"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 1,
+			"variables": {
+				"s": "997",
+				"t": "972",
+				"u": "924",
+				"v": "891"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+			}
+		},
+		{
+			"description": "Signe pris en compte",
+			"variationIndex": 1,
+			"variables": {
+				"s": "997",
+				"t": "972",
+				"u": "924",
+				"v": "891"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur, mais une valeur négative plus proche de $-1$ indique un meilleur ajustement."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "999",
+				"t": "966",
+				"u": "946",
+				"v": "885"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe pris en compte",
+			"variationIndex": 2,
+			"variables": {
+				"s": "999",
+				"t": "966",
+				"u": "946",
+				"v": "885"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur, mais une valeur négative plus proche de $-1$ indique un meilleur ajustement."
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 2,
+			"variables": {
+				"s": "999",
+				"t": "966",
+				"u": "946",
+				"v": "885"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"s": "998",
+				"t": "968",
+				"u": "932",
+				"v": "893"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 3,
+			"variables": {
+				"s": "998",
+				"t": "968",
+				"u": "932",
+				"v": "893"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 3,
+			"variables": {
+				"s": "998",
+				"t": "968",
+				"u": "932",
+				"v": "893"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre changement de variable donne une valeur de $r$ plus proche de $1$ ou de $-1$."
+			}
+		}
+	]
+}
