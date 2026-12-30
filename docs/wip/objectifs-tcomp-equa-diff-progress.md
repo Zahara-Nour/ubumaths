@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 23 objectifs validée, paquets à proposer groupe par groupe, rien de codé.
-- **Prochaine action** : après validation, proposer les paquets du groupe « Résoudre une équation différentielle ».
-- **En attente de David** : la validation des paquets du groupe « fonction composée ».
+- **Prochaine action** : après validation, proposer les paquets du groupe « Courbes et problèmes ».
+- **En attente de David** : la validation des paquets du groupe « Résoudre une équation différentielle ».
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
@@ -118,7 +118,7 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
    - Me tester : `03d754b3` (polynôme), `0865c8cb` (1/x, 1/x², 1/√x, condition en 1) ; **à créer** : avec eˣ, condition en 0
      (tiré de `0511443f`, dont v1 et v2 ont sin et cos).
 
-**Trouver une primitive d'une fonction composée : proposé le 2026-12-30, à valider.** 5 modèles à créer, 9 en tout.
+**Trouver une primitive d'une fonction composée : validé par David le 2026-12-30.** 5 modèles à créer, 9 en tout.
 
 8. Choisir la forme à reconnaître
    - M'entraîner : `9a165e2a`.
@@ -136,3 +136,29 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
     - M'entraîner : `f01270c2`, `2d480f3d`.
     - Me tester : `f55cdb2a` (u affine) ; à créer : u non affine, facteur à ajuster, comme xe^(−x²) (tiré de `b2df91ff`, sans sa v3
       avec sin et cos).
+
+**Résoudre une équation différentielle : proposé le 2026-12-30, à valider.** 4 modèles à créer, 13 en tout.
+
+12. Vérifier si une fonction est solution
+    - M'entraîner : `efb12f4b`, `233f68c0`.
+    - Me tester : `6f54bf2f` (y′ = ay + b), `375dac14` (autres équations, fonctions à dériver : (x + 2)eˣ, x ln x, e^(x²)).
+13. y′ = f
+    - M'entraîner : `a2b397e0`, et le modèle neuf. `b822359e` n'est pas pris (sa v1 a sin et cos).
+    - Me tester : **à créer**, toutes les solutions avec C (tiré de `ec50cdb1`, sans sa v2 avec sin) ; `a2b397e0` (y′ à isoler).
+14. y′ = ay
+    - M'entraîner : `25638771`, `968f4295`.
+    - Me tester : `57bd0ea4` (toutes les solutions), `78ae392e` (y′ à isoler), `6a1090fa` (condition f(0) = k).
+15. Solution constante de y′ = ay + b
+    - M'entraîner : `32bb4b83`.
+    - Me tester : `319fdd47`, `b6232594` (y′ à isoler).
+16. y′ = ay + b
+    - M'entraîner : `c79a1c43`, `2a1413ff`.
+    - Me tester : `00bfe57e`, `dfc50175` (y′ à isoler).
+17. y′ = ay + b avec une condition initiale
+    - M'entraîner : `91ec014d`, `2a1413ff`.
+    - Me tester : `0f8839f1` (condition en 0), `31480eb9` (condition ailleurs qu'en 0).
+18. Choisir la démarche
+    - M'entraîner : `325e984a`.
+    - Me tester, à créer, mêmes trois choix partout (chercher les primitives d'une fonction ; écrire directement Ceᵃˣ ; chercher la
+      solution constante et lui ajouter Ceᵃˣ), y′ parfois à isoler : y′ = f ; y′ = ay ; y′ = ay + b. `00fb3651`, `774365fb` et
+      `5c24880a` (Tle spé) ne sont pas pris : leur quatrième choix parle de y′ = ay + f, et `00fb3651` a un cosinus.
