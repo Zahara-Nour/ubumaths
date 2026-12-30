@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé fait, liste de 23 objectifs validée.
 - **Prochaine action** : écrire la date de chaque validation à l'étape 2 ; puis créer les 6 modèles (étape 3).
-- **En attente de David** : validation des paquets du groupe « Trouver un seuil ou une durée ».
+- **En attente de David** : validation des paquets du groupe « Courbe et limites ».
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -133,7 +133,7 @@ exponentielles) ne sont pas pris : ln n'y sert pas, et le chapitre « continuit�
    - M'entraîner : `14036c68`, `80c48f6c` (le sens change-t-il).
    - Me tester : `e87fcf36` (comparé à un nombre), `08e981de` (ln A < ln B).
 
-**Trouver un seuil ou une durée : à valider.** 1 modèle à créer.
+**Trouver un seuil ou une durée : validé par David le 2026-12-30.** 1 modèle à créer.
 
 9. Plus petit entier n
    - M'entraîner : `f1963ef2`, `a9e704c1` (étapes).
