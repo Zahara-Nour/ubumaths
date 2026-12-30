@@ -9,8 +9,8 @@ status: étape 2, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : après l'accord sur le groupe 4, proposer « Compter les solutions d'une équation f(x) = k ».
-- **En attente de David** : rien.
+- **Prochaine action** : après l'accord sur le groupe 5, proposer les deux derniers groupes (déjà préparés plus bas).
+- **En attente de David** : les paquets de « Compter les solutions d'une équation f(x) = k ».
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -189,3 +189,52 @@ programme de complémentaires : les tableaux « limites comprises » de Tle spé
 19. Maximum ou minimum dans une situation concrète
     - M'entraîner : `b7b0c27b`, `403e409a`, `5024fa0e` (pas à pas).
     - Me tester : `56ef4e61` (polynôme), `e3b57437` (grandeur à exprimer soi-même), `5dc2bfdd` (avec une exponentielle).
+
+**Compter les solutions d'une équation f(x) = k : proposé le 2026-12-30.** 5 modèles à créer. Pas pris : `04f3fc54` (v1 sur ln),
+`bb7dc033` (v2 avec un cosinus, hors programme), `b838be78`, `17011b55` et `c696fc1d` (limites avec forme indéterminée), `2491dd75`
+(v3 sur ln).
+
+20. Repérer où une fonction n'est pas continue
+    - M'entraîner : `10393ff9`, `389a3044`, `33d75cab`.
+    - Me tester : `389a3044` (saut et point anguleux), `33d75cab` (point isolé).
+21. Allure d'une courbe de référence (carré, cube, inverse, racine carrée, exponentielle ; pas de ln)
+    - M'entraîner : les trois modèles neufs.
+    - Me tester, à créer : nombre de solutions, comme x² = −3 ou x³ = −5 ; inéquation, comme √x < 4 ou 1/x > 2 ; quelle
+      fonction de référence a l'allure décrite dans une situation concrète.
+22. Forcément une solution ?
+    - M'entraîner : `c10096eb`, `a1795515`, `928de202`, `3207b0f8`, `a476f893`.
+    - Me tester : `234bc59e` (k entre les deux valeurs), `6e320486` (k en dehors), `fc26ed91` (f non continue), `2beab36a`
+      (strictement monotone).
+23. Nombre de solutions dans un tableau
+    - M'entraîner : `8f1bf0e5`, `18d38677`, `86a9382a`, et les trois du test.
+    - Me tester : `242dfc53` (valeurs seulement), `c656da08` (avec une limite finie), `62bf0980` (k égal à un extremum).
+24. Nombre de solutions en étudiant une fonction
+    - M'entraîner : `8edbace3`, `f3957863`, `3bc9090d`, et les deux modèles neufs.
+    - Me tester : `536f6c2e` (monotone sur un intervalle) ; **à créer** : degré 3 qui change de sens sur [a ; b] ; fonction avec
+      exponentielle sur ℝ, limites sans forme indéterminée, comme eˣ + 2x.
+
+**Approcher une solution et s'en servir : préparé le 2026-12-30, à proposer.** 3 modèles à créer.
+
+25. Encadrer avec un tableau de valeurs
+    - M'entraîner : `d3ae0f61`, `d5252b76`, `2874ad8b`.
+    - Me tester : `2e92998f` (croissante), `746d59ff` (décroissante), `ea464708` (monte puis descend).
+26. Arrondi
+    - M'entraîner : `4e5a9b4b`, `b4432132`, `aeabfe87`.
+    - Me tester : `b4432132` (tableau plus fin), `aeabfe87` (signe au milieu).
+27. Inéquation f(x) ⩽ k avec un tableau de variations
+    - M'entraîner : `ca26b9b6` (étapes), `7defafb9`.
+    - Me tester, à créer : fonction monotone ; fonction qui change de sens (intervalle ou réunion) ; inéquation toujours ou
+      jamais vraie.
+28. Seuil dans une situation concrète
+    - M'entraîner : `0c7c7952`, `59e6f468`, `ba930bf5`.
+    - Me tester : `59e6f468` (monte ou descend), `ba930bf5` (monte puis descend).
+
+**Utiliser une fonction réciproque : préparé le 2026-12-30, à proposer.** 4 modèles à créer, 27 en tout.
+
+29. Image par une fonction réciproque
+    - M'entraîner : `b52763c5`, et les deux modèles neufs.
+    - Me tester, à créer : f donnée par son expression (affine, carré, exponentielle) ; f donnée par un tableau de valeurs ou
+      une courbe.
+30. Courbe d'une fonction réciproque
+    - M'entraîner : `0e517a6b`, et les deux modèles neufs.
+    - Me tester, à créer : reconnaître la courbe parmi trois ; tracer la courbe à partir de celle de f.
