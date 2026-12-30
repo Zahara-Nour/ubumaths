@@ -2,14 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, après #4881._
+_Clos le 2026-12-30._
 
-- **État** : #4875, #4876 et #4881 mergées ; mise en prod demandée par David le 2026-12-30.
-- **Prochaine action** : vérifier que la version est en ligne (`pnpm deploy:prod --verifier`), puis
-  archiver ce journal.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun, retirés au merge.
+- **État** : fini. #4875, #4876 et #4881 en ligne dans la v0.192.0.
+- **Prochaine action** : aucune.
 
 ## Fait
 
