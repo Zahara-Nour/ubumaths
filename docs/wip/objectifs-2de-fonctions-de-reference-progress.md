@@ -8,12 +8,13 @@ status: étape 3, les modèles à créer
 
 ## Reprendre ici
 
-- **État** : 56 modèles validés et publiés par David le 2026-12-30 (56/56 relus en base). Fichier des 23 objectifs écrit
-  (`scripts/objectifs/chapitres/2-fonctions-de-reference.json`), 11 séries remplacées ôtées du fichier des séries (18 restent).
-- **Prochaine action** : quand les modèles x² = a `db6c7a1b`, `66a4eee1` et `bc48e3aa` sont **publiés** (session
-  `objectifs-2de-equations-inequations`), simuler `creer-objectifs-chapitre.ts` (ce sont les 3 seuls refus), David lance
-  `--publier`, contrôler en base, puis étape 5 : `retirer-series-remplacees.ts`, avec son accord.
-- **En attente de David** : relire et publier le lot x² = a du chapitre « équations et inéquations ».
+- **État** : 56 modèles publiés par David le 2026-12-30. Fichier des 23 objectifs mergé (#4888), 11 séries remplacées ôtées du
+  fichier des séries (18 restent). David a répondu « je valide » à ce contenu ; rien n'est écrit ni retiré en prod.
+- **Prochaine action** : quand `db6c7a1b`, `66a4eee1` et `bc48e3aa` (x² = a) sont publiés, simuler
+  `creer-objectifs-chapitre.ts` (ce sont les 3 seuls refus), David lance `--publier`, contrôler en base, puis étape 5 :
+  `retirer-series-remplacees.ts`, que David lance aussi.
+- **En attente de David** : publier `scripts/questions/2de-objectifs-equations-produit-carres` (16 modèles de l'autre
+  chapitre, simulation verte le 2026-12-30).
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Scripts** : `docs/wip/questions/objectifs-2de-reference/g1.py` à `g5.py`, `essai.sh` ; ne plus les relancer une fois les `id` écrits.
 - **Worktree** : retiré au merge de la PR des objectifs ; la suite se fait depuis le dépôt principal (scripts seuls).
