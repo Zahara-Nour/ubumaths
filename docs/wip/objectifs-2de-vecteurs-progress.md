@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : proposer les paquets du groupe « Vecteurs sur une figure », puis des cinq autres.
-- **En attente de David** : la validation des paquets du groupe « Vecteurs sur une figure ».
+- **Prochaine action** : proposer les paquets du groupe « Calculer avec des vecteurs », puis des quatre suivants (groupe 1 validé).
+- **En attente de David** : rien.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -106,7 +106,7 @@ Chasles vient de 3e, mais les n° 8 et 10 s'en servent.
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Vecteurs sur une figure : proposé le 2026-12-30, à valider.** 15 modèles à créer.
+**Vecteurs sur une figure : validé par David le 2026-12-30.** 15 modèles à créer.
 
 1. Reconnaître des vecteurs égaux
    - M'entraîner : `ac50c946`, `ff3bd841` (3e), O1a, O1b.
