@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé fait, liste de 23 objectifs validée.
 - **Prochaine action** : écrire la date de chaque validation à l'étape 2 ; puis créer les 6 modèles (étape 3).
-- **En attente de David** : validation des paquets du groupe « Courbe et limites ».
+- **En attente de David** : validation des paquets du groupe « Dériver et étudier une fonction ».
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -149,7 +149,7 @@ exponentielles) ne sont pas pris : ln n'y sert pas, et le chapitre « continuit�
     - M'entraîner : `28ede1b8`, `28359b03`.
     - Me tester : `582ace10` (doublement, demi-vie), `140e6b23` (seuil avec une constante).
 
-**Courbe et limites : à valider.** 1 modèle à créer.
+**Courbe et limites : validé par David le 2026-12-30.** 1 modèle à créer.
 
 13. Ensemble de définition
     - M'entraîner : `a6e58402`.
