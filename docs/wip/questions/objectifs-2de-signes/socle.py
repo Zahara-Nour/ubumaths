@@ -1,6 +1,6 @@
 """Briques communes aux scripts g1.py à g3.py (objectifs « tableaux de signes », 2de).
 
-Paquets : docs/wip/objectifs-2de-tableaux-de-signes-progress.md. Une expression est une liste de facteurs rangés sur des
+Paquets : docs/archive/wip/objectifs-2de-tableaux-de-signes-progress.md. Une expression est une liste de facteurs rangés sur des
 valeurs croissantes `xs` ; le tableau, les solutions et les erreurs prévues s'en déduisent (`Cas`). Un cas = une variation.
 """
 import copy

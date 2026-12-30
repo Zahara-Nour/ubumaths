@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résoudre en étudiant le signe : les tableaux de signes » (2de)
 date: 2026-12-30
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Résoudre en étudiant le signe : les tableaux de signes » (2de)
@@ -10,13 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 37 modèles neufs publiés en prod (« je valide » de David le 2026-12-30, aucun commentaire). Fichier des 19 objectifs
-  écrit, simulé sans refus ; les 8 séries en double ôtées du fichier des séries.
-- **Prochaine action** : après l'écriture par David, vérifier en base (19 objectifs, 3 groupes, une section), puis étape 5.
-- **En attente de David** : `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-tableaux-de-signes.json --publier`
-  (dépôt principal à jour) ; ensuite son accord pour retirer les 8 séries (`retirer-series-remplacees.ts`, même fichier).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun après le merge.
+- **État** : chantier clos le 2026-12-30. En prod : 37 modèles neufs publiés, 19 objectifs dans « Les exercices », 8 séries en double
+  retirées, 12 restent (PR #4897, #4903, #4913).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. Pas vu par la session : l'aperçu du chapitre avec ses objectifs, ni une réponse tapée à la main.
 
 Démarche : skill `/objectifs-chapitre`.
 

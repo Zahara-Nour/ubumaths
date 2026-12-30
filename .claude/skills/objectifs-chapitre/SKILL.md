@@ -102,6 +102,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   l'élève choisit le numéro. Ligne Python d'une quarantaine de caractères : coupée aussi, la couper en deux instructions.
 - Sonde de largeur : une formule hors de l'écran (ou d'une tuile basse) n'est pas dessinée, la mesure rend 0 à tort. Écran
   haut, tuile agrandie, et l'éprouver d'abord sur un défaut connu (`docs/wip/questions/objectifs-2de-statistiques/largeur.ts`).
+- Tableau de signes : au-delà d'une valeur il défile sur téléphone, c'est voulu ; `largeur.ts` l'ignore. Dans une expression à
+  coefficients tirés, « −1x » et « 1t » passent les specs : écrire le cas 1 à part (`{{if:k==1|…}}`).
+- PR de plus de 20 000 lignes : `pnpm pr:merger` la refuse (HTTP 406) ; `gh pr merge <n> --merge` une fois la CI verte.
 - Tableau de relevés dans un énoncé : l'écrire en hauteur ; en largeur, la 4e valeur est cachée sur téléphone.
 - Tableau d'effectifs dans un énoncé : le mettre en colonne ; en ligne, il est coupé à droite sur téléphone. Vérifier aussi
   les tableaux croisés à longs libellés.
