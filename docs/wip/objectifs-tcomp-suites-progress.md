@@ -148,8 +148,8 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
 
 Écartés, a négatif : `54fea1c3`, `1e96b6db`.
 
-**Suites uₙ₊₁ = f(uₙ) sur un graphique : proposé le 2026-12-30, à valider.** 11 modèles à créer. Aucun « Me tester » de ce
-type n'existe ailleurs : 1re spé et Tle spé n'ont que des modèles d'entraînement sur l'escalier.
+**Suites uₙ₊₁ = f(uₙ) sur un graphique : proposé le 2026-12-30, à valider.** 7 modèles à créer. `b8be356c`, `2d84ff69` et
+`44924543` viennent du chapitre « continuité » de Tle spé ; chacun demande à la fois le sens de variation et la limite.
 
 14. Construire les premiers termes
     - M'entraîner : `37192c60`, `baefb288` (lire un terme ; niveau 1re spé).
@@ -157,11 +157,10 @@ type n'existe ailleurs : 1re spé et Tle spé n'ont que des modèles d'entraîne
       (l'escalier tourne).
 15. Conjecturer le sens de variation
     - M'entraîner : `146a7c79` (niveau 1re spé, déjà dans une série du chapitre).
-    - Me tester, à créer, mêmes trois choix : escalier tracé, suite monotone ; escalier tracé, ni croissante ni décroissante ;
-      escalier non tracé, seulement la courbe, la droite y = x et u₀.
+    - Me tester : `b8be356c` (suite monotone), `2d84ff69` (ni croissante ni décroissante). Niveau Tle spé.
 16. Conjecturer la limite
     - M'entraîner : `667a3618`, `146a7c79`.
-    - Me tester, à créer, même question et mêmes choix : limite finie, la courbe coupant la droite en deux points ; limite
+    - Me tester : `44924543` (deux points d'intersection ; niveau Tle spé) ; à créer, même question et mêmes choix : limite
       infinie ; pas de limite (la suite oscille).
 17. Effet du premier terme
     - M'entraîner : les cas 1 et 2 ci-dessous.
