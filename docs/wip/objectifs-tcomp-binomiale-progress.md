@@ -10,10 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : les 31 objectifs sont écrits dans le modèle de chapitre et relus en base (2026-12-30, 6 groupes, « Les exercices »).
-- **Prochaine action** : l'accord obtenu, mettre les 14 séries dans `seriesRemplacees`, les ôter de
-  `scripts/series/chapitres/T_COMP-binomiale.json`, simuler les deux scripts, PR, puis David lance le retrait ; étape 6.
-- **En attente de David** : son accord pour retirer les 14 séries Applications et Problèmes (étape 5).
+- **État** : 31 objectifs écrits et relus en base ; retrait des 14 séries validé par David, fichiers prêts, simulation verte.
+- **Prochaine action** : après le retrait lancé par David, vérifier en base (20 séries restent), puis étape 6 (`objectifs-lots.md`,
+  archivage de ce journal).
+- **En attente de David** : lancer `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_COMP-binomiale.json --publier`
+  depuis le dépôt principal à jour.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-retrait`, branche `feat/objectifs-tcomp-binomiale-retrait`.
@@ -270,7 +271,7 @@ relancer ces scripts une fois les `id` écrits.
 `seriesRemplacees` : ce n'est qu'une proposition, à trancher avec David à l'étape 5. Son affichage liste, par série, les modèles
 qui ne sont dans aucun objectif (surtout dans les deux groupes de probabilités conditionnelles, et `fea56448`).
 
-## Étape 5 : séries à retirer (proposées le 2026-12-30)
+## Étape 5 : séries retirées (validé par David le 2026-12-30)
 
 Les 14 séries Applications et Problèmes, rattachées à ce seul chapitre. Neuf de leurs modèles ne sont dans aucun objectif, mais
 restent chacun dans un Bilan : `fea56448`, `9d7c4d98`, `1cfc575d`, `0bcf9fae`, `b90cefd3`, `f3e68e4b`, `4016b05c`, `289a085b`,
