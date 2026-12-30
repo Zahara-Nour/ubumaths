@@ -14,9 +14,9 @@ _Mis à jour le 2026-12-30._
   `scripts/questions/2de-objectifs-probabilites-{calculer,simulations,conditionnelles,arbres,depistage}`), specs vertes, simulés
   contre la prod, vus à l'écran au format iPhone. Coups de pouce de `994437aa` et `5676627b` (publiés) dans le dossier `…-publies`.
   Rien n'est écrit en prod.
-- **Prochaine action** : PR des fichiers mergée → David crée les brouillons (`create-questions.ts --dir … --publier`, cinq
+- **Prochaine action** : PR des fichiers mergée (#4899). David crée les brouillons (`create-questions.ts --dir … --publier`, cinq
   dossiers) ; commiter les `id` ; migration de rangement et migration de contenu des deux publiés ; relecture dans `/dev/modeles`.
-- **En attente de David** : la création des brouillons, une fois la PR mergée.
+- **En attente de David** : la création des brouillons (commande donnée le 2026-12-30).
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -24,7 +24,7 @@ _Mis à jour le 2026-12-30._
 - **Pièges (suite)** : le juge Python repart de la graine 0 à chaque essai : le seuil ou la probabilité est un paramètre que les
   essais font varier. Une fois les `id` écrits, corriger les JSON, ne plus relancer `g1.py` à `g5.py`. O11b, variation `tir()` : la
   dernière ligne de l'éditeur ne se voit qu'en faisant défiler.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-probabilites`, branche `feat/objectifs-2de-probabilites`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-probabilites`, branche `feat/objectifs-2de-probabilites-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
