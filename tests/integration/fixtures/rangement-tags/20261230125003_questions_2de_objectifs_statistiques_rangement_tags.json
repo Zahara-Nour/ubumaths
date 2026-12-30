@@ -1,5 +1,5 @@
 {
-	"migration": "supabase/migrations/20261230122249_questions_2de_objectifs_statistiques_rangement_tags.sql",
+	"migration": "supabase/migrations/20261230125003_questions_2de_objectifs_statistiques_rangement_tags.sql",
 	"ranges": [
 		{
 			"id": "3dc2d3c1-e3c7-4c83-b867-7239927a4f3a",

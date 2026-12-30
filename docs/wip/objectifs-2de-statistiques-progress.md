@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : étapes 1 et 2 validées. Étape 3 : les 49 modèles sont en brouillon en prod (créés par David le 2026-12-30,
-  ids dans les fichiers). PR ouverte avec deux migrations : contenu des 5 publiés retouchés (`20261230121257`) et rangement
-  des 49 (`20261230122249`) ; `security-auditor` sans bloquant.
+  ids dans les fichiers). PR ouverte avec deux migrations : contenu des 5 publiés retouchés (`20261230124957`) et rangement
+  des 49 (`20261230125003`) ; `security-auditor` sans bloquant.
 - **En attente de David** : rien avant la relecture.
 - **Prochaine action** : merger, `db:migrate`, contrôler en prod, puis donner à David les adresses de relecture
   (`/dev/modeles`) ; il publie ensuite lot par lot (`publier-lot.ts --publier`, après simulation).

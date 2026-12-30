@@ -1,5 +1,5 @@
 {
-	"migration": "supabase/migrations/20261230121257_questions_2de_objectifs_statistiques_publies_contenu.sql",
+	"migration": "supabase/migrations/20261230124957_questions_2de_objectifs_statistiques_publies_contenu.sql",
 	"modeles": [
 		{
 			"id": "03d8f171-09b1-43e3-987d-1c19f963372b",
