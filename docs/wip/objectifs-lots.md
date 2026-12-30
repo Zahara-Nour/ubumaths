@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 33 faits
+status: 111 chapitres, 34 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -69,7 +69,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `2de-multiples-et-diviseurs`        | 2      | Raisonner sur les entiers : multiples et diviseurs                                                 | fait (#4872, 2026-12-30)                          | `2-multiples-et-diviseurs` · `f7cfea35`               |
 | `2de-calcul-algebrique`             | 2      | Choisir la bonne écriture : le calcul algébrique                                                   | fait (#4871, 2026-12-30)                          | `2-calcul-algebrique` · `b84ee4d9`                    |
 | `2de-information-chiffree`          | 2      | Mesurer une hausse ou une baisse : l'information chiffrée                                          | fait (#4870, 2026-12-30)                          | `2-information-chiffree` · `35bbd2f5`                 |
-| `2de-vecteurs`                      | 2      | Décrire un déplacement : les vecteurs                                                              | objectifs-2de-vecteurs (2026-12-30)               | `2-vecteurs` · `9eb23326`                             |
+| `2de-vecteurs`                      | 2      | Décrire un déplacement : les vecteurs                                                              | fait (#4889, 2026-12-30)                          | `2-vecteurs` · `9eb23326`                             |
 | `2de-equations-inequations`         | 2      | Trouver toutes les solutions : équations et inéquations                                            | objectifs-2de-equations-inequations (2026-12-30)  | `2-equations-inequations` · `4b91988c`                |
 | `2de-variations-extremums`          | 2      | Repérer un maximum : variations et extrémums                                                       | objectifs-2de-variations-extremums (2026-12-30)   | `2-variations-extremums` · `c7424f00`                 |
 | `2de-statistiques`                  | 2      | Comparer deux séries : moyenne, médiane, dispersion                                                | objectifs-2de-statistiques (2026-12-30)           | `2-statistiques` · `ed666574`                         |

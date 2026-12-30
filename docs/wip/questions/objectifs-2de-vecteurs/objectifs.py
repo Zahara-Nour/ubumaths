@@ -2,7 +2,7 @@
 Lancer depuis la racine du worktree, une fois les `id` écrits par create-questions (sinon : essai, rien n'est écrit)."""
 import glob, json, re, sys
 
-J = open('docs/wip/objectifs-2de-vecteurs-progress.md').read()
+J = open('docs/archive/wip/objectifs-2de-vecteurs-progress.md').read()
 liste = J[J.index('## Étape 1'):J.index('### Points du programme')]
 paquets = J[J.index('## Étape 2'):]
 # Modèles déjà en prod, tous publiés (relevé du 2026-12-30)

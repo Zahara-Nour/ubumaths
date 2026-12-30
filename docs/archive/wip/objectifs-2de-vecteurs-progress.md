@@ -1,23 +1,19 @@
 ---
 title: Objectifs de « Décrire un déplacement : les vecteurs » (2de)
 date: 2026-12-30
-status: en cours (étape 3, modèles)
+status: terminé le 2026-12-30
 ---
 
 # Objectifs du chapitre « Décrire un déplacement : les vecteurs » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : les 67 modèles sont publiés (2026-12-30). PR du fichier des objectifs et du fichier des séries à merger, puis
-  David lance depuis le dépôt principal à jour `creer-objectifs-chapitre.ts` puis `retirer-series-remplacees.ts` (`--fichier
-scripts/objectifs/chapitres/2-vecteurs.json --publier`). Contrôler en base, puis étape 6 (finir).
-- **En attente de David** : ces deux commandes, après le merge.
-- **Séries à retirer (étape 5)** : 9 (7 « Applications », 2 « Problèmes » hors « Pour aller plus loin »), validé par David le 2026-12-30 ;
-  elles ne servent nulle part ailleurs.
-- **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
-  droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs-fichier`.
+- **État** : terminé le 2026-12-30. 30 objectifs en 6 groupes écrits en prod, 67 modèles neufs publiés (98 employés), 9 séries retirées, 15
+  restent. PR #4879 (modèles), #4885 (rangement), #4889 (objectifs).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Pièges** : corriger les JSON des modèles, ne jamais relancer les `gN.py`, qui effacent les ids. Le modèle de chapitre est un
+  brouillon sans classe liée.
 
 Démarche : skill `/objectifs-chapitre`.
 
