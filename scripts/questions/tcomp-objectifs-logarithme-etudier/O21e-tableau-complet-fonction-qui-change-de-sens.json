@@ -1,0 +1,698 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TCOMP-230"
+	},
+	"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 5",
+	"description": "Fonction qui change de sens, limites sans forme indéterminée.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}\\left(\\ln x\\right)^2{{c;+}}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, ?1, +inf\n\nsign: f'(x)\n  0,1: ?{{if:-(a)>0|+|-}}\n  1: z\n  1,+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  0: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  1: ?{{c}}, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  0,1: ?flèche\n  1,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "ln x = 0",
+							"message": "$\\ln x=0$ donne $x=1$, pas $x=0$."
+						},
+						{
+							"answer": "\\mathrm{e}",
+							"label": "ln x = 1",
+							"message": "Résous $\\ln x=0$, et non $\\ln x=1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Un carré est positif : $\\left(\\ln x\\right)^2$ tend vers $+\\infty$, et il est multiplié par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "ln 1 pris pour 1",
+							"message": "$\\ln 1=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Un carré est positif : $\\left(\\ln x\\right)^2$ tend vers $+\\infty$, et il est multiplié par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\times2\\times\\dfrac{1}{x}\\times\\ln x=\\dfrac{ {{eval:2*a}}\\ln x }{x}$, nul pour $\\ln x=0$, soit $x=1$.",
+					"$f'(x)$ est {{if:a>0|négatif avant $1$, positif après|positif avant $1$, négatif après}}. De plus, $f(1)={{c}}$.",
+					"En $0$ et en $+\\infty$, $\\left(\\ln x\\right)^2$ tend vers $+\\infty$, donc $f(x)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: 0, 1, +inf\n\nsign: f'(x)\n  0,1: {{if:-(a)>0|+|-}}\n  1: z\n  1,+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  0: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  1: {{c}}, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive avec la formule de $u^2$. Où $\\ln x$ change-t-il de signe ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}\\ln x\\left(\\ln x{{eval:-2*p;+}}\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, ?\\mathrm{e}^{ {{p}} }, +inf\n\nsign: f'(x)\n  0,\\mathrm{e}^{ {{p}} }: ?{{if:-(a)>0|+|-}}\n  \\mathrm{e}^{ {{p}} }: z\n  \\mathrm{e}^{ {{p}} },+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  0: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  \\mathrm{e}^{ {{p}} }: ?{{eval:-a*p^2}}, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  0,\\mathrm{e}^{ {{p}} }: ?flèche\n  \\mathrm{e}^{ {{p}} },+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "-3|-2|2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Exponentielle oubliée",
+							"message": "$\\ln x={{p}}$ donne $x=\\mathrm{e}^{ {{p}} }$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:2*p}} }",
+							"label": "Dérivée",
+							"message": "C'est la valeur où $f$ s'annule : résous $f'(x)=0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$\\ln x$ et la parenthèse tendent vers le même infini : leur produit tend vers $+\\infty$. Il est multiplié par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p^2}}",
+							"label": "Signe",
+							"message": "En $\\mathrm{e}^{ {{p}} }$, le premier logarithme vaut ${{p}}$ et la parenthèse vaut ${{eval:-p}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$\\ln x$ et la parenthèse tendent vers le même infini : leur produit tend vers $+\\infty$. Il est multiplié par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $f(x)={{a}}\\left(\\ln x\\right)^2{{eval:-2*a*p;+}}\\ln x$.",
+					"$f'(x)=\\dfrac{ {{eval:2*a}}\\left(\\ln x{{eval:-p;+}}\\right) }{x}$, nul pour $\\ln x={{p}}$, soit $x=\\mathrm{e}^{ {{p}} }$.",
+					"$f'(x)$ est {{if:a>0|négatif avant $\\mathrm{e}^{ {{p}} }$, positif après|positif avant $\\mathrm{e}^{ {{p}} }$, négatif après}}. De plus, $f\\left(\\mathrm{e}^{ {{p}} }\\right)={{a}}\\times{{if:p>0|{{p}}\\times({{eval:-p}})|({{p}})\\times{{eval:-p}}}}={{eval:-a*p^2}}$.",
+					"En $0$ et en $+\\infty$, les deux facteurs tendent vers le même infini : $f(x)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: 0, \\mathrm{e}^{ {{p}} }, +inf\n\nsign: f'(x)\n  0,\\mathrm{e}^{ {{p}} }: {{if:-(a)>0|+|-}}\n  \\mathrm{e}^{ {{p}} }: z\n  \\mathrm{e}^{ {{p}} },+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  0: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  \\mathrm{e}^{ {{p}} }: {{eval:-a*p^2}}, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Développe, dérive, puis résous $f'(x)=0$ en passant par l'exponentielle."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]-{{d}}\\,;{{d}}\\right[$ par $f(x)={{k}}\\ln\\left({{eval:d^2}}-x^2\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: -{{d}}, ?0, {{d}}\n\nsign: f'(x)\n  -{{d}},0: ?{{if:-(-k)>0|+|-}}\n  0: z\n  0,{{d}}: ?{{if:-k>0|+|-}}\n\nvariation: f(x)\n  -{{d}}: ?{{if:-k>0|+inf|-inf}}, {{if:-k>0|top|bottom}}\n  0: ?{{k}}\\ln {{eval:d^2}}, {{if:-k>0|bottom|top}}\n  {{d}}: ?{{if:-k>0|+inf|-inf}}, {{if:-k>0|top|bottom}}\n  -{{d}},0: ?flèche\n  0,{{d}}: ?flèche\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dérivée",
+							"message": "$u'(x)=-2x$ : pour quelle valeur de $x$ est-il nul ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "${{eval:d^2}}-x^2$ tend vers $0$ : son logarithme tend vers $-\\infty$, et il est multiplié par ${{k}}$."
+						},
+						{
+							"answer": "0",
+							"label": "ln 0 = 0",
+							"message": "$\\ln 0$ n'existe pas : quand $X$ tend vers $0$, $\\ln X$ tend vers $-\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*d^2}}",
+							"label": "ln oublié",
+							"message": "Il reste à prendre le logarithme de ${{eval:d^2}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Image oubliée",
+							"message": "Remplace $x$ par $0$ dans $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "${{eval:d^2}}-x^2$ tend vers $0$ : son logarithme tend vers $-\\infty$, et il est multiplié par ${{k}}$."
+						},
+						{
+							"answer": "0",
+							"label": "ln 0 = 0",
+							"message": "$\\ln 0$ n'existe pas : quand $X$ tend vers $0$, $\\ln X$ tend vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\times\\dfrac{-2x}{ {{eval:d^2}}-x^2 }$. Le dénominateur est positif sur l'intervalle : $f'(x)$ est du signe de ${{eval:-2*k}}x$, nul en $0$.",
+					"$f'(x)$ est {{if:-k>0|négatif avant $0$, positif après|positif avant $0$, négatif après}}. De plus, $f(0)={{k}}\\ln {{eval:d^2}}$.",
+					"En $-{{d}}$ et en ${{d}}$, ${{eval:d^2}}-x^2$ tend vers $0$ en restant positif : son logarithme tend vers $-\\infty$, donc $f(x)$ tend vers ${{if:-k>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: -{{d}}, 0, {{d}}\n\nsign: f'(x)\n  -{{d}},0: {{if:-(-k)>0|+|-}}\n  0: z\n  0,{{d}}: {{if:-k>0|+|-}}\n\nvariation: f(x)\n  -{{d}}: {{if:-k>0|+inf|-inf}}, {{if:-k>0|top|bottom}}\n  0: {{k}}\\ln {{eval:d^2}}, {{if:-k>0|bottom|top}}\n  {{d}}: {{if:-k>0|+inf|-inf}}, {{if:-k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive avec la formule de $\\ln u$ : sur cet intervalle, $u(x)$ est positif."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}\\ln\\left(x^2+{{h}}\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?0, +inf\n\nsign: f'(x)\n  -inf,0: ?{{if:-(k)>0|+|-}}\n  0: z\n  0,+inf: ?{{if:k>0|+|-}}\n\nvariation: f(x)\n  -inf: ?{{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n  0: ?{{k}}\\ln {{h}}, {{if:k>0|bottom|top}}\n  +inf: ?{{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n  -inf,0: ?flèche\n  0,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "h",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "-{{h}}",
+							"label": "Dérivée",
+							"message": "Résous $2x=0$ : le dénominateur ne s'annule jamais."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-k>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$x^2+{{h}}$ tend vers $+\\infty$ des deux côtés, son logarithme aussi. Il est multiplié par ${{k}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*h}}",
+							"label": "ln oublié",
+							"message": "Il reste à prendre le logarithme de ${{h}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Image oubliée",
+							"message": "Remplace $x$ par $0$ dans $f(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-k>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$x^2+{{h}}$ tend vers $+\\infty$ des deux côtés, son logarithme aussi. Il est multiplié par ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\times\\dfrac{2x}{x^2+{{h}}}$. Le dénominateur est positif : $f'(x)$ est du signe de ${{eval:2*k}}x$, nul en $0$.",
+					"$f'(x)$ est {{if:k>0|négatif avant $0$, positif après|positif avant $0$, négatif après}}. De plus, $f(0)={{k}}\\ln {{h}}$.",
+					"En $-\\infty$ et en $+\\infty$, $x^2+{{h}}$ et son logarithme tendent vers $+\\infty$ tous les deux, donc $f(x)$ tend vers ${{if:k>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nsign: f'(x)\n  -inf,0: {{if:-(k)>0|+|-}}\n  0: z\n  0,+inf: {{if:k>0|+|-}}\n\nvariation: f(x)\n  -inf: {{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n  0: {{k}}\\ln {{h}}, {{if:k>0|bottom|top}}\n  +inf: {{if:k>0|+inf|-inf}}, {{if:k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive avec la formule de $\\ln u$ : ici, $u(x)$ est toujours positif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "-8"
+			},
+			"answers": ["1", "-", "+", "+\\infty", "↘", "-8", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln x = 0 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "-8"
+			},
+			"answers": ["0", "-", "+", "+\\infty", "↘", "-8", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x=0$ donne $x = 1$, pas $x = 0$."
+			}
+		},
+		{
+			"description": "ln x = 1 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "-8"
+			},
+			"answers": ["\\mathrm{e}", "-", "+", "+\\infty", "↘", "-8", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $\\ln x=0$, et non $\\ln x=1$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "-8"
+			},
+			"answers": ["1", "-", "+", "-\\infty", "↘", "-8", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré est positif : $\\left(\\ln x\\right)^2$ tend vers $+\\infty$, et il est multiplié par $5$."
+			}
+		},
+		{
+			"description": "ln 1 pris pour 1 (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "-8"
+			},
+			"answers": ["1", "-", "+", "+\\infty", "↘", "-3", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 1=0$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "-8"
+			},
+			"answers": ["1", "-", "+", "+\\infty", "↘", "-8", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré est positif : $\\left(\\ln x\\right)^2$ tend vers $+\\infty$, et il est multiplié par $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "+\\infty", "↘", "-45", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"p": "3"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "-45", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x=3$ donne $x=\\mathrm{e}^{ 3 }$."
+			}
+		},
+		{
+			"description": "Dérivée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 6 }", "-", "+", "+\\infty", "↘", "-45", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur où $f$ s'annule : résous $f'\\left( x \\right) = 0$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "-\\infty", "↘", "-45", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ et la parenthèse tendent vers le même infini : leur produit tend vers $+\\infty$. Il est multiplié par $5$."
+			}
+		},
+		{
+			"description": "Signe (case 6)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "+\\infty", "↘", "45", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\mathrm{e}^{ 3 }$, le premier logarithme vaut $3$ et la parenthèse vaut $-3$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "+\\infty", "↘", "-45", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ et la parenthèse tendent vers le même infini : leur produit tend vers $+\\infty$. Il est multiplié par $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["0", "+", "-", "-\\infty", "↗", "3\\ln 4", "↘", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["1", "+", "-", "-\\infty", "↗", "3\\ln 4", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u'\\left( x \\right) = -2 x$ : pour quelle valeur de $x$ est-il nul ?"
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["0", "+", "-", "+\\infty", "↗", "3\\ln 4", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$4 - x^2$ tend vers $0$ : son logarithme tend vers $-\\infty$, et il est multiplié par $3$."
+			}
+		},
+		{
+			"description": "ln 0 = 0 (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["0", "+", "-", "0", "↗", "3\\ln 4", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : quand $X$ tend vers $0$, $\\ln X$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "ln oublié (case 6)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["0", "+", "-", "-\\infty", "↗", "12", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à prendre le logarithme de $4$."
+			}
+		},
+		{
+			"description": "Image oubliée (case 6)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["0", "+", "-", "-\\infty", "↗", "0", "↘", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $0$ dans $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["0", "+", "-", "-\\infty", "↗", "3\\ln 4", "↘", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$4 - x^2$ tend vers $0$ : son logarithme tend vers $-\\infty$, et il est multiplié par $3$."
+			}
+		},
+		{
+			"description": "ln 0 = 0 (case 8)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"d": "2"
+			},
+			"answers": ["0", "+", "-", "-\\infty", "↗", "3\\ln 4", "↘", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : quand $X$ tend vers $0$, $\\ln X$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"h": "4"
+			},
+			"answers": ["0", "-", "+", "+\\infty", "↘", "2\\ln 4", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"h": "4"
+			},
+			"answers": ["-4", "-", "+", "+\\infty", "↘", "2\\ln 4", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x = 0$ : le dénominateur ne s'annule jamais."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"h": "4"
+			},
+			"answers": ["0", "-", "+", "-\\infty", "↘", "2\\ln 4", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 + 4$ tend vers $+\\infty$ des deux côtés, son logarithme aussi. Il est multiplié par $2$."
+			}
+		},
+		{
+			"description": "ln oublié (case 6)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"h": "4"
+			},
+			"answers": ["0", "-", "+", "+\\infty", "↘", "8", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à prendre le logarithme de $4$."
+			}
+		},
+		{
+			"description": "Image oubliée (case 6)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"h": "4"
+			},
+			"answers": ["0", "-", "+", "+\\infty", "↘", "0", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $0$ dans $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"h": "4"
+			},
+			"answers": ["0", "-", "+", "+\\infty", "↘", "2\\ln 4", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 + 4$ tend vers $+\\infty$ des deux côtés, son logarithme aussi. Il est multiplié par $2$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

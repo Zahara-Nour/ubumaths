@@ -1,7 +1,7 @@
 /**
  * Joue chaque modèle d'un lot créé en base LOCALE : une réponse juste puis une fausse, dans la carte
  * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer, étapes à
- * ranger, étiquettes à associer et termes à placer sur un escalier.
+ * ranger, signes et flèches d'un tableau, étiquettes à associer et termes à placer sur un escalier.
  *
  *   pnpm exec tsx docs/wip/questions/essai-du-lot.ts <dossier avec ids locaux> <sortie> <port> [filtre]
  */
@@ -38,9 +38,20 @@ const verdict = (t: string) => t.match(/Question 1\s+(\S+)/)?.[1].toLowerCase() 
 async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void> {
 	const cadre = page.locator('[role="tabpanel"]:visible');
 	let choix = 0;
+	let signes = 0;
 	const champs: string[] = [];
 	const etiquettes = await cadre.locator('[aria-label^="Étiquette"]').elementHandles();
 	for (const [i, c] of cases.entries()) {
+		// Case de signe ou de flèche d'un tableau : une touche l'écrit
+		const touche = { '+': '+', '-': '-', '↗': 'c', '↘': 'd' }[c.expectedAnswer];
+		if (touche) {
+			const inverse = { '+': '-', '-': '+', c: 'd', d: 'c' }[touche]!;
+			await cadre
+				.locator('[data-signe-case]')
+				.nth(signes++)
+				.press(juste || i ? touche : inverse);
+			continue;
+		}
 		if (c.construire === 'solide') {
 			const [origineFleche, fin] = c.expectedAnswer.split('/');
 			const points = cadre.locator('circle[role="button"]');

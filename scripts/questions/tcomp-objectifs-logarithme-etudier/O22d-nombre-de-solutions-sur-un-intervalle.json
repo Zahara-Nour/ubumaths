@@ -1,0 +1,278 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TCOMP-233"
+	},
+	"title": "Trouver le nombre de solutions de f(x) = k avec ln : cas 4",
+	"description": "Fonction qui change de sens sur un intervalle fermé.",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[1\\,;{{b}}\\right]$ par $f(x)=x-{{a}}\\ln x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "8|10|12|15|20"
+				},
+				{
+					"name": "k",
+					"expression": "-4..6"
+				}
+			],
+			"conditions": ["abs(k-(a-a*ln(a))) > 0.05", "abs(k-(b-a*ln(b))) > 0.05"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k<a-a*ln(a)|0|{{if:k<=min(1,b-a*ln(b))|2|{{if:k<=max(1,b-a*ln(b))|1|0}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k<a-a*ln(a)|2|{{if:k<=min(1,b-a*ln(b))|1|{{if:k<=max(1,b-a*ln(b))|2|2}}}}}}",
+							"label": "Compte par flèche",
+							"message": "Fais le compte flèche par flèche : ${{k}}$ est-il compris entre les valeurs au bout de chacune ?"
+						},
+						{
+							"answer": "{{if:k<a-a*ln(a)|1|{{if:k<=min(1,b-a*ln(b))|0|{{if:k<=max(1,b-a*ln(b))|0|1}}}}}}",
+							"label": "Position de k",
+							"message": "Compare ${{k}}$ à l'extremum de $f$, puis aux valeurs de $f$ aux bornes de l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{x-{{a}} }{x}$ : $f$ décroît sur $\\left[1\\,;{{a}}\\right]$, puis croît sur $\\left[{{a}}\\,;{{b}}\\right]$.",
+					"$f({{a}})\\approx{{eval:round(100*(a-a*ln(a)))/100;d}}$ est le minimum, tandis que $f(1)=1$ et $f({{b}})\\approx{{eval:round(100*(b-a*ln(b)))/100;d}}$ sont les valeurs aux bornes.",
+					"{{if:k<a-a*ln(a)|${{k}}$ n'est jamais atteint : $0$ solution.|{{if:k<=min(1,b-a*ln(b))|${{k}}$ est atteint une fois avant ${{a}}$ et une fois après : $2$ solutions.|{{if:k<=max(1,b-a*ln(b))|${{k}}$ n'est atteint que sur l'un des deux intervalles : $1$ solution.|${{k}}$ n'est jamais atteint : $0$ solution.}}}}}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, avec les valeurs aux bornes de l'intervalle, puis place ${{k}}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[1\\,;{{b}}\\right]$ par $f(x)={{a}}\\ln x-x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "8|10|12|15|20"
+				},
+				{
+					"name": "k",
+					"expression": "-6..4"
+				}
+			],
+			"conditions": ["abs(k+a-a*ln(a)) > 0.05", "abs(k+b-a*ln(b)) > 0.05"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>-(a-a*ln(a))|0|{{if:k>=max(-1,-(b-a*ln(b)))|2|{{if:k>=min(-1,-(b-a*ln(b)))|1|0}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>-(a-a*ln(a))|2|{{if:k>=max(-1,-(b-a*ln(b)))|1|{{if:k>=min(-1,-(b-a*ln(b)))|2|2}}}}}}",
+							"label": "Compte par flèche",
+							"message": "Fais le compte flèche par flèche : ${{k}}$ est-il compris entre les valeurs au bout de chacune ?"
+						},
+						{
+							"answer": "{{if:k>-(a-a*ln(a))|1|{{if:k>=max(-1,-(b-a*ln(b)))|0|{{if:k>=min(-1,-(b-a*ln(b)))|0|1}}}}}}",
+							"label": "Position de k",
+							"message": "Compare ${{k}}$ à l'extremum de $f$, puis aux valeurs de $f$ aux bornes de l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{a}}-x }{x}$ : $f$ croît sur $\\left[1\\,;{{a}}\\right]$, puis décroît sur $\\left[{{a}}\\,;{{b}}\\right]$.",
+					"$f({{a}})\\approx{{eval:round(100*(-(a-a*ln(a))))/100;d}}$ est le maximum, tandis que $f(1)=-1$ et $f({{b}})\\approx{{eval:round(100*(-(b-a*ln(b))))/100;d}}$ sont les valeurs aux bornes.",
+					"{{if:k>-(a-a*ln(a))|${{k}}$ n'est jamais atteint : $0$ solution.|{{if:k>=max(-1,-(b-a*ln(b)))|${{k}}$ est atteint une fois avant ${{a}}$ et une fois après : $2$ solutions.|{{if:k>=min(-1,-(b-a*ln(b)))|${{k}}$ n'est atteint que sur l'un des deux intervalles : $1$ solution.|${{k}}$ n'est jamais atteint : $0$ solution.}}}}}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, avec les valeurs aux bornes de l'intervalle, puis place ${{k}}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[\\mathrm{e}^{ -1 }\\,;\\mathrm{e}^{ 2 }\\right]$ par $f(x)={{a}}\\left(\\ln x\\right)^2{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "t",
+					"expression": "-2|0|1|2|3|5|7|9|18"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k<c|0|{{if:k>c && k<=a+c|2|{{if:k>=c && k<=4*a+c|1|0}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k<c|2|{{if:k>c && k<=a+c|1|{{if:k>=c && k<=4*a+c|2|2}}}}}}",
+							"label": "Compte par flèche",
+							"message": "Fais le compte flèche par flèche : ${{k}}$ est-il compris entre les valeurs au bout de chacune ?"
+						},
+						{
+							"answer": "{{if:k<c|1|{{if:k>c && k<=a+c|0|{{if:k>=c && k<=4*a+c|0|1}}}}}}",
+							"label": "Position de k",
+							"message": "Compare ${{k}}$ à l'extremum de $f$, puis aux valeurs de $f$ aux bornes de l'intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:2*a}}\\ln x }{x}$ : $f$ décroît sur $\\left[\\mathrm{e}^{ -1 }\\,;1\\right]$, puis croît sur $\\left[1\\,;\\mathrm{e}^{ 2 }\\right]$.",
+					"$f(1)={{c}}$ est le minimum, tandis que $f\\left(\\mathrm{e}^{ -1 }\\right)={{eval:a+c}}$ et $f\\left(\\mathrm{e}^{ 2 }\\right)={{eval:4*a+c}}$ sont les valeurs aux bornes.",
+					"{{if:k<c|${{k}}$ n'est jamais atteint : $0$ solution.|{{if:k>c && k<=a+c|${{k}}$ est atteint une fois avant $1$ et une fois après : $2$ solutions.|{{if:k>=c && k<=4*a+c|{{if:k==c|${{k}}$ est le minimum de $f$ : la seule solution est $1$.|${{k}}$ n'est atteint que sur le deuxième intervalle : $1$ solution.}}|${{k}}$ n'est jamais atteint : $0$ solution.}}}}}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, avec les valeurs aux bornes de l'intervalle, puis place ${{k}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "15",
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compte par flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "15",
+				"k": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais le compte flèche par flèche : $0$ est-il compris entre les valeurs au bout de chacune ?"
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "15",
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $0$ à l'extremum de $f$, puis aux valeurs de $f$ aux bornes de l'intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"k": "-4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compte par flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"k": "-4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais le compte flèche par flèche : $-4$ est-il compris entre les valeurs au bout de chacune ?"
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"k": "-4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $-4$ à l'extremum de $f$, puis aux valeurs de $f$ aux bornes de l'intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "5",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compte par flèche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "5",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais le compte flèche par flèche : $2$ est-il compris entre les valeurs au bout de chacune ?"
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"t": "5",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $2$ à l'extremum de $f$, puis aux valeurs de $f$ aux bornes de l'intervalle."
+			}
+		}
+	]
+}

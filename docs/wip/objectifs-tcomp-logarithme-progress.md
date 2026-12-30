@@ -10,9 +10,10 @@ status: en cours, étape 3
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé fait, liste de 23 objectifs et paquets validés.
-- **Prochaine action** : créer les 6 modèles : O11, O16, O21a, O21b, O22a, O22b (étape 3).
-- **En attente de David** : rien.
+- **État** : liste et paquets validés ; les 6 modèles neufs sont écrits et essayés en local, simulation verte en prod.
+- **Prochaine action** : une fois les brouillons créés par David (leurs `id` s'écrivent dans ce worktree), générer la migration de
+  rangement, ouvrir la PR (fichiers, ids et migration ensemble), merger, `db:migrate`, relecture dans `/dev/modeles`.
+- **En attente de David** : créer les 6 brouillons en prod (commande dans « Étape 3 »).
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -190,3 +191,22 @@ factoriser), ni `056f5460`, `4711d0ab`, `7f3df268`, `f0d26ea3`, `10d80473` (croi
 23. Maximum ou minimum d'une grandeur
     - M'entraîner : `58845f60`.
     - Me tester : `4156508b` (ax + b + k ln x), `13c40343` (produit ou quotient).
+
+## Étape 3 : les 6 modèles neufs (2026-12-30)
+
+| Fichier                                               | Titre                                                                   | Variations |
+| ----------------------------------------------------- | ----------------------------------------------------------------------- | ---------- |
+| `tcomp-objectifs-logarithme-seuils/O11`               | Trouver le nombre d'essais pour avoir au moins un succès                | 4          |
+| `tcomp-objectifs-logarithme-limites/O16d`             | Trouver la limite d'une fonction avec ln : cas 4                        | 5          |
+| `tcomp-objectifs-logarithme-etudier/O21d` (monotone)  | Dresser le tableau de variations complet d'une fonction avec ln : cas 4 | 4          |
+| `tcomp-objectifs-logarithme-etudier/O21e` (deux sens) | Dresser le tableau de variations complet d'une fonction avec ln : cas 5 | 4          |
+| `tcomp-objectifs-logarithme-etudier/O22c` (monotone)  | Trouver le nombre de solutions de f(x) = k avec ln : cas 3              | 4          |
+| `tcomp-objectifs-logarithme-etudier/O22d` (deux sens) | Trouver le nombre de solutions de f(x) = k avec ln : cas 4              | 3          |
+
+- Les cas 1 à 3 (ou 1 et 2) de ces titres sont les modèles de Tle spé.
+- Générateur et outils : `docs/wip/questions/objectifs-tcomp-logarithme/` (`g.py` garde les `id` déjà écrits).
+- Contrôles : specs vertes ; 120 réponses de O11 et O22 recalculées sans les formules du générateur (`recalcul.py`) ; les 24
+  variations vues au format iPhone, question et correction ; 48 mesures de largeur, rien ne dépasse ; une réponse juste et une fausse
+  jouées à l'écran pour chaque modèle. `essai-du-lot.ts` sait maintenant remplir les signes et les flèches d'un tableau.
+- Création des brouillons en prod, par David, depuis le dépôt principal : `create-questions.ts --dir <chemin absolu> --publier` pour
+  chacun des trois dossiers.
