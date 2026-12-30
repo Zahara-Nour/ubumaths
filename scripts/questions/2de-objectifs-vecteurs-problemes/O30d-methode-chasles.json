@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "2-297"
+	},
+	"title": "Choisir la méthode adaptée : cas 4",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur une figure sans repère, on n'a aucune coordonnée. Le point ${{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}}$ est le milieu du segment $[{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}]$. On veut démontrer que $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=2\\,\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}} }$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comparer des longueurs",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Calculer un déterminant",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe par ${{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}}$ : $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }=\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}} }+\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }$ et $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}} }+\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$.",
+					"Comme $\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }+\\overrightarrow{ {{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\vec{0}$, on trouve $2\\,\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|I|}}{{if:j==1|J|}}{{if:j==2|K|}} }$."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		},
+		{
+			"statement": "Sur une figure sans repère, on n'a aucune coordonnée. On veut démontrer que $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }+\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comparer des longueurs",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Calculer un déterminant",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe par ${{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}$ : $\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }+\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$.",
+					"Et $\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}} }+\\overrightarrow{ {{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		},
+		{
+			"statement": "Sur une figure sans repère, on n'a aucune coordonnée. On veut démontrer que $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }-\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }$.\n\nQuelle est la méthode la plus directe ?\n\n```choix\nmelanger: non\n- comparer des longueurs\n- calculer un déterminant\n- montrer que deux vecteurs sont égaux\n- utiliser la relation de Chasles\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Comparer des longueurs",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Calculer un déterminant",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						},
+						{
+							"answer": "2",
+							"label": "Montrer que deux vecteurs sont égaux",
+							"message": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Retrancher $\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}} }$, c'est ajouter $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}} }$.",
+					"Et $\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}} }+\\overrightarrow{ {{if:j==0|M|}}{{if:j==1|N|}}{{if:j==2|P|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }=\\overrightarrow{ {{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}} }$."
+				]
+			},
+			"hint": "Que veut-on démontrer : une direction, une longueur, un même déplacement, une égalité avec des sommes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparer des longueurs",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "Calculer un déterminant",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparer des longueurs",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "Calculer un déterminant",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparer des longueurs",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "Calculer un déterminant",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		},
+		{
+			"description": "Montrer que deux vecteurs sont égaux",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a ni coordonnées ni longueurs : on ne peut que transformer l'écriture des vecteurs."
+			}
+		}
+	]
+}

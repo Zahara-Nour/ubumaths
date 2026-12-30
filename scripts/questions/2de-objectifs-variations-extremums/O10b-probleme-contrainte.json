@@ -1,0 +1,367 @@
+{
+	"id": "f09cbacf-4a1e-464c-9443-af9f800f2576",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-353"
+	},
+	"title": "Résoudre un problème de maximum : cas 2",
+	"description": "Avec un tableau de variations et une contrainte.",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un atelier fabrique $x$ objets par jour, avec $x$ entre $0$ et ${{n}}$. Son bénéfice $B(x)$, en euros, a ce tableau de variations.\n\n```variation\nvariable: x\ndomain: 0, {{x0}}, {{n}}\n\nvariation: B(x)\n  0: {{eval:-m0}}, bottom\n  {{x0}}: {{M}}, top\n  {{n}}: {{f}}, bottom\n```\n\nCette semaine, l'atelier peut fabriquer **au plus** ${{l}}$ objets par jour.\n\nLe bénéfice est le plus grand possible pour $?$ objets par jour.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "40|50|60"
+				},
+				{
+					"name": "n",
+					"expression": "100"
+				},
+				{
+					"name": "m0",
+					"expression": "100|150|200"
+				},
+				{
+					"name": "M",
+					"expression": "400|450|500|600|650|700|800|900"
+				},
+				{
+					"name": "f",
+					"expression": "50|100|150"
+				},
+				{
+					"name": "k",
+					"expression": "5|10|15"
+				},
+				{
+					"name": "l",
+					"expression": "eval:x0-k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"label": "Contrainte oubliée",
+							"message": "Relis la contrainte : ce nombre d'objets n'est pas permis."
+						},
+						{
+							"answer": "{{M}}",
+							"label": "Bénéfice donné",
+							"message": "C'est une somme en euros, lue sur la ligne des images : on demande un nombre d'objets."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut fabriquer de $0$ à ${{l}}$ objets. Sur $\\left[0\\,;{{l}}\\right]$, $B$ est croissante.",
+					"Le bénéfice est donc le plus grand pour ${{l}}$ objets."
+				]
+			},
+			"hint": "Quels nombres d'objets sont permis ? Sur cette partie du tableau, la fonction est-elle croissante ou décroissante ?"
+		},
+		{
+			"statement": "Un atelier fabrique $x$ objets par jour, avec $x$ entre $10$ et ${{n}}$. Le coût de fabrication d'un objet $C(x)$, en euros, a ce tableau de variations.\n\n```variation\nvariable: x\ndomain: 10, {{x0}}, {{n}}\n\nvariation: C(x)\n  10: {{m0}}, top\n  {{x0}}: {{f}}, bottom\n  {{n}}: {{M}}, top\n```\n\nPour une commande, l'atelier doit fabriquer **au moins** ${{l}}$ objets par jour.\n\nLe coût de fabrication d'un objet est le plus petit possible pour $?$ objets par jour.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "30|40|50"
+				},
+				{
+					"name": "n",
+					"expression": "100"
+				},
+				{
+					"name": "f",
+					"expression": "4..9"
+				},
+				{
+					"name": "u",
+					"expression": "6..12"
+				},
+				{
+					"name": "w",
+					"expression": "3..8"
+				},
+				{
+					"name": "m0",
+					"expression": "eval:f+u"
+				},
+				{
+					"name": "M",
+					"expression": "eval:f+w"
+				},
+				{
+					"name": "k",
+					"expression": "5|10|15"
+				},
+				{
+					"name": "l",
+					"expression": "eval:x0+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"label": "Contrainte oubliée",
+							"message": "Relis la contrainte : ce nombre d'objets n'est pas permis."
+						},
+						{
+							"answer": "{{f}}",
+							"label": "Coût donné",
+							"message": "C'est une somme en euros, lue sur la ligne des images : on demande un nombre d'objets."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut fabriquer de ${{l}}$ à ${{n}}$ objets. Sur $\\left[{{l}}\\,;{{n}}\\right]$, $C$ est croissante.",
+					"Le coût est donc le plus petit pour ${{l}}$ objets."
+				]
+			},
+			"hint": "Quels nombres d'objets sont permis ? Sur cette partie du tableau, la fonction est-elle croissante ou décroissante ?"
+		},
+		{
+			"statement": "Un atelier fabrique $x$ objets par jour, avec $x$ entre $0$ et ${{n}}$. Son bénéfice $B(x)$, en euros, a ce tableau de variations.\n\n```variation\nvariable: x\ndomain: 0, {{x0}}, {{n}}\n\nvariation: B(x)\n  0: {{eval:-m0}}, bottom\n  {{x0}}: {{M}}, top\n  {{n}}: {{f}}, bottom\n```\n\nCette semaine, l'atelier peut fabriquer **au plus** ${{l}}$ objets par jour.\n\nLe bénéfice est le plus grand possible pour $?$ objets par jour.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "30|40|50"
+				},
+				{
+					"name": "n",
+					"expression": "100"
+				},
+				{
+					"name": "m0",
+					"expression": "100|150|200"
+				},
+				{
+					"name": "M",
+					"expression": "400|450|500|600|650|700|800|900"
+				},
+				{
+					"name": "f",
+					"expression": "50|100|150"
+				},
+				{
+					"name": "k",
+					"expression": "5|10|15"
+				},
+				{
+					"name": "l",
+					"expression": "eval:x0+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{l}}",
+							"label": "Limite prise",
+							"message": "Au-delà du sommet, $B$ est décroissante : fabriquer le plus d'objets possible n'est pas le meilleur choix."
+						},
+						{
+							"answer": "{{M}}",
+							"label": "Bénéfice donné",
+							"message": "C'est une somme en euros, lue sur la ligne des images : on demande un nombre d'objets."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut fabriquer de $0$ à ${{l}}$ objets : ${{x0}}$ objets, c'est permis.",
+					"Le bénéfice est le plus grand pour ${{x0}}$ objets."
+				]
+			},
+			"hint": "Quels nombres d'objets sont permis ? Sur cette partie du tableau, la fonction est-elle croissante ou décroissante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "50",
+				"n": "100",
+				"m0": "100",
+				"M": "600",
+				"f": "50",
+				"k": "10",
+				"l": "40"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "50",
+				"n": "100",
+				"m0": "100",
+				"M": "600",
+				"f": "50",
+				"k": "10",
+				"l": "40"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la contrainte : ce nombre d'objets n'est pas permis."
+			}
+		},
+		{
+			"description": "Bénéfice donné",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "50",
+				"n": "100",
+				"m0": "100",
+				"M": "600",
+				"f": "50",
+				"k": "10",
+				"l": "40"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une somme en euros, lue sur la ligne des images : on demande un nombre d'objets."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "40",
+				"n": "100",
+				"f": "5",
+				"u": "8",
+				"w": "4",
+				"k": "10",
+				"m0": "13",
+				"M": "9",
+				"l": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "40",
+				"n": "100",
+				"f": "5",
+				"u": "8",
+				"w": "4",
+				"k": "10",
+				"m0": "13",
+				"M": "9",
+				"l": "50"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la contrainte : ce nombre d'objets n'est pas permis."
+			}
+		},
+		{
+			"description": "Coût donné",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "40",
+				"n": "100",
+				"f": "5",
+				"u": "8",
+				"w": "4",
+				"k": "10",
+				"m0": "13",
+				"M": "9",
+				"l": "50"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une somme en euros, lue sur la ligne des images : on demande un nombre d'objets."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "40",
+				"n": "100",
+				"m0": "100",
+				"M": "600",
+				"f": "50",
+				"k": "10",
+				"l": "50"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite prise",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "40",
+				"n": "100",
+				"m0": "100",
+				"M": "600",
+				"f": "50",
+				"k": "10",
+				"l": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au-delà du sommet, $B$ est décroissante : fabriquer le plus d'objets possible n'est pas le meilleur choix."
+			}
+		},
+		{
+			"description": "Bénéfice donné",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "40",
+				"n": "100",
+				"m0": "100",
+				"M": "600",
+				"f": "50",
+				"k": "10",
+				"l": "50"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une somme en euros, lue sur la ligne des images : on demande un nombre d'objets."
+			}
+		}
+	]
+}

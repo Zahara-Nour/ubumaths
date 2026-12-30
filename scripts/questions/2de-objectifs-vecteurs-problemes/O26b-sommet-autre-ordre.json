@@ -1,0 +1,514 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs",
+		"point": "2-493"
+	},
+	"title": "Trouver le quatrième sommet d'un parallélogramme : cas 2",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $B({{eval:bx}}\\,;\\,{{eval:by}})$ et $C({{eval:cx}}\\,;\\,{{eval:cy}})$.\n\nDonne les coordonnées du point $D$ tel que $ABDC$ soit un parallélogramme.\n\n$$D(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "bx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "by",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"(cx+bx-ax) - (cx+ax-bx) != 0",
+				"(cx+bx-ax) - (bx+ax-cx) != 0",
+				"(cx+ax-bx) - (bx+ax-cx) != 0",
+				"(cy+by-ay) - (cy+ay-by) != 0",
+				"(cy+by-ay) - (by+ay-cy) != 0",
+				"(cy+ay-by) - (by+ay-cy) != 0",
+				"abs((cx-ax)*(by-ay)-(cy-ay)*(bx-ax)) >= 4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cx+bx-ax}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cx+ax-bx}}",
+							"label": "Vecteur à l'envers",
+							"message": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+						},
+						{
+							"answer": "{{eval:bx+ax-cx}}",
+							"label": "Mauvais sommet opposé",
+							"message": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:cy+by-ay}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cy+ay-by}}",
+							"label": "Vecteur à l'envers",
+							"message": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+						},
+						{
+							"answer": "{{eval:by+ay-cy}}",
+							"label": "Mauvais sommet opposé",
+							"message": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABDC$ est un parallélogramme quand $\\overrightarrow{DC}=\\overrightarrow{BA}$.",
+					"On calcule $\\overrightarrow{BA}\\begin{pmatrix}{{eval:(ax)-(bx)}}\\\\{{eval:(ay)-(by)}}\\end{pmatrix}$.",
+					"$x_C-x_D={{eval:(ax)-(bx)}}$, donc $x_D={{eval:cx}}-{{eval:(ax)-(bx);()}}={{eval:cx+bx-ax}}$.",
+					"$y_C-y_D={{eval:(ay)-(by)}}$, donc $y_D={{eval:cy}}-{{eval:(ay)-(by);()}}={{eval:cy+by-ay}}$."
+				]
+			},
+			"hint": "Fais un dessin et place les lettres $ABDC$ dans l'ordre : quel vecteur est égal à $\\overrightarrow{DC}$ ?"
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}})$, $C({{eval:cx}}\\,;\\,{{eval:cy}})$ et $D({{eval:dx}}\\,;\\,{{eval:dy}})$.\n\nDonne les coordonnées du point $B$ tel que $ABCD$ soit un parallélogramme.\n\n$$B(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cy",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"(cx+ax-dx) - (cx+dx-ax) != 0",
+				"(cx+ax-dx) - (ax+dx-cx) != 0",
+				"(cx+dx-ax) - (ax+dx-cx) != 0",
+				"(cy+ay-dy) - (cy+dy-ay) != 0",
+				"(cy+ay-dy) - (ay+dy-cy) != 0",
+				"(cy+dy-ay) - (ay+dy-cy) != 0",
+				"abs((cx-dx)*(ay-dy)-(cy-dy)*(ax-dx)) >= 4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cx+ax-dx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cx+dx-ax}}",
+							"label": "Vecteur à l'envers",
+							"message": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+						},
+						{
+							"answer": "{{eval:ax+dx-cx}}",
+							"label": "Mauvais sommet opposé",
+							"message": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:cy+ay-dy}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cy+dy-ay}}",
+							"label": "Vecteur à l'envers",
+							"message": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+						},
+						{
+							"answer": "{{eval:ay+dy-cy}}",
+							"label": "Mauvais sommet opposé",
+							"message": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ est un parallélogramme quand $\\overrightarrow{BC}=\\overrightarrow{AD}$.",
+					"On calcule $\\overrightarrow{AD}\\begin{pmatrix}{{eval:(dx)-(ax)}}\\\\{{eval:(dy)-(ay)}}\\end{pmatrix}$.",
+					"$x_C-x_B={{eval:(dx)-(ax)}}$, donc $x_B={{eval:cx}}-{{eval:(dx)-(ax);()}}={{eval:cx+ax-dx}}$.",
+					"$y_C-y_B={{eval:(dy)-(ay)}}$, donc $y_B={{eval:cy}}-{{eval:(dy)-(ay);()}}={{eval:cy+ay-dy}}$."
+				]
+			},
+			"hint": "Fais un dessin et place les lettres $ABCD$ dans l'ordre : quel vecteur est égal à $\\overrightarrow{BC}$ ?"
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $B({{eval:bx}}\\,;\\,{{eval:by}})$, $C({{eval:cx}}\\,;\\,{{eval:cy}})$ et $D({{eval:dx}}\\,;\\,{{eval:dy}})$.\n\nDonne les coordonnées du point $A$ tel que $ABCD$ soit un parallélogramme.\n\n$$A(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "bx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "by",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "cy",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"(bx+dx-cx) - (bx+cx-dx) != 0",
+				"(bx+dx-cx) - (dx+cx-bx) != 0",
+				"(bx+cx-dx) - (dx+cx-bx) != 0",
+				"(by+dy-cy) - (by+cy-dy) != 0",
+				"(by+dy-cy) - (dy+cy-by) != 0",
+				"(by+cy-dy) - (dy+cy-by) != 0",
+				"abs((bx-cx)*(dy-cy)-(by-cy)*(dx-cx)) >= 4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:bx+dx-cx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:bx+cx-dx}}",
+							"label": "Vecteur à l'envers",
+							"message": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+						},
+						{
+							"answer": "{{eval:dx+cx-bx}}",
+							"label": "Mauvais sommet opposé",
+							"message": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:by+dy-cy}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:by+cy-dy}}",
+							"label": "Vecteur à l'envers",
+							"message": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+						},
+						{
+							"answer": "{{eval:dy+cy-by}}",
+							"label": "Mauvais sommet opposé",
+							"message": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ est un parallélogramme quand $\\overrightarrow{AB}=\\overrightarrow{DC}$.",
+					"On calcule $\\overrightarrow{DC}\\begin{pmatrix}{{eval:(cx)-(dx)}}\\\\{{eval:(cy)-(dy)}}\\end{pmatrix}$.",
+					"$x_B-x_A={{eval:(cx)-(dx)}}$, donc $x_A={{eval:bx}}-{{eval:(cx)-(dx);()}}={{eval:bx+dx-cx}}$.",
+					"$y_B-y_A={{eval:(cy)-(dy)}}$, donc $y_A={{eval:by}}-{{eval:(cy)-(dy);()}}={{eval:by+dy-cy}}$."
+				]
+			},
+			"hint": "Fais un dessin et place les lettres $ABCD$ dans l'ordre : quel vecteur est égal à $\\overrightarrow{AB}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5"
+			},
+			"answers": ["6", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5"
+			},
+			"answers": ["0", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+			}
+		},
+		{
+			"description": "Mauvais sommet opposé",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5"
+			},
+			"answers": ["2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5"
+			},
+			"answers": ["6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+			}
+		},
+		{
+			"description": "Mauvais sommet opposé",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5"
+			},
+			"answers": ["6", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["6", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["0", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+			}
+		},
+		{
+			"description": "Mauvais sommet opposé",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["-4", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["6", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+			}
+		},
+		{
+			"description": "Mauvais sommet opposé",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["6", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+			}
+		},
+		{
+			"description": "Mauvais sommet opposé",
+			"variationIndex": 2,
+			"variables": {
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["-3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+			}
+		},
+		{
+			"description": "Vecteur à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'un des deux vecteurs est à l'envers : suis l'ordre des lettres en tournant autour de la figure."
+			}
+		},
+		{
+			"description": "Mauvais sommet opposé",
+			"variationIndex": 2,
+			"variables": {
+				"bx": "4",
+				"by": "1",
+				"cx": "3",
+				"cy": "5",
+				"dx": "-2",
+				"dy": "4"
+			},
+			"answers": ["-1", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point donne un parallélogramme, mais les lettres n'y sont pas dans cet ordre : fais un dessin."
+			}
+		}
+	]
+}

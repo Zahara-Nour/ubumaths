@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Résoudre un problème avec une fonction de référence : cas 1",
+	"description": "Une équation : aire, volume ou chute.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une plaque carrée a une aire de ${{eval:n^2/100;d}}$ m².\n\nSon côté mesure $?$ m.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..25!20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2/400;d}}",
+							"label": "Division par 4",
+							"message": "Tu as divisé par 4, comme pour un périmètre : l'aire d'un carré est le carré de son côté."
+						},
+						{
+							"answer": "{{eval:n^2/200;d}}",
+							"label": "Division par 2",
+							"message": "Le carré du côté n'est pas son double : quel nombre positif a ce carré ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le côté, en mètres : $x^2={{eval:n^2/100;d}}$, avec $x>0$.",
+					"L'équation a deux solutions opposées ; seule la positive convient : $x={{eval:n/10;d}}$."
+				]
+			},
+			"hint": "Écris l'aire en fonction du côté $x$ : quelle équation obtient-on ?"
+		},
+		{
+			"statement": "Un réservoir en forme de cube a un volume de ${{eval:n^3/1000;d}}$ m³.\n\nSon arête mesure $?$ m.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^3/3000}}",
+							"label": "Division par 3",
+							"message": "Le cube de l'arête n'est pas son triple : quel nombre a ce cube ?"
+						},
+						{
+							"answer": "{{eval:n/100;d}}",
+							"label": "Virgule mal placée",
+							"message": "Vérifie : multiplie trois fois ta réponse par elle-même."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'arête $x$, en mètres, vérifie $x^3={{eval:n^3/1000;d}}$.",
+					"La seule solution est $x={{eval:n/10;d}}$."
+				]
+			},
+			"hint": "Écris le volume en fonction de l'arête $x$ : quelle équation obtient-on ?"
+		},
+		{
+			"statement": "Une pierre lâchée du haut d'une falaise tombe de $5t^2$ mètres en $t$ secondes. La falaise mesure ${{eval:5*n^2}}$ m de haut.\n\nLa chute dure $?$ s.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "Tu as trouvé le carré de la durée : il reste à trouver la durée."
+						},
+						{
+							"answer": "\\sqrt{ {{eval:5*n^2}} }",
+							"label": "Division par 5 oubliée",
+							"message": "Commence par diviser les deux membres par 5."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $t\\geqslant 0$ tel que $5t^2={{eval:5*n^2}}$, c'est-à-dire $t^2={{eval:n^2}}$.",
+					"Une durée est positive : $t={{n}}$."
+				]
+			},
+			"hint": "Quelle équation vérifie $t$ quand la pierre touche le sol ? Isole $t^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "13"
+			},
+			"answers": ["1.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "13"
+			},
+			"answers": ["0.4225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4, comme pour un périmètre : l'aire d'un carré est le carré de son côté."
+			}
+		},
+		{
+			"description": "Division par 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "13"
+			},
+			"answers": ["0.845"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré du côté n'est pas son double : quel nombre positif a ce carré ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{8}{375}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube de l'arête n'est pas son triple : quel nombre a ce cube ?"
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : multiplie trois fois ta réponse par elle-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la durée : il reste à trouver la durée."
+			}
+		},
+		{
+			"description": "Division par 5 oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\sqrt{ 45 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Commence par diviser les deux membres par 5."
+			}
+		}
+	]
+}

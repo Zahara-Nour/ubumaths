@@ -1,0 +1,130 @@
+{
+	"id": "637a8592-c567-4b11-b7d0-d5769e0f01be",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-347"
+	},
+	"title": "Calculer m avec deux images : cas 1",
+	"description": "Résultat entier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est affine, avec $f({{a}})={{y}}$ et $f({{b}})={{z}}$. Elle s'écrit $f(x)=mx+p$, avec $m=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "-9..9!0"
+				},
+				{
+					"name": "y",
+					"expression": "eval:m*a+p"
+				},
+				{
+					"name": "z",
+					"expression": "eval:m*b+p"
+				}
+			],
+			"conditions": ["b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:z-y}}",
+							"label": "Variation de f(x) seule",
+							"message": "C'est la variation de $f(x)$ : il reste à la diviser par la variation de $x$."
+						},
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Signe",
+							"message": "Soustrais dans le même ordre en haut et en bas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{f({{b}})-f({{a}})}{ {{b}}-{{a;()}} }=\\dfrac{ {{eval:z-y}} }{ {{h}} }={{m}}$"
+				]
+			},
+			"hint": "Calcule la variation de $f(x)$ et la variation de $x$ entre les deux nombres. Que fais-tu de ces deux variations ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"m": "-4",
+				"p": "5",
+				"b": "1",
+				"y": "13",
+				"z": "1"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variation de f(x) seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"m": "-4",
+				"p": "5",
+				"b": "1",
+				"y": "13",
+				"z": "1"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variation de $f\\left( x \\right)$ : il reste à la diviser par la variation de $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"m": "-4",
+				"p": "5",
+				"b": "1",
+				"y": "13",
+				"z": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais dans le même ordre en haut et en bas."
+			}
+		}
+	]
+}

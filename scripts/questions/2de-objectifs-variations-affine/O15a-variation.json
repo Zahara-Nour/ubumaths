@@ -1,0 +1,122 @@
+{
+	"id": "98b38a8c-0a4c-429c-a200-77852330d57e",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-347"
+	},
+	"title": "Calculer de combien f(x) varie : cas 1",
+	"description": "Avec la formule.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{m}}x{{p;+}}$.\n\nQuand $x$ augmente de ${{h}}$, $f(x)$ varie de $?$. (Écris un nombre négatif si $f(x)$ diminue.)",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "h",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m*h+p != m", "m*h+p != -m*h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*h+p}}",
+							"label": "Image calculée",
+							"message": "C'est l'image d'un nombre : on demande une variation, une différence de deux images."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Variation pour 1",
+							"message": "C'est la variation quand $x$ augmente de $1$."
+						},
+						{
+							"answer": "{{eval:-m*h}}",
+							"label": "Signe",
+							"message": "Regarde le signe de $m$ : $f(x)$ augmente-t-il ou diminue-t-il ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ augmente de $1$, $f(x)$ varie de ${{m}}$.",
+					"Quand $x$ augmente de ${{h}}$, $f(x)$ varie de ${{m}}\\times {{h}}={{eval:m*h}}$."
+				]
+			},
+			"hint": "De combien varie $f(x)$ quand $x$ augmente de $1$ ? Et ensuite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"h": "4"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image calculée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"h": "4"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image d'un nombre : on demande une variation, une différence de deux images."
+			}
+		},
+		{
+			"description": "Variation pour 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"h": "4"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variation quand $x$ augmente de $1$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "5",
+				"h": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $m$ : $f\\left( x \\right)$ augmente-t-il ou diminue-t-il ?"
+			}
+		}
+	]
+}

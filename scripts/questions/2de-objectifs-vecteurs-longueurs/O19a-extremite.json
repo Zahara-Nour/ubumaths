@@ -1,0 +1,401 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > milieu et distance",
+		"point": "2-302"
+	},
+	"title": "Retrouver une extrémité d'un segment quand on connaît l'autre et le milieu",
+	"description": null,
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $I({{ix}}\\,;\\,{{iy}})$. Le point $I$ est le milieu du segment $[AB]$.\n\nCalcule les coordonnées de $B$.\n\n$$B(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "ix",
+					"expression": "-6..6"
+				},
+				{
+					"name": "iy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"(2*ix-ax) - ((ax+ix)/2) != 0",
+				"(2*ix-ax) - (2*ax-ix) != 0",
+				"(2*ix-ax) - (ix-ax) != 0",
+				"((ax+ix)/2) - (2*ax-ix) != 0",
+				"((ax+ix)/2) - (ix-ax) != 0",
+				"(2*ax-ix) - (ix-ax) != 0",
+				"(2*iy-ay) - ((ay+iy)/2) != 0",
+				"(2*iy-ay) - (2*ay-iy) != 0",
+				"(2*iy-ay) - (iy-ay) != 0",
+				"((ay+iy)/2) - (2*ay-iy) != 0",
+				"((ay+iy)/2) - (iy-ay) != 0",
+				"(2*ay-iy) - (iy-ay) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*ix-ax}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ax+ix)/2}}",
+							"label": "Milieu de A et I",
+							"message": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+						},
+						{
+							"answer": "{{eval:2*ax-ix}}",
+							"label": "Mauvais côté",
+							"message": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+						},
+						{
+							"answer": "{{eval:ix-ax}}",
+							"label": "Vecteur",
+							"message": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:2*iy-ay}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ay+iy)/2}}",
+							"label": "Milieu de A et I",
+							"message": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+						},
+						{
+							"answer": "{{eval:2*ay-iy}}",
+							"label": "Mauvais côté",
+							"message": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+						},
+						{
+							"answer": "{{eval:iy-ay}}",
+							"label": "Vecteur",
+							"message": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au milieu, $\\overrightarrow{AI}=\\overrightarrow{IB}$, et $\\overrightarrow{AI}\\begin{pmatrix}{{eval:ix-ax}}\\\\{{eval:iy-ay}}\\end{pmatrix}$.",
+					"$x_B={{ix}}+{{eval:ix-ax;()}}={{eval:2*ix-ax}}$.",
+					"$y_B={{iy}}+{{eval:iy-ay;()}}={{eval:2*iy-ay}}$."
+				]
+			},
+			"hint": "Fais un dessin : de $A$ à $I$, puis encore le même déplacement à partir de $I$."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $I({{ix}}\\,;\\,{{iy}})$. Le point $B$ est le symétrique de $A$ par rapport à $I$.\n\nCalcule les coordonnées de $B$.\n\n$$B(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "ix",
+					"expression": "-6..6"
+				},
+				{
+					"name": "iy",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"(2*ix-ax) - ((ax+ix)/2) != 0",
+				"(2*ix-ax) - (2*ax-ix) != 0",
+				"(2*ix-ax) - (ix-ax) != 0",
+				"((ax+ix)/2) - (2*ax-ix) != 0",
+				"((ax+ix)/2) - (ix-ax) != 0",
+				"(2*ax-ix) - (ix-ax) != 0",
+				"(2*iy-ay) - ((ay+iy)/2) != 0",
+				"(2*iy-ay) - (2*ay-iy) != 0",
+				"(2*iy-ay) - (iy-ay) != 0",
+				"((ay+iy)/2) - (2*ay-iy) != 0",
+				"((ay+iy)/2) - (iy-ay) != 0",
+				"(2*ay-iy) - (iy-ay) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*ix-ax}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ax+ix)/2}}",
+							"label": "Milieu de A et I",
+							"message": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+						},
+						{
+							"answer": "{{eval:2*ax-ix}}",
+							"label": "Mauvais côté",
+							"message": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+						},
+						{
+							"answer": "{{eval:ix-ax}}",
+							"label": "Vecteur",
+							"message": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:2*iy-ay}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ay+iy)/2}}",
+							"label": "Milieu de A et I",
+							"message": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+						},
+						{
+							"answer": "{{eval:2*ay-iy}}",
+							"label": "Mauvais côté",
+							"message": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+						},
+						{
+							"answer": "{{eval:iy-ay}}",
+							"label": "Vecteur",
+							"message": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au milieu, $\\overrightarrow{AI}=\\overrightarrow{IB}$, et $\\overrightarrow{AI}\\begin{pmatrix}{{eval:ix-ax}}\\\\{{eval:iy-ay}}\\end{pmatrix}$.",
+					"$x_B={{ix}}+{{eval:ix-ax;()}}={{eval:2*ix-ax}}$.",
+					"$y_B={{iy}}+{{eval:iy-ay;()}}={{eval:2*iy-ay}}$."
+				]
+			},
+			"hint": "Fais un dessin : de $A$ à $I$, puis encore le même déplacement à partir de $I$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu de A et I",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["\\frac{1}{2}", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["5", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+			}
+		},
+		{
+			"description": "Vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-3", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+			}
+		},
+		{
+			"description": "Milieu de A et I",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+			}
+		},
+		{
+			"description": "Vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu de A et I",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["\\frac{1}{2}", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["5", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+			}
+		},
+		{
+			"description": "Vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-3", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+			}
+		},
+		{
+			"description": "Milieu de A et I",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, $I$ est déjà le milieu : on cherche l'autre extrémité."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est entre $A$ et $B$ : pars de $I$ et refais le déplacement de $A$ à $I$."
+			}
+		},
+		{
+			"description": "Vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"ix": "-1",
+				"iy": "4"
+			},
+			"answers": ["-4", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du déplacement de $A$ à $I$ : il faut le faire à partir de $I$."
+			}
+		}
+	]
+}

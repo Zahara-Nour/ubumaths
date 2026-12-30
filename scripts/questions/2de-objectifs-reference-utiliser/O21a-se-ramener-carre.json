@@ -1,0 +1,348 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Résoudre une équation comme 2x² + 3 = 11 : cas 1",
+	"description": "Avec x² ou |x| : deux solutions ou aucune.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x^2{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^2+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{r}} ; {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Il manque une solution : son opposé convient aussi."
+						},
+						{
+							"answer": "\\{ {{eval:-r^2}} ; {{eval:r^2}} \\}",
+							"label": "Racine carrée oubliée",
+							"message": "Tu as trouvé la valeur du carré de x : il reste à trouver x."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}x^2={{eval:k-c}}$, puis $x^2={{eval:r^2}}$.",
+					"$S=\\left\\{-{{r}}\\,;{{r}}\\right\\}$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		},
+		{
+			"statement": "$${{a}}\\lvert x\\rvert{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{r}} ; {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Il manque une solution : son opposé convient aussi."
+						},
+						{
+							"answer": "\\{ {{eval:-a*r}} ; {{eval:a*r}} \\}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser les deux membres par le nombre placé devant la valeur absolue."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}\\lvert x\\rvert={{eval:k-c}}$, puis $\\lvert x\\rvert={{eval:r}}$.",
+					"$S=\\left\\{-{{r}}\\,;{{r}}\\right\\}$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		},
+		{
+			"statement": "$${{a}}x^2{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c-a*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -\\sqrt{ {{m}} } ; \\sqrt{ {{m}} } \\}",
+							"label": "Signe oublié",
+							"message": "Isole le terme en x : le second membre est-il positif ou négatif ?"
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}x^2={{eval:k-c}}$, puis $x^2=-{{m}}$.",
+					"Un carré n'est jamais négatif : l'équation n'a pas de solution. $S=\\varnothing$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		},
+		{
+			"statement": "$${{a}}\\lvert x\\rvert{{c;+}}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..6"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c-a*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{m}} ; {{m}} \\}",
+							"label": "Signe oublié",
+							"message": "Isole le terme en x : le second membre est-il positif ou négatif ?"
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : ${{a}}\\lvert x\\rvert={{eval:k-c}}$, puis $\\lvert x\\rvert=-{{m}}$.",
+					"Une valeur absolue n'est jamais négative : l'équation n'a pas de solution. $S=\\varnothing$"
+				]
+			},
+			"hint": "Isole d'abord le terme qui contient $x$, puis reconnais une équation de référence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["\\{ -2 ; 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : son opposé convient aussi."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["\\{ -4 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la valeur du carré de x : il reste à trouver x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "-4",
+				"r": "5",
+				"k": "11"
+			},
+			"answers": ["\\{ -5 ; 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "-4",
+				"r": "5",
+				"k": "11"
+			},
+			"answers": ["\\{ 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : son opposé convient aussi."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "-4",
+				"r": "5",
+				"k": "11"
+			},
+			"answers": ["\\{ -15 ; 15 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser les deux membres par le nombre placé devant la valeur absolue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"m": "3",
+				"k": "-1"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"m": "3",
+				"k": "-1"
+			},
+			"answers": ["\\{ -\\sqrt{ 3 } ; \\sqrt{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Isole le terme en x : le second membre est-il positif ou négatif ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"m": "3",
+				"k": "-1"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "5",
+				"m": "3",
+				"k": "-1"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Isole le terme en x : le second membre est-il positif ou négatif ?"
+			}
+		}
+	]
+}

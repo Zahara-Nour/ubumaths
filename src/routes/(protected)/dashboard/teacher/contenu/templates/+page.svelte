@@ -36,8 +36,9 @@
 
 	let { data }: { data: PageData } = $props();
 
-	let searchQuery = $state('');
-	let selectedGrades = $state<GradeCode[]>([]);
+	// Les filtres partent de l'adresse, et la suivent (lien direct, retour du navigateur).
+	let searchQuery = $derived(data.filters.search);
+	let selectedGrades = $derived<GradeCode[]>(data.filters.grades);
 
 	/**
 	 * Le filtre suit le référentiel commun.
@@ -114,6 +115,7 @@
 						type="text"
 						placeholder="Rechercher par titre..."
 						bind:value={searchQuery}
+						maxlength={100}
 						onkeydown={(e) => {
 							if (e.key === 'Enter') applyFilters();
 						}}
@@ -152,9 +154,9 @@
 					onclick={() => goto(`/dashboard/teacher/contenu/templates/${template.id}`)}
 				>
 					<CardHeader>
-						<div class="flex items-start justify-between">
-							<div class="flex-1">
-								<CardTitle class="line-clamp-2">{template.title}</CardTitle>
+						<div class="flex items-start justify-between gap-2">
+							<div class="min-w-0 flex-1">
+								<CardTitle class="leading-snug break-words">{template.title}</CardTitle>
 								{#if template.description}
 									<CardDescription class="mt-2 line-clamp-2">
 										{template.description}

@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > produit par un réel",
+		"point": "2-289"
+	},
+	"title": "Construire le produit d'un vecteur par un nombre : cas 3",
+	"description": "Nombre en fraction ; un point à placer.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Place le point $M$ défini par l'égalité $\\overrightarrow{AM}=\\dfrac{ {{p}} }{ 2 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+2*a}} ; {{eval:ya+2*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1|3"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 1",
+				"abs(xa+2*a) <= 5",
+				"abs(ya+2*b) <= 5",
+				"abs(xa+p*a) <= 5",
+				"abs(ya+p*b) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"On partage le segment $[AB]$ en deux parts égales : une part avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"On prend ${{p}}$ part{{if:p>1|s|}} à partir de $A$, dans le sens de $\\overrightarrow{AB}$ : $M({{eval:xa+p*a}}\\,;\\,{{eval:ya+p*b}})$."
+				]
+			},
+			"hint": "Partage $[AB]$ en parts égales : le dénominateur dit combien. Puis pars de $A$."
+		},
+		{
+			"statement": "Place le point $M$ défini par l'égalité $\\overrightarrow{AM}=\\dfrac{ {{p}} }{ 3 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+3*a}} ; {{eval:ya+3*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1|2|4"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 1",
+				"abs(xa+3*a) <= 5",
+				"abs(ya+3*b) <= 5",
+				"abs(xa+p*a) <= 5",
+				"abs(ya+p*b) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"On partage le segment $[AB]$ en trois parts égales : une part avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"On prend ${{p}}$ part{{if:p>1|s|}} à partir de $A$, dans le sens de $\\overrightarrow{AB}$ : $M({{eval:xa+p*a}}\\,;\\,{{eval:ya+p*b}})$."
+				]
+			},
+			"hint": "Partage $[AB]$ en parts égales : le dénominateur dit combien. Puis pars de $A$."
+		},
+		{
+			"statement": "Place le point $M$ défini par l'égalité $\\overrightarrow{AM}=-\\dfrac{ {{eval:-p}} }{ 2 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+2*a}} ; {{eval:ya+2*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "-1|-3"
+				}
+			],
+			"conditions": [
+				"abs(a)+abs(b) >= 1",
+				"abs(xa+2*a) <= 5",
+				"abs(ya+2*b) <= 5",
+				"abs(xa+p*a) <= 5",
+				"abs(ya+p*b) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"On partage le segment $[AB]$ en deux parts égales : une part avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.",
+					"On prend ${{eval:-p}}$ part{{if:p<-1|s|}} à partir de $A$, dans le sens contraire de $\\overrightarrow{AB}$ : $M({{eval:xa+p*a}}\\,;\\,{{eval:ya+p*b}})$."
+				]
+			},
+			"hint": "Partage $[AB]$ en parts égales : le dénominateur dit combien. Puis pars de $A$. Le signe « − » change le sens."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "-1",
+				"p": "1"
+			},
+			"answers": ["-1;0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : point B",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "-1",
+				"p": "1"
+			},
+			"answers": ["1;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"a": "2",
+				"b": "-1",
+				"p": "1"
+			},
+			"answers": ["-5;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"p": "2"
+			},
+			"answers": ["0;0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : à partir de B",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"p": "2"
+			},
+			"answers": ["-2;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point B",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"p": "2"
+			},
+			"answers": ["2;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"p": "-1"
+			},
+			"answers": ["-2;0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"p": "-1"
+			},
+			"answers": ["2;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −2 au lieu de −1/2",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"a": "2",
+				"b": "1",
+				"p": "-1"
+			},
+			"answers": ["-8;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

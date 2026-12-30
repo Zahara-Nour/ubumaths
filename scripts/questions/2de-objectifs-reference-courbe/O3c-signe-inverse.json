@@ -1,0 +1,430 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > signe",
+		"point": "2-329"
+	},
+	"title": "Donner le signe d'une expression : cas 3",
+	"description": "Expression avec un inverse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x<0$, le nombre $-\\dfrac{ {{a}} }{x}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Un quotient dont le numérateur n'est pas nul n'est jamais égal à 0."
+						},
+						{
+							"answer": "2",
+							"label": "Strictement négatif",
+							"message": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+						},
+						{
+							"answer": "4",
+							"label": "Signe variable",
+							"message": "Ici, le signe de x est connu : celui de son inverse aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est négatif, donc $\\dfrac{ {{a}} }{x}$ est strictement négatif.",
+					"Son opposé est strictement positif."
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et si on ajoute un signe « moins » ?"
+		},
+		{
+			"statement": "Pour tout réel $x<0$, le nombre $\\dfrac{ {{a}} }{x}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Strictement positif",
+							"message": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+						},
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Un quotient dont le numérateur n'est pas nul n'est jamais égal à 0."
+						},
+						{
+							"answer": "4",
+							"label": "Signe variable",
+							"message": "Ici, le signe de x est connu : celui de son inverse aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur est positif et le dénominateur est négatif : le quotient est strictement négatif."
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et si on ajoute un signe « moins » ?"
+		},
+		{
+			"statement": "Pour tout réel $x>0$, le nombre $-\\dfrac{ {{a}} }{x}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Strictement positif",
+							"message": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+						},
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Un quotient dont le numérateur n'est pas nul n'est jamais égal à 0."
+						},
+						{
+							"answer": "4",
+							"label": "Signe variable",
+							"message": "Ici, le signe de x est connu : celui de son inverse aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est positif, donc $\\dfrac{ {{a}} }{x}$ est strictement positif.",
+					"Son opposé est strictement négatif."
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et si on ajoute un signe « moins » ?"
+		},
+		{
+			"statement": "Pour tout réel $x$ non nul, le nombre $\\dfrac{ {{a}} }{x}$ est :\n\n```choix\nmelanger: non\n- strictement positif\n- positif ou nul\n- strictement négatif\n- négatif ou nul\n- de signe variable : il dépend de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Strictement positif",
+							"message": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+						},
+						{
+							"answer": "1",
+							"label": "Positif ou nul",
+							"message": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+						},
+						{
+							"answer": "2",
+							"label": "Strictement négatif",
+							"message": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+						},
+						{
+							"answer": "3",
+							"label": "Négatif ou nul",
+							"message": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{x}$ a le même signe que $x$ : il est positif si $x>0$, négatif si $x<0$.",
+					"Son signe dépend donc de $x$."
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ? Et si on ajoute un signe « moins » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quotient dont le numérateur n'est pas nul n'est jamais égal à 0."
+			}
+		},
+		{
+			"description": "Strictement négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+			}
+		},
+		{
+			"description": "Signe variable",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, le signe de x est connu : celui de son inverse aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement positif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quotient dont le numérateur n'est pas nul n'est jamais égal à 0."
+			}
+		},
+		{
+			"description": "Signe variable",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, le signe de x est connu : celui de son inverse aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement positif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe. Regarde ensuite le signe placé devant la fraction."
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quotient dont le numérateur n'est pas nul n'est jamais égal à 0."
+			}
+		},
+		{
+			"description": "Signe variable",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, le signe de x est connu : celui de son inverse aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement positif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+			}
+		},
+		{
+			"description": "Positif ou nul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+			}
+		},
+		{
+			"description": "Strictement négatif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+			}
+		},
+		{
+			"description": "Négatif ou nul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec un nombre positif, puis avec un nombre négatif : le signe change-t-il ?"
+			}
+		}
+	]
+}

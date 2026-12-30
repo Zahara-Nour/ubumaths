@@ -1,0 +1,204 @@
+{
+	"id": "2fd0ef8e-82c9-46b6-aa8c-01f1d3dbb0ab",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-353"
+	},
+	"title": "Résoudre un problème de maximum : cas 1",
+	"description": "Avec une courbe, les deux dimensions demandées.",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Avec ${{eval:4*n}}$ m de grillage, on clôture un enclos rectangulaire le long d'un mur. Le côté contre le mur, une longueur, n'a pas de grillage. On note $x$ sa largeur, en mètres, et $A(x)$ son aire, en m². Voici la courbe de la fonction $A$.\n\n```courbe\nx: -1 ; {{eval:2*n+1}}\ny: -{{n}} ; {{eval:2*n^2+n}}\ngrille: 1 ; {{n}}\naxes: x = Largeur (m) ; y = Aire (m²)\nf(x) = x*({{eval:4*n}}-2*x) sur [0 ; {{eval:2*n}}]   bleu\ntaille: grande\ndescription: Courbe de l'aire en fonction de la largeur, qui monte puis descend.\n```\n\nL'aire est maximale quand la largeur est $?$ m et la longueur est $?$ m.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n^2}}",
+							"label": "Aire donnée",
+							"message": "C'est l'aire maximale : on demande une longueur, lue sur l'axe horizontal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Carré",
+							"message": "Rien ne dit que l'enclos est un carré : calcule la longueur avec le grillage qui reste."
+						},
+						{
+							"answer": "{{eval:3*n}}",
+							"label": "Une seule largeur retirée",
+							"message": "Le grillage couvre deux largeurs et une longueur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point le plus haut de la courbe est $({{n}}\\,;{{eval:2*n^2}})$ : la largeur est ${{n}}$ m.",
+					"Le grillage couvre deux largeurs et une longueur : la longueur est ${{eval:4*n}}-2\\times {{n}}={{eval:2*n}}$ m.",
+					"Les dimensions sont ${{n}}$ m et ${{eval:2*n}}$ m."
+				]
+			},
+			"hint": "Le point le plus haut de la courbe donne la largeur. Sers-toi ensuite de la longueur de grillage pour trouver l'autre dimension."
+		},
+		{
+			"statement": "Avec ${{eval:12*n}}$ m de grillage, on clôture un enclos rectangulaire et on le sépare en deux par un grillage parallèle aux largeurs. Il y a donc trois largeurs et deux longueurs de grillage. On note $x$ sa largeur, en mètres, et $A(x)$ son aire, en m². Voici la courbe de la fonction $A$.\n\n```courbe\nx: -1 ; {{eval:4*n+1}}\ny: -{{eval:2*n}} ; {{eval:6*n^2+2*n}}\ngrille: 1 ; {{eval:2*n}}\naxes: x = Largeur (m) ; y = Aire (m²)\nf(x) = x*({{eval:12*n}}-3*x)/2 sur [0 ; {{eval:4*n}}]   bleu\ntaille: grande\ndescription: Courbe de l'aire en fonction de la largeur, qui monte puis descend.\n```\n\nL'aire est maximale quand la largeur est $?$ m et la longueur est $?$ m.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*n^2}}",
+							"label": "Aire donnée",
+							"message": "C'est l'aire maximale : on demande une longueur, lue sur l'axe horizontal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Carré",
+							"message": "Rien ne dit que l'enclos est un carré : calcule la longueur avec le grillage qui reste."
+						},
+						{
+							"answer": "{{eval:6*n}}",
+							"label": "Les deux longueurs",
+							"message": "Le grillage qui reste couvre deux longueurs : divise par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point le plus haut de la courbe est $({{eval:2*n}}\\,;{{eval:6*n^2}})$ : la largeur est ${{eval:2*n}}$ m.",
+					"Il reste ${{eval:12*n}}-3\\times {{eval:2*n}}={{eval:6*n}}$ m pour deux longueurs : la longueur est ${{eval:3*n}}$ m.",
+					"Les dimensions sont ${{eval:2*n}}$ m et ${{eval:3*n}}$ m."
+				]
+			},
+			"hint": "Le point le plus haut de la courbe donne la largeur. Sers-toi ensuite de la longueur de grillage pour trouver l'autre dimension."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["4", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire donnée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["32", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire maximale : on demande une longueur, lue sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que l'enclos est un carré : calcule la longueur avec le grillage qui reste."
+			}
+		},
+		{
+			"description": "Une seule largeur retirée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["4", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le grillage couvre deux largeurs et une longueur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["6", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire donnée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["54", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire maximale : on demande une longueur, lue sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que l'enclos est un carré : calcule la longueur avec le grillage qui reste."
+			}
+		},
+		{
+			"description": "Les deux longueurs",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["6", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le grillage qui reste couvre deux longueurs : divise par $2$."
+			}
+		}
+	]
+}

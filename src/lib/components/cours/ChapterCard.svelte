@@ -215,13 +215,13 @@
 		<Card.Header class="pt-5">
 			<div class="flex items-start gap-3">
 				<!-- Icon -->
-				<div class={cn('rounded-lg p-2', colorClasses.accent, 'text-white')}>
+				<div class={cn('shrink-0 rounded-lg p-2', colorClasses.accent, 'text-white')}>
 					<ChapterIconComponent class="h-5 w-5" />
 				</div>
 
 				<!-- Title and visibility -->
 				<div class="min-w-0 flex-1">
-					<Card.Title class="line-clamp-2 text-lg font-semibold">
+					<Card.Title class="text-lg leading-snug font-semibold break-words">
 						{chapter.title}
 					</Card.Title>
 					{#if !chapter.isVisible}

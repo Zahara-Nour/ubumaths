@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > √x = k, √x < k",
+		"point": "2-469"
+	},
+	"title": "Résoudre une inéquation √x < k : cas 2",
+	"description": "k positif, signe > ou ⩾.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\sqrt{x}>{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:k^2}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{eval:k^2}}[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[{{eval:k^2}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]\\sqrt{ {{k}} };+\\infty[",
+							"label": "Racine au lieu du carré",
+							"message": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ existe seulement si $x\\geqslant 0$.",
+					"La fonction racine carrée est croissante et $\\sqrt{ {{eval:k^2}} }={{k}}$. On garde les abscisses des points de la courbe situés strictement au-dessus de la droite.",
+					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 2 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur ]{{k}}^2 ; 200]   vert\nt(x) = 0 sur ]{{k}}^2 ; 200]   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]{{eval:k^2}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Pour quels nombres $\\sqrt{x}$ existe-t-elle ? Quel nombre a pour racine carrée le second membre ?"
+		},
+		{
+			"statement": "$$\\sqrt{x}\\geqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:k^2}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{eval:k^2}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]{{eval:k^2}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[\\sqrt{ {{k}} };+\\infty[",
+							"label": "Racine au lieu du carré",
+							"message": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ existe seulement si $x\\geqslant 0$.",
+					"La fonction racine carrée est croissante et $\\sqrt{ {{eval:k^2}} }={{k}}$. On garde les abscisses des points de la courbe situés au-dessus de la droite, points communs compris.",
+					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 2 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur [{{k}}^2 ; 200]   vert\nt(x) = 0 sur [{{k}}^2 ; 200]   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[{{eval:k^2}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Pour quels nombres $\\sqrt{x}$ existe-t-elle ? Quel nombre a pour racine carrée le second membre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]9;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[9;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Racine au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]\\sqrt{ 3 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[9;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]9;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Racine au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[\\sqrt{ 3 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+			}
+		}
+	]
+}
