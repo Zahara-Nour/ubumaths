@@ -1,22 +1,25 @@
 ---
 title: Objectifs de « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 date: 2026-12-29
-status: étape 3, modèles écrits, brouillons à créer
+status: étape 3, 44 brouillons rangés en prod, relecture de David
 ---
 
 # Objectifs du chapitre « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 
 ## Reprendre ici
 
-- **État** : liste (23 objectifs) et paquets validés. Les 44 modèles neufs sont en prod, en brouillon (PR #4854). PR de
-  rangement ouverte, avec le coup de pouce des quatre modèles du n° 12 : tests verts, rouges avec les migrations
-  neutralisées, `security-auditor` sans finding bloquant.
-- **Prochaine action** : après le merge, `db:migrate` (migrations 20261229222934 et 20261229223326 ; lister avant), vérifier
-  en prod, relecture dans `/dev/modeles`, publication par David, puis étape 4 (fichier d'objectifs).
-- **En attente de David** : la question d'accès des deux migrations.
+- **État** : étape 3. Liste (23 objectifs) et paquets validés. 44 brouillons rangés en prod, un point chacun, et coup de
+  pouce des quatre modèles publiés du n° 12 (PR #4854 et #4857 mergées ; migrations poussées le 2026-12-30 par la session
+  « notion de fonction », accès acceptés ensuite par David, résultat contrôlé en base).
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger les « À revoir », jouer O23a et O23b dans le
+  navigateur (jamais fait), simuler `publier-lot.ts` sur les 5 dossiers ; David publie. Puis étape 4 (fichier d'objectifs).
+- **En attente de David** : relecture, `/dev/modeles?statut=draft&noeud=2~<id>` : `c1718129-d89c-4291-8015-905e41307b0d` (4),
+  `e1dc7fcc-c4bf-4ad1-af8a-1e8277f264cf` (6), `a013145c-68ee-4c45-aba0-2fa403973841` (6),
+  `2472a2e3-5807-4054-848d-8030f45ce821` (5), `704c7760-9f25-4fa0-8e6b-9f2b1795c543` (19),
+  `62ad4a4b-d704-423e-99fc-54c6f2e701a8` (4, Python).
 - **Pièges** : relancer un générateur efface les `id` des fichiers ; bloc `associer` de l'O9a : la réponse attendue est
   la place affichée de l'étiquette.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree-rangement`.
+- **Worktree** : retiré après le merge ; en ouvrir un pour l'étape 4 (branche `feat/objectifs-2de-information-chiffree-ecriture`).
 
 Démarche : skill `/objectifs-chapitre`.
 
