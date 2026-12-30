@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupe 1 validé, proposer le groupe 2.
-- **En attente de David** : rien.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupe 1 validé, groupe 2 proposé ; ensuite le groupe 3.
+- **En attente de David** : validation des paquets du groupe 2.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -133,6 +133,29 @@ neufs.
 5. Calculer l'espérance d'une loi uniforme
    - M'entraîner : `b71b4874`.
    - Me tester, **1 à créer** : situation concrète, loi non donnée, piège de n/2.
+
+**Épreuve et schéma de Bernoulli : proposé le 2026-12-30, pas encore validé.** 1 modèle neuf.
+
+6. Dire si une variable aléatoire suit une loi de Bernoulli, et donner cette loi
+   - M'entraîner : `ef34cc66`, `77498f1b`.
+   - Me tester : cocher les variables qui suivent une loi de Bernoulli, pièges d'un gain à deux valeurs autres que 0 et 1 et d'un
+     nombre de succès sur plusieurs épreuves (**à créer**) ; donner P(X = 1) et P(X = 0), `1978aebc` (Tle spé).
+7. Calculer l'espérance et l'écart type d'une loi de Bernoulli
+   - M'entraîner : `4ccf75c2`, `1043c29e`, `a5fd6528`.
+   - Me tester, rien à créer : `c5973dfb` (Tle spé), qui demande aussi la variance.
+8. Dire si une expérience est un schéma de Bernoulli
+   - M'entraîner : `c9413261`.
+   - Me tester, rien à créer : `5c7519bf`, `4c370b7c`, `b0d0ef53` (Tle spé).
+9. Compléter l'arbre d'un schéma de Bernoulli
+   - M'entraîner : `42bb2d66`, `4d0ee639`.
+   - Me tester, rien à créer : `4c79583b` (1re spé).
+10. Calculer la probabilité d'une issue dans une succession d'épreuves indépendantes
+    - M'entraîner : `7e357962`, `f2ed0ea0`.
+    - Me tester, rien à créer : `b278031a`, `991f71d7` (Tle spé).
+11. Calculer la probabilité d'un évènement formé de plusieurs issues
+    - M'entraîner : `d8c9cb60`, `d5780995` (1re), `b535b8fd` (1re spé), `e82450c7` (Tle spé).
+    - Me tester, rien à créer : `cfa45942` (« exactement un »), `22ed9bcd` (« au moins un ») (Tle spé), trois probabilités
+      différentes. La même épreuve répétée est testée aux n° 16 et 17.
 
 Écarté : `fea56448` (utiliser l'espérance), dont v2 et v5 portent sur la loi géométrique, un autre chapitre. Un objectif prend un
 modèle entier, sans choisir ses variations : à découper pour le n° 24.
