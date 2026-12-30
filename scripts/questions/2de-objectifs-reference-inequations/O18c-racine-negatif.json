@@ -1,0 +1,308 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > √x = k, √x < k",
+		"point": "2-469"
+	},
+	"title": "Résoudre une inéquation √x < k : cas 3",
+	"description": "k négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\sqrt{x}<-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "[0;+\\infty[",
+							"label": "Tous et aucun échangés",
+							"message": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+						},
+						{
+							"answer": "[0;{{eval:k^2}}[",
+							"label": "Signe du second membre oublié",
+							"message": "Le second membre est négatif : regarde bien son signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine carrée est toujours positive ou nulle, donc plus grande que $-{{k}}$.",
+					"Aucun nombre ne convient.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une racine carrée peut-elle être négative ? Pour quels nombres existe-t-elle ?"
+		},
+		{
+			"statement": "$$\\sqrt{x}\\leqslant -{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "[0;+\\infty[",
+							"label": "Tous et aucun échangés",
+							"message": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+						},
+						{
+							"answer": "[0;{{eval:k^2}}]",
+							"label": "Signe du second membre oublié",
+							"message": "Le second membre est négatif : regarde bien son signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine carrée est toujours positive ou nulle, donc plus grande que $-{{k}}$.",
+					"Aucun nombre ne convient.",
+					"$S=\\varnothing$"
+				]
+			},
+			"hint": "Une racine carrée peut-elle être négative ? Pour quels nombres existe-t-elle ?"
+		},
+		{
+			"statement": "$$\\sqrt{x}>-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous et aucun échangés",
+							"message": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "x ⩾ 0 oublié",
+							"message": "Un nombre négatif n'a pas de racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine carrée est toujours positive ou nulle, donc plus grande que $-{{k}}$.",
+					"Tous les nombres qui ont une racine carrée conviennent : ceux qui vérifient $x\\geqslant 0$.",
+					"$S=\\left[0\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Une racine carrée peut-elle être négative ? Pour quels nombres existe-t-elle ?"
+		},
+		{
+			"statement": "$$\\sqrt{x}\\geqslant -{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Tous et aucun échangés",
+							"message": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "x ⩾ 0 oublié",
+							"message": "Un nombre négatif n'a pas de racine carrée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine carrée est toujours positive ou nulle, donc plus grande que $-{{k}}$.",
+					"Tous les nombres qui ont une racine carrée conviennent : ceux qui vérifient $x\\geqslant 0$.",
+					"$S=\\left[0\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Une racine carrée peut-elle être négative ? Pour quels nombres existe-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous et aucun échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est négatif : regarde bien son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous et aucun échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+			}
+		},
+		{
+			"description": "Signe du second membre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est négatif : regarde bien son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous et aucun échangés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+			}
+		},
+		{
+			"description": "x ⩾ 0 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous et aucun échangés",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative : teste l'inéquation avec x = 4."
+			}
+		},
+		{
+			"description": "x ⩾ 0 oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée."
+			}
+		}
+	]
+}

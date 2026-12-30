@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-347"
+	},
+	"title": "Calculer de combien f(x) varie : cas 2",
+	"description": "Dans une situation concrète.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le prix d'une course de taxi de $x$ kilomètres est, en euros, $f(x)={{m}}x{{p;+}}$.\n\nSi la course fait ${{h}}$ kilomètres de plus, on paie $?~\\unit{€}$ de plus.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "3..8"
+				},
+				{
+					"name": "h",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*h+p}}",
+							"label": "Prix total calculé",
+							"message": "Le terme sans $x$ ne change pas : il ne compte pas dans la variation."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Une seule unité",
+							"message": "C'est la variation pour une seule unité de plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque kilomètre de plus coûte ${{m}}~\\unit{€}$.",
+					"Pour ${{h}}$ kilomètres de plus : ${{m}}\\times {{h}}={{eval:m*h}}~\\unit{€}$."
+				]
+			},
+			"hint": "Le terme sans $x$ change-t-il quand $x$ augmente ? De combien varie le résultat pour une unité de plus ?"
+		},
+		{
+			"statement": "Une bougie brûle. Sa hauteur, en centimètres, au bout de $x$ heures est $f(x)={{p}}-{{m}}x$.\n\nEn ${{h}}$ heures, la bougie perd $?$ cm.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "p",
+					"expression": "24..30"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["p != 2*m*h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p-m*h}}",
+							"label": "Hauteur restante",
+							"message": "C'est la hauteur qui reste : on demande ce que la bougie perd."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Une seule unité",
+							"message": "C'est la variation pour une seule unité de plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure, la bougie perd ${{m}}$ cm.",
+					"En ${{h}}$ heures : ${{m}}\\times {{h}}={{eval:m*h}}$ cm."
+				]
+			},
+			"hint": "Le terme sans $x$ change-t-il quand $x$ augmente ? De combien varie le résultat pour une unité de plus ?"
+		},
+		{
+			"statement": "En montagne, la température à $x$ kilomètres d'altitude est, en degrés, $f(x)={{p}}-6x$.\n\nQuand on monte de ${{h}}$ kilomètres, la température baisse de $?$ degrés.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "15..25"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["p != 12*h", "p-6*h != 6"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p-6*h}}",
+							"label": "Température calculée",
+							"message": "C'est une température : on demande de combien elle baisse."
+						},
+						{
+							"answer": "6",
+							"label": "Une seule unité",
+							"message": "C'est la variation pour une seule unité de plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un kilomètre de plus, la température baisse de $6$ degrés.",
+					"Pour ${{h}}$ kilomètres : $6\\times {{h}}={{eval:6*h}}$ degrés."
+				]
+			},
+			"hint": "Le terme sans $x$ change-t-il quand $x$ augmente ? De combien varie le résultat pour une unité de plus ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "5",
+				"h": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix total calculé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "5",
+				"h": "6"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ ne change pas : il ne compte pas dans la variation."
+			}
+		},
+		{
+			"description": "Une seule unité",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "5",
+				"h": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variation pour une seule unité de plus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"p": "25",
+				"h": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hauteur restante",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"p": "25",
+				"h": "3"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur qui reste : on demande ce que la bougie perd."
+			}
+		},
+		{
+			"description": "Une seule unité",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"p": "25",
+				"h": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variation pour une seule unité de plus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20",
+				"h": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Température calculée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20",
+				"h": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une température : on demande de combien elle baisse."
+			}
+		},
+		{
+			"description": "Une seule unité",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20",
+				"h": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variation pour une seule unité de plus."
+			}
+		}
+	]
+}

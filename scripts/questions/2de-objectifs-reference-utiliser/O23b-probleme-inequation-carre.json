@@ -1,0 +1,266 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Résoudre un problème avec une fonction de référence : cas 2",
+	"description": "Une inéquation avec un carré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur route sèche, une voiture qui roule à $v$ km/h ($v\\geqslant 0$) freine sur environ $\\dfrac{v^2}{200}$ mètres. On veut qu'elle freine sur ${{eval:(10*n)^2/200}}$ m au plus.\n\nDonne l'ensemble $S$ des vitesses possibles, en km/h.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:10*n}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-{{eval:10*n}};{{eval:10*n}}]",
+							"label": "Vitesses négatives",
+							"message": "Dans ce problème, le nombre cherché ne peut pas être négatif."
+						},
+						{
+							"answer": "[0;{{eval:(10*n)^2}}]",
+							"label": "Racine carrée oubliée",
+							"message": "Tu as trouvé une borne pour le carré de la vitesse : il reste à revenir à la vitesse."
+						},
+						{
+							"answer": "[{{eval:10*n}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "« Au plus » : la distance ne doit pas dépasser cette valeur."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $\\dfrac{v^2}{200}\\leqslant {{eval:(10*n)^2/200}}$, c'est-à-dire $v^2\\leqslant {{eval:(10*n)^2}}$, avec $v\\geqslant 0$.",
+					"$S=\\left[0\\,;{{eval:10*n}}\\right]$"
+				]
+			},
+			"hint": "Traduis « au plus » par une inégalité, isole $v^2$, puis n'oublie pas que $v\\geqslant 0$."
+		},
+		{
+			"statement": "Une terrasse carrée a pour côté $x$ mètres ($x\\geqslant 0$). Son aire doit être d'au moins ${{eval:n^2}}$ m².\n\nDonne l'ensemble $S$ des longueurs possibles, en mètres.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{n}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-{{n}}]\\cup[{{n}};+\\infty[",
+							"label": "Longueurs négatives",
+							"message": "Dans ce problème, le nombre cherché ne peut pas être négatif."
+						},
+						{
+							"answer": "[{{eval:n^2/2}};+\\infty[",
+							"label": "Division par 2",
+							"message": "Le carré d'un nombre n'est pas son double : quel nombre positif a ce carré ?"
+						},
+						{
+							"answer": "[0;{{n}}]",
+							"label": "Mauvais côté",
+							"message": "« Au moins » : l'aire doit être plus grande que cette valeur, ou égale."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $x^2\\geqslant {{eval:n^2}}$, avec $x\\geqslant 0$.",
+					"$S=\\left[{{n}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Traduis « au moins » par une inégalité sur $x^2$, puis n'oublie pas que $x\\geqslant 0$."
+		},
+		{
+			"statement": "Une balle lâchée d'un balcon tombe de $5t^2$ mètres en $t$ secondes ($t\\geqslant 0$). Le balcon est à ${{eval:5*n^2/100;d}}$ m du sol.\n\nDonne l'ensemble $S$ des instants $t$ où la balle n'a pas encore dépassé le sol, sol compris.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|8|12|14|16"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:n/10;d}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-{{eval:n/10;d}};{{eval:n/10;d}}]",
+							"label": "Durées négatives",
+							"message": "Dans ce problème, le nombre cherché ne peut pas être négatif."
+						},
+						{
+							"answer": "[0;{{eval:n^2/100;d}}]",
+							"label": "Racine carrée oubliée",
+							"message": "Tu as trouvé une borne pour le carré de la durée : il reste à revenir à la durée."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $5t^2\\leqslant {{eval:5*n^2/100;d}}$, c'est-à-dire $t^2\\leqslant {{eval:n^2/100;d}}$, avec $t\\geqslant 0$.",
+					"$S=\\left[0\\,;{{eval:n/10;d}}\\right]$"
+				]
+			},
+			"hint": "Écris une inéquation sur $t$, isole $t^2$, puis n'oublie pas que $t\\geqslant 0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["[0;60]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vitesses négatives",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["[-60;60]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce problème, le nombre cherché ne peut pas être négatif."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["[0;3600]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé une borne pour le carré de la vitesse : il reste à revenir à la vitesse."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["[60;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus » : la distance ne doit pas dépasser cette valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["[5;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Longueurs négatives",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["]-\\infty;-5]\\cup[5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce problème, le nombre cherché ne peut pas être négatif."
+			}
+		},
+		{
+			"description": "Division par 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["[\\frac{25}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre n'est pas son double : quel nombre positif a ce carré ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["[0;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au moins » : l'aire doit être plus grande que cette valeur, ou égale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["[0;0.8]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durées négatives",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["[-0.8;0.8]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans ce problème, le nombre cherché ne peut pas être négatif."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["[0;0.64]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé une borne pour le carré de la durée : il reste à revenir à la durée."
+			}
+		}
+	]
+}

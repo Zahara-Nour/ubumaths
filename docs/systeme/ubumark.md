@@ -2438,7 +2438,9 @@ ses grilles d'apprentissage). Après la validation : chemin vert ou rouge, la ca
 casse en rouge vif, le bon chemin cerclé. Corrigé (`TraverserCorrige.svelte`) : le chemin faux et son
 message, puis le bon chemin avec le nombre après chaque case et le calcul en une ligne ; un lecteur
 d'écran entend la grille, le chemin et la case où il casse. Mesuré à 375 px
-(iPhone SE, dans la carte) : 4 colonnes font des cases de 65 x 64 px, aucun texte ne déborde.
+(iPhone SE, dans la carte) : 4 colonnes font des cases de 65 x 64 px, aucun texte ne déborde. La grille
+prend 6,5 rem par colonne, moins si la place manque, même dans un cadre réglé sur son contenu
+(piste `minmax(0, …)` autour d'elle : `container-type: inline-size` lui retire sa largeur propre).
 
 PDF (`traverser-typst.ts`) : départ, cases, sortie ; 4 colonnes = 8,7 cm ; `solution: oui` : les cases
 du chemin grisées, le nombre après chacune en petit dans son coin (un contrôle descend son texte

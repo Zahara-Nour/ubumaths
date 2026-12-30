@@ -1,0 +1,564 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > 1/x = k, 1/x < k",
+		"point": "2-464"
+	},
+	"title": "Résoudre 1/x = k : cas 1",
+	"description": "k non nul : entier, décimal ou fraction, négatifs compris.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{1}{x}={{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ \\frac{1}{ {{k}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -\\frac{1}{ {{k}} } \\}",
+							"label": "Signe",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "\\{ -\\frac{1}{ {{k}} } ; \\frac{1}{ {{k}} } \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ -{{k}} \\}",
+							"label": "Opposé",
+							"message": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse sont inverses l'un de l'autre : $x$ est l'inverse de ${{k}}$.",
+					"$S=\\left\\{\\dfrac{1}{ {{k}} }\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour inverse le second membre ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}=-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -\\frac{1}{ {{k}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\frac{1}{ {{k}} } \\}",
+							"label": "Signe",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "\\{ -\\frac{1}{ {{k}} } ; \\frac{1}{ {{k}} } \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ {{k}} \\}",
+							"label": "Opposé",
+							"message": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse sont inverses l'un de l'autre : $x$ est l'inverse de $-{{k}}$.",
+					"$S=\\left\\{-\\dfrac{1}{ {{k}} }\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour inverse le second membre ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}=\\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ \\frac{ {{q}} }{ {{p}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -\\frac{ {{q}} }{ {{p}} } \\}",
+							"label": "Signe",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "\\{ -\\frac{ {{q}} }{ {{p}} } ; \\frac{ {{q}} }{ {{p}} } \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ -\\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Opposé",
+							"message": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse sont inverses l'un de l'autre : $x$ est l'inverse de $\\dfrac{ {{p}} }{ {{q}} }$.",
+					"$S=\\left\\{\\dfrac{ {{q}} }{ {{p}} }\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour inverse le second membre ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}=-\\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -\\frac{ {{q}} }{ {{p}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\frac{ {{q}} }{ {{p}} } \\}",
+							"label": "Signe",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "\\{ -\\frac{ {{q}} }{ {{p}} } ; \\frac{ {{q}} }{ {{p}} } \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ \\frac{ {{p}} }{ {{q}} } \\}",
+							"label": "Opposé",
+							"message": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse sont inverses l'un de l'autre : $x$ est l'inverse de $-\\dfrac{ {{p}} }{ {{q}} }$.",
+					"$S=\\left\\{-\\dfrac{ {{q}} }{ {{p}} }\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour inverse le second membre ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}={{d;d}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "0.1|0.2|0.25|0.4|0.5|2.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:1/d;d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{eval:1/d;d}} \\}",
+							"label": "Signe",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "\\{ -{{eval:1/d;d}} ; {{eval:1/d;d}} \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ -{{d;d}} \\}",
+							"label": "Opposé",
+							"message": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse sont inverses l'un de l'autre : $x$ est l'inverse de ${{d;d}}$.",
+					"$S=\\left\\{{{eval:1/d;d}}\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour inverse le second membre ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}=-{{d;d}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "0.1|0.2|0.25|0.4|0.5|2.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{eval:1/d;d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:1/d;d}} \\}",
+							"label": "Signe",
+							"message": "Un nombre et son inverse ont le même signe."
+						},
+						{
+							"answer": "\\{ -{{eval:1/d;d}} ; {{eval:1/d;d}} \\}",
+							"label": "Deux solutions",
+							"message": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+						},
+						{
+							"answer": "\\{ {{d;d}} \\}",
+							"label": "Opposé",
+							"message": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre et son inverse sont inverses l'un de l'autre : $x$ est l'inverse de $-{{d;d}}$.",
+					"$S=\\left\\{-{{eval:1/d;d}}\\right\\}$"
+				]
+			},
+			"hint": "Quel nombre a pour inverse le second membre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ \\frac{1}{ 4 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ -\\frac{1}{ 4 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ -\\frac{1}{ 4 } ; \\frac{1}{ 4 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ -\\frac{1}{ 4 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ \\frac{1}{ 4 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ -\\frac{1}{ 4 } ; \\frac{1}{ 4 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ \\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ -\\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ -\\frac{ 5 }{ 3 } ; \\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ -\\frac{ 3 }{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ -\\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ \\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ -\\frac{ 5 }{ 3 } ; \\frac{ 5 }{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"answers": ["\\{ \\frac{ 3 }{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 4,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ -5 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 4,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ -0.2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ -5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 5,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ -5 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrairement au carré, un nombre et son opposé n'ont pas le même inverse : il y a une seule solution."
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 5,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["\\{ 0.2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse n'est pas l'opposé : cherche le nombre qui, multiplié par le second membre, donne 1."
+			}
+		}
+	]
+}

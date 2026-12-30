@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > équations",
+		"point": "2-457"
+	},
+	"title": "Résoudre un problème avec une fonction affine : cas 2",
+	"description": "Une inéquation, réponse entière.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un taxi demande ${{F}}~\\unit{€}$ de prise en charge, puis ${{s}}~\\unit{€}$ par kilomètre. On dispose de ${{B}}~\\unit{€}$.\n\nOn peut parcourir au plus $?$ kilomètres entiers.",
+			"variables": [
+				{
+					"name": "F",
+					"expression": "8..15"
+				},
+				{
+					"name": "s",
+					"expression": "4"
+				},
+				{
+					"name": "n",
+					"expression": "5..14"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "B",
+					"expression": "eval:F+s*n+t"
+				}
+			],
+			"conditions": ["s > t", "(B-mod(B,s))/s != n+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Arrondi au-dessus",
+							"message": "Avec une unité de plus, on dépasse la limite : vérifie."
+						},
+						{
+							"answer": "{{eval:(B-F)/s}}",
+							"label": "Nombre non entier",
+							"message": "On demande un nombre entier : lequel respecte la limite ?"
+						},
+						{
+							"answer": "{{eval:(B-mod(B,s))/s}}",
+							"label": "Partie fixe oubliée",
+							"message": "La prise en charge se paie aussi : retire-la d'abord du budget."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ kilomètres, on paie ${{s}}x+{{F}}$ euros.",
+					"${{s}}x+{{F}}\\leqslant {{B}}$ donne ${{s}}x\\leqslant {{eval:B-F}}$ : ${{s}}\\times {{n}}={{eval:s*n}}$ convient, ${{s}}\\times {{eval:n+1}}={{eval:s*n+s}}$ est trop grand. Donc ${{n}}$ kilomètres."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. Quelle équation ou quelle inéquation obtiens-tu ?"
+		},
+		{
+			"statement": "Un monte-charge supporte au plus ${{B}}$ kg. Une personne de ${{F}}$ kg y monte avec des caisses de ${{s}}$ kg chacune.\n\nElle peut emporter au plus $?$ caisses.",
+			"variables": [
+				{
+					"name": "F",
+					"expression": "60..90"
+				},
+				{
+					"name": "s",
+					"expression": "12..25"
+				},
+				{
+					"name": "n",
+					"expression": "8..15"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "B",
+					"expression": "eval:F+s*n+t"
+				}
+			],
+			"conditions": ["s > t", "(B-mod(B,s))/s != n+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Arrondi au-dessus",
+							"message": "Avec une unité de plus, on dépasse la limite : vérifie."
+						},
+						{
+							"answer": "{{eval:(B-F)/s}}",
+							"label": "Nombre non entier",
+							"message": "On demande un nombre entier : lequel respecte la limite ?"
+						},
+						{
+							"answer": "{{eval:(B-mod(B,s))/s}}",
+							"label": "Partie fixe oubliée",
+							"message": "La personne pèse aussi : retire d'abord sa masse de la limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $x$ caisses, la masse totale est ${{s}}x+{{F}}$ kg.",
+					"${{s}}x+{{F}}\\leqslant {{B}}$ donne ${{s}}x\\leqslant {{eval:B-F}}$ : ${{s}}\\times {{n}}={{eval:s*n}}$ convient, ${{s}}\\times {{eval:n+1}}={{eval:s*n+s}}$ est trop grand. Donc ${{n}}$ caisses."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. Quelle équation ou quelle inéquation obtiens-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"F": "10",
+				"s": "4",
+				"n": "8",
+				"t": "2",
+				"B": "44"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"F": "10",
+				"s": "4",
+				"n": "8",
+				"t": "2",
+				"B": "44"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une unité de plus, on dépasse la limite : vérifie."
+			}
+		},
+		{
+			"description": "Nombre non entier",
+			"variationIndex": 0,
+			"variables": {
+				"F": "10",
+				"s": "4",
+				"n": "8",
+				"t": "2",
+				"B": "44"
+			},
+			"answers": ["\\frac{17}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande un nombre entier : lequel respecte la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"F": "10",
+				"s": "4",
+				"n": "8",
+				"t": "2",
+				"B": "44"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La prise en charge se paie aussi : retire-la d'abord du budget."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"F": "70",
+				"s": "15",
+				"n": "10",
+				"t": "3",
+				"B": "223"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"F": "70",
+				"s": "15",
+				"n": "10",
+				"t": "3",
+				"B": "223"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une unité de plus, on dépasse la limite : vérifie."
+			}
+		},
+		{
+			"description": "Nombre non entier",
+			"variationIndex": 1,
+			"variables": {
+				"F": "70",
+				"s": "15",
+				"n": "10",
+				"t": "3",
+				"B": "223"
+			},
+			"answers": ["\\frac{51}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande un nombre entier : lequel respecte la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"F": "70",
+				"s": "15",
+				"n": "10",
+				"t": "3",
+				"B": "223"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La personne pèse aussi : retire d'abord sa masse de la limite."
+			}
+		}
+	]
+}

@@ -1,0 +1,376 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "2-413"
+	},
+	"title": "Trouver le résultat d'une boucle while : cas 2",
+	"description": "Le nombre de tours, zéro compris.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nwhile x < {{M}}:\n    x = x + {{r}}\n```\n\nLa ligne `x = x + {{r}}` est exécutée $?$ fois.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "j",
+					"expression": "1..8"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a+r*(n-1)+j"
+				}
+			],
+			"conditions": ["j < r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Un tour de moins",
+							"message": "Il manque un tour : la condition est encore vraie."
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Un tour de trop",
+							"message": "Un tour de trop : la condition est déjà fausse. Ne compte pas la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dernière valeur pour laquelle la condition est vraie est `x` $={{eval:a+r*(n-1)}}$. Elle est obtenue après ${{eval:n-1}}$ tours.",
+					"Un dernier tour donne ${{eval:a+r*n}}$, et la condition est fausse : la ligne est exécutée ${{n}}$ fois."
+				]
+			},
+			"hint": "Écris les valeurs successives de `x`. Avant chaque tour, la condition est-elle encore vraie ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nwhile x >= {{M}}:\n    x = x - {{r}}\n```\n\nLa ligne `x = x - {{r}}` est exécutée $?$ fois.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..60"
+				},
+				{
+					"name": "r",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "j",
+					"expression": "0..8"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a-r*(n-1)-j"
+				}
+			],
+			"conditions": ["j < r", "j > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Un tour de moins",
+							"message": "Il manque un tour : la condition est encore vraie."
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Un tour de trop",
+							"message": "Un tour de trop : la condition est déjà fausse. Ne compte pas la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dernière valeur pour laquelle la condition est vraie est `x` $={{eval:a-r*(n-1)}}$. Elle est obtenue après ${{eval:n-1}}$ tours.",
+					"Un dernier tour donne ${{eval:a-r*n}}$, et la condition est fausse : la ligne est exécutée ${{n}}$ fois."
+				]
+			},
+			"hint": "Écris les valeurs successives de `x`. Avant chaque tour, la condition est-elle encore vraie ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nwhile x <= {{M}}:\n    x = 2 * x\n```\n\nLa ligne `x = 2 * x` est exécutée $?$ fois.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				},
+				{
+					"name": "M",
+					"expression": "eval:a*2^(n-1)+j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Un tour de moins",
+							"message": "Il manque un tour : la condition est encore vraie."
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Un tour de trop",
+							"message": "Un tour de trop : la condition est déjà fausse. Ne compte pas la valeur de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dernière valeur pour laquelle la condition est vraie est `x` $={{eval:a*2^(n-1)}}$. Elle est obtenue après ${{eval:n-1}}$ tours.",
+					"Un dernier tour donne ${{eval:a*2^n}}$, et la condition est fausse : la ligne est exécutée ${{n}}$ fois."
+				]
+			},
+			"hint": "Écris les valeurs successives de `x`. Avant chaque tour, la condition est-elle encore vraie ?"
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nwhile x < {{M}}:\n    x = x + {{r}}\n```\n\nLa ligne `x = x + {{r}}` est exécutée $?$ fois.",
+			"variables": [
+				{
+					"name": "M",
+					"expression": "10..20"
+				},
+				{
+					"name": "u",
+					"expression": "0..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:M+u"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un tour quand même",
+							"message": "La condition est testée avant le premier tour : est-elle vraie au départ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, `x` vaut ${{a}}$ : la condition `x < {{M}}` est fausse.",
+					"La boucle ne commence pas : la ligne est exécutée $0$ fois."
+				]
+			},
+			"hint": "Écris les valeurs successives de `x`. Avant chaque tour, la condition est-elle encore vraie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"n": "4",
+				"j": "3",
+				"M": "20"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"n": "4",
+				"j": "3",
+				"M": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un tour : la condition est encore vraie."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"n": "4",
+				"j": "3",
+				"M": "20"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour de trop : la condition est déjà fausse. Ne compte pas la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "7",
+				"n": "4",
+				"j": "2",
+				"M": "27"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de moins",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "7",
+				"n": "4",
+				"j": "2",
+				"M": "27"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un tour : la condition est encore vraie."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "7",
+				"n": "4",
+				"j": "2",
+				"M": "27"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour de trop : la condition est déjà fausse. Ne compte pas la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"j": "1",
+				"M": "25"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de moins",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"j": "1",
+				"M": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un tour : la condition est encore vraie."
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"j": "1",
+				"M": "25"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour de trop : la condition est déjà fausse. Ne compte pas la valeur de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"M": "12",
+				"u": "3",
+				"r": "4",
+				"a": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour quand même",
+			"variationIndex": 3,
+			"variables": {
+				"M": "12",
+				"u": "3",
+				"r": "4",
+				"a": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est testée avant le premier tour : est-elle vraie au départ ?"
+			}
+		}
+	]
+}

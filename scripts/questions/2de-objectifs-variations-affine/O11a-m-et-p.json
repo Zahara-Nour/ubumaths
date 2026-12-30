@@ -1,0 +1,396 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Trouver m et p dans l'expression d'une fonction affine : cas 1",
+	"description": "Expression réduite, termes dans le désordre ou absents.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{p}}-{{k}}x$. Elle s'écrit aussi $f(x)=mx+p$, avec $m=?$ et $p=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "eval:-k"
+				}
+			],
+			"conditions": ["p + k != 0", "p != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Signe oublié",
+							"message": "Le signe placé devant $x$ fait partie de $m$."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "m et p échangés",
+							"message": "Tu as donné $p$ : le coefficient directeur $m$ est le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "m et p échangés",
+							"message": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit le terme en $x$ en premier : $f(x)=-{{k}}x{{p;+}}$.",
+					"$m={{m}}$ et $p={{p}}$."
+				]
+			},
+			"hint": "Repère le nombre qui multiplie $x$, avec son signe, puis le terme sans $x$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{p}}-x$. Elle s'écrit aussi $f(x)=mx+p$, avec $m=?$ et $p=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe oublié",
+							"message": "Le signe placé devant $x$ fait partie de $m$."
+						},
+						{
+							"answer": "0",
+							"label": "Coefficient invisible",
+							"message": "Le terme en $x$ est là : quel nombre multiplie $x$ ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "m et p échangés",
+							"message": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$-x$, c'est $-1\\times x$ : $f(x)=-1x{{p;+}}$.", "$m=-1$ et $p={{p}}$."]
+			},
+			"hint": "Repère le nombre qui multiplie $x$, avec son signe, puis le terme sans $x$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{m}}x$. Elle s'écrit aussi $f(x)=mx+p$, avec $m=?$ et $p=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "m et p échangés",
+							"message": "Tu as donné $p$ : le coefficient directeur $m$ est le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "m et p échangés",
+							"message": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+						},
+						{
+							"answer": "1",
+							"label": "Terme absent",
+							"message": "Il n'y a pas de terme sans $x$ : quel nombre peut-on ajouter sans rien changer ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre qui multiplie $x$ est ${{m}}$. Il n'y a pas de terme sans $x$ : $p$ est nul.",
+					"$m={{m}}$ et $p=0$."
+				]
+			},
+			"hint": "Repère le nombre qui multiplie $x$, avec son signe, puis le terme sans $x$."
+		},
+		{
+			"statement": "La fonction affine $f$ est définie par $f(x)={{p}}$. Elle s'écrit aussi $f(x)=mx+p$, avec $m=?$ et $p=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "m et p échangés",
+							"message": "Tu as donné $p$ : le coefficient directeur $m$ est le nombre qui multiplie $x$."
+						},
+						{
+							"answer": "1",
+							"label": "Terme absent",
+							"message": "Il n'y a pas de terme en $x$ : par quel nombre $x$ est-il multiplié ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "m et p échangés",
+							"message": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de terme en $x$ : $m$ est nul.",
+					"$m=0$ et $p={{p}}$. La fonction $f$ est constante."
+				]
+			},
+			"hint": "Repère le nombre qui multiplie $x$, avec son signe, puis le terme sans $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"m": "-3"
+			},
+			"answers": ["-3", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"m": "-3"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe placé devant $x$ fait partie de $m$."
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"m": "-3"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $p$ : le coefficient directeur $m$ est le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"k": "3",
+				"m": "-3"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["-1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe placé devant $x$ fait partie de $m$."
+			}
+		},
+		{
+			"description": "Coefficient invisible",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $x$ est là : quel nombre multiplie $x$ ?"
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-3"
+			},
+			"answers": ["-3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $p$ : le coefficient directeur $m$ est le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-3"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+			}
+		},
+		{
+			"description": "Terme absent",
+			"variationIndex": 2,
+			"variables": {
+				"m": "-3"
+			},
+			"answers": ["-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de terme sans $x$ : quel nombre peut-on ajouter sans rien changer ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["0", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 3,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $p$ : le coefficient directeur $m$ est le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Terme absent",
+			"variationIndex": 3,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de terme en $x$ : par quel nombre $x$ est-il multiplié ?"
+			}
+		},
+		{
+			"description": "m et p échangés",
+			"variationIndex": 3,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $m$ : l'ordonnée à l'origine $p$ est le terme sans $x$."
+			}
+		}
+	]
+}
