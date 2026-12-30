@@ -1,0 +1,318 @@
+{
+	"id": "5f8196cf-afbd-4384-a708-d028366e379b",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Trouver la valeur à ajouter pour obtenir une moyenne : cas 1",
+	"description": "La série est écrite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Nadia a eu quatre notes sur $20$ : ${{x1}}\\ ;\\ {{x2}}\\ ;\\ {{x3}}\\ ;\\ {{x4}}$.\n\nPour avoir exactement ${{M}}$ de moyenne, elle doit avoir $?$ à la cinquième.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "7..17"
+				},
+				{
+					"name": "x2",
+					"expression": "7..17"
+				},
+				{
+					"name": "x3",
+					"expression": "7..17"
+				},
+				{
+					"name": "x4",
+					"expression": "7..17"
+				},
+				{
+					"name": "S",
+					"expression": "eval:x1+x2+x3+x4"
+				},
+				{
+					"name": "M",
+					"expression": "10..15"
+				},
+				{
+					"name": "v",
+					"expression": "eval:5*M-S"
+				}
+			],
+			"conditions": [
+				"v >= 1",
+				"v <= 20",
+				"S != 4*M",
+				"(v) - (M) != 0",
+				"(v) - (4*M-S) != 0",
+				"(v) - (2*M-S/4) != 0",
+				"(M) - (4*M-S) != 0",
+				"(M) - (2*M-S/4) != 0",
+				"(4*M-S) - (2*M-S/4) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{M}}",
+							"label": "Moyenne voulue",
+							"message": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+						},
+						{
+							"answer": "{{eval:4*M-S}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+						},
+						{
+							"answer": "{{eval:2*M-S/4}}",
+							"label": "Écart compté une seule fois",
+							"message": "Dépasser la moyenne voulue du même écart ne suffit pas : les autres valeurs comptent plusieurs fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y aura $5$ valeurs : leur somme doit être $5\\times{{M}}={{eval:5*M}}$.",
+					"Somme actuelle : ${{x1}}+{{x2}}+{{x3}}+{{x4}}={{S}}$.",
+					"Valeur à ajouter : ${{eval:5*M}}-{{S}}={{v}}$."
+				]
+			},
+			"hint": "Quelle somme les valeurs doivent-elles avoir en tout, une fois la nouvelle ajoutée ?"
+		},
+		{
+			"statement": "Un basketteur a marqué ces nombres de points à ses cinq premiers matchs : ${{x1}}\\ ;\\ {{x2}}\\ ;\\ {{x3}}\\ ;\\ {{x4}}\\ ;\\ {{x5}}$.\n\nPour avoir exactement ${{M}}$ points de moyenne, il doit marquer $?$ points au sixième match.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "8..25"
+				},
+				{
+					"name": "x2",
+					"expression": "8..25"
+				},
+				{
+					"name": "x3",
+					"expression": "8..25"
+				},
+				{
+					"name": "x4",
+					"expression": "8..25"
+				},
+				{
+					"name": "x5",
+					"expression": "8..25"
+				},
+				{
+					"name": "S",
+					"expression": "eval:x1+x2+x3+x4+x5"
+				},
+				{
+					"name": "M",
+					"expression": "13..22"
+				},
+				{
+					"name": "v",
+					"expression": "eval:6*M-S"
+				}
+			],
+			"conditions": [
+				"v >= 1",
+				"v <= 40",
+				"S != 5*M",
+				"(v) - (M) != 0",
+				"(v) - (5*M-S) != 0",
+				"(v) - (2*M-S/5) != 0",
+				"(M) - (5*M-S) != 0",
+				"(M) - (2*M-S/5) != 0",
+				"(5*M-S) - (2*M-S/5) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{M}}",
+							"label": "Moyenne voulue",
+							"message": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+						},
+						{
+							"answer": "{{eval:5*M-S}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+						},
+						{
+							"answer": "{{eval:2*M-S/5}}",
+							"label": "Écart compté une seule fois",
+							"message": "Dépasser la moyenne voulue du même écart ne suffit pas : les autres valeurs comptent plusieurs fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y aura $6$ valeurs : leur somme doit être $6\\times{{M}}={{eval:6*M}}$.",
+					"Somme actuelle : ${{x1}}+{{x2}}+{{x3}}+{{x4}}+{{x5}}={{S}}$.",
+					"Valeur à ajouter : ${{eval:6*M}}-{{S}}={{v}}$."
+				]
+			},
+			"hint": "Quelle somme les valeurs doivent-elles avoir en tout, une fois la nouvelle ajoutée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "9",
+				"x2": "13",
+				"x3": "11",
+				"x4": "12",
+				"M": "12",
+				"S": "45",
+				"v": "15"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne voulue",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "9",
+				"x2": "13",
+				"x3": "11",
+				"x4": "12",
+				"M": "12",
+				"S": "45",
+				"v": "15"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "9",
+				"x2": "13",
+				"x3": "11",
+				"x4": "12",
+				"M": "12",
+				"S": "45",
+				"v": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+			}
+		},
+		{
+			"description": "Écart compté une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "9",
+				"x2": "13",
+				"x3": "11",
+				"x4": "12",
+				"M": "12",
+				"S": "45",
+				"v": "15"
+			},
+			"answers": ["\\frac{51}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dépasser la moyenne voulue du même écart ne suffit pas : les autres valeurs comptent plusieurs fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "12",
+				"x2": "18",
+				"x3": "9",
+				"x4": "21",
+				"x5": "14",
+				"M": "16",
+				"S": "74",
+				"v": "22"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne voulue",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "12",
+				"x2": "18",
+				"x3": "9",
+				"x4": "21",
+				"x5": "14",
+				"M": "16",
+				"S": "74",
+				"v": "22"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "12",
+				"x2": "18",
+				"x3": "9",
+				"x4": "21",
+				"x5": "14",
+				"M": "16",
+				"S": "74",
+				"v": "22"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+			}
+		},
+		{
+			"description": "Écart compté une seule fois",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "12",
+				"x2": "18",
+				"x3": "9",
+				"x4": "21",
+				"x5": "14",
+				"M": "16",
+				"S": "74",
+				"v": "22"
+			},
+			"answers": ["\\frac{86}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dépasser la moyenne voulue du même écart ne suffit pas : les autres valeurs comptent plusieurs fois."
+			}
+		}
+	]
+}

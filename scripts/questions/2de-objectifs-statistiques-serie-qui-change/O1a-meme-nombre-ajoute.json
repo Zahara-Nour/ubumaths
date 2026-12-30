@@ -1,0 +1,224 @@
+{
+	"id": "3dc2d3c1-e3c7-4c83-b867-7239927a4f3a",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-369"
+	},
+	"title": "Calculer une moyenne quand toutes les valeurs changent : cas 1",
+	"description": "Un même nombre ajouté ou retiré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une entreprise compte ${{N}}$ salariés. Leur salaire moyen est de ${{S}}~\\unit{€}$. Chaque salarié reçoit une augmentation de ${{b}}~\\unit{€}$.\n\nLe nouveau salaire moyen est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "10|20|40"
+				},
+				{
+					"name": "u",
+					"expression": "185..245"
+				},
+				{
+					"name": "S",
+					"expression": "eval:10*u"
+				},
+				{
+					"name": "b",
+					"expression": "40|60|80|120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:S+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:S+b/N;d}}",
+							"label": "Augmentation partagée",
+							"message": "Chaque salarié reçoit toute l'augmentation : elle ne se partage pas entre eux."
+						},
+						{
+							"answer": "{{S}}",
+							"label": "Moyenne inchangée",
+							"message": "Toutes les valeurs changent : la moyenne change avec elles."
+						},
+						{
+							"answer": "{{eval:S+N*b}}",
+							"label": "Augmentations additionnées",
+							"message": "Tu as ajouté le total des augmentations : la moyenne augmente seulement de ce que reçoit chacun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute ${{b}}$ à chaque valeur, donc on ajoute ${{b}}$ à la moyenne.",
+					"${{S}}+{{b}}={{eval:S+b}}$."
+				]
+			},
+			"hint": "Si chaque valeur augmente du même nombre, que devient leur somme ? Et la moyenne ?"
+		},
+		{
+			"statement": "La moyenne des températures relevées par un thermomètre est de ${{eval:m/10;d}}~\\unit{°C}$. On découvre que ce thermomètre affiche toujours ${{b}}~\\unit{°C}$ de trop.\n\nLa moyenne des vraies températures est de $?~\\unit{°C}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "121..249"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/10-b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/10+b;d}}",
+							"label": "Ajouté au lieu de retiré",
+							"message": "Le thermomètre affiche trop : les vraies températures sont plus basses."
+						},
+						{
+							"answer": "{{eval:m/10;d}}",
+							"label": "Moyenne inchangée",
+							"message": "Toutes les valeurs changent : la moyenne change avec elles."
+						},
+						{
+							"answer": "{{eval:(m-b)/10;d}}",
+							"label": "Dixièmes au lieu des unités",
+							"message": "Tu as retiré des dixièmes : il faut retirer des degrés entiers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retire ${{b}}$ à chaque valeur, donc on retire ${{b}}$ à la moyenne.",
+					"${{eval:m/10;d}}-{{b}}={{eval:m/10-b;d}}$."
+				]
+			},
+			"hint": "Si chaque valeur augmente du même nombre, que devient leur somme ? Et la moyenne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"u": "200",
+				"b": "60",
+				"S": "2000"
+			},
+			"answers": ["2060"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Augmentation partagée",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"u": "200",
+				"b": "60",
+				"S": "2000"
+			},
+			"answers": ["2003"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque salarié reçoit toute l'augmentation : elle ne se partage pas entre eux."
+			}
+		},
+		{
+			"description": "Moyenne inchangée",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"u": "200",
+				"b": "60",
+				"S": "2000"
+			},
+			"answers": ["2000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs changent : la moyenne change avec elles."
+			}
+		},
+		{
+			"description": "Augmentations additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"u": "200",
+				"b": "60",
+				"S": "2000"
+			},
+			"answers": ["3200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le total des augmentations : la moyenne augmente seulement de ce que reçoit chacun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "184",
+				"b": "3"
+			},
+			"answers": ["15.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajouté au lieu de retiré",
+			"variationIndex": 1,
+			"variables": {
+				"m": "184",
+				"b": "3"
+			},
+			"answers": ["21.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le thermomètre affiche trop : les vraies températures sont plus basses."
+			}
+		},
+		{
+			"description": "Moyenne inchangée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "184",
+				"b": "3"
+			},
+			"answers": ["18.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs changent : la moyenne change avec elles."
+			}
+		},
+		{
+			"description": "Dixièmes au lieu des unités",
+			"variationIndex": 1,
+			"variables": {
+				"m": "184",
+				"b": "3"
+			},
+			"answers": ["18.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré des dixièmes : il faut retirer des degrés entiers."
+			}
+		}
+	]
+}

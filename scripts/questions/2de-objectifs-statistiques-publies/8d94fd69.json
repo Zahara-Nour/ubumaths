@@ -1,0 +1,216 @@
+{
+	"id": "8d94fd69-4375-4773-8eef-63f59f05a0ce",
+	"title": "Estimer la médiane d'une série regroupée en classes",
+	"description": "Répartition uniforme dans la classe médiane : médiane estimée par proportionnalité",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0)+2*(h)+(50-(cb))*(h)/(n3);d}}",
+					"expectedErrors": [
+						{
+							"label": "Borne inférieure de la classe médiane",
+							"answer": "{{eval:(x0)+2*(h)}}",
+							"message": "Tu as donné la borne inférieure de la classe médiane : il faut encore avancer dans la classe pour atteindre le 50e trajet."
+						},
+						{
+							"label": "Centre de la classe médiane",
+							"answer": "{{if:2*(50-(cb))==n3|{{eval:(x0)+2*(h)}}|{{eval:(x0)+5*(h)/2;d}}}}",
+							"message": "Tu as pris le centre de la classe médiane : la médiane y est placée selon le nombre de trajets qu'il manque pour atteindre $50$."
+						},
+						{
+							"label": "Rapport inversé",
+							"answer": "{{eval:(x0)+2*(h)+(n3)*(h)/(50-(cb))}}",
+							"message": "Tu as inversé le rapport : la part de l'amplitude à ajouter est le nombre de trajets qu'il manque pour atteindre $50$, divisé par l'effectif de la classe médiane."
+						}
+					]
+				}
+			],
+			"statement": "On a relevé la durée (en minutes) de $100$ trajets.\n\n| Durée (min) | Effectif |\n| --- | --- |\n| $\\left[{{eval:(x0)+0*(h)}}\\,;{{eval:(x0)+1*(h)}}\\right[$ | ${{n1}}$ |\n| $\\left[{{eval:(x0)+1*(h)}}\\,;{{eval:(x0)+2*(h)}}\\right[$ | ${{n2}}$ |\n| $\\left[{{eval:(x0)+2*(h)}}\\,;{{eval:(x0)+3*(h)}}\\right[$ | ${{n3}}$ |\n| $\\left[{{eval:(x0)+3*(h)}}\\,;{{eval:(x0)+4*(h)}}\\right[$ | ${{n4}}$ |\n| $\\left[{{eval:(x0)+4*(h)}}\\,;{{eval:(x0)+5*(h)}}\\right[$ | ${{n5}}$ |\n\nLa classe médiane est $\\left[{{eval:(x0)+2*(h)}}\\,;{{eval:(x0)+3*(h)}}\\right[$. On suppose les durées **réparties uniformément** dans cette classe. Estime la médiane.\n\nMédiane : $?$ minutes",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30|40"
+				},
+				{
+					"name": "h",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "n1",
+					"expression": "5..20"
+				},
+				{
+					"name": "n2",
+					"expression": "5..20"
+				},
+				{
+					"name": "n3",
+					"expression": "20|25|40|50"
+				},
+				{
+					"name": "n4",
+					"expression": "5..15"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:100-(n1)-(n2)-(n3)-(n4)"
+				},
+				{
+					"name": "cb",
+					"expression": "eval:(n1)+(n2)"
+				}
+			],
+			"conditions": ["cb < 50", "(cb)+(n3) > 50", "n5 >= 1", "mod(10*(50-(cb))*(h),n3) == 0"],
+			"correction": {
+				"steps": [
+					"Avant la classe médiane, il y a ${{n1}}+{{n2}}={{cb}}$ valeurs ; il en manque $50-{{cb}}={{eval:50-(cb)}}$ pour atteindre la moitié.",
+					"Répartition uniforme : ces ${{eval:50-(cb)}}$ valeurs, sur les ${{n3}}$ de la classe, occupent la fraction $\\dfrac{ {{eval:50-(cb)}} }{ {{n3}} }$ de l'amplitude ${{h}}$.",
+					"$Me\\approx{{eval:(x0)+2*(h)}}+\\dfrac{ {{eval:50-(cb)}} }{ {{n3}} }\\times{{h}}=\\textcolor{{{color:primary.0}}}{{{eval:(x0)+2*(h)+(50-(cb))*(h)/(n3);d}}}$ minutes."
+				]
+			},
+			"hint": "Combien de valeurs y a-t-il avant la classe médiane ? Combien en manque-t-il pour atteindre la moitié ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "10",
+				"cb": "35",
+				"n1": "15",
+				"n2": "20",
+				"n3": "25",
+				"n4": "15",
+				"n5": "25",
+				"x0": "0"
+			},
+			"description": "35 avant, 25 dans [20 ; 30[ : 20 + 15/25 × 10 = 26",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "10",
+				"cb": "35",
+				"n1": "15",
+				"n2": "20",
+				"n3": "25",
+				"n4": "15",
+				"n5": "25",
+				"x0": "0"
+			},
+			"description": "Erreur : centre de la classe (25)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "10",
+				"cb": "35",
+				"n1": "15",
+				"n2": "20",
+				"n3": "25",
+				"n4": "15",
+				"n5": "25",
+				"x0": "0"
+			},
+			"description": "Erreur : borne gauche (20)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la borne inférieure de la classe médiane : il faut encore avancer dans la classe pour atteindre le 50e trajet."
+			},
+			"variables": {
+				"h": "10",
+				"cb": "35",
+				"n1": "15",
+				"n2": "20",
+				"n3": "25",
+				"n4": "10",
+				"n5": "30",
+				"x0": "10"
+			},
+			"description": "Erreur prévue : Borne inférieure de la classe médiane",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le centre de la classe médiane : la médiane y est placée selon le nombre de trajets qu'il manque pour atteindre $50$."
+			},
+			"variables": {
+				"h": "10",
+				"cb": "35",
+				"n1": "15",
+				"n2": "20",
+				"n3": "25",
+				"n4": "10",
+				"n5": "30",
+				"x0": "10"
+			},
+			"description": "Erreur prévue : Centre de la classe médiane",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la borne inférieure de la classe médiane : il faut encore avancer dans la classe pour atteindre le 50e trajet."
+			},
+			"variables": {
+				"h": "10",
+				"cb": "40",
+				"n1": "20",
+				"n2": "20",
+				"n3": "20",
+				"n4": "10",
+				"n5": "30",
+				"x0": "10"
+			},
+			"description": "Erreur prévue : Centre de la classe médiane (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{140}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le rapport : la part de l'amplitude à ajouter est le nombre de trajets qu'il manque pour atteindre $50$, divisé par l'effectif de la classe médiane."
+			},
+			"variables": {
+				"h": "10",
+				"cb": "35",
+				"n1": "15",
+				"n2": "20",
+				"n3": "25",
+				"n4": "10",
+				"n5": "30",
+				"x0": "10"
+			},
+			"description": "Erreur prévue : Rapport inversé",
+			"variationIndex": 0
+		}
+	]
+}

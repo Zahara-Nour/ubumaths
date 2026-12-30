@@ -1,0 +1,181 @@
+{
+	"id": "5156b698-d57f-486e-966a-ccc0835a17bc",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-480"
+	},
+	"title": "Reconnaître un graphique d'une série en classes : cas 2",
+	"description": "Retrouver le polygone des fréquences cumulées croissantes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "| Âge | Fréquence (%) |\n| --- | --- |\n| $\\left[{{x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{f1}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{f2}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{f3}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{f4}}$ |\n\nLe polygone des fréquences cumulées croissantes de cette série est l'un de ces trois graphiques. Lequel ?\n\n```frequences-cumulees\ntitre: Graphique 1\naxes: Âge ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{if:g0==0|{{f1}}|{{if:g0==1|{{f4}}|{{f1}}}}}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{if:g0==0|{{f2}}|{{if:g0==1|{{f3}}|{{f3}}}}}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{if:g0==0|{{f3}}|{{if:g0==1|{{f2}}|{{f2}}}}}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{if:g0==0|{{f4}}|{{if:g0==1|{{f1}}|{{f4}}}}}}\ntaille: petite\ndescription: Fréquences des quatre classes, de gauche à droite : {{if:g0==0|{{f1}}|{{if:g0==1|{{f4}}|{{f1}}}}}} ; {{if:g0==0|{{f2}}|{{if:g0==1|{{f3}}|{{f3}}}}}} ; {{if:g0==0|{{f3}}|{{if:g0==1|{{f2}}|{{f2}}}}}} ; {{if:g0==0|{{f4}}|{{if:g0==1|{{f1}}|{{f4}}}}}}.\n```\n\n```frequences-cumulees\ntitre: Graphique 2\naxes: Âge ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{if:g1==0|{{f1}}|{{if:g1==1|{{f4}}|{{f1}}}}}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{if:g1==0|{{f2}}|{{if:g1==1|{{f3}}|{{f3}}}}}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{if:g1==0|{{f3}}|{{if:g1==1|{{f2}}|{{f2}}}}}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{if:g1==0|{{f4}}|{{if:g1==1|{{f1}}|{{f4}}}}}}\ntaille: petite\ndescription: Fréquences des quatre classes, de gauche à droite : {{if:g1==0|{{f1}}|{{if:g1==1|{{f4}}|{{f1}}}}}} ; {{if:g1==0|{{f2}}|{{if:g1==1|{{f3}}|{{f3}}}}}} ; {{if:g1==0|{{f3}}|{{if:g1==1|{{f2}}|{{f2}}}}}} ; {{if:g1==0|{{f4}}|{{if:g1==1|{{f1}}|{{f4}}}}}}.\n```\n\n```frequences-cumulees\ntitre: Graphique 3\naxes: Âge ; Fréquence cumulée\n[{{x0}} ; {{eval:x0+1*h}}[ = {{if:g2==0|{{f1}}|{{if:g2==1|{{f4}}|{{f1}}}}}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{if:g2==0|{{f2}}|{{if:g2==1|{{f3}}|{{f3}}}}}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{if:g2==0|{{f3}}|{{if:g2==1|{{f2}}|{{f2}}}}}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{if:g2==0|{{f4}}|{{if:g2==1|{{f1}}|{{f4}}}}}}\ntaille: petite\ndescription: Fréquences des quatre classes, de gauche à droite : {{if:g2==0|{{f1}}|{{if:g2==1|{{f4}}|{{f1}}}}}} ; {{if:g2==0|{{f2}}|{{if:g2==1|{{f3}}|{{f3}}}}}} ; {{if:g2==0|{{f3}}|{{if:g2==1|{{f2}}|{{f2}}}}}} ; {{if:g2==0|{{f4}}|{{if:g2==1|{{f1}}|{{f4}}}}}}.\n```\n\n```choix\nmelanger: non\n- le graphique 1\n- le graphique 2\n- le graphique 3\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10"
+				},
+				{
+					"name": "c1",
+					"expression": "1..3"
+				},
+				{
+					"name": "c2",
+					"expression": "1..4"
+				},
+				{
+					"name": "c3",
+					"expression": "1..4"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:10-c1-c2-c3"
+				},
+				{
+					"name": "f1",
+					"expression": "eval:10*c1"
+				},
+				{
+					"name": "f2",
+					"expression": "eval:10*c2"
+				},
+				{
+					"name": "f3",
+					"expression": "eval:10*c3"
+				},
+				{
+					"name": "f4",
+					"expression": "eval:10*c4"
+				},
+				{
+					"name": "o",
+					"expression": "0|1|2"
+				},
+				{
+					"name": "g0",
+					"expression": "eval:mod(0-o+3,3)"
+				},
+				{
+					"name": "g1",
+					"expression": "eval:mod(1-o+3,3)"
+				},
+				{
+					"name": "g2",
+					"expression": "eval:mod(2-o+3,3)"
+				}
+			],
+			"conditions": ["c4 >= 1", "abs(c1-c4) >= 1", "abs(c2-c3) >= 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{o}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(o+1,3)}}",
+							"label": "Classes dans l'ordre inverse",
+							"message": "Les fréquences ont été cumulées en partant de la dernière classe."
+						},
+						{
+							"answer": "{{eval:mod(o+2,3)}}",
+							"label": "Deux classes échangées",
+							"message": "Contrôle la fréquence cumulée au milieu du graphique : deux classes sont échangées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquences cumulées croissantes : ${{f1}}$ ; ${{eval:f1+f2}}$ ; ${{eval:f1+f2+f3}}$ ; $100$.",
+					"Le polygone passe par les points d'abscisses ${{eval:x0+1*h}}$ ; ${{eval:x0+2*h}}$ ; ${{eval:x0+3*h}}$ ; ${{eval:x0+4*h}}$ qui ont ces ordonnées.",
+					"C'est le graphique ${{eval:o+1}}$."
+				]
+			},
+			"hint": "Calcule les fréquences cumulées : chacune se lit à la borne de droite de sa classe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"c1": "2",
+				"c2": "4",
+				"c3": "1",
+				"o": "2",
+				"c4": "3",
+				"f1": "20",
+				"f2": "40",
+				"f3": "10",
+				"f4": "30",
+				"g0": "1",
+				"g1": "2",
+				"g2": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classes dans l'ordre inverse",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"c1": "2",
+				"c2": "4",
+				"c3": "1",
+				"o": "2",
+				"c4": "3",
+				"f1": "20",
+				"f2": "40",
+				"f3": "10",
+				"f4": "30",
+				"g0": "1",
+				"g1": "2",
+				"g2": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les fréquences ont été cumulées en partant de la dernière classe."
+			}
+		},
+		{
+			"description": "Deux classes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"c1": "2",
+				"c2": "4",
+				"c3": "1",
+				"o": "2",
+				"c4": "3",
+				"f1": "20",
+				"f2": "40",
+				"f3": "10",
+				"f4": "30",
+				"g0": "1",
+				"g1": "2",
+				"g2": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Contrôle la fréquence cumulée au milieu du graphique : deux classes sont échangées."
+			}
+		}
+	]
+}
