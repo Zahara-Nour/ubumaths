@@ -1,19 +1,19 @@
 ---
 title: Objectifs de « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
 date: 2026-12-30
-status: étape 4, fichier des objectifs prêt
+status: étape 5, retrait des séries à valider
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : liste et paquets validés ; `scripts/objectifs/chapitres/T_COMP-convexite.json` fait (11 objectifs, 50 modèles, tous
-  publiés, aucun neuf), simulation contre la prod verte.
-- **Prochaine action** : #4917 mergée ; une fois les objectifs écrits, vérifier en base ; puis étape 5, retrait des séries.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier` depuis le dépôt principal ; puis valider le retrait de
-  quatre séries (les trois « Applications » et « Convexité en situation · Problèmes »). Sans cette dernière, la courbe de Lorenz
-  (`fdbc6cb0`) ne reste que dans le Bilan.
+- **État** : 11 objectifs écrits en prod par David le 2026-12-30, relus en base (4 + 7, section « Les exercices », 0 modèle non
+  publié). Fichier : #4917.
+- **Prochaine action** : après l'accord, ôter les séries retirées de `scripts/series/chapitres/T_COMP-convexite.json` (PR), puis
+  David lance `retirer-series-remplacees.ts --publier`.
+- **En attente de David** : validation 4, retrait de quatre séries (les trois « Applications » et « Convexité en situation ·
+  Problèmes »). Sans cette dernière, la courbe de Lorenz (`fdbc6cb0`) ne reste que dans le Bilan.
 - **Pièges** : presque tous les modèles servent aussi à la Tle spé, dont le chapitre a une classe liée : ne pas les modifier
   sur place. Le logarithme est déjà vu (chapitre 4) : il est permis ici, contrairement à la Tle spé.
 - **Worktree** : aucun (retiré au merge de #4917) ; en rouvrir un pour le retrait des séries.
