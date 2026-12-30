@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 5, objectifs écrits en prod, retrait de 14 séries à valider
+status: étape 5, retrait de 14 séries accepté, à lancer par David
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
@@ -10,11 +10,11 @@ status: étape 5, objectifs écrits en prod, retrait de 14 séries à valider
 
 - **État** : les 30 objectifs sont en prod (écrits par David le 2026-12-30), vérifiés : 7 groupes, section « Les exercices »,
   0 modèle non publié, « conformes au fichier » (#4910).
-- **Prochaine action** (après l'accord de David), dans un worktree neuf : remplir `seriesRemplacees` avec les 14 séries, les ôter de
+- **Prochaine action** (accord de David donné le 2026-12-30), worktree `ubumaths-wt-objectifs-tcomp-continuite-series` : remplir `seriesRemplacees` avec les 14 séries, les ôter de
   `scripts/series/chapitres/T_COMP-continuite.json`, PR, merge, puis donner à David la commande `retirer-series-remplacees.ts --publier`.
   Dans la même PR, exclure ln des deux Bilans gardés, par `variations` : `04f3fc54` → [0, 2, 3, 4, 5] (Bilan `b80acf59`),
   `2491dd75` → [0, 1, 2, 4] (Bilan `ee8f8bf0`) ; puis `creer-series-chapitre.ts --retoucher <id>,<id>`.
-- **En attente de David** : accord pour retirer du chapitre 14 séries : 9050866b, ecb16779, af0a72e8, 419125e3, 98a59c4e, 38e5b37b,
+- **En attente de David** : lancer le retrait après le merge. Les 14 séries, retrait accepté : 9050866b, ecb16779, af0a72e8, 419125e3, 98a59c4e, 38e5b37b,
   8abab34e, 3d9e708f, 78ba69db, 008184e8, 561914f5, e9ef678e (Applications), 5b0d24ed, 474294b3 (Problèmes). Relevé en prod : aucun
   autre rattachement, 0 évaluation, devoir, course ou bataille, 0 classe liée. Simulation : 14 à retirer, 24 restent.
 - **Pas revu à l'écran** : les textes raccourcis après l'essai (O6b, O11a, O13a/b, O16d, O27a-c) ; largeur remesurée seulement.

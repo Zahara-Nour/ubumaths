@@ -51,24 +51,6 @@
 			]
 		},
 		{
-			"id": "9050866b-9d70-48f1-9a0c-909705c5ac5c",
-			"title": "Term Comp · Limites des fonctions de référence · Applications",
-			"series_type": "applications",
-			"notion": "limites usuelles",
-			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
-			"group_name": "Limites des fonctions de référence",
-			"part_name": "Limites de fonctions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limites usuelles d'une fonction",
-					"templateId": "6d611634-f7a1-4100-b931-9035ea5c0d29",
-					"quantity": 5,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "763daa1c-a407-4d07-a026-f6652e8edddd",
 			"title": "Term Comp · Limites et asymptotes · Cours",
 			"series_type": "course",
@@ -88,36 +70,6 @@
 					"modele": "Vrai ou faux : limites et asymptotes",
 					"templateId": "8abfd66e-d175-4d9f-be82-cbe538e527e5",
 					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "ecb16779-9461-4423-94bf-e0cb5d41fa22",
-			"title": "Term Comp · Limites et asymptotes · Applications",
-			"series_type": "applications",
-			"notion": "Limites de fonctions",
-			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
-			"group_name": "Limites et asymptotes",
-			"part_name": "Limites de fonctions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Conjecturer la limite en +∞ d'une fonction sur sa courbe",
-					"templateId": "1b97da49-7eda-4b32-aa3b-21b0c07bfd90",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Conjecturer la limite en −∞ d'une fonction sur sa courbe",
-					"templateId": "5ab2aee2-7891-46d8-ba09-eccc9cbefb7a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite",
-					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
-					"quantity": 5,
 					"delay": 0
 				}
 			]
@@ -154,54 +106,6 @@
 					"modele": "Méthode : quelle démarche pour calculer cette limite ?",
 					"templateId": "1b56ba63-c89e-4ae3-81ed-61f406c670c2",
 					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "af0a72e8-7901-4407-ba3d-6d778a65576b",
-			"title": "Term Comp · Calculer des limites · Applications",
-			"series_type": "applications",
-			"notion": "Limites de fonctions",
-			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
-			"group_name": "Calculer des limites",
-			"part_name": "Limites de fonctions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
-					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
-					"quantity": 5,
-					"delay": 0
-				},
-				{
-					"modele": "Limite en un point : dénominateur qui tend vers 0",
-					"templateId": "04ec9518-1d43-461c-beb0-aa38d62b6835",
-					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "5b0d24ed-5958-4ed5-b0da-90b0dae2e80d",
-			"title": "Term Comp · Calculer des limites · Problèmes",
-			"series_type": "problems",
-			"notion": "Limites de fonctions",
-			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
-			"group_name": "Calculer des limites",
-			"part_name": "Limites de fonctions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limites en contexte : le comportement à long terme",
-					"templateId": "c7aa6bcf-82ce-4dc4-90f9-d51105d7f42c",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : utiliser l'allure des courbes de référence",
-					"templateId": "04f3fc54-133f-436f-8bab-359545065a88",
-					"quantity": 4,
 					"delay": 0
 				}
 			]
@@ -298,7 +202,8 @@
 					"modele": "Problème : utiliser l'allure des courbes de référence",
 					"templateId": "04f3fc54-133f-436f-8bab-359545065a88",
 					"quantity": 1,
-					"delay": 0
+					"delay": 0,
+					"variations": [0, 2, 3, 4, 5]
 				},
 				{
 					"modele": "Vrai ou faux : limites et asymptotes",
@@ -340,24 +245,6 @@
 					"modele": "Dérivable implique continue",
 					"templateId": "7ea93a82-d1d2-4dd3-8089-5f58cc1fe08f",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "419125e3-e4f1-41e9-b973-4f1a784cadd9",
-			"title": "Term Comp · Continuité · Applications",
-			"series_type": "applications",
-			"notion": "continuité en un point",
-			"notion_node_id": "27cfa383-c6aa-4119-924f-da51d50bb236",
-			"group_name": "Continuité",
-			"part_name": "Continuité et valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Continuité lue sur une courbe : saut ou point anguleux",
-					"templateId": "10393ff9-b797-4557-a841-6e0b4e18c52b",
-					"quantity": 4,
 					"delay": 0
 				}
 			]
@@ -429,74 +316,6 @@
 			]
 		},
 		{
-			"id": "98a59c4e-0d68-42f0-81c6-3a682d05f070",
-			"title": "Term Comp · Théorème des valeurs intermédiaires · Applications",
-			"series_type": "applications",
-			"notion": "valeurs intermédiaires",
-			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
-			"group_name": "Théorème des valeurs intermédiaires",
-			"part_name": "Continuité et valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Théorème des valeurs intermédiaires : x³ + 3x − c sur un intervalle",
-					"templateId": "8edbace3-1b39-4464-a079-42cab3fb710e",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Théorème des valeurs intermédiaires sur une équation donnée",
-					"templateId": "bb7dc033-259d-4568-8dbe-bb762ea83f99",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 3]
-				},
-				{
-					"modele": "Théorème des valeurs intermédiaires sur ℝ : eˣ + x et eˣ − x",
-					"templateId": "b838be78-2d94-48dc-bee1-c6a25faafc2e",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [0]
-				}
-			]
-		},
-		{
-			"id": "474294b3-7edc-4556-b23b-1794334d3a94",
-			"title": "Term Comp · Théorème des valeurs intermédiaires · Problèmes",
-			"series_type": "problems",
-			"notion": "valeurs intermédiaires",
-			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
-			"group_name": "Théorème des valeurs intermédiaires",
-			"part_name": "Continuité et valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : la température a-t-elle valu 20 °C ?",
-					"templateId": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : quand la population atteint-elle un seuil ?",
-					"templateId": "0c7c7952-4752-44cf-9a93-c95f93442ef6",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : à quels instants l'objet est-il à une altitude donnée ?",
-					"templateId": "86a9382a-cbe1-4243-9a6c-c077579f7d38",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : pour quelles productions le bénéfice est-il nul ?",
-					"templateId": "18d38677-078e-4c6e-91d9-913b2b6b5b99",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "7fcb1ed7-929f-4b33-b32c-f2562ed84e5f",
 			"title": "Term Comp · Exploiter le tableau de variation · Méthodes",
 			"series_type": "methods",
@@ -527,30 +346,6 @@
 			]
 		},
 		{
-			"id": "38e5b37b-372f-464f-9d06-7441cf86f3c3",
-			"title": "Term Comp · Exploiter le tableau de variation · Applications",
-			"series_type": "applications",
-			"notion": "Fonctions",
-			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
-			"group_name": "Exploiter le tableau de variation",
-			"part_name": "Continuité et valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k",
-					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre f(x) ⩽ k avec le tableau de variation",
-					"templateId": "7defafb9-21d3-40c3-855d-b8d3c0410c28",
-					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "5538fd14-9b2c-43fc-937f-b0b710ab6217",
 			"title": "Term Comp · Encadrer une solution · Méthodes",
 			"series_type": "methods",
@@ -563,42 +358,6 @@
 				{
 					"modele": "Méthode : balayage, dichotomie ou Newton ?",
 					"templateId": "0e73624f-0fd5-4e0f-9c1f-1e5c03c95db1",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "8abab34e-370c-4592-9fe5-0908ec302e3d",
-			"title": "Term Comp · Encadrer une solution · Applications",
-			"series_type": "applications",
-			"notion": "encadrement d'une solution",
-			"notion_node_id": "93e24669-703f-4080-a994-7ff79cb0fe42",
-			"group_name": "Encadrer une solution",
-			"part_name": "Continuité et valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Encadrer la solution de f(x) = k à l'aide d'un tableau de valeurs",
-					"templateId": "d3ae0f61-3377-4d00-896e-291aaaf6ba5d",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Encadrer une solution par balayage au pas 0,01",
-					"templateId": "d5252b76-af91-4581-85c1-86725c5527d3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Une étape de dichotomie à la main",
-					"templateId": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Arrondi au centième d'une solution",
-					"templateId": "4e5a9b4b-f333-4b21-9c37-3c74b9811054",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -666,24 +425,6 @@
 					"modele": "Cours : la fonction réciproque et sa courbe",
 					"templateId": "a5446ab7-20ba-4181-82e0-326f30011bdf",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "3d9e708f-bdb6-419e-b610-6a1fba2ea425",
-			"title": "Term Comp · Fonction réciproque · Applications",
-			"series_type": "applications",
-			"notion": "fonction réciproque",
-			"notion_node_id": "04e2ad60-cbc1-416e-a6f8-4e0257c67b4c",
-			"group_name": "Fonction réciproque",
-			"part_name": "Continuité et valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Courbe de la réciproque : symétrie par rapport à y = x",
-					"templateId": "0e517a6b-ccb4-4bc0-8008-3b6e8d2a3404",
-					"quantity": 4,
 					"delay": 0
 				}
 			]
@@ -818,7 +559,8 @@
 					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k",
 					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
 					"quantity": 1,
-					"delay": 0
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
 				},
 				{
 					"modele": "Résoudre f(x) ⩽ k avec le tableau de variation",
@@ -919,37 +661,6 @@
 			]
 		},
 		{
-			"id": "78ba69db-be97-4d2c-a30d-fa423e48e53e",
-			"title": "Term Comp · Dériver une composée · Applications",
-			"series_type": "applications",
-			"notion": "fonctions composées",
-			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
-			"group_name": "Dériver une composée",
-			"part_name": "Dérivées et exponentielle",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Dériver g(ax + b)",
-					"templateId": "8b599a53-7e46-44a1-8e48-860c4d501b14",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Dériver x ↦ e^(u(x))",
-					"templateId": "fda3dc0b-3e60-4b32-aaf7-e87c78fc3032",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Dériver x ↦ u(x)²",
-					"templateId": "9eec2c3e-e5e1-477b-888b-25dc604c9eed",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [0, 1, 2]
-				}
-			]
-		},
-		{
 			"id": "b96a62cb-73b0-416a-a29e-fdcef47e6739",
 			"title": "Term Comp · Dériver une composée · Démonstrations",
 			"series_type": "proofs",
@@ -1028,30 +739,6 @@
 			]
 		},
 		{
-			"id": "008184e8-bbde-4174-affe-d0ed6ffca820",
-			"title": "Term Comp · Étudier une fonction · Applications",
-			"series_type": "applications",
-			"notion": "variations et extremums",
-			"notion_node_id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
-			"group_name": "Étudier une fonction",
-			"part_name": "Dérivées et exponentielle",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Tableau de variations d'une fonction avec exponentielle",
-					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Dresser le tableau de variation complet, limites comprises (sans ln)",
-					"templateId": "ba9f0b21-e31a-4530-b9fd-ffc3777c5348",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "1bb5155a-c067-45c4-9a82-4b824885ed56",
 			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Cours",
 			"series_type": "course",
@@ -1106,48 +793,6 @@
 			]
 		},
 		{
-			"id": "561914f5-eaed-4b22-94ca-ec0b861b9d63",
-			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Applications",
-			"series_type": "applications",
-			"notion": "propriétés algébriques",
-			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
-			"group_name": "Équation fonctionnelle de l'exponentielle",
-			"part_name": "Dérivées et exponentielle",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Transformer une écriture exponentielle",
-					"templateId": "560effd0-8fce-46a7-b59e-bc4988f4f1fc",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Simplifier une expression exponentielle",
-					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Développer avec des exponentielles",
-					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Quotient d'exponentielles",
-					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Puissance et inverse d'une exponentielle",
-					"templateId": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "be02207b-66e0-49fb-8f96-1822e1d34293",
 			"title": "Term Comp · Équations et inéquations avec exp · Cours",
 			"series_type": "course",
@@ -1184,48 +829,6 @@
 				{
 					"modele": "Méthode : résoudre avec l'équation fonctionnelle de l'exponentielle (étapes)",
 					"templateId": "02a19b5b-7708-4d74-ae3c-04508567077a",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "e9ef678e-c41c-4608-bf77-5eca7e5275d2",
-			"title": "Term Comp · Équations et inéquations avec exp · Applications",
-			"series_type": "applications",
-			"notion": "équations et inéquations",
-			"notion_node_id": "9283c10f-aefc-4592-be61-71e1718ee07a",
-			"group_name": "Équations et inéquations avec exp",
-			"part_name": "Dérivées et exponentielle",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre une équation du type eᵘ = eᵛ",
-					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre une inéquation du type eᵘ ≤ eᵛ",
-					"templateId": "d73d7929-fd39-4234-963c-80038c22f5a3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre une inéquation du type eᵘ < eᶜ",
-					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre une équation exponentielle après transformation",
-					"templateId": "37d08368-655d-4c8f-bdc6-bfef82f86737",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre une inéquation exponentielle après transformation",
-					"templateId": "038b23bb-8213-461f-bab4-92dce61bed35",
 					"quantity": 2,
 					"delay": 0
 				}
