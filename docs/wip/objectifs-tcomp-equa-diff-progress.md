@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Primitives et équations différentielles » (Tle complémentaires)
 date: 2026-12-30
-status: en cours (étape 2, paquets)
+status: en cours (étape 3, modèles à créer)
 ---
 
 # Objectifs du chapitre « Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 2. Liste de 23 objectifs validée, paquets à proposer groupe par groupe, rien de codé.
-- **Prochaine action** : après validation, étape 3 : écrire les 13 modèles neufs, un dossier par groupe.
-- **En attente de David** : la validation des paquets du groupe « Courbes et problèmes ».
+- **État** : étape 3. Liste de 23 objectifs et paquets des quatre groupes validés ; 13 modèles à créer.
+- **Prochaine action** : étape 3 : écrire les 13 modèles neufs, un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
@@ -163,7 +163,7 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
       solution constante et lui ajouter Ceᵃˣ), y′ parfois à isoler : y′ = f ; y′ = ay ; y′ = ay + b. `00fb3651`, `774365fb` et
       `5c24880a` (Tle spé) ne sont pas pris : leur quatrième choix parle de y′ = ay + f, et `00fb3651` a un cosinus.
 
-**Courbes et problèmes : proposé le 2026-12-30, à valider.** Aucun modèle à créer, 13 en tout.
+**Courbes et problèmes : validé par David le 2026-12-30.** Aucun modèle à créer, 13 en tout.
 
 19. Allure de la courbe d'une solution
     - M'entraîner : `16974687`, `624bf511`.
