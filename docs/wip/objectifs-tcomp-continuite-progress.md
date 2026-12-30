@@ -9,8 +9,8 @@ status: étape 2, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : proposer les paquets du groupe « Trouver une limite et l'interpréter ».
-- **En attente de David** : rien.
+- **Prochaine action** : après l'accord sur le groupe 1, proposer les paquets de « Calculer avec l'exponentielle ».
+- **En attente de David** : les paquets du groupe « Trouver une limite et l'interpréter ».
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -101,3 +101,31 @@ Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objecti
 
 Tous les attendus sont couverts. Approfondissements, donc jamais objectifs : 347 (démonstration de la dérivée de exp u),
 243 (balayage), 348 (dichotomie), 349 (Newton).
+
+## Étape 2 : les deux paquets
+
+(vN = variation N)
+
+**Trouver une limite et l'interpréter : proposé le 2026-12-30.** 1 modèle à créer. Les modèles « cas N » viennent des
+objectifs de Tle spé, niveau Tle spé seulement : repris tels quels. `072cd561` n'est pas pris (`\substack` affiché en rouge).
+
+1. Lire les limites sur une courbe
+   - M'entraîner : `1b97da49`, `5ab2aee2`, `f3bd4b2d`.
+   - Me tester : `f3f82227` (en −∞ et en +∞), `f3bd4b2d` (à gauche et à droite d'un nombre).
+2. Équation d'une asymptote à partir d'une limite
+   - M'entraîner : `a4d8dc52`, `8abfd66e` (vrai ou faux).
+   - Me tester : `8fef86f8` (limite finie en l'infini), `202787b4` (limite infinie en un nombre), `76f3beac` (y a-t-il une
+     asymptote, et laquelle).
+3. Fonction de référence
+   - M'entraîner : `6d611634`, `ca158850`, `24b93988`, `07dc200e`, `039c778c`, `76e1ecb5`.
+   - Me tester : `2b2a1562` (k xⁿ), `2ba902c5` (k / xⁿ), `051f9763` (k eˣ).
+4. Somme, produit, quotient, sans forme indéterminée
+   - M'entraîner : `806c10f4`, `07bce646`, `1b56ba63` (choisir la démarche).
+   - Me tester : `60c5e35d` (somme), `e4ee0a9e` (produit), `bb086b59` (quotient).
+5. Nombre où le dénominateur s'annule
+   - M'entraîner : `04ec9518`.
+   - Me tester : `a3f90815` (affine), `42f28e5c` (au carré), `8117206f` (numérateur qui dépend de x).
+6. Interpréter une limite
+   - M'entraîner : `c7aa6bcf`, `2264c9b4`, `d5dc0cd2`.
+   - Me tester : `8c483ac4` (grandeur qui se stabilise, exponentielle) ; **à créer** : quotient (coût moyen a + b/x, dilution
+     a/(x + b)), sans forme indéterminée. `36f62529` (Tle spé) n'est pas pris : ses v3 et v4 en demandent une.
