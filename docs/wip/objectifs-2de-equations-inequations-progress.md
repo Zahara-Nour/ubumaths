@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets validés ; étape 3, écriture des 60 modèles commencée.
-- **Prochaine action** : écrire les modèles, un dossier `scripts/questions/2de-objectifs-equations-<groupe>/` par groupe.
-- **En attente de David** : rien.
+- **État** : liste et paquets validés ; les 60 modèles sont écrits et vérifiés (simulation verte), pas encore en base.
+- **Prochaine action** : brouillons créés par David, `id` commités, migration de rangement, PR.
+- **En attente de David** : créer les brouillons des cinq dossiers `scripts/questions/2de-objectifs-equations-*`.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -207,3 +207,14 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 
 - `ab668c94` seulement pour s'entraîner : il demande l'inéquation et la réponse dans la même question.
 - Pas pris : `509369d6` (3e), une simple division ; `380089fb` et `f702d75c` (3e), réponses en ensembles.
+
+## Étape 3 : les modèles (2026-12-30)
+
+- 60 modèles, 199 variations, écrits par `docs/wip/questions/objectifs-2de-equations/g1.py` à `g5.py` ; contrôle d'un groupe :
+  `essai.sh`. ⚠️ Une fois les `id` écrits, corriger le JSON, ne plus relancer les scripts.
+- Dossiers `2de-objectifs-equations-` : `premier-degre` (10), `produit-carres` (16), `implication` (9), `inegalites` (14),
+  `problemes` (11).
+- Vérifié : specs, 50 tirages par modèle, formules, simulation de création, une trentaine de réponses d'élève plausibles.
+- À l'écran (iPhone, énoncé et correction) : 199 variations photographiées, aucune ne déborde ; 59 modèles regardés sur 60
+  (pas O19a). Pas fait : jouer une réponse juste et une fausse dans l'appli.
+- Verdicts à connaître : `S = 5` sans accolades est refusé, comme `x = 5` ; `{±√7}` aussi.
