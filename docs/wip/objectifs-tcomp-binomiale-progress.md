@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 5 validés, groupe 6 proposé ; ensuite l'étape 3, écrire les 16 modèles neufs.
-- **En attente de David** : validation des paquets du groupe 6, le dernier.
+- **État** : liste de 31 objectifs validée ; les six groupes de paquets validés.
+- **Prochaine action** : étape 3, écrire les 16 modèles neufs.
+- **En attente de David** : rien.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -221,7 +221,7 @@ pris : sa v1 cherche un nombre d'épreuves, ce qui n'est pas un objectif de ce c
     - M'entraîner : `ac0b2c8f`.
     - Me tester, rien à créer : `84edae7b` (avion), `45d7126c` (stock), `6c7e406a` (pièce) (Tle spé).
 
-**Probabilités conditionnelles : proposé le 2026-12-30, pas encore validé.** 1 modèle neuf (16 en tout). Presque tous les modèles
+**Probabilités conditionnelles : validé par David le 2026-12-30** (modèles de 2de, de 1re et de Tle spé compris). 1 modèle neuf (16 en tout). Presque tous les modèles
 existants sont ceux de 1re, déjà dans les séries du chapitre.
 
 28. Construire un arbre pondéré à partir d'un énoncé
