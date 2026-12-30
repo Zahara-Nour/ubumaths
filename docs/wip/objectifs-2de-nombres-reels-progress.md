@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : 74 brouillons validés par David le 2026-12-30 (« je valide », sans verdict dans `/dev/modeles`) ; simulation de
-  publication sans refus. Étape 4 : `scripts/objectifs/chapitres/2-nombres-reels.json` écrit (28 objectifs, 74 modèles neufs
-  tous utilisés, section « Les exercices »), 9 séries en double ôtées de `scripts/series/chapitres/2-nombres-reels.json`.
-- **Prochaine action** : après la publication, simuler `creer-objectifs-chapitre.ts` (0 refus attendu), David lance
-  `--publier` ; contrôler en base ; puis étape 5 (`retirer-series-remplacees.ts`), étape 6.
-- **En attente de David** : publier les 5 dossiers (`publier-lot.ts --publier`) ; accord sur la section et sur le retrait des 9 séries.
+- **État** : les 74 modèles sont publiés (2026-12-30). Étape 4 : fichier `scripts/objectifs/chapitres/2-nombres-reels.json` sur
+  `main` (#4867), simulation sans refus (28 objectifs, 123 modèles de questions).
+- **Prochaine action** : après l'écriture, contrôler en base (nombre, groupes, ordre, section, modèles publiés) ; puis étape 5
+  (`retirer-series-remplacees.ts`, 9 séries) et étape 6.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis accord sur le retrait des 9 séries.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
-- **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels-ecriture`.
+- **Worktree** : aucun, le reste se fait depuis `main`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
