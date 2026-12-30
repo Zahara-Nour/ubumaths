@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 31 objectifs et les six groupes de paquets validés ; les 16 modèles neufs sont écrits et vus à l'écran.
-- **Prochaine action** : une fois la PR des fichiers mergée, ouvrir le worktree de la suite, puis demander à David de créer les
-  brouillons en prod (`create-questions.ts --publier`, chemin absolu du worktree) ; ensuite ids commités, migration de rangement.
-- **En attente de David** : rien avant le merge.
+- **État** : liste de 31 objectifs et six groupes de paquets validés ; les 16 modèles neufs sont en brouillon en prod, `id`
+  commités ; migration de rangement `20261230181057` écrite et testée.
+- **Prochaine action** : merger la PR de rangement, `pnpm db:migrate`, vérifier en prod, puis donner à David les adresses de relecture.
+- **En attente de David** : après la migration, la relecture des 16 brouillons dans `/dev/modeles`.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-ids`, branche `feat/objectifs-tcomp-binomiale-ids`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi binomiale, Tle spé](../archive/wip/objectifs-tspe-binomiale-progress.md).
@@ -251,3 +251,6 @@ relancer ces scripts une fois les `id` écrits.
 - Specs vertes ; simulation de création en prod : 16 à créer, 0 refus.
 - Essai en base locale : les 41 variations vues au format iPhone, énoncé et correction ; aucune correction trop large.
 - Le contrôle `formules.mjs` signale `\unit{€}` comme inconnu : c'est une commande de l'appli, bien affichée à l'écran.
+- Brouillons créés en prod par David le 2026-12-30 (7 + 4 + 5). Rangement : 16 rangés, 0 refus ; test d'intégration vert.
+- À regarder pendant la relecture : O22a pose P(X ≤ 2), mais aussi P(X ≥ 4) et P(2 ≤ X ≤ 4).
+- Revue de sécurité de la migration de rangement : rien de bloquant.
