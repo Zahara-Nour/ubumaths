@@ -4,7 +4,64 @@
 		"id": "3d30a181-6516-4df1-b270-f18f78f6e98a"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "02b704b0-92b3-4fe5-85dd-9b030871178c",
+			"titre": "Term Comp · n-uplets · Applications"
+		},
+		{
+			"id": "2902927f-c54a-4ebf-9b30-d62f49043a34",
+			"titre": "Term Comp · Loi de Bernoulli · Applications"
+		},
+		{
+			"id": "df3331e4-3eff-428a-95f9-8312fa474116",
+			"titre": "Term Comp · Schéma de Bernoulli · Applications"
+		},
+		{
+			"id": "02ae2d14-fbd9-4b00-b7f7-df58a124895f",
+			"titre": "Term Comp · Schéma de Bernoulli · Problèmes"
+		},
+		{
+			"id": "60dcf70a-81e3-4fcc-a5ae-809e81a98a9b",
+			"titre": "Term Comp · Loi uniforme · Applications"
+		},
+		{
+			"id": "f3fa0aa7-9bae-4954-a354-a4bd3259c473",
+			"titre": "Term Comp · Coefficients binomiaux · Applications"
+		},
+		{
+			"id": "897ad1ed-53da-41bb-ba39-e312953b808d",
+			"titre": "Term Comp · Loi binomiale · Applications"
+		},
+		{
+			"id": "a1e91ea9-364a-4e6d-9228-856f90c1eec8",
+			"titre": "Term Comp · Loi binomiale · Problèmes"
+		},
+		{
+			"id": "9a24285b-3902-4b4d-8cea-981288729f67",
+			"titre": "Term Comp · Espérance et écart type · Applications"
+		},
+		{
+			"id": "7a4e8d37-c2ba-4efb-a961-5aebd06fef8e",
+			"titre": "Term Comp · Espérance et écart type · Problèmes"
+		},
+		{
+			"id": "59beba77-2949-4050-89fe-403b5fd7d818",
+			"titre": "Term Comp · Intervalle de fluctuation · Problèmes"
+		},
+		{
+			"id": "d75ec47b-266f-4bc7-bd9e-a28e6af68d02",
+			"titre": "Term Comp · Arbres et probabilités totales · Applications"
+		},
+		{
+			"id": "9ee84502-5367-49d1-96ce-6d21811c4bf1",
+			"titre": "Term Comp · Inverser le conditionnement · Applications"
+		},
+		{
+			"id": "1487aaed-81ee-4828-b37b-922195864f98",
+			"titre": "Term Comp · Inverser le conditionnement · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Écrire les couples ou les triplets formés avec plusieurs ensembles, et les compter",
