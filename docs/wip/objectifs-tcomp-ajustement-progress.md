@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : valider les paquets du groupe C.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -120,7 +120,7 @@ les n° 2 et 3) et `4f328c8c` (sa v2, trouver b, relève du n° 12) ; ils resten
 Un coup de pouce à ajouter : `a6cc7712`, `860f59fc`. Pas dans « Me tester » : `860f59fc` (deux cas seulement), `c8ab29ff` (la
 bonne réponse se reconnait à sa forme). Dans aucun paquet : `a7bd6deb` (Cours).
 
-**C. La droite des moindres carrés : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** 3 à créer, aucun coup de pouce à ajouter.
+**C. La droite des moindres carrés : validé par David le 2026-12-30.** 3 à créer, aucun coup de pouce à ajouter.
 
 9. Calculer la somme des carrés des écarts entre un nuage et une droite
    - M'entraîner et me tester, **1 à créer** : trois ou quatre points en tableau et l'équation d'une droite. Erreurs prévues : écarts
