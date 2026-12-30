@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nL'ensemble des solutions de l'inéquation $f(x)\\leqslant {{k}}$ est $S=?$.",
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)\\leqslant {{k}}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "x1",
@@ -89,7 +89,7 @@
 			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
 		},
 		{
-			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nL'ensemble des solutions de l'inéquation $f(x)> {{k}}$ est $S=?$.",
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)> {{k}}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "x1",
@@ -164,7 +164,7 @@
 			"hint": "Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
 		},
 		{
-			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nL'ensemble des solutions de l'inéquation $f(x)\\geqslant {{k}}$ est $S=?$.",
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```\n\nDe plus, $f({{p}})={{k}}$.\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)\\geqslant {{k}}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "p",

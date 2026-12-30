@@ -1,7 +1,7 @@
 /**
  * Mesure, au format iPhone, si la correction d'un modèle dépasse l'écran (formule coupée à droite),
  * sur 8 tirages par modèle d'un dossier (ids LOCAUX).
- *   pnpm tsx docs/wip/questions/objectifs-tspe-convexite/largeur.ts <port> <dossier>
+ *   pnpm tsx docs/wip/questions/objectifs-tcomp-continuite/largeur.ts <port> <dossier>
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { devices, webkit } from 'playwright';

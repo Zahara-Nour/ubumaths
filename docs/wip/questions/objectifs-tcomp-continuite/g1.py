@@ -5,7 +5,7 @@ def interp(txt,fx,a,errs,ch,ms,vs,steps,h,v='x',to='+\\infty',cond=()):
     return V(txt+"\n\n"+q+"\n\nCela signifie que :\n\n"+choix(ch),vs,[B(a,*errs),B('0',*[(str(i+1),l,m) for i,(l,m) in enumerate(ms)])],steps,h,{},cond)
 AUG=('Limite infinie',"Une limite infinie voudrait dire cela : relis la limite que tu as trouvée.")
 M('limites','O6b-interpreter-quotient',"Interpréter une limite : cas 3","Coût moyen, dilution : quotient, sans forme indéterminée.",'Limites de fonctions','TCOMP-378',2,75,[
- interp("Une entreprise fabrique des jouets. Quand elle en fabrique $x$, le coût moyen d'un jouet, en euros, est $C(x)={{a}}+\\dfrac{ {{b}} }{x}$.",'C(x)','{{a}}',
+ interp("Une entreprise fabrique des jouets. Quand elle en fabrique $x$, le coût moyen d'un jouet est égal à $C(x)={{a}}+\\dfrac{ {{b}} }{x}$ euros.",'C(x)','{{a}}',
   [('0','Constante oubliée',"C'est le quotient qui tend vers $0$ : il reste ${{a}}$."),(PI,'Quotient',"Un nombre fixe divisé par un nombre de plus en plus grand tend vers $0$.")],
   ["pour une très grosse production, un jouet coûte environ ${{a}}$ euros","pour une très grosse production, un jouet ne coûte presque rien","le coût moyen d'un jouet augmente sans limite","la production totale coûte environ ${{a}}$ euros"],
   [('Limite nulle',"Le coût moyen se rapproche de ${{a}}$ euros, pas de $0$."),AUG,('Coût total',"$C(x)$ est le coût moyen d'un seul jouet, pas le coût total.")],

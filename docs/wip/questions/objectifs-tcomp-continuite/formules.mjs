@@ -1,5 +1,5 @@
 // Contrôle des formules des aperçus (journaux de specs.sh) et des indices et messages des modèles.
-// Usage : LOGS=<dossier> node docs/wip/questions/objectifs-tspe-convexite/formules.mjs
+// Usage : LOGS=<dossier> node docs/wip/questions/objectifs-tcomp-continuite/formules.mjs
 import { validateLatex } from 'mathlive/ssr';
 import { readdirSync, readFileSync } from 'node:fs';
 const L = process.env.LOGS;

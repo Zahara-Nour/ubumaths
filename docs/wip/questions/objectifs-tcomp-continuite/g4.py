@@ -69,7 +69,7 @@ def tb27(xs,vals): return tab(', '.join(xs),(),['%s: %s, %s'%(x,v,p) for x,(v,p)
 hi=w('top','bottom'); lo=w('bottom','top')
 VT="Voici le tableau de variations d'une fonction $f$ continue sur $%s$.\n\n"
 Q27="Résoudre une inéquation avec un tableau de variations : cas %d"
-def rs(op,dom): return "\n\nL'ensemble des solutions de l'inéquation $f(x)"+op+" {{k}}$ est $S=?$."
+def rs(op,dom): return "\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)"+op+" {{k}}$.\n\n$S=?$"
 H27="Où la courbe passe-t-elle par la hauteur ${{k}}$ ? Suis les flèches pour savoir où elle est au-dessus, et où elle est en dessous."
 SE=lambda m:"Regarde le sens des flèches : de ce côté, $f(x)$ est {{if:w>0|plus %s|plus %s}} que ${{k}}$."%m
 def bord(l): return "L'inégalité est large : $f$ vaut ${{k}}$ à cet endroit, la borne est comprise." if l else "L'inégalité est stricte : $f$ vaut ${{k}}$ à cet endroit, la borne est exclue."
@@ -101,7 +101,7 @@ M('compter','O27b-fonction-qui-change-de-sens',Q27%2,"Fonction qui monte puis de
 C4={'x1':'-8..-3','d':'2..4','c':'eval:x1+d','g':'2..4','x2':'eval:c+g','w':'1|-1','y1':'-4..4','t':'3..7','u':'2..7','v':'1..4','m':'eval:y1+w*t','y2':'eval:m-w*u'}
 D4='[{{x1}};{{x2}}]'
 def tj(op1,op2,k,toujours,st,errs,cond=()):
-    return V(VT%I('{{x1}}','{{x2}}')+tb27(['{{x1}}','{{c}}','{{x2}}'],[('{{y1}}',lo),('{{m}}',hi),('{{y2}}',lo)])+"\n\nL'ensemble des solutions de l'inéquation $f(x)"+w(op1,op2)+" {{k}}$ est $S=?$.",{**C4,'k':k},[S(D4 if toujours else '\\emptyset',*errs)],st,"Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$.",{},cond)
+    return V(VT%I('{{x1}}','{{x2}}')+tb27(['{{x1}}','{{c}}','{{x2}}'],[('{{y1}}',lo),('{{m}}',hi),('{{y2}}',lo)])+"\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x)"+w(op1,op2)+" {{k}}$.\n\n$S=?$",{**C4,'k':k},[S(D4 if toujours else '\\emptyset',*errs)],st,"Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$.",{},cond)
 MX="{{if:w>0|Le maximum|Le minimum}} de $f$ est ${{m}}$"
 INV=lambda t:('\\emptyset' if t else D4,'Conclusion inverse',"Compare ${{k}}$ à ${{m}}$, {{if:w>0|la plus grande|la plus petite}} valeur de $f$.")
 M('compter','O27c-toujours-ou-jamais-vraie',Q27%3,"Inéquation toujours vraie ou jamais vraie.",GF+' > variations','TCOMP-234',2,60,[

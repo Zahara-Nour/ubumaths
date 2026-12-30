@@ -46,8 +46,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=u^2$ avec $u(x)=\\mathrm{e}^{x}{{b;+}}$ et $u'(x)=\\mathrm{e}^{x}$.",
-					"$f'=2\\,u'\\,u$, donc $f'(x)=2\\mathrm{e}^{x}\\left(\\mathrm{e}^{x}{{b;+}}\\right)$."
+					"$f=u^2$ avec $u(x)=\\mathrm{e}^{x}{{b;+}}$.",
+					"$u'(x)=\\mathrm{e}^{x}$ et $f'=2\\,u'\\,u$, donc $f'(x)=2\\mathrm{e}^{x}\\left(\\mathrm{e}^{x}{{b;+}}\\right)$."
 				]
 			},
 			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
@@ -85,8 +85,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=u^2$ avec $u(x)=\\mathrm{e}^{x}{{a;+}}x$ et $u'(x)=\\mathrm{e}^{x}{{a;+}}$.",
-					"$f'=2\\,u'\\,u$, donc $f'(x)=2\\left(\\mathrm{e}^{x}{{a;+}}\\right)\\left(\\mathrm{e}^{x}{{a;+}}x\\right)$."
+					"$f=u^2$ avec $u(x)=\\mathrm{e}^{x}{{a;+}}x$.",
+					"$u'(x)=\\mathrm{e}^{x}{{a;+}}$ et $f'=2\\,u'\\,u$, donc $f'(x)=2\\left(\\mathrm{e}^{x}{{a;+}}\\right)\\left(\\mathrm{e}^{x}{{a;+}}x\\right)$."
 				]
 			},
 			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
@@ -128,8 +128,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=u^2$ avec $u(x)=\\mathrm{e}^{ {{k}}x }{{b;+}}$ et $u'(x)={{k}}\\mathrm{e}^{ {{k}}x }$.",
-					"$f'=2\\,u'\\,u$, donc $f'(x)={{eval:2*k}}\\mathrm{e}^{ {{k}}x }\\left(\\mathrm{e}^{ {{k}}x }{{b;+}}\\right)$."
+					"$f=u^2$ avec $u(x)=\\mathrm{e}^{ {{k}}x }{{b;+}}$.",
+					"$u'(x)={{k}}\\mathrm{e}^{ {{k}}x }$ et $f'=2\\,u'\\,u$, donc $f'(x)={{eval:2*k}}\\mathrm{e}^{ {{k}}x }\\left(\\mathrm{e}^{ {{k}}x }{{b;+}}\\right)$."
 				]
 			},
 			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."

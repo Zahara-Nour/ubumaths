@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nL'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\leqslant|\\geqslant}} {{k}}$ est $S=?$.",
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\leqslant|\\geqslant}} {{k}}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "x1",
@@ -102,7 +102,7 @@
 			"hint": "Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$."
 		},
 		{
-			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nL'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\geqslant|\\leqslant}} {{k}}$ est $S=?$.",
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\geqslant|\\leqslant}} {{k}}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "x1",
@@ -185,7 +185,7 @@
 			"hint": "Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$."
 		},
 		{
-			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nL'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\leqslant|\\geqslant}} {{k}}$ est $S=?$.",
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|\\leqslant|\\geqslant}} {{k}}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "x1",
@@ -273,7 +273,7 @@
 			"hint": "Quelle est la plus grande valeur prise par $f$ ? et la plus petite ? Compare-les à ${{k}}$."
 		},
 		{
-			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nL'ensemble des solutions de l'inéquation $f(x){{if:w>0|>|<}} {{k}}$ est $S=?$.",
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x2}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{c}}, {{x2}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  {{x2}}: {{y2}}, {{if:w>0|bottom|top}}\n```\n\nOn note $S$ l'ensemble des solutions de l'inéquation $f(x){{if:w>0|>|<}} {{k}}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "x1",

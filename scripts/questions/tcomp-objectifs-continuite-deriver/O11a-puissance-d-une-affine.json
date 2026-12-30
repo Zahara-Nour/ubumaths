@@ -55,7 +55,7 @@
 			"correction": {
 				"steps": [
 					"$f(x)=g({{a}}x{{b;+}})$ avec $g(X)=X^{ {{n}} }$ et $g'(X)={{n}}X^{ {{eval:n-1}} }$.",
-					"On multiplie par ${{a}}$ : $f'(x)={{a;()}}\\times {{n}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$."
+					"On multiplie par ${{a}}$ : $f'(x)={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$."
 				]
 			},
 			"hint": "Repère la fonction appliquée à ${{a}}x{{b;+}}$, dérive-la, puis multiplie par le coefficient de $x$."

@@ -50,8 +50,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=u^2$ avec $u(x)={{a}}x^2{{b;+}}$ et $u'(x)={{eval:2*a}}x$.",
-					"$f'=2\\,u'\\,u$, donc $f'(x)={{eval:4*a}}x\\left({{a}}x^2{{b;+}}\\right)$."
+					"$f=u^2$ avec $u(x)={{a}}x^2{{b;+}}$.",
+					"$u'(x)={{eval:2*a}}x$ et $f'=2\\,u'\\,u$, donc $f'(x)={{eval:4*a}}x\\left({{a}}x^2{{b;+}}\\right)$."
 				]
 			},
 			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
@@ -93,8 +93,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=u^2$ avec $u(x)=x^2{{b;+}}x{{c;+}}$ et $u'(x)=2x{{b;+}}$.",
-					"$f'=2\\,u'\\,u$, donc $f'(x)=2\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)$."
+					"$f=u^2$ avec $u(x)=x^2{{b;+}}x{{c;+}}$.",
+					"$u'(x)=2x{{b;+}}$ et $f'=2\\,u'\\,u$, donc $f'(x)=2\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)$."
 				]
 			},
 			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."
@@ -132,8 +132,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=u^2$ avec $u(x)=x^3{{b;+}}$ et $u'(x)=3x^2$.",
-					"$f'=2\\,u'\\,u$, donc $f'(x)=6x^2\\left(x^3{{b;+}}\\right)$."
+					"$f=u^2$ avec $u(x)=x^3{{b;+}}$.",
+					"$u'(x)=3x^2$ et $f'=2\\,u'\\,u$, donc $f'(x)=6x^2\\left(x^3{{b;+}}\\right)$."
 				]
 			},
 			"hint": "Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$."

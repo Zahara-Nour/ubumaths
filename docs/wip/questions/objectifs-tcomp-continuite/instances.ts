@@ -1,7 +1,7 @@
 /**
  * Relève les instances générées par l'API pour tous les modèles d'un dossier (ids LOCAUX), 30 graines
  * chacun : indices et messages d'erreur avec leurs valeurs, que les aperçus ne montrent pas.
- *   pnpm tsx docs/wip/questions/objectifs-tspe-convexite/instances.ts <port> <dossier> <fichier .txt>
+ *   pnpm tsx docs/wip/questions/objectifs-tcomp-continuite/instances.ts <port> <dossier> <fichier .txt>
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webkit } from 'playwright';

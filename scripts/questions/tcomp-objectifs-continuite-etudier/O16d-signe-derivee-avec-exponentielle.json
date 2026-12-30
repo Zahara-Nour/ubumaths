@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une fonction $f$ est dérivable sur $\\mathbb{R}$, et sa dérivée est $f'(x)=\\left({{a}}x{{eval:-a*r;+}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
+			"statement": "Une fonction $f$ dérivable sur $\\mathbb{R}$ a pour dérivée $f'(x)=\\left({{a}}x{{eval:-a*r;+}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -58,7 +58,7 @@
 			"hint": "Une exponentielle est toujours strictement positive : cherche le signe de l'autre facteur."
 		},
 		{
-			"statement": "Une fonction $f$ est dérivable sur $\\mathbb{R}$, et sa dérivée est $f'(x)=\\left({{eval:s*x^2-s*(p+q)*x+s*p*q}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: ?{{if:s>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: ?{{if:-s>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: ?{{if:s>0|+|-}}\n```",
+			"statement": "Une fonction $f$ dérivable sur $\\mathbb{R}$ a pour dérivée $f'(x)=\\left({{eval:s*x^2-s*(p+q)*x+s*p*q}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: ?{{if:s>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: ?{{if:-s>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: ?{{if:s>0|+|-}}\n```",
 			"variables": [
 				{
 					"name": "x",
@@ -127,7 +127,7 @@
 			"hint": "Une exponentielle est toujours strictement positive : cherche le signe de l'autre facteur."
 		},
 		{
-			"statement": "Une fonction $f$ est dérivable sur $\\mathbb{R}$, et sa dérivée est $f'(x)={{a}}\\left(\\mathrm{e}^{ x{{eval:-r;+}} }-1\\right)$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
+			"statement": "Une fonction $f$ dérivable sur $\\mathbb{R}$ a pour dérivée $f'(x)={{a}}\\left(\\mathrm{e}^{ x{{eval:-r;+}} }-1\\right)$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
 			"variables": [
 				{
 					"name": "a",

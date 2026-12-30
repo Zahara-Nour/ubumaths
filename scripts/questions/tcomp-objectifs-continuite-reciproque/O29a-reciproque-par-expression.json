@@ -33,7 +33,7 @@
 					"expression": "eval:a*t+b"
 				}
 			],
-			"conditions": ["y != 0", "a*y+b != 0"],
+			"conditions": ["y != 0", "y != t", "a*y+b != 0"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{t}}",

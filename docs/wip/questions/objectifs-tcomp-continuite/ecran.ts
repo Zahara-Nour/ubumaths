@@ -1,7 +1,7 @@
 /**
  * Photographie chaque variation des modèles d'un dossier (fichiers avec leur id LOCAL) au format
  * iPhone, dans l'aperçu admin du serveur de dev : la question, puis la correction (« En classe »).
- *   pnpm tsx docs/wip/questions/objectifs-tspe-convexite/ecran.ts <port> <dossier> <sortie>
+ *   pnpm tsx docs/wip/questions/objectifs-tcomp-continuite/ecran.ts <port> <dossier> <sortie>
  */
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { devices, webkit } from 'playwright';

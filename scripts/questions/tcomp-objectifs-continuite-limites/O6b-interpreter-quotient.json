@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une entreprise fabrique des jouets. Quand elle en fabrique $x$, le coût moyen d'un jouet, en euros, est $C(x)={{a}}+\\dfrac{ {{b}} }{x}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}C(x)=?$\n\nCela signifie que :\n\n```choix\n- pour une très grosse production, un jouet coûte environ ${{a}}$ euros\n- pour une très grosse production, un jouet ne coûte presque rien\n- le coût moyen d'un jouet augmente sans limite\n- la production totale coûte environ ${{a}}$ euros\n```",
+			"statement": "Une entreprise fabrique des jouets. Quand elle en fabrique $x$, le coût moyen d'un jouet est égal à $C(x)={{a}}+\\dfrac{ {{b}} }{x}$ euros.\n\n$\\displaystyle\\lim_{x\\to+\\infty}C(x)=?$\n\nCela signifie que :\n\n```choix\n- pour une très grosse production, un jouet coûte environ ${{a}}$ euros\n- pour une très grosse production, un jouet ne coûte presque rien\n- le coût moyen d'un jouet augmente sans limite\n- la production totale coûte environ ${{a}}$ euros\n```",
 			"variables": [
 				{
 					"name": "a",

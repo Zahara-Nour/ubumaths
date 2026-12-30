@@ -1,16 +1,18 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 3, 27 modèles à écrire
+status: étape 3, 27 modèles écrits, à créer en prod
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : liste (30 objectifs) et tous les paquets validés le 2026-12-30 ; étape 3 commencée.
-- **Prochaine action** : étape 3, écrire les 27 modèles neufs.
-- **En attente de David** : rien.
+- **État** : liste (30 objectifs) et paquets validés le 2026-12-30 ; les 27 modèles neufs sont écrits
+  (`scripts/questions/tcomp-objectifs-continuite-*`), specs vertes, toutes les variations vues à l'écran (iPhone).
+- **Prochaine action** : PR des modèles, puis création des brouillons en prod par David, ids commités, migration de
+  rangement, relecture dans `/dev/modeles`, publication ; ensuite étape 4 (fichier des objectifs).
+- **En attente de David** : rien avant le merge de la PR des modèles.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 

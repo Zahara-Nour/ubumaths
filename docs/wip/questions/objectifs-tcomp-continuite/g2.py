@@ -9,7 +9,7 @@ H11="Repère la fonction appliquée à $"+af+"$, dérive-la, puis multiplie par 
 AO=lambda r:(r,'Coefficient de x oublié',"Il manque un facteur : multiplie par ${{a}}$, le coefficient de $x$.")
 M('deriver','O11a-puissance-d-une-affine',T%4,"Puissance de ax + b.",FC,'TCOMP-341',1,60,[
  der(AF+'^{ {{n}} }','{{eval:n*a}}'+AF+'^{ {{eval:n-1}} }',[AO('{{n}}'+AF+'^{ {{eval:n-1}} }'),('{{a}}'+AF+'^{ {{eval:n-1}} }','n oublié',"L'exposant ${{n}}$ passe en facteur."),('{{eval:n*a}}'+AF+'^{ {{n}} }','Exposant non baissé',"L'exposant baisse de $1$ quand on dérive.")],{**AB,'n':'3..6'},
-  ["$f(x)=g("+af+")$ avec $g(X)=X^{ {{n}} }$ et $g'(X)={{n}}X^{ {{eval:n-1}} }$.","On multiplie par ${{a}}$ : $f'(x)={{a;()}}\\times {{n}}"+AF+"^{ {{eval:n-1}} }={{eval:n*a}}"+AF+"^{ {{eval:n-1}} }$."],H11),
+  ["$f(x)=g("+af+")$ avec $g(X)=X^{ {{n}} }$ et $g'(X)={{n}}X^{ {{eval:n-1}} }$.","On multiplie par ${{a}}$ : $f'(x)={{eval:n*a}}"+AF+"^{ {{eval:n-1}} }$."],H11),
  der('{{k}}'+AF+'^{ {{n}} }','{{eval:k*n*a}}'+AF+'^{ {{eval:n-1}} }',[AO('{{eval:k*n}}'+AF+'^{ {{eval:n-1}} }'),('{{eval:n*a}}'+AF+'^{ {{eval:n-1}} }','Facteur oublié',"Le facteur ${{k}}$ reste devant quand on dérive."),('{{eval:k*n*a}}'+AF+'^{ {{n}} }','Exposant non baissé',"L'exposant baisse de $1$ quand on dérive.")],{**AB,'n':'3..5','k':'2..4;±'},
   ["$f(x)=g("+af+")$ avec $g(X)={{k}}X^{ {{n}} }$ et $g'(X)={{eval:k*n}}X^{ {{eval:n-1}} }$.","On multiplie par ${{a}}$ : $f'(x)={{eval:k*n*a}}"+AF+"^{ {{eval:n-1}} }$."],H11)],LIBRE)
 DI='sur $'+w('\\left]{{eval:-b/a}}\\,;+\\infty\\right[','\\left]-\\infty\\,;{{eval:-b/a}}\\right[','a')+'$'
@@ -24,7 +24,7 @@ H13="Repère $u$, calcule $u'(x)$, puis utilise $\\left(u^2\\right)'=2\\,u'\\,u$
 def carre(u,up,rep,sans2,vs,cond=()):
     U='\\left('+u+'\\right)'; UP_=up if up.startswith('\\left(') else '\\left('+up+'\\right)'; nu=up.replace('\\left(','').replace('\\right)','')
     return der(U+'^2',rep+U,[('2'+U,"u′ oublié","Il manque le facteur $u'(x)$ : $\\left(u^2\\right)'=2\\,u'\\,u$."),(sans2+U,'2 oublié',"Il manque le facteur $2$ : $\\left(u^2\\right)'=2\\,u'\\,u$."),(UP_+'^2','Carré de la dérivée',"On ne dérive pas sous le carré : $\\left(u^2\\right)'=2\\,u'\\,u$.")],vs,
-     ["$f=u^2$ avec $u(x)="+u+"$ et $u'(x)="+nu+"$.","$f'=2\\,u'\\,u$, donc $f'(x)="+rep+U+"$."],H13,cond)
+     ["$f=u^2$ avec $u(x)="+u+"$.","$u'(x)="+nu+"$ et $f'=2\\,u'\\,u$, donc $f'(x)="+rep+U+"$."],H13,cond)
 e_=e+'^{x}'
 M('deriver','O13a-carre-d-un-polynome',T%6,"Carré d'un polynôme.",FC,'TCOMP-343',2,75,[
  carre('{{a}}x^2{{b;+}}','{{eval:2*a}}x','{{eval:4*a}}x','{{eval:2*a}}x',{'a':'2..5;±','b':'1..9;±'}),

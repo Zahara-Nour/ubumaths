@@ -2,7 +2,7 @@ from lib import *
 # Étudier une fonction (O16, O17, O18)
 opp=lambda r:('{{eval:-%s}}'%r,'Signe',"Résous l'équation $f'(x)=0$ : attention au signe.")
 def der(fp,t,bl,vs,j,st,cond=(),extra=()):
-    return V("Une fonction $f$ est dérivable sur $\\mathbb{R}$, et sa dérivée est $f'(x)="+fp+"$.\n\nComplète le tableau de signes de $f'(x)$.\n\n"+t,vs,bl,st+[sol(t)],"Une exponentielle est toujours strictement positive : cherche le signe de l'autre facteur.",{},cond,j,extra)
+    return V("Une fonction $f$ dérivable sur $\\mathbb{R}$ a pour dérivée $f'(x)="+fp+"$.\n\nComplète le tableau de signes de $f'(x)$.\n\n"+t,vs,bl,st+[sol(t)],"Une exponentielle est toujours strictement positive : cherche le signe de l'autre facteur.",{},cond,j,extra)
 def sg1(r,c): return tab('-inf, ?{{%s}}, +inf'%r,[("f'(x)",['-inf,{{%s}}: ?'%r+s_('-(%s)'%c),'{{%s}}: z'%r,'{{%s}},+inf: ?'%r+s_(c)])])
 POS="Une exponentielle est toujours strictement positive"
 AV=lambda c:"{{if:%s>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}}"%c
