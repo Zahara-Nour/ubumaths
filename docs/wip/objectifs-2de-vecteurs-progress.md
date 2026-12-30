@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : proposer les paquets du groupe « Longueurs et milieux », puis des deux suivants (groupes 1 à 3 validés).
-- **En attente de David** : la validation des paquets du groupe « Longueurs et milieux ».
+- **Prochaine action** : proposer les paquets du groupe « Colinéarité », puis du dernier (groupes 1 à 4 validés).
+- **En attente de David** : la validation des paquets du groupe « Colinéarité, alignement, parallélisme ».
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -180,7 +180,7 @@ Pas pris : `89f3b8dd` et `35f4b5cb` (3e, questions de méthode), `d4db2207` et `
 
 `5a97d95a` sert aussi aux Préparations de 1re et de Tle spé : rien à y modifier.
 
-**Longueurs et milieux : proposé le 2026-12-30, à valider.** 9 modèles à créer.
+**Longueurs et milieux : validé par David le 2026-12-30.** 9 modèles à créer.
 
 16. Calculer la norme d'un vecteur
     - M'entraîner : `cf08f061`, O16a, O16b.
@@ -202,3 +202,31 @@ Pas pris : `89f3b8dd` et `35f4b5cb` (3e, questions de méthode), `d4db2207` et `
       longueurs manquent ; O20c, triangle ou quadrilatère dans un repère.
 
 `cf08f061`, `576e8aed` et `59f818c4` servent aussi aux Préparations de 1re spé, `11bce2bf` à des grands prix : rien à y modifier.
+
+**Colinéarité, alignement, parallélisme : proposé le 2026-12-30, à valider.** 8 modèles à créer.
+
+Les questions « oui ou non » publiées se réussissent une fois sur deux au hasard : « Me tester » fait cocher **toutes** les bonnes
+réponses d'une liste.
+
+21. Calculer le déterminant de deux vecteurs
+    - M'entraîner : `930711ec`, O21a, O21b.
+    - Me tester, à créer, même énoncé : O21a, vecteurs donnés par leurs coordonnées, signes variés ; O21b, vecteurs donnés par
+      des points.
+22. Dire si deux vecteurs sont colinéaires avec leurs coordonnées
+    - M'entraîner : `84227334`, O22a, O22b.
+    - Me tester, à créer, « coche tous les vecteurs colinéaires à u » : O22a, coordonnées entières, zéro compris ; O22b,
+      coordonnées en fractions ou en décimaux.
+23. Dire si trois points sont alignés
+    - M'entraîner : `6514d084`, O23a.
+    - Me tester, à créer : O23a, « coche tous les points alignés avec A et B ».
+24. Dire si deux droites sont parallèles
+    - M'entraîner : `f53ad892`, O24a.
+    - Me tester, à créer : O24a, quatre points donnés, « coche toutes les affirmations vraies » ((AB) et (CD) parallèles, (AC)
+      et (BD)…, aucune).
+25. Trouver une coordonnée
+    - M'entraîner : `84227334`, `6514d084`, `f53ad892`, O25a, O25b.
+    - Me tester, à créer : O25a, pour que deux vecteurs soient colinéaires ; O25b, pour que trois points soient alignés ou deux
+      droites parallèles.
+
+`6514d084` et `f53ad892` servent aussi au chapitre `2de-droites`, `84227334` et `6514d084` à la Préparation de Tle spé : rien à y
+modifier. Pas pris : `2533b84a`, `7a3b209d`, `6564c2bf` (chapitre `2de-droites`).
