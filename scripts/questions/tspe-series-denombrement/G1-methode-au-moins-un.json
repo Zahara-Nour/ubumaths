@@ -49,7 +49,7 @@
 			"hint": "« Au moins un » réunit beaucoup de cas (un, deux, trois…). Son contraire, lui, n'en a qu'un."
 		},
 		{
-			"statement": "On tire simultanément $5$ cartes d'un jeu de $32$ cartes. On veut compter les mains qui contiennent **au moins un as**. Sans calculer : quelle démarche suivre ?\n\n```choix\n- compter tous les mains, puis retirer ceux qui n'ont aucun as\n- compter seulement les mains qui n'ont aucun as\n- choisir d'abord un as, puis les $4$ autres cartes parmi les $31$ restantes\n- compter les mains qui ont exactement un as\n```",
+			"statement": "On tire simultanément $5$ cartes d'un jeu de $32$ cartes. On veut compter les mains qui contiennent **au moins un as**. Sans calculer : quelle démarche suivre ?\n\n```choix\n- compter toutes les mains, puis retirer celles qui n'ont aucun as\n- compter seulement les mains qui n'ont aucun as\n- choisir d'abord un as, puis les $4$ autres cartes parmi les $31$ restantes\n- compter les mains qui ont exactement un as\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
