@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont écrits (dossiers
-  `scripts/questions/2de-objectifs-probabilites-{calculer,simulations,conditionnelles,arbres,depistage}`), specs vertes, simulés
-  contre la prod, vus à l'écran au format iPhone. Coups de pouce de `994437aa` et `5676627b` (publiés) dans le dossier `…-publies`.
-  Rien n'est écrit en prod.
-- **Prochaine action** : PR des fichiers mergée (#4899). David crée les brouillons (`create-questions.ts --dir … --publier`, cinq
-  dossiers) ; commiter les `id` ; migration de rangement et migration de contenu des deux publiés ; relecture dans `/dev/modeles`.
-- **En attente de David** : la création des brouillons (commande donnée le 2026-12-30).
+- **État** : 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont en prod, en brouillon (#4899), `id`
+  dans les JSON des dossiers `scripts/questions/2de-objectifs-probabilites-{calculer,simulations,conditionnelles,arbres,depistage}`.
+  Deux migrations prêtes : `20261230154821` (nœud et point des 47) et `20261230154757` (coups de pouce de `994437aa` et
+  `5676627b`, publiés).
+- **Prochaine action** : PR des migrations mergée → lister les migrations en attente, `pnpm db:migrate`, vérifier en prod ; donner
+  à David les adresses de relecture `/dev/modeles` ; publication (simuler `publier-lot.ts` d'abord), puis étape 4 du skill.
+- **En attente de David** : la relecture des 47 modèles, après la migration.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
