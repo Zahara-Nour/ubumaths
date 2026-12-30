@@ -9,7 +9,7 @@ status: étape 4, 27 modèles publiés, objectifs à écrire en prod
 ## Reprendre ici
 
 - **État** : 27 modèles neufs publiés en prod par David (2026-12-30, 27/27 relus en base). Le fichier
-  `scripts/objectifs/chapitres/T_COMP-continuite.json` (30 objectifs, 165 modèles) est prêt, PR en cours de merge.
+  `scripts/objectifs/chapitres/T_COMP-continuite.json` (30 objectifs, 165 modèles) est sur `main` (#4910 mergée).
 - **Prochaine action** : après l'écriture, vérifier en base (nombre, groupes, ordre, section, 0 modèle non publié) et relancer
   sans `--publier` (« conformes »). Puis étape 5 : 14 séries candidates (12 Applications, 2 Problèmes) ; `seriesRemplacees` reste
   vide tant que David n'a pas donné son accord.
@@ -17,7 +17,7 @@ status: étape 4, 27 modèles publiés, objectifs à écrire en prod
   `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-continuite.json --publier`.
 - **Pas revu à l'écran** : les textes raccourcis après l'essai (O6b, O11a, O13a/b, O16d, O27a-c) ; largeur remesurée seulement.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
-- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-fichier`, branche `feat/objectifs-tcomp-continuite-fichier`.
+- **Worktree** : aucun (retiré au merge de #4910) ; en créer un pour l'étape 5.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objectifs-tspe-continuite-progress.md).
