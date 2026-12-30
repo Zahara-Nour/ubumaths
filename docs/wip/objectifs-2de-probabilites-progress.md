@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : proposer les paquets du groupe « Probabilités conditionnelles ».
-- **En attente de David** : rien.
+- **Prochaine action** : après la validation, les paquets du groupe « Arbres pondérés ».
+- **En attente de David** : valider les paquets du groupe « Probabilités conditionnelles ».
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -165,3 +165,35 @@ et une comparaison d'urnes ; sert en Terminale), `776c4918` (A privé de B), `0a
 `while` ; sert en Terminale complémentaire), `82607a3c` (moyenne, effectif, maximum), `c7928fc7` (3e, mêle 9 et 12),
 `478b0a73` et `b13443bb` (vrai ou faux de cours). `302655b9`, `84f79eda`, `57d6c759` (3e) et `7953dcfc` (1re techno) servent
 ailleurs : ne pas y toucher.
+
+**Probabilités conditionnelles : proposé le 2026-12-30, pas encore validé.** 6 modèles à créer. Pour 13, 15, 16 et 19, ce
+sont les paquets de 1re spé, tous de niveau 2de, à deux modèles près (voir les écartés).
+
+13. Quelle probabilité décrit une phrase ou un pourcentage
+    - M'entraîner : `73bbca44`, `406224a9`.
+    - Me tester : `f6af5e47`, `a694b7f7`, `d641fc64`.
+14. Dire par une phrase ce que signifie une notation
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer, choisir la phrase juste : P(A ∩ B), P_A(B) ou P_B(A) ; avec un évènement contraire (P(Ā), P_A(B̄)).
+15. P(A ∩ B) quand je connais P_A(B)
+    - M'entraîner : `8513366b`, `15216ac9`.
+    - Me tester : `c199622b`, `e4e08488`.
+16. P_A(B) quand je connais P(A ∩ B)
+    - M'entraîner : `462d5ee0`, `e0517333`.
+    - Me tester : `77dbd7ee`, `cd9bec57`.
+17. Construire un tableau croisé d'effectifs
+    - M'entraîner : `23ceafb0`, et les deux modèles neufs.
+    - Me tester, à créer : l'énoncé donne des effectifs ; il donne des pourcentages « parmi » (erreur : pourcentage pris sur
+      le total général).
+18. P(A) ou P(A ∩ B) dans un tableau croisé
+    - M'entraîner : `cf548ea1`, et les deux modèles neufs.
+    - Me tester, à créer : probabilité d'un évènement, total de ligne ou de colonne à calculer ; probabilité de « A et B »
+      (erreur : diviser par le total de la ligne).
+19. Probabilité conditionnelle dans un tableau croisé
+    - M'entraîner : `2745226e`, `4016b05c`, `77d6fedc`.
+    - Me tester : `f3e68e4b`, `9afaf63d`, `95da97a4`.
+
+Écartés : `31096bae` (une variation sur cinq mêle traduction et calculs longs ; une autre est de l'objectif 14), `289a085b`
+(mêle 15 et 16), `f1a41dfa` (cours ; à revoir au groupe « Arbres pondérés »), `2c0bc696` (3e, « ou »), `d4e19afb` et
+`6fc7ef68` (chapitre `2de-tableaux-croises`). `23b6bb77` et `94b22887` (tests de dépistage) : à revoir au dernier groupe.
+Aucun modèle publié n'est modifié.
