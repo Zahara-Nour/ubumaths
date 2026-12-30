@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : valider les paquets du groupe D.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -140,7 +140,7 @@ bonne réponse se reconnait à sa forme). Dans aucun paquet : `a7bd6deb` (Cours)
 `grades` sans `T_COMP` : `b77b1738`, `4d16a1fa`, `6c84d34c`, `3f955032` (`1_GEN`). Dans aucun paquet : `f88cc70d` et `43f1fd84`
 (`T_TECHNO`, mélangent calcul, Python et tableur), `48e2e682` (Cours), `726c15b3` (Méthodes), `582f94b1` (démonstration).
 
-**D. Prévoir avec une droite : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** 1 à créer, aucun coup de pouce à ajouter.
+**D. Prévoir avec une droite : validé par David le 2026-12-30.** 1 à créer, aucun coup de pouce à ajouter.
 
 14. Estimer une valeur à l'aide d'une droite d'ajustement
     - M'entraîner et me tester : valeur de x donnée, `aacc47ec` ; année donnée, il faut trouver son rang, `5bf714b2`.
