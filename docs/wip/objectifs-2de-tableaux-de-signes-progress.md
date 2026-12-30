@@ -14,7 +14,7 @@ _Mis à jour le 2026-12-30._
   fichiers ouverte. Specs, simulation et mesure de largeur vertes.
 - **Prochaine action** : PR mergée, puis brouillons en prod (David), ids dans les JSON, migration de rangement, relecture.
 - **En attente de David** : lancer la création des brouillons, une fois la PR mergée.
-- **Pièges en cours** : ids écrits → ne plus relancer `g1.py` à `g3.py` (ils les effacent). `largeur.ts` du lot ignore les tableaux
+- **Pièges en cours** : ids écrits → ne plus relancer `g1.py` à `g3.py` (ils les effacent). `largeur.ts` (lot des statistiques) ignore les tableaux
   de signes : au-delà d'une valeur, ils défilent sur téléphone (comportement voulu du composant).
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
 
@@ -185,7 +185,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 ## Étape 3 : les modèles (2026-12-30)
 
-- Scripts : `docs/wip/questions/objectifs-2de-signes/` (`socle.py`, `g1.py` à `g3.py`, `essai.sh`, `largeur.ts`). Dossiers :
+- Scripts : `docs/wip/questions/objectifs-2de-signes/` (`socle.py`, `g1.py` à `g3.py`, `essai.sh`). Dossiers :
   `scripts/questions/2de-objectifs-signes-dresser` (14), `-produit` (10), `-quotient` (13) ; 577 specs, 128 variations.
 - Vu au format iPhone (base locale) : les 128 variations photographiées, énoncé et correction, sans formule en erreur ; une
   soixantaine d'images lues. Aucune réponse n'a été tapée à la main dans le navigateur : les réponses sont jugées par les specs.
