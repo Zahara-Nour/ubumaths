@@ -24,6 +24,8 @@ N2 = ('2',)
 
 def v(x):
     """Gabarit d'une valeur : `v('a')` → `{{a}}`, `v('a+1')` → `{{eval:a+1}}`."""
+    if x.isdigit():
+        return x
     return '{{%s}}' % x if x.isalnum() else '{{eval:%s}}' % x
 
 

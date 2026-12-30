@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "2-227"
+	},
+	"title": "Écrire une boucle while : cas 1",
+	"description": "Compter les étapes jusqu'à dépasser un seuil.",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Une culture contient $500$ bactéries. Leur nombre double chaque heure.\n\nÉcris la fonction `heures(s)` qui renvoie le nombre d'heures au bout duquel il y a strictement plus de `s` bactéries. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: heures\ndepart: |\n  def heures(s):\n      ...\nsolution: |\n  def heures(s):\n      b = 500\n      n = 0\n      while b <= s:\n          b = 2 * b\n          n = n + 1\n      return n\nessais: heures(100) ; heures(500) ; heures(1500) ; heures(4000) ; heures(100000)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`b` est le nombre de bactéries, `n` le nombre d'heures.",
+					"On continue tant qu'il n'y a pas strictement plus de `s` bactéries : `while b <= s`."
+				]
+			},
+			"hint": "Il faut deux variables : la quantité qui change et le nombre d'étapes. Tant que le but n'est pas atteint, on continue."
+		},
+		{
+			"statement": "On a $300~\\unit{€}$ dans une tirelire. On ajoute $40~\\unit{€}$ chaque mois.\n\nÉcris la fonction `mois(s)` qui renvoie le nombre de mois nécessaires pour avoir au moins `s` euros. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: mois\ndepart: |\n  def mois(s):\n      ...\nsolution: |\n  def mois(s):\n      t = 300\n      n = 0\n      while t < s:\n          t = t + 40\n          n = n + 1\n      return n\nessais: mois(200) ; mois(300) ; mois(330) ; mois(420) ; mois(1000)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`t` est la somme dans la tirelire, `n` le nombre de mois.",
+					"On continue tant qu'il y a moins de `s` euros : `while t < s`."
+				]
+			},
+			"hint": "Il faut deux variables : la quantité qui change et le nombre d'étapes. Tant que le but n'est pas atteint, on continue."
+		},
+		{
+			"statement": "Des nénuphars couvrent $2$ m² d'un étang. Chaque semaine, la surface couverte triple.\n\nÉcris la fonction `semaines(a)` qui renvoie le nombre de semaines au bout duquel la surface couverte est d'au moins `a` mètres carrés. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: semaines\ndepart: |\n  def semaines(a):\n      ...\nsolution: |\n  def semaines(a):\n      c = 2\n      n = 0\n      while c < a:\n          c = 3 * c\n          n = n + 1\n      return n\nessais: semaines(1) ; semaines(2) ; semaines(18) ; semaines(50) ; semaines(1000)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`c` est la surface couverte, `n` le nombre de semaines.",
+					"On continue tant que la surface est plus petite que `a` : `while c < a`."
+				]
+			},
+			"hint": "Il faut deux variables : la quantité qui change et le nombre d'étapes. Tant que le but n'est pas atteint, on continue."
+		}
+	]
+}

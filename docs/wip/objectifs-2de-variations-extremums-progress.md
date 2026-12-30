@@ -10,10 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets des 5 groupes validés ; 42 modèles à écrire, aucun écrit.
-- **Prochaine action** : étape 3 : écrire les 42 modèles, un dossier par groupe, en commençant par le groupe 1.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
+- **État** : listes et paquets validés ; les 42 modèles sont écrits (5 dossiers `scripts/questions/2de-objectifs-variations-*`,
+  112 variations, 486 specs vertes), rien en base.
+- **Prochaine action** : PR des fichiers mergée, puis David crée les brouillons (`create-questions.ts --publier`, un dossier à la
+  fois) ; commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication.
+- **En attente de David** : la création des brouillons, une fois la PR mergée.
+- **Pièges en cours** : une fois les ids écrits, ne plus relancer `g1.py` à `g5.py`. Une plage `a..b;pas` n'est pas comprise par le
+  générateur (le pas est ignoré) : écrire la liste `50|100|150`.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
 Démarche : skill `/objectifs-chapitre`.
@@ -209,3 +212,12 @@ du programme de 2de.
 - `7c711c94`, `5a0a2ea8` et `a7917d8c` servent déjà dans « notion de fonction » (n° 25 et 26) : seulement pour s'entraîner ici.
 - Pas pris : `6a656dff` et `e4784c78` (une variation avec `while` parmi d'autres) ; `bcc687bb`, `2806f748`, `66cd841d`,
   `76ada660`, `92efdd46` (autres notions) ; `d01cf16b` (approfondissement).
+
+## Étape 3 : les modèles (écrits le 2026-12-30)
+
+- Scripts : `docs/wip/questions/objectifs-2de-variations/` (`socle.py`, `g1.py` à `g5.py`, `essai.sh`, `essai-python.ts`).
+- Contrôles : specs vertes, 0 problème à la sonde des courbes, simulation de création verte.
+- Les 112 variations regardées au format iPhone, énoncé et début du corrigé (la photo coupe les corrigés longs).
+- O23a et O23b n'ont pas de specs : 30 programmes joués dans le navigateur (6 solutions, 6 variantes justes, 18 programmes
+  faux), 30 verdicts attendus.
+- Un tableau de variations à quatre valeurs se fait défiler sur téléphone (dernière colonne cachée au départ).
