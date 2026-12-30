@@ -1,20 +1,23 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 3, 27 brouillons en prod, à ranger puis à relire
+status: étape 4, 27 modèles publiés, objectifs à écrire en prod
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : liste (30 objectifs) et paquets validés le 2026-12-30 ; les 27 modèles neufs sont écrits
-  (`scripts/questions/tcomp-objectifs-continuite-*`), specs vertes, toutes les variations vues à l'écran (iPhone).
-- **Prochaine action** : les 27 brouillons sont en prod (ids commités) ; migration de rangement `20261230154736` à merger puis
-  `pnpm db:migrate`, relecture dans `/dev/modeles`, publication par David (`publier-lot.ts`) ; ensuite étape 4.
-- **En attente de David** : relire les 27 modèles dans `/dev/modeles` une fois la migration appliquée.
+- **État** : 27 modèles neufs publiés en prod par David (2026-12-30, 27/27 relus en base). Le fichier
+  `scripts/objectifs/chapitres/T_COMP-continuite.json` (30 objectifs, 165 modèles) est prêt, PR en cours de merge.
+- **Prochaine action** : après l'écriture, vérifier en base (nombre, groupes, ordre, section, 0 modèle non publié) et relancer
+  sans `--publier` (« conformes »). Puis étape 5 : 14 séries candidates (12 Applications, 2 Problèmes) ; `seriesRemplacees` reste
+  vide tant que David n'a pas donné son accord.
+- **En attente de David** : depuis le dépôt principal à jour,
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-continuite.json --publier`.
+- **Pas revu à l'écran** : les textes raccourcis après l'essai (O6b, O11a, O13a/b, O16d, O27a-c) ; largeur remesurée seulement.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
-- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-ids`, branche `feat/objectifs-tcomp-continuite-ids`.
+- **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite-fichier`, branche `feat/objectifs-tcomp-continuite-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objectifs-tspe-continuite-progress.md).
