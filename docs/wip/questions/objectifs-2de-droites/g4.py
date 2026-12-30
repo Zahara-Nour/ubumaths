@@ -34,8 +34,8 @@ YA = 'Ordonnée de A prise pour p', 'Tu as pris l\'ordonnée de A comme ordonné
 def deux_points(variables, conditions):
     m, p = 'dy/dx', 'ya-dy/dx*xa'
     return variation(E15, [*XY, *variables, var('xb', 'eval:xa+dx'), var('yb', 'eval:ya+dy')],
-                     [equation(passant('dx', 'dy'), [err(passant('dy', 'dx'), *INV), err(passant('dx', '-dy'), *SGN), err(red(m, 'ya'), *YA)])],
-                     ['Les abscisses sont différentes : $m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{dy}} }{ {{dx}} }=' + E(m) + '$, donc $y=' + E(m) + 'x+p$.',
+                     [equation(red(m, p), [err(passant('dy', 'dx'), *INV), err(passant('dx', '-dy'), *SGN), err(red(m, 'ya'), *YA)])],
+                     ['Les abscisses sont différentes : $m=\\dfrac{ {{yb}}-{{ya;()}} }{ {{xb}}-{{xa;()}} }=' + E(m) + '$, donc $y=' + E(m) + 'x+p$.',
                       f'$A$ est sur la droite : ${{{{ya}}}}={E(m)}\\times{{{{xa;()}}}}+p$, donc $p={E(p)}$.', f'Une équation de $(AB)$ est ${red(m, p)}$.'], H15, conditions + NZ + [f'{p} != 0'])
 
 
@@ -136,8 +136,8 @@ modele('O18b-parallele-cartesienne', 'Trouver une équation de la parallèle à 
 modele('O18c-parallele-deux-points', 'Trouver une équation de la parallèle à une droite passant par un point : cas 3', 'La droite est donnée par deux points.', '2-441',
        [variation(f'Dans un repère, on considère les points ${A}$, ${point("B", "{{xb}}", "{{yb}}")}$ et ${point("C", "{{xc}}", "{{yc}}")}$. La droite $d$ passe par $A$ et est parallèle à la droite $(BC)$.\n\nUne équation de $d$ est $?$.',
                   [*XY, var('xb', '-6..6'), var('yb', '-6..6'), var('dx', '1..4;±'), var('dy', '1..5;±'), var('xc', 'eval:xb+dx'), var('yc', 'eval:yb+dy')],
-                  [equation(passant('dx', 'dy'), [err(passant('dx', 'dy', 'xb', 'yb'), 'Équation de (BC)', 'C\'est une équation de la droite (BC) : la parallèle doit passer par A.'), err(passant('dy', 'dx'), *INV), err(passant('dx', '-dy'), *SGN)])],
-                  ['Les droites sont parallèles, elles ont la même pente : $m=\\dfrac{y_C-y_B}{x_C-x_B}=\\dfrac{ {{dy}} }{ {{dx}} }=' + E('dy/dx') + '$.',
+                  [equation(red('dy/dx', 'ya-dy/dx*xa'), [err(passant('dx', 'dy', 'xb', 'yb'), 'Équation de (BC)', 'C\'est une équation de la droite (BC) : la parallèle doit passer par A.'), err(passant('dy', 'dx'), *INV), err(passant('dx', '-dy'), *SGN)])],
+                  ['Les droites sont parallèles, elles ont la même pente : $m=\\dfrac{ {{yc}}-{{yb;()}} }{ {{xc}}-{{xb;()}} }=' + E('dy/dx') + '$.',
                    f'$A$ est sur $d$ : ${{{{ya}}}}={E("dy/dx")}\\times{{{{xa;()}}}}+p$, donc $p={E("ya-dy/dx*xa")}$.', f'Une équation de $d$ est ${red("dy/dx", "ya-dy/dx*xa")}$.'], H18,
                   NZ + ['abs(dx) != abs(dy)', 'dx*ya-dy*xa != 0', 'dx*(yb-ya)-dy*(xb-xa) != 0'])],
        [[{'xa': 1, 'ya': 4, 'xb': -2, 'yb': 3, 'dx': 2, 'dy': -6}, {'xa': -3, 'ya': 2, 'xb': 0, 'yb': -1, 'dx': 3, 'dy': 2}]], delay=120)

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche les coordonnées de tous les points de la droite $d$ d'équation $y={{m}}x{{p;+}}$.\n\n```choix\nplusieurs: oui\n- $({{eval:xr}}\\,;\\,{{eval:m*xr+p}})$\n- $({{eval:xs}}\\,;\\,{{eval:m*xs+p}})$\n- $({{eval:m*xr+p}}\\,;\\,{{eval:xr}})$\n- $({{eval:xs}}\\,;\\,{{eval:-m*xs+p}})$\n- $({{eval:p}}\\,;\\,{{eval:0}})$\n```",
+			"statement": "La droite $d$ d'équation $y={{m}}x{{p;+}}$ passe par les points de coordonnées :\n\n```choix\nplusieurs: oui\n- $({{eval:xr}}\\,;\\,{{eval:m*xr+p}})$\n- $({{eval:xs}}\\,;\\,{{eval:m*xs+p}})$\n- $({{eval:m*xr+p}}\\,;\\,{{eval:xr}})$\n- $({{eval:xs}}\\,;\\,{{eval:-m*xs+p}})$\n- $({{eval:p}}\\,;\\,{{eval:0}})$\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -78,7 +78,7 @@
 			"hint": "Remplace $x$ par l'abscisse du point et $y$ par son ordonnée : l'égalité est-elle vraie ?"
 		},
 		{
-			"statement": "Coche les coordonnées de tous les points de la droite $d$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$.\n\n```choix\nplusieurs: oui\n- $({{eval:xr}}\\,;\\,{{eval:(n/q)*xr+p}})$\n- $({{eval:xs}}\\,;\\,{{eval:(n/q)*xs+p}})$\n- $({{eval:(n/q)*xr+p}}\\,;\\,{{eval:xr}})$\n- $({{eval:xs}}\\,;\\,{{eval:-(n/q)*xs+p}})$\n- $({{eval:p}}\\,;\\,{{eval:0}})$\n```",
+			"statement": "La droite $d$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$ passe par les points de coordonnées :\n\n```choix\nplusieurs: oui\n- $({{eval:xr}}\\,;\\,{{eval:(n/q)*xr+p}})$\n- $({{eval:xs}}\\,;\\,{{eval:(n/q)*xs+p}})$\n- $({{eval:(n/q)*xr+p}}\\,;\\,{{eval:xr}})$\n- $({{eval:xs}}\\,;\\,{{eval:-(n/q)*xs+p}})$\n- $({{eval:p}}\\,;\\,{{eval:0}})$\n```",
 			"variables": [
 				{
 					"name": "q",

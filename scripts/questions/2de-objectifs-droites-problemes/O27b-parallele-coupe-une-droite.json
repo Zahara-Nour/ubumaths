@@ -131,7 +131,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La pente de $(BC)$ est $\\dfrac{y_C-y_B}{x_C-x_B}={{eval:m1}}$. La parallèle a la même pente.",
+					"La pente de $(BC)$ est $\\dfrac{ {{eval:yc}}-{{eval:yb;()}} }{ {{eval:xc}}-{{eval:xb;()}} }={{eval:m1}}$. La parallèle a la même pente.",
 					"Elle passe par $A$ : ${{eval:ya}}={{eval:m1}}\\times{{eval:xa;()}}+p$, donc $p={{eval:p1}}$. Son équation est $y={{eval:m1}}x{{eval:p1;+}}$.",
 					"On résout ${{eval:m1}}x{{eval:p1;+}}={{eval:m2}}x{{eval:p2;+}}$ : $x={{eval:x0}}$, puis $y={{eval:y0}}$."
 				]

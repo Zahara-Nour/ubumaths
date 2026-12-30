@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $d$ a pour équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: y = {{n}}/{{q}}x + {{p}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"statement": "Trace la droite $d$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: y = {{n}}/{{q}}x + {{p}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
 			"variables": [
 				{
 					"name": "q",

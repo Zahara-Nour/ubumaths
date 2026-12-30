@@ -59,7 +59,7 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ya)-(dy)*(xa);+}}=0",
+					"expectedAnswer": "y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(yb)-(dy)*(xb);+}}=0",
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les droites sont parallèles, elles ont la même pente : $m=\\dfrac{y_C-y_B}{x_C-x_B}=\\dfrac{ {{dy}} }{ {{dx}} }={{eval:dy/dx}}$.",
+					"Les droites sont parallèles, elles ont la même pente : $m=\\dfrac{ {{yc}}-{{yb;()}} }{ {{xc}}-{{xb;()}} }={{eval:dy/dx}}$.",
 					"$A$ est sur $d$ : ${{ya}}={{eval:dy/dx}}\\times{{xa;()}}+p$, donc $p={{eval:ya-dy/dx*xa}}$.",
 					"Une équation de $d$ est $y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}$."
 				]
@@ -105,7 +105,7 @@
 				"xc": "0",
 				"yc": "-3"
 			},
-			"answers": ["-6x-2y+14=0"],
+			"answers": ["y=-3x+7"],
 			"expected": {
 				"status": "correct"
 			}
@@ -180,7 +180,7 @@
 				"xc": "3",
 				"yc": "1"
 			},
-			"answers": ["2x-3y+12=0"],
+			"answers": ["y=\\frac{2}{3}x+4"],
 			"expected": {
 				"status": "correct"
 			}

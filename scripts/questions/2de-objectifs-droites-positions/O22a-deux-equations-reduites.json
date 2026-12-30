@@ -93,7 +93,7 @@
 				"steps": [
 					"On résout ${{m1}}x{{p1;+}}={{m2}}x{{p2;+}}$.",
 					"${{eval:m1-m2}}x={{eval:p2-p1}}$, donc $x={{eval:(p2-p1)/(m1-m2)}}$.",
-					"On remplace dans la première équation : $y={{m1}}\\times{{eval:(p2-p1)/(m1-m2);()}}{{p1;+}}={{eval:m1*((p2-p1)/(m1-m2))+p1}}$."
+					"On remplace $x$ par ${{eval:(p2-p1)/(m1-m2)}}$ dans la première équation : $y={{eval:m1*((p2-p1)/(m1-m2))+p1}}$."
 				]
 			},
 			"hint": "Au point d'intersection, les deux équations donnent le même $y$ : quelle équation d'inconnue $x$ obtiens-tu ?"
@@ -169,7 +169,7 @@
 				"steps": [
 					"On résout ${{m1}}x{{p1;+}}={{m2}}x{{p2;+}}$.",
 					"${{eval:m1-m2}}x={{eval:p2-p1}}$, donc $x={{eval:(p2-p1)/(m1-m2)}}$.",
-					"On remplace dans la première équation : $y={{m1}}\\times{{eval:(p2-p1)/(m1-m2);()}}{{p1;+}}={{eval:m1*((p2-p1)/(m1-m2))+p1}}$."
+					"On remplace $x$ par ${{eval:(p2-p1)/(m1-m2)}}$ dans la première équation : $y={{eval:m1*((p2-p1)/(m1-m2))+p1}}$."
 				]
 			},
 			"hint": "Au point d'intersection, les deux équations donnent le même $y$ : quelle équation d'inconnue $x$ obtiens-tu ?"

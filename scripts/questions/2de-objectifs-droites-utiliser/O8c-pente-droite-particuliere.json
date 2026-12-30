@@ -41,7 +41,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Tous les points ont l'ordonnée ${{k}}$ : la droite est horizontale, sa pente est $0$ ($y=0x{{k;+}}$)."
+					"Tous les points ont l'ordonnée ${{k}}$ : la droite est horizontale, sa pente est $0$."
 				]
 			},
 			"hint": "Choisis deux points de cette droite : ont-ils la même abscisse, la même ordonnée ?"

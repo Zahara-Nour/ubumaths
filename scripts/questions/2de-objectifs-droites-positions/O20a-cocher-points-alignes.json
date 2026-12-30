@@ -3,7 +3,7 @@
 		"noeud": "Géométrie > Vecteurs > colinéarité",
 		"point": "2-317"
 	},
-	"title": "Dire si trois points sont alignés",
+	"title": "Trouver les points alignés avec deux points donnés",
 	"description": "Coordonnées seules, méthode au choix.",
 	"grades": ["2"],
 	"level": 1,
@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$.\n\nCoche les coordonnées de tous les points alignés avec $A$ et $B$.\n\n```choix\nplusieurs: oui\n- $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$\n- $({{eval:xa+(3*u)}}\\,;\\,{{eval:ya+(3*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v+1)}})$\n- $({{eval:xa+(v)}}\\,;\\,{{eval:ya+(u)}})$\n- $({{eval:xa+(u)}}\\,;\\,{{eval:ya+(-v)}})$\n```",
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$.\n\nLes points alignés avec $A$ et $B$ ont pour coordonnées :\n\n```choix\nplusieurs: oui\n- $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$\n- $({{eval:xa+(3*u)}}\\,;\\,{{eval:ya+(3*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v+1)}})$\n- $({{eval:xa+(v)}}\\,;\\,{{eval:ya+(u)}})$\n- $({{eval:xa+(u)}}\\,;\\,{{eval:ya+(-v)}})$\n```",
 			"variables": [
 				{
 					"name": "xa",
@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La pente de $(AB)$ est $\\dfrac{ {{v}} }{ {{u}} }={{eval:v/u}}$.",
+					"La pente de $(AB)$ est ${{eval:v/u}}$.",
 					"Pour $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$ et $({{eval:xa+(3*u)}}\\,;\\,{{eval:ya+(3*v)}})$, la pente calculée à partir de $A$ est aussi ${{eval:v/u}}$ : ces points sont alignés avec $A$ et $B$.",
 					"Pour les trois autres points, on trouve une pente différente."
 				]
@@ -78,7 +78,7 @@
 			"hint": "Compare la pente de $(AB)$ à celle de la droite qui passe par $A$ et le point proposé. Tu peux aussi utiliser une équation de $(AB)$ ou des vecteurs."
 		},
 		{
-			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$.\n\nCoche les coordonnées de tous les points alignés avec $A$ et $B$.\n\n```choix\nplusieurs: oui\n- $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v+1)}})$\n- $({{eval:xa+(v)}}\\,;\\,{{eval:ya+(u)}})$\n- $({{eval:xa+(u)}}\\,;\\,{{eval:ya+(-v)}})$\n```",
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$.\n\nLes points alignés avec $A$ et $B$ ont pour coordonnées :\n\n```choix\nplusieurs: oui\n- $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v)}})$\n- $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v+1)}})$\n- $({{eval:xa+(v)}}\\,;\\,{{eval:ya+(u)}})$\n- $({{eval:xa+(u)}}\\,;\\,{{eval:ya+(-v)}})$\n```",
 			"variables": [
 				{
 					"name": "xa",
@@ -135,7 +135,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La pente de $(AB)$ est $\\dfrac{ {{v}} }{ {{u}} }={{eval:v/u}}$.",
+					"La pente de $(AB)$ est ${{eval:v/u}}$.",
 					"Pour $({{eval:xa+(-1*u)}}\\,;\\,{{eval:ya+(-1*v)}})$ et $({{eval:xa+(2*u)}}\\,;\\,{{eval:ya+(2*v)}})$, la pente calculée à partir de $A$ est aussi ${{eval:v/u}}$ : ces points sont alignés avec $A$ et $B$.",
 					"Pour les trois autres points, on trouve une pente différente."
 				]

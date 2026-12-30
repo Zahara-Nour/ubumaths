@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $d$ a pour équation ${{b}}y{{c;+}}=0$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{b}}y + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"statement": "Trace la droite $d$ d'équation ${{b}}y{{c;+}}=0$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{b}}y + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -39,7 +39,7 @@
 			"hint": "Cherche deux points dont les coordonnées vérifient l'équation : que valent toujours leur abscisse, ou leur ordonnée ?"
 		},
 		{
-			"statement": "La droite $d$ a pour équation ${{a}}x{{c;+}}=0$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{a}}x + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"statement": "Trace la droite $d$ d'équation ${{a}}x{{c;+}}=0$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{a}}x + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
 			"variables": [
 				{
 					"name": "a",

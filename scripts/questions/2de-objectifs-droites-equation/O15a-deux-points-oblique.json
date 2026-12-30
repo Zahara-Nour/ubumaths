@@ -48,7 +48,7 @@
 			"conditions": ["xa != 0", "ya != 0", "xa != ya", "ya-dy/dx*xa != 0"],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ya)-(dy)*(xa);+}}=0",
+					"expectedAnswer": "y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:dx}}x{{eval:-(dy);+}}y{{eval:(dy)*(ya)-(dx)*(xa);+}}=0",
@@ -72,7 +72,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les abscisses sont différentes : $m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{dy}} }{ {{dx}} }={{eval:dy/dx}}$, donc $y={{eval:dy/dx}}x+p$.",
+					"Les abscisses sont différentes : $m=\\dfrac{ {{yb}}-{{ya;()}} }{ {{xb}}-{{xa;()}} }={{eval:dy/dx}}$, donc $y={{eval:dy/dx}}x+p$.",
 					"$A$ est sur la droite : ${{ya}}={{eval:dy/dx}}\\times{{xa;()}}+p$, donc $p={{eval:ya-dy/dx*xa}}$.",
 					"Une équation de $(AB)$ est $y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}$."
 				]
@@ -116,7 +116,7 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ya)-(dy)*(xa);+}}=0",
+					"expectedAnswer": "y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:dx}}x{{eval:-(dy);+}}y{{eval:(dy)*(ya)-(dx)*(xa);+}}=0",
@@ -140,7 +140,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les abscisses sont différentes : $m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{dy}} }{ {{dx}} }={{eval:dy/dx}}$, donc $y={{eval:dy/dx}}x+p$.",
+					"Les abscisses sont différentes : $m=\\dfrac{ {{yb}}-{{ya;()}} }{ {{xb}}-{{xa;()}} }={{eval:dy/dx}}$, donc $y={{eval:dy/dx}}x+p$.",
 					"$A$ est sur la droite : ${{ya}}={{eval:dy/dx}}\\times{{xa;()}}+p$, donc $p={{eval:ya-dy/dx*xa}}$.",
 					"Une équation de $(AB)$ est $y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}$."
 				]
@@ -161,7 +161,7 @@
 				"xb": "-1",
 				"yb": "5"
 			},
-			"answers": ["6x+3y-9=0"],
+			"answers": ["y=-2x+3"],
 			"expected": {
 				"status": "correct"
 			}
@@ -231,7 +231,7 @@
 				"xb": "-1",
 				"yb": "3"
 			},
-			"answers": ["-2x-3y+7=0"],
+			"answers": ["y=-\\frac{2}{3}x+\\frac{7}{3}"],
 			"expected": {
 				"status": "correct"
 			}

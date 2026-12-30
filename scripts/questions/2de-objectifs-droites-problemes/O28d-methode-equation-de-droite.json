@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On connaît les points $A(1\\,;\\,{{p}})$ et $B(4\\,;\\,{{r}})$. On veut l'équation réduite de la droite $(AB)$. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "On connaît les points $A(1\\,;\\,{{p}})$ et $B(4\\,;\\,{{r}})$. On veut l'équation réduite de la droite $(AB)$.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -64,7 +64,7 @@
 			"hint": "Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?"
 		},
 		{
-			"statement": "Une bougie raccourcit régulièrement. On connaît sa hauteur après $2$ h et après $5$ h. On veut une formule qui donne sa hauteur en fonction de la durée. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "Une bougie raccourcit régulièrement. On connaît sa hauteur après $2$ h et après $5$ h. On veut une formule qui donne sa hauteur en fonction de la durée.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $(AB)$ a pour équation $y={{m}}x{{p;+}}$. On veut savoir si le point $C({{n}}\\,;\\,{{r}})$ est aligné avec $A$ et $B$. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "La droite $(AB)$ a pour équation $y={{m}}x{{p;+}}$. On veut savoir si le point $C({{n}}\\,;\\,{{r}})$ est aligné avec $A$ et $B$.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -64,7 +64,7 @@
 			"hint": "Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?"
 		},
 		{
-			"statement": "Sur une carte, une route suit la droite d'équation ${{m}}x{{n;+}}y{{p;+}}=0$, et une maison est au point $M({{r}}\\,;\\,{{m}})$. On veut savoir si la maison est sur la route. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "Sur une carte, une route suit la droite d'équation ${{m}}x{{n;+}}y{{p;+}}=0$, et une maison est au point $M({{r}}\\,;\\,{{m}})$. On veut savoir si la maison est sur la route.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",

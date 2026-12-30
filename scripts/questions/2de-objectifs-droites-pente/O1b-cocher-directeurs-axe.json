@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nCoche tous les vecteurs directeurs de la droite $(AB)$.\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:0}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-d}}\\\\{{eval:0}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:0}}\\\\{{eval:1}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:bx}}\\\\{{eval:by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:1}}\\end{pmatrix}$\n```",
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nDes vecteurs directeurs de la droite $(AB)$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:0}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-d}}\\\\{{eval:0}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:0}}\\\\{{eval:1}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:bx}}\\\\{{eval:by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:1}}\\end{pmatrix}$\n```",
 			"variables": [
 				{
 					"name": "ax",
@@ -75,7 +75,7 @@
 			"hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ : un vecteur directeur de $(AB)$ est un vecteur non nul colinéaire à $\\overrightarrow{AB}$."
 		},
 		{
-			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nCoche tous les vecteurs directeurs de la droite $(AB)$.\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:0}}\\\\{{eval:1}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:0}}\\\\{{eval:-d}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:0}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:bx}}\\\\{{eval:by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:1}}\\end{pmatrix}$\n```",
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nDes vecteurs directeurs de la droite $(AB)$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:0}}\\\\{{eval:1}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:0}}\\\\{{eval:-d}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:0}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:bx}}\\\\{{eval:by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:1}}\\end{pmatrix}$\n```",
 			"variables": [
 				{
 					"name": "ax",

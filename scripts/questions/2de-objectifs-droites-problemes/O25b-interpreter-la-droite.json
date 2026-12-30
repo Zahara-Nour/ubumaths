@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite ci-dessous donne le prix d'une course de taxi, en euros, en fonction de la distance, en kilomètres.\n\n```courbe\nx: 0 ; 8\ny: 0 ; 24\ngrille: 1 ; 2\naxes: x = Distance (km) ; y = Prix (€)\nf(x) = {{m}}*x+{{p}} sur [0 ; 8]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nLa pente de cette droite donne :\n\n```choix\nmelanger: non\n- le prix d'un kilomètre, ${{m}}$ €\n- le prix d'un kilomètre, ${{p}}$ €\n- la somme payée au départ, ${{p}}$ €\n- la somme payée au départ, ${{m}}$ €\n```",
+			"statement": "La droite ci-dessous donne le prix d'une course de taxi, en euros, en fonction de la distance, en kilomètres.\n\n```courbe\nx: 0 ; 8\ny: 0 ; 24\ngrille: 1 ; 2\naxes: x = Distance (km) ; y = Prix (€)\nf(x) = {{m}}*x+{{p}} sur [0 ; 8]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nLa pente de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, la somme payée au départ\n- ${{m}}$ €, la somme payée au départ\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -56,7 +56,7 @@
 			"hint": "La pente dit de combien $y$ change quand $x$ augmente de $1$ ; l'ordonnée à l'origine est la valeur de $y$ pour $x=0$."
 		},
 		{
-			"statement": "La droite ci-dessous donne le prix d'une course de taxi, en euros, en fonction de la distance, en kilomètres.\n\n```courbe\nx: 0 ; 8\ny: 0 ; 24\ngrille: 1 ; 2\naxes: x = Distance (km) ; y = Prix (€)\nf(x) = {{m}}*x+{{p}} sur [0 ; 8]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nL'ordonnée à l'origine de cette droite donne :\n\n```choix\nmelanger: non\n- le prix d'un kilomètre, ${{m}}$ €\n- le prix d'un kilomètre, ${{p}}$ €\n- la somme payée au départ, ${{p}}$ €\n- la somme payée au départ, ${{m}}$ €\n```",
+			"statement": "La droite ci-dessous donne le prix d'une course de taxi, en euros, en fonction de la distance, en kilomètres.\n\n```courbe\nx: 0 ; 8\ny: 0 ; 24\ngrille: 1 ; 2\naxes: x = Distance (km) ; y = Prix (€)\nf(x) = {{m}}*x+{{p}} sur [0 ; 8]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nL'ordonnée à l'origine de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, le prix d'un kilomètre\n- ${{p}}$ €, la somme payée au départ\n- ${{m}}$ €, la somme payée au départ\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -98,7 +98,7 @@
 			"hint": "La pente dit de combien $y$ change quand $x$ augmente de $1$ ; l'ordonnée à l'origine est la valeur de $y$ pour $x=0$."
 		},
 		{
-			"statement": "La droite ci-dessous donne le volume d'eau d'une cuve qui se vide, en litres, en fonction du temps, en minutes.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 120\ngrille: 1 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = {{p}}-{{m}}*x sur [0 ; {{eval:p/m}}]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nLa pente de cette droite donne :\n\n```choix\nmelanger: non\n- le volume qui s'écoule chaque minute, ${{m}}$ L\n- le volume qui s'écoule chaque minute, ${{p}}$ L\n- le volume au départ, ${{p}}$ L\n- le volume au départ, ${{m}}$ L\n```",
+			"statement": "La droite ci-dessous donne le volume d'eau d'une cuve qui se vide, en litres, en fonction du temps, en minutes.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 120\ngrille: 1 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = {{p}}-{{m}}*x sur [0 ; {{eval:p/m}}]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nLa pente de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume au départ\n- ${{m}}$ L, le volume au départ\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -140,7 +140,7 @@
 			"hint": "La pente dit de combien $y$ change quand $x$ augmente de $1$ ; l'ordonnée à l'origine est la valeur de $y$ pour $x=0$."
 		},
 		{
-			"statement": "La droite ci-dessous donne le volume d'eau d'une cuve qui se vide, en litres, en fonction du temps, en minutes.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 120\ngrille: 1 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = {{p}}-{{m}}*x sur [0 ; {{eval:p/m}}]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nL'ordonnée à l'origine de cette droite donne :\n\n```choix\nmelanger: non\n- le volume qui s'écoule chaque minute, ${{m}}$ L\n- le volume qui s'écoule chaque minute, ${{p}}$ L\n- le volume au départ, ${{p}}$ L\n- le volume au départ, ${{m}}$ L\n```",
+			"statement": "La droite ci-dessous donne le volume d'eau d'une cuve qui se vide, en litres, en fonction du temps, en minutes.\n\n```courbe\nx: 0 ; 10\ny: 0 ; 120\ngrille: 1 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = {{p}}-{{m}}*x sur [0 ; {{eval:p/m}}]   bleu\ntaille: moyenne\ndescription: Droite représentant la situation.\n```\n\nL'ordonnée à l'origine de cette droite donne :\n\n```choix\nmelanger: non\n- ${{m}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume qui s'écoule chaque minute\n- ${{p}}$ L, le volume au départ\n- ${{m}}$ L, le volume au départ\n```",
 			"variables": [
 				{
 					"name": "m",

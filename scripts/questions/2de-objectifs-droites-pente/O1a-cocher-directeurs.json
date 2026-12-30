@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nCoche tous les vecteurs directeurs de la droite $(AB)$.\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-k*u}}\\\\{{eval:-k*v}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:bx}}\\\\{{eval:by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:k*v}}\\\\{{eval:k*u}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:k*u}}\\\\{{eval:-k*v}}\\end{pmatrix}$\n```",
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nDes vecteurs directeurs de la droite $(AB)$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-k*u}}\\\\{{eval:-k*v}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:bx}}\\\\{{eval:by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:k*v}}\\\\{{eval:k*u}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:k*u}}\\\\{{eval:-k*v}}\\end{pmatrix}$\n```",
 			"variables": [
 				{
 					"name": "ax",
@@ -87,7 +87,7 @@
 			"hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ : un vecteur directeur de $(AB)$ est un vecteur non nul colinéaire à $\\overrightarrow{AB}$."
 		},
 		{
-			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nCoche tous les vecteurs directeurs de la droite $(AB)$.\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:v/u}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:2*k*u}}\\\\{{eval:2*k*v}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:ax+bx}}\\\\{{eval:ay+by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:v}}\\\\{{eval:u}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-u}}\\\\{{eval:v}}\\end{pmatrix}$\n```",
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nDes vecteurs directeurs de la droite $(AB)$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:1}}\\\\{{eval:v/u}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:2*k*u}}\\\\{{eval:2*k*v}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:ax+bx}}\\\\{{eval:ay+by}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:v}}\\\\{{eval:u}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-u}}\\\\{{eval:v}}\\end{pmatrix}$\n```",
 			"variables": [
 				{
 					"name": "ax",

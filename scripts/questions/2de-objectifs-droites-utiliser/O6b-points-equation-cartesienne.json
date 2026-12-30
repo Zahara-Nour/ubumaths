@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche les coordonnées de tous les points de la droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\n```choix\nplusieurs: oui\n- $({{eval:x0}}\\,;\\,{{eval:y0}})$\n- $({{eval:x0-b}}\\,;\\,{{eval:y0+a}})$\n- $({{eval:y0}}\\,;\\,{{eval:x0}})$\n- $({{eval:-x0}}\\,;\\,{{eval:-y0}})$\n- $({{eval:a}}\\,;\\,{{eval:b}})$\n```",
+			"statement": "La droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ passe par les points de coordonnées :\n\n```choix\nplusieurs: oui\n- $({{eval:x0}}\\,;\\,{{eval:y0}})$\n- $({{eval:x0-b}}\\,;\\,{{eval:y0+a}})$\n- $({{eval:y0}}\\,;\\,{{eval:x0}})$\n- $({{eval:-x0}}\\,;\\,{{eval:-y0}})$\n- $({{eval:a}}\\,;\\,{{eval:b}})$\n```",
 			"variables": [
 				{
 					"name": "a",

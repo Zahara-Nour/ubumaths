@@ -9,8 +9,9 @@ import glob, json, os, sys
 for f in glob.glob(sys.argv[1] + '/*.json'):
     m, copie = json.load(open(f)), os.path.join(sys.argv[2], os.path.basename(f))
     m.pop('id', None)
-    if os.path.exists(copie):
-        m = {'id': json.load(open(copie))['id'], **m}
+    ancien = json.load(open(copie)).get('id') if os.path.exists(copie) else None
+    if ancien:
+        m = {'id': ancien, **m}
     json.dump(m, open(copie, 'w'), ensure_ascii=False, indent='\t')
 P
 grep -q '^PUBLIC_SUPABASE_URL=http://127.0.0.1' .env.local || { echo "⛔ .env.local ne vise pas la base locale"; exit 1; }
@@ -20,6 +21,6 @@ rm -rf "$V"* # planches d'un passage précédent, écrites par ce script
 # Filtres (objectifs) en paramètres suivants : deux navigateurs à la fois
 shift 2
 P="$1"; shift
-[ $# -gt 0 ] || set -- ""
+[ $# -gt 0 ] || set -- O # « xargs » ne lance rien pour une ligne vide
 printf '%s\n' "$@" | xargs -P 2 -I{} pnpm exec tsx docs/wip/questions/voir-le-lot.ts "$C" "$V{}" "$P" "{}"
 ls -d "$V"*/planche*

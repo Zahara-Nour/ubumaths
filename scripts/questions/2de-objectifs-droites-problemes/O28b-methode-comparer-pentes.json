@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $d$ a pour équation $y={{m}}x{{p;+}}$, et $d'$ passe par les points $A(1\\,;\\,{{r}})$ et $B(3\\,;\\,{{n}})$. On veut savoir si $d$ et $d'$ sont parallèles. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "La droite $d$ a pour équation $y={{m}}x{{p;+}}$, et $d'$ passe par les points $A(1\\,;\\,{{r}})$ et $B(3\\,;\\,{{n}})$. On veut savoir si $d$ et $d'$ sont parallèles.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -64,7 +64,7 @@
 			"hint": "Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?"
 		},
 		{
-			"statement": "On connaît les coordonnées de quatre points $A$, $B$, $C$ et $D$, d'abscisses différentes. On veut savoir si les droites $(AB)$ et $(CD)$ sont parallèles. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "On connaît les coordonnées de quatre points $A$, $B$, $C$ et $D$, d'abscisses différentes. On veut savoir si les droites $(AB)$ et $(CD)$ sont parallèles.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",

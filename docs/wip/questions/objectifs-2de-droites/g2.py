@@ -18,7 +18,7 @@ ECH = 'Coordonnées échangées', 'Les coordonnées sont échangées : l\'abscis
 
 def cocher_points(eq, justes, faux, variables, etapes, conditions):
     options = [f'$({E(x)}\\,;\\,{E(y)})$' for x, y in justes + [f[:2] for f in faux]]
-    return cocher(f'Coche les coordonnées de tous les points de la droite $d$ d\'équation ${eq}$.', options, [f[2] for f in faux], variables, etapes, H6,
+    return cocher(f'La droite $d$ d\'équation ${eq}$ passe par les points de coordonnées :', options, [f[2] for f in faux], variables, etapes, H6,
                   conditions + neq(*justes, *[f[:2] for f in faux]))
 
 
@@ -144,7 +144,7 @@ def existe(eq, juste, erreurs, fin):
 PASV = 'Droite verticale', 'Cette droite n\'est pas verticale : ses points n\'ont pas tous la même abscisse.'
 modele('O8c-pente-droite-particuliere', 'Trouver la pente d\'une droite avec son équation : cas 3', 'x = k, y = k ou y = kx.', '2-442',
        [existe('y={{k}}', 0, {1: PASV, 2: ('Nombre pris pour la pente', 'Ce nombre est l\'ordonnée de tous les points, pas une pente : il ne multiplie pas x.')},
-               'Tous les points ont l\'ordonnée ${{k}}$ : la droite est horizontale, sa pente est $0$ ($y=0x{{k;+}}$).'),
+               'Tous les points ont l\'ordonnée ${{k}}$ : la droite est horizontale, sa pente est $0$.'),
         existe('x={{k}}', 1, {0: ('Pente nulle', 'Une pente égale à 0, c\'est une droite horizontale : ici, tous les points ont la même abscisse.'), 2: ('Nombre pris pour la pente', 'Ce nombre est l\'abscisse de tous les points, pas une pente.')},
                'Tous les points ont l\'abscisse ${{k}}$ : la droite est verticale, elle n\'a pas de pente.'),
         existe('y={{k}}x', 2, {0: ('Pente nulle', 'Le nombre 0 qui n\'est pas écrit est l\'ordonnée à l\'origine, pas la pente.'), 1: PASV}, 'Le nombre qui multiplie $x$ est ${{k}}$ : la pente est ${{k}}$, elle n\'est pas égale à $0$.')],
@@ -152,7 +152,7 @@ modele('O8c-pente-droite-particuliere', 'Trouver la pente d\'une droite avec son
 
 # --- Objectif 9 : vecteur directeur avec l'équation -----------------------------------------------------------
 def dirige(eq, x, y, erreurs, variables, etapes, hint, conditions=None):
-    return variation(f'La droite $d$ a pour équation ${eq}$.\n\nUn vecteur directeur de $d$ est ${U}\\ ?$', variables, [directeur(x, y, erreurs)], etapes, hint, conditions)
+    return variation(f'La droite $d$ d\'équation ${eq}$ a pour vecteur directeur ${U}\\ ?$', variables, [directeur(x, y, erreurs)], etapes, hint, conditions)
 
 
 FIN9 = ' convient, comme tout vecteur non nul colinéaire.'

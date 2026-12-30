@@ -19,12 +19,12 @@ def aligner(k1, k2, variables, conditions):
             (*p('v', 'u'), ('Coordonnées échangées', 'Le déplacement à partir de A est échangé : horizontal et vertical ne jouent pas le même rôle.')),
             (*p('u', '-v'), ('Mauvais sens', 'La droite qui passe par A et ce point monte quand (AB) descend, ou l\'inverse.'))]
     options = [f'$({E(x)}\\,;\\,{E(y)})$' for x, y in justes + [f[:2] for f in faux]]
-    return cocher(f'Dans un repère, on considère les points ${A}$ et ${B}$.\n\nCoche les coordonnées de tous les points alignés avec $A$ et $B$.', options, [f[2] for f in faux], [*XY, *variables],
-                  [f'La pente de $(AB)$ est $\\dfrac{{ {{{{v}}}} }}{{ {{{{u}}}} }}={E("v/u")}$.', f'Pour $({E(justes[0][0])}\\,;\\,{E(justes[0][1])})$ et $({E(justes[1][0])}\\,;\\,{E(justes[1][1])})$, la pente calculée à partir de $A$ est aussi ${E("v/u")}$ : ces points sont alignés avec $A$ et $B$.',
+    return cocher(f'Dans un repère, on considère les points ${A}$ et ${B}$.\n\nLes points alignés avec $A$ et $B$ ont pour coordonnées :', options, [f[2] for f in faux], [*XY, *variables],
+                  [f'La pente de $(AB)$ est ${E("v/u")}$.', f'Pour $({E(justes[0][0])}\\,;\\,{E(justes[0][1])})$ et $({E(justes[1][0])}\\,;\\,{E(justes[1][1])})$, la pente calculée à partir de $A$ est aussi ${E("v/u")}$ : ces points sont alignés avec $A$ et $B$.',
                    'Pour les trois autres points, on trouve une pente différente.'], 'Compare la pente de $(AB)$ à celle de la droite qui passe par $A$ et le point proposé. Tu peux aussi utiliser une équation de $(AB)$ ou des vecteurs.', conditions + ['abs(u) != abs(v)'] + neq(*justes, *[f[:2] for f in faux]))
 
 
-modele('O20a-cocher-points-alignes', 'Dire si trois points sont alignés', 'Coordonnées seules, méthode au choix.', '2-317',
+modele('O20a-cocher-points-alignes', 'Trouver les points alignés avec deux points donnés', 'Coordonnées seules, méthode au choix.', '2-317',
        [aligner(-1, 3, [var('u', '1'), var('v', '2..4;±')], []), aligner(-1, 2, [var('u', '2..4'), var('v', '1..5;±')], ['gcd(u,abs(v)) == 1'])],
        [{'xa': 2, 'ya': -1, 'u': 1, 'v': 3}, {'xa': -3, 'ya': 4, 'u': 3, 'v': -2}], noeud=COLIN, delay=90)
 
@@ -93,7 +93,7 @@ def deux_reduites(variables, conditions):
     y = f'm1*({XI})+p1'
     return intersection('y={{m1}}x{{p1;+}}', 'y={{m2}}x{{p2;+}}', XI, y, [err(E(f'-({XI})'), *SX), err(E('(p2-p1)'), 'Division oubliée', 'Il reste à diviser par le coefficient de x.')],
                         [err(E(f'm1*({XI})+p2'), *MEL), err(E(f'-m1*({XI})+p1'), 'Signe du produit', 'Vérifie le signe du produit quand tu remplaces x par sa valeur.')], variables,
-                        ['On résout ${{m1}}x{{p1;+}}={{m2}}x{{p2;+}}$.', f'${E("m1-m2")}x={E("p2-p1")}$, donc $x={E(XI)}$.', f'On remplace dans la première équation : $y={{{{m1}}}}\\times{E(XI, "()")}{{{{p1;+}}}}={E(y)}$.'], H22, ['m1 != m2', 'p1 != p2', 'abs(m1-m2) != 1'] + conditions)
+                        ['On résout ${{m1}}x{{p1;+}}={{m2}}x{{p2;+}}$.', f'${E("m1-m2")}x={E("p2-p1")}$, donc $x={E(XI)}$.', f'On remplace $x$ par ${E(XI)}$ dans la première équation : $y={E(y)}$.'], H22, ['m1 != m2', 'p1 != p2', 'abs(m1-m2) != 1'] + conditions)
 
 
 M1, M2 = var('m1', '2..5;±'), var('m2', '2..5;±')
@@ -142,7 +142,7 @@ def alignes(ordonnee):
     return variation(f'Dans un repère, les points ${A}$, ${B}$ et ${CPT[ordonnee]}$ sont alignés.', [*XY, *UV],
                      [nombre(E(bon), [err(E(dep), 'Déplacement donné', 'Tu as trouvé le déplacement à partir de A : ajoute la coordonnée de A.'), err(E(f'{a0}-{dep}'), 'Signe', 'Vérifie le signe : dans quel sens se déplace-t-on à partir de A ?'),
                                       err(E(inv), 'Pente renversée', 'Tu as renversé la pente : c\'est l\'écart des ordonnées divisé par l\'écart des abscisses.')])],
-                     [f'La pente de $(AB)$ est $\\dfrac{{ {{{{v}}}} }}{{ {{{{u}}}} }}={E("v/u")}$. Les points sont alignés quand $(AC)$ a la même pente.', f'${dd}$, donc ${let}-{{{{{a0};()}}}}={E(dep)}$.', f'${let}={E(bon)}$.'], H24,
+                     [f'La pente de $(AB)$ est ${E("v/u")}$. Les points sont alignés quand $(AC)$ a la même pente.', f'${dd}$, donc ${let}-{{{{{a0};()}}}}={E(dep)}$.', f'${let}={E(bon)}$.'], H24,
                      ['abs(u) != abs(v)', f'{a0} != 0'] + distinctes(bon, dep, f'{a0}-{dep}', inv))
 
 

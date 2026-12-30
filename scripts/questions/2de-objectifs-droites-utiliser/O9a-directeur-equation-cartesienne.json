@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $d$ a pour équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"statement": "La droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ a pour vecteur directeur $\\vec{u}\\ ?$",
 			"variables": [
 				{
 					"name": "a",

@@ -43,9 +43,9 @@ def interpreter(texte, corps, x, y, grille, axes, debut, options, juste, erreurs
 
 
 TAXI = 'La droite ci-dessous donne le prix d\'une course de taxi, en euros, en fonction de la distance, en kilomètres.'
-OT = ['le prix d\'un kilomètre, ${{m}}$ €', 'le prix d\'un kilomètre, ${{p}}$ €', 'la somme payée au départ, ${{p}}$ €', 'la somme payée au départ, ${{m}}$ €']
+OT = ['${{m}}$ €, le prix d\'un kilomètre', '${{p}}$ €, le prix d\'un kilomètre', '${{p}}$ €, la somme payée au départ', '${{m}}$ €, la somme payée au départ']
 CUVE = 'La droite ci-dessous donne le volume d\'eau d\'une cuve qui se vide, en litres, en fonction du temps, en minutes.'
-OC = ['le volume qui s\'écoule chaque minute, ${{m}}$ L', 'le volume qui s\'écoule chaque minute, ${{p}}$ L', 'le volume au départ, ${{p}}$ L', 'le volume au départ, ${{m}}$ L']
+OC = ['${{m}}$ L, le volume qui s\'écoule chaque minute', '${{p}}$ L, le volume qui s\'écoule chaque minute', '${{p}}$ L, le volume au départ', '${{m}}$ L, le volume au départ']
 CT = ('f(x) = {{m}}*x+{{p}} sur [0 ; 8]   bleu', '0 ; 8', '0 ; 24', '1 ; 2', 'x = Distance (km) ; y = Prix (€)')
 CC = ('f(x) = {{p}}-{{m}}*x sur [0 ; {{eval:p/m}}]   bleu', '0 ; 10', '0 ; 120', '1 ; 10', 'x = Temps (min) ; y = Volume (L)')
 VT, VC = [var('m', '1|2'), var('p', '4|6|8')], [var('m', '10|20'), var('p', '60|80|100')]
@@ -125,7 +125,7 @@ modele('O27b-parallele-coupe-une-droite', 'Résoudre un problème de géométrie
        [variation(f'Dans un repère, on considère les points {P("A", "xa", "ya")}, {P("B", "xb", "yb")} et {P("C", "xc", "yc")}, et la droite $d$ d\'équation ${red("m2", "p2")}$.\n\nLa parallèle à $(BC)$ passant par $A$ coupe $d$ en $M$.\n\n$$M(?\\,;\\,?)$$', Q,
                   [nombre(E('x0'), [err(E('-x0'), 'Signe', 'Vérifie les signes : un terme qui change de membre change de signe.'), err(E(XBC), 'Droite (BC) utilisée', 'Tu as cherché où (BC) coupe d : c\'est la parallèle passant par A qu\'il faut utiliser.')]),
                    nombre(E('y0'), [err(E(f'm2*{XBC}+p2'), 'Droite (BC) utilisée', 'Tu as cherché où (BC) coupe d : c\'est la parallèle passant par A qu\'il faut utiliser.'), err(E('m1*x0+p2'), 'Équations mélangées', 'Tu as mélangé les deux équations : calcule y avec une seule des deux.')])],
-                  [f'La pente de $(BC)$ est $\\dfrac{{y_C-y_B}}{{x_C-x_B}}={E("m1")}$. La parallèle a la même pente.', f'Elle passe par $A$ : ${E("ya")}={E("m1")}\\times{E("xa", "()")}+p$, donc $p={E("p1")}$. Son équation est ${red("m1", "p1")}$.',
+                  [f'La pente de $(BC)$ est $\\dfrac{{ {E("yc")}-{E("yb", "()")} }}{{ {E("xc")}-{E("xb", "()")} }}={E("m1")}$. La parallèle a la même pente.', f'Elle passe par $A$ : ${E("ya")}={E("m1")}\\times{E("xa", "()")}+p$, donc $p={E("p1")}$. Son équation est ${red("m1", "p1")}$.',
                    f'On résout ${E("m1")}x{E("p1", "+")}={E("m2")}x{E("p2", "+")}$ : $x={E("x0")}$, puis $y={E("y0")}$.'],
                   'Trouve d\'abord une équation de la parallèle : elle a la même pente que $(BC)$ et passe par $A$.',
                   ['m1 != m2', 'x0 != 0', 'y0 != 0', 'p1 != 0', 'p2 != 0', 'p3 != p1', 'abs(ya) <= 9', 'xa != 0', 'ya != yb || xa != xb', 'ya != yc || xa != xc'] + distinctes('x0', '-x0', XBC) + distinctes('y0', f'm2*{XBC}+p2', 'm1*x0+p2'))],
@@ -159,7 +159,7 @@ JP = {'m': 3, 'p': -2, 'r': 5, 'n': -4}
 
 
 def methode(juste, situation, pourquoi):
-    return qcm(situation + ' Le plus direct :', METH, juste, {i: e for i, e in FAUX.items() if i != juste}, PAR, [pourquoi], 'Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?', CP)
+    return qcm(situation + '\n\nLe plus direct :', METH, juste, {i: e for i, e in FAUX.items() if i != juste}, PAR, [pourquoi], 'Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?', CP)
 
 
 REDM, REDN = 'y={{m}}x{{p;+}}', 'y={{n}}x{{r;+}}'

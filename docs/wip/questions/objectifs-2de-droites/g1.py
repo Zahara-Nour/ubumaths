@@ -11,7 +11,7 @@ AB = f'Dans un repère, on considère les points ${point("A", "{{ax}}", "{{ay}}"
 VAB = '\\overrightarrow{AB}'
 
 # --- Objectif 1 : reconnaître les vecteurs directeurs ---------------------------------------------------------
-COCHE = AB + 'Coche tous les vecteurs directeurs de la droite $(AB)$.'
+COCHE = AB + 'Des vecteurs directeurs de la droite $(AB)$ sont :'
 H1 = f'Calcule les coordonnées de ${VAB}$ : un vecteur directeur de $(AB)$ est un vecteur non nul colinéaire à ${VAB}$.'
 B_POINT = 'Coordonnées de B', 'Ce sont les coordonnées du point B : un vecteur directeur donne un déplacement de A à B, pas la position de B.'
 ECH = 'Coordonnées échangées', 'Les coordonnées sont échangées : la première est le déplacement horizontal, la seconde le déplacement vertical.'

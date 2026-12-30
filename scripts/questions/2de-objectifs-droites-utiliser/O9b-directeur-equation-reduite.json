@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $d$ a pour équation $y={{m}}x{{p;+}}$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"statement": "La droite $d$ d'équation $y={{m}}x{{p;+}}$ a pour vecteur directeur $\\vec{u}\\ ?$",
 			"variables": [
 				{
 					"name": "m",
@@ -60,7 +60,7 @@
 			"hint": "Quand on avance de $1$ sur la droite, de combien monte-t-on ou descend-on ?"
 		},
 		{
-			"statement": "La droite $d$ a pour équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"statement": "La droite $d$ d'équation $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$ a pour vecteur directeur $\\vec{u}\\ ?$",
 			"variables": [
 				{
 					"name": "q",

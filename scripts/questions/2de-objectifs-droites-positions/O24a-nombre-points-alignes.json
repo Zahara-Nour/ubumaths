@@ -72,7 +72,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La pente de $(AB)$ est $\\dfrac{ {{v}} }{ {{u}} }={{eval:v/u}}$. Les points sont alignés quand $(AC)$ a la même pente.",
+					"La pente de $(AB)$ est ${{eval:v/u}}$. Les points sont alignés quand $(AC)$ a la même pente.",
 					"$\\dfrac{y_C-{{ya;()}}}{{{eval:k*u}}}={{eval:v/u}}$, donc $y_C-{{ya;()}}={{eval:k*v}}$.",
 					"$y_C={{eval:ya+k*v}}$."
 				]
@@ -138,7 +138,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La pente de $(AB)$ est $\\dfrac{ {{v}} }{ {{u}} }={{eval:v/u}}$. Les points sont alignés quand $(AC)$ a la même pente.",
+					"La pente de $(AB)$ est ${{eval:v/u}}$. Les points sont alignés quand $(AC)$ a la même pente.",
 					"$\\dfrac{{{eval:k*v}}}{x_C-{{xa;()}}}={{eval:v/u}}$, donc $x_C-{{xa;()}}={{eval:k*u}}$.",
 					"$x_C={{eval:xa+k*u}}$."
 				]

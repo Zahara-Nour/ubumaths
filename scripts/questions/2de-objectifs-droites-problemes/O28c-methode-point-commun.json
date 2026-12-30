@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Les droites $d$ et $d'$ ont pour équations $y={{m}}x{{p;+}}$ et $y={{n}}x{{r;+}}$. On veut les coordonnées de leur point d'intersection. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "Les droites $d$ et $d'$ ont pour équations $y={{m}}x{{p;+}}$ et $y={{n}}x{{r;+}}$. On veut les coordonnées de leur point d'intersection.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -64,7 +64,7 @@
 			"hint": "Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?"
 		},
 		{
-			"statement": "Avec deux forfaits, le prix $y$ de $x$ séances est $y={{eval:abs(m)}}x{{eval:abs(p)+20;+}}$ ou $y={{eval:abs(m)+abs(n)}}x{{eval:abs(r);+}}$. On veut le nombre de séances pour lequel les deux prix sont égaux. Le plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"statement": "Avec deux forfaits, le prix $y$ de $x$ séances est $y={{eval:abs(m)}}x{{eval:abs(p)+20;+}}$ ou $y={{eval:abs(m)+abs(n)}}x{{eval:abs(r);+}}$. On veut le nombre de séances pour lequel les deux prix sont égaux.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
 			"variables": [
 				{
 					"name": "m",

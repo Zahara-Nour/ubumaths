@@ -13,7 +13,8 @@ REPERE = DESC + '.'
 
 
 def tracer(debut, droite, variables, etapes, hint, conditions=None):
-    return variation(debut + '\n\nTrace la droite $d$ : place deux de ses points.\n\n' + courbe('tracer: ' + droite, REPERE), variables, [], etapes, hint, conditions)
+    consigne = '' if debut.startswith('Trace') else '\n\nTrace la droite $d$ : place deux de ses points.'
+    return variation(debut + consigne + '\n\n' + courbe('tracer: ' + droite, REPERE), variables, [], etapes, hint, conditions)
 
 
 def solution(f, a, b):
@@ -29,13 +30,13 @@ H11 = 'Le terme constant donne le point de la droite sur l\'axe des ordonnées. 
 A0 = f'Pour $x=0$, $y={{{{p}}}}$ : la droite passe par ${point("A", "0", "{{p}}")}$.'
 J = {'m': -2, 'p': 3}
 modele('O11a-tracer-reduite-entiere', 'Tracer une droite avec son équation réduite : cas 1', 'Pente entière.', '2-316',
-       [tracer('La droite $d$ a pour équation $y={{m}}x{{p;+}}$.', 'y = {{m}}x + {{p}}', [var('m', '1..3;±'), P4],
+       [tracer('Trace la droite $d$ d\'équation $y={{m}}x{{p;+}}$ : place deux de ses points.', 'y = {{m}}x + {{p}}', [var('m', '1..3;±'), P4],
                [A0, f'La pente est ${{{{m}}}}$ : quand on avance de $1$, on {{{{if:m>0|monte|descend}}}} de ${{{{eval:abs(m)}}}}$. On arrive en ${point("B", "1", E("p+m"))}$.', solution('({{m}})*x+({{p}})', ('0', 'p'), ('1', 'p+m'))], H11, dedans('p+m', borne=6) + ['m != p'])],
        [[]], delay=45, en_plus=gestes(0, J, ['0;3/1;1', '-1;5/3;-3'], {'signe de la pente': '0;3/1;5', 'pente et ordonnée à l\'origine échangées': '0;-2/1;1', 'signe du terme constant': '0;-3/1;-5', 'un seul point': '0;3/'}))
 JF = {'q': 3, 'n': -2, 'p': 1}
 FRAC = ['gcd(abs(n),q) == 1']
 modele('O11b-tracer-reduite-fraction', 'Tracer une droite avec son équation réduite : cas 2', 'Pente en fraction.', '2-316',
-       [tracer('La droite $d$ a pour équation $y=' + frac('n', 'q') + 'x{{p;+}}$.', 'y = {{n}}/{{q}}x + {{p}}', [*QN, P4],
+       [tracer('Trace la droite $d$ d\'équation $y=' + frac('n', 'q') + 'x{{p;+}}$ : place deux de ses points.', 'y = {{n}}/{{q}}x + {{p}}', [*QN, P4],
                [A0, f'La pente est ${frac("n", "q")}$ : quand on avance de ${{{{q}}}}$, on {{{{if:n>0|monte|descend}}}} de ${{{{eval:abs(n)}}}}$. On arrive en ${point("B", "{{q}}", E("p+n"))}$.', solution('({{n}})/({{q}})*x+({{p}})', ('0', 'p'), ('q', 'p+n'))],
                'Pars du point de la droite sur l\'axe des ordonnées, puis avance du dénominateur de la pente.', FRAC + dedans('p+n', borne=6))],
        [[]], delay=60, en_plus=gestes(0, JF, ['0;1/3;-1', '-3;3/6;-3'], {'fraction renversée': '0;1/2;-2', 'signe de la pente': '0;1/3;3', 'dénominateur oublié': '0;1/1;-1'}))
@@ -49,12 +50,12 @@ def particuliere(horizontale, debut, droite, k, variables, etape, conditions=Non
 
 
 modele('O11c-tracer-horizontale-verticale', 'Tracer une droite avec son équation réduite : cas 3', 'y = k ou x = k.', '2-316',
-       [particuliere(True, 'La droite $d$ a pour équation $y={{k}}$.', 'y = {{k}}', 'k', K, ''), particuliere(False, 'La droite $d$ a pour équation $x={{k}}$.', 'x = {{k}}', 'k', K, '')],
+       [particuliere(True, 'Trace la droite $d$ d\'équation $y={{k}}$ : place deux de ses points.', 'y = {{k}}', 'k', K, ''), particuliere(False, 'Trace la droite $d$ d\'équation $x={{k}}$ : place deux de ses points.', 'x = {{k}}', 'k', K, '')],
        [[], []], delay=30, en_plus=gestes(0, {'k': 3}, ['0;3/3;3'], {'droite verticale': '3;0/3;3', 'droite par l\'origine': '0;0/1;3'}) + gestes(1, {'k': -2}, ['-2;0/-2;3'], {'droite horizontale': '0;-2/3;-2', 'droite par l\'origine': '0;0/1;-2'}))
 
 # --- Objectif 12 : équation cartésienne -----------------------------------------------------------------------
 H12 = 'Choisis une valeur simple pour $x$ et calcule $y$ ; recommence avec une autre valeur, jusqu\'à avoir deux points sur le quadrillage.'
-CARTD = 'La droite $d$ a pour équation $' + carte('a', 'b', 'c') + '$.'
+CARTD = 'Trace la droite $d$ d\'équation $' + carte('a', 'b', 'c') + '$ : place deux de ses points.'
 TC = '{{a}}x + {{b}}y + {{c}} = 0'
 FC = '-({{a}})/({{b}})*x-({{c}})/({{b}})'
 
@@ -70,8 +71,8 @@ modele('O12a-tracer-cartesienne', 'Tracer une droite avec une équation cartési
        [[], []], delay=90, en_plus=gestes(0, {'b': 2, 'm': -2, 'p': 3}, ['0;3/1;1', '3;-3/-1;5'], {'signe de la pente': '0;3/1;5', 'division oubliée': '0;6/3;-6', 'signe du terme constant': '0;-3/1;-5'})
        + gestes(1, {'a': 2, 'b': 3, 'x0': 2, 'y0': 1}, ['2;1/-1;3', '5;-1/2;1'], {'signes changés': '-2;-1/1;-3', 'coefficients pris pour un point': '0;0/2;3', 'coordonnées échangées': '1;2/3;-1'}))
 modele('O12b-tracer-cartesienne-axe', 'Tracer une droite avec une équation cartésienne : cas 2', 'x ou y absent de l\'équation.', '2-445',
-       [particuliere(True, 'La droite $d$ a pour équation ${{b}}y{{c;+}}=0$.', '{{b}}y + {{c}} = 0', 'k', [var('b', '2..5;±'), *K, var('c', 'eval:-b*k')], '${{b}}y={{eval:-c}}$, donc $y={{k}}$.', ['abs(c) >= 6 || abs(k) < 6']),
-        particuliere(False, 'La droite $d$ a pour équation ${{a}}x{{c;+}}=0$.', '{{a}}x + {{c}} = 0', 'k', [var('a', '2..5;±'), *K, var('c', 'eval:-a*k')], '${{a}}x={{eval:-c}}$, donc $x={{k}}$.')],
+       [particuliere(True, 'Trace la droite $d$ d\'équation ${{b}}y{{c;+}}=0$ : place deux de ses points.', '{{b}}y + {{c}} = 0', 'k', [var('b', '2..5;±'), *K, var('c', 'eval:-b*k')], '${{b}}y={{eval:-c}}$, donc $y={{k}}$.', ['abs(c) >= 6 || abs(k) < 6']),
+        particuliere(False, 'Trace la droite $d$ d\'équation ${{a}}x{{c;+}}=0$ : place deux de ses points.', '{{a}}x + {{c}} = 0', 'k', [var('a', '2..5;±'), *K, var('c', 'eval:-a*k')], '${{a}}x={{eval:-c}}$, donc $x={{k}}$.')],
        [[], []], delay=45, en_plus=gestes(0, {'b': 2, 'k': 3}, ['0;3/3;3'], {'signe': '0;-3/3;-3', 'droite verticale': '3;0/3;3', 'division oubliée': '0;6/3;6'})
        + gestes(1, {'a': 3, 'k': -2}, ['-2;0/-2;3'], {'signe': '2;0/2;3', 'droite horizontale': '0;-2/3;-2', 'division oubliée': '-6;0/-6;3'}))
 

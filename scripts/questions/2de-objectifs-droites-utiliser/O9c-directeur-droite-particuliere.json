@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La droite $d$ a pour équation $x={{k}}$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"statement": "La droite $d$ d'équation $x={{k}}$ a pour vecteur directeur $\\vec{u}\\ ?$",
 			"variables": [
 				{
 					"name": "k",
@@ -51,7 +51,7 @@
 			"hint": "Choisis deux points de $d$ : quel déplacement fait passer de l'un à l'autre ?"
 		},
 		{
-			"statement": "La droite $d$ a pour équation $y={{k}}$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"statement": "La droite $d$ d'équation $y={{k}}$ a pour vecteur directeur $\\vec{u}\\ ?$",
 			"variables": [
 				{
 					"name": "k",
