@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : valider les paquets du groupe B.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -101,7 +101,7 @@ vN = variation N du modèle publié, comptée à partir de 1 ; ids courts.
 `grades` sans `T_COMP` : `efd73064`, `a14338e2`, `749d623c`, `811c984b` (tous `1_GEN`). Dans aucun paquet : `7461bb44` (mélange
 les n° 2 et 3) et `4f328c8c` (sa v2, trouver b, relève du n° 12) ; ils restent dans leurs séries.
 
-**B. La corrélation : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** 5 à créer. Les modèles existants sont tous en `T_COMP`.
+**B. La corrélation : validé par David le 2026-12-30**, coups de pouce compris. 5 à créer. Les modèles existants sont tous en `T_COMP`.
 
 5. Déterminer un coefficient de corrélation à partir d'un tableau de données
    - M'entraîner et me tester, **1 à créer** : tableau en colonne, r à la calculatrice, arrondi au centième. Erreurs prévues : signe
