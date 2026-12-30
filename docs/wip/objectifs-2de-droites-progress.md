@@ -10,7 +10,7 @@ status: en cours (étape 2, paquets)
 
 - **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 en cours.
 - **Prochaine action** : étape 2 : les deux paquets, groupe par groupe.
-- **En attente de David** : la validation des paquets, groupe par groupe.
+- **En attente de David** : la validation des paquets du groupe « Utiliser une équation de droite » (le 1er groupe est validé).
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
@@ -102,7 +102,7 @@ Démarche : skill `/objectifs-chapitre`.
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Vecteur directeur et pente : PROPOSÉ le 2026-12-30, pas encore validé.** 11 modèles à créer.
+**Vecteur directeur et pente : validé par David le 2026-12-30.** 11 modèles à créer.
 
 1. Reconnaître les vecteurs directeurs d'une droite
    - M'entraîner : `7d605742`, O1a, O1b.
@@ -126,3 +126,28 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 Pas pris : `4542a3e5` (méthode, reste dans sa série) ; `09f0c9ec` (30 images fixes) ; `272665a9` (signes de m et p) ;
 `ddb2bf4e` (taux d'accroissement, chapitre des fonctions).
+
+**Utiliser une équation de droite : PROPOSÉ le 2026-12-30, pas encore validé.** 14 modèles à créer.
+
+6. Dire si un point est sur une droite
+   - M'entraîner : `7f308eb4`, `7c0f1c1a`, O6a, O6b.
+   - Me tester, à créer, même énoncé, « coche les points de la droite » (pièges : coordonnées échangées, signe) : O6a,
+     équation réduite, fractions comprises ; O6b, équation cartésienne.
+7. Trouver la coordonnée manquante d'un point d'une droite
+   - M'entraîner : `7f308eb4`, `99c5e3bc` (où la courbe d'une fonction affine coupe les axes), O7a à O7d.
+   - Me tester, à créer : O7a, l'ordonnée, équation réduite ; O7b, l'abscisse, équation réduite ; O7c, l'une ou l'autre,
+     équation cartésienne ; O7d, les points où la droite coupe les axes, équation cartésienne.
+8. Trouver la pente avec l'équation
+   - M'entraîner : `49df6491`, O8a, O8b, O8c.
+   - Me tester, à créer : O8a, équation réduite, termes dans le désordre, fractions ; O8b, équation cartésienne ; O8c,
+     choix, comme O3b : x = k, y = k ou y = kx.
+9. Trouver un vecteur directeur avec l'équation
+   - M'entraîner : `36c21f21`, O9a, O9b, O9c.
+   - Me tester, à créer, même énoncé : O9a, équation cartésienne ; O9b, équation réduite, fractions comprises ; O9c,
+     x = k ou y = k. Tout vecteur directeur juste est accepté.
+10. Passer d'une équation cartésienne à l'équation réduite, et inversement
+    - M'entraîner : `7f308eb4`, `7c0f1c1a`, O10a, O10b.
+    - Me tester, à créer : O10a, vers l'équation réduite, pente entière ou fraction ; O10b, vers une équation cartésienne
+      à coefficients entiers, en partant d'une fraction. Toute équation cartésienne juste est acceptée.
+
+Pas pris : `2b8bcfaf` (méthode, reste dans sa série) ; `ddc60d24` (second degré, chapitre des fonctions).
