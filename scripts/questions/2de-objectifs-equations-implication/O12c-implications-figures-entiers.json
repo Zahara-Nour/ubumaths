@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-410"
+	},
+	"title": "Dire si une implication est vraie : cas 3",
+	"description": "Des quadrilatères, des triangles, des multiples.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $ABCD$ un quadrilatère. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si $ABCD$ est un carré, alors $ABCD$ est un losange.\n- Si $ABCD$ est un rectangle, alors ses diagonales ont la même longueur.\n- Si $ABCD$ est un losange, alors $ABCD$ est un carré.\n- Si $ABCD$ est un parallélogramme, alors $ABCD$ est un rectangle.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : un losange qui n'a pas d'angle droit."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : un parallélogramme qui n'a pas d'angle droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $ABCD$ est un losange, alors $ABCD$ est un carré » est fausse. Contre-exemple : un losange qui n'a pas d'angle droit.",
+					"« Si $ABCD$ est un parallélogramme, alors $ABCD$ est un rectangle » est fausse. Contre-exemple : un parallélogramme qui n'a pas d'angle droit.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		},
+		{
+			"statement": "Soit $ABC$ un triangle. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si $ABC$ est équilatéral, alors $ABC$ est isocèle.\n- Si $ABC$ est rectangle en $A$, alors $AB^2+AC^2=BC^2$.\n- Si $ABC$ est isocèle, alors $ABC$ est équilatéral.\n- Si $ABC$ est rectangle, alors $ABC$ est isocèle.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : un triangle de côtés $3$, $3$ et $5$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : un triangle de côtés $3$, $4$ et $5$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $ABC$ est isocèle, alors $ABC$ est équilatéral » est fausse. Contre-exemple : un triangle de côtés $3$, $3$ et $5$.",
+					"« Si $ABC$ est rectangle, alors $ABC$ est isocèle » est fausse. Contre-exemple : un triangle de côtés $3$, $4$ et $5$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		},
+		{
+			"statement": "Soit $n$ un entier naturel. Coche les implications vraies.\n\n```choix\nplusieurs: oui\n- Si $n$ est un multiple de ${{a}}$, alors $n$ est un multiple de ${{m}}$.\n- Si $n$ est un multiple de ${{m}}$, alors $n+{{a}}$ est un multiple de ${{m}}$.\n- Si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{a}}$.\n- Si $n$ n'est pas un multiple de ${{a}}$, alors $n$ n'est pas un multiple de ${{m}}$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:m*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $n={{m}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Implication fausse",
+							"message": "Cette implication a un contre-exemple : $n={{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une implication est fausse dès qu'elle a un contre-exemple.",
+					"« Si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{a}}$ » est fausse. Contre-exemple : $n={{m}}$.",
+					"« Si $n$ n'est pas un multiple de ${{a}}$, alors $n$ n'est pas un multiple de ${{m}}$ » est fausse. Contre-exemple : $n={{m}}$.",
+					"Les autres sont vraies."
+				]
+			},
+			"hint": "Pour chacune, cherche un contre-exemple : la condition est remplie, mais pas la conclusion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : un losange qui n'a pas d'angle droit."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : un parallélogramme qui n'a pas d'angle droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : un triangle de côtés $3$, $3$ et $5$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : un triangle de côtés $3$, $4$ et $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"k": "2",
+				"a": "6"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"k": "2",
+				"a": "6"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $n = 3$."
+			}
+		},
+		{
+			"description": "Implication fausse",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"k": "2",
+				"a": "6"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette implication a un contre-exemple : $n = 3$."
+			}
+		}
+	]
+}

@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "2-429"
+	},
+	"title": "Résoudre une équation ax = b : cas 1",
+	"description": "Coefficient souvent négatif, solution entière ou fractionnaire.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x={{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "n",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*n"
+				}
+			],
+			"conditions": ["(n) - (-n) != 0", "(n) - (b-a) != 0", "(-n) - (b-a) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{n}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-n}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe : on divise les deux membres par le nombre qui multiplie $x$, signe compris."
+						},
+						{
+							"answer": "\\{ {{eval:b-a}} \\}",
+							"label": "Soustraction",
+							"message": "Le nombre multiplie $x$ : on divise les deux membres par lui, on ne le soustrait pas."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": ["On divise les deux membres par ${{a}}$ : $x={{n}}$.", "$S=\\{ {{n}} \\}$."]
+			},
+			"hint": "Quelle opération accompagne $x$ ? Fais l'opération inverse sur les deux membres."
+		},
+		{
+			"statement": "$$-x={{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..15;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-b}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{b}} \\}",
+							"label": "Signe",
+							"message": "Tu as donné la valeur de $-x$ : on cherche celle de $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dire que $-x={{b}}$, c'est dire que $x$ est l'opposé de ${{b}}$.",
+					"$S=\\{ {{eval:-b}} \\}$."
+				]
+			},
+			"hint": "$x$ et $-x$ sont opposés : de quel nombre connais-tu la valeur ?"
+		},
+		{
+			"statement": "$${{a}}x={{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..15;±"
+				}
+			],
+			"conditions": [
+				"mod(abs(b),abs(a)) != 0",
+				"b/a-(b-a) != 0",
+				"b/a+a/b != 0",
+				"a/b-(b-a) != 0",
+				"b/a+b-a != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:b/a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-b/a}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe : on divise les deux membres par le nombre qui multiplie $x$, signe compris."
+						},
+						{
+							"answer": "\\{ {{eval:a/b}} \\}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé la division : c'est le membre de droite qu'on divise par le nombre qui multiplie $x$."
+						},
+						{
+							"answer": "\\{ {{eval:b-a}} \\}",
+							"label": "Soustraction",
+							"message": "Le nombre multiplie $x$ : on divise les deux membres par lui, on ne le soustrait pas."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise les deux membres par ${{a}}$ : $x={{eval:b/a}}$.",
+					"$S=\\{ {{eval:b/a}} \\}$."
+				]
+			},
+			"hint": "Quelle opération accompagne $x$ ? Fais l'opération inverse sur les deux membres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"n": "-3",
+				"b": "12"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"n": "-3",
+				"b": "12"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on divise les deux membres par le nombre qui multiplie $x$, signe compris."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"n": "-3",
+				"b": "12"
+			},
+			"answers": ["\\{ 16 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre multiplie $x$ : on divise les deux membres par lui, on ne le soustrait pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["\\{ -7 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7"
+			},
+			"answers": ["\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de $-x$ : on cherche celle de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["\\{ -\\frac{2}{3} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["\\{ \\frac{2}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on divise les deux membres par le nombre qui multiplie $x$, signe compris."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["\\{ -\\frac{3}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division : c'est le membre de droite qu'on divise par le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-6",
+				"b": "4"
+			},
+			"answers": ["\\{ 10 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre multiplie $x$ : on divise les deux membres par lui, on ne le soustrait pas."
+			}
+		}
+	]
+}

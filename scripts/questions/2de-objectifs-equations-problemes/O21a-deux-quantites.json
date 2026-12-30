@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Choisir l'équation qui traduit un problème : cas 1",
+	"description": "Deux quantités qui évoluent et deviennent égales.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : une carte à ${{a}}$ €, puis ${{p}}$ € par séance.\n- Tarif B : une carte à ${{b}}$ €, puis ${{q}}$ € par séance.\n\nOn cherche le nombre $x$ de séances pour lequel les deux tarifs reviennent au même prix. Quelle équation traduit ce problème ?\n\n```choix\n- ${{a}}+{{p}}x={{b}}+{{q}}x$\n- $({{a}}+{{p}})x=({{b}}+{{q}})x$\n- ${{a}}x+{{p}}={{b}}x+{{q}}$\n- ${{p}}x={{q}}x$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Rôles échangés",
+							"message": "C'est le prix d'une séance qui se multiplie par le nombre de séances."
+						},
+						{
+							"answer": "3",
+							"label": "Carte oubliée",
+							"message": "Tu as oublié le prix de la carte dans chaque tarif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, le tarif A revient à ${{a}}+{{p}}x$ euros.",
+					"Le tarif B revient à ${{b}}+{{q}}x$ euros.",
+					"L'équation est ${{a}}+{{p}}x={{b}}+{{q}}x$."
+				]
+			},
+			"hint": "Écris avec $x$ chaque quantité de l'énoncé, puis cherche les deux qui sont égales."
+		},
+		{
+			"statement": "Une cuve contient ${{b}}$ L d'eau et se vide de ${{p}}$ L par minute. Une autre contient ${{a}}$ L et se remplit de ${{q}}$ L par minute.\n\nOn cherche au bout de combien de minutes, $x$, les deux cuves contiennent autant d'eau. Quelle équation traduit ce problème ?\n\n```choix\n- ${{b}}-{{p}}x={{a}}+{{q}}x$\n- ${{b}}+{{p}}x={{a}}+{{q}}x$\n- $({{b}}-{{p}})x=({{a}}+{{q}})x$\n- ${{b}}x-{{p}}={{a}}x+{{q}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..8"
+				},
+				{
+					"name": "n",
+					"expression": "5..15"
+				},
+				{
+					"name": "a",
+					"expression": "10..50"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+(p+q)*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "La première cuve se vide : son contenu diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Rôles échangés",
+							"message": "C'est le débit qui se multiplie par le nombre de minutes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ minutes, la première cuve contient ${{b}}-{{p}}x$ litres.",
+					"La seconde contient ${{a}}+{{q}}x$ litres.",
+					"L'équation est ${{b}}-{{p}}x={{a}}+{{q}}x$."
+				]
+			},
+			"hint": "Écris avec $x$ chaque quantité de l'énoncé, puis cherche les deux qui sont égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		},
+		{
+			"description": "Rôles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix d'une séance qui se multiplie par le nombre de séances."
+			}
+		},
+		{
+			"description": "Carte oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le prix de la carte dans chaque tarif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "4",
+				"n": "8",
+				"a": "30",
+				"b": "110"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "4",
+				"n": "8",
+				"a": "30",
+				"b": "110"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première cuve se vide : son contenu diminue."
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "4",
+				"n": "8",
+				"a": "30",
+				"b": "110"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		},
+		{
+			"description": "Rôles échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "4",
+				"n": "8",
+				"a": "30",
+				"b": "110"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le débit qui se multiplie par le nombre de minutes."
+			}
+		}
+	]
+}

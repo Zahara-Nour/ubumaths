@@ -1,0 +1,353 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-213"
+	},
+	"title": "Écrire une propriété sous la forme « si …, alors … » : cas 2",
+	"description": "La conclusion est dite en premier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle phrase dit la même chose que cette propriété ?\n\n« Les diagonales de $ABCD$ ont la même longueur dès que $ABCD$ est un rectangle. »\n\n```choix\n- Si $ABCD$ est un rectangle, alors les diagonales de $ABCD$ ont la même longueur.\n- Si les diagonales de $ABCD$ ont la même longueur, alors $ABCD$ est un rectangle.\n- Si $ABCD$ n'est pas un rectangle, alors les diagonales de $ABCD$ n'ont pas la même longueur.\n- $ABCD$ est un rectangle, et les diagonales de $ABCD$ ont la même longueur.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+						},
+						{
+							"answer": "2",
+							"label": "Négations",
+							"message": "La propriété ne dit rien quand la condition n'est pas remplie."
+						},
+						{
+							"answer": "3",
+							"label": "« Et » au lieu de « si »",
+							"message": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est « $ABCD$ est un rectangle » ; la conclusion est « les diagonales de $ABCD$ ont la même longueur ».",
+					"Donc : si $ABCD$ est un rectangle, alors les diagonales de $ABCD$ ont la même longueur."
+				]
+			},
+			"hint": "Qu'est-ce qui est supposé, et qu'est-ce qui en découle ? La condition vient après « si »."
+		},
+		{
+			"statement": "Quelle phrase dit la même chose que cette propriété ?\n\n« L'entier $n$ est un multiple de ${{m}}$ quand $n$ est un multiple de ${{a}}$. »\n\n```choix\n- Si $n$ est un multiple de ${{a}}$, alors $n$ est un multiple de ${{m}}$.\n- Si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{a}}$.\n- Si $n$ n'est pas un multiple de ${{a}}$, alors $n$ n'est pas un multiple de ${{m}}$.\n- $n$ est un multiple de ${{a}}$, et $n$ est un multiple de ${{m}}$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:m*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+						},
+						{
+							"answer": "2",
+							"label": "Négations",
+							"message": "La propriété ne dit rien quand la condition n'est pas remplie."
+						},
+						{
+							"answer": "3",
+							"label": "« Et » au lieu de « si »",
+							"message": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est « $n$ est un multiple de ${{a}}$ » ; la conclusion est « $n$ est un multiple de ${{m}}$ ».",
+					"Donc : si $n$ est un multiple de ${{a}}$, alors $n$ est un multiple de ${{m}}$."
+				]
+			},
+			"hint": "Qu'est-ce qui est supposé, et qu'est-ce qui en découle ? La condition vient après « si »."
+		},
+		{
+			"statement": "Quelle phrase dit la même chose que cette propriété ?\n\n« Le triangle $ABC$ est isocèle dès qu'il est équilatéral. »\n\n```choix\n- Si $ABC$ est équilatéral, alors $ABC$ est isocèle.\n- Si $ABC$ est isocèle, alors $ABC$ est équilatéral.\n- Si $ABC$ n'est pas équilatéral, alors $ABC$ n'est pas isocèle.\n- $ABC$ est équilatéral, et $ABC$ est isocèle.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+						},
+						{
+							"answer": "2",
+							"label": "Négations",
+							"message": "La propriété ne dit rien quand la condition n'est pas remplie."
+						},
+						{
+							"answer": "3",
+							"label": "« Et » au lieu de « si »",
+							"message": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est « $ABC$ est équilatéral » ; la conclusion est « $ABC$ est isocèle ».",
+					"Donc : si $ABC$ est équilatéral, alors $ABC$ est isocèle."
+				]
+			},
+			"hint": "Qu'est-ce qui est supposé, et qu'est-ce qui en découle ? La condition vient après « si »."
+		},
+		{
+			"statement": "Quelle phrase dit la même chose que cette propriété ?\n\n« Le réel $x^2$ est égal à ${{eval:a^2}}$ quand $x$ est égal à $-{{a}}$. »\n\n```choix\n- Si $x=-{{a}}$, alors $x^2={{eval:a^2}}$.\n- Si $x^2={{eval:a^2}}$, alors $x=-{{a}}$.\n- Si $x\\neq -{{a}}$, alors $x^2\\neq {{eval:a^2}}$.\n- $x=-{{a}}$, et $x^2={{eval:a^2}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+						},
+						{
+							"answer": "2",
+							"label": "Négations",
+							"message": "La propriété ne dit rien quand la condition n'est pas remplie."
+						},
+						{
+							"answer": "3",
+							"label": "« Et » au lieu de « si »",
+							"message": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est « $x=-{{a}}$ » ; la conclusion est « $x^2={{eval:a^2}}$ ».",
+					"Donc : si $x=-{{a}}$, alors $x^2={{eval:a^2}}$."
+				]
+			},
+			"hint": "Qu'est-ce qui est supposé, et qu'est-ce qui en découle ? La condition vient après « si »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+			}
+		},
+		{
+			"description": "Négations",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété ne dit rien quand la condition n'est pas remplie."
+			}
+		},
+		{
+			"description": "« Et » au lieu de « si »",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2",
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2",
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+			}
+		},
+		{
+			"description": "Négations",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2",
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété ne dit rien quand la condition n'est pas remplie."
+			}
+		},
+		{
+			"description": "« Et » au lieu de « si »",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2",
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+			}
+		},
+		{
+			"description": "Négations",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété ne dit rien quand la condition n'est pas remplie."
+			}
+		},
+		{
+			"description": "« Et » au lieu de « si »",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la condition et la conclusion : la propriété ne dit pas cela."
+			}
+		},
+		{
+			"description": "Négations",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété ne dit rien quand la condition n'est pas remplie."
+			}
+		},
+		{
+			"description": "« Et » au lieu de « si »",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété n'affirme pas que les deux faits sont vrais : elle dit que l'un entraîne l'autre."
+			}
+		}
+	]
+}

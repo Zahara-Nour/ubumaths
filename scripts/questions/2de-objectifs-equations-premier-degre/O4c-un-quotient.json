@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre une équation avec parenthèses ou fractions : cas 3",
+	"description": "Un quotient dans le membre de gauche.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}}x{{b;+}} }{ {{c}} }={{d}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6;±"
+				}
+			],
+			"conditions": ["c*d-b != 0", "c*d+b-d+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(c*d-b)/a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(c*d+b)/a}} \\}",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						},
+						{
+							"answer": "\\{ {{eval:(d-b)/a}} \\}",
+							"label": "Multiplication oubliée",
+							"message": "Pour supprimer le dénominateur, on multiplie tout le membre de droite par ce dénominateur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par ${{c}}$ : ${{a}}x{{b;+}}={{eval:c*d}}$.",
+					"Donc ${{a}}x={{eval:c*d-b}}$ et $x={{eval:(c*d-b)/a}}$.",
+					"$S=\\{ {{eval:(c*d-b)/a}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}x{{b;+}} }{ {{c}} }=\\dfrac{ {{d}} }{ {{q}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["gcd(d,q) == 1", "c != q", "c*d-b*q != 0", "b*q+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(c*d-b*q)/(a*q)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(c*d+b*q)/(a*q)}} \\}",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						},
+						{
+							"answer": "\\{ {{eval:(c*d-b)/(a*q)}} \\}",
+							"label": "Produit en croix incomplet",
+							"message": "Dans le produit en croix, ${{q}}$ multiplie tout le numérateur de gauche."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les produits en croix sont égaux : ${{q}}({{a}}x{{b;+}})={{eval:c*d}}$.",
+					"On développe : ${{eval:a*q}}x{{eval:b*q;+}}={{eval:c*d}}$, donc $x={{eval:(c*d-b*q)/(a*q)}}$.",
+					"$S=\\{ {{eval:(c*d-b*q)/(a*q)}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ 8 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour supprimer le dénominateur, on multiplie tout le membre de droite par ce dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"d": "5",
+				"q": "4"
+			},
+			"answers": ["\\{ \\frac{19}{8} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"d": "5",
+				"q": "4"
+			},
+			"answers": ["\\{ \\frac{11}{8} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "Produit en croix incomplet",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3",
+				"d": "5",
+				"q": "4"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le produit en croix, $4$ multiplie tout le numérateur de gauche."
+			}
+		}
+	]
+}

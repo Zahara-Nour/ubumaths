@@ -1,0 +1,400 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-278"
+	},
+	"title": "Choisir l'inéquation qui traduit un problème : cas 2",
+	"description": "La comparaison de deux tarifs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : une carte à ${{a}}$ €, puis ${{p}}$ € par séance.\n- Tarif B : une carte à ${{b}}$ €, puis ${{q}}$ € par séance.\n\nOn veut que le tarif B coûte moins cher que le tarif A. On note $x$ le nombre de séances. Quelle inéquation traduit cette condition ?\n\n```choix\n- ${{b}}+{{q}}x< {{a}}+{{p}}x$\n- ${{b}}+{{q}}x\\leqslant {{a}}+{{p}}x$\n- ${{b}}+{{q}}x> {{a}}+{{p}}x$\n- $({{b}}+{{q}})x< ({{a}}+{{p}})x$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Large ou stricte",
+							"message": "La limite n'est pas permise : l'inégalité est stricte."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+						},
+						{
+							"answer": "3",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, le tarif A revient à ${{a}}+{{p}}x$ euros et le tarif B à ${{b}}+{{q}}x$ euros.",
+					"La limite n'est pas permise : l'inégalité est stricte.",
+					"L'inéquation est ${{b}}+{{q}}x< {{a}}+{{p}}x$."
+				]
+			},
+			"hint": "Écris avec $x$ la quantité dont parle la condition, puis choisis le symbole : la limite est-elle permise ?"
+		},
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : une carte à ${{a}}$ €, puis ${{p}}$ € par séance.\n- Tarif B : une carte à ${{b}}$ €, puis ${{q}}$ € par séance.\n\nOn veut que le tarif A ne coûte pas plus cher que le tarif B. On note $x$ le nombre de séances. Quelle inéquation traduit cette condition ?\n\n```choix\n- ${{a}}+{{p}}x\\leqslant {{b}}+{{q}}x$\n- ${{a}}+{{p}}x< {{b}}+{{q}}x$\n- ${{a}}+{{p}}x\\geqslant {{b}}+{{q}}x$\n- $({{a}}+{{p}})x\\leqslant ({{b}}+{{q}})x$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Large ou stricte",
+							"message": "La limite est permise : l'inégalité est large."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+						},
+						{
+							"answer": "3",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, le tarif A revient à ${{a}}+{{p}}x$ euros et le tarif B à ${{b}}+{{q}}x$ euros.",
+					"La limite est permise : l'inégalité est large.",
+					"L'inéquation est ${{a}}+{{p}}x\\leqslant {{b}}+{{q}}x$."
+				]
+			},
+			"hint": "Écris avec $x$ la quantité dont parle la condition, puis choisis le symbole : la limite est-elle permise ?"
+		},
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : une carte à ${{a}}$ €, puis ${{p}}$ € par séance.\n- Tarif B : une carte à ${{b}}$ €, puis ${{q}}$ € par séance.\n\nOn veut que le tarif A coûte plus cher que le tarif B. On note $x$ le nombre de séances. Quelle inéquation traduit cette condition ?\n\n```choix\n- ${{a}}+{{p}}x> {{b}}+{{q}}x$\n- ${{a}}+{{p}}x\\geqslant {{b}}+{{q}}x$\n- ${{a}}+{{p}}x< {{b}}+{{q}}x$\n- $({{a}}+{{p}})x> ({{b}}+{{q}})x$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Large ou stricte",
+							"message": "La limite n'est pas permise : l'inégalité est stricte."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+						},
+						{
+							"answer": "3",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, le tarif A revient à ${{a}}+{{p}}x$ euros et le tarif B à ${{b}}+{{q}}x$ euros.",
+					"La limite n'est pas permise : l'inégalité est stricte.",
+					"L'inéquation est ${{a}}+{{p}}x> {{b}}+{{q}}x$."
+				]
+			},
+			"hint": "Écris avec $x$ la quantité dont parle la condition, puis choisis le symbole : la limite est-elle permise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Large ou stricte",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas permise : l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Large ou stricte",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est permise : l'inégalité est large."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Large ou stricte",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas permise : l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		}
+	]
+}

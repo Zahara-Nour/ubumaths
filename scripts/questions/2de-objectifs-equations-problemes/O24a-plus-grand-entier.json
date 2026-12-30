@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-278"
+	},
+	"title": "Résoudre un problème par une inéquation : cas 1",
+	"description": "Le plus grand entier qui convient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un chariot vide pèse ${{a}}$ kg. On y pose des cartons de ${{p}}$ kg. Le tout doit peser au plus ${{s}}$ kg.\n\nOn peut y poser au maximum $?$ cartons.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..40"
+				},
+				{
+					"name": "p",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a+p*n+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Un de trop",
+							"message": "Vérifie avec l'énoncé : avec ce nombre, la limite est dépassée."
+						},
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Un de moins",
+							"message": "On peut encore en ajouter un : vérifie avec l'énoncé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de cartons : ${{a}}+{{p}}x\\leqslant {{s}}$.",
+					"Donc $x\\leqslant {{eval:(s-a)/p}}$.",
+					"Cette fraction est comprise entre ${{n}}$ et ${{eval:n+1}}$ : on peut poser au maximum ${{n}}$ cartons."
+				]
+			},
+			"hint": "Écris l'inéquation et résous-la. La réponse est un nombre entier : lequel convient ?"
+		},
+		{
+			"statement": "Un bassin contient ${{a}}$ L d'eau. On y verse ${{p}}$ L par minute. Il doit en contenir moins de ${{s}}$ L.\n\nOn peut verser pendant au maximum $?$ minutes entières.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..40"
+				},
+				{
+					"name": "p",
+					"expression": "4..12"
+				},
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a+p*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Limite atteinte",
+							"message": "Avec ce nombre, on atteint exactement la limite, qui n'est pas permise."
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Trop grand",
+							"message": "Vérifie avec l'énoncé : avec ce nombre, la limite est dépassée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ la durée en minutes : ${{a}}+{{p}}x<{{s}}$.",
+					"Donc $x<{{n}}$.",
+					"Le plus grand entier strictement inférieur à ${{n}}$ est ${{eval:n-1}}$."
+				]
+			},
+			"hint": "Écris l'inéquation et résous-la. La réponse est un nombre entier : lequel convient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "3",
+				"s": "108"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "3",
+				"s": "108"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec l'énoncé : avec ce nombre, la limite est dépassée."
+			}
+		},
+		{
+			"description": "Un de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "3",
+				"s": "108"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut encore en ajouter un : vérifie avec l'énoncé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"s": "105"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite atteinte",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"s": "105"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, on atteint exactement la limite, qui n'est pas permise."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"s": "105"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec l'énoncé : avec ce nombre, la limite est dépassée."
+			}
+		}
+	]
+}

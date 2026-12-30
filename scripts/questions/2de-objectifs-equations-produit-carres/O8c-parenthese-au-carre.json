@@ -1,0 +1,212 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "2-281"
+	},
+	"title": "Se ramener à x² = a : cas 3",
+	"description": "(x − c)² = k.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$(x{{b;+}})^2={{eval:n^2}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-b-n}} ; {{eval:-b+n}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-b+n}} \\}",
+							"label": "Une solution oubliée",
+							"message": "Deux nombres opposés ont le même carré : la parenthèse peut valoir deux nombres."
+						},
+						{
+							"answer": "\\{ {{eval:b-n}} ; {{eval:b+n}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu passes de la parenthèse à $x$."
+						},
+						{
+							"answer": "\\{ {{eval:-n}} ; {{n}} \\}",
+							"label": "Parenthèse non résolue",
+							"message": "Tu as trouvé les valeurs de la parenthèse : il reste à en déduire celles de $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x{{b;+}}={{n}}$ ou $x{{b;+}}=-{{n}}$.",
+					"Donc $x={{eval:-b+n}}$ ou $x={{eval:-b-n}}$.",
+					"$S=\\{ {{eval:-b-n}} ; {{eval:-b+n}} \\}$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		},
+		{
+			"statement": "$$(x{{b;+}})^2={{k}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-b}}-\\sqrt{ {{k}} } ; {{eval:-b}}+\\sqrt{ {{k}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-b}}+\\sqrt{ {{k}} } \\}",
+							"label": "Une solution oubliée",
+							"message": "Deux nombres opposés ont le même carré : la parenthèse peut valoir deux nombres."
+						},
+						{
+							"answer": "\\{ {{b}}-\\sqrt{ {{k}} } ; {{b}}+\\sqrt{ {{k}} } \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu passes de la parenthèse à $x$."
+						},
+						{
+							"answer": "\\{ -\\sqrt{ {{k}} } ; \\sqrt{ {{k}} } \\}",
+							"label": "Parenthèse non résolue",
+							"message": "Tu as trouvé les valeurs de la parenthèse : il reste à en déduire celles de $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x{{b;+}}=\\sqrt{ {{k}} }$ ou $x{{b;+}}=-\\sqrt{ {{k}} }$.",
+					"Donc $x={{eval:-b}}+\\sqrt{ {{k}} }$ ou $x={{eval:-b}}-\\sqrt{ {{k}} }$.",
+					"$S=\\{ {{eval:-b}}-\\sqrt{ {{k}} } ; {{eval:-b}}+\\sqrt{ {{k}} } \\}$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"n": "4"
+			},
+			"answers": ["\\{ -3 ; 5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une solution oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"n": "4"
+			},
+			"answers": ["\\{ 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : la parenthèse peut valoir deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"n": "4"
+			},
+			"answers": ["\\{ -5 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu passes de la parenthèse à $x$."
+			}
+		},
+		{
+			"description": "Parenthèse non résolue",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-1",
+				"n": "4"
+			},
+			"answers": ["\\{ -4 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé les valeurs de la parenthèse : il reste à en déduire celles de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"k": "5"
+			},
+			"answers": ["\\{ 1-\\sqrt{ 5 } ; 1+\\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une solution oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"k": "5"
+			},
+			"answers": ["\\{ 1+\\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : la parenthèse peut valoir deux nombres."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"k": "5"
+			},
+			"answers": ["\\{ -1-\\sqrt{ 5 } ; -1+\\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu passes de la parenthèse à $x$."
+			}
+		},
+		{
+			"description": "Parenthèse non résolue",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-1",
+				"k": "5"
+			},
+			"answers": ["\\{ -\\sqrt{ 5 } ; \\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé les valeurs de la parenthèse : il reste à en déduire celles de $x$."
+			}
+		}
+	]
+}

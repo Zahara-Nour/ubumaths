@@ -1,0 +1,780 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-431"
+	},
+	"title": "Résoudre une inéquation ax < b : cas 2",
+	"description": "Le coefficient est positif et le second membre négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x< {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-20..-2"
+				}
+			],
+			"conditions": ["a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:b/a}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:b/a}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:b/a}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:a/b}}[",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x< {{eval:b/a}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:b/a}}\\right[$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "$${{a}}x\\leqslant {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-20..-2"
+				}
+			],
+			"conditions": ["a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:b/a}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:b/a}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:b/a}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:a/b}}]",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x\\leqslant {{eval:b/a}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:b/a}}\\right]$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "$${{a}}x> {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-20..-2"
+				}
+			],
+			"conditions": ["a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:b/a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:b/a}}[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "[{{eval:b/a}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]{{eval:a/b}};+\\infty[",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x> {{eval:b/a}}$.",
+					"$S=\\left]{{eval:b/a}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "$${{a}}x\\geqslant {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-20..-2"
+				}
+			],
+			"conditions": ["a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:b/a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:b/a}}]",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]{{eval:b/a}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "[{{eval:a/b}};+\\infty[",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x\\geqslant {{eval:b/a}}$.",
+					"$S=\\left[{{eval:b/a}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "$$\\dfrac{x}{ {{p}} }< {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:p*b}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:p*b}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:p*b}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:b/p}}[",
+							"label": "Division",
+							"message": "$x$ est divisé par ${{p}}$ : l'opération inverse est la multiplication."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{p}}$, positif : le sens ne change pas. $x< {{eval:p*b}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:p*b}}\\right[$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "$$\\dfrac{x}{ {{p}} }\\leqslant {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:p*b}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:p*b}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:p*b}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:b/p}}]",
+							"label": "Division",
+							"message": "$x$ est divisé par ${{p}}$ : l'opération inverse est la multiplication."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{p}}$, positif : le sens ne change pas. $x\\leqslant {{eval:p*b}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:p*b}}\\right]$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "$$\\dfrac{x}{ {{p}} }> {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:p*b}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:p*b}}[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "[{{eval:p*b}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]{{eval:b/p}};+\\infty[",
+							"label": "Division",
+							"message": "$x$ est divisé par ${{p}}$ : l'opération inverse est la multiplication."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{p}}$, positif : le sens ne change pas. $x> {{eval:p*b}}$.",
+					"$S=\\left]{{eval:p*b}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "$$\\dfrac{x}{ {{p}} }\\geqslant {{b}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:p*b}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:p*b}}]",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]{{eval:p*b}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "[{{eval:b/p}};+\\infty[",
+							"label": "Division",
+							"message": "$x$ est divisé par ${{p}}$ : l'opération inverse est la multiplication."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{p}}$, positif : le sens ne change pas. $x\\geqslant {{eval:p*b}}$.",
+					"$S=\\left[{{eval:p*b}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Par quel nombre divises-tu ou multiplies-tu pour isoler $x$ ? Est-il positif ou négatif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{3}{7}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["[-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{3}{7}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["[-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\frac{3}{7};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["[-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["]-\\frac{7}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "-7"
+			},
+			"answers": ["[-\\frac{3}{7};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division : c'est le membre de droite qu'on divise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-8["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 4,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-8;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 4,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-8]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 4,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{2}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est divisé par $4$ : l'opération inverse est la multiplication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-8]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 5,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["[-8;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 5,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 5,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{2}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est divisé par $4$ : l'opération inverse est la multiplication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-8;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 6,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 6,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["[-8;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 6,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\frac{1}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est divisé par $4$ : l'opération inverse est la multiplication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["[-8;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 7,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-\\infty;-8]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 7,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["]-8;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 7,
+			"variables": {
+				"p": "4",
+				"b": "-2"
+			},
+			"answers": ["[-\\frac{1}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est divisé par $4$ : l'opération inverse est la multiplication."
+			}
+		}
+	]
+}

@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "2-267"
+	},
+	"title": "Résoudre en factorisant : cas 1",
+	"description": "x en facteur commun : la solution 0 à ne pas perdre.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^2={{b}}x$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..12;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 ; {{b}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{b}} \\}",
+							"label": "Solution 0 perdue",
+							"message": "Tu as divisé par $x$, qui peut valoir $0$ : il manque une solution."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-b}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe de la solution non nulle, en la remplaçant dans l'équation."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2{{eval:-b;+}}x=0$, donc $x(x{{eval:-b;+}})=0$.",
+					"Donc $x=0$ ou $x={{b}}$.",
+					"$S=\\{ 0 ; {{b}} \\}$."
+				]
+			},
+			"hint": "Regroupe tout dans le membre de gauche, puis factorise."
+		},
+		{
+			"statement": "$${{a}}x^2={{b}}x$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..12;±"
+				}
+			],
+			"conditions": ["abs(b) != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 ; {{eval:b/a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b/a}} \\}",
+							"label": "Solution 0 perdue",
+							"message": "Tu as divisé par $x$, qui peut valoir $0$ : il manque une solution."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-b/a}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe de la solution non nulle, en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:a/b}} \\}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé la division dans la seconde solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2{{eval:-b;+}}x=0$, donc $x({{a}}x{{eval:-b;+}})=0$.",
+					"Donc $x=0$ ou $x={{eval:b/a}}$.",
+					"$S=\\{ 0 ; {{eval:b/a}} \\}$."
+				]
+			},
+			"hint": "Regroupe tout dans le membre de gauche, puis factorise."
+		},
+		{
+			"statement": "$${{a}}x^2{{b;+}}x=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..12;±"
+				}
+			],
+			"conditions": ["abs(b) != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 ; {{eval:-b/a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-b/a}} \\}",
+							"label": "Solution 0 perdue",
+							"message": "Tu as divisé par $x$, qui peut valoir $0$ : il manque une solution."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:b/a}} \\}",
+							"label": "Signe",
+							"message": "Vérifie le signe de la solution non nulle, en la remplaçant dans l'équation."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-a/b}} \\}",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé la division dans la seconde solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise : $x({{a}}x{{b;+}})=0$.",
+					"Donc $x=0$ ou $x={{eval:-b/a}}$.",
+					"$S=\\{ 0 ; {{eval:-b/a}} \\}$."
+				]
+			},
+			"hint": "Regroupe tout dans le membre de gauche, puis factorise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["\\{ 0 ; 3 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution 0 perdue",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $x$, qui peut valoir $0$ : il manque une solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["\\{ 0 ; -3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la solution non nulle, en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7"
+			},
+			"answers": ["\\{ 0 ; -\\frac{7}{2} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution 0 perdue",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7"
+			},
+			"answers": ["\\{ -\\frac{7}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $x$, qui peut valoir $0$ : il manque une solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7"
+			},
+			"answers": ["\\{ 0 ; \\frac{7}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la solution non nulle, en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7"
+			},
+			"answers": ["\\{ 0 ; -\\frac{2}{7} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division dans la seconde solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\{ 0 ; -\\frac{5}{3} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution 0 perdue",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\{ -\\frac{5}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $x$, qui peut valoir $0$ : il manque une solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\{ 0 ; \\frac{5}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la solution non nulle, en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\{ 0 ; -\\frac{3}{5} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division dans la seconde solution."
+			}
+		}
+	]
+}

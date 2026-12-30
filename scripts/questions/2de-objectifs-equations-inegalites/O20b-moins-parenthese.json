@@ -1,0 +1,1052 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-280"
+	},
+	"title": "Résoudre une inéquation avec parenthèses ou fractions : cas 2",
+	"description": "Un signe moins devant une parenthèse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})< {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:(k-b-d)/(a+c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "[{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]{{eval:(k+b-d)/(a+c)}};+\\infty[",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}< {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x< {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, négatif : le sens change. $x> {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left]{{eval:(k-b-d)/(a+c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})\\leqslant {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:(k-b-d)/(a+c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}]",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "[{{eval:(k+b-d)/(a+c)}};+\\infty[",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}\\leqslant {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x\\leqslant {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, négatif : le sens change. $x\\geqslant {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left[{{eval:(k-b-d)/(a+c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})> {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k+b-d)/(a+c)}}[",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}> {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x> {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, négatif : le sens change. $x< {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(k-b-d)/(a+c)}}\\right[$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})\\geqslant {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k+b-d)/(a+c)}}]",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}\\geqslant {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x\\geqslant {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, négatif : le sens change. $x\\leqslant {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(k-b-d)/(a+c)}}\\right]$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})< {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k+b-d)/(a+c)}}[",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}< {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x< {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, positif : le sens ne change pas. $x< {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(k-b-d)/(a+c)}}\\right[$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})\\leqslant {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k+b-d)/(a+c)}}]",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}\\leqslant {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x\\leqslant {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, positif : le sens ne change pas. $x\\leqslant {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left]-\\infty\\,;{{eval:(k-b-d)/(a+c)}}\\right]$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})> {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:(k-b-d)/(a+c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}[",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "[{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "]{{eval:(k+b-d)/(a+c)}};+\\infty[",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}> {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x> {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, positif : le sens ne change pas. $x> {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left]{{eval:(k-b-d)/(a+c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})\\geqslant {{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-t-c"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "k-b-d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:(k-b-d)/(a+c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(k-b-d)/(a+c)}}]",
+							"label": "Sens de l'inégalité",
+							"message": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+						},
+						{
+							"answer": "]{{eval:(k-b-d)/(a+c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+						},
+						{
+							"answer": "[{{eval:(k+b-d)/(a+c)}};+\\infty[",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}\\geqslant {{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x\\geqslant {{eval:d-k+b}}$.",
+					"On divise par ${{eval:-a-c}}$, positif : le sens ne change pas. $x\\geqslant {{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\left[{{eval:(k-b-d)/(a+c)}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Écris d'abord une inéquation sans parenthèses ni fraction, puis regroupe les $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\frac{1}{5};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["[-\\frac{1}{5};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{5}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["[1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé ou multiplié par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{5}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;-1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 4,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;\\frac{1}{5}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["[-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;-1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;\\frac{1}{5}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 6,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;-1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 6,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["[-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 6,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]\\frac{1}{5};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["[-1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 7,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens de l'inégalité : on ne le change que si on multiplie ou divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 7,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la borne est-elle solution ?"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 7,
+			"variables": {
+				"k": "7",
+				"t": "5",
+				"c": "3",
+				"b": "-3",
+				"d": "5",
+				"a": "-8"
+			},
+			"answers": ["[\\frac{1}{5};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		}
+	]
+}

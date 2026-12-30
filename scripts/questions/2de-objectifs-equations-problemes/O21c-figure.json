@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "2-265"
+	},
+	"title": "Choisir l'équation qui traduit un problème : cas 3",
+	"description": "Le périmètre ou l'aire d'une figure.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La longueur d'un rectangle mesure ${{k}}$ cm de plus que sa largeur. Son périmètre est ${{s}}$ cm.\n\nOn note $x$ sa largeur, en cm. Quelle équation traduit ce problème ?\n\n```choix\n- $2(x+x+{{k}})={{s}}$\n- $x+x+{{k}}={{s}}$\n- $x(x+{{k}})={{s}}$\n- $2x+x+{{k}}={{s}}$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:4*l+2*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Demi-périmètre",
+							"message": "Le périmètre compte deux largeurs et deux longueurs."
+						},
+						{
+							"answer": "2",
+							"label": "Aire",
+							"message": "C'est l'aire que tu as écrite, pas le périmètre."
+						},
+						{
+							"answer": "3",
+							"label": "Côté oublié",
+							"message": "Le périmètre compte deux largeurs et deux longueurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La largeur est $x$ et la longueur est $x+{{k}}$.",
+					"Le périmètre est le double de leur somme.",
+					"L'équation est $2(x+x+{{k}})={{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ chaque quantité de l'énoncé, puis cherche les deux qui sont égales."
+		},
+		{
+			"statement": "La longueur d'un rectangle mesure ${{k}}$ cm de plus que sa largeur. Son aire est ${{s}}$ cm².\n\nOn note $x$ sa largeur, en cm. Quelle équation traduit ce problème ?\n\n```choix\n- $x(x+{{k}})={{s}}$\n- $2(x+x+{{k}})={{s}}$\n- $x^2+{{k}}={{s}}$\n- $x\\times {{k}}={{s}}$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:l*(l+k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Périmètre",
+							"message": "C'est le périmètre que tu as écrit, pas l'aire."
+						},
+						{
+							"answer": "2",
+							"label": "Parenthèse oubliée",
+							"message": "La largeur multiplie toute la longueur."
+						},
+						{
+							"answer": "3",
+							"label": "Longueur mal traduite",
+							"message": "${{k}}$ cm est l'écart entre les deux côtés, pas la longueur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La largeur est $x$ et la longueur est $x+{{k}}$.",
+					"L'aire est leur produit.",
+					"L'équation est $x(x+{{k}})={{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ chaque quantité de l'énoncé, puis cherche les deux qui sont égales."
+		},
+		{
+			"statement": "On augmente de ${{k}}$ cm le côté d'un carré. Le nouveau carré a pour aire ${{s}}$ cm².\n\nOn note $x$ le côté du premier carré, en cm. Quelle équation traduit ce problème ?\n\n```choix\n- $(x+{{k}})^2={{s}}$\n- $x^2+{{k}}={{s}}$\n- $x^2+{{k}}^2={{s}}$\n- $4(x+{{k}})={{s}}$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:(l+k)^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Aire augmentée",
+							"message": "C'est le côté qui augmente, pas l'aire."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une somme",
+							"message": "Il faut élever au carré tout le nouveau côté, pas chaque terme."
+						},
+						{
+							"answer": "3",
+							"label": "Périmètre",
+							"message": "C'est le périmètre que tu as écrit, pas l'aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nouveau côté est $x+{{k}}$.",
+					"L'aire est le carré du nouveau côté.",
+					"L'équation est $(x+{{k}})^2={{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ chaque quantité de l'énoncé, puis cherche les deux qui sont égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "26"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "26"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre compte deux largeurs et deux longueurs."
+			}
+		},
+		{
+			"description": "Aire",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "26"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire que tu as écrite, pas le périmètre."
+			}
+		},
+		{
+			"description": "Côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "26"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre compte deux largeurs et deux longueurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre que tu as écrit, pas l'aire."
+			}
+		},
+		{
+			"description": "Parenthèse oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La largeur multiplie toute la longueur."
+			}
+		},
+		{
+			"description": "Longueur mal traduite",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ cm est l'écart entre les deux côtés, pas la longueur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "64"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire augmentée",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "64"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le côté qui augmente, pas l'aire."
+			}
+		},
+		{
+			"description": "Carré d'une somme",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "64"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut élever au carré tout le nouveau côté, pas chaque terme."
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"k": "3",
+				"s": "64"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre que tu as écrit, pas l'aire."
+			}
+		}
+	]
+}

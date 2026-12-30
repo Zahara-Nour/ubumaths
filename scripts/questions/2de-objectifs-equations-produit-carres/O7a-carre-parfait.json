@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "2-281"
+	},
+	"title": "Résoudre une équation x² = a : cas 1",
+	"description": "a est le carré d'un entier ou d'une fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^2={{eval:n^2}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-n}} ; {{n}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{n}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Deux nombres opposés ont le même carré : il manque une solution."
+						},
+						{
+							"answer": "\\{ {{eval:n^2/2}} \\}",
+							"label": "Moitié",
+							"message": "$x^2$ n'est pas le double de $x$ : cherche les nombres dont le carré est le membre de droite."
+						},
+						{
+							"answer": "\\{ {{eval:-n^2}} ; {{eval:n^2}} \\}",
+							"label": "Racine oubliée",
+							"message": "Tu as gardé le nombre tel quel : cherche les nombres dont il est le carré."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ et $-{{n}}$ ont pour carré ${{eval:n^2}}$.",
+					"$S=\\{ {{eval:-n}} ; {{n}} \\}$."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Pense au signe."
+		},
+		{
+			"statement": "$$x^2=\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1", "p-2*q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-p/q}} ; {{eval:p/q}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:p/q}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Deux nombres opposés ont le même carré : il manque une solution."
+						},
+						{
+							"answer": "\\{ {{eval:p^2/(2*q^2)}} \\}",
+							"label": "Moitié",
+							"message": "$x^2$ n'est pas le double de $x$ : cherche les nombres dont le carré est le membre de droite."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{p}} }{ {{q}} }$ et $-\\dfrac{ {{p}} }{ {{q}} }$ ont pour carré $\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }$.",
+					"$S=\\{ {{eval:-p/q}} ; {{eval:p/q}} \\}$."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Pense au signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{ -7 ; 7 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il manque une solution."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{ \\frac{49}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ n'est pas le double de $x$ : cherche les nombres dont le carré est le membre de droite."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{ -49 ; 49 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le nombre tel quel : cherche les nombres dont il est le carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["\\{ -\\frac{3}{2} ; \\frac{3}{2} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["\\{ \\frac{3}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il manque une solution."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["\\{ \\frac{9}{8} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ n'est pas le double de $x$ : cherche les nombres dont le carré est le membre de droite."
+			}
+		}
+	]
+}

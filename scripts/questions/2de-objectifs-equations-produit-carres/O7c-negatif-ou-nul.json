@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "2-281"
+	},
+	"title": "Résoudre une équation x² = a : cas 3",
+	"description": "a est négatif ou nul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$x^2={{eval:-n^2}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-n}} ; {{n}} \\}",
+							"label": "Signe ignoré",
+							"message": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+						},
+						{
+							"answer": "\\{ {{eval:-n}} \\}",
+							"label": "Signe ignoré",
+							"message": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré n'est jamais négatif : aucun nombre n'a pour carré ${{eval:-n^2}}$.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Pense au signe."
+		},
+		{
+			"statement": "$$x^2=-{{a}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10|11|13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -\\sqrt{ {{a}} } ; \\sqrt{ {{a}} } \\}",
+							"label": "Signe ignoré",
+							"message": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+						},
+						{
+							"answer": "\\{ -\\sqrt{ {{a}} } \\}",
+							"label": "Signe ignoré",
+							"message": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré n'est jamais négatif : aucun nombre n'a pour carré $-{{a}}$.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Combien de nombres ont ce carré ? Pense au signe."
+		},
+		{
+			"statement": "$$x^2=0$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "$0$ est le carré d'un nombre : lequel ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": ["Le seul nombre dont le carré est $0$ est $0$.", "$S=\\{ 0 \\}$."]
+			},
+			"hint": "Combien de nombres ont ce carré ? Pense au signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\{ -4 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\{ -4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\{ -\\sqrt{ 5 } ; \\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\{ -\\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du membre de droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0$ est le carré d'un nombre : lequel ?"
+			}
+		}
+	]
+}

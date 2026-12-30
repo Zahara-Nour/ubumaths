@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Choisir l'équation qui traduit un problème : cas 2",
+	"description": "Un total réparti en deux sortes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour un spectacle, on a vendu ${{t}}$ places : des places enfant à ${{p}}$ € et des places adulte à ${{q}}$ €. La recette est de ${{s}}$ €.\n\nOn note $x$ le nombre de places enfant. Quelle équation traduit ce problème ?\n\n```choix\n- ${{p}}x+{{q}}({{t}}-x)={{s}}$\n- ${{p}}x+{{q}}x={{s}}$\n- ${{p}}({{t}}-x)+{{q}}x={{s}}$\n- ${{p}}x+{{q}}(x-{{t}})={{s}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..8"
+				},
+				{
+					"name": "q",
+					"expression": "9..15"
+				},
+				{
+					"name": "n",
+					"expression": "15..60"
+				},
+				{
+					"name": "m",
+					"expression": "20..70"
+				},
+				{
+					"name": "t",
+					"expression": "eval:n+m"
+				},
+				{
+					"name": "s",
+					"expression": "eval:p*n+q*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Même nombre pour les deux",
+							"message": "On ne connaît pas le nombre des autres : exprime-le avec le total et $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Sortes échangées",
+							"message": "$x$ est le nombre de places enfant : quel est leur prix ?"
+						},
+						{
+							"answer": "3",
+							"label": "Différence inversée",
+							"message": "Le nombre des autres places est le total moins $x$, pas l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $x$ places enfant et ${{t}}-x$ places adulte.",
+					"Elles rapportent ${{p}}x$ euros et ${{q}}({{t}}-x)$ euros.",
+					"L'équation est ${{p}}x+{{q}}({{t}}-x)={{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ chaque quantité de l'énoncé, puis cherche les deux qui sont égales."
+		},
+		{
+			"statement": "Un parking contient ${{t}}$ véhicules : des motos à $2$ roues et des voitures à $4$ roues. On compte ${{s}}$ roues.\n\nOn note $x$ le nombre de motos. Quelle équation traduit ce problème ?\n\n```choix\n- $2x+4({{t}}-x)={{s}}$\n- $2x+4x={{s}}$\n- $2({{t}}-x)+4x={{s}}$\n- $2x+4(x-{{t}})={{s}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..20"
+				},
+				{
+					"name": "m",
+					"expression": "10..40"
+				},
+				{
+					"name": "t",
+					"expression": "eval:n+m"
+				},
+				{
+					"name": "s",
+					"expression": "eval:2*n+4*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Même nombre pour les deux",
+							"message": "On ne connaît pas le nombre des autres : exprime-le avec le total et $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Sortes échangées",
+							"message": "$x$ est le nombre de motos : combien de roues a une moto ?"
+						},
+						{
+							"answer": "3",
+							"label": "Différence inversée",
+							"message": "Le nombre de voitures est le total moins $x$, pas l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $x$ motos et ${{t}}-x$ voitures.",
+					"Elles ont $2x$ roues et $4({{t}}-x)$ roues.",
+					"L'équation est $2x+4({{t}}-x)={{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ chaque quantité de l'énoncé, puis cherche les deux qui sont égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "6",
+				"q": "10",
+				"n": "30",
+				"m": "45",
+				"t": "75",
+				"s": "630"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre pour les deux",
+			"variationIndex": 0,
+			"variables": {
+				"p": "6",
+				"q": "10",
+				"n": "30",
+				"m": "45",
+				"t": "75",
+				"s": "630"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne connaît pas le nombre des autres : exprime-le avec le total et $x$."
+			}
+		},
+		{
+			"description": "Sortes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "6",
+				"q": "10",
+				"n": "30",
+				"m": "45",
+				"t": "75",
+				"s": "630"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est le nombre de places enfant : quel est leur prix ?"
+			}
+		},
+		{
+			"description": "Différence inversée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "6",
+				"q": "10",
+				"n": "30",
+				"m": "45",
+				"t": "75",
+				"s": "630"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre des autres places est le total moins $x$, pas l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"m": "22",
+				"t": "30",
+				"s": "104"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre pour les deux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"m": "22",
+				"t": "30",
+				"s": "104"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne connaît pas le nombre des autres : exprime-le avec le total et $x$."
+			}
+		},
+		{
+			"description": "Sortes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"m": "22",
+				"t": "30",
+				"s": "104"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ est le nombre de motos : combien de roues a une moto ?"
+			}
+		},
+		{
+			"description": "Différence inversée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"m": "22",
+				"t": "30",
+				"s": "104"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de voitures est le total moins $x$, pas l'inverse."
+			}
+		}
+	]
+}

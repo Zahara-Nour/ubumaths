@@ -1,0 +1,220 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre un problème par une équation : cas 1",
+	"description": "Deux quantités qui deviennent égales.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une salle d'escalade propose deux tarifs.\n\n- Tarif A : une carte à ${{a}}$ €, puis ${{p}}$ € par séance.\n- Tarif B : une carte à ${{b}}$ €, puis ${{q}}$ € par séance.\n\nLes deux tarifs reviennent au même prix pour $?$ séances.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..7"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+h"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+h*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+p*n}}",
+							"label": "Prix au lieu du nombre",
+							"message": "C'est le prix payé, pas le nombre de séances."
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Calcul incomplet",
+							"message": "C'est l'écart entre les cartes : il reste à le comparer à l'écart entre les prix d'une séance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de séances : ${{a}}+{{p}}x={{b}}+{{q}}x$.",
+					"On regroupe : ${{h}}x={{eval:b-a}}$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Choisis l'inconnue, écris l'équation, résous-la, puis vérifie avec l'énoncé."
+		},
+		{
+			"statement": "Une cuve contient ${{b}}$ L d'eau et se vide de ${{p}}$ L par minute. Une autre contient ${{a}}$ L et se remplit de ${{q}}$ L par minute.\n\nLes deux cuves contiennent autant d'eau au bout de $?$ minutes.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..8"
+				},
+				{
+					"name": "n",
+					"expression": "5..15"
+				},
+				{
+					"name": "a",
+					"expression": "10..50"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+(p+q)*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+q*n}}",
+							"label": "Volume au lieu de la durée",
+							"message": "C'est le volume d'eau dans chaque cuve, pas la durée."
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Calcul incomplet",
+							"message": "C'est l'écart au départ : de combien diminue-t-il chaque minute ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ la durée en minutes : ${{b}}-{{p}}x={{a}}+{{q}}x$.",
+					"On regroupe : ${{eval:b-a}}={{eval:p+q}}x$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Choisis l'inconnue, écris l'équation, résous-la, puis vérifie avec l'énoncé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix au lieu du nombre",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix payé, pas le nombre de séances."
+			}
+		},
+		{
+			"description": "Calcul incomplet",
+			"variationIndex": 0,
+			"variables": {
+				"q": "5",
+				"h": "3",
+				"n": "7",
+				"a": "10",
+				"p": "8",
+				"b": "31"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre les cartes : il reste à le comparer à l'écart entre les prix d'une séance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "4",
+				"n": "8",
+				"a": "30",
+				"b": "110"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Volume au lieu de la durée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "4",
+				"n": "8",
+				"a": "30",
+				"b": "110"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume d'eau dans chaque cuve, pas la durée."
+			}
+		},
+		{
+			"description": "Calcul incomplet",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "4",
+				"n": "8",
+				"a": "30",
+				"b": "110"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart au départ : de combien diminue-t-il chaque minute ?"
+			}
+		}
+	]
+}

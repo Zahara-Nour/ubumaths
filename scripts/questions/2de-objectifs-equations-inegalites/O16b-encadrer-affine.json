@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > règles de calcul",
+		"point": "2-424"
+	},
+	"title": "Encadrer une expression ax + b : cas 2",
+	"description": "Le coefficient est négatif : les bornes s'échangent.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que ${{p}}\\leqslant x\\leqslant {{q}}$. On en déduit l'encadrement :\n\n$$?\\leqslant -{{m}}x{{b;+}}\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-6..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["b+m*t != 0", "b != m*t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-m*q+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m*p+b}}",
+							"label": "Bornes non échangées",
+							"message": "On multiplie par un nombre négatif : le sens change, les bornes s'échangent."
+						},
+						{
+							"answer": "{{eval:-m*q}}",
+							"label": "Nombre seul oublié",
+							"message": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-m*p+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m*q+b}}",
+							"label": "Bornes non échangées",
+							"message": "On multiplie par un nombre négatif : le sens change, les bornes s'échangent."
+						},
+						{
+							"answer": "{{eval:-m*p}}",
+							"label": "Nombre seul oublié",
+							"message": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $-{{m}}$, négatif, donc le sens change : ${{eval:-m*q}}\\leqslant -{{m}}x\\leqslant {{eval:-m*p}}$.",
+					"Donc ${{eval:-m*q+b}}\\leqslant -{{m}}x{{b;+}}\\leqslant {{eval:-m*p+b}}$."
+				]
+			},
+			"hint": "Multiplie d'abord, puis ajoute ou retire. Le nombre qui multiplie est-il négatif ?"
+		},
+		{
+			"statement": "On sait que ${{p}}\\leqslant x\\leqslant {{q}}$. On en déduit l'encadrement :\n\n$$?\\leqslant {{b}}-x\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-6..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-p}}",
+							"label": "Bornes non échangées",
+							"message": "On passe de $x$ à son opposé : le sens change, les bornes s'échangent."
+						},
+						{
+							"answer": "{{eval:b+p}}",
+							"label": "Signe de x",
+							"message": "On retire $x$ : encadre d'abord l'opposé de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b-p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-q}}",
+							"label": "Bornes non échangées",
+							"message": "On passe de $x$ à son opposé : le sens change, les bornes s'échangent."
+						},
+						{
+							"answer": "{{eval:b+q}}",
+							"label": "Signe de x",
+							"message": "On retire $x$ : encadre d'abord l'opposé de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend les opposés, le sens change : ${{eval:-q}}\\leqslant -x\\leqslant {{eval:-p}}$.",
+					"On ajoute ${{b}}$.",
+					"Donc ${{eval:b-q}}\\leqslant {{b}}-x\\leqslant {{eval:b-p}}$."
+				]
+			},
+			"hint": "Multiplie d'abord, puis ajoute ou retire. Le nombre qui multiplie est-il négatif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-3", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes non échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par un nombre négatif : le sens change, les bornes s'échangent."
+			}
+		},
+		{
+			"description": "Nombre seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-6", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+			}
+		},
+		{
+			"description": "Bornes non échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par un nombre négatif : le sens change, les bornes s'échangent."
+			}
+		},
+		{
+			"description": "Nombre seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "3",
+				"m": "2",
+				"q": "3"
+			},
+			"answers": ["-3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à ajouter ou à retirer le nombre seul, dans les deux bornes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "4",
+				"q": "3"
+			},
+			"answers": ["1", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes non échangées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "4",
+				"q": "3"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On passe de $x$ à son opposé : le sens change, les bornes s'échangent."
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "4",
+				"q": "3"
+			},
+			"answers": ["2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retire $x$ : encadre d'abord l'opposé de $x$."
+			}
+		},
+		{
+			"description": "Bornes non échangées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "4",
+				"q": "3"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On passe de $x$ à son opposé : le sens change, les bornes s'échangent."
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-2",
+				"t": "5",
+				"b": "4",
+				"q": "3"
+			},
+			"answers": ["1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retire $x$ : encadre d'abord l'opposé de $x$."
+			}
+		}
+	]
+}

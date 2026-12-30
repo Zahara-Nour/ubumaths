@@ -1,0 +1,471 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-278"
+	},
+	"title": "Choisir l'inéquation qui traduit un problème : cas 1",
+	"description": "Au plus, au moins, moins de, dépasser.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un chariot vide pèse ${{a}}$ kg. On y pose des cartons de ${{p}}$ kg. Le tout doit peser au plus ${{s}}$ kg.\n\nOn note $x$ le nombre de cartons. Quelle inéquation traduit cette condition ?\n\n```choix\n- ${{a}}+{{p}}x\\leqslant {{s}}$\n- ${{a}}+{{p}}x< {{s}}$\n- ${{a}}+{{p}}x\\geqslant {{s}}$\n- $({{a}}+{{p}})x\\leqslant {{s}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..40"
+				},
+				{
+					"name": "p",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a+p*n+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Large ou stricte",
+							"message": "La limite est permise : l'inégalité est large."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+						},
+						{
+							"answer": "3",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $x$ cartons, le tout pèse ${{a}}+{{p}}x$ kg.",
+					"La limite est permise : l'inégalité est large.",
+					"L'inéquation est ${{a}}+{{p}}x\\leqslant {{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ la quantité dont parle la condition, puis choisis le symbole : la limite est-elle permise ?"
+		},
+		{
+			"statement": "Zoé a déjà ${{a}}$ €. Chaque semaine, Zoé met ${{p}}$ € de côté. Il lui faut au moins ${{s}}$ €.\n\nOn note $x$ le nombre de semaines. Quelle inéquation traduit cette condition ?\n\n```choix\n- ${{a}}+{{p}}x\\geqslant {{s}}$\n- ${{a}}+{{p}}x> {{s}}$\n- ${{a}}+{{p}}x\\leqslant {{s}}$\n- $({{a}}+{{p}})x\\geqslant {{s}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..40"
+				},
+				{
+					"name": "p",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a+p*n+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Large ou stricte",
+							"message": "La limite est permise : l'inégalité est large."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+						},
+						{
+							"answer": "3",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ semaines, Zoé a ${{a}}+{{p}}x$ euros.",
+					"La limite est permise : l'inégalité est large.",
+					"L'inéquation est ${{a}}+{{p}}x\\geqslant {{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ la quantité dont parle la condition, puis choisis le symbole : la limite est-elle permise ?"
+		},
+		{
+			"statement": "Un bassin contient ${{a}}$ L d'eau. On y verse ${{p}}$ L par minute. Il doit en contenir moins de ${{s}}$ L.\n\nOn note $x$ la durée en minutes. Quelle inéquation traduit cette condition ?\n\n```choix\n- ${{a}}+{{p}}x< {{s}}$\n- ${{a}}+{{p}}x\\leqslant {{s}}$\n- ${{a}}+{{p}}x> {{s}}$\n- $({{a}}+{{p}})x< {{s}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..40"
+				},
+				{
+					"name": "p",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a+p*n+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Large ou stricte",
+							"message": "La limite n'est pas permise : l'inégalité est stricte."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+						},
+						{
+							"answer": "3",
+							"label": "Partie fixe multipliée",
+							"message": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ minutes, le bassin contient ${{a}}+{{p}}x$ litres.",
+					"La limite n'est pas permise : l'inégalité est stricte.",
+					"L'inéquation est ${{a}}+{{p}}x< {{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ la quantité dont parle la condition, puis choisis le symbole : la limite est-elle permise ?"
+		},
+		{
+			"statement": "Un rectangle a une largeur de ${{l}}$ cm. Son périmètre doit dépasser ${{s}}$ cm.\n\nOn note $x$ sa longueur, en cm. Quelle inéquation traduit cette condition ?\n\n```choix\n- $2(x+{{l}})> {{s}}$\n- $2(x+{{l}})\\geqslant {{s}}$\n- $2(x+{{l}})< {{s}}$\n- $x+{{l}}> {{s}}$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..12"
+				},
+				{
+					"name": "s",
+					"expression": "40..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Large ou stricte",
+							"message": "La limite n'est pas permise : l'inégalité est stricte."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+						},
+						{
+							"answer": "3",
+							"label": "Demi-périmètre",
+							"message": "Le périmètre compte deux largeurs et deux longueurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre est $2(x+{{l}})$ cm.",
+					"La limite n'est pas permise : l'inégalité est stricte.",
+					"L'inéquation est $2(x+{{l}})> {{s}}$."
+				]
+			},
+			"hint": "Écris avec $x$ la quantité dont parle la condition, puis choisis le symbole : la limite est-elle permise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Large ou stricte",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est permise : l'inégalité est large."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Large ou stricte",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est permise : l'inégalité est large."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Large ou stricte",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas permise : l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "25",
+				"p": "8",
+				"n": "10",
+				"r": "1",
+				"s": "106"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité de départ ne dépend pas de $x$ : elle ne se multiplie pas par $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"s": "46"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Large ou stricte",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"s": "46"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas permise : l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"s": "46"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la condition : la quantité doit-elle être plus petite ou plus grande que la limite ?"
+			}
+		},
+		{
+			"description": "Demi-périmètre",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"s": "46"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre compte deux largeurs et deux longueurs."
+			}
+		}
+	]
+}

@@ -1,0 +1,343 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > règles de calcul",
+		"point": "2-263"
+	},
+	"title": "Encadrer une somme ou une différence : cas 1",
+	"description": "a + b.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que ${{p}}\\leqslant a\\leqslant {{q}}$ et ${{r}}\\leqslant b\\leqslant {{s}}$. On en déduit l'encadrement :\n\n$$?\\leqslant a+b\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-6..6"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+t"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "eval:r+u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+r;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+s;d}}",
+							"label": "Bornes croisées",
+							"message": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+						},
+						{
+							"answer": "{{eval:q+s;d}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite des deux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:q+s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+r;d}}",
+							"label": "Bornes croisées",
+							"message": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+						},
+						{
+							"answer": "{{eval:p+r;d}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite des deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les deux encadrements, qui sont de même sens.",
+					"Donc ${{eval:p+r;d}}\\leqslant a+b\\leqslant {{eval:q+s;d}}$."
+				]
+			},
+			"hint": "On sait ajouter deux inégalités de même sens. Une différence, c'est ajouter l'opposé."
+		},
+		{
+			"statement": "On sait que ${{p;d}}\\leqslant a\\leqslant {{q;d}}$ et ${{r;d}}\\leqslant b\\leqslant {{s;d}}$. On en déduit l'encadrement :\n\n$$?\\leqslant a+b\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "11..60"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "11..60"
+				},
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "eval:m/10;d"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(m+t)/10;d"
+				},
+				{
+					"name": "r",
+					"expression": "eval:n/10;d"
+				},
+				{
+					"name": "s",
+					"expression": "eval:(n+u)/10;d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+r;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+s;d}}",
+							"label": "Bornes croisées",
+							"message": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+						},
+						{
+							"answer": "{{eval:q+s;d}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite des deux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:q+s;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+r;d}}",
+							"label": "Bornes croisées",
+							"message": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+						},
+						{
+							"answer": "{{eval:p+r;d}}",
+							"label": "Bornes échangées",
+							"message": "La borne de gauche doit être la plus petite des deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les deux encadrements, qui sont de même sens.",
+					"Donc ${{eval:p+r;d}}\\leqslant a+b\\leqslant {{eval:q+s;d}}$."
+				]
+			},
+			"hint": "On sait ajouter deux inégalités de même sens. Une différence, c'est ajouter l'opposé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"r": "-1",
+				"u": "4",
+				"q": "5",
+				"s": "3"
+			},
+			"answers": ["1", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes croisées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"r": "-1",
+				"u": "4",
+				"q": "5",
+				"s": "3"
+			},
+			"answers": ["5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"r": "-1",
+				"u": "4",
+				"q": "5",
+				"s": "3"
+			},
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite des deux."
+			}
+		},
+		{
+			"description": "Bornes croisées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"r": "-1",
+				"u": "4",
+				"q": "5",
+				"s": "3"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"r": "-1",
+				"u": "4",
+				"q": "5",
+				"s": "3"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite des deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "3",
+				"n": "25",
+				"u": "4",
+				"p": "1.2",
+				"q": "1.5",
+				"r": "2.5",
+				"s": "2.9"
+			},
+			"answers": ["3.7", "4.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes croisées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "3",
+				"n": "25",
+				"u": "4",
+				"p": "1.2",
+				"q": "1.5",
+				"r": "2.5",
+				"s": "2.9"
+			},
+			"answers": ["4.1", "4.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "3",
+				"n": "25",
+				"u": "4",
+				"p": "1.2",
+				"q": "1.5",
+				"r": "2.5",
+				"s": "2.9"
+			},
+			"answers": ["4.4", "4.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite des deux."
+			}
+		},
+		{
+			"description": "Bornes croisées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "3",
+				"n": "25",
+				"u": "4",
+				"p": "1.2",
+				"q": "1.5",
+				"r": "2.5",
+				"s": "2.9"
+			},
+			"answers": ["3.7", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une somme, on ajoute les deux petites bornes, puis les deux grandes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "3",
+				"n": "25",
+				"u": "4",
+				"p": "1.2",
+				"q": "1.5",
+				"r": "2.5",
+				"s": "2.9"
+			},
+			"answers": ["3.7", "3.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche doit être la plus petite des deux."
+			}
+		}
+	]
+}

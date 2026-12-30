@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre une équation avec parenthèses ou fractions : cas 1",
+	"description": "Un nombre en facteur devant une parenthèse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{k}}(x{{b;+}})={{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(k-c)*n+k*b"
+				}
+			],
+			"conditions": [
+				"abs(k-c) > 1",
+				"d != 0",
+				"d-b-n*(k-c) != 0",
+				"d+k*b-n*(k-c) != 0",
+				"d+k*b-(d-b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{n}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(d-b)/(k-c)}} \\}",
+							"label": "Distribution incomplète",
+							"message": "Le nombre devant la parenthèse multiplie chacun des deux termes de la parenthèse."
+						},
+						{
+							"answer": "\\{ {{eval:(d+k*b)/(k-c)}} \\}",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : ${{k}}x{{eval:k*b;+}}={{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:k-c}}x={{eval:d-k*b}}$, donc $x={{n}}$.",
+					"$S=\\{ {{n}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{k}}({{m}}x{{b;+}})={{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(k*m-c) > 1", "abs(k*m-c) < 13", "d-k*b != 0", "d+k*b-(d-b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(d-k*b)/(k*m-c)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(d-b)/(k*m-c)}} \\}",
+							"label": "Distribution incomplète",
+							"message": "Le nombre devant la parenthèse multiplie chacun des deux termes de la parenthèse."
+						},
+						{
+							"answer": "\\{ {{eval:(d+k*b)/(k*m-c)}} \\}",
+							"label": "Nombre déplacé",
+							"message": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : ${{eval:k*m}}x{{eval:k*b;+}}={{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:k*m-c}}x={{eval:d-k*b}}$, donc $x={{eval:(d-k*b)/(k*m-c)}}$.",
+					"$S=\\{ {{eval:(d-k*b)/(k*m-c)}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "-2",
+				"c": "5",
+				"n": "4",
+				"d": "-14"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distribution incomplète",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "-2",
+				"c": "5",
+				"n": "4",
+				"d": "-14"
+			},
+			"answers": ["\\{ 6 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse multiplie chacun des deux termes de la parenthèse."
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "-2",
+				"c": "5",
+				"n": "4",
+				"d": "-14"
+			},
+			"answers": ["\\{ 10 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\{ \\frac{3}{4} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distribution incomplète",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\{ 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse multiplie chacun des deux termes de la parenthèse."
+			}
+		},
+		{
+			"description": "Nombre déplacé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\{ \\frac{7}{4} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre qui change de membre change de signe : vérifie celui que tu as déplacé."
+			}
+		}
+	]
+}

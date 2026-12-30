@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "2-281"
+	},
+	"title": "Se ramener à x² = a : cas 2",
+	"description": "Aucune solution, ou seulement 0.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x^2{{b;+}}=0$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*n^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-n}} ; {{n}} \\}",
+							"label": "Signe perdu",
+							"message": "En passant à droite, le nombre change de signe : $x^2$ serait négatif."
+						},
+						{
+							"answer": "\\{ {{eval:-n}} \\}",
+							"label": "Signe perdu",
+							"message": "En passant à droite, le nombre change de signe : $x^2$ serait négatif."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2={{eval:-b}}$, donc $x^2={{eval:-n^2}}$.",
+					"Un carré n'est jamais négatif : il n'y a pas de solution.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		},
+		{
+			"statement": "$${{c}}-{{a}}x^2={{d}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+a*n^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-n}} ; {{n}} \\}",
+							"label": "Signe perdu",
+							"message": "Vérifie les signes quand tu isoles $x^2$ : un carré n'est jamais négatif."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}x^2={{eval:d-c}}$, donc $x^2={{eval:-n^2}}$.",
+					"Un carré n'est jamais négatif : il n'y a pas de solution.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		},
+		{
+			"statement": "$${{a}}x^2{{b;+}}={{b}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Il reste $x^2=0$ : cette équation a une solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2=0$, donc $x^2=0$.",
+					"Le seul nombre dont le carré est $0$ est $0$.",
+					"$S=\\{ 0 \\}$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "12"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "12"
+			},
+			"answers": ["\\{ -2 ; 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant à droite, le nombre change de signe : $x^2$ serait négatif."
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "12"
+			},
+			"answers": ["\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant à droite, le nombre change de signe : $x^2$ serait négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "3",
+				"c": "5",
+				"d": "23"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "3",
+				"c": "5",
+				"d": "23"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes quand tu isoles $x^2$ : un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-7"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-7"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste $x^2 = 0$ : cette équation a une solution."
+			}
+		}
+	]
+}

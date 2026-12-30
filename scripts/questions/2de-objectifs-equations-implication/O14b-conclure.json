@@ -1,0 +1,276 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-410"
+	},
+	"title": "Dire ce qu'on peut conclure : cas 2",
+	"description": "L'implication ne permet pas de conclure.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que cette phrase est vraie :\n\n« Si le voyant est rouge, alors la machine est arrêtée. »\n\nOn sait aussi que la machine est arrêtée. La proposition « le voyant est rouge » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vraie",
+							"message": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+						},
+						{
+							"answer": "1",
+							"label": "Fausse",
+							"message": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition.",
+					"La proposition « le voyant est rouge » est vraie ou fausse : on ne peut pas savoir."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		},
+		{
+			"statement": "On sait que cette phrase est vraie :\n\n« Si Zoé a son badge, alors Zoé peut entrer. »\n\nOn sait aussi que Zoé n'a pas son badge. La proposition « Zoé peut entrer » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vraie",
+							"message": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+						},
+						{
+							"answer": "1",
+							"label": "Fausse",
+							"message": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition n'est pas remplie : la propriété ne dit rien dans ce cas.",
+					"La proposition « Zoé peut entrer » est vraie ou fausse : on ne peut pas savoir."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		},
+		{
+			"statement": "Soit $x$ un réel. On sait que cette phrase est vraie :\n\n« Si $x>{{g}}$, alors $x>{{b}}$. »\n\nOn sait aussi que $x>{{b}}$. La proposition « $x>{{g}}$ » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "-5..5"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "eval:b+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vraie",
+							"message": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+						},
+						{
+							"answer": "1",
+							"label": "Fausse",
+							"message": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition.",
+					"La proposition « $x>{{g}}$ » est vraie ou fausse : on ne peut pas savoir."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		},
+		{
+			"statement": "Soit $ABCD$ un quadrilatère. On sait que cette phrase est vraie :\n\n« Si $ABCD$ est un carré, alors $ABCD$ est un losange. »\n\nOn sait aussi que $ABCD$ n'est pas un carré. La proposition « $ABCD$ est un losange » est donc :\n\n```choix\nmelanger: non\n- vraie.\n- fausse.\n- vraie ou fausse : on ne peut pas savoir.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vraie",
+							"message": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+						},
+						{
+							"answer": "1",
+							"label": "Fausse",
+							"message": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition n'est pas remplie : la propriété ne dit rien dans ce cas.",
+					"La proposition « $ABCD$ est un losange » est vraie ou fausse : on ne peut pas savoir."
+				]
+			},
+			"hint": "Sais-tu si la condition est remplie, ou si la conclusion l'est ? Dans quel sens va la propriété ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vraie",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+			}
+		},
+		{
+			"description": "Fausse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vraie",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+			}
+		},
+		{
+			"description": "Fausse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vraie",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+			}
+		},
+		{
+			"description": "Fausse",
+			"variationIndex": 2,
+			"variables": {
+				"b": "1",
+				"t": "3",
+				"g": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conclusion est vraie, mais elle peut l'être pour une autre raison : on ne sait rien de la condition."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vraie",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+			}
+		},
+		{
+			"description": "Fausse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition n'est pas remplie : la propriété ne dit rien dans ce cas."
+			}
+		}
+	]
+}
