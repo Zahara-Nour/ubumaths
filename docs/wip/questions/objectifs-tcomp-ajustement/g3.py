@@ -17,8 +17,8 @@ T19="Choisir un changement de variable : cas %d"
 M(G,'O19a-trois-nuages',T19%1,"Trois nuages obtenus par changement de variable : lequel est aligné ?",CHG,'TCOMP-323',1,60,[
  redresse(0,R(1,ex%''),R(2,'ln(c)+k*X/10'),R(3,'1/(%s)'%(ex%'')),{'k':'8..10','c':'2..5'}),
  redresse(0,R(2,'10*'+ex%'-'),R(2,'ln(10*c)-k*X/10'),R(3,'1/(10*%s)'%(ex%'-')),{'k':'7..9','c':'20..40'}),
- redresse(1,'a*X^2+b',R(2,'ln(a*X^2+b)'),R(3,'1/(a*X^2+b)'),{'a':'2..5','b':'1..4'}),
- redresse(2,R(1,'100/(a*X+b)'),R(2,'ln(100/(a*X+b))'),R(2,'(a*X+b)/100'),{'a':'3..6','b':'1..2'})])
+ redresse(1,'a*X^2+b',R(2,'ln(a*X^2+b)'),R(3,'1/(a*X^2+b)'),{'a':'4..8','b':'1'}),
+ redresse(2,R(1,'100/(a*X+b)'),R(2,'ln(100/(a*X+b))'),R(2,'(a*X+b)/100'),{'a':'4..8','b':'1'})])
 # --- O19b : quatre coefficients de corrélation
 def parmi(j,rs,vs,er):
     noms=['$x$ et $y$','$x$ et $z=\\ln(y)$','$t=x^2$ et $y$','$x$ et $z=1/y$']

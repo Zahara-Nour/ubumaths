@@ -187,7 +187,7 @@
 				"steps": [
 					"Avec la calculatrice, $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
 					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
-					"Estimation : $a\\times{{g}}+b\\approx{{eval:round(pr*g+qr)}}$."
+					"Estimation : $y={{eval:pr;d}}\\times{{g}}+{{eval:qr;d}}\\approx{{eval:round(pr*g+qr)}}$."
 				]
 			},
 			"hint": "Saisis les rangs et les valeurs de $y$ dans la calculatrice. Quel est ensuite le rang de l'année demandée ?"
@@ -359,7 +359,7 @@
 				"steps": [
 					"Avec la calculatrice, $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
 					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
-					"Estimation : $a\\times{{g}}+b\\approx{{eval:round(pr*g+qr)}}$."
+					"Estimation : $y={{eval:pr;d}}\\times{{g}}+{{eval:qr;d}}\\approx{{eval:round(pr*g+qr)}}$."
 				]
 			},
 			"hint": "Saisis les rangs et les valeurs de $y$ dans la calculatrice. Quel est ensuite le rang de l'année demandée ?"
@@ -531,7 +531,7 @@
 				"steps": [
 					"Avec la calculatrice, $a\\approx{{eval:p;a2}}$ et $b\\approx{{eval:q;a2}}$.",
 					"Rang de l'année ${{w}}$ : ${{w}}-{{d0}}+1={{g}}$.",
-					"Estimation : $a\\times{{g}}+b\\approx{{eval:round(pr*g+qr)}}$."
+					"Estimation : $y={{eval:pr;d}}\\times{{g}}+{{eval:qr;d}}\\approx{{eval:round(pr*g+qr)}}$."
 				]
 			},
 			"hint": "Saisis les rangs et les valeurs de $y$ dans la calculatrice. Quel est ensuite le rang de l'année demandée ?"
