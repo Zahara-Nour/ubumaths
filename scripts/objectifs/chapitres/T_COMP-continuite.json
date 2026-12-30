@@ -4,7 +4,64 @@
 		"id": "d6391a1e-2620-49c9-8f44-c81f635d71cd"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "9050866b-9d70-48f1-9a0c-909705c5ac5c",
+			"titre": "Term Comp · Limites des fonctions de référence · Applications"
+		},
+		{
+			"id": "ecb16779-9461-4423-94bf-e0cb5d41fa22",
+			"titre": "Term Comp · Limites et asymptotes · Applications"
+		},
+		{
+			"id": "af0a72e8-7901-4407-ba3d-6d778a65576b",
+			"titre": "Term Comp · Calculer des limites · Applications"
+		},
+		{
+			"id": "5b0d24ed-5958-4ed5-b0da-90b0dae2e80d",
+			"titre": "Term Comp · Calculer des limites · Problèmes"
+		},
+		{
+			"id": "419125e3-e4f1-41e9-b973-4f1a784cadd9",
+			"titre": "Term Comp · Continuité · Applications"
+		},
+		{
+			"id": "98a59c4e-0d68-42f0-81c6-3a682d05f070",
+			"titre": "Term Comp · Théorème des valeurs intermédiaires · Applications"
+		},
+		{
+			"id": "474294b3-7edc-4556-b23b-1794334d3a94",
+			"titre": "Term Comp · Théorème des valeurs intermédiaires · Problèmes"
+		},
+		{
+			"id": "38e5b37b-372f-464f-9d06-7441cf86f3c3",
+			"titre": "Term Comp · Exploiter le tableau de variation · Applications"
+		},
+		{
+			"id": "8abab34e-370c-4592-9fe5-0908ec302e3d",
+			"titre": "Term Comp · Encadrer une solution · Applications"
+		},
+		{
+			"id": "3d9e708f-bdb6-419e-b610-6a1fba2ea425",
+			"titre": "Term Comp · Fonction réciproque · Applications"
+		},
+		{
+			"id": "78ba69db-be97-4d2c-a30d-fa423e48e53e",
+			"titre": "Term Comp · Dériver une composée · Applications"
+		},
+		{
+			"id": "008184e8-bbde-4174-affe-d0ed6ffca820",
+			"titre": "Term Comp · Étudier une fonction · Applications"
+		},
+		{
+			"id": "561914f5-eaed-4b22-94ca-ec0b861b9d63",
+			"titre": "Term Comp · Équation fonctionnelle de l'exponentielle · Applications"
+		},
+		{
+			"id": "e9ef678e-c41c-4608-bf77-5eca7e5275d2",
+			"titre": "Term Comp · Équations et inéquations avec exp · Applications"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Lire les limites d'une fonction sur sa courbe",
