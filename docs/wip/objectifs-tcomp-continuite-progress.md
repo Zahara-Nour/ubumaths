@@ -9,8 +9,8 @@ status: étape 2, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : après l'accord sur le groupe 5, proposer les deux derniers groupes (déjà préparés plus bas).
-- **En attente de David** : les paquets de « Compter les solutions d'une équation f(x) = k ».
+- **Prochaine action** : après l'accord, étape 3, écrire les 27 modèles neufs.
+- **En attente de David** : les paquets des deux derniers groupes (25 à 30).
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -190,7 +190,7 @@ programme de complémentaires : les tableaux « limites comprises » de Tle spé
     - M'entraîner : `b7b0c27b`, `403e409a`, `5024fa0e` (pas à pas).
     - Me tester : `56ef4e61` (polynôme), `e3b57437` (grandeur à exprimer soi-même), `5dc2bfdd` (avec une exponentielle).
 
-**Compter les solutions d'une équation f(x) = k : proposé le 2026-12-30.** 5 modèles à créer. Pas pris : `04f3fc54` (v1 sur ln),
+**Compter les solutions d'une équation f(x) = k : validé par David le 2026-12-30.** 5 modèles à créer. Pas pris : `04f3fc54` (v1 sur ln),
 `bb7dc033` (v2 avec un cosinus, hors programme), `b838be78`, `17011b55` et `c696fc1d` (limites avec forme indéterminée), `2491dd75`
 (v3 sur ln).
 
@@ -213,7 +213,7 @@ programme de complémentaires : les tableaux « limites comprises » de Tle spé
     - Me tester : `536f6c2e` (monotone sur un intervalle) ; **à créer** : degré 3 qui change de sens sur [a ; b] ; fonction avec
       exponentielle sur ℝ, limites sans forme indéterminée, comme eˣ + 2x.
 
-**Approcher une solution et s'en servir : préparé le 2026-12-30, à proposer.** 3 modèles à créer.
+**Approcher une solution et s'en servir : proposé le 2026-12-30.** 3 modèles à créer.
 
 25. Encadrer avec un tableau de valeurs
     - M'entraîner : `d3ae0f61`, `d5252b76`, `2874ad8b`.
@@ -229,7 +229,7 @@ programme de complémentaires : les tableaux « limites comprises » de Tle spé
     - M'entraîner : `0c7c7952`, `59e6f468`, `ba930bf5`.
     - Me tester : `59e6f468` (monte ou descend), `ba930bf5` (monte puis descend).
 
-**Utiliser une fonction réciproque : préparé le 2026-12-30, à proposer.** 4 modèles à créer, 27 en tout.
+**Utiliser une fonction réciproque : proposé le 2026-12-30.** 4 modèles à créer, 27 en tout.
 
 29. Image par une fonction réciproque
     - M'entraîner : `b52763c5`, et les deux modèles neufs.
