@@ -1,0 +1,685 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > combinaison linéaire",
+		"point": "2-291"
+	},
+	"title": "Écrire un vecteur en fonction de deux autres : cas 2",
+	"description": "Dans un réseau de parallélogrammes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques : A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nÉcris $\\overrightarrow{AF}$ en fonction de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{AF}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "2",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de $A$ à $F$, on peut passer par $C$ : $\\overrightarrow{AF}=\\overrightarrow{AC}+\\overrightarrow{CF}$.",
+					"Or $\\overrightarrow{AC}=2\\overrightarrow{AB}$ et $\\overrightarrow{CF}=\\overrightarrow{AD}$."
+				]
+			},
+			"hint": "Va de $A$ à $F$ en suivant les côtés des parallélogrammes."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques : A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nÉcris $\\overrightarrow{DC}$ en fonction de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{DC}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "-1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "2",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de $D$ à $C$, on peut passer par $F$ : $\\overrightarrow{DC}=\\overrightarrow{DF}+\\overrightarrow{FC}$.",
+					"Or $\\overrightarrow{DF}=2\\overrightarrow{AB}$ et $\\overrightarrow{FC}=-\\overrightarrow{AD}$."
+				]
+			},
+			"hint": "Va de $D$ à $C$ en suivant les côtés des parallélogrammes."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques : A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nÉcris $\\overrightarrow{HC}$ en fonction de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{HC}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "-2",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de $H$ à $C$, on peut passer par $I$ : $\\overrightarrow{HC}=\\overrightarrow{HI}+\\overrightarrow{IC}$.",
+					"Or $\\overrightarrow{HI}=\\overrightarrow{AB}$ et $\\overrightarrow{IC}=-2\\overrightarrow{AD}$."
+				]
+			},
+			"hint": "Va de $H$ à $C$ en suivant les côtés des parallélogrammes."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques : A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nÉcris $\\overrightarrow{IA}$ en fonction de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{IA}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de $I$ à $A$, on peut passer par $G$ : $\\overrightarrow{IA}=\\overrightarrow{IG}+\\overrightarrow{GA}$.",
+					"Or $\\overrightarrow{IG}=-2\\overrightarrow{AB}$ et $\\overrightarrow{GA}=-2\\overrightarrow{AD}$."
+				]
+			},
+			"hint": "Va de $I$ à $A$ en suivant les côtés des parallélogrammes."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques : A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nÉcris $\\overrightarrow{GB}$ en fonction de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{GB}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "-2",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de $G$ à $B$, on peut passer par $H$ : $\\overrightarrow{GB}=\\overrightarrow{GH}+\\overrightarrow{HB}$.",
+					"Or $\\overrightarrow{GH}=\\overrightarrow{AB}$ et $\\overrightarrow{HB}=-2\\overrightarrow{AD}$."
+				]
+			},
+			"hint": "Va de $G$ à $B$ en suivant les côtés des parallélogrammes."
+		},
+		{
+			"statement": "Les quatre petits parallélogrammes sont identiques.\n\n```figure\nfenetre: 0 ; 17 ; 0 ; 13\naxes: non\ntaille: moyenne\ndescription: Quatre parallélogrammes identiques : A, B, C en bas, D, E, F au milieu, G, H, I en haut.\n---\nA = point({{eval:3+4*0+n*0}}, {{eval:3+m*0+3*0}}, etiquette=\"bas-droite\")\nB = point({{eval:3+4*1+n*0}}, {{eval:3+m*1+3*0}}, etiquette=\"bas-droite\")\nC = point({{eval:3+4*2+n*0}}, {{eval:3+m*2+3*0}}, etiquette=\"bas-droite\")\nD = point({{eval:3+4*0+n*1}}, {{eval:3+m*0+3*1}}, etiquette=\"haut-droite\")\nE = point({{eval:3+4*1+n*1}}, {{eval:3+m*1+3*1}}, etiquette=\"haut-droite\")\nF = point({{eval:3+4*2+n*1}}, {{eval:3+m*2+3*1}}, etiquette=\"haut-droite\")\nG = point({{eval:3+4*0+n*2}}, {{eval:3+m*0+3*2}}, etiquette=\"haut-droite\")\nH = point({{eval:3+4*1+n*2}}, {{eval:3+m*1+3*2}}, etiquette=\"haut-droite\")\nI = point({{eval:3+4*2+n*2}}, {{eval:3+m*2+3*2}}, etiquette=\"haut-droite\")\npolygone(A, C, I, G)\nsegment(D, F)\nsegment(B, H)\n```\n\nÉcris $\\overrightarrow{FG}$ en fonction de $\\overrightarrow{AB}$ et de $\\overrightarrow{AD}$.\n\n$$\\overrightarrow{FG}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "-1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sens du premier vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Sens du second vecteur",
+							"message": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+						},
+						{
+							"answer": "-2",
+							"label": "Nombres échangés",
+							"message": "Tu as échangé les deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour aller de $F$ à $G$, on peut passer par $D$ : $\\overrightarrow{FG}=\\overrightarrow{FD}+\\overrightarrow{DG}$.",
+					"Or $\\overrightarrow{FD}=-2\\overrightarrow{AB}$ et $\\overrightarrow{DG}=\\overrightarrow{AD}$."
+				]
+			},
+			"hint": "Va de $F$ à $G$ en suivant les côtés des parallélogrammes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 3,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 3,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 4,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 4,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 4,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 4,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du premier vecteur",
+			"variationIndex": 5,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AB}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 5,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		},
+		{
+			"description": "Sens du second vecteur",
+			"variationIndex": 5,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens : faut-il avancer dans le sens de $\\overrightarrow{AD}$ ou dans le sens contraire ?"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 5,
+			"variables": {
+				"m": "0",
+				"n": "1"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres."
+			}
+		}
+	]
+}
