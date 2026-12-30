@@ -8,15 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29._
+_Mis à jour le 2026-12-30._
 
 - **État** : étapes 1 et 2 validées par David (2026-12-29) : 29 objectifs en 7 groupes (n° 14 retiré, les autres gardent
-  leur numéro). Étape 3 : les 60 modèles sont écrits (dossiers `scripts/questions/2de-objectifs-multiples-<groupe>/`),
-  specs vertes, 157 variations sur 157 vues à l'écran en base locale (énoncé et correction, format téléphone).
-- **Prochaine action** : une fois les brouillons créés (PR #4859 mergée), commiter les ids écrits dans les fichiers, puis
-  migration de rangement (`migration-rangement.ts --dir …`) et relecture dans `/dev/modeles`.
-- **En attente de David** : créer les 60 brouillons en prod, depuis ce worktree (7 dossiers,
-  `create-questions.ts --dir … --publier`).
+  leur numéro). Étape 3 : les 60 modèles sont en prod, en brouillon (dossiers
+  `scripts/questions/2de-objectifs-multiples-<groupe>/`, ids dans les fichiers). Migration de rangement
+  `20261230063427`, testée.
+- **Prochaine action** : PR de rangement mergée, puis `db:migrate`, puis `garde-niveaux-tags.ts` et relecture dans `/dev/modeles`.
+- **En attente de David** : la relecture, une fois les modèles rangés.
+- **Ne plus relancer les générateurs `.py`** : ils effaceraient les ids des fichiers. Corriger les JSON, puis
+  `create-questions.ts --mettre-a-jour`.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-multiples-et-diviseurs`, `feat/objectifs-2de-multiples-rangement`.
