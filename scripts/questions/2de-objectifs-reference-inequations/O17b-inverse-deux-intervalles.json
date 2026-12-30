@@ -1,0 +1,380 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > 1/x = k, 1/x < k",
+		"point": "2-466"
+	},
+	"title": "Résoudre une inéquation 1/x < k : cas 2",
+	"description": "Deux intervalles.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{1}{x}<{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;0[\\cup]\\frac{1}{ {{k}} };+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]\\frac{1}{ {{k}} };+\\infty[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Teste un nombre négatif dans l'inéquation : convient-il ?"
+						},
+						{
+							"answer": "]0;\\frac{1}{ {{k}} }[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;0[\\cup[\\frac{1}{ {{k}} };+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est négatif, son inverse est négatif : tous les nombres négatifs conviennent.",
+					"Si $x$ est positif : la fonction inverse est décroissante et $\\dfrac{1}{x}={{k}}$ pour $x=\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = 1/x sur [-100 ; 0[   vert\nt(x) = 0 sur [-100 ; 0[   vert\nu(x) = 1/x sur ]1/{{k}} ; 100]   vert\nv(x) = 0 sur ]1/{{k}} ; 100]   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\infty\\,;0\\right[\\cup\\left]\\frac{1}{ {{k}} }\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}\\leqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;0[\\cup[\\frac{1}{ {{k}} };+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[\\frac{1}{ {{k}} };+\\infty[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Teste un nombre négatif dans l'inéquation : convient-il ?"
+						},
+						{
+							"answer": "]0;\\frac{1}{ {{k}} }]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;0[\\cup]\\frac{1}{ {{k}} };+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est négatif, son inverse est négatif : tous les nombres négatifs conviennent.",
+					"Si $x$ est positif : la fonction inverse est décroissante et $\\dfrac{1}{x}={{k}}$ pour $x=\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = 1/x sur [-100 ; 0[   vert\nt(x) = 0 sur [-100 ; 0[   vert\nu(x) = 1/x sur [1/{{k}} ; 100]   vert\nv(x) = 0 sur [1/{{k}} ; 100]   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\infty\\,;0\\right[\\cup\\left[\\frac{1}{ {{k}} }\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}>-{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-\\frac{1}{ {{k}} }[\\cup]0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-\\frac{1}{ {{k}} }[",
+							"label": "Nombres positifs oubliés",
+							"message": "Teste un nombre positif dans l'inéquation : convient-il ?"
+						},
+						{
+							"answer": "]-\\frac{1}{ {{k}} };0[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-\\frac{1}{ {{k}} }]\\cup]0;+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est positif, son inverse est positif : tous les nombres positifs conviennent.",
+					"Si $x$ est négatif : la fonction inverse est décroissante et $\\dfrac{1}{x}=-{{k}}$ pour $x=-\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés strictement au-dessus de la droite.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = -{{k}}   rouge   pointillé\nh(x) = 1/x sur [-100 ; -1/{{k}}[   vert\nt(x) = 0 sur [-100 ; -1/{{k}}[   vert\nu(x) = 1/x sur ]0 ; 100]   vert\nv(x) = 0 sur ]0 ; 100]   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\infty\\,;-\\frac{1}{ {{k}} }\\right[\\cup\\left]0\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		},
+		{
+			"statement": "$$\\dfrac{1}{x}\\geqslant -{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-\\frac{1}{ {{k}} }]\\cup]0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-\\frac{1}{ {{k}} }]",
+							"label": "Nombres positifs oubliés",
+							"message": "Teste un nombre positif dans l'inéquation : convient-il ?"
+						},
+						{
+							"answer": "[-\\frac{1}{ {{k}} };0[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-\\frac{1}{ {{k}} }[\\cup]0;+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $x$ est positif, son inverse est positif : tous les nombres positifs conviennent.",
+					"Si $x$ est négatif : la fonction inverse est décroissante et $\\dfrac{1}{x}=-{{k}}$ pour $x=-\\dfrac{1}{ {{k}} }$. On garde les abscisses des points de la courbe situés au-dessus de la droite, points communs compris.",
+					"```courbe\nx: -3 ; 3\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\ng(x) = -{{k}}   rouge   pointillé\nh(x) = 1/x sur [-100 ; -1/{{k}}]   vert\nt(x) = 0 sur [-100 ; -1/{{k}}]   vert\nu(x) = 1/x sur ]0 ; 100]   vert\nv(x) = 0 sur ]0 ; 100]   vert\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\infty\\,;-\\frac{1}{ {{k}} }\\right]\\cup\\left]0\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Imagine les deux branches de la courbe et la droite horizontale $y=k$. Que se passe-t-il pour $x<0$ ? Pour $x>0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;0[\\cup]\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste un nombre négatif dans l'inéquation : convient-il ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;\\frac{1}{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;0[\\cup[\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;0[\\cup[\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste un nombre négatif dans l'inéquation : convient-il ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]0;\\frac{1}{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;0[\\cup]\\frac{1}{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }[\\cup]0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres positifs oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste un nombre positif dans l'inéquation : convient-il ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\frac{1}{ 2 };0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }]\\cup]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }]\\cup]0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres positifs oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste un nombre positif dans l'inéquation : convient-il ?"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["[-\\frac{1}{ 2 };0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{1}{ 2 }[\\cup]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		}
+	]
+}

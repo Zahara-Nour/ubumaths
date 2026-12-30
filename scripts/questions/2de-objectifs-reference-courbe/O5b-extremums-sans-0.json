@@ -1,0 +1,455 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Minimum et maximum d'une fonction de référence sur un intervalle : cas 2",
+	"description": "Carré ou valeur absolue, intervalle sans 0.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur l'intervalle $\\left[{{a}}\\,;{{b}}\\right]$, le minimum de la fonction carré est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction carré est croissante : à quelle extrémité son image est-elle la plus petite ?"
+						},
+						{
+							"answer": "0",
+							"label": "0 au lieu de l'extrémité",
+							"message": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction carré est croissante : à quelle extrémité son image est-elle la plus grande ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle ne contient que des nombres positifs : la fonction carré y est croissante.",
+					"Son minimum est l'image de ${{a}}$, c'est-à-dire ${{eval:a^2}}$. Son maximum est l'image de ${{b}}$, c'est-à-dire ${{eval:b^2}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{b}}\\,;-{{a}}\\right]$, le minimum de la fonction carré est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction carré est décroissante : à quelle extrémité son image est-elle la plus petite ?"
+						},
+						{
+							"answer": "0",
+							"label": "0 au lieu de l'extrémité",
+							"message": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction carré est décroissante : à quelle extrémité son image est-elle la plus grande ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle ne contient que des nombres négatifs : la fonction carré y est décroissante.",
+					"Son minimum est l'image de $-{{a}}$, c'est-à-dire ${{eval:a^2}}$. Son maximum est l'image de $-{{b}}$, c'est-à-dire ${{eval:b^2}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[{{a}}\\,;{{b}}\\right]$, le minimum de la fonction valeur absolue est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction valeur absolue est croissante : à quelle extrémité son image est-elle la plus petite ?"
+						},
+						{
+							"answer": "0",
+							"label": "0 au lieu de l'extrémité",
+							"message": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction valeur absolue est croissante : à quelle extrémité son image est-elle la plus grande ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle ne contient que des nombres positifs : la fonction valeur absolue y est croissante.",
+					"Son minimum est l'image de ${{a}}$, c'est-à-dire ${{a}}$. Son maximum est l'image de ${{b}}$, c'est-à-dire ${{b}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		},
+		{
+			"statement": "Sur l'intervalle $\\left[-{{b}}\\,;-{{a}}\\right]$, le minimum de la fonction valeur absolue est $?$ et son maximum est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction valeur absolue est décroissante : à quelle extrémité son image est-elle la plus petite ?"
+						},
+						{
+							"answer": "0",
+							"label": "0 au lieu de l'extrémité",
+							"message": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Minimum et maximum échangés",
+							"message": "Sur cet intervalle, la fonction valeur absolue est décroissante : à quelle extrémité son image est-elle la plus grande ?"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle ne contient que des nombres négatifs : la fonction valeur absolue y est décroissante.",
+					"Son minimum est l'image de $-{{a}}$, c'est-à-dire ${{a}}$. Son maximum est l'image de $-{{b}}$, c'est-à-dire ${{b}}$."
+				]
+			},
+			"hint": "Dessine l'allure de la courbe sur cet intervalle : où est son point le plus bas ? le plus haut ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["4", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction carré est croissante : à quelle extrémité son image est-elle la plus petite ?"
+			}
+		},
+		{
+			"description": "0 au lieu de l'extrémité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction carré est croissante : à quelle extrémité son image est-elle la plus grande ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["4", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction carré est décroissante : à quelle extrémité son image est-elle la plus petite ?"
+			}
+		},
+		{
+			"description": "0 au lieu de l'extrémité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["0", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction carré est décroissante : à quelle extrémité son image est-elle la plus grande ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction valeur absolue est croissante : à quelle extrémité son image est-elle la plus petite ?"
+			}
+		},
+		{
+			"description": "0 au lieu de l'extrémité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction valeur absolue est croissante : à quelle extrémité son image est-elle la plus grande ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction valeur absolue est décroissante : à quelle extrémité son image est-elle la plus petite ?"
+			}
+		},
+		{
+			"description": "0 au lieu de l'extrémité",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle ne contient pas 0 : le minimum est à une extrémité."
+			}
+		},
+		{
+			"description": "Minimum et maximum échangés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, la fonction valeur absolue est décroissante : à quelle extrémité son image est-elle la plus grande ?"
+			}
+		}
+	]
+}

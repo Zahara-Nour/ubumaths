@@ -1,0 +1,311 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > définition et courbe",
+		"point": "2-335"
+	},
+	"title": "Calculer une image par une fonction de référence : cas 2",
+	"description": "Inverse d'une fraction ou d'un décimal, négatifs compris.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$.\n\n$f\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{q}} }{ {{p}} }",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{p}} }{ {{q}} }",
+							"label": "Opposé",
+							"message": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+						},
+						{
+							"answer": "-\\frac{ {{q}} }{ {{p}} }",
+							"label": "Signe changé",
+							"message": "Un nombre et son inverse ont le même signe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse d'une fraction s'obtient en échangeant son numérateur et son dénominateur ; le signe ne change pas.",
+					"$f\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)=\\dfrac{ {{q}} }{ {{p}} }$"
+				]
+			},
+			"hint": "Par quoi multiplier cette fraction pour obtenir $1$ ?"
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$.\n\n$f\\left(-\\dfrac{ {{p}} }{ {{q}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{q}} }{ {{p}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{p}} }{ {{q}} }",
+							"label": "Opposé",
+							"message": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+						},
+						{
+							"answer": "\\frac{ {{q}} }{ {{p}} }",
+							"label": "Signe changé",
+							"message": "Un nombre et son inverse ont le même signe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse d'une fraction s'obtient en échangeant son numérateur et son dénominateur ; le signe ne change pas.",
+					"$f\\left(-\\dfrac{ {{p}} }{ {{q}} }\\right)=-\\dfrac{ {{q}} }{ {{p}} }$"
+				]
+			},
+			"hint": "Par quoi multiplier cette fraction pour obtenir $1$ ?"
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$.\n\n$f({{d;d}})=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "0.1|0.2|0.25|0.5|0.4|2.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/d;d}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{d;d}}",
+							"label": "Opposé",
+							"message": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+						},
+						{
+							"answer": "-{{eval:1/d;d}}",
+							"label": "Signe changé",
+							"message": "Un nombre et son inverse ont le même signe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{d;d}})=\\dfrac{1}{ {{d;d}} }={{eval:1/d;d}}$, car ${{d;d}}\\times {{eval:1/d;d}}=1$."
+				]
+			},
+			"hint": "Par quoi multiplier ce nombre pour obtenir $1$ ?"
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$.\n\n$f(-{{d;d}})=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "0.1|0.2|0.25|0.5|0.4|2.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:1/d;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d;d}}",
+							"label": "Opposé",
+							"message": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+						},
+						{
+							"answer": "{{eval:1/d;d}}",
+							"label": "Signe changé",
+							"message": "Un nombre et son inverse ont le même signe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-{{d;d}})=\\dfrac{1}{ -{{d;d}} }=-{{eval:1/d;d}}$, car ${{d;d}}\\times {{eval:1/d;d}}=1$."
+				]
+			},
+			"hint": "Par quoi multiplier ce nombre pour obtenir $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["\\frac{ 4 }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["-\\frac{ 3 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["-\\frac{ 4 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["-\\frac{ 2 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["\\frac{ 5 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["\\frac{ 2 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 2,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["-0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 2,
+			"variables": {
+				"d": "0.2"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"d": "0.5"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 3,
+			"variables": {
+				"d": "0.5"
+			},
+			"answers": ["0.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse d'un nombre est celui qui, multiplié par ce nombre, donne 1."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 3,
+			"variables": {
+				"d": "0.5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre et son inverse ont le même signe."
+			}
+		}
+	]
+}

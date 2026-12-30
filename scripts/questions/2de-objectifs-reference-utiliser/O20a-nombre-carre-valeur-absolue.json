@@ -1,0 +1,401 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-336"
+	},
+	"title": "Dire combien de solutions a une équation f(x) = k : cas 1",
+	"description": "Carré ou valeur absolue, k positif, nul ou négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $x^2={{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Le second membre est positif : la droite coupe la courbe."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule solution",
+							"message": "Deux nombres opposés ont le même carré : si un nombre convient, son opposé aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite $y={{k}}$ coupe la courbe en deux points, symétriques par rapport à l'axe des ordonnées : il y a deux solutions, opposées."
+				]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $x^2=0$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Un carré est nul seulement pour $x=0$ : il y a une seule solution."]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $x^2=-{{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule solution",
+							"message": "Un carré peut-il être négatif ?"
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Un carré peut-il être négatif ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré n'est jamais négatif : la droite $y=-{{k}}$ ne coupe pas la courbe, il n'y a aucune solution."
+				]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\lvert x\\rvert={{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Le second membre est positif : la droite coupe la courbe."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule solution",
+							"message": "Deux nombres opposés ont la même valeur absolue : si un nombre convient, son opposé aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite $y={{k}}$ coupe la courbe en deux points, symétriques par rapport à l'axe des ordonnées : il y a deux solutions, opposées."
+				]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\lvert x\\rvert=0$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Une valeur absolue est nulle seulement pour $x=0$ : il y a une seule solution."]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		},
+		{
+			"statement": "Dans $\\mathbb{R}$, l'équation $\\lvert x\\rvert=-{{k}}$ a :\n\n```choix\nmelanger: non\n- aucune solution\n- une seule solution\n- deux solutions\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule solution",
+							"message": "Une valeur absolue peut-elle être négative ?"
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Une valeur absolue peut-elle être négative ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur absolue n'est jamais négative : la droite $y=-{{k}}$ ne coupe pas la courbe, il n'y a aucune solution."
+				]
+			},
+			"hint": "Imagine la courbe de la fonction et la droite horizontale à la hauteur du second membre : combien de points communs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est positif : la droite coupe la courbe."
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : si un nombre convient, son opposé aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré peut-il être négatif ?"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré peut-il être négatif ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est positif : la droite coupe la courbe."
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 3,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont la même valeur absolue : si un nombre convient, son opposé aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quels nombres conviennent ? Teste 0, puis d'autres nombres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue peut-elle être négative ?"
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 5,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue peut-elle être négative ?"
+			}
+		}
+	]
+}

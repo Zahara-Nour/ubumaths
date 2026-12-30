@@ -1,0 +1,396 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-460"
+	},
+	"title": "Résoudre une inéquation |x| < k : cas 1",
+	"description": "k positif, signe < ou ⩽ : un intervalle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\lvert x\\rvert<{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-{{k}};{{k}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{k}}[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[-{{k}};{{k}}]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $\\lvert x\\rvert={{k}}$ a deux solutions : $-{{k}}$ et ${{k}}$.",
+					"On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: {{eval:-ceil({{k}})-2}} ; {{eval:ceil({{k}})+2}}\ny: -2 ; {{eval:k+3}}\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = abs(x) sur ]-({{k}}) ; {{k}}[   vert\nt(x) = 0 sur ]-({{k}}) ; {{k}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-{{k}}\\,;{{k}}\\right[$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert\\leqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[-{{k}};{{k}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{k}}]",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-{{k}}]\\cup[{{k}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-{{k}};{{k}}[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $\\lvert x\\rvert={{k}}$ a deux solutions : $-{{k}}$ et ${{k}}$.",
+					"On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: {{eval:-ceil({{k}})-2}} ; {{eval:ceil({{k}})+2}}\ny: -2 ; {{eval:k+3}}\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = abs(x) sur [-({{k}}) ; {{k}}]   vert\nt(x) = 0 sur [-({{k}}) ; {{k}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[-{{k}}\\,;{{k}}\\right]$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert<\\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\frac{ {{p}} }{ {{q}} };\\frac{ {{p}} }{ {{q}} }[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;\\frac{ {{p}} }{ {{q}} }[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-\\frac{ {{p}} }{ {{q}} }[\\cup]\\frac{ {{p}} }{ {{q}} };+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[-\\frac{ {{p}} }{ {{q}} };\\frac{ {{p}} }{ {{q}} }]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $\\lvert x\\rvert=\\dfrac{ {{p}} }{ {{q}} }$ a deux solutions : $-\\dfrac{ {{p}} }{ {{q}} }$ et $\\dfrac{ {{p}} }{ {{q}} }$.",
+					"On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: {{eval:-ceil({{p}}/{{q}})-2}} ; {{eval:ceil({{p}}/{{q}})+2}}\ny: -1 ; {{eval:ceil(p/q)+2}}\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ng(x) = {{p}}/{{q}}   rouge   pointillé\nh(x) = abs(x) sur ]-({{p}}/{{q}}) ; {{p}}/{{q}}[   vert\nt(x) = 0 sur ]-({{p}}/{{q}}) ; {{p}}/{{q}}[   vert\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left]-\\frac{ {{p}} }{ {{q}} }\\,;\\frac{ {{p}} }{ {{q}} }\\right[$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		},
+		{
+			"statement": "$$\\lvert x\\rvert\\leqslant \\dfrac{ {{p}} }{ {{q}} }$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "[-\\frac{ {{p}} }{ {{q}} };\\frac{ {{p}} }{ {{q}} }]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;\\frac{ {{p}} }{ {{q}} }]",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-\\frac{ {{p}} }{ {{q}} }]\\cup[\\frac{ {{p}} }{ {{q}} };+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\frac{ {{p}} }{ {{q}} };\\frac{ {{p}} }{ {{q}} }[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation $\\lvert x\\rvert=\\dfrac{ {{p}} }{ {{q}} }$ a deux solutions : $-\\dfrac{ {{p}} }{ {{q}} }$ et $\\dfrac{ {{p}} }{ {{q}} }$.",
+					"On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: {{eval:-ceil({{p}}/{{q}})-2}} ; {{eval:ceil({{p}}/{{q}})+2}}\ny: -1 ; {{eval:ceil(p/q)+2}}\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ng(x) = {{p}}/{{q}}   rouge   pointillé\nh(x) = abs(x) sur [-({{p}}/{{q}}) ; {{p}}/{{q}}]   vert\nt(x) = 0 sur [-({{p}}/{{q}}) ; {{p}}/{{q}}]   vert\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[-\\frac{ {{p}} }{ {{q}} }\\,;\\frac{ {{p}} }{ {{q}} }\\right]$"
+				]
+			},
+			"hint": "Imagine la courbe et la droite horizontale $y=k$ : quels points de la courbe conviennent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-3;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[-3;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[-3;3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-3]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-3;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["]-\\frac{ 5 }{ 2 };\\frac{ 5 }{ 2 }["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;\\frac{ 5 }{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{ 5 }{ 2 }[\\cup]\\frac{ 5 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["[-\\frac{ 5 }{ 2 };\\frac{ 5 }{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["[-\\frac{ 5 }{ 2 };\\frac{ 5 }{ 2 }]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;\\frac{ 5 }{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;-\\frac{ 5 }{ 2 }]\\cup[\\frac{ 5 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"p": "5",
+				"q": "2"
+			},
+			"answers": ["]-\\frac{ 5 }{ 2 };\\frac{ 5 }{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		}
+	]
+}
