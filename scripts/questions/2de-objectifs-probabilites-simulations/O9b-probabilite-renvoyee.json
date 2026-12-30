@@ -1,0 +1,315 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-230"
+	},
+	"title": "Dire quelle expérience simule une fonction Python : cas 2",
+	"description": "Probabilité que la fonction renvoie une valeur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef jeu():\n    x = randint(1, {{n}})\n    if x <= {{m}}:\n        return 1\n    else:\n        return 0\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que `jeu()` renvoie $1$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["m < n-1", "2*m != n", "2*m != n+1", "2*m != n+2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/n}}",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Deux valeurs possibles",
+							"message": "La fonction renvoie zéro ou un, mais ces deux valeurs n'ont pas la même chance."
+						},
+						{
+							"answer": "{{eval:1-m/n}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que la fonction renvoie zéro."
+						},
+						{
+							"answer": "{{eval:(m-1)/n}}",
+							"label": "Borne oubliée",
+							"message": "Le signe `<=` veut dire « inférieur ou égal » : la borne convient aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`x` a ${{n}}$ valeurs de même chance, et ${{m}}$ d'entre elles vérifient `x <= {{m}}`.",
+					"La probabilité est $\\dfrac{ {{m}} }{ {{n}} }{{if:gcd(m,n)>1|={{eval:m/n}}|}}$."
+				]
+			},
+			"hint": "Combien de résultats du tirage donnent cette valeur, et sur combien en tout ?"
+		},
+		{
+			"statement": "`random()` renvoie un nombre au hasard entre $0$ et $1$.\n\n```python\ndef jeu():\n    if random() < 0.{{p}}:\n        return \"gagné\"\n    else:\n        return \"perdu\"\n```\n\nRéponds par un nombre décimal.\n\nLa probabilité que `jeu()` renvoie « perdu » est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "11..89"
+				}
+			],
+			"conditions": ["p != 50", "mod(p,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-p/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/100;d}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité que la fonction renvoie « gagné »."
+						},
+						{
+							"answer": "1/2",
+							"label": "Deux réponses possibles",
+							"message": "Les deux réponses n'ont pas la même chance : regarde le nombre écrit dans la condition."
+						},
+						{
+							"answer": "{{eval:100-p}}",
+							"label": "Pourcentage",
+							"message": "Une probabilité ne dépasse pas 1 : écris ce pourcentage sous forme décimale."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`random()` est inférieur à $0{,}{{p}}$ avec la probabilité $0{,}{{p}}$ : c'est celle de « gagné ».",
+					"Pour « perdu » : $1-0{,}{{p}}={{eval:1-p/100;d}}$."
+				]
+			},
+			"hint": "Quelle est la probabilité que `random()` soit plus petit que le nombre écrit dans la condition ?"
+		},
+		{
+			"statement": "`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, bornes comprises.\n\n```python\ndef jeu():\n    x = randint(0, {{n}})\n    return x\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que `jeu()` renvoie $0$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/(n+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/n}}",
+							"label": "Zéro oublié",
+							"message": "Zéro est aussi une valeur possible : compte-les toutes."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro impossible",
+							"message": "Les deux bornes sont comprises : zéro peut sortir."
+						},
+						{
+							"answer": "{{eval:n/(n+1)}}",
+							"label": "Évènement contraire",
+							"message": "C'est la probabilité de ne pas obtenir zéro."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs possibles vont de $0$ à ${{n}}$ : il y en a ${{eval:n+1}}$, de même chance.",
+					"La probabilité est $\\dfrac{1}{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Compte toutes les valeurs possibles, bornes comprises."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux valeurs possibles",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction renvoie zéro ou un, mais ces deux valeurs n'ont pas la même chance."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la fonction renvoie zéro."
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "4"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe `<=` veut dire « inférieur ou égal » : la borne convient aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["0{,}65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["0{,}35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la fonction renvoie « gagné »."
+			}
+		},
+		{
+			"description": "Deux réponses possibles",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux réponses n'ont pas la même chance : regarde le nombre écrit dans la condition."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse pas 1 : écris ce pourcentage sous forme décimale."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Zéro est aussi une valeur possible : compte-les toutes."
+			}
+		},
+		{
+			"description": "Zéro impossible",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes sont comprises : zéro peut sortir."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{9}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas obtenir zéro."
+			}
+		}
+	]
+}

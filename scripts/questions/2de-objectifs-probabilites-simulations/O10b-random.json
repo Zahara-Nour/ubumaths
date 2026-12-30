@@ -1,0 +1,50 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-234"
+	},
+	"title": "Écrire une fonction Python qui simule une expérience : cas 2",
+	"description": "Avec random et une probabilité donnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "`random()` renvoie un nombre au hasard entre $0$ et $1$.\n\nUne expérience réussit avec la probabilité `p`. Complète la fonction `essai(p)` : elle renvoie $1$ en cas de succès, $0$ sinon. Le succès correspond aux petites valeurs de `u`. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: essai\ndepart: |\n  from random import random\n\n  def essai(p):\n      u = random()\n      ...\nsolution: |\n  from random import random\n\n  def essai(p):\n      u = random()\n      if u < p:\n          return 1\n      else:\n          return 0\nessais: essai(0.1) ; essai(0.2) ; essai(0.3) ; essai(0.4) ; essai(0.5) ; essai(0.6) ; essai(0.7) ; essai(0.8) ; essai(0.9) ; essai(0.25) ; essai(0.35) ; essai(0.45) ; essai(0.55) ; essai(0.65) ; essai(0.75)\ntolérance: 1e-9\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`u` est plus petit que `p` avec la probabilité `p`.",
+					"Donc `if u < p:`, `return 1` ; sinon, `return 0`."
+				]
+			},
+			"hint": "Quelle condition sur `u` est vraie avec la probabilité `p` ?"
+		},
+		{
+			"statement": "`random()` renvoie un nombre au hasard entre $0$ et $1$.\n\nUne basketteuse réussit un tir avec la probabilité $0{,}{{p}}$. Un tir réussi rapporte `m` points, un tir manqué $0$ point.\n\nComplète la fonction `tir(m)`, qui renvoie le nombre de points. Un tir réussi correspond aux petites valeurs de `u`. Garde la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: tir\ndepart: |\n  from random import random\n\n  def tir(m):\n      u = random()\n      ...\nsolution: |\n  from random import random\n\n  def tir(m):\n      u = random()\n      if u < 0.{{p}}:\n          return m\n      else:\n          return 0\nessais: tir(1) ; tir(2) ; tir(3) ; tir(4) ; tir(5) ; tir(6) ; tir(7) ; tir(8) ; tir(9) ; tir(10) ; tir(11) ; tir(12) ; tir(13) ; tir(14) ; tir(15) ; tir(16) ; tir(17) ; tir(18) ; tir(19) ; tir(20)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "35|45|55|65"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`u` est plus petit que $0{,}{{p}}$ avec la probabilité $0{,}{{p}}$.",
+					"Donc `if u < 0.{{p}}:`, `return m` ; sinon, `return 0`."
+				]
+			},
+			"hint": "Quelle condition sur `u` est vraie avec la probabilité demandée ? En Python, la virgule s'écrit avec un point."
+		}
+	],
+	"testSpecs": []
+}

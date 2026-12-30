@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "2-389"
+	},
+	"title": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 1",
+	"description": "Relier une fréquence au nombre d'essais.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Trois élèves ont lancé une pièce équilibrée : l'un $20$ fois, un autre $200$ fois, le dernier $20\\,000$ fois. Ils ont mélangé leurs fréquences de Pile.\n\nLaquelle vient, selon toute vraisemblance, des $20\\,000$ lancers ?\n\n```choix\n- $0{,}50{{a}}$\n- $0{,}5{{b}}$\n- $0{,}{{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "4..7"
+				},
+				{
+					"name": "c",
+					"expression": "30|35|65|70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité d'obtenir Pile est $0{,}5$.",
+					"La fréquence la plus proche de $0{,}5$ est $0{,}50{{a}}$ : elle vient sans doute de la série la plus longue."
+				]
+			},
+			"hint": "Plus les essais sont nombreux, plus la fréquence est, en général, proche de la probabilité."
+		},
+		{
+			"statement": "Une urne contient $3$ boules rouges et $7$ boules vertes. On tire une boule, on la remet, et on recommence. Trois séries ont été faites : $10$, $300$ et $30\\,000$ tirages.\n\nQuelle fréquence du rouge vient, selon toute vraisemblance, des $30\\,000$ tirages ?\n\n```choix\n- $0{,}30{{a}}$\n- $0{,}3{{b}}$\n- $0{,}{{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "4..6"
+				},
+				{
+					"name": "c",
+					"expression": "1|5|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité de tirer une boule rouge est $\\dfrac{3}{10}=0{,}3$.",
+					"La fréquence la plus proche de $0{,}3$ est $0{,}30{{a}}$ : elle vient sans doute de la série la plus longue."
+				]
+			},
+			"hint": "Plus les essais sont nombreux, plus la fréquence est, en général, proche de la probabilité."
+		},
+		{
+			"statement": "On a lancé une pièce équilibrée un certain nombre de fois. La fréquence de Pile est ${{eval:f/10;d}}$.\n\nQuel nombre de lancers est le plus vraisemblable ?\n\n```choix\nmelanger: non\n- $10$\n- $1\\,000$\n- $100\\,000$\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "2|3|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Sur mille lancers, une fréquence aussi éloignée de la moitié serait très surprenante."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Sur cent mille lancers, une fréquence aussi éloignée de la moitié serait très surprenante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:f/10;d}}$ est loin de la probabilité, $0{,}5$.",
+					"Un tel écart est courant sur $10$ lancers, et presque impossible sur un grand nombre de lancers."
+				]
+			},
+			"hint": "La fréquence donnée est-elle proche de $0{,}5$ ? Que peut-on en conclure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fréquence est plus éloignée de la probabilité : elle vient plutôt d'une série courte."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"f": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 2,
+			"variables": {
+				"f": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur mille lancers, une fréquence aussi éloignée de la moitié serait très surprenante."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 2,
+			"variables": {
+				"f": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cent mille lancers, une fréquence aussi éloignée de la moitié serait très surprenante."
+			}
+		}
+	]
+}

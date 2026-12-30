@@ -85,3 +85,15 @@ def dossier(chemin):
         ecrire(nom, titre, description, noeud, point, variations, complets, grades=('2',), **autres)
 
     return modele
+
+
+def programme(enonce, fonction, depart, solution, essais, etapes, hint, variables=(), exiger=None):
+    """Variation où l'élève complète une fonction Python (jugée dans le navigateur, sans spec)."""
+    v = base.programme(lier(enonce), fonction, depart, solution, essais, [lier(e) for e in etapes], lier(hint), variables, exiger or 'boucle')
+    if not exiger:
+        v['statement'] = v['statement'].replace('exiger: boucle\n', '')
+    return v
+
+
+def python(code):
+    return '```python\n' + code.strip('\n') + '\n```'
