@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 en cours : les paquets.
 - **En attente de David** : valider les paquets, un groupe à la fois.
-- **Prochaine action** : paquets du groupe « Moyenne et médiane d'une série qui change ».
+- **Prochaine action** : paquets des groupes 2 à 6 (groupe 1 validé).
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
@@ -104,7 +104,7 @@ Les 16 points sont couverts.
 
 Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
-**Moyenne et médiane d'une série qui change : proposé le 2026-12-30, à valider.** 12 modèles à créer.
+**Moyenne et médiane d'une série qui change : validé par David le 2026-12-30.** 12 modèles à créer.
 
 1. Même transformation pour toutes les valeurs
    - M'entraîner : `ba0925ce`, et les trois modèles neufs.
@@ -127,3 +127,25 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 Écartés, car un paquet prend un modèle avec toutes ses variations : `a4de4154` (mêle 2, 3 et 5), `3c411c3b` (mêle 4, 5 et une
 question ouverte), `410c104b` (mêle 2, 4 et 5, niveau 4e), `7bb351d0` (mêle 3 et 15, niveau 4e), `8a679d73` (méthodes mêlées).
 Ils restent dans les séries qui les tirent. `ba0925ce` sert aussi en Terminale complémentaire : ne pas y toucher.
+
+**Quartiles et écart type : proposé le 2026-12-30, à valider.** 9 modèles à créer.
+
+6. Ce que signifie un quartile
+   - M'entraîner : `82ba1365`, `8d89ae4e`, et les deux modèles neufs.
+   - Me tester, à créer : choisir la phrase juste, en situation (Q1 ou Q3, « inférieures » ou « supérieures ») ; donner le
+     nombre minimal de valeurs concernées.
+7. Écart interquartile
+   - M'entraîner : `fd34227a`, et les deux modèles neufs.
+   - Me tester, à créer : minimum, quartiles, médiane et maximum donnés (erreurs : étendue, Q3 − médiane) ; série donnée par
+     un tableau d'effectifs, quartiles à trouver.
+8. Écart type
+   - M'entraîner : un modèle neuf pas à pas (moyenne, carrés des écarts, leur moyenne, racine), et les deux modèles neufs.
+   - Me tester, à créer : une petite série écrite, moyenne non donnée ; un tableau d'effectifs, résultat à arrondir.
+9. Le plus grand écart type
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : deux séries écrites (dont : plus grandes valeurs mais moins dispersées, et séries décalées de même
+     écart type) ; deux diagrammes en barres.
+
+Sans `2` dans leurs niveaux : `8d89ae4e`, `fd34227a` (3e).
+
+Écartés : `ef92701a` (mêle 8 et 9), `6b2b7055` (mêle 7 et 21 ; à revoir au groupe « Comparer deux séries »).
