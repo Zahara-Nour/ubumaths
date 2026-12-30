@@ -65,7 +65,8 @@
 							"label": "Rapport renversé",
 							"message": "Le rapport est renversé : on cherche par quel nombre multiplier $\\vec{u}$ pour obtenir $\\vec{v}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -128,7 +129,8 @@
 							"label": "Rapport renversé",
 							"message": "Le rapport est renversé : on cherche par quel nombre multiplier $\\vec{u}$ pour obtenir $\\vec{v}$."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {

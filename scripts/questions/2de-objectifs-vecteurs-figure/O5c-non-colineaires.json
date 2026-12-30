@@ -60,7 +60,8 @@
 							"label": "Un seul déplacement regardé",
 							"message": "Vérifie aussi le déplacement vertical : ce nombre ne convient que pour le déplacement horizontal."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -114,7 +115,8 @@
 							"label": "Un seul déplacement regardé",
 							"message": "Vérifie aussi le déplacement vertical : ce nombre ne convient que pour le déplacement horizontal."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {

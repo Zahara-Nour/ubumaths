@@ -67,3 +67,15 @@ def cocher(enonce, options, justes, erreurs, variables, etapes, hint, conditions
     assert set(justes) | set(erreurs) == set(range(len(options)))
     return variation(enonce + '\n\n' + choix(options, plusieurs=True), variables,
                      [case(';'.join(map(str, justes)), [err(str(i), *e) for i, e in erreurs.items()])], etapes, hint, conditions)
+
+
+def nombre(attendu, erreurs):
+    """Coefficient à trouver : 0,5 vaut 1/2 (le décimal exact est accepté)."""
+    return case(attendu, erreurs, acceptDecimal=True)
+
+
+def alphabet(*jeux):
+    """`L('AB')` : les lettres de `jeux[0]`, remplacées selon la variable j par celles des autres jeux ; `V('AB')` : le vecteur."""
+    def L(mot):
+        return ''.join(''.join(f'{{{{if:j=={i}|{jeu[jeux[0].index(c)]}|}}}}' for i, jeu in enumerate(jeux)) for c in mot)
+    return L, lambda mot: f'\\overrightarrow{{ {L(mot)} }}', var('j', f'0..{len(jeux) - 1}')

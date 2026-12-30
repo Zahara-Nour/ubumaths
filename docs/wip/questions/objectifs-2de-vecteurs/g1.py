@@ -217,7 +217,7 @@ DU = '$\\vec{u}$ avance de ${{ux}}$ horizontalement et de ${{uy}}$ verticalement
 def coefficient(variables, attendu, erreurs, etape, conditions=None):
     return variation('Trouve, si c\'est possible, le nombre $k$ tel que $\\vec{v}=k\\,\\vec{u}$.\n\n'
                      + figure('0 ; 20 ; 0 ; 12', centree('ux', 'uy', 4, 6, 'u') + '\n' + centree('vx', 'vy', 13, 6, 'v'), 'Quadrillage ; à gauche la flèche u, à droite la flèche v.')
-                     + '\n\n$k=?$', variables, [cas_impossible(attendu, erreurs, impossible=IMPO)], [DU, etape], H5, conditions)
+                     + '\n\n$k=?$', variables, [{**cas_impossible(attendu, erreurs, impossible=IMPO), 'acceptDecimal': True}], [DU, etape], H5, conditions)
 
 
 PETIT = [var('a', '-2..2'), var('b', '-2..2')]
@@ -250,8 +250,8 @@ H6 = 'Va de l\'origine à l\'extrémité de $\\vec{w}$ en ne suivant que les dir
 
 def signes(x, y):
     m = 'Regarde le sens : faut-il avancer dans le sens de $%s$ ou dans le sens contraire ?'
-    return lambda i, j: [case(f'{{{{eval:{x}}}}}', [err(f'{{{{eval:-({x})}}}}', 'Sens du premier vecteur', m % i), err(f'{{{{eval:{y}}}}}', 'Nombres échangés', 'Tu as échangé les deux nombres.')]),
-                         case(f'{{{{eval:{y}}}}}', [err(f'{{{{eval:-({y})}}}}', 'Sens du second vecteur', m % j), err(f'{{{{eval:{x}}}}}', 'Nombres échangés', 'Tu as échangé les deux nombres.')])]
+    return lambda i, j: [nombre(f'{{{{eval:{x}}}}}', [err(f'{{{{eval:-({x})}}}}', 'Sens du premier vecteur', m % i), err(f'{{{{eval:{y}}}}}', 'Nombres échangés', 'Tu as échangé les deux nombres.')]),
+                         nombre(f'{{{{eval:{y}}}}}', [err(f'{{{{eval:-({y})}}}}', 'Sens du second vecteur', m % j), err(f'{{{{eval:{x}}}}}', 'Nombres échangés', 'Tu as échangé les deux nombres.')])]
 
 
 def decomposer(base, x, y, xv, yv, conditions):

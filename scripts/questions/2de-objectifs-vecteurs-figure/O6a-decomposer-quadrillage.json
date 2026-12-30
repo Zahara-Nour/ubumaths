@@ -70,7 +70,8 @@
 							"label": "Nombres échangés",
 							"message": "Tu as échangé les deux nombres."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:y}}",
@@ -85,7 +86,8 @@
 							"label": "Nombres échangés",
 							"message": "Tu as échangé les deux nombres."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
@@ -153,7 +155,8 @@
 							"label": "Nombres échangés",
 							"message": "Tu as échangé les deux nombres."
 						}
-					]
+					],
+					"acceptDecimal": true
 				},
 				{
 					"expectedAnswer": "{{eval:y}}",
@@ -168,7 +171,8 @@
 							"label": "Nombres échangés",
 							"message": "Tu as échangé les deux nombres."
 						}
-					]
+					],
+					"acceptDecimal": true
 				}
 			],
 			"correction": {
