@@ -1,22 +1,22 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 4, 56 modèles publiés, fichier des objectifs prêt
+status: étape 5, 26 objectifs écrits en prod, accord à demander pour retirer 5 séries
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 4. Les 56 modèles neufs sont validés et publiés par David (2026-12-30). Le fichier des 26 objectifs
-  (`scripts/objectifs/chapitres/2-notion-de-fonction.json`, section « Les exercices ») passe la simulation sans refus.
-- **Prochaine action** : David écrit les objectifs, depuis le dépôt principal à jour :
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-notion-de-fonction.json --publier`.
-  Ensuite les vérifier en base, puis étape 5 : son accord pour retirer les 5 séries de `seriesRemplacees` (4 Applications et
-  « Modéliser par une fonction · Problèmes ») ; après l'accord, les ôter aussi de `scripts/series/chapitres/2-notion-de-fonction.json`.
-- **En attente de David** : l'écriture des objectifs.
+- **État** : étape 5. Les 26 objectifs sont écrits en prod et contrôlés (2026-12-30, PR #4866) : conformes au fichier.
+- **Prochaine action** : après l'accord de David, ôter les 5 séries de `scripts/series/chapitres/2-notion-de-fonction.json`,
+  simuler `creer-series-chapitre.ts`, PR, merge ; puis David lance
+  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/2-notion-de-fonction.json --publier`.
+  Ensuite étape 6 (aperçu, tableau des lots, journal archivé).
+- **En attente de David** : son accord pour retirer ces 5 séries du chapitre (4 Applications et « Modéliser par une
+  fonction · Problèmes »). Elles ne servent nulle part ailleurs ; la simulation du retrait passe.
 - **Pièges** : régénérer les modèles par `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` **efface leurs ids**.
-- **Worktree** : retiré après le merge ; en ouvrir un pour l'étape 5 (branche `feat/objectifs-2de-notion-de-fonction-retrait`).
+- **Worktree** : aucun ; en ouvrir un après l'accord (branche `feat/objectifs-2de-notion-de-fonction-retrait`).
 
 Démarche : skill `/objectifs-chapitre`.
 
