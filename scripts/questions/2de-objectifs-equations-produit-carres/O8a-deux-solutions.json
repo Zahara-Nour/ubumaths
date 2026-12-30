@@ -1,0 +1,307 @@
+{
+	"id": "d91dd44b-35cc-490d-9abb-1581ffd3b1c3",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "2-281"
+	},
+	"title": "Se ramener à x² = a : cas 1",
+	"description": "ax² − b = 0, deux solutions.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x^2-{{b}}=0$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*n^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-n}} ; {{n}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{n}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Deux nombres opposés ont le même carré : il manque une solution."
+						},
+						{
+							"answer": "\\{ -\\sqrt{ {{b}} } ; \\sqrt{ {{b}} } \\}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser les deux membres par ${{a}}$ avant de chercher $x$."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Signe",
+							"message": "En passant à droite, le nombre change de signe : il devient positif."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2={{b}}$, donc $x^2={{eval:n^2}}$.",
+					"${{n}}$ et $-{{n}}$ ont pour carré ${{eval:n^2}}$.",
+					"$S=\\{ {{eval:-n}} ; {{n}} \\}$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		},
+		{
+			"statement": "$${{a}}x^2-{{b}}=0$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7|10|11|13"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -\\sqrt{ {{m}} } ; \\sqrt{ {{m}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\sqrt{ {{m}} } \\}",
+							"label": "Solution négative oubliée",
+							"message": "Deux nombres opposés ont le même carré : il manque une solution."
+						},
+						{
+							"answer": "\\{ {{eval:-m}} ; {{m}} \\}",
+							"label": "Racine oubliée",
+							"message": "Tu as gardé la valeur de $x^2$ : cherche les nombres dont il est le carré."
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Signe",
+							"message": "En passant à droite, le nombre change de signe : il devient positif."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2={{b}}$, donc $x^2={{m}}$.",
+					"$\\sqrt{ {{m}} }$ et $-\\sqrt{ {{m}} }$ ont pour carré ${{m}}$.",
+					"$S=\\{ -\\sqrt{ {{m}} } ; \\sqrt{ {{m}} } \\}$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		},
+		{
+			"statement": "$${{eval:q^2}}x^2-{{eval:p^2}}=0$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-p/q}} ; {{eval:p/q}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:p/q}} \\}",
+							"label": "Solution négative oubliée",
+							"message": "Deux nombres opposés ont le même carré : il manque une solution."
+						},
+						{
+							"answer": "\\{ {{eval:-p}} ; {{p}} \\}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser les deux membres par ${{eval:q^2}}$ avant de chercher $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:q^2}}x^2={{eval:p^2}}$, donc $x^2=\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }$.",
+					"$\\dfrac{ {{p}} }{ {{q}} }$ et $-\\dfrac{ {{p}} }{ {{q}} }$ ont ce carré.",
+					"$S=\\{ {{eval:-p/q}} ; {{eval:p/q}} \\}$."
+				]
+			},
+			"hint": "Ramène-toi à un carré égal à un nombre. Combien de nombres ont ce carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "12"
+			},
+			"answers": ["\\{ -2 ; 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "12"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il manque une solution."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "12"
+			},
+			"answers": ["\\{ -\\sqrt{ 12 } ; \\sqrt{ 12 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser les deux membres par $3$ avant de chercher $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "12"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant à droite, le nombre change de signe : il devient positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["\\{ -\\sqrt{ 5 } ; \\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["\\{ \\sqrt{ 5 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il manque une solution."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["\\{ -5 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé la valeur de $x^2$ : cherche les nombres dont il est le carré."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant à droite, le nombre change de signe : il devient positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"p": "3"
+			},
+			"answers": ["\\{ -\\frac{3}{2} ; \\frac{3}{2} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"p": "3"
+			},
+			"answers": ["\\{ \\frac{3}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il manque une solution."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"p": "3"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser les deux membres par $4$ avant de chercher $x$."
+			}
+		}
+	]
+}

@@ -8,15 +8,16 @@ status: étape 3, les modèles à créer
 
 ## Reprendre ici
 
-- **État** : 56 modèles écrits, essayés en base locale (une réponse juste et une fausse par modèle, bien jugées) et tous
-  vus à l'écran au format iPhone, une variation au moins ; rien n'est encore créé en prod.
-- **Prochaine action** : PR du contenu mergée, puis brouillons créés en prod par David
-  (`create-questions --publier`, cinq dossiers `scripts/questions/2de-objectifs-reference-<groupe>/`), commit des `id`,
-  migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : la création des brouillons, une fois la PR mergée.
+- **État** : 56 modèles publiés par David le 2026-12-30. Fichier des 23 objectifs mergé (#4888), 11 séries remplacées ôtées du
+  fichier des séries (18 restent). David a répondu « je valide » à ce contenu ; rien n'est écrit ni retiré en prod.
+- **Prochaine action** : quand `db6c7a1b`, `66a4eee1` et `bc48e3aa` (x² = a) sont publiés, simuler
+  `creer-objectifs-chapitre.ts` (ce sont les 3 seuls refus), David lance `--publier`, contrôler en base, puis étape 5 :
+  `retirer-series-remplacees.ts`, que David lance aussi.
+- **En attente de David** : publier `scripts/questions/2de-objectifs-equations-produit-carres` (16 modèles de l'autre
+  chapitre, simulation verte le 2026-12-30).
 - **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Scripts** : `docs/wip/questions/objectifs-2de-reference/g1.py` à `g5.py`, `essai.sh` ; ne plus les relancer une fois les `id` écrits.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
+- **Worktree** : retiré au merge de la PR des objectifs ; la suite se fait depuis le dépôt principal (scripts seuls).
 
 Démarche : skill `/objectifs-chapitre`.
 

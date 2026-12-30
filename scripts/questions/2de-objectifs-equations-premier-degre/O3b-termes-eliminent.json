@@ -1,0 +1,311 @@
+{
+	"id": "7202fa9f-76df-4650-abd9-cbc7390f2c72",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre une équation ax + b = cx + d : cas 2",
+	"description": "Des termes s'éliminent : aucune solution, tous les réels, ou 0.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}x{{d;+}}{{g;+}}x$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "g",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+g"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != 0", "abs(a) != 1", "d != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels",
+							"message": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À droite, on réduit : ${{a}}x{{b;+}}={{a}}x{{d;+}}$.",
+					"On retire ${{a}}x$ des deux membres : ${{b}}={{d}}$, ce qui est toujours faux.",
+					"$S=\\varnothing$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}x{{d;+}}{{g;+}}x$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "g",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c+g"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b"
+				}
+			],
+			"conditions": ["a != 0", "abs(a) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Zéro",
+							"message": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+						},
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À droite, on réduit : ${{a}}x{{b;+}}={{a}}x{{d;+}}$.",
+					"Les deux membres sont les mêmes : l'égalité est vraie pour tous les réels.",
+					"$S=\\mathbb{R}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre."
+		},
+		{
+			"statement": "$${{a}}x{{b;+}}={{c}}x{{d;+}}$$\n\n$S=?$ (Écris $\\varnothing$ s'il n'y a aucune solution.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b"
+				}
+			],
+			"conditions": ["a != c", "abs(a-c) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Aucune solution",
+							"message": "Ce sont les nombres qui s'éliminent, pas les $x$ : il reste un nombre fois $x$ égal à $0$."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels",
+							"message": "Les deux membres sont égaux pour une seule valeur de $x$ : essaie avec $x=1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe : ${{eval:a-c}}x=0$.",
+					"On divise par ${{eval:a-c}}$ : $x=0$.",
+					"$S=\\{ 0 \\}$."
+				]
+			},
+			"hint": "Regroupe les termes en $x$ d'un côté et les nombres de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"g": "2",
+				"b": "4",
+				"d": "-1",
+				"a": "5"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"g": "2",
+				"b": "4",
+				"d": "-1",
+				"a": "5"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Tous les réels",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"g": "2",
+				"b": "4",
+				"d": "-1",
+				"a": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"g": "-5",
+				"b": "4",
+				"a": "-2",
+				"d": "4"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"g": "-5",
+				"b": "4",
+				"a": "-2",
+				"d": "4"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"g": "-5",
+				"b": "4",
+				"a": "-2",
+				"d": "4"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $x$ s'éliminent : il ne reste pas une valeur de $x$, mais une égalité entre deux nombres. Est-elle vraie ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "4",
+				"d": "4"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "4",
+				"d": "4"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les nombres qui s'éliminent, pas les $x$ : il reste un nombre fois $x$ égal à $0$."
+			}
+		},
+		{
+			"description": "Tous les réels",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "4",
+				"d": "4"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux membres sont égaux pour une seule valeur de $x$ : essaie avec $x = 1$."
+			}
+		}
+	]
+}

@@ -1,0 +1,368 @@
+{
+	"id": "09373159-bfe4-418c-bd37-d4e8113d1747",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-483"
+	},
+	"title": "Comparer deux séries avec la médiane et l'écart interquartile : cas 2",
+	"description": "Choisir la phrase juste sur le niveau et la dispersion.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici un résumé des notes sur $60$ de deux classes.\n\n| Série | $Q_1$ | Médiane | $Q_3$ |\n| --- | --- | --- | --- |\n| la classe A | ${{qa}}$ | ${{me}}$ | ${{ta}}$ |\n| la classe B | ${{qb}}$ | ${{mb}}$ | ${{tb}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- meilleure médiane : la classe A ; notes les plus regroupées : la classe A\n- meilleure médiane : la classe A ; notes les plus regroupées : la classe B\n- meilleure médiane : la classe B ; notes les plus regroupées : la classe A\n- meilleure médiane : la classe B ; notes les plus regroupées : la classe B\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0|1"
+				},
+				{
+					"name": "r",
+					"expression": "0|1"
+				},
+				{
+					"name": "me",
+					"expression": "20..40"
+				},
+				{
+					"name": "dm",
+					"expression": "2..5"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:me+(2*u-1)*dm"
+				},
+				{
+					"name": "g",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "4..7"
+				},
+				{
+					"name": "l",
+					"expression": "3..6"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:me-g-r*k"
+				},
+				{
+					"name": "ta",
+					"expression": "eval:me+l+r*k"
+				},
+				{
+					"name": "qb",
+					"expression": "eval:mb-g-(1-r)*k"
+				},
+				{
+					"name": "tb",
+					"expression": "eval:mb+l+(1-r)*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+1-r}}",
+							"label": "Régularité échangée",
+							"message": "Les valeurs les plus regroupées correspondent au plus petit écart interquartile."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+r}}",
+							"label": "Niveau échangé",
+							"message": "Pour comparer les niveaux, compare les médianes."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+1-r}}",
+							"label": "Tout échangé",
+							"message": "Pour comparer les niveaux, compare les médianes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Médianes : ${{me}}$ et ${{mb}}$. La plus grande est pour {{if:u==0|la classe A|la classe B}}.",
+					"Écarts interquartiles : ${{ta}}-{{qa}}={{eval:ta-qa}}$ et ${{tb}}-{{qb}}={{eval:tb-qb}}$. Le plus petit est pour {{if:r==0|la classe A|la classe B}}."
+				]
+			},
+			"hint": "Compare les médianes pour le niveau, puis les écarts interquartiles pour la dispersion."
+		},
+		{
+			"statement": "Voici un résumé du nombre de clients par heure dans deux magasins.\n\n| Série | $Q_1$ | Médiane | $Q_3$ |\n| --- | --- | --- | --- |\n| le magasin A | ${{qa}}$ | ${{me}}$ | ${{ta}}$ |\n| le magasin B | ${{qb}}$ | ${{mb}}$ | ${{tb}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus de clients en général : le magasin A ; activité la plus régulière : le magasin A\n- le plus de clients en général : le magasin A ; activité la plus régulière : le magasin B\n- le plus de clients en général : le magasin B ; activité la plus régulière : le magasin A\n- le plus de clients en général : le magasin B ; activité la plus régulière : le magasin B\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0|1"
+				},
+				{
+					"name": "r",
+					"expression": "0|1"
+				},
+				{
+					"name": "me",
+					"expression": "20..40"
+				},
+				{
+					"name": "dm",
+					"expression": "2..5"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:me+(2*u-1)*dm"
+				},
+				{
+					"name": "g",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "4..7"
+				},
+				{
+					"name": "l",
+					"expression": "3..6"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:me-g-r*k"
+				},
+				{
+					"name": "ta",
+					"expression": "eval:me+l+r*k"
+				},
+				{
+					"name": "qb",
+					"expression": "eval:mb-g-(1-r)*k"
+				},
+				{
+					"name": "tb",
+					"expression": "eval:mb+l+(1-r)*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+1-r}}",
+							"label": "Régularité échangée",
+							"message": "Les valeurs les plus regroupées correspondent au plus petit écart interquartile."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+r}}",
+							"label": "Niveau échangé",
+							"message": "Pour comparer les niveaux, compare les médianes."
+						},
+						{
+							"answer": "{{eval:2*(1-u)+1-r}}",
+							"label": "Tout échangé",
+							"message": "Pour comparer les niveaux, compare les médianes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Médianes : ${{me}}$ et ${{mb}}$. La plus grande est pour {{if:u==0|le magasin A|le magasin B}}.",
+					"Écarts interquartiles : ${{ta}}-{{qa}}={{eval:ta-qa}}$ et ${{tb}}-{{qb}}={{eval:tb-qb}}$. Le plus petit est pour {{if:r==0|le magasin A|le magasin B}}."
+				]
+			},
+			"hint": "Compare les médianes pour le niveau, puis les écarts interquartiles pour la dispersion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"me": "32",
+				"dm": "4",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "28",
+				"qa": "23",
+				"ta": "42",
+				"qb": "24",
+				"tb": "33"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Régularité échangée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"me": "32",
+				"dm": "4",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "28",
+				"qa": "23",
+				"ta": "42",
+				"qb": "24",
+				"tb": "33"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs les plus regroupées correspondent au plus petit écart interquartile."
+			}
+		},
+		{
+			"description": "Niveau échangé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"me": "32",
+				"dm": "4",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "28",
+				"qa": "23",
+				"ta": "42",
+				"qb": "24",
+				"tb": "33"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les niveaux, compare les médianes."
+			}
+		},
+		{
+			"description": "Tout échangé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "0",
+				"r": "1",
+				"me": "32",
+				"dm": "4",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "28",
+				"qa": "23",
+				"ta": "42",
+				"qb": "24",
+				"tb": "33"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les niveaux, compare les médianes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"me": "28",
+				"dm": "3",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "31",
+				"qa": "19",
+				"ta": "38",
+				"qb": "27",
+				"tb": "36"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Régularité échangée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"me": "28",
+				"dm": "3",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "31",
+				"qa": "19",
+				"ta": "38",
+				"qb": "27",
+				"tb": "36"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs les plus regroupées correspondent au plus petit écart interquartile."
+			}
+		},
+		{
+			"description": "Niveau échangé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"me": "28",
+				"dm": "3",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "31",
+				"qa": "19",
+				"ta": "38",
+				"qb": "27",
+				"tb": "36"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les niveaux, compare les médianes."
+			}
+		},
+		{
+			"description": "Tout échangé",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"r": "1",
+				"me": "28",
+				"dm": "3",
+				"g": "4",
+				"k": "5",
+				"l": "5",
+				"mb": "31",
+				"qa": "19",
+				"ta": "38",
+				"qb": "27",
+				"tb": "36"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer les niveaux, compare les médianes."
+			}
+		}
+	]
+}

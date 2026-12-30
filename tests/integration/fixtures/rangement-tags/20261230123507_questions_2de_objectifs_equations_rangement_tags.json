@@ -1,0 +1,547 @@
+{
+	"migration": "supabase/migrations/20261230123507_questions_2de_objectifs_equations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ee013e42-7195-47da-87b9-f47d5bf145b3",
+			"title": "Dire si un nombre est solution : une équation",
+			"fichier": "2de-objectifs-equations-premier-degre/O1a-solutions-equation.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["2-265"]
+		},
+		{
+			"id": "22a1c796-b20e-49d7-b8d0-d0741c0f094d",
+			"title": "Dire si un nombre est solution : une inéquation",
+			"fichier": "2de-objectifs-equations-premier-degre/O1b-solutions-inequation.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["2-266"]
+		},
+		{
+			"id": "2a67f613-f051-4c72-babe-c1be1f0f5e49",
+			"title": "Résoudre une équation ax = b : cas 1",
+			"fichier": "2de-objectifs-equations-premier-degre/O2a-ax-egale-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["2-429"]
+		},
+		{
+			"id": "fdb60a6b-630a-4d56-b5b7-54655ae246d5",
+			"title": "Résoudre une équation ax = b : cas 2",
+			"fichier": "2de-objectifs-equations-premier-degre/O2b-x-sur-p-egale-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["2-429"]
+		},
+		{
+			"id": "06360e4d-a0c2-4efb-866e-3f7138e0df70",
+			"title": "Résoudre une équation ax + b = cx + d : cas 1",
+			"fichier": "2de-objectifs-equations-premier-degre/O3a-ax-b-egale-cx-d.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "7202fa9f-76df-4650-abd9-cbc7390f2c72",
+			"title": "Résoudre une équation ax + b = cx + d : cas 2",
+			"fichier": "2de-objectifs-equations-premier-degre/O3b-termes-eliminent.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "9f438aa1-ce35-41a8-b765-1627aec84d33",
+			"title": "Résoudre une équation avec parenthèses ou fractions : cas 1",
+			"fichier": "2de-objectifs-equations-premier-degre/O4a-parentheses.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "85bdbb15-115d-4856-aa03-bc2ec938ed5a",
+			"title": "Résoudre une équation avec parenthèses ou fractions : cas 2",
+			"fichier": "2de-objectifs-equations-premier-degre/O4b-moins-parenthese.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "f7ad7c46-f32d-4970-8ff9-3c150e6fefac",
+			"title": "Résoudre une équation avec parenthèses ou fractions : cas 3",
+			"fichier": "2de-objectifs-equations-premier-degre/O4c-un-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "8ac1814b-bf7a-4778-a7d7-55c4a0fda0d4",
+			"title": "Résoudre une équation avec parenthèses ou fractions : cas 4",
+			"fichier": "2de-objectifs-equations-premier-degre/O4d-deux-denominateurs.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "cfd0b806-e67f-4863-bec7-fe35dc342b00",
+			"title": "Choisir la première étape pour résoudre une équation : cas 1",
+			"fichier": "2de-objectifs-equations-produit-carres/O10a-etape-1.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "c4c8fbe3-f497-4536-b215-b56047402f0f",
+			"title": "Choisir la première étape pour résoudre une équation : cas 2",
+			"fichier": "2de-objectifs-equations-produit-carres/O10b-etape-2.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "a6f53308-3d1a-40d0-9c3a-df2fd1afdfd4",
+			"title": "Choisir la première étape pour résoudre une équation : cas 3",
+			"fichier": "2de-objectifs-equations-produit-carres/O10c-etape-3.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "8b92bf98-d102-4633-af1a-c5bc91767649",
+			"title": "Choisir la première étape pour résoudre une équation : cas 4",
+			"fichier": "2de-objectifs-equations-produit-carres/O10d-etape-4.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "4f77166a-2d8a-4019-9ffe-a903e0e8e90e",
+			"title": "Choisir la première étape pour résoudre une équation : cas 5",
+			"fichier": "2de-objectifs-equations-produit-carres/O10e-etape-5.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "ae04a28c-a645-454e-8f41-1a9adfe23ed4",
+			"title": "Résoudre une équation produit nul : cas 1",
+			"fichier": "2de-objectifs-equations-produit-carres/O6a-produit-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "39ad8de0-7aa4-443d-8db7-91601fc69f2e",
+			"title": "Résoudre une équation produit nul : cas 2",
+			"fichier": "2de-objectifs-equations-produit-carres/O6b-facteur-x.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "2296fd79-27cf-4f41-ba92-ab35c7947d39",
+			"title": "Résoudre une équation produit nul : cas 3",
+			"fichier": "2de-objectifs-equations-produit-carres/O6c-facteur-carre.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "db6c7a1b-e395-4f5f-8007-60bf6d4fc343",
+			"title": "Résoudre une équation x² = a : cas 1",
+			"fichier": "2de-objectifs-equations-produit-carres/O7a-carre-parfait.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "66a4eee1-eae2-4c5d-95bc-ccf1b131d04a",
+			"title": "Résoudre une équation x² = a : cas 2",
+			"fichier": "2de-objectifs-equations-produit-carres/O7b-carre-non-parfait.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "bc48e3aa-b662-4c00-92cf-54f87ab390bd",
+			"title": "Résoudre une équation x² = a : cas 3",
+			"fichier": "2de-objectifs-equations-produit-carres/O7c-negatif-ou-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "d91dd44b-35cc-490d-9abb-1581ffd3b1c3",
+			"title": "Se ramener à x² = a : cas 1",
+			"fichier": "2de-objectifs-equations-produit-carres/O8a-deux-solutions.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "94cf0030-b3e1-49a0-ac69-67e36fb59f3c",
+			"title": "Se ramener à x² = a : cas 2",
+			"fichier": "2de-objectifs-equations-produit-carres/O8b-aucune-ou-une.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "6b58ade5-c3d4-4679-ae63-008dca11ee16",
+			"title": "Se ramener à x² = a : cas 3",
+			"fichier": "2de-objectifs-equations-produit-carres/O8c-parenthese-au-carre.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "5e610a7e-3e96-40ca-85cf-6793310420ec",
+			"title": "Résoudre en factorisant : cas 1",
+			"fichier": "2de-objectifs-equations-produit-carres/O9a-facteur-x.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "0ebf2e70-219c-452d-9a8b-0a8dd5bc84b4",
+			"title": "Résoudre en factorisant : cas 2",
+			"fichier": "2de-objectifs-equations-produit-carres/O9b-facteur-parenthese.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "aa6c7092-d32a-4a90-b25a-760009267e7d",
+			"title": "Écrire une propriété sous la forme « si …, alors … » : cas 1",
+			"fichier": "2de-objectifs-equations-implication/O11a-si-alors.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-213"]
+		},
+		{
+			"id": "f76959a1-86d0-4e9b-a9fa-f3d55fe7e93c",
+			"title": "Écrire une propriété sous la forme « si …, alors … » : cas 2",
+			"fichier": "2de-objectifs-equations-implication/O11b-si-alors.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-213"]
+		},
+		{
+			"id": "df8e3052-9f78-480b-9ae9-303379d1e9be",
+			"title": "Dire si une implication est vraie : cas 1",
+			"fichier": "2de-objectifs-equations-implication/O12a-implications-inegalites.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-410"]
+		},
+		{
+			"id": "aaa916b1-009e-4eeb-8d21-2cf155fcc18a",
+			"title": "Dire si une implication est vraie : cas 2",
+			"fichier": "2de-objectifs-equations-implication/O12b-implications-egalites.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-410"]
+		},
+		{
+			"id": "4f87c325-cfe3-47eb-924b-8a6bd2485dad",
+			"title": "Dire si une implication est vraie : cas 3",
+			"fichier": "2de-objectifs-equations-implication/O12c-implications-figures-entiers.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-410"]
+		},
+		{
+			"id": "49868737-304f-411e-8c87-bd2d4670f996",
+			"title": "Reconnaître des équations équivalentes",
+			"fichier": "2de-objectifs-equations-implication/O13a-equations-equivalentes.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-409"]
+		},
+		{
+			"id": "d9e3759a-c2d3-45d6-b668-522893803e8a",
+			"title": "Dire ce qu'on peut conclure : cas 1",
+			"fichier": "2de-objectifs-equations-implication/O14a-conclure.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-410"]
+		},
+		{
+			"id": "e52b2ab7-7654-44d9-88e0-dcadffe38d1e",
+			"title": "Dire ce qu'on peut conclure : cas 2",
+			"fichier": "2de-objectifs-equations-implication/O14b-conclure.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-410"]
+		},
+		{
+			"id": "839965d4-1bd9-4e9f-ba39-7c4ca81d9244",
+			"title": "Dire ce qu'on peut conclure : cas 3",
+			"fichier": "2de-objectifs-equations-implication/O14c-conclure.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-410"]
+		},
+		{
+			"id": "133c52da-06f0-415d-8457-7618856cd512",
+			"title": "Trouver le sens d'une inégalité après une multiplication : cas 1",
+			"fichier": "2de-objectifs-equations-inegalites/O15a-deduire-nombre.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-424"]
+		},
+		{
+			"id": "7eec3e1f-5f5b-4536-ab0b-4c6ac42dd73b",
+			"title": "Trouver le sens d'une inégalité après une multiplication : cas 2",
+			"fichier": "2de-objectifs-equations-inegalites/O15b-deduire-lettres.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-424"]
+		},
+		{
+			"id": "4b17a082-5e5f-44f4-b94f-871a153ffc81",
+			"title": "Encadrer une expression ax + b : cas 1",
+			"fichier": "2de-objectifs-equations-inegalites/O16a-encadrer-affine.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-424"]
+		},
+		{
+			"id": "73dd0dc9-b757-4c30-9d4c-a3058fa93b12",
+			"title": "Encadrer une expression ax + b : cas 2",
+			"fichier": "2de-objectifs-equations-inegalites/O16b-encadrer-affine.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-424"]
+		},
+		{
+			"id": "9b126570-ea55-4165-bde7-b70f5c244b5f",
+			"title": "Encadrer une somme ou une différence : cas 1",
+			"fichier": "2de-objectifs-equations-inegalites/O17a-encadrer-somme.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-263"]
+		},
+		{
+			"id": "77350340-0ea5-4c68-b273-58214b5f004e",
+			"title": "Encadrer une somme ou une différence : cas 2",
+			"fichier": "2de-objectifs-equations-inegalites/O17b-encadrer-difference.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-263"]
+		},
+		{
+			"id": "0f81ff21-f151-4943-a455-6be2e75be6a4",
+			"title": "Résoudre une inéquation ax < b : cas 1",
+			"fichier": "2de-objectifs-equations-inegalites/O18a-coefficient-negatif.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-431"]
+		},
+		{
+			"id": "4e2c0359-db18-4db7-925b-3d21e3459320",
+			"title": "Résoudre une inéquation ax < b : cas 2",
+			"fichier": "2de-objectifs-equations-inegalites/O18b-coefficient-positif.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-431"]
+		},
+		{
+			"id": "865798bc-20c2-4863-9fcc-58d469876245",
+			"title": "Résoudre une inéquation ax + b < cx + d : cas 1",
+			"fichier": "2de-objectifs-equations-inegalites/O19a-ax-b-c.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["2-266"]
+		},
+		{
+			"id": "fb1351d7-2309-4a2b-bd16-d37917ec1a88",
+			"title": "Résoudre une inéquation ax + b < cx + d : cas 2",
+			"fichier": "2de-objectifs-equations-inegalites/O19b-ax-b-cx-d.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		},
+		{
+			"id": "32c32ace-ad23-4d1a-807b-7ba12488673f",
+			"title": "Résoudre une inéquation ax + b < cx + d : cas 3",
+			"fichier": "2de-objectifs-equations-inegalites/O19c-x-eliminent.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		},
+		{
+			"id": "ab111894-6cff-41d9-b8f5-7882ac220897",
+			"title": "Résoudre une inéquation avec parenthèses ou fractions : cas 1",
+			"fichier": "2de-objectifs-equations-inegalites/O20a-parentheses.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		},
+		{
+			"id": "54833861-e0c5-4822-a08c-a3e0d7b9e7bd",
+			"title": "Résoudre une inéquation avec parenthèses ou fractions : cas 2",
+			"fichier": "2de-objectifs-equations-inegalites/O20b-moins-parenthese.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		},
+		{
+			"id": "cfd0c454-247e-4b6b-8f10-349841a63ef4",
+			"title": "Résoudre une inéquation avec parenthèses ou fractions : cas 3",
+			"fichier": "2de-objectifs-equations-inegalites/O20c-un-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		},
+		{
+			"id": "5ffeba88-64c2-4f75-802d-148891a2b917",
+			"title": "Choisir l'équation qui traduit un problème : cas 1",
+			"fichier": "2de-objectifs-equations-problemes/O21a-deux-quantites.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "8e512f89-ab13-4cb5-90e9-972544b3f9af",
+			"title": "Choisir l'équation qui traduit un problème : cas 2",
+			"fichier": "2de-objectifs-equations-problemes/O21b-total-reparti.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "5d8fba4c-9723-4a04-b1ab-c88b0216248a",
+			"title": "Choisir l'équation qui traduit un problème : cas 3",
+			"fichier": "2de-objectifs-equations-problemes/O21c-figure.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["2-265"]
+		},
+		{
+			"id": "028d1bbc-9aaa-41e5-9892-34916c559dd9",
+			"title": "Résoudre un problème par une équation : cas 1",
+			"fichier": "2de-objectifs-equations-problemes/O22a-deux-quantites.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "1d8a686b-c77c-4db7-b3ea-94e6b8c46944",
+			"title": "Résoudre un problème par une équation : cas 2",
+			"fichier": "2de-objectifs-equations-problemes/O22b-total-reparti.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "d896c0dc-9114-4ca4-8fbc-f1b50c81024d",
+			"title": "Résoudre un problème par une équation : cas 3",
+			"fichier": "2de-objectifs-equations-problemes/O22c-aire.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "a5e40799-fd57-48da-8c98-4a55435aa281",
+			"title": "Choisir l'inéquation qui traduit un problème : cas 1",
+			"fichier": "2de-objectifs-equations-problemes/O23a-une-limite.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-278"]
+		},
+		{
+			"id": "98803fd0-ab73-4a28-914d-1e95367dc485",
+			"title": "Choisir l'inéquation qui traduit un problème : cas 2",
+			"fichier": "2de-objectifs-equations-problemes/O23b-deux-tarifs.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-278"]
+		},
+		{
+			"id": "bd4416d6-8e6e-4e8a-937e-47a7be56c1d0",
+			"title": "Résoudre un problème par une inéquation : cas 1",
+			"fichier": "2de-objectifs-equations-problemes/O24a-plus-grand-entier.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-278"]
+		},
+		{
+			"id": "74f01b71-65d7-41ce-bda9-6ed7c00a24f2",
+			"title": "Résoudre un problème par une inéquation : cas 2",
+			"fichier": "2de-objectifs-equations-problemes/O24b-plus-petit-entier.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-278"]
+		},
+		{
+			"id": "072b548a-d551-4e9c-bc60-d31e3c0258f5",
+			"title": "Résoudre un problème par une inéquation : cas 3",
+			"fichier": "2de-objectifs-equations-problemes/O24c-entre-deux-tarifs.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-278"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

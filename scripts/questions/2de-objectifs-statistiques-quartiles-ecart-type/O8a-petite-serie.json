@@ -1,0 +1,329 @@
+{
+	"id": "2a658b33-0d12-4860-8116-ef37d3c39009",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > écart-type",
+		"point": "2-370"
+	},
+	"title": "Calculer l'écart type d'une série : cas 1",
+	"description": "Une petite série écrite, moyenne non donnée.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:m+7*k}}\\ ;\\ {{eval:m-1*k}}\\ ;\\ {{eval:m-7*k}}\\ ;\\ {{eval:m+1*k}}$$\n\nL'écart type de cette série est $\\sigma=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "22..40"
+				}
+			],
+			"conditions": [
+				"(5*k) - (25*k^2) != 0",
+				"(5*k) - (16*k/4) != 0",
+				"(5*k) - (14*k) != 0",
+				"(25*k^2) - (16*k/4) != 0",
+				"(25*k^2) - (14*k) != 0",
+				"(16*k/4) - (14*k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:25*k^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+						},
+						{
+							"answer": "{{eval:16*k/4;d}}",
+							"label": "Écarts sans carrés",
+							"message": "Tu as fait la moyenne des écarts sans les élever au carré."
+						},
+						{
+							"answer": "{{eval:14*k}}",
+							"label": "Étendue",
+							"message": "C'est l'étendue, la différence entre la plus grande et la plus petite valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moyenne : ${{m}}$.",
+					"Carrés des écarts à la moyenne : ${{eval:49*k^2}}$ ; ${{eval:1*k^2}}$ ; ${{eval:49*k^2}}$ ; ${{eval:1*k^2}}$.",
+					"Leur moyenne : $\\dfrac{ {{eval:100*k^2}} }{4}={{eval:25*k^2}}$.",
+					"$\\sigma=\\sqrt{ {{eval:25*k^2}} }={{eval:5*k}}$."
+				]
+			},
+			"hint": "Commence par la moyenne. Puis pour chaque valeur : son écart à la moyenne, et le carré de cet écart."
+		},
+		{
+			"statement": "$${{eval:m+1*k}}\\ ;\\ {{eval:m-3*k}}\\ ;\\ {{eval:m+3*k}}\\ ;\\ {{m}}\\ ;\\ {{eval:m-1*k}}$$\n\nL'écart type de cette série est $\\sigma=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "22..40"
+				}
+			],
+			"conditions": [
+				"(2*k) - (4*k^2) != 0",
+				"(2*k) - (8*k/5) != 0",
+				"(2*k) - (6*k) != 0",
+				"(4*k^2) - (8*k/5) != 0",
+				"(4*k^2) - (6*k) != 0",
+				"(8*k/5) - (6*k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*k^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+						},
+						{
+							"answer": "{{eval:8*k/5;d}}",
+							"label": "Écarts sans carrés",
+							"message": "Tu as fait la moyenne des écarts sans les élever au carré."
+						},
+						{
+							"answer": "{{eval:6*k}}",
+							"label": "Étendue",
+							"message": "C'est l'étendue, la différence entre la plus grande et la plus petite valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moyenne : ${{m}}$.",
+					"Carrés des écarts à la moyenne : ${{eval:1*k^2}}$ ; ${{eval:9*k^2}}$ ; ${{eval:9*k^2}}$ ; ${{eval:0*k^2}}$ ; ${{eval:1*k^2}}$.",
+					"Leur moyenne : $\\dfrac{ {{eval:20*k^2}} }{5}={{eval:4*k^2}}$.",
+					"$\\sigma=\\sqrt{ {{eval:4*k^2}} }={{eval:2*k}}$."
+				]
+			},
+			"hint": "Commence par la moyenne. Puis pour chaque valeur : son écart à la moyenne, et le carré de cet écart."
+		},
+		{
+			"statement": "$${{eval:m+2*k}}\\ ;\\ {{eval:m-6*k}}\\ ;\\ {{eval:m+3*k}}\\ ;\\ {{m}}\\ ;\\ {{eval:m-1*k}}\\ ;\\ {{eval:m+2*k}}$$\n\nL'écart type de cette série est $\\sigma=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "22..40"
+				}
+			],
+			"conditions": [
+				"(3*k) - (9*k^2) != 0",
+				"(3*k) - (14*k/6) != 0",
+				"(3*k) - (9*k) != 0",
+				"(9*k^2) - (14*k/6) != 0",
+				"(9*k^2) - (9*k) != 0",
+				"(14*k/6) - (9*k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:9*k^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+						},
+						{
+							"answer": "{{eval:14*k/6}}",
+							"label": "Écarts sans carrés",
+							"message": "Tu as fait la moyenne des écarts sans les élever au carré."
+						},
+						{
+							"answer": "{{eval:9*k}}",
+							"label": "Étendue",
+							"message": "C'est l'étendue, la différence entre la plus grande et la plus petite valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moyenne : ${{m}}$.",
+					"Carrés des écarts à la moyenne : ${{eval:4*k^2}}$ ; ${{eval:36*k^2}}$ ; ${{eval:9*k^2}}$ ; ${{eval:0*k^2}}$ ; ${{eval:1*k^2}}$ ; ${{eval:4*k^2}}$.",
+					"Leur moyenne : $\\dfrac{ {{eval:54*k^2}} }{6}={{eval:9*k^2}}$.",
+					"$\\sigma=\\sqrt{ {{eval:9*k^2}} }={{eval:3*k}}$."
+				]
+			},
+			"hint": "Commence par la moyenne. Puis pour chaque valeur : son écart à la moyenne, et le carré de cet écart."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Écarts sans carrés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des écarts sans les élever au carré."
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'étendue, la différence entre la plus grande et la plus petite valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Écarts sans carrés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des écarts sans les élever au carré."
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'étendue, la différence entre la plus grande et la plus petite valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "24"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "24"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Écarts sans carrés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "24"
+			},
+			"answers": ["\\frac{14}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des écarts sans les élever au carré."
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "24"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'étendue, la différence entre la plus grande et la plus petite valeur."
+			}
+		}
+	]
+}

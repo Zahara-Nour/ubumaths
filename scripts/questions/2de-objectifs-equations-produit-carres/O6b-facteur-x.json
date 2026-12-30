@@ -1,0 +1,221 @@
+{
+	"id": "39ad8de0-7aa4-443d-8db7-91601fc69f2e",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "2-267"
+	},
+	"title": "Résoudre une équation produit nul : cas 2",
+	"description": "L'un des facteurs est un multiple de x.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x(x{{d;+}})=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 ; {{eval:-d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-d}} \\}",
+							"label": "Solution 0 oubliée",
+							"message": "Le facteur $x$ peut valoir $0$, et alors le produit est nul : il manque une solution."
+						},
+						{
+							"answer": "\\{ 0 ; {{d}} \\}",
+							"label": "Signe",
+							"message": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+						},
+						{
+							"answer": "\\{ {{a}} ; {{eval:-d}} \\}",
+							"label": "Coefficient pris pour solution",
+							"message": "Le nombre ${{a}}$ n'est pas une solution : c'est $x$ qui doit valoir $0$ dans le premier facteur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x=0$ ou $x{{d;+}}=0$.",
+					"Donc $x=0$ ou $x={{eval:-d}}$.",
+					"$S=\\{ 0 ; {{eval:-d}} \\}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		},
+		{
+			"statement": "$${{a}}x({{c}}x{{d;+}})=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a*c+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 ; {{eval:-d/c}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-d/c}} \\}",
+							"label": "Solution 0 oubliée",
+							"message": "Le facteur $x$ peut valoir $0$, et alors le produit est nul : il manque une solution."
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:d/c}} \\}",
+							"label": "Signe",
+							"message": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+						},
+						{
+							"answer": "\\{ {{a}} ; {{eval:-d/c}} \\}",
+							"label": "Coefficient pris pour solution",
+							"message": "Le nombre ${{a}}$ n'est pas une solution : c'est $x$ qui doit valoir $0$ dans le premier facteur."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x=0$ ou ${{c}}x{{d;+}}=0$.",
+					"Donc $x=0$ ou $x={{eval:-d/c}}$.",
+					"$S=\\{ 0 ; {{eval:-d/c}} \\}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ 0 ; -5 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution 0 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $x$ peut valoir $0$, et alors le produit est nul : il manque une solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ 0 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+			}
+		},
+		{
+			"description": "Coefficient pris pour solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ 3 ; -5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $3$ n'est pas une solution : c'est $x$ qui doit valoir $0$ dans le premier facteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\{ 0 ; -\\frac{5}{2} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution 0 oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\{ -\\frac{5}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $x$ peut valoir $0$, et alors le produit est nul : il manque une solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\{ 0 ; \\frac{5}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : remplace $x$ par chacune de tes valeurs, l'un des facteurs doit s'annuler."
+			}
+		},
+		{
+			"description": "Coefficient pris pour solution",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\{ 3 ; -\\frac{5}{2} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $3$ n'est pas une solution : c'est $x$ qui doit valoir $0$ dans le premier facteur."
+			}
+		}
+	]
+}

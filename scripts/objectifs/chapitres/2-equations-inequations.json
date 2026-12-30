@@ -1,0 +1,839 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver toutes les solutions : équations et inéquations",
+		"id": "4b91988c-8224-46e6-9072-4cc6b6d30bb3"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "3d42fa7e-76f1-4d96-87b7-c6d7560d38f1",
+			"titre": "2nde · Équations du premier degré · Applications"
+		},
+		{
+			"id": "6a766e86-de85-4a1a-b3c6-c5a3562b2486",
+			"titre": "2nde · Équations du premier degré · Problèmes"
+		},
+		{
+			"id": "130a71b1-2564-4732-97c3-6b7f2b1518cf",
+			"titre": "2nde · Implication et équivalence · Applications"
+		},
+		{
+			"id": "e624f839-8d0e-48c3-85de-b9f7375dbcb9",
+			"titre": "2nde · Produit nul et équation x² = a · Applications"
+		},
+		{
+			"id": "7f2c771d-4e81-4ddc-b1d4-8e32df0fe2f5",
+			"titre": "2nde · Règles de calcul sur les inégalités · Applications"
+		},
+		{
+			"id": "e78262e6-09a7-48ca-858c-5a576369667c",
+			"titre": "2nde · Inéquations du premier degré · Applications"
+		},
+		{
+			"id": "765086ec-34c0-4ef8-994e-9ec1ded1e4e8",
+			"titre": "2nde · Inéquations du premier degré · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si un nombre est solution d'une équation ou d'une inéquation",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "7560468d-36cf-44bc-83b0-925ef8153a26",
+					"modele": "Ces nombres sont-ils solutions ?"
+				},
+				{
+					"templateId": "fd20acd6-6d27-40e7-bd57-566e6a41200e",
+					"modele": "Tester si un nombre est solution d'une équation"
+				},
+				{
+					"templateId": "ee013e42-7195-47da-87b9-f47d5bf145b3",
+					"modele": "Dire si un nombre est solution : une équation"
+				},
+				{
+					"templateId": "22a1c796-b20e-49d7-b8d0-d0741c0f094d",
+					"modele": "Dire si un nombre est solution : une inéquation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ee013e42-7195-47da-87b9-f47d5bf145b3",
+					"modele": "Dire si un nombre est solution : une équation"
+				},
+				{
+					"templateId": "22a1c796-b20e-49d7-b8d0-d0741c0f094d",
+					"modele": "Dire si un nombre est solution : une inéquation"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme x + 7 = 3 ou −4x = 12",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "58984eff-03a7-4cf6-9050-a486e7eefee9",
+					"modele": "Résoudre une équation a + x = b"
+				},
+				{
+					"templateId": "4563f7c5-b7bb-4c0d-bc39-6be10205f6c4",
+					"modele": "Résoudre une équation ax = b"
+				},
+				{
+					"templateId": "2a67f613-f051-4c72-babe-c1be1f0f5e49",
+					"modele": "Résoudre une équation ax = b : cas 1"
+				},
+				{
+					"templateId": "fdb60a6b-630a-4d56-b5b7-54655ae246d5",
+					"modele": "Résoudre une équation ax = b : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "58984eff-03a7-4cf6-9050-a486e7eefee9",
+					"modele": "Résoudre une équation a + x = b"
+				},
+				{
+					"templateId": "2a67f613-f051-4c72-babe-c1be1f0f5e49",
+					"modele": "Résoudre une équation ax = b : cas 1"
+				},
+				{
+					"templateId": "fdb60a6b-630a-4d56-b5b7-54655ae246d5",
+					"modele": "Résoudre une équation ax = b : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme 5x − 2 = 3x + 8",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "e8ce1278-4f9c-4be5-9e45-e6323239a42b",
+					"modele": "Résoudre une équation ax + b = 0"
+				},
+				{
+					"templateId": "06360e4d-a0c2-4efb-866e-3f7138e0df70",
+					"modele": "Résoudre une équation ax + b = cx + d : cas 1"
+				},
+				{
+					"templateId": "7202fa9f-76df-4650-abd9-cbc7390f2c72",
+					"modele": "Résoudre une équation ax + b = cx + d : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e8ce1278-4f9c-4be5-9e45-e6323239a42b",
+					"modele": "Résoudre une équation ax + b = 0"
+				},
+				{
+					"templateId": "06360e4d-a0c2-4efb-866e-3f7138e0df70",
+					"modele": "Résoudre une équation ax + b = cx + d : cas 1"
+				},
+				{
+					"templateId": "7202fa9f-76df-4650-abd9-cbc7390f2c72",
+					"modele": "Résoudre une équation ax + b = cx + d : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation avec des parenthèses ou des fractions",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "834c734f-7887-4b08-8758-9f5002011f3f",
+					"modele": "Résoudre une équation ax + b = cx + d"
+				},
+				{
+					"templateId": "9f438aa1-ce35-41a8-b765-1627aec84d33",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 1"
+				},
+				{
+					"templateId": "85bdbb15-115d-4856-aa03-bc2ec938ed5a",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 2"
+				},
+				{
+					"templateId": "f7ad7c46-f32d-4970-8ff9-3c150e6fefac",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 3"
+				},
+				{
+					"templateId": "8ac1814b-bf7a-4778-a7d7-55c4a0fda0d4",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9f438aa1-ce35-41a8-b765-1627aec84d33",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 1"
+				},
+				{
+					"templateId": "85bdbb15-115d-4856-aa03-bc2ec938ed5a",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 2"
+				},
+				{
+					"templateId": "f7ad7c46-f32d-4970-8ff9-3c150e6fefac",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 3"
+				},
+				{
+					"templateId": "8ac1814b-bf7a-4778-a7d7-55c4a0fda0d4",
+					"modele": "Résoudre une équation avec parenthèses ou fractions : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'erreur dans la résolution d'une équation",
+			"group_name": "Équations du premier degré",
+			"entrainer": [
+				{
+					"templateId": "206a24c4-d39e-4257-9569-b3423527178b",
+					"modele": "Trouver l'erreur dans une résolution"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "206a24c4-d39e-4257-9569-b3423527178b",
+					"modele": "Trouver l'erreur dans une résolution"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation produit nul comme (2x − 1)(x + 3) = 0",
+			"group_name": "Produit nul et carrés",
+			"entrainer": [
+				{
+					"templateId": "ae04a28c-a645-454e-8f41-1a9adfe23ed4",
+					"modele": "Résoudre une équation produit nul : cas 1"
+				},
+				{
+					"templateId": "39ad8de0-7aa4-443d-8db7-91601fc69f2e",
+					"modele": "Résoudre une équation produit nul : cas 2"
+				},
+				{
+					"templateId": "2296fd79-27cf-4f41-ba92-ab35c7947d39",
+					"modele": "Résoudre une équation produit nul : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ae04a28c-a645-454e-8f41-1a9adfe23ed4",
+					"modele": "Résoudre une équation produit nul : cas 1"
+				},
+				{
+					"templateId": "39ad8de0-7aa4-443d-8db7-91601fc69f2e",
+					"modele": "Résoudre une équation produit nul : cas 2"
+				},
+				{
+					"templateId": "2296fd79-27cf-4f41-ba92-ab35c7947d39",
+					"modele": "Résoudre une équation produit nul : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation du type x² = a",
+			"group_name": "Produit nul et carrés",
+			"entrainer": [
+				{
+					"templateId": "db6c7a1b-e395-4f5f-8007-60bf6d4fc343",
+					"modele": "Résoudre une équation x² = a : cas 1"
+				},
+				{
+					"templateId": "66a4eee1-eae2-4c5d-95bc-ccf1b131d04a",
+					"modele": "Résoudre une équation x² = a : cas 2"
+				},
+				{
+					"templateId": "bc48e3aa-b662-4c00-92cf-54f87ab390bd",
+					"modele": "Résoudre une équation x² = a : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db6c7a1b-e395-4f5f-8007-60bf6d4fc343",
+					"modele": "Résoudre une équation x² = a : cas 1"
+				},
+				{
+					"templateId": "66a4eee1-eae2-4c5d-95bc-ccf1b131d04a",
+					"modele": "Résoudre une équation x² = a : cas 2"
+				},
+				{
+					"templateId": "bc48e3aa-b662-4c00-92cf-54f87ab390bd",
+					"modele": "Résoudre une équation x² = a : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme 3x² − 12 = 0 ou (x − 1)² = 5",
+			"group_name": "Produit nul et carrés",
+			"entrainer": [
+				{
+					"templateId": "ac9579d6-7d48-4b88-8d2f-e8c5319867db",
+					"modele": "Résoudre une équation x² = a"
+				},
+				{
+					"templateId": "d91dd44b-35cc-490d-9abb-1581ffd3b1c3",
+					"modele": "Se ramener à x² = a : cas 1"
+				},
+				{
+					"templateId": "94cf0030-b3e1-49a0-ac69-67e36fb59f3c",
+					"modele": "Se ramener à x² = a : cas 2"
+				},
+				{
+					"templateId": "6b58ade5-c3d4-4679-ae63-008dca11ee16",
+					"modele": "Se ramener à x² = a : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d91dd44b-35cc-490d-9abb-1581ffd3b1c3",
+					"modele": "Se ramener à x² = a : cas 1"
+				},
+				{
+					"templateId": "94cf0030-b3e1-49a0-ac69-67e36fb59f3c",
+					"modele": "Se ramener à x² = a : cas 2"
+				},
+				{
+					"templateId": "6b58ade5-c3d4-4679-ae63-008dca11ee16",
+					"modele": "Se ramener à x² = a : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme x² = 3x",
+			"group_name": "Produit nul et carrés",
+			"entrainer": [
+				{
+					"templateId": "bb3b8e76-e6de-4987-94c4-207e4f5acec0",
+					"modele": "Résoudre une équation produit nul"
+				},
+				{
+					"templateId": "5e610a7e-3e96-40ca-85cf-6793310420ec",
+					"modele": "Résoudre en factorisant : cas 1"
+				},
+				{
+					"templateId": "0ebf2e70-219c-452d-9a8b-0a8dd5bc84b4",
+					"modele": "Résoudre en factorisant : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5e610a7e-3e96-40ca-85cf-6793310420ec",
+					"modele": "Résoudre en factorisant : cas 1"
+				},
+				{
+					"templateId": "0ebf2e70-219c-452d-9a8b-0a8dd5bc84b4",
+					"modele": "Résoudre en factorisant : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode pour résoudre une équation",
+			"group_name": "Produit nul et carrés",
+			"entrainer": [
+				{
+					"templateId": "13bd1001-788c-4244-9a94-9bde9d72c173",
+					"modele": "Méthode : quelle équation, quelle démarche ?"
+				},
+				{
+					"templateId": "cfd0b806-e67f-4863-bec7-fe35dc342b00",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 1"
+				},
+				{
+					"templateId": "c4c8fbe3-f497-4536-b215-b56047402f0f",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 2"
+				},
+				{
+					"templateId": "a6f53308-3d1a-40d0-9c3a-df2fd1afdfd4",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 3"
+				},
+				{
+					"templateId": "8b92bf98-d102-4633-af1a-c5bc91767649",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 4"
+				},
+				{
+					"templateId": "4f77166a-2d8a-4019-9ffe-a903e0e8e90e",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 5"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cfd0b806-e67f-4863-bec7-fe35dc342b00",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 1"
+				},
+				{
+					"templateId": "c4c8fbe3-f497-4536-b215-b56047402f0f",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 2"
+				},
+				{
+					"templateId": "a6f53308-3d1a-40d0-9c3a-df2fd1afdfd4",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 3"
+				},
+				{
+					"templateId": "8b92bf98-d102-4633-af1a-c5bc91767649",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 4"
+				},
+				{
+					"templateId": "4f77166a-2d8a-4019-9ffe-a903e0e8e90e",
+					"modele": "Choisir la première étape pour résoudre une équation : cas 5"
+				}
+			]
+		},
+		{
+			"content": "Écrire une propriété sous la forme « si …, alors … »",
+			"group_name": "Implication et équivalence",
+			"entrainer": [
+				{
+					"templateId": "214f7500-0e36-4208-b688-44ddabde06d8",
+					"modele": "Formuler une implication"
+				},
+				{
+					"templateId": "aa6c7092-d32a-4a90-b25a-760009267e7d",
+					"modele": "Écrire une propriété sous la forme « si …, alors … » : cas 1"
+				},
+				{
+					"templateId": "f76959a1-86d0-4e9b-a9fa-f3d55fe7e93c",
+					"modele": "Écrire une propriété sous la forme « si …, alors … » : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aa6c7092-d32a-4a90-b25a-760009267e7d",
+					"modele": "Écrire une propriété sous la forme « si …, alors … » : cas 1"
+				},
+				{
+					"templateId": "f76959a1-86d0-4e9b-a9fa-f3d55fe7e93c",
+					"modele": "Écrire une propriété sous la forme « si …, alors … » : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une implication est vraie",
+			"group_name": "Implication et équivalence",
+			"entrainer": [
+				{
+					"templateId": "e05203b0-9833-4647-b6dc-39b10f2ae5be",
+					"modele": "Une implication est-elle vraie ?"
+				},
+				{
+					"templateId": "214f7500-0e36-4208-b688-44ddabde06d8",
+					"modele": "Formuler une implication"
+				},
+				{
+					"templateId": "df8e3052-9f78-480b-9ae9-303379d1e9be",
+					"modele": "Dire si une implication est vraie : cas 1"
+				},
+				{
+					"templateId": "aaa916b1-009e-4eeb-8d21-2cf155fcc18a",
+					"modele": "Dire si une implication est vraie : cas 2"
+				},
+				{
+					"templateId": "4f87c325-cfe3-47eb-924b-8a6bd2485dad",
+					"modele": "Dire si une implication est vraie : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "df8e3052-9f78-480b-9ae9-303379d1e9be",
+					"modele": "Dire si une implication est vraie : cas 1"
+				},
+				{
+					"templateId": "aaa916b1-009e-4eeb-8d21-2cf155fcc18a",
+					"modele": "Dire si une implication est vraie : cas 2"
+				},
+				{
+					"templateId": "4f87c325-cfe3-47eb-924b-8a6bd2485dad",
+					"modele": "Dire si une implication est vraie : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux propositions sont équivalentes",
+			"group_name": "Implication et équivalence",
+			"entrainer": [
+				{
+					"templateId": "75d0fc89-24b1-4edb-abf2-82b7e76f272e",
+					"modele": "Implication ou équivalence ?"
+				},
+				{
+					"templateId": "49868737-304f-411e-8c87-bd2d4670f996",
+					"modele": "Reconnaître des équations équivalentes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "75d0fc89-24b1-4edb-abf2-82b7e76f272e",
+					"modele": "Implication ou équivalence ?"
+				},
+				{
+					"templateId": "49868737-304f-411e-8c87-bd2d4670f996",
+					"modele": "Reconnaître des équations équivalentes"
+				}
+			]
+		},
+		{
+			"content": "Dire ce qu'on peut conclure d'une implication ou d'une équivalence",
+			"group_name": "Implication et équivalence",
+			"entrainer": [
+				{
+					"templateId": "d9e3759a-c2d3-45d6-b668-522893803e8a",
+					"modele": "Dire ce qu'on peut conclure : cas 1"
+				},
+				{
+					"templateId": "e52b2ab7-7654-44d9-88e0-dcadffe38d1e",
+					"modele": "Dire ce qu'on peut conclure : cas 2"
+				},
+				{
+					"templateId": "839965d4-1bd9-4e9f-ba39-7c4ca81d9244",
+					"modele": "Dire ce qu'on peut conclure : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9e3759a-c2d3-45d6-b668-522893803e8a",
+					"modele": "Dire ce qu'on peut conclure : cas 1"
+				},
+				{
+					"templateId": "e52b2ab7-7654-44d9-88e0-dcadffe38d1e",
+					"modele": "Dire ce qu'on peut conclure : cas 2"
+				},
+				{
+					"templateId": "839965d4-1bd9-4e9f-ba39-7c4ca81d9244",
+					"modele": "Dire ce qu'on peut conclure : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le sens d'une inégalité après une multiplication par un nombre positif ou négatif",
+			"group_name": "Inégalités et inéquations",
+			"entrainer": [
+				{
+					"templateId": "d15b096f-50d8-49c5-9b5b-9d9363d55f1d",
+					"modele": "Multiplier une inégalité par un réel"
+				},
+				{
+					"templateId": "133c52da-06f0-415d-8457-7618856cd512",
+					"modele": "Trouver le sens d'une inégalité après une multiplication : cas 1"
+				},
+				{
+					"templateId": "7eec3e1f-5f5b-4536-ab0b-4c6ac42dd73b",
+					"modele": "Trouver le sens d'une inégalité après une multiplication : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "133c52da-06f0-415d-8457-7618856cd512",
+					"modele": "Trouver le sens d'une inégalité après une multiplication : cas 1"
+				},
+				{
+					"templateId": "7eec3e1f-5f5b-4536-ab0b-4c6ac42dd73b",
+					"modele": "Trouver le sens d'une inégalité après une multiplication : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Encadrer une expression comme −2x + 3",
+			"group_name": "Inégalités et inéquations",
+			"entrainer": [
+				{
+					"templateId": "d15b096f-50d8-49c5-9b5b-9d9363d55f1d",
+					"modele": "Multiplier une inégalité par un réel"
+				},
+				{
+					"templateId": "4b17a082-5e5f-44f4-b94f-871a153ffc81",
+					"modele": "Encadrer une expression ax + b : cas 1"
+				},
+				{
+					"templateId": "73dd0dc9-b757-4c30-9d4c-a3058fa93b12",
+					"modele": "Encadrer une expression ax + b : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4b17a082-5e5f-44f4-b94f-871a153ffc81",
+					"modele": "Encadrer une expression ax + b : cas 1"
+				},
+				{
+					"templateId": "73dd0dc9-b757-4c30-9d4c-a3058fa93b12",
+					"modele": "Encadrer une expression ax + b : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Encadrer une somme ou une différence",
+			"group_name": "Inégalités et inéquations",
+			"entrainer": [
+				{
+					"templateId": "57585d68-65d1-42ce-b146-99b924b517b3",
+					"modele": "Ajouter des inégalités"
+				},
+				{
+					"templateId": "9b126570-ea55-4165-bde7-b70f5c244b5f",
+					"modele": "Encadrer une somme ou une différence : cas 1"
+				},
+				{
+					"templateId": "77350340-0ea5-4c68-b273-58214b5f004e",
+					"modele": "Encadrer une somme ou une différence : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9b126570-ea55-4165-bde7-b70f5c244b5f",
+					"modele": "Encadrer une somme ou une différence : cas 1"
+				},
+				{
+					"templateId": "77350340-0ea5-4c68-b273-58214b5f004e",
+					"modele": "Encadrer une somme ou une différence : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme x + 5 < 2 ou −3x ⩾ 6",
+			"group_name": "Inégalités et inéquations",
+			"entrainer": [
+				{
+					"templateId": "29d74cf6-a8bc-4545-b83c-d772ec6e3f0f",
+					"modele": "Résoudre une inéquation a + x ⩾ b"
+				},
+				{
+					"templateId": "cf796fab-520e-4d68-9d6f-756e7c2afaa9",
+					"modele": "Résoudre une inéquation ax ⩾ b"
+				},
+				{
+					"templateId": "0f81ff21-f151-4943-a455-6be2e75be6a4",
+					"modele": "Résoudre une inéquation ax < b : cas 1"
+				},
+				{
+					"templateId": "4e2c0359-db18-4db7-925b-3d21e3459320",
+					"modele": "Résoudre une inéquation ax < b : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "29d74cf6-a8bc-4545-b83c-d772ec6e3f0f",
+					"modele": "Résoudre une inéquation a + x ⩾ b"
+				},
+				{
+					"templateId": "0f81ff21-f151-4943-a455-6be2e75be6a4",
+					"modele": "Résoudre une inéquation ax < b : cas 1"
+				},
+				{
+					"templateId": "4e2c0359-db18-4db7-925b-3d21e3459320",
+					"modele": "Résoudre une inéquation ax < b : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme 2x − 1 ⩽ 5x + 8",
+			"group_name": "Inégalités et inéquations",
+			"entrainer": [
+				{
+					"templateId": "75439740-73da-4257-8896-6b64a9332e21",
+					"modele": "Résoudre une inéquation ax + b > 0"
+				},
+				{
+					"templateId": "2a98fb0b-f1c1-4d5f-923d-90a59e953924",
+					"modele": "Position relative de deux droites"
+				},
+				{
+					"templateId": "865798bc-20c2-4863-9fcc-58d469876245",
+					"modele": "Résoudre une inéquation ax + b < cx + d : cas 1"
+				},
+				{
+					"templateId": "fb1351d7-2309-4a2b-bd16-d37917ec1a88",
+					"modele": "Résoudre une inéquation ax + b < cx + d : cas 2"
+				},
+				{
+					"templateId": "32c32ace-ad23-4d1a-807b-7ba12488673f",
+					"modele": "Résoudre une inéquation ax + b < cx + d : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "865798bc-20c2-4863-9fcc-58d469876245",
+					"modele": "Résoudre une inéquation ax + b < cx + d : cas 1"
+				},
+				{
+					"templateId": "fb1351d7-2309-4a2b-bd16-d37917ec1a88",
+					"modele": "Résoudre une inéquation ax + b < cx + d : cas 2"
+				},
+				{
+					"templateId": "32c32ace-ad23-4d1a-807b-7ba12488673f",
+					"modele": "Résoudre une inéquation ax + b < cx + d : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation avec des parenthèses ou des fractions",
+			"group_name": "Inégalités et inéquations",
+			"entrainer": [
+				{
+					"templateId": "bb5fa6ef-004d-4828-8277-a2aa3a2a6eba",
+					"modele": "Résoudre une inéquation ax + b ⩾ cx + d"
+				},
+				{
+					"templateId": "ab111894-6cff-41d9-b8f5-7882ac220897",
+					"modele": "Résoudre une inéquation avec parenthèses ou fractions : cas 1"
+				},
+				{
+					"templateId": "54833861-e0c5-4822-a08c-a3e0d7b9e7bd",
+					"modele": "Résoudre une inéquation avec parenthèses ou fractions : cas 2"
+				},
+				{
+					"templateId": "cfd0c454-247e-4b6b-8f10-349841a63ef4",
+					"modele": "Résoudre une inéquation avec parenthèses ou fractions : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ab111894-6cff-41d9-b8f5-7882ac220897",
+					"modele": "Résoudre une inéquation avec parenthèses ou fractions : cas 1"
+				},
+				{
+					"templateId": "54833861-e0c5-4822-a08c-a3e0d7b9e7bd",
+					"modele": "Résoudre une inéquation avec parenthèses ou fractions : cas 2"
+				},
+				{
+					"templateId": "cfd0c454-247e-4b6b-8f10-349841a63ef4",
+					"modele": "Résoudre une inéquation avec parenthèses ou fractions : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Traduire un problème par une équation",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf",
+					"modele": "Mettre en équation ax + b = cx + d"
+				},
+				{
+					"templateId": "5ffeba88-64c2-4f75-802d-148891a2b917",
+					"modele": "Choisir l'équation qui traduit un problème : cas 1"
+				},
+				{
+					"templateId": "8e512f89-ab13-4cb5-90e9-972544b3f9af",
+					"modele": "Choisir l'équation qui traduit un problème : cas 2"
+				},
+				{
+					"templateId": "5d8fba4c-9723-4a04-b1ab-c88b0216248a",
+					"modele": "Choisir l'équation qui traduit un problème : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5ffeba88-64c2-4f75-802d-148891a2b917",
+					"modele": "Choisir l'équation qui traduit un problème : cas 1"
+				},
+				{
+					"templateId": "8e512f89-ab13-4cb5-90e9-972544b3f9af",
+					"modele": "Choisir l'équation qui traduit un problème : cas 2"
+				},
+				{
+					"templateId": "5d8fba4c-9723-4a04-b1ab-c88b0216248a",
+					"modele": "Choisir l'équation qui traduit un problème : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec une équation",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "c178b28c-7de4-436e-a3b3-0b8021cf19d9",
+					"modele": "Résoudre un problème par une équation"
+				},
+				{
+					"templateId": "bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f",
+					"modele": "Résoudre un problème par une équation"
+				},
+				{
+					"templateId": "028d1bbc-9aaa-41e5-9892-34916c559dd9",
+					"modele": "Résoudre un problème par une équation : cas 1"
+				},
+				{
+					"templateId": "1d8a686b-c77c-4db7-b3ea-94e6b8c46944",
+					"modele": "Résoudre un problème par une équation : cas 2"
+				},
+				{
+					"templateId": "d896c0dc-9114-4ca4-8fbc-f1b50c81024d",
+					"modele": "Résoudre un problème par une équation : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "028d1bbc-9aaa-41e5-9892-34916c559dd9",
+					"modele": "Résoudre un problème par une équation : cas 1"
+				},
+				{
+					"templateId": "1d8a686b-c77c-4db7-b3ea-94e6b8c46944",
+					"modele": "Résoudre un problème par une équation : cas 2"
+				},
+				{
+					"templateId": "d896c0dc-9114-4ca4-8fbc-f1b50c81024d",
+					"modele": "Résoudre un problème par une équation : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Traduire un problème par une inéquation",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "ab668c94-7f69-4cb9-9d50-cdeec974af6c",
+					"modele": "Mettre un problème en inéquation"
+				},
+				{
+					"templateId": "a5e40799-fd57-48da-8c98-4a55435aa281",
+					"modele": "Choisir l'inéquation qui traduit un problème : cas 1"
+				},
+				{
+					"templateId": "98803fd0-ab73-4a28-914d-1e95367dc485",
+					"modele": "Choisir l'inéquation qui traduit un problème : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a5e40799-fd57-48da-8c98-4a55435aa281",
+					"modele": "Choisir l'inéquation qui traduit un problème : cas 1"
+				},
+				{
+					"templateId": "98803fd0-ab73-4a28-914d-1e95367dc485",
+					"modele": "Choisir l'inéquation qui traduit un problème : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec une inéquation",
+			"group_name": "Problèmes",
+			"entrainer": [
+				{
+					"templateId": "ab668c94-7f69-4cb9-9d50-cdeec974af6c",
+					"modele": "Mettre un problème en inéquation"
+				},
+				{
+					"templateId": "bd4416d6-8e6e-4e8a-937e-47a7be56c1d0",
+					"modele": "Résoudre un problème par une inéquation : cas 1"
+				},
+				{
+					"templateId": "74f01b71-65d7-41ce-bda9-6ed7c00a24f2",
+					"modele": "Résoudre un problème par une inéquation : cas 2"
+				},
+				{
+					"templateId": "072b548a-d551-4e9c-bc60-d31e3c0258f5",
+					"modele": "Résoudre un problème par une inéquation : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bd4416d6-8e6e-4e8a-937e-47a7be56c1d0",
+					"modele": "Résoudre un problème par une inéquation : cas 1"
+				},
+				{
+					"templateId": "74f01b71-65d7-41ce-bda9-6ed7c00a24f2",
+					"modele": "Résoudre un problème par une inéquation : cas 2"
+				},
+				{
+					"templateId": "072b548a-d551-4e9c-bc60-d31e3c0258f5",
+					"modele": "Résoudre un problème par une inéquation : cas 3"
+				}
+			]
+		}
+	]
+}

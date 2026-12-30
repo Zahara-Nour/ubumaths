@@ -1,0 +1,478 @@
+{
+	"id": "7eec3e1f-5f5b-4536-ab0b-4c6ac42dd73b",
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > règles de calcul",
+		"point": "2-424"
+	},
+	"title": "Trouver le sens d'une inégalité après une multiplication : cas 2",
+	"description": "On connaît une inégalité entre deux lettres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que $a< b$. Coche les inégalités qu'on peut en déduire.\n\n```choix\nplusieurs: oui\n- $-{{m}}a> -{{m}}b$\n- $\\dfrac{a}{ {{k}} }< \\dfrac{b}{ {{k}} }$\n- $-{{h}}a< -{{h}}b$\n- $-a< -b$\n- ${{n}}a> {{n}}b$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Négatif, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "3",
+							"label": "Opposé, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "4",
+							"label": "Positif, sens changé",
+							"message": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier ou diviser par un nombre positif ne change pas le sens ; par un nombre négatif, le sens change.",
+					"Donc $-{{m}}a> -{{m}}b$, et $\\dfrac{a}{ {{k}} }< \\dfrac{b}{ {{k}} }$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié ou divisé les deux membres ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "On sait que $a\\geqslant b$. Coche les inégalités qu'on peut en déduire.\n\n```choix\nplusieurs: oui\n- $-{{m}}a\\leqslant -{{m}}b$\n- $\\dfrac{a}{ {{k}} }\\geqslant \\dfrac{b}{ {{k}} }$\n- $-{{h}}a\\geqslant -{{h}}b$\n- $-a\\geqslant -b$\n- ${{n}}a\\leqslant {{n}}b$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Négatif, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "3",
+							"label": "Opposé, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "4",
+							"label": "Positif, sens changé",
+							"message": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier ou diviser par un nombre positif ne change pas le sens ; par un nombre négatif, le sens change.",
+					"Donc $-{{m}}a\\leqslant -{{m}}b$, et $\\dfrac{a}{ {{k}} }\\geqslant \\dfrac{b}{ {{k}} }$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié ou divisé les deux membres ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "On sait que $a\\leqslant b$. Coche les inégalités qu'on peut en déduire.\n\n```choix\nplusieurs: oui\n- $-{{m}}a{{p;+}}\\geqslant -{{m}}b{{p;+}}$\n- $\\dfrac{a}{ {{k}} }\\leqslant \\dfrac{b}{ {{k}} }$\n- $-{{h}}a{{p;+}}\\leqslant -{{h}}b{{p;+}}$\n- $-a\\leqslant -b$\n- ${{n}}a\\geqslant {{n}}b$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "5..8"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Négatif, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "3",
+							"label": "Opposé, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "4",
+							"label": "Positif, sens changé",
+							"message": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier ou diviser par un nombre positif ne change pas le sens ; par un nombre négatif, le sens change.",
+					"Ajouter ou retirer un même nombre ne change pas le sens.",
+					"Donc $-{{m}}a{{p;+}}\\geqslant -{{m}}b{{p;+}}$, et $\\dfrac{a}{ {{k}} }\\leqslant \\dfrac{b}{ {{k}} }$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié ou divisé les deux membres ? Est-il positif ou négatif ?"
+		},
+		{
+			"statement": "On sait que $a> b$. Coche les inégalités qu'on peut en déduire.\n\n```choix\nplusieurs: oui\n- $-{{m}}a{{p;+}}< -{{m}}b{{p;+}}$\n- $\\dfrac{a}{ {{k}} }> \\dfrac{b}{ {{k}} }$\n- $-{{h}}a{{p;+}}> -{{h}}b{{p;+}}$\n- $-a> -b$\n- ${{n}}a< {{n}}b$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "5..8"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Négatif, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "3",
+							"label": "Opposé, sens gardé",
+							"message": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+						},
+						{
+							"answer": "4",
+							"label": "Positif, sens changé",
+							"message": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier ou diviser par un nombre positif ne change pas le sens ; par un nombre négatif, le sens change.",
+					"Ajouter ou retirer un même nombre ne change pas le sens.",
+					"Donc $-{{m}}a{{p;+}}< -{{m}}b{{p;+}}$, et $\\dfrac{a}{ {{k}} }> \\dfrac{b}{ {{k}} }$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié ou divisé les deux membres ? Est-il positif ou négatif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif, sens gardé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Opposé, sens gardé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Positif, sens changé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif, sens gardé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Opposé, sens gardé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Positif, sens changé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif, sens gardé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Opposé, sens gardé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Positif, sens changé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Négatif, sens gardé",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Opposé, sens gardé",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre négatif : le sens de l'inégalité devait changer."
+			}
+		},
+		{
+			"description": "Positif, sens changé",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"n": "2",
+				"m": "3",
+				"h": "5",
+				"p": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a multiplié ou divisé par un nombre positif : le sens de l'inégalité ne devait pas changer."
+			}
+		}
+	]
+}

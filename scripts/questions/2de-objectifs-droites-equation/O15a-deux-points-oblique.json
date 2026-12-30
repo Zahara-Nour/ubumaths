@@ -1,0 +1,292 @@
+{
+	"id": "ab60fa75-c8c6-49f6-8511-b0a40dcc2394",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-314"
+	},
+	"title": "Trouver une équation d'une droite passant par deux points : cas 1",
+	"description": "Droite oblique, pente entière ou fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{xb}}\\,;\\,{{yb}})$.\n\nUne équation de la droite $(AB)$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:k*dx"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya", "ya-dy/dx*xa != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dx}}x{{eval:-(dy);+}}y{{eval:(dy)*(ya)-(dx)*(xa);+}}=0",
+							"label": "Pente renversée",
+							"message": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+						},
+						{
+							"answer": "{{eval:-dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ya)-(-dy)*(xa);+}}=0",
+							"label": "Signe de la pente",
+							"message": "Vérifie le signe de la pente : garde le même ordre pour les ordonnées et les abscisses."
+						},
+						{
+							"answer": "y={{eval:dy/dx}}x{{eval:ya;+}}",
+							"label": "Ordonnée de A prise pour p",
+							"message": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les abscisses sont différentes : $m=\\dfrac{ {{yb}}-{{ya;()}} }{ {{xb}}-{{xa;()}} }={{eval:dy/dx}}$, donc $y={{eval:dy/dx}}x+p$.",
+					"$A$ est sur la droite : ${{ya}}={{eval:dy/dx}}\\times{{xa;()}}+p$, donc $p={{eval:ya-dy/dx*xa}}$.",
+					"Une équation de $(AB)$ est $y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}$."
+				]
+			},
+			"hint": "Compare d'abord les abscisses des deux points. Si elles sont différentes, calcule la pente, puis sers-toi des coordonnées de $A$."
+		},
+		{
+			"statement": "Dans un repère, on considère les points $A({{xa}}\\,;\\,{{ya}})$ et $B({{xb}}\\,;\\,{{yb}})$.\n\nUne équation de la droite $(AB)$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "dx",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "dy",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				}
+			],
+			"conditions": [
+				"mod(abs(dy),abs(dx)) != 0",
+				"xa != 0",
+				"ya != 0",
+				"xa != ya",
+				"ya-dy/dx*xa != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dx}}x{{eval:-(dy);+}}y{{eval:(dy)*(ya)-(dx)*(xa);+}}=0",
+							"label": "Pente renversée",
+							"message": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+						},
+						{
+							"answer": "{{eval:-dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ya)-(-dy)*(xa);+}}=0",
+							"label": "Signe de la pente",
+							"message": "Vérifie le signe de la pente : garde le même ordre pour les ordonnées et les abscisses."
+						},
+						{
+							"answer": "y={{eval:dy/dx}}x{{eval:ya;+}}",
+							"label": "Ordonnée de A prise pour p",
+							"message": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les abscisses sont différentes : $m=\\dfrac{ {{yb}}-{{ya;()}} }{ {{xb}}-{{xa;()}} }={{eval:dy/dx}}$, donc $y={{eval:dy/dx}}x+p$.",
+					"$A$ est sur la droite : ${{ya}}={{eval:dy/dx}}\\times{{xa;()}}+p$, donc $p={{eval:ya-dy/dx*xa}}$.",
+					"Une équation de $(AB)$ est $y={{eval:dy/dx}}x{{eval:ya-dy/dx*xa;+}}$."
+				]
+			},
+			"hint": "Compare d'abord les abscisses des deux points. Si elles sont différentes, calcule la pente, puis sers-toi des coordonnées de $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "-3",
+				"k": "-2",
+				"dy": "6",
+				"xb": "-1",
+				"yb": "5"
+			},
+			"answers": ["y=-2x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "-3",
+				"k": "-2",
+				"dy": "6",
+				"xb": "-1",
+				"yb": "5"
+			},
+			"answers": ["-3x-6y+0=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "-3",
+				"k": "-2",
+				"dy": "6",
+				"xb": "-1",
+				"yb": "5"
+			},
+			"answers": ["-6x+3y+15=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la pente : garde le même ordre pour les ordonnées et les abscisses."
+			}
+		},
+		{
+			"description": "Ordonnée de A prise pour p",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "-3",
+				"k": "-2",
+				"dy": "6",
+				"xb": "-1",
+				"yb": "5"
+			},
+			"answers": ["y=-2x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "5",
+				"dx": "3",
+				"dy": "-2",
+				"xb": "-1",
+				"yb": "3"
+			},
+			"answers": ["y=-\\frac{2}{3}x+\\frac{7}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "5",
+				"dx": "3",
+				"dy": "-2",
+				"xb": "-1",
+				"yb": "3"
+			},
+			"answers": ["3x+2y+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Signe de la pente",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "5",
+				"dx": "3",
+				"dy": "-2",
+				"xb": "-1",
+				"yb": "3"
+			},
+			"answers": ["2x-3y+23=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la pente : garde le même ordre pour les ordonnées et les abscisses."
+			}
+		},
+		{
+			"description": "Ordonnée de A prise pour p",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "5",
+				"dx": "3",
+				"dy": "-2",
+				"xb": "-1",
+				"yb": "3"
+			},
+			"answers": ["y=-\\frac{2}{3}x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+			}
+		}
+	]
+}

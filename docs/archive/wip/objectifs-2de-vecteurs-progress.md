@@ -1,21 +1,19 @@
 ---
 title: Objectifs de « Décrire un déplacement : les vecteurs » (2de)
 date: 2026-12-30
-status: en cours (étape 3, modèles)
+status: terminé le 2026-12-30
 ---
 
 # Objectifs du chapitre « Décrire un déplacement : les vecteurs » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : étape 3, les 67 modèles sont écrits, vérifiés (specs, sondes, simulation prod) et vus à l'écran, six dossiers
-  `scripts/questions/2de-objectifs-vecteurs-*`. Suite : PR mergée → David crée les brouillons en prod → commiter les ids → migration
-  de rangement → relecture de David dans `/dev/modeles`. Une fois les ids écrits, corriger les JSON, ne plus relancer les `gN.py`.
+- **État** : terminé le 2026-12-30. 30 objectifs en 6 groupes écrits en prod, 67 modèles neufs publiés (98 employés), 9 séries retirées, 15
+  restent. PR #4879 (modèles), #4885 (rangement), #4889 (objectifs).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
-  droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
+- **Pièges** : corriger les JSON des modèles, ne jamais relancer les `gN.py`, qui effacent les ids. Le modèle de chapitre est un
+  brouillon sans classe liée.
 
 Démarche : skill `/objectifs-chapitre`.
 

@@ -1,0 +1,212 @@
+{
+	"id": "85bdbb15-115d-4856-aa03-bc2ec938ed5a",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre une équation avec parenthèses ou fractions : cas 2",
+	"description": "Un signe moins devant une parenthèse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{k}}-({{a}}x{{b;+}})={{c}}x{{d;+}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(a+c) > 1", "k-b-d != 0", "k+b-d-(d+b-k) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(k-b-d)/(a+c)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(k+b-d)/(a+c)}} \\}",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						},
+						{
+							"answer": "\\{ {{eval:(d+b-k)/(a+c)}} \\}",
+							"label": "Signe final",
+							"message": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{k}}{{eval:-a;+}}x{{eval:-b;+}}={{c}}x{{d;+}}$.",
+					"On regroupe : ${{eval:-a-c}}x={{eval:d-k+b}}$, donc $x={{eval:(k-b-d)/(a+c)}}$.",
+					"$S=\\{ {{eval:(k-b-d)/(a+c)}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		},
+		{
+			"statement": "$${{a}}x-({{c}}x{{b;+}})={{d}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(a-c) > 1", "a+c != 0", "d+b != 0", "(d-b)*(a+c)-(d+b)*(a-c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(d+b)/(a-c)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(d-b)/(a-c)}} \\}",
+							"label": "Second terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						},
+						{
+							"answer": "\\{ {{eval:(d+b)/(a+c)}} \\}",
+							"label": "Premier terme de la parenthèse",
+							"message": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la parenthèse : ${{a}}x{{eval:-c;+}}x{{eval:-b;+}}={{d}}$.",
+					"On regroupe : ${{eval:a-c}}x={{eval:d+b}}$, donc $x={{eval:(d+b)/(a-c)}}$.",
+					"$S=\\{ {{eval:(d+b)/(a-c)}} \\}$."
+				]
+			},
+			"hint": "Écris d'abord une équation sans parenthèses ni fraction, puis regroupe les $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"a": "2",
+				"b": "-3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ 1 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"a": "2",
+				"b": "-3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ -\\frac{1}{5} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "Signe final",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"a": "2",
+				"b": "-3",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de ta solution : remplace $x$ par ta valeur dans les deux membres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "-4",
+				"d": "8"
+			},
+			"answers": ["\\{ \\frac{4}{3} \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Second terme de la parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "-4",
+				"d": "8"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		},
+		{
+			"description": "Premier terme de la parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "-4",
+				"d": "8"
+			},
+			"answers": ["\\{ \\frac{4}{7} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un signe moins devant une parenthèse change le signe de chacun de ses termes."
+			}
+		}
+	]
+}

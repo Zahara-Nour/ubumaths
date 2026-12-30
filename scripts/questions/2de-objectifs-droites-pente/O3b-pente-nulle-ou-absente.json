@@ -1,0 +1,308 @@
+{
+	"id": "4c48c6d2-6947-45c3-ad75-95a6b3089f13",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-313"
+	},
+	"title": "Calculer la pente d'une droite passant par deux points : cas 2",
+	"description": "Pente nulle, pas de pente, ou pente non nulle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nLa droite $(AB)$ :\n\n```choix\nmelanger: non\n- a une pente égale à $0$\n- n'a pas de pente\n- a une pente différente de $0$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+d"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay"
+				}
+			],
+			"conditions": ["ax != ay", "ay != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Droite verticale",
+							"message": "Les deux points n'ont pas la même abscisse : la droite n'est pas verticale, elle a une pente."
+						},
+						{
+							"answer": "2",
+							"label": "Pente non nulle",
+							"message": "Les deux points ont la même ordonnée : quand on avance, on ne monte pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux points ont la même ordonnée, ${{ay}}$ : l'écart des ordonnées est $0$, donc la pente est $0$. La droite est horizontale."
+				]
+			},
+			"hint": "Compare les abscisses des deux points, puis leurs ordonnées."
+		},
+		{
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nLa droite $(AB)$ :\n\n```choix\nmelanger: non\n- a une pente égale à $0$\n- n'a pas de pente\n- a une pente différente de $0$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+d"
+				}
+			],
+			"conditions": ["ax != ay", "ax != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente nulle",
+							"message": "Une pente égale à 0, c'est une droite horizontale : ici, les deux points ont la même abscisse."
+						},
+						{
+							"answer": "2",
+							"label": "Pente non nulle",
+							"message": "L'écart des abscisses est 0 : on ne peut pas diviser par 0."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux points ont la même abscisse, ${{ax}}$ : l'écart des abscisses est $0$ et on ne peut pas diviser par $0$. La droite est verticale, elle n'a pas de pente."
+				]
+			},
+			"hint": "Compare les abscisses des deux points, puis leurs ordonnées."
+		},
+		{
+			"statement": "Dans un repère, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{bx}}\\,;\\,{{by}})$.\n\nLa droite $(AB)$ :\n\n```choix\nmelanger: non\n- a une pente égale à $0$\n- n'a pas de pente\n- a une pente différente de $0$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+d"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ax"
+				}
+			],
+			"conditions": ["ax != ay", "bx != ay"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente nulle",
+							"message": "Les ordonnées des deux points sont différentes : la droite n'est pas horizontale."
+						},
+						{
+							"answer": "1",
+							"label": "Droite verticale",
+							"message": "Les deux points n'ont pas la même abscisse : la droite n'est pas verticale, elle a une pente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les abscisses ${{ax}}$ et ${{bx}}$ sont différentes, donc la droite a une pente. Les ordonnées ${{ay}}$ et ${{by}}$ sont différentes, donc cette pente n'est pas $0$."
+				]
+			},
+			"hint": "Compare les abscisses des deux points, puis leurs ordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-2",
+				"ay": "5",
+				"d": "4",
+				"bx": "2",
+				"by": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite verticale",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-2",
+				"ay": "5",
+				"d": "4",
+				"bx": "2",
+				"by": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux points n'ont pas la même abscisse : la droite n'est pas verticale, elle a une pente."
+			}
+		},
+		{
+			"description": "Pente non nulle",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-2",
+				"ay": "5",
+				"d": "4",
+				"bx": "2",
+				"by": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux points ont la même ordonnée : quand on avance, on ne monte pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "3",
+				"ay": "-1",
+				"d": "5",
+				"bx": "3",
+				"by": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente nulle",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "3",
+				"ay": "-1",
+				"d": "5",
+				"bx": "3",
+				"by": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une pente égale à 0, c'est une droite horizontale : ici, les deux points ont la même abscisse."
+			}
+		},
+		{
+			"description": "Pente non nulle",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "3",
+				"ay": "-1",
+				"d": "5",
+				"bx": "3",
+				"by": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart des abscisses est 0 : on ne peut pas diviser par 0."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "2",
+				"ay": "6",
+				"d": "-5",
+				"bx": "-3",
+				"by": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente nulle",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "2",
+				"ay": "6",
+				"d": "-5",
+				"bx": "-3",
+				"by": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les ordonnées des deux points sont différentes : la droite n'est pas horizontale."
+			}
+		},
+		{
+			"description": "Droite verticale",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "2",
+				"ay": "6",
+				"d": "-5",
+				"bx": "-3",
+				"by": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux points n'ont pas la même abscisse : la droite n'est pas verticale, elle a une pente."
+			}
+		}
+	]
+}

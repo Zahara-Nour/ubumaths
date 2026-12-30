@@ -1,0 +1,324 @@
+{
+	"id": "4c7d8968-f0af-4ac4-8a0b-49230ef208d7",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > écart-type",
+		"point": "2-370"
+	},
+	"title": "Calculer l'écart type d'une série : pas à pas",
+	"description": "Moyenne, carrés des écarts, leur moyenne, puis racine carrée. Seulement pour s'entraîner.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$${{eval:m-7*k}}\\ ;\\ {{eval:m+1*k}}\\ ;\\ {{eval:m+7*k}}\\ ;\\ {{eval:m-1*k}}$$\n\nLa moyenne de cette série est $\\overline{x}=?$.\n\nLe carré de l'écart de la première valeur à la moyenne est $?$.\n\nLa somme des carrés des écarts des $4$ valeurs est $?$.\n\nLa moyenne de ces carrés est $?$.\n\nL'écart type est $\\sigma=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "22..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*m}}",
+							"label": "Somme",
+							"message": "C'est la somme des valeurs : divise-la par leur nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:49*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:7*k}}",
+							"label": "Carré oublié",
+							"message": "C'est l'écart : on demande son carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:100*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:16*k}}",
+							"label": "Écarts sans carrés",
+							"message": "Tu as additionné les écarts : élève d'abord chacun au carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:25*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*k^2}}",
+							"label": "Division oubliée",
+							"message": "C'est la somme des carrés : divise-la par le nombre de valeurs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:5*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:25*k^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moyenne : ${{m}}$.",
+					"Carrés des écarts : ${{eval:49*k^2}}$ ; ${{eval:1*k^2}}$ ; ${{eval:49*k^2}}$ ; ${{eval:1*k^2}}$. Leur somme est ${{eval:100*k^2}}$.",
+					"Moyenne des carrés : $\\dfrac{ {{eval:100*k^2}} }{4}={{eval:25*k^2}}$.",
+					"$\\sigma=\\sqrt{ {{eval:25*k^2}} }={{eval:5*k}}$."
+				]
+			},
+			"hint": "Un écart est la différence entre une valeur et la moyenne. Son carré n'est jamais négatif."
+		},
+		{
+			"statement": "$${{eval:m+3*k}}\\ ;\\ {{eval:m-1*k}}\\ ;\\ {{m}}\\ ;\\ {{eval:m+1*k}}\\ ;\\ {{eval:m-3*k}}$$\n\nLa moyenne de cette série est $\\overline{x}=?$.\n\nLe carré de l'écart de la première valeur à la moyenne est $?$.\n\nLa somme des carrés des écarts des $5$ valeurs est $?$.\n\nLa moyenne de ces carrés est $?$.\n\nL'écart type est $\\sigma=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "22..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*m}}",
+							"label": "Somme",
+							"message": "C'est la somme des valeurs : divise-la par leur nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:9*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*k}}",
+							"label": "Carré oublié",
+							"message": "C'est l'écart : on demande son carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:20*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:8*k}}",
+							"label": "Écarts sans carrés",
+							"message": "Tu as additionné les écarts : élève d'abord chacun au carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:20*k^2}}",
+							"label": "Division oubliée",
+							"message": "C'est la somme des carrés : divise-la par le nombre de valeurs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*k^2}}",
+							"label": "Racine carrée oubliée",
+							"message": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moyenne : ${{m}}$.",
+					"Carrés des écarts : ${{eval:9*k^2}}$ ; ${{eval:1*k^2}}$ ; ${{eval:0*k^2}}$ ; ${{eval:1*k^2}}$ ; ${{eval:9*k^2}}$. Leur somme est ${{eval:20*k^2}}$.",
+					"Moyenne des carrés : $\\dfrac{ {{eval:20*k^2}} }{5}={{eval:4*k^2}}$.",
+					"$\\sigma=\\sqrt{ {{eval:4*k^2}} }={{eval:2*k}}$."
+				]
+			},
+			"hint": "Un écart est la différence entre une valeur et la moyenne. Son carré n'est jamais négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["25", "196", "400", "100", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["100", "196", "400", "100", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des valeurs : divise-la par leur nombre."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["25", "14", "400", "100", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart : on demande son carré."
+			}
+		},
+		{
+			"description": "Écarts sans carrés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["25", "196", "32", "100", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les écarts : élève d'abord chacun au carré."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["25", "196", "400", "400", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des carrés : divise-la par le nombre de valeurs."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "25"
+			},
+			"answers": ["25", "196", "400", "100", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["30", "81", "180", "36", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["150", "81", "180", "36", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des valeurs : divise-la par leur nombre."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["30", "9", "180", "36", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart : on demande son carré."
+			}
+		},
+		{
+			"description": "Écarts sans carrés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["30", "81", "24", "36", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les écarts : élève d'abord chacun au carré."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["30", "81", "180", "180", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des carrés : divise-la par le nombre de valeurs."
+			}
+		},
+		{
+			"description": "Racine carrée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "30"
+			},
+			"answers": ["30", "81", "180", "36", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des carrés des écarts : il reste à prendre sa racine carrée."
+			}
+		}
+	]
+}

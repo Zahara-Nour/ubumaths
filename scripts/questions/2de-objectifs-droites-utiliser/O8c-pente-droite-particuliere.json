@@ -1,0 +1,224 @@
+{
+	"id": "7db941b0-e901-4954-bcf6-99961455a95a",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-442"
+	},
+	"title": "Trouver la pente d'une droite avec son équation : cas 3",
+	"description": "x = k, y = k ou y = kx.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite d'équation $y={{k}}$ :\n\n```choix\nmelanger: non\n- a une pente égale à $0$\n- n'a pas de pente\n- a une pente différente de $0$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Droite verticale",
+							"message": "Cette droite n'est pas verticale : ses points n'ont pas tous la même abscisse."
+						},
+						{
+							"answer": "2",
+							"label": "Nombre pris pour la pente",
+							"message": "Ce nombre est l'ordonnée de tous les points, pas une pente : il ne multiplie pas x."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points ont l'ordonnée ${{k}}$ : la droite est horizontale, sa pente est $0$."
+				]
+			},
+			"hint": "Choisis deux points de cette droite : ont-ils la même abscisse, la même ordonnée ?"
+		},
+		{
+			"statement": "La droite d'équation $x={{k}}$ :\n\n```choix\nmelanger: non\n- a une pente égale à $0$\n- n'a pas de pente\n- a une pente différente de $0$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente nulle",
+							"message": "Une pente égale à 0, c'est une droite horizontale : ici, tous les points ont la même abscisse."
+						},
+						{
+							"answer": "2",
+							"label": "Nombre pris pour la pente",
+							"message": "Ce nombre est l'abscisse de tous les points, pas une pente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points ont l'abscisse ${{k}}$ : la droite est verticale, elle n'a pas de pente."
+				]
+			},
+			"hint": "Choisis deux points de cette droite : ont-ils la même abscisse, la même ordonnée ?"
+		},
+		{
+			"statement": "La droite d'équation $y={{k}}x$ :\n\n```choix\nmelanger: non\n- a une pente égale à $0$\n- n'a pas de pente\n- a une pente différente de $0$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente nulle",
+							"message": "Le nombre 0 qui n'est pas écrit est l'ordonnée à l'origine, pas la pente."
+						},
+						{
+							"answer": "1",
+							"label": "Droite verticale",
+							"message": "Cette droite n'est pas verticale : ses points n'ont pas tous la même abscisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre qui multiplie $x$ est ${{k}}$ : la pente est ${{k}}$, elle n'est pas égale à $0$."
+				]
+			},
+			"hint": "Choisis deux points de cette droite : ont-ils la même abscisse, la même ordonnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Droite verticale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite n'est pas verticale : ses points n'ont pas tous la même abscisse."
+			}
+		},
+		{
+			"description": "Nombre pris pour la pente",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est l'ordonnée de tous les points, pas une pente : il ne multiplie pas x."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente nulle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une pente égale à 0, c'est une droite horizontale : ici, tous les points ont la même abscisse."
+			}
+		},
+		{
+			"description": "Nombre pris pour la pente",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est l'abscisse de tous les points, pas une pente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente nulle",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre 0 qui n'est pas écrit est l'ordonnée à l'origine, pas la pente."
+			}
+		},
+		{
+			"description": "Droite verticale",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite n'est pas verticale : ses points n'ont pas tous la même abscisse."
+			}
+		}
+	]
+}

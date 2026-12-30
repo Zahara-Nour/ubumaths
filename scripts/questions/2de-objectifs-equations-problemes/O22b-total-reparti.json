@@ -1,0 +1,216 @@
+{
+	"id": "1d8a686b-c77c-4db7-b3ea-94e6b8c46944",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre un problème par une équation : cas 2",
+	"description": "Un total réparti en deux sortes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour un spectacle, on a vendu ${{t}}$ places : des places enfant à ${{p}}$ € et des places adulte à ${{q}}$ €. La recette est de ${{s}}$ €.\n\nOn a vendu $?$ places enfant.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..8"
+				},
+				{
+					"name": "q",
+					"expression": "9..15"
+				},
+				{
+					"name": "n",
+					"expression": "15..60"
+				},
+				{
+					"name": "m",
+					"expression": "20..70"
+				},
+				{
+					"name": "t",
+					"expression": "eval:n+m"
+				},
+				{
+					"name": "s",
+					"expression": "eval:p*n+q*m"
+				}
+			],
+			"conditions": ["n != m", "p*n != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Autre sorte",
+							"message": "C'est le nombre de places adulte."
+						},
+						{
+							"answer": "{{eval:p*n}}",
+							"label": "Recette au lieu du nombre",
+							"message": "C'est la recette des places enfant, pas leur nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de places enfant : ${{p}}x+{{q}}({{t}}-x)={{s}}$.",
+					"On développe : ${{eval:p-q}}x+{{eval:q*t}}={{s}}$.",
+					"Donc ${{eval:p-q}}x={{eval:s-q*t}}$ et $x={{n}}$."
+				]
+			},
+			"hint": "Choisis l'inconnue, écris l'équation, résous-la, puis vérifie avec l'énoncé."
+		},
+		{
+			"statement": "Un parking contient ${{t}}$ véhicules : des motos à $2$ roues et des voitures à $4$ roues. On compte ${{s}}$ roues.\n\nIl y a $?$ motos.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..20"
+				},
+				{
+					"name": "m",
+					"expression": "10..40"
+				},
+				{
+					"name": "t",
+					"expression": "eval:n+m"
+				},
+				{
+					"name": "s",
+					"expression": "eval:2*n+4*m"
+				}
+			],
+			"conditions": ["n != m", "2*n != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Autre sorte",
+							"message": "C'est le nombre de voitures."
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Roues au lieu des motos",
+							"message": "C'est le nombre de roues des motos, pas le nombre de motos."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de motos : $2x+4({{t}}-x)={{s}}$.",
+					"On développe : $-2x+{{eval:4*t}}={{s}}$.",
+					"Donc $-2x={{eval:s-4*t}}$ et $x={{n}}$."
+				]
+			},
+			"hint": "Choisis l'inconnue, écris l'équation, résous-la, puis vérifie avec l'énoncé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "6",
+				"q": "10",
+				"n": "30",
+				"m": "45",
+				"t": "75",
+				"s": "630"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sorte",
+			"variationIndex": 0,
+			"variables": {
+				"p": "6",
+				"q": "10",
+				"n": "30",
+				"m": "45",
+				"t": "75",
+				"s": "630"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de places adulte."
+			}
+		},
+		{
+			"description": "Recette au lieu du nombre",
+			"variationIndex": 0,
+			"variables": {
+				"p": "6",
+				"q": "10",
+				"n": "30",
+				"m": "45",
+				"t": "75",
+				"s": "630"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la recette des places enfant, pas leur nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"m": "22",
+				"t": "30",
+				"s": "104"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sorte",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"m": "22",
+				"t": "30",
+				"s": "104"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de voitures."
+			}
+		},
+		{
+			"description": "Roues au lieu des motos",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"m": "22",
+				"t": "30",
+				"s": "104"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de roues des motos, pas le nombre de motos."
+			}
+		}
+	]
+}

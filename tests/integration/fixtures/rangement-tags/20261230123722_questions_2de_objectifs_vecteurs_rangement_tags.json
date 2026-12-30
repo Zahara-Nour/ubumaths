@@ -1,0 +1,610 @@
+{
+	"migration": "supabase/migrations/20261230123722_questions_2de_objectifs_vecteurs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c6109b7d-6611-4856-9b76-1900b46a3575",
+			"title": "Reconnaître des vecteurs égaux sur une figure : cas 1",
+			"fichier": "2de-objectifs-vecteurs-figure/O1a-vecteurs-egaux-fleches.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["2-287"]
+		},
+		{
+			"id": "8042b194-215d-409f-9368-837d50ffbb4a",
+			"title": "Reconnaître des vecteurs égaux sur une figure : cas 2",
+			"fichier": "2de-objectifs-vecteurs-figure/O1b-vecteurs-egaux-parallelogrammes.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["2-287"]
+		},
+		{
+			"id": "21a47698-f798-4443-ab12-3648255fd401",
+			"title": "Placer un point défini par une égalité de vecteurs : cas 1",
+			"fichier": "2de-objectifs-vecteurs-figure/O2a-placer-extremite.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["2-288"]
+		},
+		{
+			"id": "900581a8-d0c4-4201-872f-77f536c9cde6",
+			"title": "Placer un point défini par une égalité de vecteurs : cas 2",
+			"fichier": "2de-objectifs-vecteurs-figure/O2b-placer-origine.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["2-288"]
+		},
+		{
+			"id": "1326c777-7e10-43cb-80bd-147d9cd8e284",
+			"title": "Construire la somme de deux vecteurs : cas 1",
+			"fichier": "2de-objectifs-vecteurs-figure/O3a-somme-meme-origine.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "56348109-ce30-4ed8-8fb7-73fc877d7e81",
+			"title": "Construire la somme de deux vecteurs : cas 2",
+			"fichier": "2de-objectifs-vecteurs-figure/O3b-somme-deux-endroits.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "e06aaecd-ecb3-4640-90b0-5bc9d3e3a743",
+			"title": "Construire la différence de deux vecteurs",
+			"fichier": "2de-objectifs-vecteurs-figure/O3c-difference.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "248dca45-3426-4d44-8d0c-4b965f39fc7d",
+			"title": "Construire le produit d'un vecteur par un nombre : cas 1",
+			"fichier": "2de-objectifs-vecteurs-figure/O4a-multiple-positif.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "produit par un réel",
+			"points": ["2-289"]
+		},
+		{
+			"id": "39ddacd7-6cc8-4045-b505-bfa16eb88807",
+			"title": "Construire le produit d'un vecteur par un nombre : cas 2",
+			"fichier": "2de-objectifs-vecteurs-figure/O4b-multiple-negatif.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "produit par un réel",
+			"points": ["2-289"]
+		},
+		{
+			"id": "30964d52-b2ae-4cb7-9839-90f1c48c8420",
+			"title": "Construire le produit d'un vecteur par un nombre : cas 3",
+			"fichier": "2de-objectifs-vecteurs-figure/O4c-multiple-fraction.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "produit par un réel",
+			"points": ["2-289"]
+		},
+		{
+			"id": "1a1179f8-4c64-478c-86df-8308d6c33649",
+			"title": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 1",
+			"fichier": "2de-objectifs-vecteurs-figure/O5a-coefficient-entier.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-290"]
+		},
+		{
+			"id": "2c3e5dc6-9866-4909-b4d4-683ec6d5a8f6",
+			"title": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 2",
+			"fichier": "2de-objectifs-vecteurs-figure/O5b-coefficient-fraction.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-290"]
+		},
+		{
+			"id": "1e0d6e57-0bb7-43b9-adf5-ee4a715a4f1b",
+			"title": "Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 3",
+			"fichier": "2de-objectifs-vecteurs-figure/O5c-non-colineaires.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-290"]
+		},
+		{
+			"id": "08acfaf7-ee60-486f-8750-1f29116bb9b5",
+			"title": "Écrire un vecteur en fonction de deux autres : cas 1",
+			"fichier": "2de-objectifs-vecteurs-figure/O6a-decomposer-quadrillage.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "combinaison linéaire",
+			"points": ["2-291"]
+		},
+		{
+			"id": "5b2a6bde-8301-4ba3-b6a2-42310f162785",
+			"title": "Écrire un vecteur en fonction de deux autres : cas 2",
+			"fichier": "2de-objectifs-vecteurs-figure/O6b-decomposer-reseau.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "combinaison linéaire",
+			"points": ["2-291"]
+		},
+		{
+			"id": "9b5f325c-abc3-4254-8c04-ab94878d597b",
+			"title": "Reconnaître un alignement ou des droites parallèles : cas 1",
+			"fichier": "2de-objectifs-vecteurs-calcul/O10a-alignement.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-303"]
+		},
+		{
+			"id": "5f715514-aedd-4c7c-8c0c-c1941a5d36dd",
+			"title": "Reconnaître un alignement ou des droites parallèles : cas 2",
+			"fichier": "2de-objectifs-vecteurs-calcul/O10b-parallelisme.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-437"]
+		},
+		{
+			"id": "5e4e9377-ea29-48fe-af67-e5b14af93d4b",
+			"title": "Reconnaître un alignement ou des droites parallèles : cas 3",
+			"fichier": "2de-objectifs-vecteurs-calcul/O10c-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-303"]
+		},
+		{
+			"id": "07c1cb20-c0ff-49c8-a693-f1108f63a3af",
+			"title": "Reconnaître un alignement ou des droites parallèles, avec une égalité à transformer",
+			"fichier": "2de-objectifs-vecteurs-calcul/O10d-egalite-a-transformer.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-303"]
+		},
+		{
+			"id": "f824c16e-372e-4a7e-aa3d-2c310e7244a1",
+			"title": "Simplifier une somme avec la relation de Chasles : cas 1",
+			"fichier": "2de-objectifs-vecteurs-calcul/O7a-chasles-ordre.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "858f22c4-182c-411c-8596-71e6afddc06d",
+			"title": "Simplifier une somme avec la relation de Chasles : cas 2",
+			"fichier": "2de-objectifs-vecteurs-calcul/O7b-chasles-difference.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "65a221d8-48c5-4406-b453-19d87986c934",
+			"title": "Simplifier une somme avec la relation de Chasles : cas 3",
+			"fichier": "2de-objectifs-vecteurs-calcul/O7c-chasles-vecteur-nul.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "d373854d-fc4d-44b5-8450-6e9efe20ab80",
+			"title": "Écrire un vecteur en fonction de deux autres par le calcul : cas 1",
+			"fichier": "2de-objectifs-vecteurs-calcul/O8a-point-sur-un-cote.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "combinaison linéaire",
+			"points": ["2-291"]
+		},
+		{
+			"id": "3a36c9b6-6362-45f4-892b-220e3f482adb",
+			"title": "Écrire un vecteur en fonction de deux autres par le calcul : cas 2",
+			"fichier": "2de-objectifs-vecteurs-calcul/O8b-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "combinaison linéaire",
+			"points": ["2-291"]
+		},
+		{
+			"id": "2ca5acc3-f620-4f02-a230-30a2b90d26e1",
+			"title": "Écrire un vecteur en fonction de deux autres par le calcul, pas à pas",
+			"fichier": "2de-objectifs-vecteurs-calcul/O8e-pas-a-pas.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "combinaison linéaire",
+			"points": ["2-291"]
+		},
+		{
+			"id": "ea7e2613-71f1-4103-913b-cbbaf5e90632",
+			"title": "Traduire un milieu par une égalité de vecteurs : cas 1",
+			"fichier": "2de-objectifs-vecteurs-calcul/O9a-milieu-egalites.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-296"]
+		},
+		{
+			"id": "58e50dc0-5e0a-47ab-a766-604dd1d83b09",
+			"title": "Traduire un milieu par une égalité de vecteurs : cas 2",
+			"fichier": "2de-objectifs-vecteurs-calcul/O9b-milieu-nombre.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "produit par un réel",
+			"points": ["2-296"]
+		},
+		{
+			"id": "c2143b22-770e-465d-b90d-8ebe6b20d651",
+			"title": "Lire les coordonnées d'un vecteur : cas 1",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O11a-lire-coordonnee-nulle.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-299"]
+		},
+		{
+			"id": "0dd67dc4-2d4b-45ca-a0af-218ae77f7653",
+			"title": "Lire les coordonnées d'un vecteur : cas 2",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O11b-lire-avec-i-et-j.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-434"]
+		},
+		{
+			"id": "18685ab0-dea3-4f99-889a-ba2b3e3c6485",
+			"title": "Représenter un vecteur dont on connaît les coordonnées : cas 1",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O12a-representer-origine.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-298"]
+		},
+		{
+			"id": "64e57149-4506-4d7b-b566-6a905dfd72cc",
+			"title": "Représenter un vecteur dont on connaît les coordonnées : cas 2",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O12b-representer-extremite.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-298"]
+		},
+		{
+			"id": "ef76bcc7-4f04-4256-9614-6a8e4a1729f7",
+			"title": "Calculer les coordonnées du vecteur AB avec celles de A et de B",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O13a-coordonnees-de-ab.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-294"]
+		},
+		{
+			"id": "bc34877a-e7fd-43f9-a316-3d13ec69b33f",
+			"title": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 1",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O14a-somme-difference.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-300"]
+		},
+		{
+			"id": "0cd130d2-62a1-40cc-b05a-594919b85e38",
+			"title": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 2",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O14b-produit.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-436"]
+		},
+		{
+			"id": "b376fc7a-610e-49e6-ae2b-82694272bc5a",
+			"title": "Calculer les coordonnées d'une somme de vecteurs ou d'un produit par un nombre : cas 3",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O14c-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-300"]
+		},
+		{
+			"id": "a68c8023-ff7d-4a9f-bb0c-fecb461e25de",
+			"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 1",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O15a-point-am.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-294"]
+		},
+		{
+			"id": "f7c94a20-a8f7-4e0a-aa03-6cedb1e2b390",
+			"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 2",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O15b-point-ma.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-294"]
+		},
+		{
+			"id": "cf0bb827-58a4-4e9c-9258-c9affccf239e",
+			"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 3",
+			"fichier": "2de-objectifs-vecteurs-coordonnees/O15c-point-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-300"]
+		},
+		{
+			"id": "48398510-9340-4f44-8fce-99ae8b1cfe8d",
+			"title": "Calculer la norme d'un vecteur : cas 1",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O16a-norme.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "norme",
+			"points": ["2-293"]
+		},
+		{
+			"id": "df5155dd-3724-4086-b212-d08d9fe09acf",
+			"title": "Calculer la norme d'un vecteur : cas 2",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O16b-norme-racine-a-simplifier.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "norme",
+			"points": ["2-293"]
+		},
+		{
+			"id": "b0f1e90e-b9c3-43fa-93a0-ee4137bc45c0",
+			"title": "Calculer la distance entre deux points : cas 1",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O17a-distance.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "milieu et distance",
+			"points": ["2-301"]
+		},
+		{
+			"id": "4093cac6-d4a3-4a3b-ba09-930ff2922090",
+			"title": "Calculer la distance entre deux points : cas 2",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O17b-distance-racine-a-simplifier.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "milieu et distance",
+			"points": ["2-301"]
+		},
+		{
+			"id": "8184b450-c243-4b1e-ab42-ccb0202b473c",
+			"title": "Calculer les coordonnées du milieu d'un segment",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O18a-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "milieu et distance",
+			"points": ["2-302"]
+		},
+		{
+			"id": "8da2b6b6-de04-45c1-8c3f-1472d3aa40f1",
+			"title": "Retrouver une extrémité d'un segment quand on connaît l'autre et le milieu",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O19a-extremite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "milieu et distance",
+			"points": ["2-302"]
+		},
+		{
+			"id": "4f430573-43fe-4359-8240-b46d7a656d36",
+			"title": "Calculer le périmètre d'un polygone : cas 1",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O20a-perimetre-unites.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": null,
+			"points": ["2-401"]
+		},
+		{
+			"id": "549ad6b8-6618-4683-b346-4580fa4fddfc",
+			"title": "Calculer le périmètre d'un polygone : cas 2",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O20b-perimetre-longueurs-manquantes.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": null,
+			"points": ["2-401"]
+		},
+		{
+			"id": "1f1cbe1f-6449-44dd-b22f-18bd7b6bc0dc",
+			"title": "Calculer le périmètre d'un polygone : cas 3",
+			"fichier": "2de-objectifs-vecteurs-longueurs/O20c-perimetre-repere.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": null,
+			"points": ["2-401"]
+		},
+		{
+			"id": "8163f88d-c88e-468e-b7ad-b847b0848de3",
+			"title": "Calculer le déterminant de deux vecteurs : cas 1",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O21a-determinant-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-295"]
+		},
+		{
+			"id": "1b214b22-d9f5-4853-a83f-ea8242ac202b",
+			"title": "Calculer le déterminant de deux vecteurs : cas 2",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O21b-determinant-points.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-295"]
+		},
+		{
+			"id": "cf1de284-fb8b-4f59-9932-87821b7655aa",
+			"title": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées : cas 1",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O22a-colineaires-entiers.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-435"]
+		},
+		{
+			"id": "12d32bff-915a-4bb7-8be3-5dcc80a36d09",
+			"title": "Dire si deux vecteurs sont colinéaires avec leurs coordonnées : cas 2",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O22b-colineaires-fractions-decimaux.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-435"]
+		},
+		{
+			"id": "0e0091f4-a1ad-442f-a160-2d350f330bfb",
+			"title": "Dire si trois points sont alignés",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O23a-points-alignes.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-303"]
+		},
+		{
+			"id": "6a729ac4-9b22-4b6b-b127-0b6069211bd1",
+			"title": "Dire si deux droites sont parallèles",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O24a-droites-paralleles.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-437"]
+		},
+		{
+			"id": "9fa318f6-cf83-4833-bb3d-9b436538271a",
+			"title": "Trouver une coordonnée : cas 1",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O25a-coordonnee-colineaires.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-435"]
+		},
+		{
+			"id": "780ee5c1-5519-4628-b3ce-f45434769963",
+			"title": "Trouver une coordonnée : cas 2",
+			"fichier": "2de-objectifs-vecteurs-colinearite/O25b-coordonnee-alignes-paralleles.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-303"]
+		},
+		{
+			"id": "968c7860-c456-4195-b8b4-42967afc6ad9",
+			"title": "Trouver le quatrième sommet d'un parallélogramme : cas 1",
+			"fichier": "2de-objectifs-vecteurs-problemes/O26a-quatrieme-sommet.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "e3b54595-f84a-442f-ad21-4c5d23549ab6",
+			"title": "Trouver le quatrième sommet d'un parallélogramme : cas 2",
+			"fichier": "2de-objectifs-vecteurs-problemes/O26b-sommet-autre-ordre.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "6df356ce-2788-4925-88d5-f0c2ce2a3b6d",
+			"title": "Trouver la nature d'un triangle : cas 1",
+			"fichier": "2de-objectifs-vecteurs-problemes/O27a-triangle-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "160f229b-174a-41bf-a3b8-c46132796018",
+			"title": "Trouver la nature d'un triangle : cas 2",
+			"fichier": "2de-objectifs-vecteurs-problemes/O27b-triangle-non-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "6f093721-9b14-47ba-a5cf-2b3178107ee7",
+			"title": "Trouver la nature d'un quadrilatère : cas 1",
+			"fichier": "2de-objectifs-vecteurs-problemes/O28a-quadrilatere-paralleles.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "f28af1bb-2a67-4bb6-8f30-ada1f14eb64a",
+			"title": "Trouver la nature d'un quadrilatère : cas 2",
+			"fichier": "2de-objectifs-vecteurs-problemes/O28b-rectangle-losange-carre.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "f3fbd335-225b-4525-a2da-6eb8f8427b28",
+			"title": "Dire si un point est sur un cercle ou sur une médiatrice : cas 1",
+			"fichier": "2de-objectifs-vecteurs-problemes/O29a-points-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "dba4bc55-ef6e-4963-bc9d-9487e30678f3",
+			"title": "Dire si un point est sur un cercle ou sur une médiatrice : cas 2",
+			"fichier": "2de-objectifs-vecteurs-problemes/O29b-points-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		},
+		{
+			"id": "bae1a2cd-7cb4-4203-ade5-79e12bf58e48",
+			"title": "Choisir la méthode adaptée : cas 1",
+			"fichier": "2de-objectifs-vecteurs-problemes/O30a-methode-determinant.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-494"]
+		},
+		{
+			"id": "38a44647-56ac-4d6d-bc1b-1d68c5b8e106",
+			"title": "Choisir la méthode adaptée : cas 2",
+			"fichier": "2de-objectifs-vecteurs-problemes/O30b-methode-vecteurs-egaux.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-494"]
+		},
+		{
+			"id": "2206e32e-552c-4194-bbe1-6bba8ab281dd",
+			"title": "Choisir la méthode adaptée : cas 3",
+			"fichier": "2de-objectifs-vecteurs-problemes/O30c-methode-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-494"]
+		},
+		{
+			"id": "59745d31-1b23-4959-974c-9085e0dd1498",
+			"title": "Choisir la méthode adaptée : cas 4",
+			"fichier": "2de-objectifs-vecteurs-problemes/O30d-methode-chasles.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

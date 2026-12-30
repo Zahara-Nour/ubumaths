@@ -1,0 +1,230 @@
+{
+	"id": "cda23b1f-689c-478c-bf62-1fbe71e715a3",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-445"
+	},
+	"title": "Tracer une droite avec une équation cartésienne : cas 1",
+	"description": "Droite oblique.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trace la droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{a}}x + {{b}}y + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-m*b"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-p*b"
+				}
+			],
+			"conditions": ["abs(p+m) <= 6"],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:0}}$ : ${{b}}y={{eval:-c-a*(0)}}$, donc $y={{eval:p}}$. Le point $A({{eval:0}}\\,;\\,{{eval:p}})$ est sur $d$.",
+					"Pour $x={{eval:1}}$ : ${{b}}y={{eval:-c-a*(1)}}$, donc $y={{eval:p+m}}$. Le point $B({{eval:1}}\\,;\\,{{eval:p+m}})$ est sur $d$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = -({{a}})/({{b}})*x-({{c}})/({{b}})   bleu   nom=d\npoints: A({{eval:0}} ; {{eval:p}}), B({{eval:1}} ; {{eval:p+m}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Choisis une valeur simple pour $x$ et calcule $y$ ; recommence avec une autre valeur, jusqu'à avoir deux points sur le quadrillage."
+		},
+		{
+			"statement": "Trace la droite $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{a}}x + {{b}}y + {{c}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4;±"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4;±"
+				},
+				{
+					"name": "x0",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "y0",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-(a*x0+b*y0)"
+				}
+			],
+			"conditions": [
+				"gcd(abs(a),abs(b)) == 1",
+				"mod(abs(c),abs(b)) != 0",
+				"c != 0",
+				"y0 != 0",
+				"abs(x0-b) <= 6",
+				"abs(y0+a) <= 6"
+			],
+			"correction": {
+				"steps": [
+					"Pour $x={{eval:x0}}$ : ${{b}}y={{eval:-c-a*(x0)}}$, donc $y={{eval:y0}}$. Le point $A({{eval:x0}}\\,;\\,{{eval:y0}})$ est sur $d$.",
+					"Pour $x={{eval:x0-b}}$ : ${{b}}y={{eval:-c-a*(x0-b)}}$, donc $y={{eval:y0+a}}$. Le point $B({{eval:x0-b}}\\,;\\,{{eval:y0+a}})$ est sur $d$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = -({{a}})/({{b}})*x-({{c}})/({{b}})   bleu   nom=d\npoints: A({{eval:x0}} ; {{eval:y0}}), B({{eval:x0-b}} ; {{eval:y0+a}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Choisis une valeur simple pour $x$ et calcule $y$ ; recommence avec une autre valeur, jusqu'à avoir deux points sur le quadrillage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste 1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["0;3/1;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste 2",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["3;-3/-1;5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["0;3/1;5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["0;6/3;-6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["0;-3/1;-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x0": "2",
+				"y0": "1"
+			},
+			"answers": ["2;1/-1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x0": "2",
+				"y0": "1"
+			},
+			"answers": ["5;-1/2;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signes changés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x0": "2",
+				"y0": "1"
+			},
+			"answers": ["-2;-1/1;-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coefficients pris pour un point",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x0": "2",
+				"y0": "1"
+			},
+			"answers": ["0;0/2;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"x0": "2",
+				"y0": "1"
+			},
+			"answers": ["1;2/3;-1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

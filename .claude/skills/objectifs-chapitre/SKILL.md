@@ -98,6 +98,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md). `pool` n'est jamais montré à l'élève : un
   choix de mots s'écrit en bloc `choix`.
 - Pas de tableau dans une proposition de choix : il est coupé à droite sur téléphone. Le remplacer par une phrase.
+- Graphique dans une proposition de choix : coupé à droite sur téléphone. Le mettre dans l'énoncé (« Graphique 1, 2, 3 »),
+  l'élève choisit le numéro. Ligne Python d'une quarantaine de caractères : coupée aussi, la couper en deux instructions.
+- Sonde de largeur : une formule hors de l'écran (ou d'une tuile basse) n'est pas dessinée, la mesure rend 0 à tort. Écran
+  haut, tuile agrandie, et l'éprouver d'abord sur un défaut connu (`docs/wip/questions/objectifs-2de-statistiques/largeur.ts`).
 - Tableau de relevés dans un énoncé : l'écrire en hauteur ; en largeur, la 4e valeur est cachée sur téléphone.
 - Tableau d'effectifs dans un énoncé : le mettre en colonne ; en ligne, il est coupé à droite sur téléphone. Vérifier aussi
   les tableaux croisés à longs libellés.
@@ -131,7 +135,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Choix mélangés : ni « la première » ni « la deuxième » dans une correction ; citer la proposition.
 - Somme de chiffres calculée dans une correction : les zéros disparaissent (« 7+2 » pour 702) ; l'écrire en mots.
 - Contre-exemple écrit par l'élève : accepter aussi 0 et les négatifs s'ils conviennent, avec une spec pour chacun.
+- Bloc `courbe` : pas d'apostrophe dans `nom=` (`d'` refusé) : `d_1`, `d_2`. Variable `e` réservée (nombre d'Euler) : autre lettre.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
+- Formule suivie de « . », « , » ou « : » en bout de ligne : la ponctuation passe seule à la ligne sur téléphone (V443) ; finir la phrase
+  par un mot. Deux fractions dans une même colonne de coordonnées se chevauchent : une seule par vecteur.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
