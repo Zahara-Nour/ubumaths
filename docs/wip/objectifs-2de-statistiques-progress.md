@@ -10,9 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 en cours : les paquets.
-- **En attente de David** : valider les paquets, un groupe à la fois.
-- **Prochaine action** : paquets du groupe 6 (groupes 1 à 5 validés).
+- **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 finie le même jour : les paquets
+  des 6 groupes validés (49 modèles à créer, 5 publiés à retoucher). Étape 3 commencée : écrire les modèles.
+- **En attente de David** : rien.
+- **Prochaine action** : écrire les modèles du groupe 1 (`scripts/questions/2de-objectifs-statistiques-…`), un dossier par groupe.
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
@@ -222,7 +223,7 @@ téléphone).
 Écartés : `72351dea` et `983abcaf` (problèmes à plusieurs questions, restent dans leurs séries), `3afa8d97` et `fc2b95ec` (4e,
 sur l'étendue).
 
-**Moyenne et écart type avec Python : proposé le 2026-12-30, à valider.** 4 modèles à créer. Pas de liste dans les programmes
+**Moyenne et écart type avec Python : validé par David le 2026-12-30.** 4 modèles à créer. Pas de liste dans les programmes
 (le programme n'en exige aucune connaissance).
 
 24. Dire ce que calcule une fonction
