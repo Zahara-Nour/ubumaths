@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste validée ; étape 2, groupes 1 à 3 validés (35 modèles à créer), groupe 4 (inégalités) proposé.
-- **Prochaine action** : les paquets du groupe 5 (problèmes), après la validation du groupe 4.
-- **En attente de David** : la validation des paquets du groupe 4 (14 modèles à créer).
+- **État** : liste validée ; étape 2, groupes 1 à 4 validés (49 modèles à créer), groupe 5 (problèmes) proposé.
+- **Prochaine action** : après la validation du groupe 5, étape 3 : écrire les 60 modèles, un dossier par groupe.
+- **En attente de David** : la validation des paquets du groupe 5 (11 modèles à créer).
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -157,7 +157,7 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - Pas pris : `7eae2f19`, `42fde050`, `5426cead` (réciproque), `7bb58e76`, `bed58c24` (contraposée), au chapitre
   « multiples et diviseurs » ; `e5205176` et ses voisins (condition nécessaire, suffisante), de 1re.
 
-**Inégalités et inéquations : proposé le 2026-12-30, PAS encore validé.** 14 modèles à créer.
+**Inégalités et inéquations : validé par David le 2026-12-30.** 14 modèles à créer.
 
 15. Sens d'une inégalité après une multiplication
     - M'entraîner : `d15b096f`, O15a, O15b.
@@ -185,3 +185,25 @@ modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 - Partout, la réponse est un intervalle, et le symbole (<, ⩽, >, ⩾) est tiré au hasard.
 - `bb5fa6ef` seulement pour s'entraîner, au n° 20 : ses 5 variations mêlent les n° 19 et 20.
 - Pas pris : `24aff7b0`, `320f5ac7`, `06601c87` (3e) ; `57ed76c5` et `2f757541` restent dans les séries « Méthodes ».
+
+**Problèmes : proposé le 2026-12-30, PAS encore validé.** 11 modèles à créer (60 en tout pour le chapitre).
+
+21. Traduire un problème par une équation
+    - M'entraîner : `5e2db3d1` (4e), O21a, O21b, O21c.
+    - Me tester, à créer, choisir l'équation : O21a, deux tarifs ou deux cuves, ax + b = cx + d ; O21b, un total réparti
+      en deux, 2x + 3(20 − x) = 47 ; O21c, une figure (périmètre, aire).
+22. Résoudre un problème avec une équation
+    - M'entraîner : `c178b28c`, `bf8a9d2d` (4e et 3e), O22a, O22b, O22c.
+    - Me tester, à créer, la réponse seule : O22a, deux tarifs ; O22b, un total réparti en deux ; O22c, une aire qui mène
+      à un carré ou à un produit nul, une solution à écarter.
+23. Traduire un problème par une inéquation
+    - M'entraîner : `ab668c94`, O23a, O23b.
+    - Me tester, à créer, choisir l'inéquation : O23a, « au plus », « au moins », « moins de », « dépasser » ; O23b, deux
+      tarifs à comparer.
+24. Résoudre un problème avec une inéquation
+    - M'entraîner : `ab668c94`, O24a, O24b, O24c.
+    - Me tester, à créer, la réponse seule : O24a, le plus grand entier (« au plus ») ; O24b, le plus petit entier (« au
+      moins ») ; O24c, « à partir de combien » entre deux tarifs, le cas d'égalité compris.
+
+- `ab668c94` seulement pour s'entraîner : il demande l'inéquation et la réponse dans la même question.
+- Pas pris : `509369d6` (3e), une simple division ; `380089fb` et `f702d75c` (3e), réponses en ensembles.
