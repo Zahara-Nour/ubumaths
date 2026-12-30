@@ -9,9 +9,9 @@ status: étape 2, les paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 23 objectifs validée.
-- **Prochaine action** : étape 2, les deux paquets : groupes 1 et 2 validés, groupe 3 proposé, puis groupes 4 et 5.
-- **En attente de David** : les paquets du groupe « Équations ».
-- **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprendrait ses modèles O7a à O7c, à attendre avant l'étape 4.
+- **Prochaine action** : étape 2, les deux paquets : groupes 1 à 3 validés, groupe 4 proposé, puis groupe 5.
+- **En attente de David** : les paquets du groupe « Inéquations ».
+- **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprend ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
 Démarche : skill `/objectifs-chapitre`.
@@ -134,7 +134,7 @@ Pas pris : `602bd8d7` et `1048e462` mélangent courbe, image, définition et var
 `4f887f53` sert aussi au chapitre « variations et extrémums » (une variation affine) : ne pas le modifier. `852e04db` donne
 un tableau de variations : même chapitre.
 
-**Équations : proposé le 2026-12-30, pas validé.** 8 modèles à créer, 3 repris du chapitre « équations et inéquations ».
+**Équations : validé par David le 2026-12-30**, reprise de x² = k comprise. 8 modèles à créer, 3 repris du chapitre « équations et inéquations ».
 Même énoncé partout : « Résous dans ℝ l'équation … ».
 
 10. x² = k
@@ -157,3 +157,27 @@ Même énoncé partout : « Résous dans ℝ l'équation … ».
 - `37669651` et `2c7f6c4d` (méthodes) mêlent équations et inéquations : ils restent dans les séries « Méthodes ».
 - Pas pris : `ac9579d6`, qui mêle x² = a et (x − c)² = k ; `62b99aa7`, dont les deux cases supposent deux solutions ;
   `419887ff` et `b0ef6947`, du type a/x = b.
+
+**Inéquations : proposé le 2026-12-30, pas validé.** 13 modèles à créer. Même énoncé partout : « Résous dans ℝ
+l'inéquation … » ; les quatre signes tirés au hasard quand le cas le permet.
+
+15. x² < k
+    - M'entraîner : `08c059b8` (sur la courbe), `8bc8159f`, O15a à O15c.
+    - Me tester, à créer : O15a, k positif avec < ou ⩽, un intervalle ; O15b, k positif avec > ou ⩾, deux morceaux ; O15c,
+      k négatif ou nul.
+16. |x| < k
+    - M'entraîner : `cbf00ce7` (sur la courbe), `80a87e34`, O16a à O16c.
+    - Me tester, à créer : les trois mêmes cas.
+17. 1/x < k
+    - M'entraîner : `2d4c0b35` (sur la courbe), `214f91c0`, O17a, O17b.
+    - Me tester, à créer : O17a, un seul intervalle, k = 0 compris (1/x > 2, 1/x < −2) ; O17b, deux morceaux (1/x < 2,
+      1/x > −2).
+18. √x < k
+    - M'entraîner : `a371b402` (sur la courbe), `cd8f96ba`, O18a à O18c.
+    - Me tester, à créer : O18a, k positif avec < ou ⩽, le 0 à ne pas oublier ; O18b, k positif avec > ou ⩾ ; O18c, k
+      négatif, aucune solution ou [0 ; +∞[.
+19. x³ < k
+    - M'entraîner : `52e58bd6` (sur la courbe), `811f6004`, O19a, O19b.
+    - Me tester, à créer : O19a, k positif ; O19b, k négatif.
+
+`0242d128`, `940ca40d` et `cba265e8` (|x − a| ⩽ r) servent au chapitre « nombres réels » : pas pris.
