@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 12 objectifs validée par David le 2026-12-30 ; paquets du groupe « Le tableau croisé » proposés.
-- **Prochaine action** : après validation, les paquets du groupe « Fréquences marginales et conditionnelles ».
-- **En attente de David** : valider les paquets du premier groupe (étape 2).
+- **État** : liste validée ; paquets du groupe « Le tableau croisé » validés (6 modèles à créer).
+- **Prochaine action** : proposer les paquets du groupe « Fréquences marginales et conditionnelles ».
+- **En attente de David** : rien.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
@@ -66,7 +66,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 Ids courts. * = le modèle n'a pas le niveau `2` (1re générale ou 1re techno), pris tel quel. Les modèles neufs vont dans les deux
 paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 
-**Le tableau croisé : proposé le 2026-12-30, à valider.** 6 modèles à créer.
+**Le tableau croisé : validé par David le 2026-12-30.** 6 modèles à créer.
 
 1. Lire un effectif ou un total
    - M'entraîner : `eb0dcd85`, `9790fed2`_, `7119b414`_.
