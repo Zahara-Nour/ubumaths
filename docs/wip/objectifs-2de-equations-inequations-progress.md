@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 24 objectifs validée ; étape 2, paquets du groupe « Équations du premier degré » en préparation.
-- **Prochaine action** : proposer les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : rien.
+- **État** : liste de 24 objectifs validée ; étape 2, paquets du groupe 1 (équations du premier degré) proposés.
+- **Prochaine action** : les paquets du groupe 2 (produit nul et carrés), après la validation du groupe 1.
+- **En attente de David** : la validation des paquets du groupe 1 (10 modèles à créer).
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -76,3 +76,33 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
   problèmes modélisés par des équations »).
 - Équations sans solution ou vraies pour tout réel : un type de question du n° 3, pas un objectif.
 - Position relative de deux droites (`2a98fb0b`) : entraînement du n° 19, pas un objectif.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets : « Me tester » cache le coup de pouce. Aucun modèle publié n'est découpé ni
+modifié : tous servent aussi aux séries Bilan. (vN = variation N)
+
+**Équations du premier degré : proposé le 2026-12-30, PAS encore validé.** 10 modèles à créer.
+
+1. Dire si un nombre est solution
+   - M'entraîner : `7560468d`, `fd20acd6` (3e), O1a, O1b.
+   - Me tester, à créer, « coche les solutions » : O1a, une équation avec x², nombres négatifs compris ; O1b, une
+     inéquation, large ou stricte, dont la borne est parmi les nombres proposés.
+2. x + 7 = 3 ou −4x = 12
+   - M'entraîner : `58984eff`, `4563f7c5`, O2a, O2b.
+   - Me tester : `58984eff` (x + a = b) ; à créer : O2a, ax = b, a souvent négatif, −x = 5 compris, solution entière ou
+     fractionnaire ; O2b, x/5 = 2 et (2/3)x = 4.
+3. 5x − 2 = 3x + 8
+   - M'entraîner : `e8ce1278`, O3a, O3b.
+   - Me tester : `e8ce1278` (ax + b = 0) ; à créer, même énoncé : O3a, ax + b = cx + d, solution entière ou
+     fractionnaire ; O3b, les x ou les nombres s'éliminent : aucune solution, tous les réels, ou 0.
+4. Parenthèses ou fractions
+   - M'entraîner : `834c734f`, O4a à O4d.
+   - Me tester, à créer, même énoncé : O4a, 3(x − 2) = 5x + 1 ; O4b, un signe moins devant une parenthèse ; O4c, un seul
+     quotient, (2x − 1)/3 = 5/4 ; O4d, deux dénominateurs, x/2 + 1 = x/3.
+5. Trouver l'erreur
+   - M'entraîner et me tester : `206a24c4`. Rien à créer.
+
+- Pas pris : `911fab6d` (mêle une astuce de calcul et une inéquation) ; `70e48e00` reste dans la série « Méthodes » ; les
+  équations de 4e (`c81c5852`, `779ee55a`, `dcf060e6`…), déjà dans « Préparation ».
+- `834c734f` seulement pour s'entraîner : ses 7 variations mêlent les n° 3 et 4, et x² + a = (x + b)².
