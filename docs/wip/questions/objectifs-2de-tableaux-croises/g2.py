@@ -4,12 +4,9 @@ Paquets validés par David le 2026-12-30 : docs/wip/objectifs-2de-tableaux-crois
 
 Usage : python3 docs/wip/questions/objectifs-2de-tableaux-croises/g2.py scripts/questions/2de-objectifs-tableaux-croises-frequences
 """
-import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-
-from objectifs_ajustement_commun import FREQUENCES, bon, choix, croise, ouvrir, poser  # noqa: E402
+from commun import FREQUENCES, bon, choix, croise, ouvrir, poser
 
 modele = ouvrir(sys.argv[1], FREQUENCES, ('2',))
 P = '${{p}}\\,\\%$'

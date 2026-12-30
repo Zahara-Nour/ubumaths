@@ -81,7 +81,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre d'élèves en tout : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1}}$ est le nombre de filles internes.",
-					"La phrase est donc « ${{p}}\\,\\%$ des élèves sont des filles internes »."
+					"La phrase est donc « ${{p}}\\,\\%$ des élèves sont des filles internes »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
@@ -154,7 +154,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre d'élèves en tout : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1+b1}}$ est le nombre d'internes.",
-					"La phrase est donc « ${{p}}\\,\\%$ des élèves sont internes »."
+					"La phrase est donc « ${{p}}\\,\\%$ des élèves sont internes »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
@@ -227,7 +227,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre de foyers en tout : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1+b1}}$ est le nombre de foyers qui trient.",
-					"La phrase est donc « ${{p}}\\,\\%$ des foyers trient »."
+					"La phrase est donc « ${{p}}\\,\\%$ des foyers trient »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
@@ -300,7 +300,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre d'adhérents en tout : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1}}$ est le nombre de majeurs en compétition.",
-					"La phrase est donc « ${{p}}\\,\\%$ des adhérents sont majeurs et font de la compétition »."
+					"La phrase est donc « ${{p}}\\,\\%$ des adhérents sont majeurs et font de la compétition »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"

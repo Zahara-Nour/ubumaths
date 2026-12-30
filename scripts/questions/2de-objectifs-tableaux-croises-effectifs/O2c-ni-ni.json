@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On enlève la ligne « Filles » et la colonne « Bus » : il reste deux cases.",
+					"On enlève la ligne « Filles » et la colonne « Bus » : il reste deux cases.",
 					"${{b1}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2}} }$."
 				]
 			},
@@ -141,7 +141,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On enlève la ligne « Juniors » et la colonne « Golf » : il reste deux cases.",
+					"On enlève la ligne « Juniors » et la colonne « Golf » : il reste deux cases.",
 					"${{b1}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2}} }$."
 				]
 			},
@@ -208,7 +208,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On enlève la ligne « Moins de 30 ans » et la colonne « Montagne » : il reste deux cases.",
+					"On enlève la ligne « Moins de 30 ans » et la colonne « Montagne » : il reste deux cases.",
 					"${{b1}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2}} }$."
 				]
 			},

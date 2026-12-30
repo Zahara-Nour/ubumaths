@@ -94,14 +94,14 @@
 			],
 			"correction": {
 				"steps": [
-					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Filles ».",
+					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Filles ».",
 					"Nombre total de filles : ${{x1}}\\div\\dfrac{ {{p}} }{100}=\\textcolor{{{color:primary.0}}}{ {{eval:na}} }$.",
 					"Filles externes : ${{na}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:na-x1}} }$.",
 					"Nombre total d'élèves : ${{na}}+{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:na+nb}} }$.",
 					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{eval:na-x1}}\nGarçons = {{y1}} ; {{eval:nb-y1}}\ncoin: Sexe \\ Régime\n```"
 				]
 			},
-			"hint": "La case connue est une partie de la ligne « Filles ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
+			"hint": "La case connue est une partie de la ligne « Filles ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
 		},
 		{
 			"statement": "On a relevé l'âge des adhérents d'un club et s'ils font de la compétition. On sait que ${{p}}\\,\\%$ des majeurs font de la compétition.\n\n```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{eval:na-x1}}\nMineurs = {{y1}} ; {{eval:nb-y1}}\ncoin: Âge \\ Pratique\nmasquer: Majeurs/Loisir ; Majeurs/Total ; Total/Loisir ; Total/Total\n```\n\nComplète.\n\nNombre total de majeurs : $?$\n\nMajeurs en loisir : $?$\n\nNombre total d'adhérents : $?$",
@@ -184,14 +184,14 @@
 			],
 			"correction": {
 				"steps": [
-					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Majeurs ».",
+					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Majeurs ».",
 					"Nombre total de majeurs : ${{x1}}\\div\\dfrac{ {{p}} }{100}=\\textcolor{{{color:primary.0}}}{ {{eval:na}} }$.",
 					"Majeurs en loisir : ${{na}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:na-x1}} }$.",
 					"Nombre total d'adhérents : ${{na}}+{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:na+nb}} }$.",
 					"```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{x1}} ; {{eval:na-x1}}\nMineurs = {{y1}} ; {{eval:nb-y1}}\ncoin: Âge \\ Pratique\n```"
 				]
 			},
-			"hint": "La case connue est une partie de la ligne « Majeurs ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
+			"hint": "La case connue est une partie de la ligne « Majeurs ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
 		},
 		{
 			"statement": "On a relevé, pour les clients d'un magasin, le moyen de paiement et le montant. On sait que ${{p}}\\,\\%$ des clients qui paient par carte dépensent plus de 20 €.\n\n```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{eval:na-x1}}\nEspèces = {{y1}} ; {{eval:nb-y1}}\ncoin: Paiement \\ Montant\nmasquer: Carte/Moins de 20 € ; Carte/Total ; Total/Moins de 20 € ; Total/Total\n```\n\nComplète.\n\nNombre total de paiements par carte : $?$\n\nCarte, moins de 20 € : $?$\n\nNombre total de clients : $?$",
@@ -274,14 +274,14 @@
 			],
 			"correction": {
 				"steps": [
-					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Carte ».",
+					"${{x1}}$ représente ${{p}}\\,\\%$ du total de la ligne « Carte ».",
 					"Nombre total de paiements par carte : ${{x1}}\\div\\dfrac{ {{p}} }{100}=\\textcolor{{{color:primary.0}}}{ {{eval:na}} }$.",
 					"Carte, moins de 20 € : ${{na}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:na-x1}} }$.",
 					"Nombre total de clients : ${{na}}+{{nb}}=\\textcolor{{{color:primary.0}}}{ {{eval:na+nb}} }$.",
 					"```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Plus de 20 € ; Moins de 20 €\nCarte = {{x1}} ; {{eval:na-x1}}\nEspèces = {{y1}} ; {{eval:nb-y1}}\ncoin: Paiement \\ Montant\n```"
 				]
 			},
-			"hint": "La case connue est une partie de la ligne « Carte ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
+			"hint": "La case connue est une partie de la ligne « Carte ». Si tu connaissais le total de cette ligne, quel calcul donnerait cette case ?"
 		}
 	],
 	"testSpecs": [

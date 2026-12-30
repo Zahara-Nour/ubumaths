@@ -10,8 +10,8 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets des deux groupes validés ; 10 modèles neufs en cours d’écriture.
-- **Prochaine action** : écrire les 10 modèles neufs (étape 3).
+- **État** : liste et paquets validés ; 10 modèles neufs écrits et vus à l'écran en local, pas encore en prod.
+- **Prochaine action** : merger la PR des modèles, puis brouillons en prod (David), ids commités ici, migration de rangement.
 - **En attente de David** : rien.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
@@ -115,3 +115,13 @@ paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
 faux de cours), `9bedbaf4`* (diagrammes), `2745226e` et `77d6fedc` (probabilités, chapitre voisin).
 
 **Total : 10 modèles à créer.**
+
+## Étape 3 : les modèles neufs (2026-12-30)
+
+Dossiers `scripts/questions/2de-objectifs-tableaux-croises-effectifs/` (6) et `…-frequences/` (4), écrits par `g1.py` et
+`g2.py` ([dossier](questions/objectifs-2de-tableaux-croises/)). Ne plus relancer ces scripts une fois les `id` écrits.
+
+- Specs vertes, simulation de création : 10 à créer, 0 refus.
+- Essai en base locale : les 34 variations vues au format iPhone, énoncé et correction ; aucune formule ni tableau trop large.
+- Guillemets liés à leur mot par une espace insécable (`commun.py`) : le « » » passait seul à la ligne sur téléphone.
+- Défaut trouvé dans deux modèles publiés de 1re générale (`da6cc44d`, `51fb2b84`) : inscrit au registre des écarts.

@@ -73,12 +73,12 @@
 			],
 			"correction": {
 				"steps": [
-					"On prend toute la ligne « Filles », puis les autres cases de la colonne « Bus ».",
+					"On prend toute la ligne « Filles », puis les autres cases de la colonne « Bus ».",
 					"${{eval:a1+a2+a3}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2+a3+b3}} }$.",
 					"Autre calcul : ${{eval:a1+a2+a3}}+{{eval:a3+b3}}-{{a3}}$, car la case commune est dans les deux totaux."
 				]
 			},
-			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
+			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
 		},
 		{
 			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\n```\n\nLe nombre d'adhérents qui sont juniors **ou** qui font du golf est $?$.",
@@ -140,12 +140,12 @@
 			],
 			"correction": {
 				"steps": [
-					"On prend toute la ligne « Juniors », puis les autres cases de la colonne « Golf ».",
+					"On prend toute la ligne « Juniors », puis les autres cases de la colonne « Golf ».",
 					"${{eval:a1+a2+a3}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2+a3+b3}} }$.",
 					"Autre calcul : ${{eval:a1+a2+a3}}+{{eval:a3+b3}}-{{a3}}$, car la case commune est dans les deux totaux."
 				]
 			},
-			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
+			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
 		},
 		{
 			"statement": "Le tableau donne la répartition des clients d'une agence de voyages selon leur âge et leur destination.\n\n```tableau-croise\nlignes: Moins de 30 ans ; 30 ans et plus\ncolonnes: Mer ; Ville ; Montagne\nMoins de 30 ans = {{a1}} ; {{a2}} ; {{a3}}\n30 ans et plus = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\n```\n\nLe nombre de clients qui ont moins de 30 ans **ou** qui partent à la montagne est $?$.",
@@ -207,12 +207,12 @@
 			],
 			"correction": {
 				"steps": [
-					"On prend toute la ligne « Moins de 30 ans », puis les autres cases de la colonne « Montagne ».",
+					"On prend toute la ligne « Moins de 30 ans », puis les autres cases de la colonne « Montagne ».",
 					"${{eval:a1+a2+a3}}+{{b3}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2+a3+b3}} }$.",
 					"Autre calcul : ${{eval:a1+a2+a3}}+{{eval:a3+b3}}-{{a3}}$, car la case commune est dans les deux totaux."
 				]
 			},
-			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
+			"hint": "« Ou » compte ceux qui vérifient au moins une des deux conditions. Entoure les cases qui conviennent, chacune une seule fois."
 		}
 	],
 	"testSpecs": [

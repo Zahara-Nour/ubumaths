@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On reste sur la ligne « Filles », sans la colonne « Bus ».",
+					"On reste sur la ligne « Filles », sans la colonne « Bus ».",
 					"${{a1}}+{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2}} }$.",
 					"Autre calcul : ${{eval:a1+a2+a3}}-{{a3}}$."
 				]
@@ -140,7 +140,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On reste sur la ligne « Juniors », sans la colonne « Golf ».",
+					"On reste sur la ligne « Juniors », sans la colonne « Golf ».",
 					"${{a1}}+{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2}} }$.",
 					"Autre calcul : ${{eval:a1+a2+a3}}-{{a3}}$."
 				]
@@ -207,7 +207,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On reste sur la ligne « Moins de 30 ans », sans la colonne « Montagne ».",
+					"On reste sur la ligne « Moins de 30 ans », sans la colonne « Montagne ».",
 					"${{a1}}+{{a2}}=\\textcolor{{{color:primary.0}}}{ {{eval:a1+a2}} }$.",
 					"Autre calcul : ${{eval:a1+a2+a3}}-{{a3}}$."
 				]

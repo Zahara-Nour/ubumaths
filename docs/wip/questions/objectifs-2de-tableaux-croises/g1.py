@@ -4,12 +4,9 @@ Paquets validés par David le 2026-12-30 : docs/wip/objectifs-2de-tableaux-crois
 
 Usage : python3 docs/wip/questions/objectifs-2de-tableaux-croises/g1.py scripts/questions/2de-objectifs-tableaux-croises-effectifs
 """
-import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-
-from objectifs_ajustement_commun import EFFECTIFS, croise, ev, gras, ouvrir, poser, rep  # noqa: E402
+from commun import EFFECTIFS, croise, ev, gras, ouvrir, poser, rep
 
 modele = ouvrir(sys.argv[1], EFFECTIFS, ('2',))
 
@@ -129,7 +126,7 @@ modele('O6a-effectifs', T6 % 1, 'Le texte donne seulement des effectifs.', '2-38
            ('Filles externes', rep('x2', (L1, 'Total de la ligne', 'Tu as donné le nombre total de filles : retire les filles internes.'), (C2, 'Total de la colonne', "Tu as donné le nombre total d'externes : on veut seulement les filles."))),
            ('Garçons externes', rep('y2', (L2, 'Total de la ligne', 'Tu as donné le nombre total de garçons : retire les garçons internes.'), (C2, 'Total de la colonne', "Tu as donné le nombre total d'externes : retire les filles externes.")))],
           [f'Garçons internes : ${ev(C1)}-{{{{x1}}}}={gras("y1")}$.', f'Filles externes : ${ev(L1)}-{{{{x1}}}}={gras("x2")}$.',
-           f'Nombre total de garçons : ${ev(N)}-{ev(L1)}={ev(L2)}$.', f'Garçons externes : ${ev(L2)}-{{{{y1}}}}={gras("y2")}$.'], H6),
+           f'Le lycée compte ${ev(N)}-{ev(L1)}={ev(L2)}$ garçons.', f'Garçons externes : ${ev(L2)}-{{{{y1}}}}={gras("y2")}$.'], H6),
     texte(PRATIQUE, f'Un club compte ${ev(L1)}$ majeurs et ${ev(L2)}$ mineurs. Parmi les majeurs, ${{{{x1}}}}$ font de la compétition. Chaque adhérent est soit en compétition, soit en loisir. En tout, ${ev(C2)}$ adhérents sont en loisir.', QUATRE,
           [('Majeurs en loisir', rep('x2', (L1, 'Total de la ligne', 'Tu as donné le nombre total de majeurs : retire ceux qui font de la compétition.'), (C2, 'Total de la colonne', "Tu as donné le nombre total d'adhérents en loisir : on veut seulement les majeurs."))),
            ('Mineurs en loisir', rep('y2', (C2, 'Total de la colonne', "Tu as donné le nombre total d'adhérents en loisir : retire les majeurs."), (L2, 'Total de la ligne', 'Tu as donné le nombre total de mineurs : on veut seulement ceux qui sont en loisir.'))),

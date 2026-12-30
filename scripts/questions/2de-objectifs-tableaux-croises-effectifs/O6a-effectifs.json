@@ -95,7 +95,7 @@
 				"steps": [
 					"Garçons internes : ${{eval:x1+y1}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:y1}} }$.",
 					"Filles externes : ${{eval:x1+x2}}-{{x1}}=\\textcolor{{{color:primary.0}}}{ {{eval:x2}} }$.",
-					"Nombre total de garçons : ${{eval:x1+x2+y1+y2}}-{{eval:x1+x2}}={{eval:y1+y2}}$.",
+					"Le lycée compte ${{eval:x1+x2+y1+y2}}-{{eval:x1+x2}}={{eval:y1+y2}}$ garçons.",
 					"Garçons externes : ${{eval:y1+y2}}-{{y1}}=\\textcolor{{{color:primary.0}}}{ {{eval:y2}} }$.",
 					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{x1}} ; {{x2}}\nGarçons = {{y1}} ; {{y2}}\ncoin: Sexe \\ Régime\n```"
 				]

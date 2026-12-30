@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Pour calculer le pourcentage de la phrase « les filles représentent ${{p}}\\,\\%$ des internes », on divise par le nombre :\n\n```choix\n- d'internes\n- de filles\n- d'élèves du lycée\n- de filles internes\n```",
+			"statement": "Pour calculer le pourcentage de la phrase « les filles représentent ${{p}}\\,\\%$ des internes », on divise par le nombre :\n\n```choix\n- d'internes\n- de filles\n- d'élèves du lycée\n- de filles internes\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -53,7 +53,7 @@
 			"hint": "Cherche de qui la phrase donne une part : le pourcentage est une part de quel groupe ?"
 		},
 		{
-			"statement": "Pour calculer le pourcentage de la phrase « ${{p}}\\,\\%$ des accidents mortels ont lieu la nuit », on divise par le nombre :\n\n```choix\n- d'accidents mortels\n- d'accidents de nuit\n- d'accidents, mortels ou non\n- d'accidents mortels de nuit\n```",
+			"statement": "Pour calculer le pourcentage de la phrase « ${{p}}\\,\\%$ des accidents mortels ont lieu la nuit », on divise par le nombre :\n\n```choix\n- d'accidents mortels\n- d'accidents de nuit\n- d'accidents, mortels ou non\n- d'accidents mortels de nuit\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -92,7 +92,7 @@
 			"hint": "Cherche de qui la phrase donne une part : le pourcentage est une part de quel groupe ?"
 		},
 		{
-			"statement": "Pour calculer le pourcentage de la phrase « chez les fumeurs, ${{p}}\\,\\%$ ont moins de 25 ans », on divise par le nombre :\n\n```choix\n- de fumeurs\n- de personnes de moins de 25 ans\n- de personnes interrogées\n- de fumeurs de moins de 25 ans\n```",
+			"statement": "Pour calculer le pourcentage de la phrase « chez les fumeurs, ${{p}}\\,\\%$ ont moins de 25 ans », on divise par le nombre :\n\n```choix\n- de fumeurs\n- de personnes de moins de 25 ans\n- de personnes interrogées\n- de fumeurs de moins de 25 ans\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -124,14 +124,14 @@
 			],
 			"correction": {
 				"steps": [
-					"« Chez les fumeurs » : la phrase donne une part **des fumeurs**. On divise par leur nombre.",
+					"« Chez les fumeurs » : la phrase donne une part **des fumeurs**. On divise par leur nombre.",
 					"Au numérateur, on met le nombre de fumeurs de moins de 25 ans."
 				]
 			},
 			"hint": "Cherche de qui la phrase donne une part : le pourcentage est une part de quel groupe ?"
 		},
 		{
-			"statement": "Pour calculer le pourcentage de la phrase « les femmes occupent ${{p}}\\,\\%$ des emplois à temps partiel », on divise par le nombre :\n\n```choix\n- d'emplois à temps partiel\n- d'emplois occupés par des femmes\n- d'emplois en tout\n- d'emplois à temps partiel occupés par des femmes\n```",
+			"statement": "Pour calculer le pourcentage de la phrase « les femmes occupent ${{p}}\\,\\%$ des emplois à temps partiel », on divise par le nombre :\n\n```choix\n- d'emplois à temps partiel\n- d'emplois occupés par des femmes\n- d'emplois en tout\n- d'emplois à temps partiel occupés par des femmes\n```",
 			"variables": [
 				{
 					"name": "p",

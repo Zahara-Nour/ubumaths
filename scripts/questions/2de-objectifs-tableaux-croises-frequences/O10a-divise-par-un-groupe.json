@@ -81,7 +81,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+a2}}$ est le nombre de filles : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1}}$ est le nombre de filles internes.",
-					"La phrase est donc « ${{p}}\\,\\%$ des filles sont internes »."
+					"La phrase est donc « ${{p}}\\,\\%$ des filles sont internes »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
@@ -154,7 +154,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+b1}}$ est le nombre d'internes : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1}}$ est le nombre de filles internes.",
-					"La phrase est donc « ${{p}}\\,\\%$ des internes sont des filles »."
+					"La phrase est donc « ${{p}}\\,\\%$ des internes sont des filles »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
@@ -227,7 +227,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+b1}}$ est le nombre de foyers qui trient : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1}}$ est le nombre de foyers en maison qui trient.",
-					"La phrase est donc « ${{p}}\\,\\%$ des foyers qui trient vivent en maison »."
+					"La phrase est donc « ${{p}}\\,\\%$ des foyers qui trient vivent en maison »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
@@ -300,7 +300,7 @@
 				"steps": [
 					"Au dénominateur, ${{eval:a1+a2}}$ est le nombre de majeurs : le pourcentage est une part de ce groupe.",
 					"Au numérateur, ${{eval:a1}}$ est le nombre de majeurs en compétition.",
-					"La phrase est donc « ${{p}}\\,\\%$ des majeurs font de la compétition »."
+					"La phrase est donc « ${{p}}\\,\\%$ des majeurs font de la compétition »."
 				]
 			},
 			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
