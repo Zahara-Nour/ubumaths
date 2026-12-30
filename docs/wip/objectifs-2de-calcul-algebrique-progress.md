@@ -8,22 +8,23 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29._
+_Mis à jour le 2026-12-30._
 
 - **État** : étapes 1 et 2 validées par David le 2026-12-29. Étape 3 : les 96 modèles neufs sont écrits, six dossiers
   `scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/` (puissances 21, racines 16, fractions 16, developper 16,
   formules 17, python 10), créés par les scripts `docs/wip/questions/objectifs-2de-calcul-algebrique/g1.py` à `g6.py`.
 - **Essai fait en base locale** (2026-12-29) : 96 modèles joués, une réponse juste et une fausse, bien jugés ; 213
   variations photographiées au format téléphone, débordements mesurés sur toutes ; une cinquantaine regardées une à une.
-- **PR #4858 mergée** (2026-12-29) : les 96 modèles sont sur `main`, aucun en prod. Simulation en prod : 96 à créer.
-- **Prochaine action** : quand les brouillons sont créés, commiter les ids écrits dans les fichiers de ce worktree, générer
-  la migration de rangement (couvrir-un-niveau.md § 6), PR, puis relecture dans `/dev/modeles`, publication, étape 4.
-- **En attente de David** : lancer la création des brouillons en prod (il tape `!` puis) :
-  `for d in puissances racines fractions developper formules python; do pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-objectifs-2de-calcul-algebrique/scripts/questions/2de-objectifs-calcul-algebrique-$d --publier || break; done`
+- **PR #4858 mergée** (2026-12-29) : les 96 modèles sont sur `main`. **Brouillons créés en prod par David** le 2026-12-30,
+  ids écrits dans les 96 fichiers.
+- **Migration de rangement** générée : `20261230063412_questions_2de_objectifs_calcul_algebrique_rangement_tags.sql`.
+- **Prochaine action** : merger la PR de rangement, `db:migrate` (lister avant), vérifier en prod, donner à David les
+  adresses de relecture `/dev/modeles`, puis publication (David) et étape 4.
+- **En attente de David** : rien avant la relecture.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
-  Un modèle se corrige dans son script `gN.py`, puis se régénère (jamais dans le JSON seul, tant qu'il n'a pas d'id).
+  Les modèles ont leur id : **ne plus lancer les `gN.py`** (l'id serait effacé), corriger dans le JSON.
   `exactReduced` accepte l'énoncé recopié. `√A/√6` pour `√(A/6)` est refusé par le moteur (V442) : consigne « avec une
   seule racine carrée » dans `O28d`.
   Contrôles du lot : `verifier.ts` (specs, tirages), `entiers.ts` (réponse entière là où l'on demande une fraction),
