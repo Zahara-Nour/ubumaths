@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets validés ; les 60 modèles sont écrits et vérifiés (simulation verte), pas encore en base.
-- **Prochaine action** : brouillons créés par David, `id` commités, migration de rangement, PR.
-- **En attente de David** : créer les brouillons des cinq dossiers `scripts/questions/2de-objectifs-equations-*`.
+- **État** : 60 modèles créés en brouillon par David (`id` commités) ; migration de rangement `20261230123507` écrite, testée.
+- **Prochaine action** : PR mergée → `db:migrate`, vérifier nœuds et tags en prod, puis relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant la relecture.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
