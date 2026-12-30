@@ -57,44 +57,6 @@
 			]
 		},
 		{
-			"id": "1bcfbfe9-8c37-4798-929e-418523808874",
-			"title": "2nde · Proportions et pourcentages · Applications",
-			"series_type": "applications",
-			"notion": "Pourcentages",
-			"notion_node_id": "3a5aebf2-a60c-4c61-8eff-5e692e19ccea",
-			"group_name": "Proportions et pourcentages",
-			"part_name": "Proportions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Écrire une proportion sous une autre forme",
-					"templateId": "23751c95-61ce-4e06-b77d-141b91f38307",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [4, 5, 6, 7]
-				},
-				{
-					"modele": "Effectifs, proportions et pourcentages",
-					"templateId": "5b3bef9f-f2b0-49e0-8b15-9ef7d19c9c4b",
-					"quantity": 3,
-					"delay": 0,
-					"variations": [3, 4, 5, 6, 7]
-				},
-				{
-					"modele": "Comparer des proportions écrites sous des formes différentes",
-					"templateId": "7650255d-9d11-4747-b1e3-d0c7c874c55d",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Calculer le tout connaissant une partie",
-					"templateId": "39b4823d-0241-408b-b04e-1fb6620b1951",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "e2a66d7a-af1b-40a1-acd7-e9db3a26dee7",
 			"title": "2nde · Pourcentage de pourcentage · Cours",
 			"series_type": "course",
@@ -116,31 +78,6 @@
 					"quantity": 1,
 					"delay": 0,
 					"variations": [5]
-				}
-			]
-		},
-		{
-			"id": "ef0254f6-1d89-48d2-9aef-adc45d2adb36",
-			"title": "2nde · Pourcentage de pourcentage · Applications",
-			"series_type": "applications",
-			"notion": "calculs de pourcentages",
-			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
-			"group_name": "Pourcentage de pourcentage",
-			"part_name": "Proportions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Pourcentage d'un pourcentage",
-					"templateId": "11f91d46-82c7-4dca-8812-e85b7bd93ae2",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 3, 4]
-				},
-				{
-					"modele": "Pourcentages de pourcentages : effectifs",
-					"templateId": "afbfa8c6-ad87-40ed-83e9-2e29cec24480",
-					"quantity": 2,
-					"delay": 0
 				}
 			]
 		},
@@ -262,74 +199,6 @@
 			]
 		},
 		{
-			"id": "562f878e-f1f3-4272-a392-319118b8900b",
-			"title": "2nde · Comparer par une différence ou un rapport · Applications",
-			"series_type": "applications",
-			"notion": "comparaison et encadrement",
-			"notion_node_id": "2472a2e3-5807-4054-848d-8030f45ce821",
-			"group_name": "Comparer par une différence ou un rapport",
-			"part_name": "Évolutions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Comparer deux nombres par leur différence",
-					"templateId": "9660771f-b3e2-47ad-8f11-9afc4a0f3927",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Comparer deux nombres positifs par leur rapport",
-					"templateId": "d8b9e814-6dd9-4719-bc1f-a14d1bbfcdc2",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 3]
-				},
-				{
-					"modele": "Comparer deux fractions",
-					"templateId": "3326ea25-4329-40a9-a3e9-536de7abbb47",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [4]
-				}
-			]
-		},
-		{
-			"id": "e5aebc8d-2976-471e-98f9-b49b5c0889b9",
-			"title": "2nde · Comparer par une différence ou un rapport · Problèmes",
-			"series_type": "problems",
-			"notion": "comparaison et encadrement",
-			"notion_node_id": "2472a2e3-5807-4054-848d-8030f45ce821",
-			"group_name": "Comparer par une différence ou un rapport",
-			"part_name": "Évolutions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Comparer deux quantités par leur différence",
-					"templateId": "5ffcde13-e2e7-43a6-8cfb-0004e7f2295d",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Comparer deux quantités par leur rapport",
-					"templateId": "313ae1a2-1bfb-4da6-bcdd-8487bc4a84a2",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Interpréter une différence",
-					"templateId": "52516a54-40e9-48e9-ac86-8a91d388dd46",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Interpréter un rapport",
-					"templateId": "1d25a492-f7c9-4108-bbf7-5fbd512c0813",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "2a0071b0-7139-4699-9a51-b961e6356c9f",
 			"title": "2nde · Variation absolue, coefficient multiplicateur, taux · Cours",
 			"series_type": "course",
@@ -380,100 +249,6 @@
 					"templateId": "8dbdf966-4bb8-4e7b-aac8-1333172cfb8f",
 					"quantity": 2,
 					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "06253fa2-fbb8-4ded-bbd6-6a7d7c774f9a",
-			"title": "2nde · Variation absolue, coefficient multiplicateur, taux · Applications",
-			"series_type": "applications",
-			"notion": "variations en pourcentage",
-			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
-			"group_name": "Variation absolue, coefficient multiplicateur, taux",
-			"part_name": "Évolutions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Trouver le coefficient multiplicateur",
-					"templateId": "e12e58cb-1630-4bfe-bb43-5726c325a918",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Trouver le coefficient multiplicateur",
-					"templateId": "d98aa53a-2a3f-4c2f-b702-9abbc5065e6a",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Trouver le pourcentage d'augmentation",
-					"templateId": "2562438e-4ad7-4c95-b9a4-0b3534ceaed0",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Trouver le pourcentage de diminution",
-					"templateId": "e05bb79b-f304-4bab-a856-ee73b5a20e6a",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Variation absolue d'une grandeur",
-					"templateId": "de146ac1-f0fb-413c-996e-3132a1f02f7e",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [0]
-				},
-				{
-					"modele": "Calculer un taux d'évolution entre deux valeurs",
-					"templateId": "60fbf773-c98e-4f82-bd47-62a8e175b0c5",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [0, 1, 2, 3]
-				},
-				{
-					"modele": "Appliquer une évolution en pourcentage",
-					"templateId": "c4372fd8-eb9d-4d62-a01a-7ab7618eed4b",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Retrouver la valeur initiale avant une évolution",
-					"templateId": "1c443c35-ef93-4dc5-8635-b7ddcea32b77",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "bfac8740-a2b9-45f7-8791-da0247f6adf7",
-			"title": "2nde · Variation absolue, coefficient multiplicateur, taux · Problèmes",
-			"series_type": "problems",
-			"notion": "variations en pourcentage",
-			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
-			"group_name": "Variation absolue, coefficient multiplicateur, taux",
-			"part_name": "Évolutions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Lire un taux d'évolution sur un graphique",
-					"templateId": "45c55dcc-182d-468a-8c08-d0aef417b62a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Variation absolue d'une grandeur",
-					"templateId": "de146ac1-f0fb-413c-996e-3132a1f02f7e",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1]
-				},
-				{
-					"modele": "Calculer un taux d'évolution entre deux valeurs",
-					"templateId": "60fbf773-c98e-4f82-bd47-62a8e175b0c5",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [4, 5]
 				}
 			]
 		},
@@ -536,48 +311,6 @@
 					"quantity": 1,
 					"delay": 0,
 					"variations": [1, 2]
-				}
-			]
-		},
-		{
-			"id": "a27f73b0-6bc8-459a-b2b0-a28d111aba80",
-			"title": "2nde · Évolutions successives et réciproque · Applications",
-			"series_type": "applications",
-			"notion": "évolutions successives et réciproque",
-			"notion_node_id": "c47307d0-fbf8-4a46-8a13-0dea9356ed95",
-			"group_name": "Évolutions successives et réciproque",
-			"part_name": "Évolutions",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Coefficients multiplicateurs successifs",
-					"templateId": "2dec310f-86f4-4fc3-9c74-656ed4ac1299",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Composer deux évolutions successives",
-					"templateId": "36abc642-aa7a-44a2-8597-4246fc62069c",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Coefficient multiplicateur réciproque",
-					"templateId": "7a763528-d666-4d02-95ed-7fff218b9b7b",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Trouver le taux d'évolution réciproque",
-					"templateId": "bbd511cb-73fe-4b91-9b50-06d001f5b666",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Coefficient multiplicateur d'une évolution répétée",
-					"templateId": "8b59ca4b-9a09-49df-a10c-4f3772176d46",
-					"quantity": 2,
-					"delay": 0
 				}
 			]
 		},
