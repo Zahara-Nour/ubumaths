@@ -1,16 +1,19 @@
 ---
 title: Objectifs de « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
 date: 2026-12-30
-status: étape 2, paquets
+status: étape 4, fichier des objectifs prêt
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : liste de 11 objectifs et paquets du premier groupe validés ; paquets du second groupe proposés. 0 modèle à créer.
-- **Prochaine action** : après la validation, générer `scripts/objectifs/chapitres/T_COMP-convexite.json` (étape 4 ; pas d'étape 3).
-- **En attente de David** : validation 2, groupe « Lire et interpréter la convexité ».
+- **État** : liste et paquets validés ; `scripts/objectifs/chapitres/T_COMP-convexite.json` fait (11 objectifs, 50 modèles, tous
+  publiés, aucun neuf), simulation contre la prod verte.
+- **Prochaine action** : une fois la PR mergée et les objectifs écrits, vérifier en base ; puis étape 5, retrait des séries.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier` depuis le dépôt principal ; puis valider le retrait de
+  quatre séries (les trois « Applications » et « Convexité en situation · Problèmes »). Sans cette dernière, la courbe de Lorenz
+  (`fdbc6cb0`) ne reste que dans le Bilan.
 - **Pièges** : presque tous les modèles servent aussi à la Tle spé, dont le chapitre a une classe liée : ne pas les modifier
   sur place. Le logarithme est déjà vu (chapitre 4) : il est permis ici, contrairement à la Tle spé.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-convexite`, branche `feat/objectifs-tcomp-convexite`.
@@ -85,7 +88,7 @@ viennent des objectifs de Tle spé (chapitres « convexité » et « logarithme 
    - Me tester : `1eeac545` (degré 3), `411dfa4c` (f″ s'annule deux fois, un seul changement de signe), `78a5543a` (avec une
      exponentielle), `b1708009` (avec ln).
 
-**Lire et interpréter la convexité : proposé le 2026-12-30, à valider.** Aucun modèle à créer. Paquets identiques à ceux de la Tle spé
+**Lire et interpréter la convexité : validé par David le 2026-12-30.** Aucun modèle à créer. Paquets identiques à ceux de la Tle spé
 (objectifs 15 à 20 et 23), variations relues : tout est au programme de complémentaires, ni sinus ni cosinus dans un énoncé.
 
 5. Courbe de f
