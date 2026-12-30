@@ -10,10 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets validés ; les 16 modèles neufs sont en brouillon en prod, rangés et tagués (PR 4908, migration
-  appliquée). Le fichier des objectifs se génère : essai fait, 31 objectifs, 16 neufs tous utilisés, seul refus « pas publié ».
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, simuler `publier-lot.ts`.
-- **En attente de David** : la relecture des 16 brouillons, adresses dans « Relecture des 16 brouillons ».
+- **État** : les 16 modèles neufs sont relus et publiés (David, 2026-12-30). `scripts/objectifs/chapitres/T_COMP-binomiale.json` est
+  généré : 31 objectifs, 127 modèles, simulation verte.
+- **Prochaine action** : merger la PR du fichier, faire lancer l'écriture par David, vérifier en base ; puis étape 5 (retrait des
+  séries en double) : `seriesRemplacees` est vide tant que David n'a pas choisi.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-binomiale.json --publier`
+  depuis le dépôt principal à jour.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale-fichier`, branche `feat/objectifs-tcomp-binomiale-fichier`.
@@ -255,7 +257,7 @@ relancer ces scripts une fois les `id` écrits.
 - À regarder pendant la relecture : O22a pose P(X ≤ 2), mais aussi P(X ≥ 4) et P(2 ≤ X ≤ 4).
 - Revue de sécurité de la migration de rangement : rien de bloquant.
 
-## Relecture des 16 brouillons
+## Relecture des 16 brouillons (validée par David le 2026-12-30, puis publiés : 7 + 4 + 5)
 
 `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~<branche>` :
 
@@ -263,7 +265,7 @@ relancer ces scripts une fois les `id` écrits.
 - Dénombrement (n° 13), 1 : `069f81b0-ec73-461e-85e4-9759baa37bb2`
 - Ensembles (n° 1), 1 : `9bf01295-e760-4f2d-9054-55abe581a376`
 
-## Étape 4 : préparée
+## Étape 4 : le fichier des objectifs
 
 [`gen-objectifs.mts`](questions/objectifs-tcomp-binomiale/gen-objectifs.mts) `<racine> <sortie>` écrit
 `scripts/objectifs/chapitres/T_COMP-binomiale.json`. Il met d'office les séries Applications et Problèmes dans
