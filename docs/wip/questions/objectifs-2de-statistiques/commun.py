@@ -84,14 +84,26 @@ def classes(valeurs):
     return [(borne(i), borne(i + 1), v) for i, v in enumerate(valeurs)]
 
 
-def choix_figures(options):
-    """Choix de graphiques, mélangés : quatre accents graves au dehors, contenu en retrait de deux espaces."""
-    return '````choix\n' + '\n'.join('- ' + o for o in options) + '\n````'
+def trois_figures(kind, axes, p, ordres, description):
+    """Trois graphiques l'un sous l'autre (dans les propositions, ils sont coupés à droite sur téléphone).
+
+    `ordres` : l'ordre des classes du bon graphique, puis des deux mauvais ; `o` (0, 1 ou 2) est la place du bon.
+    Variables à ajouter : TROIS_PLACES. Réponses fausses : (o + 1) mod 3, puis (o + 2) mod 3.
+    """
+    blocs = []
+    for j in range(3):
+        valeurs = ['{{if:g%d==0|{{%s%d}}|{{if:g%d==1|{{%s%d}}|{{%s%d}}}}}}' % (j, p, a, j, p, b, p, c) for a, b, c in zip(*ordres)]
+        blocs.append(figure(kind, axes, classes(valeurs), description + ' : ' + ' ; '.join(valeurs) + '.', titre=f'Graphique {j + 1}', petite=True))
+    return '\n\n'.join(blocs)
+
+
+TROIS_PLACES = [var('o', '0|1|2')] + [var(f'g{j}', f'eval:mod({j}-o+3,3)') for j in range(3)]
+GRAPHIQUES = choix(['le graphique 1', 'le graphique 2', 'le graphique 3'], melanger=False)
 
 
 # Niveau et régularité : quatre phrases dans un ordre fixe, indice 2·(niveau : 0 = A) + (régularité : 0 = A)
 def quatre(meilleur, regulier, a, b):
-    return choix([f'{meilleur} : {x} ; {regulier} : {y}' for x in (a, b) for y in (a, b)], melanger=False)
+    return choix([f'{meilleur}\u00a0: {x}\u00a0; {regulier}\u00a0: {y}' for x in (a, b) for y in (a, b)], melanger=False)
 
 
 def case_quatre(niveau, regularite, message_niveau, message_regularite):

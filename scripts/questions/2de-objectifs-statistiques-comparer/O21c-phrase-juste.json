@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un résumé des notes sur $60$ de deux classes.\n\n| Série | $Q_1$ | Médiane | $Q_3$ |\n| --- | --- | --- | --- |\n| la classe A | ${{qa}}$ | ${{me}}$ | ${{ta}}$ |\n| la classe B | ${{qb}}$ | ${{mb}}$ | ${{tb}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- meilleure médiane : la classe A ; notes les plus regroupées : la classe A\n- meilleure médiane : la classe A ; notes les plus regroupées : la classe B\n- meilleure médiane : la classe B ; notes les plus regroupées : la classe A\n- meilleure médiane : la classe B ; notes les plus regroupées : la classe B\n```",
+			"statement": "Voici un résumé des notes sur $60$ de deux classes.\n\n| Série | $Q_1$ | Médiane | $Q_3$ |\n| --- | --- | --- | --- |\n| la classe A | ${{qa}}$ | ${{me}}$ | ${{ta}}$ |\n| la classe B | ${{qb}}$ | ${{mb}}$ | ${{tb}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- meilleure médiane : la classe A ; notes les plus regroupées : la classe A\n- meilleure médiane : la classe A ; notes les plus regroupées : la classe B\n- meilleure médiane : la classe B ; notes les plus regroupées : la classe A\n- meilleure médiane : la classe B ; notes les plus regroupées : la classe B\n```",
 			"variables": [
 				{
 					"name": "u",
@@ -97,7 +97,7 @@
 			"hint": "Compare les médianes pour le niveau, puis les écarts interquartiles pour la dispersion."
 		},
 		{
-			"statement": "Voici un résumé du nombre de clients par heure dans deux magasins.\n\n| Série | $Q_1$ | Médiane | $Q_3$ |\n| --- | --- | --- | --- |\n| le magasin A | ${{qa}}$ | ${{me}}$ | ${{ta}}$ |\n| le magasin B | ${{qb}}$ | ${{mb}}$ | ${{tb}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus de clients en général : le magasin A ; activité la plus régulière : le magasin A\n- le plus de clients en général : le magasin A ; activité la plus régulière : le magasin B\n- le plus de clients en général : le magasin B ; activité la plus régulière : le magasin A\n- le plus de clients en général : le magasin B ; activité la plus régulière : le magasin B\n```",
+			"statement": "Voici un résumé du nombre de clients par heure dans deux magasins.\n\n| Série | $Q_1$ | Médiane | $Q_3$ |\n| --- | --- | --- | --- |\n| le magasin A | ${{qa}}$ | ${{me}}$ | ${{ta}}$ |\n| le magasin B | ${{qb}}$ | ${{mb}}$ | ${{tb}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus de clients en général : le magasin A ; activité la plus régulière : le magasin A\n- le plus de clients en général : le magasin A ; activité la plus régulière : le magasin B\n- le plus de clients en général : le magasin B ; activité la plus régulière : le magasin A\n- le plus de clients en général : le magasin B ; activité la plus régulière : le magasin B\n```",
 			"variables": [
 				{
 					"name": "u",

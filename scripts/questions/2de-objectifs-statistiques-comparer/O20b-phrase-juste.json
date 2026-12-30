@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un résumé des notes de deux élèves.\n\n| Élève | Moyenne | Écart type |\n| --- | --- | --- |\n| Lina | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| Marius | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- meilleur niveau : Lina ; notes les plus régulières : Lina\n- meilleur niveau : Lina ; notes les plus régulières : Marius\n- meilleur niveau : Marius ; notes les plus régulières : Lina\n- meilleur niveau : Marius ; notes les plus régulières : Marius\n```",
+			"statement": "Voici un résumé des notes de deux élèves.\n\n| Élève | Moyenne | Écart type |\n| --- | --- | --- |\n| Lina | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| Marius | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- meilleur niveau : Lina ; notes les plus régulières : Lina\n- meilleur niveau : Lina ; notes les plus régulières : Marius\n- meilleur niveau : Marius ; notes les plus régulières : Lina\n- meilleur niveau : Marius ; notes les plus régulières : Marius\n```",
 			"variables": [
 				{
 					"name": "u",
@@ -81,7 +81,7 @@
 			"hint": "Compare d'abord les moyennes, puis les écarts types : que veut dire un petit écart type ?"
 		},
 		{
-			"statement": "Voici un résumé des points marqués à chaque match par deux équipes.\n\n| Équipe | Moyenne | Écart type |\n| --- | --- | --- |\n| l'équipe A | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| l'équipe B | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus de points en moyenne : l'équipe A ; la plus régulière : l'équipe A\n- le plus de points en moyenne : l'équipe A ; la plus régulière : l'équipe B\n- le plus de points en moyenne : l'équipe B ; la plus régulière : l'équipe A\n- le plus de points en moyenne : l'équipe B ; la plus régulière : l'équipe B\n```",
+			"statement": "Voici un résumé des points marqués à chaque match par deux équipes.\n\n| Équipe | Moyenne | Écart type |\n| --- | --- | --- |\n| l'équipe A | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| l'équipe B | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus de points en moyenne : l'équipe A ; la plus régulière : l'équipe A\n- le plus de points en moyenne : l'équipe A ; la plus régulière : l'équipe B\n- le plus de points en moyenne : l'équipe B ; la plus régulière : l'équipe A\n- le plus de points en moyenne : l'équipe B ; la plus régulière : l'équipe B\n```",
 			"variables": [
 				{
 					"name": "u",

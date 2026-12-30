@@ -17,7 +17,7 @@ def code(*lignes):
 
 DEF = 'def f(a, b, c, d):'
 MOYENNE4 = code(DEF, '    s = a + b + c + d', '    return s / 4')
-ECART = [DEF, '    m = (a + b + c + d) / 4', '    s = (a - m)**2 + (b - m)**2', '    s = s + (c - m)**2 + (d - m)**2']
+ECART = [DEF, '    m = (a + b + c + d) / 4', '    s = (a - m)**2', '    s = s + (b - m)**2', '    s = s + (c - m)**2', '    s = s + (d - m)**2']
 INTRO = 'On considère cette fonction Python.\n\n'
 
 # --- Objectif 24 : dire ce que calcule une fonction -----------------------------------------------------------------

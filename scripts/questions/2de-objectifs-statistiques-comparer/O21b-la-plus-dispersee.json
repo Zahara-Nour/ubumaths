@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici les quartiles des durées d'attente, en minutes, dans deux gares.\n\n| Série | $Q_1$ | $Q_3$ |\n| --- | --- | --- |\n| la gare A | ${{eval:(1-w)*p+w*q}}$ | ${{eval:(1-w)*t+w*z}}$ |\n| la gare B | ${{eval:w*p+(1-w)*q}}$ | ${{eval:w*t+(1-w)*z}}$ |\n\nÉcart interquartile pour la gare A : $?$.\n\nÉcart interquartile pour la gare B : $?$.\n\nLes durées sont les plus dispersées dans :\n\n```choix\nmelanger: non\n- la gare A\n- la gare B\n```",
+			"statement": "Voici les quartiles des durées d'attente, en minutes, dans deux gares.\n\n| Série | $Q_1$ | $Q_3$ |\n| --- | --- | --- |\n| la gare A | ${{eval:(1-w)*p+w*q}}$ | ${{eval:(1-w)*t+w*z}}$ |\n| la gare B | ${{eval:w*p+(1-w)*q}}$ | ${{eval:w*t+(1-w)*z}}$ |\n\nÉcart interquartile pour la gare A : $?$.\n\nÉcart interquartile pour la gare B : $?$.\n\nLes durées sont les plus dispersées dans :\n\n```choix\nmelanger: non\n- la gare A\n- la gare B\n```",
 			"variables": [
 				{
 					"name": "w",
@@ -92,7 +92,7 @@
 			"hint": "L'écart interquartile est la distance entre les deux quartiles."
 		},
 		{
-			"statement": "Voici les quartiles des âges, en années, des adhérents de deux clubs.\n\n| Série | $Q_1$ | $Q_3$ |\n| --- | --- | --- |\n| le club A | ${{eval:(1-w)*p+w*q}}$ | ${{eval:(1-w)*t+w*z}}$ |\n| le club B | ${{eval:w*p+(1-w)*q}}$ | ${{eval:w*t+(1-w)*z}}$ |\n\nÉcart interquartile pour le club A : $?$.\n\nÉcart interquartile pour le club B : $?$.\n\nLes âges sont les plus dispersés dans :\n\n```choix\nmelanger: non\n- le club A\n- le club B\n```",
+			"statement": "Voici les quartiles des âges, en années, des adhérents de deux clubs.\n\n| Série | $Q_1$ | $Q_3$ |\n| --- | --- | --- |\n| le club A | ${{eval:(1-w)*p+w*q}}$ | ${{eval:(1-w)*t+w*z}}$ |\n| le club B | ${{eval:w*p+(1-w)*q}}$ | ${{eval:w*t+(1-w)*z}}$ |\n\nÉcart interquartile pour le club A : $?$.\n\nÉcart interquartile pour le club B : $?$.\n\nLes âges sont les plus dispersés dans :\n\n```choix\nmelanger: non\n- le club A\n- le club B\n```",
 			"variables": [
 				{
 					"name": "w",

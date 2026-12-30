@@ -39,11 +39,11 @@ def couple(texte, juste):
                ['La médiane et l\'écart interquartile changent très peu quand quelques valeurs sont très grandes.' if juste else 'La moyenne et l\'écart type tiennent compte de toutes les valeurs.'], H19B)
 
 
-FIN = '\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit :'
+FIN = '\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit\u00a0:'
 modele('O19c-valeurs-tres-grandes', 'Choisir les indicateurs pour comparer deux séries : cas 2', 'Choisir un couple d\'indicateurs quand quelques valeurs sont très grandes.', '2-483',
        [couple('On compare les salaires de deux entreprises. Dans chacune, deux dirigeants gagnent dix fois plus que les autres.' + FIN, 1),
         couple('On compare le prix des maisons de deux communes. Dans l\'une d\'elles, il y a trois châteaux.' + FIN, 1),
-        couple('On compare les notes de deux classes. Aucune note n\'est très éloignée des autres, et on veut que chaque note compte dans la comparaison.\n\nPour comparer les niveaux et les dispersions, on choisit :', 0)], [{}, {}, {}], delay=45)
+        couple('On compare les notes de deux classes. Aucune note n\'est très éloignée des autres, et on veut que chaque note compte dans la comparaison.\n\nPour comparer les niveaux et les dispersions, on choisit\u00a0:', 0)], [{}, {}, {}], delay=45)
 
 # --- Objectif 20 : moyenne et écart type ----------------------------------------------------------------------------
 NR = [var('u', '0|1'), var('r', '0|1')]
@@ -97,8 +97,8 @@ def ecarts(contexte, a, b, fin):
 
 
 modele('O21b-la-plus-dispersee', 'Comparer deux séries avec la médiane et l\'écart interquartile : cas 1', 'Calculer les écarts, puis trouver la série la plus dispersée.', '2-483',
-       [ecarts('Voici les quartiles des durées d\'attente, en minutes, dans deux gares.', 'la gare A', 'la gare B', 'Les durées sont les plus dispersées dans :'),
-        ecarts('Voici les quartiles des âges, en années, des adhérents de deux clubs.', 'le club A', 'le club B', 'Les âges sont les plus dispersés dans :')],
+       [ecarts('Voici les quartiles des durées d\'attente, en minutes, dans deux gares.', 'la gare A', 'la gare B', 'Les durées sont les plus dispersées dans\u00a0:'),
+        ecarts('Voici les quartiles des âges, en années, des adhérents de deux clubs.', 'le club A', 'le club B', 'Les âges sont les plus dispersés dans\u00a0:')],
        [{'w': 0, 'p': 12, 'g': 18, 'y': 8, 's': 5}, {'w': 1, 'p': 20, 'g': 20, 'y': 10, 's': 6}], delay=90)
 
 IQ = [var('me', '20..40'), var('dm', '2..5'), var('mb', 'eval:me+(2*u-1)*dm'), var('g', '3..6'), var('k', '4..7'), var('l', '3..6'),
@@ -191,15 +191,15 @@ def sept(kind, axes, noms, extra, conditions, questions, etapes, hint, contexte)
 
 HI = [var('s1', '2..3'), var('s2', '4..5'), var('s3', '5..6'), var('p2', '3..4'), var('p3', 'eval:s3+2*s2+2*s1-2*p2')]
 modele('O23a-deux-histogrammes', 'Comparer deux séries à partir de leurs graphiques : cas 1', 'Deux histogrammes.', '2-484',
-       [sept('histogramme', 'Durée (min) ; Effectif', n, HI, ['p3 >= s3+2'], (q, 'Repère sur l\'axe horizontal où se trouve le centre de chaque histogramme : sa hauteur ne dit rien du niveau.', 'Les durées sont les plus dispersées pour :', 'Regarde combien de classes sont occupées : des rectangles étalés veulent dire des valeurs dispersées.'),
+       [sept('histogramme', 'Durée (min) ; Effectif', n, HI, ['p3 >= s3+2'], (q, 'Repère sur l\'axe horizontal où se trouve le centre de chaque histogramme : sa hauteur ne dit rien du niveau.', 'Les durées sont les plus dispersées pour\u00a0:', 'Regarde combien de classes sont occupées : des rectangles étalés veulent dire des valeurs dispersées.'),
              lambda a, b: ['L\'histogramme centré le plus à droite : {{if:u==0|%s|%s}}.' % (a, b), 'L\'histogramme qui occupe cinq classes, contre trois pour l\'autre, a les valeurs les plus dispersées : {{if:w==1|%s|%s}}.' % (a, b)],
              'Regarde d\'abord l\'axe horizontal : où chaque histogramme est-il centré, et sur combien de classes s\'étale-t-il ?', ctx)
-        for n, q, ctx in ((['la ligne A', 'la ligne B'], 'En moyenne, les trajets sont les plus longs pour :', 'Voici la durée des trajets sur deux lignes de bus.'), (['le groupe A', 'le groupe B'], 'En moyenne, les séances sont les plus longues pour :', 'Voici la durée des séances de sport de deux groupes.'))],
+        for n, q, ctx in ((['la ligne A', 'la ligne B'], 'En moyenne, les trajets sont les plus longs pour\u00a0:', 'Voici la durée des trajets sur deux lignes de bus.'), (['le groupe A', 'le groupe B'], 'En moyenne, les séances sont les plus longues pour\u00a0:', 'Voici la durée des séances de sport de deux groupes.'))],
        [{'x0': 0, 'h': 10, 'u': 1, 'w': 1, 's1': 2, 's2': 4, 's3': 6, 'p2': 4}, {'x0': 10, 'h': 5, 'u': 0, 'w': 0, 's1': 3, 's2': 5, 's3': 5, 'p2': 3}], delay=75)
 PO = [var('s1', '10|15'), var('s2', '20'), var('s3', 'eval:60-2*s1'), var('p2', '10|15|20'), var('p3', 'eval:100-2*p2')]
 modele('O23b-deux-polygones', 'Comparer deux séries à partir de leurs graphiques : cas 2', 'Deux polygones des fréquences cumulées.', '2-484',
-       [sept('frequences-cumulees', 'Durée (min) ; Fréquence cumulée', n, PO, [], (q, 'Lis chaque médiane : pars de la moitié sur l\'axe vertical, rejoins le polygone, puis descends.', 'L\'écart interquartile est le plus grand pour :', 'Lis les deux quartiles sur chaque polygone : plus il monte vite, plus les valeurs sont regroupées.'),
+       [sept('frequences-cumulees', 'Durée (min) ; Fréquence cumulée', n, PO, [], (q, 'Lis chaque médiane : pars de la moitié sur l\'axe vertical, rejoins le polygone, puis descends.', 'L\'écart interquartile est le plus grand pour\u00a0:', 'Lis les deux quartiles sur chaque polygone : plus il monte vite, plus les valeurs sont regroupées.'),
              lambda a, b: ['Médianes lues à l\'ordonnée $50\\,\\%%$ : la plus grande est pour {{if:u==0|%s|%s}}.' % (a, b), 'Entre les ordonnées $25\\,\\%%$ et $75\\,\\%%$, un polygone monte moins vite, son écart interquartile est le plus grand : {{if:w==1|%s|%s}}.' % (a, b)],
              'Lis la médiane et les quartiles sur chaque polygone, à partir de l\'axe vertical.', ctx)
-        for n, q, ctx in ((['la ligne A', 'la ligne B'], 'La durée médiane est la plus grande pour :', 'Voici la durée des trajets sur deux lignes de bus.'), (['le groupe A', 'le groupe B'], 'La durée médiane est la plus grande pour :', 'Voici la durée des séances de sport de deux groupes.'))],
+        for n, q, ctx in ((['la ligne A', 'la ligne B'], 'La durée médiane est la plus grande pour\u00a0:', 'Voici la durée des trajets sur deux lignes de bus.'), (['le groupe A', 'le groupe B'], 'La durée médiane est la plus grande pour\u00a0:', 'Voici la durée des séances de sport de deux groupes.'))],
        [{'x0': 0, 'h': 10, 'u': 1, 'w': 1, 's1': 10, 's2': 20, 'p2': 15}, {'x0': 10, 'h': 5, 'u': 0, 'w': 0, 's1': 15, 's2': 20, 'p2': 20}], delay=90)

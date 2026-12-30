@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2 + (b - m)**2\n    s = s + (c - m)**2 + (d - m)**2\n    return sqrt(s / 4)\n```\n\nElle renvoie :\n\n```choix\nmelanger: non\n- la moyenne des quatre valeurs\n- l'écart type des quatre valeurs\n- le carré de leur écart type\n- la somme des carrés des écarts à la moyenne\n```",
+			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2\n    s = s + (b - m)**2\n    s = s + (c - m)**2\n    s = s + (d - m)**2\n    return sqrt(s / 4)\n```\n\nElle renvoie :\n\n```choix\nmelanger: non\n- la moyenne des quatre valeurs\n- l'écart type des quatre valeurs\n- le carré de leur écart type\n- la somme des carrés des écarts à la moyenne\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -47,7 +47,7 @@
 			"hint": "Lis la ligne qui commence par `return` : que contient chaque variable à ce moment-là ?"
 		},
 		{
-			"statement": "On considère cette fonction Python.\n\n```python\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2 + (b - m)**2\n    s = s + (c - m)**2 + (d - m)**2\n    return s / 4\n```\n\nElle renvoie :\n\n```choix\nmelanger: non\n- la moyenne des quatre valeurs\n- l'écart type des quatre valeurs\n- le carré de leur écart type\n- la somme des carrés des écarts à la moyenne\n```",
+			"statement": "On considère cette fonction Python.\n\n```python\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2\n    s = s + (b - m)**2\n    s = s + (c - m)**2\n    s = s + (d - m)**2\n    return s / 4\n```\n\nElle renvoie :\n\n```choix\nmelanger: non\n- la moyenne des quatre valeurs\n- l'écart type des quatre valeurs\n- le carré de leur écart type\n- la somme des carrés des écarts à la moyenne\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -80,7 +80,7 @@
 			"hint": "Lis la ligne qui commence par `return` : que contient chaque variable à ce moment-là ?"
 		},
 		{
-			"statement": "On considère cette fonction Python.\n\n```python\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2 + (b - m)**2\n    s = s + (c - m)**2 + (d - m)**2\n    return s\n```\n\nElle renvoie :\n\n```choix\nmelanger: non\n- la moyenne des quatre valeurs\n- l'écart type des quatre valeurs\n- le carré de leur écart type\n- la somme des carrés des écarts à la moyenne\n```",
+			"statement": "On considère cette fonction Python.\n\n```python\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2\n    s = s + (b - m)**2\n    s = s + (c - m)**2\n    s = s + (d - m)**2\n    return s\n```\n\nElle renvoie :\n\n```choix\nmelanger: non\n- la moyenne des quatre valeurs\n- l'écart type des quatre valeurs\n- le carré de leur écart type\n- la somme des carrés des écarts à la moyenne\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

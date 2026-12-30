@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici un résumé des temps, en secondes, de deux nageurs sur $100~\\unit{m}$.\n\n| Nageur | Moyenne | Écart type |\n| --- | --- | --- |\n| Yanis | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| Tom | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus rapide en moyenne : Yanis ; le plus régulier : Yanis\n- le plus rapide en moyenne : Yanis ; le plus régulier : Tom\n- le plus rapide en moyenne : Tom ; le plus régulier : Yanis\n- le plus rapide en moyenne : Tom ; le plus régulier : Tom\n```",
+			"statement": "Voici un résumé des temps, en secondes, de deux nageurs sur $100~\\unit{m}$.\n\n| Nageur | Moyenne | Écart type |\n| --- | --- | --- |\n| Yanis | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| Tom | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- le plus rapide en moyenne : Yanis ; le plus régulier : Yanis\n- le plus rapide en moyenne : Yanis ; le plus régulier : Tom\n- le plus rapide en moyenne : Tom ; le plus régulier : Yanis\n- le plus rapide en moyenne : Tom ; le plus régulier : Tom\n```",
 			"variables": [
 				{
 					"name": "u",
@@ -81,7 +81,7 @@
 			"hint": "Compare d'abord les moyennes, puis les écarts types : que veut dire un petit écart type ?"
 		},
 		{
-			"statement": "Voici un résumé des temps, en minutes, de deux coureuses sur $10~\\unit{km}$.\n\n| Coureuse | Moyenne | Écart type |\n| --- | --- | --- |\n| Inès | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| Jade | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- la plus rapide en moyenne : Inès ; la plus régulière : Inès\n- la plus rapide en moyenne : Inès ; la plus régulière : Jade\n- la plus rapide en moyenne : Jade ; la plus régulière : Inès\n- la plus rapide en moyenne : Jade ; la plus régulière : Jade\n```",
+			"statement": "Voici un résumé des temps, en minutes, de deux coureuses sur $10~\\unit{km}$.\n\n| Coureuse | Moyenne | Écart type |\n| --- | --- | --- |\n| Inès | ${{ma}}$ | ${{eval:sa/10;d}}$ |\n| Jade | ${{mb}}$ | ${{eval:sb/10;d}}$ |\n\nQuelle réponse est juste ?\n\n```choix\nmelanger: non\n- la plus rapide en moyenne : Inès ; la plus régulière : Inès\n- la plus rapide en moyenne : Inès ; la plus régulière : Jade\n- la plus rapide en moyenne : Jade ; la plus régulière : Inès\n- la plus rapide en moyenne : Jade ; la plus régulière : Jade\n```",
 			"variables": [
 				{
 					"name": "u",

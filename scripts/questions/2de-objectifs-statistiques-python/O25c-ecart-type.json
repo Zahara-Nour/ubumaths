@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2 + (b - m)**2\n    s = s + (c - m)**2 + (d - m)**2\n    return sqrt(s / 4)\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
+			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2\n    s = s + (b - m)**2\n    s = s + (c - m)**2\n    s = s + (d - m)**2\n    return sqrt(s / 4)\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
 			"variables": [
 				{
 					"name": "k",
@@ -81,7 +81,7 @@
 			"hint": "Remplace `a`, `b`, `c` et `d` par leurs valeurs, puis fais les calculs ligne par ligne. En Python, `**2` met au carré."
 		},
 		{
-			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2 + (b - m)**2\n    s = s + (c - m)**2 + (d - m)**2\n    return sqrt(s / 4)\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
+			"statement": "On considère cette fonction Python.\n\n```python\nfrom math import sqrt\n\ndef f(a, b, c, d):\n    m = (a + b + c + d) / 4\n    s = (a - m)**2\n    s = s + (b - m)**2\n    s = s + (c - m)**2\n    s = s + (d - m)**2\n    return sqrt(s / 4)\n```\n\n`f({{a}}, {{b}}, {{c}}, {{d}})` renvoie $?$.",
 			"variables": [
 				{
 					"name": "k",

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On compare les salaires de deux entreprises. Dans chacune, deux dirigeants gagnent dix fois plus que les autres.\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
+			"statement": "On compare les salaires de deux entreprises. Dans chacune, deux dirigeants gagnent dix fois plus que les autres.\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -42,7 +42,7 @@
 			"hint": "Lesquels de ces indicateurs changent beaucoup quand une seule valeur devient très grande ?"
 		},
 		{
-			"statement": "On compare le prix des maisons de deux communes. Dans l'une d'elles, il y a trois châteaux.\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
+			"statement": "On compare le prix des maisons de deux communes. Dans l'une d'elles, il y a trois châteaux.\n\nPour comparer les deux séries sans que ces quelques valeurs faussent la comparaison, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -70,7 +70,7 @@
 			"hint": "Lesquels de ces indicateurs changent beaucoup quand une seule valeur devient très grande ?"
 		},
 		{
-			"statement": "On compare les notes de deux classes. Aucune note n'est très éloignée des autres, et on veut que chaque note compte dans la comparaison.\n\nPour comparer les niveaux et les dispersions, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
+			"statement": "On compare les notes de deux classes. Aucune note n'est très éloignée des autres, et on veut que chaque note compte dans la comparaison.\n\nPour comparer les niveaux et les dispersions, on choisit :\n\n```choix\nmelanger: non\n- la moyenne et l'écart type\n- la médiane et l'écart interquartile\n- le minimum et le maximum\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

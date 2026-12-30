@@ -4,7 +4,7 @@ Usage : python3 docs/wip/questions/objectifs-2de-statistiques/g3.py scripts/ques
 """
 import sys
 
-from commun import DONNEES, G, borne, case, choix_figures, classes, distinctes, err, figure, groupe, intervalle, tableau, var, variation
+from commun import DONNEES, G, GRAPHIQUES, TROIS_PLACES, borne, case, classes, distinctes, err, figure, groupe, intervalle, tableau, trois_figures, var, variation
 
 modele = groupe(sys.argv[1], DONNEES, G)
 X = [var('x0', '0|10|20|30'), var('h', '5|10')]
@@ -70,31 +70,27 @@ modele('O11c-depuis-les-effectifs', 'Calculer une fréquence cumulée croissante
 # --- Objectif 12 : reconnaître un histogramme ou un polygone --------------------------------------------------------
 
 
-def reconnaitre(kind, axes, quoi, tableau_, ordre, suite, variables, etapes, hint, conditions, messages):
-    def option(indices, d):
-        return figure(kind, axes, classes([suite % i for i in indices]), d, retrait='  ', petite=True)
-    return variation(tableau_ + '\n\n' + quoi + '\n\n' + choix_figures([option(o, d) for o, d in ordre]), variables,
-                     [case('0', [err('1', 'Classes dans l\'ordre inverse', messages[0]), err('2', 'Deux classes échangées', messages[1])])], etapes, hint, conditions)
+def reconnaitre(kind, axes, quoi, tableau_, p, description, variables, etapes, hint, conditions, messages):
+    return variation(tableau_ + '\n\n' + quoi + '\n\n' + trois_figures(kind, axes, p, ((1, 2, 3, 4), (4, 3, 2, 1), (1, 3, 2, 4)), description) + '\n\n' + GRAPHIQUES, variables + TROIS_PLACES,
+                     [case('{{o}}', [err('{{eval:mod(o+1,3)}}', 'Classes dans l\'ordre inverse', messages[0]), err('{{eval:mod(o+2,3)}}', 'Deux classes échangées', messages[1])])], etapes + ['C\'est le graphique ${{eval:o+1}}$.'], hint, conditions)
 
 
 E4 = [var(f's{i}', '1..7') for i in range(1, 5)] + [var(f'n{i}', f'eval:2*s{i}') for i in range(1, 5)]
-D4 = lambda o: 'Quatre classes, de gauche à droite : ' + ' ; '.join('{{n%d}}' % i for i in o) + '.'  # noqa: E731
 modele('O12a-histogramme', 'Reconnaître un graphique d\'une série en classes : cas 1', 'Retrouver l\'histogramme d\'un tableau d\'effectifs.', '2-372',
-       [reconnaitre('histogramme', 'Durée (min) ; Effectif', 'Quel histogramme représente cette série ?', tableau(['Durée (min)', 'Effectif'], [[intervalle(i), '${{n%d}}$' % (i + 1)] for i in range(4)]),
-                    [(o, D4(o)) for o in ((1, 2, 3, 4), (4, 3, 2, 1), (1, 3, 2, 4))], '{{n%d}}', X + E4, ['Première classe : effectif ${{n1}}$. On contrôle ensuite les autres hauteurs, de gauche à droite : ${{n2}}$, ${{n3}}$ et ${{n4}}$.'],
+       [reconnaitre('histogramme', 'Durée (min) ; Effectif', 'L\'histogramme de cette série est l\'un de ces trois graphiques. Lequel\u00a0?', tableau(['Durée (min)', 'Effectif'], [[intervalle(i), '${{n%d}}$' % (i + 1)] for i in range(4)]),
+                    'n', 'Effectifs des quatre classes, de gauche à droite', X + E4, ['Première classe : effectif ${{n1}}$. On contrôle ensuite les autres hauteurs, de gauche à droite : ${{n2}}$, ${{n3}}$ et ${{n4}}$.'],
                     'Compare la hauteur du premier rectangle à l\'effectif de la première classe, puis passe au suivant.', ['abs(s1-s4) >= 2', 'abs(s2-s3) >= 2'],
                     ('Les effectifs sont à l\'envers : la première classe du tableau est à gauche.', 'Contrôle les deux rectangles du milieu : leurs effectifs sont échangés.'))],
-       [{'x0': 0, 'h': 10, 's1': 2, 's2': 6, 's3': 4, 's4': 5}], delay=60)
+       [{'x0': 0, 'h': 10, 's1': 2, 's2': 6, 's3': 4, 's4': 5, 'o': 1}], delay=60)
 
 P4 = [var('c1', '1..3'), var('c2', '1..4'), var('c3', '1..4'), var('c4', 'eval:10-c1-c2-c3')] + [var(f'f{i}', f'eval:10*c{i}') for i in range(1, 5)]
-F4 = lambda o: 'Polygone de quatre classes de fréquences, de gauche à droite : ' + ' ; '.join('{{f%d}}' % i for i in o) + '.'  # noqa: E731
 modele('O12b-polygone', 'Reconnaître un graphique d\'une série en classes : cas 2', 'Retrouver le polygone des fréquences cumulées croissantes.', '2-480',
-       [reconnaitre('frequences-cumulees', 'Âge ; Fréquence cumulée', 'Quel est le polygone des fréquences cumulées croissantes de cette série ?', tableau(['Âge', 'Fréquence (%)'], [[intervalle(i), '${{f%d}}$' % (i + 1)] for i in range(4)]),
-                    [(o, F4(o)) for o in ((1, 2, 3, 4), (4, 3, 2, 1), (1, 3, 2, 4))], '{{f%d}}', [var('x0', '10|20'), var('h', '10')] + P4,
+       [reconnaitre('frequences-cumulees', 'Âge ; Fréquence cumulée', 'Le polygone des fréquences cumulées croissantes de cette série est l\'un de ces trois graphiques. Lequel\u00a0?', tableau(['Âge', 'Fréquence (%)'], [[intervalle(i), '${{f%d}}$' % (i + 1)] for i in range(4)]),
+                    'f', 'Fréquences des quatre classes, de gauche à droite', [var('x0', '10|20'), var('h', '10')] + P4,
                     ['Fréquences cumulées croissantes : ${{f1}}$ ; ${{eval:f1+f2}}$ ; ${{eval:f1+f2+f3}}$ ; $100$.', 'Le polygone passe par les points d\'abscisses ' + ' ; '.join('$%s$' % borne(i) for i in (1, 2, 3, 4)) + ' qui ont ces ordonnées.'],
                     'Calcule les fréquences cumulées : chacune se lit à la borne de droite de sa classe.', ['c4 >= 1', 'abs(c1-c4) >= 1', 'abs(c2-c3) >= 1'],
                     ('Les fréquences ont été cumulées en partant de la dernière classe.', 'Contrôle la fréquence cumulée au milieu du graphique : deux classes sont échangées.'))],
-       [{'x0': 10, 'h': 10, 'c1': 2, 'c2': 4, 'c3': 1}], delay=75)
+       [{'x0': 10, 'h': 10, 'c1': 2, 'c2': 4, 'c3': 1, 'o': 2}], delay=75)
 
 # --- Objectif 13 : lire un pourcentage sur un polygone --------------------------------------------------------------
 C5 = [var('c1', '1..2'), var('e2', '1..3'), var('e3', '1..3'), var('e4', '1..2'), var('c2', 'eval:c1+e2'), var('c3', 'eval:c2+e3'), var('c4', 'eval:c3+e4')]
