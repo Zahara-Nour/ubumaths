@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-440"
+	},
+	"title": "Trouver une équation d'une droite avec un point et un vecteur directeur : cas 2",
+	"description": "Une coordonnée du vecteur est nulle.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et a pour vecteur directeur $\\vec{u}\\begin{pmatrix}0\\\\{{u}}\\end{pmatrix}$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya"],
+			"blanks": [
+				{
+					"expectedAnswer": "x={{xa}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{ya}}",
+							"label": "Mauvais axe",
+							"message": "Le vecteur est vertical : en le suivant à partir de A, quelle coordonnée ne change pas ?"
+						},
+						{
+							"answer": "y={{xa}}",
+							"label": "Mauvaise lettre",
+							"message": "C'est l'abscisse des points qui est toujours la même : quelle lettre la désigne ?"
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le vecteur $\\vec{u}$ est vertical : tous les points de $d$ ont la même abscisse que $A$, ${{xa}}$.",
+					"Une équation de $d$ est $x={{xa}}$."
+				]
+			},
+			"hint": "Un point $M(x\\,;\\,y)$ est sur $d$ quand les vecteurs $\\overrightarrow{AM}$ et $\\vec{u}$ sont colinéaires."
+		},
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et a pour vecteur directeur $\\vec{u}\\begin{pmatrix}{{u}}\\\\0\\end{pmatrix}$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{ya}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{xa}}",
+							"label": "Mauvais axe",
+							"message": "Le vecteur est horizontal : en le suivant à partir de A, quelle coordonnée ne change pas ?"
+						},
+						{
+							"answer": "x={{ya}}",
+							"label": "Mauvaise lettre",
+							"message": "C'est l'ordonnée des points qui est toujours la même : quelle lettre la désigne ?"
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le vecteur $\\vec{u}$ est horizontal : tous les points de $d$ ont la même ordonnée que $A$, ${{ya}}$.",
+					"Une équation de $d$ est $y={{ya}}$."
+				]
+			},
+			"hint": "Un point $M(x\\,;\\,y)$ est sur $d$ quand les vecteurs $\\overrightarrow{AM}$ et $\\vec{u}$ sont colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"u": "4"
+			},
+			"answers": ["x=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"u": "4"
+			},
+			"answers": ["y=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur est vertical : en le suivant à partir de A, quelle coordonnée ne change pas ?"
+			}
+		},
+		{
+			"description": "Mauvaise lettre",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "3",
+				"ya": "-2",
+				"u": "4"
+			},
+			"answers": ["y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse des points qui est toujours la même : quelle lettre la désigne ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-1",
+				"ya": "5",
+				"u": "-3"
+			},
+			"answers": ["y=5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-1",
+				"ya": "5",
+				"u": "-3"
+			},
+			"answers": ["x=-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur est horizontal : en le suivant à partir de A, quelle coordonnée ne change pas ?"
+			}
+		},
+		{
+			"description": "Mauvaise lettre",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-1",
+				"ya": "5",
+				"u": "-3"
+			},
+			"answers": ["x=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée des points qui est toujours la même : quelle lettre la désigne ?"
+			}
+		}
+	]
+}

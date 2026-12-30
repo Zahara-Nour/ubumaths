@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-442"
+	},
+	"title": "Trouver la pente d'une droite avec son équation : cas 2",
+	"description": "Équation cartésienne.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nLa pente de $d$ est $m=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : en isolant y, le terme en x change de membre, donc de signe."
+						},
+						{
+							"answer": "{{eval:-b/a}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise par le coefficient de y."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Coefficient de x",
+							"message": "Il faut d'abord isoler y : la pente se lit sur l'équation réduite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y$ : ${{b}}y={{eval:-a}}x{{eval:-c;+}}$.",
+					"On divise par ${{b}}$ : la pente est $m={{eval:-a/b}}$."
+				]
+			},
+			"hint": "Isole $y$ dans un membre : que devient le nombre qui multiplie $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : en isolant y, le terme en x change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise par le coefficient de y."
+			}
+		},
+		{
+			"description": "Coefficient de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "-2",
+				"c": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut d'abord isoler y : la pente se lit sur l'équation réduite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "-7"
+			},
+			"answers": ["-\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "-7"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : en isolant y, le terme en x change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "-7"
+			},
+			"answers": ["-\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise par le coefficient de y."
+			}
+		},
+		{
+			"description": "Coefficient de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "-7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut d'abord isoler y : la pente se lit sur l'équation réduite."
+			}
+		}
+	]
+}

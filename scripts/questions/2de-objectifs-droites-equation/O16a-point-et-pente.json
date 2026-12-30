@@ -1,0 +1,203 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-441"
+	},
+	"title": "Trouver une équation d'une droite avec un point et sa pente",
+	"description": "Pente entière ou fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et a pour pente ${{m}}$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya", "ya-m*xa != 0", "ya+m*xa != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:m}}x{{eval:ya-m*xa;+}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:m}}x{{eval:ya;+}}",
+							"label": "Ordonnée de A prise pour p",
+							"message": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+						},
+						{
+							"answer": "y={{eval:m}}x{{eval:ya+m*xa;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation est de la forme $y={{m}}x+p$. $A$ est sur la droite : ${{ya}}={{m}}\\times{{xa;()}}+p$, donc $p={{eval:ya-m*xa}}$.",
+					"Une équation de $d$ est $y={{eval:m}}x{{eval:ya-m*xa;+}}$."
+				]
+			},
+			"hint": "L'équation est de la forme $y=mx+p$ : tu connais $m$, et les coordonnées de $A$ vérifient l'équation."
+		},
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et a pour pente ${{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [
+				"gcd(abs(n),q) == 1",
+				"xa != 0",
+				"ya != 0",
+				"xa != ya",
+				"ya-(n/q)*xa != 0",
+				"ya+(n/q)*xa != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:(n/q)}}x{{eval:ya-(n/q)*xa;+}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:(n/q)}}x{{eval:ya;+}}",
+							"label": "Ordonnée de A prise pour p",
+							"message": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+						},
+						{
+							"answer": "y={{eval:(n/q)}}x{{eval:ya+(n/q)*xa;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation est de la forme $y={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x+p$. $A$ est sur la droite : ${{ya}}={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }\\times{{xa;()}}+p$, donc $p={{eval:ya-(n/q)*xa}}$.",
+					"Une équation de $d$ est $y={{eval:(n/q)}}x{{eval:ya-(n/q)*xa;+}}$."
+				]
+			},
+			"hint": "L'équation est de la forme $y=mx+p$ : tu connais $m$, et les coordonnées de $A$ vérifient l'équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"xa": "2",
+				"ya": "-4"
+			},
+			"answers": ["y=-3x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée de A prise pour p",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"xa": "2",
+				"ya": "-4"
+			},
+			"answers": ["y=-3x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"xa": "2",
+				"ya": "-4"
+			},
+			"answers": ["y=-3x-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"xa": "5",
+				"ya": "1"
+			},
+			"answers": ["y=-\\frac{2}{3}x+\\frac{13}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée de A prise pour p",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"xa": "5",
+				"ya": "1"
+			},
+			"answers": ["y=-\\frac{2}{3}x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'ordonnée de A comme ordonnée à l'origine : A n'est pas sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"xa": "5",
+				"ya": "1"
+			},
+			"answers": ["y=-\\frac{2}{3}x-\\frac{7}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu cherches p : remplace x et y par les coordonnées de A, puis isole p."
+			}
+		}
+	]
+}

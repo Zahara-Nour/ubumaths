@@ -1,0 +1,170 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-311"
+	},
+	"title": "Passer d'un vecteur directeur à la pente, et inversement : cas 2",
+	"description": "De la pente à un vecteur directeur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, la droite $d$ a pour pente ${{m}}$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..7;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(1;{{m}})",
+					"expectedErrors": [
+						{
+							"answer": "({{m}};1)",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé les coordonnées : la première est le déplacement horizontal, la seconde le déplacement vertical."
+						},
+						{
+							"answer": "(1;{{eval:-m}})",
+							"label": "Signe",
+							"message": "Vérifie le signe : quand on avance de 1, on se déplace verticalement de la pente, avec son signe."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on avance de $1$, on {{if:m>0|monte|descend}} de ${{eval:abs(m)}}$.",
+					"Donc $\\vec{u}\\begin{pmatrix}1\\\\{{m}}\\end{pmatrix}$ convient, comme tout vecteur non nul colinéaire."
+				]
+			},
+			"hint": "Quand on avance de $1$ sur la droite, de combien monte-t-on ou descend-on ?"
+		},
+		{
+			"statement": "Dans un repère, la droite $d$ a pour pente ${{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }$.\n\nUn vecteur directeur de $d$ est $\\vec{u}\\ ?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..7;±"
+				}
+			],
+			"conditions": ["gcd(abs(n),q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{q}};{{n}})",
+					"expectedErrors": [
+						{
+							"answer": "({{n}};{{q}})",
+							"label": "Coordonnées échangées",
+							"message": "Tu as échangé les coordonnées : la première est le déplacement horizontal, la seconde le déplacement vertical."
+						},
+						{
+							"answer": "(1;{{n}})",
+							"label": "Dénominateur oublié",
+							"message": "Tu as oublié le dénominateur : c'est en avançant du dénominateur qu'on se déplace verticalement du numérateur."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand on avance de ${{q}}$, on {{if:n>0|monte|descend}} de ${{eval:abs(n)}}$.",
+					"Donc $\\vec{u}\\begin{pmatrix}{{q}}\\\\{{n}}\\end{pmatrix}$ convient, comme tout vecteur non nul colinéaire."
+				]
+			},
+			"hint": "Quand on avance du dénominateur, de combien monte-t-on ou descend-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-4"
+			},
+			"answers": ["(1;-4)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-4"
+			},
+			"answers": ["(-4;1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coordonnées : la première est le déplacement horizontal, la seconde le déplacement vertical."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-4"
+			},
+			"answers": ["(1;4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : quand on avance de 1, on se déplace verticalement de la pente, avec son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "-2"
+			},
+			"answers": ["(3;-2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "-2"
+			},
+			"answers": ["(-2;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les coordonnées : la première est le déplacement horizontal, la seconde le déplacement vertical."
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"n": "-2"
+			},
+			"answers": ["(1;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le dénominateur : c'est en avançant du dénominateur qu'on se déplace verticalement du numérateur."
+			}
+		}
+	]
+}

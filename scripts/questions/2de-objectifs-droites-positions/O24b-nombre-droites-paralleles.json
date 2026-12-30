@@ -1,0 +1,266 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-318"
+	},
+	"title": "Trouver un nombre pour que des points soient alignés ou des droites parallèles : cas 2",
+	"description": "Un coefficient, pour deux droites parallèles.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les droites $d$ d'équation $y=mx{{p;+}}$ et $d'$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ sont parallèles quand $m=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)", "abs(b) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : en isolant y, le terme en x change de membre, donc de signe."
+						},
+						{
+							"answer": "{{eval:-b/a}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : on divise par le coefficient de y."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Coefficient de x",
+							"message": "Il faut d'abord isoler y dans la seconde équation."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite $d$ a pour pente $m$.",
+					"On isole $y$ dans l'équation de $d'$ : sa pente est ${{eval:-a/b}}$.",
+					"Les droites sont parallèles quand leurs pentes sont égales : $m={{eval:-a/b}}$."
+				]
+			},
+			"hint": "Deux droites parallèles ont la même pente : quelle est celle de $d'$ ?"
+		},
+		{
+			"statement": "Les droites $d$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$ et $d'$ d'équation ${{a2}}x+my{{r;+}}=0$ sont parallèles quand $m=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|-2"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:k*a"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"abs(a) != abs(b)",
+				"(k*b) - (b) != 0",
+				"(k*b) - (b+k*a-a) != 0",
+				"(k*b) - (-k*b) != 0",
+				"(b) - (b+k*a-a) != 0",
+				"(b) - (-k*b) != 0",
+				"(b+k*a-a) - (-k*b) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Même coefficient recopié",
+							"message": "Le coefficient de x a changé : celui de y doit changer de la même façon."
+						},
+						{
+							"answer": "{{eval:b+k*a-a}}",
+							"label": "Addition au lieu de multiplication",
+							"message": "On passe d'un coefficient de x à l'autre par une multiplication, pas par une addition."
+						},
+						{
+							"answer": "{{eval:-k*b}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : les deux coefficients sont multipliés par le même nombre."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites sont parallèles quand les coefficients de $x$ et de $y$ sont proportionnels.",
+					"On passe de ${{a}}$ à ${{a2}}$ en multipliant par ${{k}}$, donc $m={{k}}\\times{{b;()}}={{eval:k*b}}$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié le coefficient de $x$ ? Fais pareil avec celui de $y$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"p": "2"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"p": "2"
+			},
+			"answers": ["-\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : en isolant y, le terme en x change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"p": "2"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise par le coefficient de y."
+			}
+		},
+		{
+			"description": "Coefficient de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"p": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut d'abord isoler y dans la seconde équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "-3",
+				"k": "-2",
+				"r": "7",
+				"a2": "-4"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même coefficient recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "-3",
+				"k": "-2",
+				"r": "7",
+				"a2": "-4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de x a changé : celui de y doit changer de la même façon."
+			}
+		},
+		{
+			"description": "Addition au lieu de multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "-3",
+				"k": "-2",
+				"r": "7",
+				"a2": "-4"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On passe d'un coefficient de x à l'autre par une multiplication, pas par une addition."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "-3",
+				"k": "-2",
+				"r": "7",
+				"a2": "-4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : les deux coefficients sont multipliés par le même nombre."
+			}
+		}
+	]
+}

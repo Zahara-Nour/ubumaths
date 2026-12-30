@@ -1,0 +1,321 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-319"
+	},
+	"title": "Résoudre un problème où deux droites se croisent : cas 1",
+	"description": "Par le calcul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La salle A demande ${{f}}$ € d'inscription, puis ${{u}}$ € par séance. La salle B demande ${{g}}$ € d'inscription, puis ${{w}}$ € par séance.\n\nOn paie le même prix dans les deux salles pour $?$ séances.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "4..7"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+k"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "g",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+k*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*n}}",
+							"label": "Division oubliée",
+							"message": "C'est la différence des inscriptions : il reste à la partager entre les séances."
+						},
+						{
+							"answer": "{{eval:(f+g)/k}}",
+							"label": "Signe",
+							"message": "Vérifie les signes : un terme qui change de membre change de signe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, le prix est ${{u}}x{{f;+}}$ dans la salle A et ${{w}}x{{g;+}}$ dans la salle B.",
+					"On résout ${{u}}x{{f;+}}={{w}}x{{g;+}}$ : ${{eval:k*n}}={{k}}x$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Écris les deux grandeurs en fonction de la même variable : chacune est représentée par une droite. Que cherche-t-on sur ces deux droites ?"
+		},
+		{
+			"statement": "Une marcheuse avance à ${{u}}$ km/h. Quand elle est à ${{d}}$ km du village, un cycliste part du village sur la même route, à ${{w}}$ km/h.\n\nIl la rattrape à $?$ km du village.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "4..6"
+				},
+				{
+					"name": "t",
+					"expression": "1|2"
+				},
+				{
+					"name": "k",
+					"expression": "6..12"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+k"
+				},
+				{
+					"name": "d",
+					"expression": "eval:k*t"
+				}
+			],
+			"conditions": ["u != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Durée donnée",
+							"message": "C'est la durée, en heures, avant le rattrapage : on demande une distance."
+						},
+						{
+							"answer": "{{eval:u*t}}",
+							"label": "Avance oubliée",
+							"message": "C'est la distance parcourue par la marcheuse pendant ce temps : elle avait déjà de l'avance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après $x$ heures, la marcheuse est à ${{u}}x{{d;+}}$ km du village et le cycliste à ${{w}}x$ km.",
+					"On résout ${{w}}x={{u}}x{{d;+}}$ : ${{k}}x={{d}}$, donc $x={{t}}$.",
+					"Le cycliste est alors à ${{w}}\\times{{t}}={{eval:w*t}}$ km du village."
+				]
+			},
+			"hint": "Écris les deux grandeurs en fonction de la même variable : chacune est représentée par une droite. Que cherche-t-on sur ces deux droites ?"
+		},
+		{
+			"statement": "Une cuve contient ${{f}}$ L d'eau et perd ${{u}}$ L par minute. Une autre contient ${{g}}$ L et reçoit ${{w}}$ L par minute.\n\nElles contiennent le même volume au bout de $?$ minutes.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "10..20"
+				},
+				{
+					"name": "g",
+					"expression": "20|30|40"
+				},
+				{
+					"name": "f",
+					"expression": "eval:g+(u+w)*n"
+				}
+			],
+			"conditions": ["w != u"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(f-g)/(w-u)}}",
+							"label": "Signe du débit",
+							"message": "Une cuve se vide et l'autre se remplit : l'écart diminue de la somme des deux débits."
+						},
+						{
+							"answer": "{{eval:f-g}}",
+							"label": "Division oubliée",
+							"message": "C'est l'écart entre les deux volumes au départ : il reste à diviser."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après $x$ minutes, les volumes sont ${{f}}-{{u}}x$ et ${{g}}+{{w}}x$.",
+					"On résout ${{f}}-{{u}}x={{g}}+{{w}}x$ : ${{eval:f-g}}={{eval:u+w}}x$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Écris les deux grandeurs en fonction de la même variable : chacune est représentée par une droite. Que cherche-t-on sur ces deux droites ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"k": "3",
+				"n": "8",
+				"g": "10",
+				"w": "8",
+				"f": "34"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"k": "3",
+				"n": "8",
+				"g": "10",
+				"w": "8",
+				"f": "34"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la différence des inscriptions : il reste à la partager entre les séances."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"k": "3",
+				"n": "8",
+				"g": "10",
+				"w": "8",
+				"f": "34"
+			},
+			"answers": ["\\frac{44}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"t": "2",
+				"k": "10",
+				"w": "15",
+				"d": "20"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée donnée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"t": "2",
+				"k": "10",
+				"w": "15",
+				"d": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée, en heures, avant le rattrapage : on demande une distance."
+			}
+		},
+		{
+			"description": "Avance oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "5",
+				"t": "2",
+				"k": "10",
+				"w": "15",
+				"d": "20"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance parcourue par la marcheuse pendant ce temps : elle avait déjà de l'avance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "6",
+				"n": "12",
+				"g": "30",
+				"f": "150"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du débit",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "6",
+				"n": "12",
+				"g": "30",
+				"f": "150"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une cuve se vide et l'autre se remplit : l'écart diminue de la somme des deux débits."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"w": "6",
+				"n": "12",
+				"g": "30",
+				"f": "150"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre les deux volumes au départ : il reste à diviser."
+			}
+		}
+	]
+}

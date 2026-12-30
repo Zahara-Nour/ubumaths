@@ -1,0 +1,154 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-315"
+	},
+	"title": "Lire la pente d'une droite sur un graphique : cas 2",
+	"description": "Pente en fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ est tracée ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*(x-({{xa}}))+({{ya}})   bleu   nom=d\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes, où la droite d est tracée.\n```\n\nLa pente de la droite $d$ est $m=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				}
+			],
+			"conditions": ["abs(xa+q) <= 5", "abs(ya+n) <= 5", "xa != 0", "gcd(abs(n),q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-n/q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : une droite qui descend a une pente négative."
+						},
+						{
+							"answer": "{{eval:q/n}}",
+							"label": "Quotient renversé",
+							"message": "Tu as renversé le quotient : la pente est le déplacement vertical divisé par le déplacement horizontal."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*(x-({{xa}}))+({{ya}})   bleu   nom=d\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+q}} ; {{eval:ya+n}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B.\n```",
+					"De $A({{xa}}\\,;\\,{{ya}})$ à $B({{eval:xa+q}}\\,;\\,{{eval:ya+n}})$, on avance de ${{q}}$ et on {{if:n>0|monte|descend}} de ${{eval:abs(n)}}$, donc $m={{eval:n/q}}$."
+				]
+			},
+			"hint": "Choisis deux points de la droite placés sur des croisements du quadrillage, puis compare le déplacement vertical au déplacement horizontal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"xa": "-1",
+				"ya": "1"
+			},
+			"answers": ["-\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"xa": "-1",
+				"ya": "1"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : une droite qui descend a une pente négative."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"n": "-2",
+				"xa": "-1",
+				"ya": "1"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : la pente est le déplacement vertical divisé par le déplacement horizontal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"n": "3",
+				"xa": "-3",
+				"ya": "-2"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"n": "3",
+				"xa": "-3",
+				"ya": "-2"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : une droite qui descend a une pente négative."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"n": "3",
+				"xa": "-3",
+				"ya": "-2"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : la pente est le déplacement vertical divisé par le déplacement horizontal."
+			}
+		}
+	]
+}

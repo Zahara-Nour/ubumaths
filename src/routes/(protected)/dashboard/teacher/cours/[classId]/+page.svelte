@@ -356,7 +356,7 @@
 			{#each chaptersLocal as chapter, index (chapter.id)}
 				<div animate:flip={{ duration: FLIP_MS }}>
 					<Card.Root class="group relative transition-shadow hover:shadow-md">
-						<Card.Content class="flex items-center gap-4 p-4">
+						<Card.Content class="flex flex-wrap items-center gap-4 p-4 sm:flex-nowrap">
 							<!-- Poignée : toute la carte se glisse, elle le signale -->
 							<div class="cursor-grab text-muted-foreground" title="Glisser pour réordonner">
 								<GripVertical class="h-5 w-5" />
@@ -364,15 +364,15 @@
 
 							<!-- Order number -->
 							<div
-								class="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-medium"
+								class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium"
 							>
 								{index + 1}
 							</div>
 
 							<!-- Chapter info -->
 							<div class="min-w-0 flex-1">
-								<div class="flex items-center gap-2">
-									<h3 class="truncate font-medium">{chapter.title}</h3>
+								<div class="flex flex-wrap items-center gap-2">
+									<h3 class="min-w-0 font-medium break-words">{chapter.title}</h3>
 									{#if !chapter.isVisible}
 										<Badge variant="secondary" class="flex items-center gap-1">
 											<EyeOff class="h-3 w-3" />
@@ -399,9 +399,9 @@
 								</div>
 							</div>
 
-							<!-- Actions -->
+							<!-- Actions : sous le titre sur téléphone ; au survol à la souris, toujours visibles au doigt -->
 							<div
-								class="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100"
+								class="flex w-full shrink-0 items-center justify-end gap-2 transition-opacity sm:w-auto pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100"
 							>
 								<!-- Toggle visibility -->
 								<form method="POST" action="?/toggleVisibility" use:enhance>

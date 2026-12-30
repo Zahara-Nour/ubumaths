@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-318"
+	},
+	"title": "Choisir la méthode adaptée pour un problème de droites : cas 2",
+	"description": "Comparer deux pentes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation $y={{m}}x{{p;+}}$, et $d'$ passe par les points $A(1\\,;\\,{{r}})$ et $B(3\\,;\\,{{n}})$. On veut savoir si $d$ et $d'$ sont parallèles.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["m != n", "p != r", "m != -n"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Remplacer dans une équation",
+							"message": "Cela sert à savoir si un point connu est sur une droite dont on a une équation : ce n'est pas la question ici."
+						},
+						{
+							"answer": "2",
+							"label": "Résoudre une équation",
+							"message": "Cela sert à trouver le point commun à deux droites : ce n'est pas la question ici."
+						},
+						{
+							"answer": "3",
+							"label": "Calculer une pente, puis p",
+							"message": "Cela sert à trouver l'équation d'une droite : ce n'est pas la question ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites sont parallèles quand elles ont la même pente : on calcule celle de $d'$ et on la compare à ${{m}}$."
+				]
+			},
+			"hint": "Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?"
+		},
+		{
+			"statement": "On connaît les coordonnées de quatre points $A$, $B$, $C$ et $D$, d'abscisses différentes. On veut savoir si les droites $(AB)$ et $(CD)$ sont parallèles.\n\nLe plus direct :\n\n```choix\nmelanger: non\n- on remplace $x$ et $y$ par les coordonnées d'un point dans une équation\n- on compare deux pentes\n- on écrit que deux expressions de $y$ sont égales, puis on résout l'équation\n- on calcule une pente, puis une ordonnée à l'origine\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["m != n", "p != r", "m != -n"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Remplacer dans une équation",
+							"message": "Cela sert à savoir si un point connu est sur une droite dont on a une équation : ce n'est pas la question ici."
+						},
+						{
+							"answer": "2",
+							"label": "Résoudre une équation",
+							"message": "Cela sert à trouver le point commun à deux droites : ce n'est pas la question ici."
+						},
+						{
+							"answer": "3",
+							"label": "Calculer une pente, puis p",
+							"message": "Cela sert à trouver l'équation d'une droite : ce n'est pas la question ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites sont parallèles quand elles ont la même pente : on calcule celle de $(AB)$ et celle de $(CD)$."
+				]
+			},
+			"hint": "Que connais-tu : des équations, des points ? Que cherches-tu : une équation, un point, une direction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Remplacer dans une équation",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela sert à savoir si un point connu est sur une droite dont on a une équation : ce n'est pas la question ici."
+			}
+		},
+		{
+			"description": "Résoudre une équation",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela sert à trouver le point commun à deux droites : ce n'est pas la question ici."
+			}
+		},
+		{
+			"description": "Calculer une pente, puis p",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela sert à trouver l'équation d'une droite : ce n'est pas la question ici."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Remplacer dans une équation",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela sert à savoir si un point connu est sur une droite dont on a une équation : ce n'est pas la question ici."
+			}
+		},
+		{
+			"description": "Résoudre une équation",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela sert à trouver le point commun à deux droites : ce n'est pas la question ici."
+			}
+		},
+		{
+			"description": "Calculer une pente, puis p",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "-2",
+				"r": "5",
+				"n": "-4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela sert à trouver l'équation d'une droite : ce n'est pas la question ici."
+			}
+		}
+	]
+}
