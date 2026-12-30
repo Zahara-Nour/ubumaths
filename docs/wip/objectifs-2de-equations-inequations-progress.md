@@ -10,10 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 60 modèles mergés (#4884), en brouillon en prod, rangés par la migration `20261230123507` (vérifié en base).
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger les « À revoir » (JSON, puis
-  `create-questions --mettre-a-jour`), simuler `publier-lot`, puis étape 4 (fichier des objectifs).
-- **En attente de David** : relire les 60 brouillons dans `/dev/modeles`, puis les publier.
+- **État** : 60 modèles publiés le 2026-12-30 (vérifié en base). Fichier des 24 objectifs écrit
+  (`scripts/objectifs/chapitres/2-equations-inequations.json`), simulation sans refus.
+- **Prochaine action** : après l'écriture par David, vérifier en base (24 objectifs, 5 groupes, une section), puis
+  simuler `retirer-series-remplacees.ts` (étape 5).
+- **En attente de David** : section « Les exercices » et écriture des objectifs (`--publier`) ; puis accord pour
+  retirer 7 séries (5 Applications, 2 Problèmes).
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations-suite`.
