@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 12 objectifs validée par David le 2026-12-30 ; paquets en préparation.
-- **Prochaine action** : proposer les paquets du groupe « Le tableau croisé » (étape 2).
-- **En attente de David** : rien.
+- **État** : liste de 12 objectifs validée par David le 2026-12-30 ; paquets du groupe « Le tableau croisé » proposés.
+- **Prochaine action** : après validation, les paquets du groupe « Fréquences marginales et conditionnelles ».
+- **En attente de David** : valider les paquets du premier groupe (étape 2).
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
@@ -60,3 +60,31 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 | 385 calculer des fréquences conditionnelles         | 9, 12         |
 | 486 calculer des fréquences marginales              | 8             |
 | 387, 388 algorithmes en Python (approfondissements) | aucun, exprès |
+
+## Étape 2 : les deux paquets
+
+Ids courts. * = le modèle n'a pas le niveau `2` (1re générale ou 1re techno), pris tel quel. Les modèles neufs vont dans les deux
+paquets ; leur coup de pouce n'est vu que dans « M'entraîner ».
+
+**Le tableau croisé : proposé le 2026-12-30, à valider.** 6 modèles à créer.
+
+1. Lire un effectif ou un total
+   - M'entraîner : `eb0dcd85`, `9790fed2`_, `7119b414`_.
+   - Me tester : une case, `9790fed2`* ; le total d'une catégorie, tableau sans totaux, `7119b414`*.
+2. Compter avec « et », « ou », « non »
+   - M'entraîner : `6fc7ef68`, et les trois modèles neufs.
+   - Me tester, à créer : « ou » (erreur : case commune comptée deux fois) ; « et … ne … pas » ; « ni … ni ».
+3. Construire à partir d'une liste d'individus
+   - M'entraîner et me tester : `2405ca31`* (un seul type de question).
+4. Compléter à l'aide des totaux
+   - M'entraîner : `6543f7c7`, `89e928a4`, `db0a9e2b`_, `18b53636`_.
+   - Me tester : une seule case manque par ligne, `db0a9e2b`* ; il faut commencer par une colonne, `18b53636`*.
+5. Compléter à l'aide d'une fréquence
+   - M'entraîner : `b6ab5599`, `bb4cde4e`_, `4b6917bf`_, et le modèle neuf.
+   - Me tester : pourcentage d'un groupe, `bb4cde4e`* ; pourcentage de l'ensemble, `4b6917bf`* ; à créer : le pourcentage et
+     l'effectif de la case sont donnés, trouver l'effectif du groupe.
+6. Construire à partir d'un texte
+   - M'entraîner : `d4e19afb` (sa dernière question relève du n° 9), et les deux modèles neufs.
+   - Me tester, à créer : le texte donne des effectifs ; le texte donne un pourcentage pour chaque groupe.
+
+Écarté : `23ceafb0` (finit par une probabilité, sert au chapitre de probabilités).
