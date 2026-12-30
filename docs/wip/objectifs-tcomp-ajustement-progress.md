@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : valider les paquets du groupe A.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -87,7 +87,7 @@ rapport interdécile (331), démonstration des moindres carrés (329). Leurs sé
 
 vN = variation N du modèle publié, comptée à partir de 1 ; ids courts.
 
-**A. Le nuage de points : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** Rien à créer, aucun coup de pouce à ajouter.
+**A. Le nuage de points : validé par David le 2026-12-30**, les quatre modèles de 1re générale compris. Rien à créer, aucun coup de pouce à ajouter.
 
 1. Représenter des données par un nuage de points
    - M'entraîner et me tester : `f3cb0c7a` (un seul type de question).
