@@ -9,12 +9,12 @@ status: en cours (étape 3, modèles)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 finie le même jour : les paquets des six groupes sont validés.
-- **Prochaine action** : PR #4879 (les 67 modèles) mergée le 2026-12-30. Une fois les brouillons créés par David : commiter les ids
-  écrits dans les six dossiers → migration de rangement (six `--dir`, `--nom 2de-objectifs-vecteurs`) → relecture dans
-  `/dev/modeles` → publication → `python3 docs/wip/questions/objectifs-2de-vecteurs/objectifs.py`, qui écrit
-  `scripts/objectifs/chapitres/2-vecteurs.json` (essayé : 30 objectifs, tous les modèles servent). Une fois les ids écrits,
-  corriger les JSON, ne plus relancer les `gN.py`.
-- **En attente de David** : créer les 67 brouillons en prod (`create-questions --publier` sur les six dossiers, chemins absolus).
+- **Prochaine action** : les 67 modèles sont en brouillon en prod (créés par David le 2026-12-30), ids dans les JSON. PR de la
+  migration de rangement `20261230123722` à merger, puis `db:migrate` et contrôle en prod → relecture dans `/dev/modeles` →
+  publication → `python3 docs/wip/questions/objectifs-2de-vecteurs/objectifs.py`, qui écrit
+  `scripts/objectifs/chapitres/2-vecteurs.json` (essayé : 30 objectifs, tous les modèles servent). Corriger les JSON, ne plus
+  relancer les `gN.py` (ils effacent les ids).
+- **En attente de David** : rien avant la relecture.
 - **Séries à retirer (étape 5, à faire valider)** : les 7 « Applications » et les 2 « Problèmes » hors « Pour aller plus loin » ; tous
   leurs modèles sont dans un objectif.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
