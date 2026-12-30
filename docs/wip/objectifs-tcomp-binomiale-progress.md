@@ -253,3 +253,4 @@ relancer ces scripts une fois les `id` écrits.
 - Le contrôle `formules.mjs` signale `\unit{€}` comme inconnu : c'est une commande de l'appli, bien affichée à l'écran.
 - Brouillons créés en prod par David le 2026-12-30 (7 + 4 + 5). Rangement : 16 rangés, 0 refus ; test d'intégration vert.
 - À regarder pendant la relecture : O22a pose P(X ≤ 2), mais aussi P(X ≥ 4) et P(2 ≤ X ≤ 4).
+- Revue de sécurité de la migration de rangement : rien de bloquant.
