@@ -69,7 +69,7 @@ export const storedPathSchema = z
 	.max(1000)
 	.refine(
 		(path) =>
-			!/[\\\u0000-\u001f\u007f]/.test(path) &&
+			!hasForbiddenCharacter(path) &&
 			path.split('/').every((segment) => segment !== '' && segment !== '.' && segment !== '..'),
 		'Chemin de fichier invalide'
 	);
@@ -97,6 +97,15 @@ export class ImageRefusal extends Error {}
 // ============================================================================
 // FONCTIONS
 // ============================================================================
+
+/** Barre inverse ou caractère de contrôle */
+function hasForbiddenCharacter(path: string): boolean {
+	for (const char of path) {
+		const code = char.charCodeAt(0);
+		if (char === '\\' || code < 0x20 || code === 0x7f) return true;
+	}
+	return false;
+}
 
 function extensionOf(path: string): string {
 	const dot = path.lastIndexOf('.');

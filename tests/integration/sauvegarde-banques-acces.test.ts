@@ -164,9 +164,9 @@ afterAll(async () => {
 
 describe('refus avant toute lecture', () => {
 	it.each([
-		['un prof sans mode administration', () => teacher, 403],
-		['un élève', () => student, 403],
-		['un visiteur sans session', () => null, 401]
+		['un prof sans mode administration', (): Account | null => teacher, 403],
+		['un élève', (): Account | null => student, 403],
+		['un visiteur sans session', (): Account | null => null, 401]
 	] as const)(
 		'%s est refusé par les six routes, sans client service',
 		async (_who, get, status) => {
