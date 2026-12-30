@@ -87,7 +87,7 @@
 				"steps": [
 					"Il y a ${{h}}$ numéros pairs et ${{u}}$ numéros supérieurs ou égaux à ${{s}}$. Parmi eux, ${{c}}$ sont dans les deux à la fois.",
 					"Numéros qui conviennent : ${{h}}+{{u}}-{{c}}={{eval:h+u-c}}$.",
-					"La probabilité est $\\dfrac{ {{eval:h+u-c}} }{ {{n}} }$."
+					"La probabilité est $\\dfrac{ {{eval:h+u-c}} }{ {{n}} }{{if:gcd(h+u-c,n)>1|={{eval:(h+u-c)/n}}|}}$."
 				]
 			},
 			"hint": "« Ou » : le numéro est dans $A$, dans $B$, ou dans les deux. Compte chaque numéro une seule fois."
@@ -158,7 +158,7 @@
 			"correction": {
 				"steps": [
 					"On compte les numéros pairs supérieurs ou égaux à ${{s}}$ : il y en a ${{c}}$.",
-					"La probabilité est $\\dfrac{ {{c}} }{ {{n}} }$."
+					"La probabilité est $\\dfrac{ {{c}} }{ {{n}} }{{if:gcd(c,n)>1|={{eval:(c)/n}}|}}$."
 				]
 			},
 			"hint": "« Et » : le numéro doit être dans $A$ et dans $B$ à la fois."
@@ -209,7 +209,7 @@
 			"correction": {
 				"steps": [
 					"Élèves qui font au moins une des deux activités : ${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$.",
-					"La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{n}} }$."
+					"La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{n}} }{{if:gcd(a+b-c,n)>1|={{eval:(a+b-c)/n}}|}}$."
 				]
 			},
 			"hint": "Les élèves qui font les deux sont comptés dans les deux nombres."

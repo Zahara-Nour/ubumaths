@@ -93,16 +93,16 @@ CC = ['u > 2', 'c > 1', 's > 3'] + distinctes('h+u-c', 'h+u', 'c', 'u', 'n') + [
 modele('O2c-ou-et', 'Calculer une probabilité quand les issues ont la même chance : cas 3', '« A ou B », « A et B » : des issues communes.', EQUI, '2-500',
        [variation(CARTES + 'La probabilité de l\'évènement « $A$ ou $B$ » est $?$.', VC,
                   [case('{{eval:(h+u-c)/n}}', [err('{{eval:(h+u)/n}}', 'Issues communes comptées deux fois', DEUX_FOIS), err('{{eval:c/n}}', 'Et au lieu de ou', 'Tu as compté les numéros qui sont dans A et dans B : ici, il suffit d\'être dans l\'un des deux.'), err('{{eval:u/n}}', 'B seulement', 'Ajoute les numéros pairs plus petits que la borne.')])],
-                  ['Il y a ${{h}}$ numéros pairs et ${{u}}$ numéros supérieurs ou égaux à ${{s}}$. Parmi eux, ${{c}}$ sont dans les deux à la fois.', 'Numéros qui conviennent : ${{h}}+{{u}}-{{c}}={{eval:h+u-c}}$.', 'La probabilité est $\\dfrac{ {{eval:h+u-c}} }{ {{n}} }$.'],
+                  ['Il y a ${{h}}$ numéros pairs et ${{u}}$ numéros supérieurs ou égaux à ${{s}}$. Parmi eux, ${{c}}$ sont dans les deux à la fois.', 'Numéros qui conviennent : ${{h}}+{{u}}-{{c}}={{eval:h+u-c}}$.', 'La probabilité est $\\dfrac{ {{eval:h+u-c}} }{ {{n}} }{{if:gcd(h+u-c,n)>1|={{eval:(h+u-c)/n}}|}}$.'],
                   '« Ou » : le numéro est dans $A$, dans $B$, ou dans les deux. Compte chaque numéro une seule fois.', CC),
         variation(CARTES + 'La probabilité de l\'évènement « $A$ et $B$ » est $?$.', VC,
                   [case('{{eval:c/n}}', [err('{{eval:(h+u-c)/n}}', 'Ou au lieu de et', 'Tu as compté les numéros qui sont dans A ou dans B : ici, il faut être dans les deux.'), err('{{eval:u/n}}', 'B seulement', 'Le numéro doit aussi être pair.'), err('{{eval:h/n}}', 'A seulement', 'Le numéro doit aussi atteindre la borne.')])],
-                  ['On compte les numéros pairs supérieurs ou égaux à ${{s}}$ : il y en a ${{c}}$.', 'La probabilité est $\\dfrac{ {{c}} }{ {{n}} }$.'], '« Et » : le numéro doit être dans $A$ et dans $B$ à la fois.', CC),
+                  ['On compte les numéros pairs supérieurs ou égaux à ${{s}}$ : il y en a ${{c}}$.', 'La probabilité est $\\dfrac{ {{c}} }{ {{n}} }{{if:gcd(c,n)>1|={{eval:(c)/n}}|}}$.'], '« Et » : le numéro doit être dans $A$ et dans $B$ à la fois.', CC),
         variation('Dans une classe de ${{n}}$ élèves, ${{a}}$ font du sport, ${{b}}$ font de la musique et ${{c}}$ font les deux. On choisit un élève au hasard. ' + FORME + '\n\nLa probabilité qu\'il fasse du sport ou de la musique est $?$.',
                   [var('n', '24..36'), var('a', '10..18'), var('b', '6..14'), var('c', '2..6')],
                   [case('{{eval:(a+b-c)/n}}', [err('{{eval:(a+b)/n}}', 'Les deux comptés deux fois', 'Tu as compté deux fois les élèves qui font les deux.'), err('{{eval:c/n}}', 'Et au lieu de ou', 'Ce sont les élèves qui font les deux : ici, une seule activité suffit.'),
                                                err('{{eval:(a+b-2*c)/n}}', 'Les deux retirés', 'Les élèves qui font les deux conviennent aussi.')])],
-                  ['Élèves qui font au moins une des deux activités : ${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$.', 'La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{n}} }$.'], 'Les élèves qui font les deux sont comptés dans les deux nombres.', ['a+b < n', 'c < b-1', 'a+b-3*c != 0'])],
+                  ['Élèves qui font au moins une des deux activités : ${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$.', 'La probabilité est $\\dfrac{ {{eval:a+b-c}} }{ {{n}} }{{if:gcd(a+b-c,n)>1|={{eval:(a+b-c)/n}}|}}$.'], 'Les élèves qui font les deux sont comptés dans les deux nombres.', ['a+b < n', 'c < b-1', 'a+b-3*c != 0'])],
        [{'h': 10, 's': 13}, {'h': 10, 's': 13}, {'n': 30, 'a': 14, 'b': 9, 'c': 4}], delay=75)
 
 # --- Objectif 3 : additionner les probabilités des issues ---------------------------------------------------------------
