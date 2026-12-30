@@ -10,14 +10,14 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étapes 1 et 2 validées par David (2026-12-29) : 29 objectifs en 7 groupes (n° 14 retiré, les autres gardent
-  leur numéro). Étape 3 : les 60 modèles sont en prod, en brouillon, rangés (PR #4863, migration `20261230065935`
-  appliquée et contrôlée : 58 points, 2 modèles sans point de 2de).
-- **En attente de David** : la relecture sur `https://www.chiph.re/dev/modeles?statut=draft&noeud=2~<id>`, avec
-  `841b9ac9-0d08-4d54-bffa-d6b9fb2170d8` (Arithmétique, 33), `06ff2476-e4f4-4aab-9673-fc88c4f7aac1` (Logique, 20),
-  `df0b929e-ea8b-4f76-a7e3-8c19c7886184` (Fractions, 3), `506c3771-9751-41eb-9608-6a318fc7c280` (Python, 4).
-- **Prochaine action** : lire ses verdicts (`question_template_reviews`), corriger, simuler `publier-lot.ts` par dossier ;
-  David publie. Puis étape 4 (fichier d'objectifs).
+- **État** : étapes 1 à 3 finies. Les 60 modèles, validés par David le 2026-12-30, sont publiés et rangés. Étape 4 : le
+  fichier `scripts/objectifs/chapitres/2-multiples-et-diviseurs.json` (29 objectifs, 7 groupes, 110 modèles, section
+  « Les exercices ») passe la simulation contre la prod.
+- **En attente de David** : une fois la PR du fichier mergée, depuis le dépôt principal à jour :
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-multiples-et-diviseurs.json --publier`.
+- **Prochaine action** : contrôler les objectifs en base, puis étape 5 : son accord pour retirer les 6 Applications
+  (déjà dans `seriesRemplacees`), et lui demander pour « Problèmes sur les entiers · Problèmes » (2 de ses 3 modèles,
+  « multiples et parité » et « PGCD et PPCM », ne sont dans aucun objectif).
 - **Ne plus relancer les générateurs `.py`** : ils effaceraient les ids des fichiers. Corriger les JSON, puis
   `create-questions.ts --mettre-a-jour`.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à

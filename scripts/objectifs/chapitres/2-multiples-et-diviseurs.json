@@ -1,0 +1,771 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Raisonner sur les entiers : multiples et diviseurs",
+		"id": "f7cfea35-469c-49f7-b233-4d374430abf6"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "f6e1b076-7273-4fa5-a2a5-125dd06a4ede",
+			"titre": "2nde · Multiples et diviseurs · Applications"
+		},
+		{
+			"id": "168f2b75-bedd-4327-af1d-b48e5de441ad",
+			"titre": "2nde · Pair, impair · Applications"
+		},
+		{
+			"id": "02c61e53-19d9-4cbf-9001-c41d7a95e106",
+			"titre": "2nde · Fractions irréductibles · Applications"
+		},
+		{
+			"id": "693544de-1fed-49b4-b3e9-61a16c3a8c3c",
+			"titre": "2nde · Pour tout, il existe, négation · Applications"
+		},
+		{
+			"id": "ef4d25f1-b467-43d2-86e7-14d2be7f7fd7",
+			"titre": "2nde · Réciproque et contraposée · Applications"
+		},
+		{
+			"id": "8ff5180b-7d20-43c6-a6c5-2015ca332a09",
+			"titre": "2nde · Contre-exemple, disjonction des cas · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Dire si un entier est un multiple ou un diviseur d'un autre",
+			"group_name": "Multiples et diviseurs",
+			"entrainer": [
+				{
+					"templateId": "faf57d3b-a954-4a3e-bd80-5ce4f5ee908c",
+					"modele": "Multiples et diviseurs"
+				},
+				{
+					"templateId": "9c69a637-1c74-4789-82a5-addab3ec775f",
+					"modele": "Reconnaître les multiples d'un nombre"
+				},
+				{
+					"templateId": "c05f73ee-4ac2-474c-8014-71db02d37ab6",
+					"modele": "Méthode : savoir si un nombre en divise un autre"
+				},
+				{
+					"templateId": "e6dcb894-3cd0-4885-ba07-edcbbd6c0ce8",
+					"modele": "Cocher les multiples d'un nombre"
+				},
+				{
+					"templateId": "f21898bf-6d17-4a87-b480-89a3e129a5af",
+					"modele": "Cocher les diviseurs d'un nombre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e6dcb894-3cd0-4885-ba07-edcbbd6c0ce8",
+					"modele": "Cocher les multiples d'un nombre"
+				},
+				{
+					"templateId": "f21898bf-6d17-4a87-b480-89a3e129a5af",
+					"modele": "Cocher les diviseurs d'un nombre"
+				}
+			]
+		},
+		{
+			"content": "Écrire la division euclidienne d'un entier par un autre",
+			"group_name": "Multiples et diviseurs",
+			"entrainer": [
+				{
+					"templateId": "c04b78f8-04ab-46e9-b8c9-cc330fb84b19",
+					"modele": "L'égalité de la division euclidienne"
+				},
+				{
+					"templateId": "5ed5b130-4163-456d-90cc-3dbc9b75f31f",
+					"modele": "Écrire une division euclidienne : cas 1"
+				},
+				{
+					"templateId": "8f643b07-c2fd-4961-a7ee-10571707bc09",
+					"modele": "Écrire une division euclidienne : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5ed5b130-4163-456d-90cc-3dbc9b75f31f",
+					"modele": "Écrire une division euclidienne : cas 1"
+				},
+				{
+					"templateId": "8f643b07-c2fd-4961-a7ee-10571707bc09",
+					"modele": "Écrire une division euclidienne : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Utiliser les critères de divisibilité par 2, 3, 4, 5 et 9",
+			"group_name": "Multiples et diviseurs",
+			"entrainer": [
+				{
+					"templateId": "e81493f7-38fe-4028-a265-872329534ae3",
+					"modele": "Utiliser un critère de divisibilité"
+				},
+				{
+					"templateId": "f7d51551-3e17-4930-87aa-61835ed9692e",
+					"modele": "Trouver un chiffre pour que le nombre soit divisible"
+				},
+				{
+					"templateId": "943033bf-3420-4660-8941-14bf2c2030d9",
+					"modele": "Critères de divisibilité"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cdf0c47d-6bf2-45c9-81cf-b9bacdffc42d",
+					"modele": "Utiliser les critères de divisibilité : cas 1"
+				},
+				{
+					"templateId": "4f726d9f-d5e6-4fb4-8605-085d9fc91465",
+					"modele": "Utiliser les critères de divisibilité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver tous les diviseurs d'un entier",
+			"group_name": "Multiples et diviseurs",
+			"entrainer": [
+				{
+					"templateId": "8cf8128d-56c7-4430-85bf-3a11506cd1a2",
+					"modele": "Méthode : les étapes pour écrire tous les diviseurs"
+				},
+				{
+					"templateId": "815f1426-2dd0-43b0-b095-0bbe145eb735",
+					"modele": "Combien de diviseurs ?"
+				},
+				{
+					"templateId": "5e6ce5a3-2071-4c79-9995-9eacd5944477",
+					"modele": "Tous les diviseurs d'un nombre, par paires"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a9319d66-3b9b-4d76-9f66-cc666ee84c56",
+					"modele": "Trouver tous les diviseurs d'un nombre : cas 1"
+				},
+				{
+					"templateId": "92c1db06-6842-44f0-9675-818606c77db2",
+					"modele": "Trouver tous les diviseurs d'un nombre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Montrer qu'une expression comme 6n + 15 est un multiple d'un entier donné",
+			"group_name": "Prouver avec des lettres",
+			"entrainer": [
+				{
+					"templateId": "0ff05d4f-5f52-412f-8860-d4b327f6599b",
+					"modele": "Cocher les expressions qui sont toujours des multiples"
+				},
+				{
+					"templateId": "a03e3f04-f202-45f8-9ed4-1ab4dbf5f92a",
+					"modele": "Montrer qu'une expression est un multiple : cas 1"
+				},
+				{
+					"templateId": "f19f4eab-60d5-4099-9114-aa8d8deffde8",
+					"modele": "Montrer qu'une expression est un multiple : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a03e3f04-f202-45f8-9ed4-1ab4dbf5f92a",
+					"modele": "Montrer qu'une expression est un multiple : cas 1"
+				},
+				{
+					"templateId": "f19f4eab-60d5-4099-9114-aa8d8deffde8",
+					"modele": "Montrer qu'une expression est un multiple : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une expression comme 4n + 3 est paire ou impaire",
+			"group_name": "Prouver avec des lettres",
+			"entrainer": [
+				{
+					"templateId": "c42dd91d-6995-4c97-bbf0-2c56b940b9ea",
+					"modele": "Expression paire ou impaire : cas 1"
+				},
+				{
+					"templateId": "8a8a4902-cbe9-4c85-b30a-cec1b093e543",
+					"modele": "Expression paire ou impaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c42dd91d-6995-4c97-bbf0-2c56b940b9ea",
+					"modele": "Expression paire ou impaire : cas 1"
+				},
+				{
+					"templateId": "8a8a4902-cbe9-4c85-b30a-cec1b093e543",
+					"modele": "Expression paire ou impaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Montrer qu'une expression est paire ou impaire en l'écrivant 2 × (…) ou 2 × (…) + 1",
+			"group_name": "Prouver avec des lettres",
+			"entrainer": [
+				{
+					"templateId": "f119152e-ff33-4775-822b-4b1243bee54e",
+					"modele": "Écrire un nombre sous la forme 2 × (…)"
+				},
+				{
+					"templateId": "163b1512-22e5-4c40-af78-f567c77ea619",
+					"modele": "Montrer qu'une expression est paire ou impaire : cas 1"
+				},
+				{
+					"templateId": "15674baa-36bf-4841-821c-79c153bacdec",
+					"modele": "Montrer qu'une expression est paire ou impaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "163b1512-22e5-4c40-af78-f567c77ea619",
+					"modele": "Montrer qu'une expression est paire ou impaire : cas 1"
+				},
+				{
+					"templateId": "15674baa-36bf-4841-821c-79c153bacdec",
+					"modele": "Montrer qu'une expression est paire ou impaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir comment prouver qu'un entier est, ou n'est pas, un multiple d'un autre",
+			"group_name": "Prouver avec des lettres",
+			"entrainer": [
+				{
+					"templateId": "6ca8d5f8-ad22-46be-ab07-b119153eebaa",
+					"modele": "Méthode : choisir comment prouver qu'un entier est, ou n'est pas, un multiple"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "22a6f59d-4b1f-4969-9eaf-e9f56e9d59a6",
+					"modele": "Choisir comment prouver qu'un nombre est un multiple, ou non : cas 1"
+				},
+				{
+					"templateId": "fc012d32-9a05-40a2-839f-668d801fc8cb",
+					"modele": "Choisir comment prouver qu'un nombre est un multiple, ou non : cas 2"
+				},
+				{
+					"templateId": "9f7321b3-c154-427b-9852-0d404bab6c6f",
+					"modele": "Choisir comment prouver qu'un nombre est un multiple, ou non : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compléter une démonstration sur les multiples ou sur les nombres pairs et impairs",
+			"group_name": "Prouver avec des lettres",
+			"entrainer": [
+				{
+					"templateId": "83082954-d213-43b3-aebe-237c1f1caf92",
+					"modele": "Démontrer que la somme de deux multiples de a est un multiple de a"
+				},
+				{
+					"templateId": "ae8fc470-5aa6-46d6-9735-c4ed8e46d95e",
+					"modele": "Démontrer que le carré d'un nombre impair est impair"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d480e755-13c3-480a-88d5-36ab08e56f41",
+					"modele": "Compléter une démonstration : cas 1"
+				},
+				{
+					"templateId": "51708180-d0bb-441f-881f-58fffa78bc53",
+					"modele": "Compléter une démonstration : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un entier est un nombre premier",
+			"group_name": "Nombres premiers et fractions",
+			"entrainer": [
+				{
+					"templateId": "415db113-8612-4bef-87b7-9006a863e057",
+					"modele": "Reconnaître un nombre premier"
+				},
+				{
+					"templateId": "2539c3fc-d6ec-4130-8f36-adff5447cb39",
+					"modele": "Méthode : jusqu'où chercher un diviseur pour savoir si un nombre est premier"
+				},
+				{
+					"templateId": "00f35c55-d3a1-47e1-aada-08908b4e9615",
+					"modele": "Le labyrinthe des nombres premiers"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8443ff2e-292b-445e-815e-66f90c80fa85",
+					"modele": "Dire si un nombre est premier : cas 1"
+				},
+				{
+					"templateId": "391b9111-6530-4a25-8a10-96d55eaed410",
+					"modele": "Dire si un nombre est premier : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Décomposer un entier en produit de facteurs premiers",
+			"group_name": "Nombres premiers et fractions",
+			"entrainer": [
+				{
+					"templateId": "afe95ea0-f236-4a46-b0fe-c385e2633233",
+					"modele": "Méthode : par quoi commencer une décomposition en facteurs premiers"
+				},
+				{
+					"templateId": "6458af89-eee0-494c-bcc7-25bbd267aaaf",
+					"modele": "Méthode : décomposer 360 par divisions successives"
+				},
+				{
+					"templateId": "77ab770d-f591-4ad9-89e9-a03f6b413591",
+					"modele": "Décomposer en facteurs premiers"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1550954d-ed8b-4ffd-b4b7-83ced8ec7dbd",
+					"modele": "Décomposer un entier en facteurs premiers, sans aide"
+				}
+			]
+		},
+		{
+			"content": "Dire si une fraction est irréductible",
+			"group_name": "Nombres premiers et fractions",
+			"entrainer": [
+				{
+					"templateId": "37ffa268-c00c-4c29-b8c1-1fd52f01ebfd",
+					"modele": "Cours : cette fraction est-elle irréductible ?"
+				},
+				{
+					"templateId": "f15363a0-4a14-4e49-99e0-b4b68c8878bf",
+					"modele": "Méthode : vérifier qu'une fraction est irréductible"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3e32301-d07e-49f7-b76c-2230ad9d3497",
+					"modele": "Dire si une fraction est irréductible"
+				}
+			]
+		},
+		{
+			"content": "Rendre une fraction irréductible",
+			"group_name": "Nombres premiers et fractions",
+			"entrainer": [
+				{
+					"templateId": "9ffa1a39-edda-44a7-9fa7-08912c1e8303",
+					"modele": "Méthode : rendre 84/126 irréductible, étape par étape"
+				},
+				{
+					"templateId": "cd02a2c3-d737-4cfa-a32e-558c2f08e6f7",
+					"modele": "Méthode : rendre une fraction irréductible avec les décompositions"
+				},
+				{
+					"templateId": "90dca27a-fc58-4821-9648-9cdc406b263f",
+					"modele": "Simplifier une fraction"
+				},
+				{
+					"templateId": "b0c57a57-f732-4c5d-9ef3-6f8f45e745d5",
+					"modele": "Rendre une fraction irréductible"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3043683-7108-4a2b-85e3-07f3db043f95",
+					"modele": "Rendre une fraction irréductible : cas 1"
+				},
+				{
+					"templateId": "29bdaa0e-3f56-4f34-a055-82897623acce",
+					"modele": "Rendre une fraction irréductible : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème avec le quotient et le reste d'une division",
+			"group_name": "Problèmes sur les entiers",
+			"entrainer": [
+				{
+					"templateId": "1f76360a-d863-4f76-9e94-0dd6ecea7e66",
+					"modele": "Méthode : répondre par le quotient, le quotient plus 1 ou le reste"
+				},
+				{
+					"templateId": "3f4bacc6-2ee4-48c7-8ea4-e5ac52af62d4",
+					"modele": "Problèmes de division euclidienne"
+				},
+				{
+					"templateId": "1c7a2f93-b51f-4d0c-9945-f145292597ae",
+					"modele": "Atteindre un multiple"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "512eeb33-40e5-404c-b3ff-861b43e788c0",
+					"modele": "Problème avec le quotient et le reste d'une division : cas 1"
+				},
+				{
+					"templateId": "37954f03-d865-47b8-b786-d79883e66469",
+					"modele": "Problème avec le quotient et le reste d'une division : cas 2"
+				},
+				{
+					"templateId": "1a8fac37-86f4-453a-be80-fa89ee37fc1e",
+					"modele": "Problème avec le quotient et le reste d'une division : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème de partage sans reste",
+			"group_name": "Problèmes sur les entiers",
+			"entrainer": [
+				{
+					"templateId": "57519bba-20e1-4245-acdb-92d49ea396dd",
+					"modele": "Problème : partager sans reste"
+				},
+				{
+					"templateId": "49a3d8ad-6467-45d1-8ee6-729241538c05",
+					"modele": "Problème de partage en lots identiques"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "34eaf30b-ebe4-499b-8c4c-f9486be49c58",
+					"modele": "Problème de partage sans reste : cas 1"
+				},
+				{
+					"templateId": "6155edb2-6fec-4a9f-b8d5-58a9dc947eef",
+					"modele": "Problème de partage sans reste : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver quand deux évènements réguliers se reproduisent ensemble",
+			"group_name": "Problèmes sur les entiers",
+			"entrainer": [
+				{
+					"templateId": "967a9f5b-d319-4b36-bfdc-2a87ea099d2a",
+					"modele": "Méthode : trouver un multiple commun"
+				},
+				{
+					"templateId": "f4a88e1a-9c84-4a40-ae1d-6095d771a134",
+					"modele": "Engrenages et évènements qui reviennent ensemble"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b4e64f7e-7e30-46e4-b8c9-2acfea588971",
+					"modele": "Deux évènements qui se reproduisent ensemble : cas 1"
+				},
+				{
+					"templateId": "8ef5755b-5fb9-4c0b-95a9-1d7146a570ef",
+					"modele": "Deux évènements qui se reproduisent ensemble : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver des entiers consécutifs dont on connaît la somme",
+			"group_name": "Problèmes sur les entiers",
+			"entrainer": [
+				{
+					"templateId": "df6c42c0-519b-4a73-837e-261e817d916e",
+					"modele": "Écrire la somme d'entiers consécutifs"
+				},
+				{
+					"templateId": "d7989deb-281f-461a-a08c-0411b4895ded",
+					"modele": "Retrouver des entiers consécutifs dont on connaît la somme : cas 1"
+				},
+				{
+					"templateId": "1c6765e6-e7fd-4a66-8fa4-60c34217b0f4",
+					"modele": "Retrouver des entiers consécutifs dont on connaît la somme : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d7989deb-281f-461a-a08c-0411b4895ded",
+					"modele": "Retrouver des entiers consécutifs dont on connaît la somme : cas 1"
+				},
+				{
+					"templateId": "1c6765e6-e7fd-4a66-8fa4-60c34217b0f4",
+					"modele": "Retrouver des entiers consécutifs dont on connaît la somme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une proposition mathématique",
+			"group_name": "Propositions",
+			"entrainer": [
+				{
+					"templateId": "fa39b703-dad2-4951-a1fd-22665befafbd",
+					"modele": "Proposition mathématique ou non ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a9f72cd9-56f5-4bd5-9de0-8d0584750c6d",
+					"modele": "Reconnaître une proposition mathématique"
+				}
+			]
+		},
+		{
+			"content": "Traduire une phrase par une proposition avec une variable, « pour tout » ou « il existe »",
+			"group_name": "Propositions",
+			"entrainer": [
+				{
+					"templateId": "9207c6e6-2875-4927-b651-45982a09d428",
+					"modele": "Écrire une proposition avec une variable"
+				},
+				{
+					"templateId": "25449f2b-3d06-4bde-9a74-3534ecedcb55",
+					"modele": "Reconnaître un « pour tout » ou un « il existe » caché"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "33720554-66e8-470a-8812-8fbbdb20b452",
+					"modele": "Traduire entre phrase et proposition : cas 1"
+				},
+				{
+					"templateId": "95b545cc-3471-4c9a-8841-474c6f0d4eb4",
+					"modele": "Traduire entre phrase et proposition : cas 2"
+				},
+				{
+					"templateId": "dbac2bbe-f9ce-478f-9560-947629405f27",
+					"modele": "Traduire entre phrase et proposition : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Écrire la négation d'une proposition simple",
+			"group_name": "Propositions",
+			"entrainer": [
+				{
+					"templateId": "c4e19f99-9c7a-4d6b-941a-d7e6516c078a",
+					"modele": "Négation d'une proposition"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e64fd71c-db8e-4091-b127-2d35901d1384",
+					"modele": "Écrire la négation d'une proposition simple : cas 1"
+				},
+				{
+					"templateId": "199f0d66-40e9-48e5-9c24-ad58d4d96552",
+					"modele": "Écrire la négation d'une proposition simple : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une proposition avec « pour tout » ou « il existe » est vraie ou fausse",
+			"group_name": "Propositions",
+			"entrainer": [
+				{
+					"templateId": "61d0571e-b6f3-413b-9272-3539b8a55708",
+					"modele": "Propositions « pour tout »"
+				},
+				{
+					"templateId": "24fd6a10-7843-4b7c-9e7c-7a05b1696bc9",
+					"modele": "Propositions « il existe »"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a5c1df25-c769-46a8-a0a5-8eb02d7a5f2f",
+					"modele": "Dire si une proposition est vraie : cas 1"
+				},
+				{
+					"templateId": "8eba767e-ae0d-41fd-b7d9-3945417dd9c5",
+					"modele": "Dire si une proposition est vraie : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la réciproque d'une implication",
+			"group_name": "Implications et raisonnements",
+			"entrainer": [
+				{
+					"templateId": "5426cead-c0c2-48d3-a10b-2e46714f9129",
+					"modele": "Réciproque d'une implication"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7eab4277-510c-4e08-87a7-bdcef2ab25f9",
+					"modele": "Trouver la réciproque d'une implication : cas 1"
+				},
+				{
+					"templateId": "4d2ec896-98a1-40f5-902f-ed918d1d4b91",
+					"modele": "Trouver la réciproque d'une implication : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la contraposée d'une implication",
+			"group_name": "Implications et raisonnements",
+			"entrainer": [
+				{
+					"templateId": "bed58c24-6ead-4e6a-bd3e-3aaf2891ea00",
+					"modele": "Contraposée d'une implication"
+				},
+				{
+					"templateId": "7bb58e76-37db-4275-bb65-be8e14cada62",
+					"modele": "Trouver la contraposée d'une implication"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bed58c24-6ead-4e6a-bd3e-3aaf2891ea00",
+					"modele": "Contraposée d'une implication"
+				},
+				{
+					"templateId": "7bb58e76-37db-4275-bb65-be8e14cada62",
+					"modele": "Trouver la contraposée d'une implication"
+				}
+			]
+		},
+		{
+			"content": "Dire si une implication et sa réciproque sont vraies ou fausses",
+			"group_name": "Implications et raisonnements",
+			"entrainer": [
+				{
+					"templateId": "e05203b0-9833-4647-b6dc-39b10f2ae5be",
+					"modele": "Une implication est-elle vraie ?"
+				},
+				{
+					"templateId": "7eae2f19-8616-49ef-9b6e-459dc7fa8ecc",
+					"modele": "Dire si une implication et sa réciproque sont vraies : cas 1"
+				},
+				{
+					"templateId": "42fde050-b289-4e68-b3b2-b22a4d17999e",
+					"modele": "Dire si une implication et sa réciproque sont vraies : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7eae2f19-8616-49ef-9b6e-459dc7fa8ecc",
+					"modele": "Dire si une implication et sa réciproque sont vraies : cas 1"
+				},
+				{
+					"templateId": "42fde050-b289-4e68-b3b2-b22a4d17999e",
+					"modele": "Dire si une implication et sa réciproque sont vraies : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner un contre-exemple pour montrer qu'une proposition est fausse",
+			"group_name": "Implications et raisonnements",
+			"entrainer": [
+				{
+					"templateId": "f98164b1-031d-4ff9-8d16-8c97ebe485f6",
+					"modele": "Donner un contre-exemple"
+				},
+				{
+					"templateId": "5be54667-7b4e-4859-b4c0-ddd482dc0fd9",
+					"modele": "Choisir un contre-exemple"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "408f5a1e-3f0b-4e80-900f-4c66ad75c72a",
+					"modele": "Donner un contre-exemple : cas 1"
+				},
+				{
+					"templateId": "f2d63429-6434-4daf-8c8f-e974cd2dd6bf",
+					"modele": "Donner un contre-exemple : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir le raisonnement qui prouve qu'une proposition est vraie ou fausse",
+			"group_name": "Implications et raisonnements",
+			"entrainer": [
+				{
+					"templateId": "8f161127-8a8a-4cb9-b2ae-6b11f629b17e",
+					"modele": "Méthode : contre-exemple, exemple, disjonction des cas ou démonstration générale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "491faf19-8e35-4899-97a4-608f6e4ad535",
+					"modele": "Choisir le raisonnement qui convient : cas 1"
+				},
+				{
+					"templateId": "69fcde04-0a0d-4cee-9dec-9d3e5e881eea",
+					"modele": "Choisir le raisonnement qui convient : cas 2"
+				},
+				{
+					"templateId": "1179201f-a10c-4d24-814a-b8427aebf722",
+					"modele": "Choisir le raisonnement qui convient : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compléter un raisonnement par disjonction des cas",
+			"group_name": "Implications et raisonnements",
+			"entrainer": [
+				{
+					"templateId": "6cd78094-1036-4f05-9846-f57a5e51b068",
+					"modele": "Raisonner par disjonction des cas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3741e172-bcb3-427d-a363-699f2bab552e",
+					"modele": "Raisonner par disjonction des cas : cas 1"
+				},
+				{
+					"templateId": "2a0b0632-773e-4d55-a2ff-26bb85f182ad",
+					"modele": "Raisonner par disjonction des cas : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le résultat d'un programme Python qui contient if et else",
+			"group_name": "Conditions en Python",
+			"entrainer": [
+				{
+					"templateId": "8b6f9e98-fb32-4dcb-857b-241890890f95",
+					"modele": "Instruction conditionnelle"
+				},
+				{
+					"templateId": "5bd3323d-8cf5-4f62-a4a8-15d6245494ab",
+					"modele": "Instruction conditionnelle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "175d7ce5-ca8c-4b33-8c08-ed6dbbdc086e",
+					"modele": "Trouver le résultat d'un programme avec if : cas 1"
+				},
+				{
+					"templateId": "e034fd3a-80ff-4e7f-8642-b8cf37e5b4c7",
+					"modele": "Trouver le résultat d'un programme avec if : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fonction Python avec if et else",
+			"group_name": "Conditions en Python",
+			"entrainer": [
+				{
+					"templateId": "6c9c9649-5334-4f78-b3a4-3330424e14e5",
+					"modele": "Représenter une condition"
+				},
+				{
+					"templateId": "e2cc8a48-5b81-4909-9d8c-5000fc4340b8",
+					"modele": "Compléter une condition"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7b42f734-e325-4c71-8d20-d1f1e1f8c6b3",
+					"modele": "Écrire une fonction avec if et else : cas 1"
+				},
+				{
+					"templateId": "74e044f0-5470-4902-b690-bb859c4ebd9f",
+					"modele": "Écrire une fonction avec if et else : cas 2"
+				}
+			]
+		}
+	]
+}
