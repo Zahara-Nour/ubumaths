@@ -2,17 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, avant toute PR._
+_Mis à jour le 2026-12-30, après la PR #4907 (lot A) mergée._
 
-- **État** : phase 0 proposée le 2026-12-08, **pas validée** ; aucun code, aucun worktree. La base de
-  prod n'a aujourd'hui aucune sauvegarde (offre gratuite de Supabase, rien de notre côté).
-- **Prochaine action** : faire valider la phase 0 du lot A (section « Lot A »), puis ouvrir le
-  worktree `sauvegarde` ; ensuite reposer les quatre questions ouvertes du lot B, une par message.
-- **En attente de David** : validation de la phase 0, durée de conservation, mot de passe du
-  chiffrement, Time Machine (section « Questions ouvertes »).
-- **Pièges en cours** : la procédure à trois fichiers de septembre ne suffit plus telle quelle
-  (section « Mesuré en prod ») ; elle n'a jamais été jouée contre la prod.
-- **Worktree / branche** : aucun.
+- **État** : lot A mergé (#4907) : sur la page admin, sauvegarde complète des exercices (avec
+  images) et des modèles de questions (rangement, points, images), restauration comprise. Pas de
+  migration. Pas encore en prod : la page servira après le prochain `deploy:prod`. Lot B (sauvegarde
+  de nuit du Mac mini) : phase 0 pas validée, aucun code.
+- **Prochaine action** : poser à David la question en attente n° 1 ; puis lot B, les quatre
+  questions ouvertes, une par message, avant d'ouvrir un worktree.
+- **En attente de David** : (1) garder ou non le choix « un modèle que l'éditeur refuserait revient
+  quand même, avec un avertissement » (section « Lot A », point « À confirmer ») ; (2) lot B :
+  validation de la phase 0 mise à jour, durée de conservation, mot de passe du chiffrement, Time
+  Machine (section « Questions ouvertes »).
+- **Pièges en cours** : une restauration ne s'essaie que sur la base LOCALE, jamais en prod. Lot B :
+  la procédure à trois fichiers de septembre ne suffit plus telle quelle ; la politique de
+  confidentialité parle des sauvegardes (section « Recontrôlé le 2026-12-30 »).
+- **Worktree / branche** : aucun (retirés au merge).
 
 ## Pourquoi
 
@@ -75,7 +80,30 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   (`question_template_points`), nœud de rangement, 254 images (`question-images`, 8,1 Mo).
   `export-question-templates.ts` : par identifiants, sans rangement, sans restauration ;
   `backup-questions.sh` : périmé.
-- Phase 0 du lot A : proposée à David le 2026-12-30, **pas validée**.
+- Phase 0 du lot A : **validée par David le 2026-12-30** (« oui, je valide, vas-y »). Comportements :
+  deux sauvegardes séparées sur la page (exercices avec images ; modèles avec rangement, points et
+  images) ; comptes affichés avant le téléchargement ; restauration avec `RESTAURER`, « garder » ou
+  « remplacer », jamais de suppression, modèle supprimé revenu avec le même identifiant, image
+  présente jamais touchée, bilan par catégorie ; « remplacer » annonce le nombre de modèles publiés
+  touchés ; point ou nœud disparu → modèle revenu sans lui, signalé ; fichier abîmé, d'une autre
+  banque ou trop gros → refus avant toute écriture ; échec en route → relancer finit sans doublon ;
+  image illisible à la sauvegarde → échec avec son nom. Fiches (`worksheet_exercises`) hors lot A.
+- Fait : pas de migration ; archive `.zip` assemblée dans le navigateur (la banque de modèles pèse
+  ~45 Mo de texte, l'hébergeur plafonne à 4,5 Mo par requête) ; détail versé dans
+  `docs/systeme/comptes-classes-ecoles.md` § « Admin : sauvegarde des exercices, réglages ».
+- Vérifié à l'écran le 2026-12-30 (base locale, page réelle, Chrome sans tête) : sauvegarde de
+  7 132 modèles et 254 images en 7 s (13,6 Mo) ; un modèle et une image supprimés exprès reviennent
+  à l'identique ; archive des exercices : 532 exercices, 95 images ; 0 erreur de console.
+- Revues du 2026-12-30, toutes traitées : accès des six routes testé par de vraies sessions ; tout
+  le fichier validé avant le premier lot ; panne au milieu des rattachements → modèle neuf retiré
+  et relançable ; points remis si « remplacer » est refusé ; marqueur de dossier vide ignoré et tout
+  fichier du compartiment sauvegardé ; SVG remis seulement côté exercices ; page tolérante à un
+  stockage illisible. Non fait, assumé : références relues à chaque lot (72 lots, mesuré court).
+- **À confirmer par David** : l'audit de sécurité demandait de repasser chaque modèle restauré par
+  le schéma de l'éditeur. Non fait : 2 modèles réels sur 7 132 (un publié à plus de 50 variations,
+  un à énoncé vide) ne reviendraient plus. À la place, ils reviennent avec un avertissement dans le
+  bilan. Si David préfère le refus, c'est `editorRefusal` dans `question-backup.ts` : passer de
+  l'avertissement à l'échec.
 
 ## Phase 0 du lot B (nuit) proposée, PAS validée par David
 
@@ -106,3 +134,6 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   répondre aux questions (section « Recontrôlé le 2026-12-30 »).
 - 2026-12-30 — David demande une sauvegarde complète des deux banques : lot A (page admin) d'abord,
   lot B (nuit) après. Outil existant vérifié, phase 0 du lot A proposée.
+- 2026-12-30 — Lot A : phase 0 validée, worktree ouvert, code, tests (unitaires et intégration),
+  vérification de bout en bout sur la base locale, doc système, revues lancées.
+- 2026-12-30 — PR #4907 mergée (lot A). Reste la question de l'éditeur, puis le lot B.

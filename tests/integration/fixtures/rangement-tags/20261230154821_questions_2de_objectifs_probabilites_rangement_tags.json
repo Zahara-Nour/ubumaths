@@ -1,0 +1,430 @@
+{
+	"migration": "supabase/migrations/20261230154821_questions_2de_objectifs_probabilites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "fd1c96c6-e1f8-42ac-bdd5-2872aa496614",
+			"title": "Dire si un nombre peut être une probabilité : cas 1",
+			"fichier": "2de-objectifs-probabilites-calculer/O1a-choisir-le-nombre.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["2-497"]
+		},
+		{
+			"id": "e94849e6-c7f9-4627-a25a-4f1c53ec515a",
+			"title": "Dire si un nombre peut être une probabilité : cas 2",
+			"fichier": "2de-objectifs-probabilites-calculer/O1b-resultat-possible.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["2-497"]
+		},
+		{
+			"id": "16e6658b-8ef4-4088-8073-c6666cd022a3",
+			"title": "Calculer une probabilité quand les issues ont la même chance : cas 1",
+			"fichier": "2de-objectifs-probabilites-calculer/O2a-propriete-du-numero.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["2-500"]
+		},
+		{
+			"id": "5931c17a-fc27-4d12-8fe6-f181bb721b56",
+			"title": "Calculer une probabilité quand les issues ont la même chance : cas 2",
+			"fichier": "2de-objectifs-probabilites-calculer/O2b-effectifs.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["2-500"]
+		},
+		{
+			"id": "f6962bf5-6afd-47cd-bfe6-da153ed837be",
+			"title": "Calculer une probabilité quand les issues ont la même chance : cas 3",
+			"fichier": "2de-objectifs-probabilites-calculer/O2c-ou-et.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["2-500"]
+		},
+		{
+			"id": "0161c9fe-2303-48b2-adc9-02765c825c49",
+			"title": "Calculer une probabilité en additionnant celles des issues : cas 1",
+			"fichier": "2de-objectifs-probabilites-calculer/O3a-evenement-dans-un-tableau.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["2-499"]
+		},
+		{
+			"id": "8735ffde-cf25-442c-a062-2b3c104378ca",
+			"title": "Calculer une probabilité en additionnant celles des issues : cas 2",
+			"fichier": "2de-objectifs-probabilites-calculer/O3b-probabilite-manquante.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["2-499"]
+		},
+		{
+			"id": "ef3cf34f-913b-4039-a715-ae67c8af2c0e",
+			"title": "Calculer une probabilité en additionnant celles des issues : cas 3",
+			"fichier": "2de-objectifs-probabilites-calculer/O3c-meme-probabilite-inconnue.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["2-499"]
+		},
+		{
+			"id": "7551afc3-346d-4bc2-8631-fa58d1c52503",
+			"title": "Calculer la probabilité de l'évènement contraire : cas 1",
+			"fichier": "2de-objectifs-probabilites-calculer/O4a-probabilite-donnee.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["2-498"]
+		},
+		{
+			"id": "cbb5f8d7-e58a-439f-a0a5-4bf00a230b6d",
+			"title": "Calculer la probabilité de l'évènement contraire : cas 2",
+			"fichier": "2de-objectifs-probabilites-calculer/O4b-probabilite-a-calculer.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["2-498"]
+		},
+		{
+			"id": "fea97dbb-302c-4ea3-b810-9b66beddc806",
+			"title": "Calculer la probabilité de l'évènement contraire : cas 3",
+			"fichier": "2de-objectifs-probabilites-calculer/O4c-au-moins-un.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["2-498"]
+		},
+		{
+			"id": "5df90bbe-53e7-4768-8c21-f1d1ac9154f4",
+			"title": "Calculer le nombre d'éléments d'un complémentaire",
+			"fichier": "2de-objectifs-probabilites-calculer/O5c-cardinal.json",
+			"branche": "Ensembles",
+			"notion": "Cardinal et produit cartésien",
+			"sousNotion": "cardinal",
+			"points": ["2-207"]
+		},
+		{
+			"id": "934ba290-8028-4339-a8d7-48a730927ede",
+			"title": "Écrire une fonction Python qui simule une expérience : cas 1",
+			"fichier": "2de-objectifs-probabilites-simulations/O10a-randint.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-234"]
+		},
+		{
+			"id": "f33ed512-4b5d-4108-873d-09bbf81d3bce",
+			"title": "Écrire une fonction Python qui simule une expérience : cas 2",
+			"fichier": "2de-objectifs-probabilites-simulations/O10b-random.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-234"]
+		},
+		{
+			"id": "3e6a6bdb-0637-4e4b-a53d-c34b011ca7a4",
+			"title": "Écrire une fonction Python qui renvoie une fréquence : cas 1",
+			"fichier": "2de-objectifs-probabilites-simulations/O11a-experience-dans-la-boucle.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-234"]
+		},
+		{
+			"id": "d9b408ee-7a1c-4a09-ad05-ca393ca3b505",
+			"title": "Écrire une fonction Python qui renvoie une fréquence : cas 2",
+			"fichier": "2de-objectifs-probabilites-simulations/O11b-fonction-a-appeler.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-234"]
+		},
+		{
+			"id": "11b2ac7d-8273-4f5c-bf08-74eb7dbef84c",
+			"title": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 1",
+			"fichier": "2de-objectifs-probabilites-simulations/O12a-un-tirage-par-tour.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-392"]
+		},
+		{
+			"id": "5eb0ef37-5ad8-43f2-a2a0-6fcf492a09ed",
+			"title": "Trouver de quel nombre s'approche la fréquence d'une simulation : cas 2",
+			"fichier": "2de-objectifs-probabilites-simulations/O12b-deux-tirages-par-tour.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-392"]
+		},
+		{
+			"id": "d6d14b59-b4a7-4193-8b74-557c04f95d20",
+			"title": "Estimer une probabilité à partir de résultats observés : cas 1",
+			"fichier": "2de-objectifs-probabilites-simulations/O6a-frequence-a-calculer.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["2-389"]
+		},
+		{
+			"id": "8b97db2e-d2a4-4ec8-9e3e-d9134ab51035",
+			"title": "Estimer une probabilité à partir de résultats observés : cas 2",
+			"fichier": "2de-objectifs-probabilites-simulations/O6b-plusieurs-series.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["2-389"]
+		},
+		{
+			"id": "5015bd66-641a-4b30-bbbc-921e14dc50c5",
+			"title": "Prévoir combien de fois un évènement se produira : cas 1",
+			"fichier": "2de-objectifs-probabilites-simulations/O7a-probabilite-calculee.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["2-389"]
+		},
+		{
+			"id": "a57e03f2-9faf-4672-96b4-84e14942919d",
+			"title": "Prévoir combien de fois un évènement se produira : cas 2",
+			"fichier": "2de-objectifs-probabilites-simulations/O7b-probabilite-estimee.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["2-389"]
+		},
+		{
+			"id": "a3952700-081a-468c-8c18-30513143a62c",
+			"title": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 1",
+			"fichier": "2de-objectifs-probabilites-simulations/O8a-la-plus-longue-serie.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["2-389"]
+		},
+		{
+			"id": "15cb3a83-739c-4371-87c7-ffe889cae0d8",
+			"title": "Dire ce qu'on peut prévoir quand on répète une expérience : cas 2",
+			"fichier": "2de-objectifs-probabilites-simulations/O8b-affirmation-juste.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["2-389"]
+		},
+		{
+			"id": "76938446-fe69-4025-b1ba-3d531fcc53de",
+			"title": "Dire quelle expérience simule une fonction Python : cas 1",
+			"fichier": "2de-objectifs-probabilites-simulations/O9a-choisir-l-experience.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-230"]
+		},
+		{
+			"id": "58081e92-05c5-49f9-a3f7-5773a98932bf",
+			"title": "Dire quelle expérience simule une fonction Python : cas 2",
+			"fichier": "2de-objectifs-probabilites-simulations/O9b-probabilite-renvoyee.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-230"]
+		},
+		{
+			"id": "b9b1bfe9-5d66-4f74-bebd-af8a0ecbabb8",
+			"title": "Dire par une phrase ce que signifie une notation : cas 1",
+			"fichier": "2de-objectifs-probabilites-conditionnelles/O14a-notation.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-488"]
+		},
+		{
+			"id": "fde302b6-85ce-4a05-b46b-d3cf49449c5d",
+			"title": "Dire par une phrase ce que signifie une notation : cas 2",
+			"fichier": "2de-objectifs-probabilites-conditionnelles/O14b-notation-avec-un-contraire.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-488"]
+		},
+		{
+			"id": "fc42ff46-e74a-4d8b-932a-816035e7b640",
+			"title": "Construire un tableau croisé d'effectifs : cas 1",
+			"fichier": "2de-objectifs-probabilites-conditionnelles/O17a-effectifs.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-394"]
+		},
+		{
+			"id": "200b7c6e-86c0-4bd0-8597-d8b79657864c",
+			"title": "Construire un tableau croisé d'effectifs : cas 2",
+			"fichier": "2de-objectifs-probabilites-conditionnelles/O17b-pourcentages.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-394"]
+		},
+		{
+			"id": "1df98621-b4a2-4aaa-a729-306df50f6967",
+			"title": "Calculer une probabilité dans un tableau croisé : cas 1",
+			"fichier": "2de-objectifs-probabilites-conditionnelles/O18a-un-evenement.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-488"]
+		},
+		{
+			"id": "d353e9f9-ecab-4c80-b183-1e3f3eaf7530",
+			"title": "Calculer une probabilité dans un tableau croisé : cas 2",
+			"fichier": "2de-objectifs-probabilites-conditionnelles/O18b-a-et-b.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-488"]
+		},
+		{
+			"id": "7f03a2c9-4ba6-47c8-991b-ef3cdd9ae905",
+			"title": "Dire quelle probabilité est écrite sur une branche : cas 2",
+			"fichier": "2de-objectifs-probabilites-arbres/O21b-en-situation.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-398"]
+		},
+		{
+			"id": "baada233-2e3d-4629-95c9-158396b308b7",
+			"title": "Trouver la probabilité qui manque sur une branche : cas 2",
+			"fichier": "2de-objectifs-probabilites-arbres/O22b-trois-branches.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-398"]
+		},
+		{
+			"id": "17f6d303-91e5-4f43-b403-c55e5957f6ea",
+			"title": "Calculer la probabilité d'un chemin : cas 2",
+			"fichier": "2de-objectifs-probabilites-arbres/O23b-en-situation.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-399"]
+		},
+		{
+			"id": "60eacc9a-ab2b-49e0-9c81-cd31d01b23d8",
+			"title": "Retrouver la probabilité d'une branche : cas 1",
+			"fichier": "2de-objectifs-probabilites-arbres/O24a-second-niveau.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-397"]
+		},
+		{
+			"id": "8a6f4dc3-4e3f-43ca-97d2-dbbac30c4647",
+			"title": "Retrouver la probabilité d'une branche : cas 2",
+			"fichier": "2de-objectifs-probabilites-arbres/O24b-premier-niveau.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-397"]
+		},
+		{
+			"id": "314ca4fa-b359-4458-a11a-414677dc5da4",
+			"title": "Calculer une probabilité quand on fait deux tirages à la suite : cas 1",
+			"fichier": "2de-objectifs-probabilites-arbres/O25b-sans-remise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-391"]
+		},
+		{
+			"id": "ec770af1-668d-47b6-b9f8-767b97ecc60e",
+			"title": "Calculer une probabilité quand on fait deux tirages à la suite : cas 2",
+			"fichier": "2de-objectifs-probabilites-arbres/O25c-avec-remise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-391"]
+		},
+		{
+			"id": "bf995b90-7d2e-4c25-a1b5-f4b508d94110",
+			"title": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 1",
+			"fichier": "2de-objectifs-probabilites-depistage/O26a-que-mesure-ce-pourcentage.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "c580f124-9cc0-4405-848b-9a9299182cce",
+			"title": "Reconnaître ce que mesure un nombre dans un test de dépistage : cas 2",
+			"fichier": "2de-objectifs-probabilites-depistage/O26b-lire-dans-un-tableau.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "0e876384-77b1-47d0-ad6d-7c7b126a62a8",
+			"title": "Construire le tableau d'effectifs d'un test : cas 1",
+			"fichier": "2de-objectifs-probabilites-depistage/O27a-test-medical.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "46762c24-9f19-47ec-b186-751e16089c88",
+			"title": "Construire le tableau d'effectifs d'un test : cas 2",
+			"fichier": "2de-objectifs-probabilites-depistage/O27b-autre-situation.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "cee3e446-c794-4f31-b87b-e4d0605a4a9c",
+			"title": "Calculer la probabilité d'être malade quand le test est positif : cas 1",
+			"fichier": "2de-objectifs-probabilites-depistage/O28b-tableau-donne.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "b3c8c541-fc75-4fb2-9fe1-916a9af4a473",
+			"title": "Calculer la probabilité d'être malade quand le test est positif : cas 2",
+			"fichier": "2de-objectifs-probabilites-depistage/O28c-pourcentages-seuls.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "eabcd01c-7c31-4186-84db-6e4cd7c8b30f",
+			"title": "Dire si une affirmation est juste : cas 1",
+			"fichier": "2de-objectifs-probabilites-depistage/O29b-donnee-et-conclusion.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "441df409-7cf7-492e-bdc4-1229cbe68dcf",
+			"title": "Dire si une affirmation est juste : cas 2",
+			"fichier": "2de-objectifs-probabilites-depistage/O29c-affirmation-vraie.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
