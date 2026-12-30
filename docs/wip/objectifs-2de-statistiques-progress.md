@@ -10,11 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étape 3, PR #4883 mergée le 2026-12-30. En prod : 49 modèles en brouillon, rangés (un point chacun) ; les 5
-  publiés retouchés, toujours publiés. Simulation de `publier-lot.ts` verte pour les 6 dossiers.
-- **En attente de David** : relire les 49 brouillons dans `/dev/modeles` (filtre statut brouillon), puis lancer
-  `publier-lot.ts --dir scripts/questions/2de-objectifs-statistiques-<groupe> --publier` depuis le dépôt principal.
-- **Prochaine action** : corriger ce que la relecture demande, puis étape 4 (fichier des objectifs, généré).
+- **État** : étape 3 finie, 49 modèles publiés par David le 2026-12-30. Étape 4 : fichier des objectifs généré
+  (`scripts/objectifs/chapitres/2-statistiques.json`, 25 objectifs, 65 modèles, section « Les exercices »), simulation verte.
+- **En attente de David** : après le merge, écrire les objectifs depuis le dépôt principal :
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-statistiques.json --publier`.
+- **Prochaine action** : contrôler en base, puis étape 5, demander à David le retrait des 9 séries de `seriesRemplacees`
+  (Applications, Problèmes, Algorithmes ; tous leurs modèles restent dans un objectif ou un Bilan, sauf `f77e86cf`, remplacé
+  par les modèles neufs des objectifs 24 et 25). Les ôter alors de `scripts/series/chapitres/2-statistiques.json`.
 - **Ne plus lancer g1.py à g6.py ni publies.py** : ils effaceraient les ids ; corriger le JSON.
 - **Vu à l'écran** (format iPhone) : tous les énoncés, un tirage ; largeur des corrections, 8 tirages, 54 modèles, 0 trop
   large. Pas toutes les corrections lues à l'écran.
@@ -22,7 +24,7 @@ _Mis à jour le 2026-12-30._
   chapitres de ces niveaux : créer à côté, jamais découper sur place. Graphique de statistiques dans une proposition de choix :
   coupé à droite sur téléphone ; les mettre dans l'énoncé, « Graphique 1, 2, 3 » (O12a, O12b). `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
-- **Worktree / branche** : retirés après le merge ; en ouvrir un pour l'étape 4 (`feat/objectifs-2de-statistiques-suite`).
+- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-statistiques`, `feat/objectifs-2de-statistiques-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
