@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Choisir la bonne écriture : le calcul algébrique » (2de)
 date: 2026-12-29
-status: en cours
+status: clos
 ---
 
 # Objectifs du chapitre « Choisir la bonne écriture : le calcul algébrique » (2de)
@@ -10,25 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-29. Étape 3 : les 96 modèles neufs sont écrits, six dossiers
-  `scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/` (puissances 21, racines 16, fractions 16, developper 16,
-  formules 17, python 10), créés par les scripts `docs/wip/questions/objectifs-2de-calcul-algebrique/g1.py` à `g6.py`.
-- **Essai fait en base locale** (2026-12-29) : 96 modèles joués, une réponse juste et une fausse, bien jugés ; 213
-  variations photographiées au format téléphone, débordements mesurés sur toutes ; une cinquantaine regardées une à une.
-- **PR #4858 mergée** (2026-12-29) : les 96 modèles sont sur `main`. **Brouillons créés en prod par David** le 2026-12-30,
-  ids écrits dans les 96 fichiers.
-- **Rangement fait en prod** le 2026-12-30 (PR #4864, `db:migrate` joué) : 96 nœuds et 96 points vérifiés, tous en brouillon.
-- **Relecture** : les 96 modèles validés par David le 2026-12-30, aucun « À revoir ». Simulation de publication : 96 passent.
-- **Publiés** par David le 2026-12-30 (96/96, statuts relus en base).
-- **Étape 4** : `scripts/objectifs/chapitres/2-calcul-algebrique.json` généré depuis ce journal, 35 objectifs, simulation
-  en prod « prêt à écrire », les 96 modèles neufs tous utilisés.
-- **35 objectifs écrits en prod** par David le 2026-12-30 (PR #4868), relus en base.
-- **Prochaine action** : avec l'accord de David, il lance le retrait des 11 séries ; puis les ôter de
-  `scripts/series/chapitres/2-calcul-algebrique.json`, simuler `creer-series-chapitre.ts`, et étape 6 (clôture).
-  Deux modèles quitteraient le chapitre : `9882dc64` et `304f7238`, hors de tous les paquets.
-- **En attente de David** : son accord sur les 11 séries de `seriesRemplacees` (8 Applications, 2 Problèmes, et
-  « Variables et affectations en Python · Algorithmes » : aucun autre chapitre n'a retiré d'Algorithmes). Puis, avec `!` :
-  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/2-calcul-algebrique.json --publier`
+- **État** : chantier clos le 2026-12-30. En prod : 96 modèles neufs publiés, 35 objectifs dans « Les exercices », 11 séries
+  en double retirées, 16 restent (PR #4858, #4864, #4868, #4871).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. Pas vus à l'écran par la session : environ 160 des 213 variations (débordements mesurés
+  sur toutes), et l'aperçu du chapitre avec ses objectifs.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
   (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
@@ -37,9 +23,9 @@ _Mis à jour le 2026-12-30._
   seule racine carrée » dans `O28d`.
   Contrôles du lot : `verifier.ts` (specs, tirages), `entiers.ts` (réponse entière là où l'on demande une fraction),
   `gestes.ts` (« pas factorisable », programme Python), à côté des `gN.py`.
-- **Worktree** : retiré après le merge de la PR de l'étape 4 ; en ouvrir un pour l'étape 5 si un fichier change.
+- **Worktree** : aucun.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
