@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche les solutions de l'équation :\n\n$$x^2{{b;+}}x{{c;+}}={{d}}x{{k;+}}$$\n\n```choix\nplusieurs: oui\n- ${{r}}$\n- ${{s}}$\n- ${{t}}$\n- ${{w}}$\n```",
+			"statement": "Coche les solutions de cette équation.\n\n$$x^2{{b;+}}x{{c;+}}={{d}}x{{k;+}}$$\n\n```choix\nplusieurs: oui\n- ${{r}}$\n- ${{s}}$\n- ${{t}}$\n- ${{w}}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -82,7 +82,7 @@
 			"hint": "Remplace $x$ par chaque nombre, avec des parenthèses s'il est négatif, puis compare les deux membres."
 		},
 		{
-			"statement": "Coche les solutions de l'équation :\n\n$${{a}}x^2{{c;+}}={{d}}x{{k;+}}$$\n\n```choix\nplusieurs: oui\n- ${{r}}$\n- ${{t}}$\n- ${{w}}$\n- ${{z}}$\n```",
+			"statement": "Coche les solutions de cette équation.\n\n$${{a}}x^2{{c;+}}={{d}}x{{k;+}}$$\n\n```choix\nplusieurs: oui\n- ${{r}}$\n- ${{t}}$\n- ${{w}}$\n- ${{z}}$\n```",
 			"variables": [
 				{
 					"name": "a",

@@ -56,7 +56,7 @@ modele('O7b-carre-non-parfait', 'Résoudre une équation x² = a : cas 2', 'a n\
 modele('O7c-negatif-ou-nul', 'Résoudre une équation x² = a : cas 3', 'a est négatif ou nul.', '2-281',
        [resoudre('x^2={{eval:-n^2}}', VIDE, [(['{{eval:-n}}', '{{n}}'], 'Signe ignoré', AUCUN), (['{{eval:-n}}'], 'Signe ignoré', AUCUN)], [var('n', '2..10')], ['Un carré n\'est jamais négatif : aucun nombre n\'a pour carré ${{eval:-n^2}}$.'], H7, vide=True),
         resoudre('x^2=-{{a}}', VIDE, [(['-' + RA, RA], 'Signe ignoré', AUCUN), (['-' + RA], 'Signe ignoré', AUCUN)], [var('a', '2|3|5|6|7|10|11|13')], ['Un carré n\'est jamais négatif : aucun nombre n\'a pour carré $-{{a}}$.'], H7, vide=True),
-        resoudre('x^2=0', ['0'], [(VIDE, 'Aucune solution', '$0$ est le carré d\'un nombre : lequel ?')], [], ['Le seul nombre dont le carré est $0$ est $0$.'], H7, vide=True)],
+        resoudre('x^2=0', ['0'], [(VIDE, 'Aucune solution', '$0$ est le carré d\'un nombre : lequel ?')], [], ['$0$ est le seul nombre dont le carré est nul.'], H7, vide=True)],
        [{'n': 4}, {'a': 5}, {}], noeud=CARRE, consigne=RESOUS, delay=45)
 
 # --- 8. 3x² − 12 = 0 ou (x − 1)² = 5 --------------------------------------------------------------------------------------
@@ -77,7 +77,7 @@ modele('O8b-aucune-ou-une', 'Se ramener à x² = a : cas 2', 'Aucune solution, o
         resoudre('{{c}}-{{a}}x^2={{d}}', VIDE, [(['{{eval:-n}}', '{{n}}'], 'Signe perdu', 'Vérifie les signes quand tu isoles $x^2$ : un carré n\'est jamais négatif.')],
                  [var('a', '2..5'), var('n', '1..5'), var('c', '1..9'), var('d', 'eval:c+a*n^2')], ['$-{{a}}x^2={{eval:d-c}}$, donc $x^2={{eval:-n^2}}$.', 'Un carré n\'est jamais négatif : il n\'y a pas de solution.'], H8, vide=True),
         resoudre('{{a}}x^2{{b;+}}={{b}}', ['0'], [(VIDE, 'Aucune solution', 'Il reste $x^2=0$ : cette équation a une solution.')],
-                 [var('a', '2..9;±'), var('b', '1..9;±')], ['${{a}}x^2=0$, donc $x^2=0$.', 'Le seul nombre dont le carré est $0$ est $0$.'], H8, vide=True)],
+                 [var('a', '2..9;±'), var('b', '1..9;±')], ['${{a}}x^2=0$, donc $x^2=0$.', '$0$ est le seul nombre dont le carré est nul.'], H8, vide=True)],
        [{'a': 3, 'n': 2}, {'a': 2, 'n': 3, 'c': 5}, {'a': 4, 'b': -7}], noeud=CARRE, consigne=RESOUS, delay=75)
 RK = '\\sqrt{ {{k}} }'
 PAREN = 'Tu as trouvé les valeurs de la parenthèse : il reste à en déduire celles de $x$.'

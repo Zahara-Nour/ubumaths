@@ -20,12 +20,12 @@ def test(n, gauche, droite, fin):
 
 G, Dr = 'a*(%s)^2+b*(%s)+c', 'd*(%s)+k'
 modele('O1a-solutions-equation', 'Dire si un nombre est solution : une équation', 'Une ou deux solutions parmi quatre nombres.', '2-265',
-       [cocher('Coche les solutions de l\'équation :\n\n$$x^2{{b;+}}x{{c;+}}={{d}}x{{k;+}}$$', ['${{r}}$', '${{s}}$'],
+       [cocher('Coche les solutions de cette équation.\n\n$$x^2{{b;+}}x{{c;+}}={{d}}x{{k;+}}$$', ['${{r}}$', '${{s}}$'],
                [('${{t}}$', 'Signe du carré', CARRE_NEG), ('${{w}}$', 'Membres différents', PAS_EGAUX)],
                [var('a', '1|1'), var('r', '-5..-1'), var('s', '1..6'), var('d', '2..5;±'), var('k', '1..9;±'), var('b', 'eval:d-r-s'), var('c', 'eval:r*s+k'), var('t', 'eval:-r'), var('w', '-6..7')],
                [test('{{r}}', G, Dr, 'donc ${{r}}$ est solution'), test('{{s}}', G, Dr, 'donc ${{s}}$ est solution'), test('{{t}}', G, Dr, 'donc ${{t}}$ n\'est pas solution'), test('{{w}}', G, Dr, 'donc ${{w}}$ n\'est pas solution')],
                H1, ['b != 0', 'c != 0', 't != s', 'w != r', 'w != s', 'w != t']),
-        cocher('Coche les solutions de l\'équation :\n\n$${{a}}x^2{{c;+}}={{d}}x{{k;+}}$$', ['${{r}}$'],
+        cocher('Coche les solutions de cette équation.\n\n$${{a}}x^2{{c;+}}={{d}}x{{k;+}}$$', ['${{r}}$'],
                [('${{t}}$', 'Signe perdu', PAS_EGAUX), ('${{w}}$', 'Membres différents', PAS_EGAUX), ('${{z}}$', 'Membres différents', PAS_EGAUX)],
                [var('a', '2..3'), var('b', '0|0'), var('r', '-4..-2'), var('d', '2..5'), var('k', '1..9;±'), var('c', 'eval:d*r+k-a*r^2'), var('t', 'eval:-r'), var('w', 'eval:r-1'), var('z', 'eval:r+1')],
                [test('{{r}}', G, Dr, 'donc ${{r}}$ est solution')] + [test(n, G, Dr, f'donc ${n}$ n\'est pas solution') for n in ('{{t}}', '{{w}}', '{{z}}')],
@@ -43,12 +43,12 @@ def test_ineq(s, t):
         bon.append('${{m}}$')
     else:
         faux.append(('${{m}}$', 'Égalité', 'Pour ce nombre, les deux membres sont égaux, et l\'inégalité est stricte.'))
-    borne = 'Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ ' + ('est solution, car l\'inégalité est large.' if s in (1, 3) else 'n\'est pas solution, car l\'inégalité est stricte.')
+    borne = 'Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. ' + ('L\'inégalité est large, donc ${{m}}$ est solution.' if s in (1, 3) else 'L\'inégalité est stricte, donc ${{m}}$ n\'est pas solution.')
     def ligne(o, oui):
         n = o[3 + 5:-3]
         return f'Pour $x={o[1:-1]}$ : ${{{{a}}}}x{{{{b;+}}}}$ vaut ${ev("a*(" + n + ")+b")}$, {"solution" if oui else "pas solution"}.'
     lignes = [ligne(o, True) for o in bon[:2]] + [ligne(f[0], False) for f in faux[:2]]
-    return cocher('Coche les solutions de l\'inéquation :\n\n$${{a}}x{{b;+}}%s{{k}}$$' % SIGNES[s], bon, faux,
+    return cocher('Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}%s{{k}}$$' % SIGNES[s], bon, faux,
                   [var('q', '2..5'), var('a', 'eval:%d*q' % t), var('b', '1..9;±'), var('m', '-5..5'), var('k', 'eval:a*m+b'), var('g', '1|2'), var('f', 'eval:g+2')],
                   lignes + [borne], 'Remplace $x$ par chaque nombre. Regarde bien si l\'inégalité est stricte ou large.')
 

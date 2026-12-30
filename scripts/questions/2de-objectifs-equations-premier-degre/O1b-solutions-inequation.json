@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}< {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}< {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -74,13 +74,13 @@
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
 					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ n'est pas solution, car l'inégalité est stricte."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
 		},
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}< {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}< {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -140,13 +140,13 @@
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
 					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ n'est pas solution, car l'inégalité est stricte."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
 		},
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}\\leqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\leqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -201,13 +201,13 @@
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
 					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ est solution, car l'inégalité est large."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
 		},
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}\\leqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\leqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -262,13 +262,13 @@
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
 					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ est solution, car l'inégalité est large."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
 		},
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}> {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}> {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -328,13 +328,13 @@
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
 					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ n'est pas solution, car l'inégalité est stricte."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
 		},
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}> {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}> {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -394,13 +394,13 @@
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
 					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ n'est pas solution, car l'inégalité est stricte."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est stricte, donc ${{m}}$ n'est pas solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
 		},
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}\\geqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\geqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n- ${{m}}$\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -455,13 +455,13 @@
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, solution.",
 					"Pour $x={{eval:m-1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ est solution, car l'inégalité est large."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."
 		},
 		{
-			"statement": "Coche les solutions de l'inéquation :\n\n$${{a}}x{{b;+}}\\geqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n```",
+			"statement": "Coche les solutions de cette inéquation.\n\n$${{a}}x{{b;+}}\\geqslant {{k}}$$\n\n```choix\nplusieurs: oui\n- ${{eval:m-1*g}}$\n- ${{eval:m-1*f}}$\n- ${{m}}$\n- ${{eval:m+1*g}}$\n- ${{eval:m+1*f}}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -516,7 +516,7 @@
 					"Pour $x={{eval:m-1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m-1*f)+b}}$, solution.",
 					"Pour $x={{eval:m+1*g}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*g)+b}}$, pas solution.",
 					"Pour $x={{eval:m+1*f}}$ : ${{a}}x{{b;+}}$ vaut ${{eval:a*(m+1*f)+b}}$, pas solution.",
-					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$ : ${{m}}$ est solution, car l'inégalité est large."
+					"Pour $x={{m}}$, les deux membres sont égaux à ${{k}}$. L'inégalité est large, donc ${{m}}$ est solution."
 				]
 			},
 			"hint": "Remplace $x$ par chaque nombre. Regarde bien si l'inégalité est stricte ou large."

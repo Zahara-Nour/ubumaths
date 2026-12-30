@@ -46,7 +46,7 @@ ECHANGE = 'La borne de gauche doit être la plus petite des deux.'
 
 
 def encadrer(donnees, expression, bas, haut, erreurs_bas, erreurs_haut, variables, etapes, hint, conditions=None):
-    return variation(f'On sait que {donnees}. On en déduit l\'encadrement :\n\n$$?{LE}{expression}{LE}?$$', variables,
+    return variation((f'On sait que :{donnees}On' if donnees[0] == '\n' else f'On sait que {donnees}. On') + f' en déduit l\'encadrement :\n\n$$?{LE}{expression}{LE}?$$', variables,
                      [case(bas, [err(*e) for e in erreurs_bas]), case(haut, [err(*e) for e in erreurs_haut])], etapes + [f'Donc ${bas}{LE}{expression}{LE}{haut}$.'], hint, conditions)
 
 
@@ -67,10 +67,10 @@ modele('O16b-encadrer-affine', 'Encadrer une expression ax + b : cas 2', 'Le coe
                  [('{{eval:b-q}}', 'Bornes non échangées', 'On passe de $x$ à son opposé : le sens change, les bornes s\'échangent.'), ('{{eval:b+q}}', 'Signe de x', 'On retire $x$ : encadre d\'abord l\'opposé de $x$.')], VX[:3] + [var('b', '2..9')],
                  ['On prend les opposés, le sens change : ${{eval:-q}}%s-x%s{{eval:-p}}$.' % (LE, LE), 'On ajoute ${{b}}$.'], H16, ['p != 0', 'q != 0', 'p+q != 0'])],
        [{'p': -2, 't': 5, 'b': 3, 'm': 2}, {'p': -2, 't': 5, 'b': 4}], noeud=REGLES, delay=75)
-AB = '${{p}}%sa%s{{q}}$ et ${{r}}%sb%s{{s}}$' % ((LE,) * 4)
+AB = '\n\n$${{p}}%sa%s{{q}}$$\n\n$${{r}}%sb%s{{s}}$$\n\n' % ((LE,) * 4)
 VAB = [var('p', '-6..6'), var('t', '1..5'), var('q', 'eval:p+t'), var('r', '-6..6'), var('u', '1..5'), var('s', 'eval:r+u')]
 VD = [var('m', '11..60'), var('t', '2..9'), var('n', '11..60'), var('u', '2..9'), var('p', 'eval:m/10;d'), var('q', 'eval:(m+t)/10;d'), var('r', 'eval:n/10;d'), var('s', 'eval:(n+u)/10;d')]
-ABD = '${{p;d}}%sa%s{{q;d}}$ et ${{r;d}}%sb%s{{s;d}}$' % ((LE,) * 4)
+ABD = '\n\n$${{p;d}}%sa%s{{q;d}}$$\n\n$${{r;d}}%sb%s{{s;d}}$$\n\n' % ((LE,) * 4)
 CROISE = 'Pour une somme, on ajoute les deux petites bornes, puis les deux grandes.'
 DIFF = 'On ne soustrait pas deux encadrements : encadre l\'opposé de $b$, puis ajoute.'
 H17 = 'On sait ajouter deux inégalités de même sens. Une différence, c\'est ajouter l\'opposé.'

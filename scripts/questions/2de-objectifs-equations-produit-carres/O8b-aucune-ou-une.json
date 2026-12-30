@@ -130,7 +130,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}x^2=0$, donc $x^2=0$.",
-					"Le seul nombre dont le carré est $0$ est $0$.",
+					"$0$ est le seul nombre dont le carré est nul.",
 					"$S=\\{ 0 \\}$."
 				]
 			},

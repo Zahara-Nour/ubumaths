@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On sait que ${{p}}\\leqslant a\\leqslant {{q}}$ et ${{r}}\\leqslant b\\leqslant {{s}}$. On en déduit l'encadrement :\n\n$$?\\leqslant a-b\\leqslant ?$$",
+			"statement": "On sait que :\n\n$${{p}}\\leqslant a\\leqslant {{q}}$$\n\n$${{r}}\\leqslant b\\leqslant {{s}}$$\n\nOn en déduit l'encadrement :\n\n$$?\\leqslant a-b\\leqslant ?$$",
 			"variables": [
 				{
 					"name": "p",
@@ -84,7 +84,7 @@
 			"hint": "On sait ajouter deux inégalités de même sens. Une différence, c'est ajouter l'opposé."
 		},
 		{
-			"statement": "On sait que ${{p;d}}\\leqslant a\\leqslant {{q;d}}$ et ${{r;d}}\\leqslant b\\leqslant {{s;d}}$. On en déduit l'encadrement :\n\n$$?\\leqslant a-b\\leqslant ?$$",
+			"statement": "On sait que :\n\n$${{p;d}}\\leqslant a\\leqslant {{q;d}}$$\n\n$${{r;d}}\\leqslant b\\leqslant {{s;d}}$$\n\nOn en déduit l'encadrement :\n\n$$?\\leqslant a-b\\leqslant ?$$",
 			"variables": [
 				{
 					"name": "m",
