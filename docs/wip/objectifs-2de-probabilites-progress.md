@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont en prod, en brouillon, rangés et
-  rattachés à leur point (#4899, #4905, migrations appliquées et vérifiées) ; coups de pouce de `994437aa` et `5676627b` posés.
-- **Prochaine action** : vérifier en base les 47 publiés, puis étape 4 du skill (worktree neuf, fichier
-  `scripts/objectifs/chapitres/2-probabilites.json`).
-- **En attente de David** : publier les 47 modèles (accord donné le 2026-12-30, simulation verte sur les cinq dossiers) :
-  `publier-lot.ts --dir scripts/questions/2de-objectifs-probabilites-<groupe> --publier`, groupes `calculer`, `simulations`,
-  `conditionnelles`, `arbres`, `depistage`.
+- **État** : 29 objectifs et paquets validés par David le 2026-12-30. Les 47 modèles neufs sont publiés en prod (même jour,
+  5 dossiers, « n/n publiés »). Fichier `scripts/objectifs/chapitres/2-probabilites.json` écrit, simulé en prod : 0 refus.
+- **Prochaine action** : après l'écriture par David, vérifier en base (29, 5 groupes, « Les exercices », 0 non publié), puis étape 5 :
+  retrait des 11 séries en double (`retirer-series-remplacees.ts`, validation 4 de David), puis étape 6.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/2-probabilites.json --publier`.
+- **Séries** : les 8 Applications et les 3 Problèmes sont remplacées ; « Simuler en Python · Algorithmes » reste (`82607a3c` et
+  `92efdd46` ne sont dans aucun objectif). Seul `776c4918` « A privé de B » ne servirait plus dans le chapitre.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -24,7 +24,7 @@ _Mis à jour le 2026-12-30._
 - **Pièges (suite)** : le juge Python repart de la graine 0 à chaque essai : le seuil ou la probabilité est un paramètre que les
   essais font varier. Une fois les `id` écrits, corriger les JSON, ne plus relancer `g1.py` à `g5.py`. O11b, variation `tir()` : la
   dernière ligne de l'éditeur ne se voit qu'en faisant défiler.
-- **Worktree** : retiré après #4905 ; en rouvrir un sur `origin/main`, branche `feat/objectifs-2de-probabilites-objectifs`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-probabilites`, retiré au merge de la PR du fichier.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
