@@ -152,6 +152,22 @@ describe('GET /dashboard/teacher/contenu/templates (Gallery)', () => {
 
 		expect((result as { templates: unknown[] }).templates).toBeDefined();
 		expect(mockSupabase._mockChain.overlaps).toHaveBeenCalledWith('grades', ['3', '4']);
+		// La page montre le filtre appliqué
+		expect(result).toHaveProperty('filters', { grades: ['3', '4'], search: '' });
+	});
+
+	it('ignore un niveau inconnu, dans la requête comme à l’écran', async () => {
+		const { load } = await import('../+page.server');
+
+		const mockSupabase = createMockSupabase();
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
+		mockSupabase._mockChain.range.mockResolvedValueOnce({ data: [], error: null, count: 0 });
+
+		const url = new URL('http://localhost/dashboard/teacher/contenu/templates?grades=foo,3');
+		const result = await load({ locals, params: {}, url } as never);
+
+		expect(mockSupabase._mockChain.overlaps).toHaveBeenCalledWith('grades', ['3']);
+		expect(result).toHaveProperty('filters', { grades: ['3'], search: '' });
 	});
 
 	it('should search templates by title', async () => {
