@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 74 modèles neufs sont sur `main` (#4855) ; la migration des coups de pouce des 24 publiés est jouée en
-  prod. Les 74 brouillons ne sont pas encore créés en prod.
-- **Prochaine action** : quand David a créé les brouillons, commiter les `id` écrits dans les fichiers, puis
-  `migration-rangement.ts` (les 5 dossiers), PR, migration ; relecture dans `/dev/modeles` ; ensuite étape 4.
-- **En attente de David** : lancer la création des 74 brouillons (5 dossiers `scripts/questions/2de-objectifs-reels-{ensembles,
-nombres,intervalles,valeur-absolue,encadrer-arrondir}`, `create-questions.ts --publier`, depuis ce worktree).
+- **État** : étape 3. Les 74 brouillons sont créés en prod (2026-12-30), ids commités ; migration de rangement
+  `20261230063500` écrite (74 rangés, 74 avec un point).
+- **Prochaine action** : `db:migrate` après le merge si ce n'est pas fait (contrôle : 74 brouillons avec un nœud) ; puis lire les
+  verdicts (`question_template_reviews`), corriger, simuler `publier-lot.ts` sur les 5 dossiers ; ensuite étape 4.
+- **En attente de David** : relecture des 74 brouillons dans `/dev/modeles?statut=draft`, puis publication ; juger deux coups de
+  pouce déjà en ligne (`30585711` variation 3, `e7db99fc` variation 1).
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels-rangement`.
