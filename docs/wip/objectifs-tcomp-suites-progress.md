@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 22 objectifs en cinq groupes validée le 2026-12-30.
-- **Prochaine action** : après l'accord de David sur les paquets du groupe 3, proposer ceux du groupe 4.
-- **En attente de David** : la validation des paquets de « Suites uₙ₊₁ = a uₙ + b » (étape 2).
+- **Prochaine action** : après l'accord de David sur les paquets du groupe 4, proposer ceux du groupe 5.
+- **En attente de David** : la validation des paquets de « Suites uₙ₊₁ = f(uₙ) sur un graphique » (étape 2).
 - **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
   positive seulement ; limites en approche intuitive, sans définition.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-suites`, branche `feat/objectifs-tcomp-suites`.
@@ -124,7 +124,7 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
    - Me tester, à créer, mêmes quatre choix partout : opérations ; gendarmes ; limite de qⁿ ; formule de la somme.
    - Écartés : ceux de Tle spé, dont les six choix citent la factorisation, la comparaison et la convergence monotone.
 
-**Suites uₙ₊₁ = a uₙ + b : proposé le 2026-12-30, à valider.** 5 modèles à créer.
+**Suites uₙ₊₁ = a uₙ + b : validé par David le 2026-12-30.** 5 modèles à créer.
 
 9. Nature de la suite
    - M'entraîner : `b221ea08`, `ba3ddc52`.
@@ -147,3 +147,23 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
     - Me tester : `6b97f149` (a entre 0 et 1), `d2f187ee` (a > 1, le signe dépend de u₀). Niveau Tle spé.
 
 Écartés, a négatif : `54fea1c3`, `1e96b6db`.
+
+**Suites uₙ₊₁ = f(uₙ) sur un graphique : proposé le 2026-12-30, à valider.** 11 modèles à créer. Aucun « Me tester » de ce
+type n'existe ailleurs : 1re spé et Tle spé n'ont que des modèles d'entraînement sur l'escalier.
+
+14. Construire les premiers termes
+    - M'entraîner : `37192c60`, `baefb288` (lire un terme ; niveau 1re spé).
+    - Me tester, à créer, l'élève place u₁, u₂ et u₃ : fonction croissante, termes qui descendent ; fonction décroissante
+      (l'escalier tourne).
+15. Conjecturer le sens de variation
+    - M'entraîner : `146a7c79` (niveau 1re spé, déjà dans une série du chapitre).
+    - Me tester, à créer, mêmes trois choix : escalier tracé, suite monotone ; escalier tracé, ni croissante ni décroissante ;
+      escalier non tracé, seulement la courbe, la droite y = x et u₀.
+16. Conjecturer la limite
+    - M'entraîner : `667a3618`, `146a7c79`.
+    - Me tester, à créer, même question et mêmes choix : limite finie, la courbe coupant la droite en deux points ; limite
+      infinie ; pas de limite (la suite oscille).
+17. Effet du premier terme
+    - M'entraîner : les cas 1 et 2 ci-dessous.
+    - Me tester, à créer, courbe qui coupe la droite y = x en deux points : cas 1, u₀ donné, que fait la suite ; cas 2, pour
+      quels u₀ la suite tend vers +∞ ; cas 3, u₀ à l'un des points d'intersection, suite constante.
