@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets du groupe 1 proposés, pas encore validés.
-- **Prochaine action** : après la validation, inventaire et paquets du groupe 2 (étape 2 de la skill).
-- **En attente de David** : la validation des paquets du groupe 1.
+- **État** : liste des 23 objectifs validée ; paquets du groupe 1 validés ; groupe 2 en préparation.
+- **Prochaine action** : inventaire et paquets du groupe 2 (étape 2 de la skill).
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -90,7 +90,7 @@ Démarche : skill `/objectifs-chapitre`.
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Variations et tableau de variations : proposé le 2026-12-30, PAS validé.** 11 modèles à créer.
+**Variations et tableau de variations : validé par David le 2026-12-30.** 11 modèles à créer.
 
 1. Lire sur une courbe où une fonction est croissante, décroissante
    - M'entraîner : `93bc8b5e`, O1a, O1b.
