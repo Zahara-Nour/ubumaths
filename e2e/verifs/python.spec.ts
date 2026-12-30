@@ -32,6 +32,16 @@ async function writeCode(page: Page, text: string): Promise<void> {
 	await page.keyboard.insertText(text);
 }
 
+/**
+ * Attend que le code tapé soit rangé dans le navigateur : il l'est une demi-seconde après la
+ * dernière frappe ; un onglet fermé ou ouvert plus tôt ne le verrait pas.
+ */
+async function waitSaved(page: Page, text: string): Promise<void> {
+	await expect
+		.poll(() => page.evaluate(() => localStorage.getItem('chiphre-python-playground') ?? ''))
+		.toContain(text);
+}
+
 /** Exécute le programme et attend `expected` dans la sortie */
 async function run(page: Page, expected: string): Promise<void> {
 	await page.getByRole('button', { name: 'Exécuter (Ctrl+Entrée)' }).click();
@@ -80,6 +90,7 @@ test('#1697 — « Ouvrir dans Python » : valeur et fonction, suite, liste de m
 	await python.keyboard.insertText('\nprint(f(2))');
 	await run(python, '12');
 
+	await waitSaved(python, 'print(f(2))');
 	await python.close();
 
 	// Une suite récurrente → boucle `for k in range(n)`
@@ -193,6 +204,7 @@ test('#1697 — Q1 : du code écrit dans /python, rouvert depuis l’atelier →
 	// Q1 : un code écrit dans /python, puis rouvert depuis l'atelier → « Remplacer ton code ? » ;
 	// « Garder mon code » le laisse
 	await writeCode(python, 'print(1)');
+	await waitSaved(python, 'print(1)');
 	const again = await openFromCard(page, 'f', 'Ouvrir dans Python');
 	await expect(again.getByRole('dialog', { name: /Remplacer ton code/ })).toBeVisible();
 	await again.getByRole('button', { name: 'Garder mon code' }).click();
