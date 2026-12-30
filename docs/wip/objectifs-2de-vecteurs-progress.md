@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Décrire un déplacement : les vecteurs » (2de)
 date: 2026-12-30
-status: en cours (étape 1, liste à valider)
+status: en cours (étape 2, paquets)
 ---
 
 # Objectifs du chapitre « Décrire un déplacement : les vecteurs » (2de)
 
 ## Reprendre ici
 
-- **État** : étape 1. Liste de 30 objectifs proposée le 2026-12-30, pas encore validée.
-- **Prochaine action** : une fois la liste validée, étape 2 (les deux paquets, groupe par groupe).
-- **En attente de David** : la validation de la liste.
+- **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
+- **Prochaine action** : proposer les paquets du groupe « Vecteurs sur une figure », puis des cinq autres.
+- **En attente de David** : rien.
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -23,7 +23,7 @@ Démarche : skill `/objectifs-chapitre`.
   liée, 24 séries, aucun document, aucun objectif.
 - 33 points du programme : 27 attendus, 6 approfondissements (2-305 à 2-310).
 
-## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Vecteurs sur une figure**
 
