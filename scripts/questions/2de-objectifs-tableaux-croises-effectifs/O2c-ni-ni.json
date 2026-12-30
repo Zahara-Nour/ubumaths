@@ -1,0 +1,622 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-383"
+	},
+	"title": "Compter avec « et », « ou », « non » : cas 3",
+	"description": "Compter ceux qui ne vérifient aucune des deux conditions.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur façon de venir.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: À pied ; Vélo ; Bus\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Trajet\n```\n\nLe nombre d'élèves qui ne sont **ni** des filles, **ni** des élèves qui viennent en bus est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"b1+b2 > a3",
+				"(b1+b2) - (b1+b2+b3) != 0",
+				"(b1+b2) - (a1+a2+b1+b2) != 0",
+				"(b1+b2) - (b1+b2-a3) != 0",
+				"(b1+b2+b3) - (a1+a2+b1+b2) != 0",
+				"(b1+b2+b3) - (b1+b2-a3) != 0",
+				"(a1+a2+b1+b2) - (b1+b2-a3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b1+b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b1+b2+b3}}",
+							"label": "Seconde condition oubliée",
+							"message": "Tu as compté les garçons, sans enlever la colonne « Bus »."
+						},
+						{
+							"answer": "{{eval:a1+a2+b1+b2}}",
+							"label": "Première condition oubliée",
+							"message": "Tu as compté tous les élèves qui ne viennent pas en bus : enlève aussi la ligne « Filles »."
+						},
+						{
+							"answer": "{{eval:b1+b2-a3}}",
+							"label": "Case commune retirée deux fois",
+							"message": "Tu as retiré les deux totaux : les filles qui viennent en bus sont retirées deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la ligne « Filles » et la colonne « Bus » : il reste deux cases.",
+					"${{b1}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2}} }$."
+				]
+			},
+			"hint": "Les deux conditions sont refusées. Barre la ligne et la colonne qui ne conviennent pas : quelles cases reste-t-il ?"
+		},
+		{
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur sport.\n\n```tableau-croise\nlignes: Juniors ; Adultes\ncolonnes: Judo ; Danse ; Golf\nJuniors = {{a1}} ; {{a2}} ; {{a3}}\nAdultes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Sport\n```\n\nLe nombre d'adhérents qui ne sont **ni** juniors, **ni** inscrits au golf est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"b1+b2 > a3",
+				"(b1+b2) - (b1+b2+b3) != 0",
+				"(b1+b2) - (a1+a2+b1+b2) != 0",
+				"(b1+b2) - (b1+b2-a3) != 0",
+				"(b1+b2+b3) - (a1+a2+b1+b2) != 0",
+				"(b1+b2+b3) - (b1+b2-a3) != 0",
+				"(a1+a2+b1+b2) - (b1+b2-a3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b1+b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b1+b2+b3}}",
+							"label": "Seconde condition oubliée",
+							"message": "Tu as compté les adultes, sans enlever la colonne « Golf »."
+						},
+						{
+							"answer": "{{eval:a1+a2+b1+b2}}",
+							"label": "Première condition oubliée",
+							"message": "Tu as compté tous les adhérents qui ne font pas de golf : enlève aussi la ligne « Juniors »."
+						},
+						{
+							"answer": "{{eval:b1+b2-a3}}",
+							"label": "Case commune retirée deux fois",
+							"message": "Tu as retiré les deux totaux : les juniors qui font du golf sont retirés deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la ligne « Juniors » et la colonne « Golf » : il reste deux cases.",
+					"${{b1}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2}} }$."
+				]
+			},
+			"hint": "Les deux conditions sont refusées. Barre la ligne et la colonne qui ne conviennent pas : quelles cases reste-t-il ?"
+		},
+		{
+			"statement": "Le tableau donne la répartition des clients d'une agence de voyages selon leur âge et leur destination.\n\n```tableau-croise\nlignes: Moins de 30 ans ; 30 ans et plus\ncolonnes: Mer ; Ville ; Montagne\nMoins de 30 ans = {{a1}} ; {{a2}} ; {{a3}}\n30 ans et plus = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge\n```\n\nLe nombre de clients qui ne sont **ni** âgés de moins de 30 ans, **ni** partis à la montagne est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"b1+b2 > a3",
+				"(b1+b2) - (b1+b2+b3) != 0",
+				"(b1+b2) - (a1+a2+b1+b2) != 0",
+				"(b1+b2) - (b1+b2-a3) != 0",
+				"(b1+b2+b3) - (a1+a2+b1+b2) != 0",
+				"(b1+b2+b3) - (b1+b2-a3) != 0",
+				"(a1+a2+b1+b2) - (b1+b2-a3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b1+b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b1+b2+b3}}",
+							"label": "Seconde condition oubliée",
+							"message": "Tu as compté les 30 ans et plus, sans enlever la colonne « Montagne »."
+						},
+						{
+							"answer": "{{eval:a1+a2+b1+b2}}",
+							"label": "Première condition oubliée",
+							"message": "Tu as compté tous les clients qui ne partent pas à la montagne : enlève aussi la ligne « Moins de 30 ans »."
+						},
+						{
+							"answer": "{{eval:b1+b2-a3}}",
+							"label": "Case commune retirée deux fois",
+							"message": "Tu as retiré les deux totaux : les moins de 30 ans qui partent à la montagne sont retirés deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève la ligne « Moins de 30 ans » et la colonne « Montagne » : il reste deux cases.",
+					"${{b1}}+{{b2}}=\\textcolor{{{color:primary.0}}}{ {{eval:b1+b2}} }$."
+				]
+			},
+			"hint": "Les deux conditions sont refusées. Barre la ligne et la colonne qui ne conviennent pas : quelles cases reste-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les garçons, sans enlever la colonne « Bus »."
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["105"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les élèves qui ne viennent pas en bus : enlève aussi la ligne « Filles »."
+			}
+		},
+		{
+			"description": "Case commune retirée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les deux totaux : les filles qui viennent en bus sont retirées deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["76"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les garçons, sans enlever la colonne « Bus »."
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["178"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les élèves qui ne viennent pas en bus : enlève aussi la ligne « Filles »."
+			}
+		},
+		{
+			"description": "Case commune retirée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les deux totaux : les filles qui viennent en bus sont retirées deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les adultes, sans enlever la colonne « Golf »."
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["109"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les adhérents qui ne font pas de golf : enlève aussi la ligne « Juniors »."
+			}
+		},
+		{
+			"description": "Case commune retirée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les deux totaux : les juniors qui font du golf sont retirés deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["78"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les adultes, sans enlever la colonne « Golf »."
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["113"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les adhérents qui ne font pas de golf : enlève aussi la ligne « Juniors »."
+			}
+		},
+		{
+			"description": "Case commune retirée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les deux totaux : les juniors qui font du golf sont retirés deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les 30 ans et plus, sans enlever la colonne « Montagne »."
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["174"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les clients qui ne partent pas à la montagne : enlève aussi la ligne « Moins de 30 ans »."
+			}
+		},
+		{
+			"description": "Case commune retirée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les deux totaux : les moins de 30 ans qui partent à la montagne sont retirés deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["78"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seconde condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les 30 ans et plus, sans enlever la colonne « Montagne »."
+			}
+		},
+		{
+			"description": "Première condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["134"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les clients qui ne partent pas à la montagne : enlève aussi la ligne « Moins de 30 ans »."
+			}
+		},
+		{
+			"description": "Case commune retirée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "45",
+				"a2": "11",
+				"a3": "44",
+				"b1": "45",
+				"b2": "33",
+				"b3": "11"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les deux totaux : les moins de 30 ans qui partent à la montagne sont retirés deux fois."
+			}
+		}
+	]
+}

@@ -1,0 +1,879 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "2-485"
+	},
+	"title": "Choisir la phrase qui décrit une fréquence : cas 2",
+	"description": "Le calcul divise par l'effectif total.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{a1}} ; {{a2}}\nGarçons = {{b1}} ; {{b2}}\ncoin: Sexe \\ Régime\n```\n\nLe calcul $\\dfrac{ {{eval:a1}} }{ {{eval:a1+a2+b1+b2}} }={{p}}\\,\\%$ correspond à la phrase :\n\n```choix\n- ${{p}}\\,\\%$ des filles sont internes\n- ${{p}}\\,\\%$ des internes sont des filles\n- ${{p}}\\,\\%$ des élèves sont des filles internes\n- ${{p}}\\,\\%$ des élèves sont internes\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "8..15"
+				},
+				{
+					"name": "r",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "a1",
+					"expression": "eval:r*u"
+				},
+				{
+					"name": "a2",
+					"expression": "8..90"
+				},
+				{
+					"name": "b1",
+					"expression": "8..90"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:20*u-a1-a2-b1"
+				}
+			],
+			"conditions": [
+				"b1 > 7",
+				"b2 > 7",
+				"(a1+a2) - (a1+b1) != 0",
+				"a1 > 7",
+				"a2 > 7",
+				"a1 != b2",
+				"a1 != a2",
+				"a1 != b1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre de filles."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre d'internes."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Le nombre du bas convient, mais celui du haut serait le nombre d'internes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre d'élèves en tout : le pourcentage est une part de ce groupe.",
+					"Au numérateur, ${{eval:a1}}$ est le nombre de filles internes.",
+					"La phrase est donc « ${{p}}\\,\\%$ des élèves sont des filles internes »."
+				]
+			},
+			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
+		},
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{a1}} ; {{a2}}\nGarçons = {{b1}} ; {{b2}}\ncoin: Sexe \\ Régime\n```\n\nLe calcul $\\dfrac{ {{eval:a1+b1}} }{ {{eval:a1+a2+b1+b2}} }={{p}}\\,\\%$ correspond à la phrase :\n\n```choix\n- ${{p}}\\,\\%$ des filles sont internes\n- ${{p}}\\,\\%$ des internes sont des filles\n- ${{p}}\\,\\%$ des élèves sont des filles internes\n- ${{p}}\\,\\%$ des élèves sont internes\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "8..15"
+				},
+				{
+					"name": "r",
+					"expression": "5..14"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "a1",
+					"expression": "8..90"
+				},
+				{
+					"name": "b1",
+					"expression": "eval:r*u-a1"
+				},
+				{
+					"name": "a2",
+					"expression": "8..90"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:20*u-r*u-a2"
+				}
+			],
+			"conditions": [
+				"b1 > 7",
+				"b2 > 7",
+				"(a1+a2) - (a1+b1) != 0",
+				"a1 > 7",
+				"a2 > 7",
+				"a1 != b2",
+				"a1 != a2",
+				"a1 != b1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre de filles."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre d'internes."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Le nombre du bas convient, mais celui du haut serait le nombre de filles internes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre d'élèves en tout : le pourcentage est une part de ce groupe.",
+					"Au numérateur, ${{eval:a1+b1}}$ est le nombre d'internes.",
+					"La phrase est donc « ${{p}}\\,\\%$ des élèves sont internes »."
+				]
+			},
+			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
+		},
+		{
+			"statement": "Le tableau donne la répartition des foyers d'une commune selon leur logement et le tri des déchets.\n\n```tableau-croise\nlignes: Maison ; Appartement\ncolonnes: Trie ; Ne trie pas\nMaison = {{a1}} ; {{a2}}\nAppartement = {{b1}} ; {{b2}}\ncoin: Logement \\ Tri\n```\n\nLe calcul $\\dfrac{ {{eval:a1+b1}} }{ {{eval:a1+a2+b1+b2}} }={{p}}\\,\\%$ correspond à la phrase :\n\n```choix\n- ${{p}}\\,\\%$ des foyers en maison trient\n- ${{p}}\\,\\%$ des foyers qui trient vivent en maison\n- ${{p}}\\,\\%$ des foyers vivent en maison et trient\n- ${{p}}\\,\\%$ des foyers trient\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "8..15"
+				},
+				{
+					"name": "r",
+					"expression": "5..14"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "a1",
+					"expression": "8..90"
+				},
+				{
+					"name": "b1",
+					"expression": "eval:r*u-a1"
+				},
+				{
+					"name": "a2",
+					"expression": "8..90"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:20*u-r*u-a2"
+				}
+			],
+			"conditions": [
+				"b1 > 7",
+				"b2 > 7",
+				"(a1+a2) - (a1+b1) != 0",
+				"a1 > 7",
+				"a2 > 7",
+				"a1 != b2",
+				"a1 != a2",
+				"a1 != b1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre de foyers en maison."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre de foyers qui trient."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "Le nombre du bas convient, mais celui du haut serait le nombre de foyers en maison qui trient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre de foyers en tout : le pourcentage est une part de ce groupe.",
+					"Au numérateur, ${{eval:a1+b1}}$ est le nombre de foyers qui trient.",
+					"La phrase est donc « ${{p}}\\,\\%$ des foyers trient »."
+				]
+			},
+			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
+		},
+		{
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur âge et leur pratique.\n\n```tableau-croise\nlignes: Majeurs ; Mineurs\ncolonnes: Compétition ; Loisir\nMajeurs = {{a1}} ; {{a2}}\nMineurs = {{b1}} ; {{b2}}\ncoin: Âge \\ Pratique\n```\n\nLe calcul $\\dfrac{ {{eval:a1}} }{ {{eval:a1+a2+b1+b2}} }={{p}}\\,\\%$ correspond à la phrase :\n\n```choix\n- ${{p}}\\,\\%$ des majeurs font de la compétition\n- ${{p}}\\,\\%$ des adhérents en compétition sont majeurs\n- ${{p}}\\,\\%$ des adhérents sont majeurs et font de la compétition\n- ${{p}}\\,\\%$ des adhérents font de la compétition\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "8..15"
+				},
+				{
+					"name": "r",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*r"
+				},
+				{
+					"name": "a1",
+					"expression": "eval:r*u"
+				},
+				{
+					"name": "a2",
+					"expression": "8..90"
+				},
+				{
+					"name": "b1",
+					"expression": "8..90"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:20*u-a1-a2-b1"
+				}
+			],
+			"conditions": [
+				"b1 > 7",
+				"b2 > 7",
+				"(a1+a2) - (a1+b1) != 0",
+				"a1 > 7",
+				"a2 > 7",
+				"a1 != b2",
+				"a1 != a2",
+				"a1 != b1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre de majeurs."
+						},
+						{
+							"answer": "1",
+							"label": "Mauvais choix",
+							"message": "Pour cette phrase, on diviserait par le nombre d'adhérents en compétition."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais choix",
+							"message": "Le nombre du bas convient, mais celui du haut serait le nombre d'adhérents en compétition."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au dénominateur, ${{eval:a1+a2+b1+b2}}$ est le nombre d'adhérents en tout : le pourcentage est une part de ce groupe.",
+					"Au numérateur, ${{eval:a1}}$ est le nombre de majeurs en compétition.",
+					"La phrase est donc « ${{p}}\\,\\%$ des adhérents sont majeurs et font de la compétition »."
+				]
+			},
+			"hint": "Retrouve dans le tableau les deux nombres du calcul. Celui du bas est l'effectif de quel groupe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"r": "3",
+				"p": "15",
+				"a1": "39",
+				"a2": "58",
+				"b1": "14",
+				"b2": "149"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"r": "3",
+				"p": "15",
+				"a1": "39",
+				"a2": "58",
+				"b1": "14",
+				"b2": "149"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"r": "3",
+				"p": "15",
+				"a1": "39",
+				"a2": "58",
+				"b1": "14",
+				"b2": "149"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre d'internes."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "13",
+				"r": "3",
+				"p": "15",
+				"a1": "39",
+				"a2": "58",
+				"b1": "14",
+				"b2": "149"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre d'internes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"r": "6",
+				"p": "30",
+				"a1": "48",
+				"a2": "35",
+				"b1": "12",
+				"b2": "65"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"r": "6",
+				"p": "30",
+				"a1": "48",
+				"a2": "35",
+				"b1": "12",
+				"b2": "65"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"r": "6",
+				"p": "30",
+				"a1": "48",
+				"a2": "35",
+				"b1": "12",
+				"b2": "65"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre d'internes."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"r": "6",
+				"p": "30",
+				"a1": "48",
+				"a2": "35",
+				"b1": "12",
+				"b2": "65"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre d'internes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "9",
+				"r": "11",
+				"p": "55",
+				"a1": "61",
+				"b1": "38",
+				"a2": "16",
+				"b2": "65"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"u": "9",
+				"r": "11",
+				"p": "55",
+				"a1": "61",
+				"b1": "38",
+				"a2": "16",
+				"b2": "65"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"u": "9",
+				"r": "11",
+				"p": "55",
+				"a1": "61",
+				"b1": "38",
+				"a2": "16",
+				"b2": "65"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre d'internes."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"u": "9",
+				"r": "11",
+				"p": "55",
+				"a1": "61",
+				"b1": "38",
+				"a2": "16",
+				"b2": "65"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre de filles internes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"r": "14",
+				"p": "70",
+				"a1": "23",
+				"b1": "89",
+				"a2": "36",
+				"b2": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"r": "14",
+				"p": "70",
+				"a1": "23",
+				"b1": "89",
+				"a2": "36",
+				"b2": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de filles."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"r": "14",
+				"p": "70",
+				"a1": "23",
+				"b1": "89",
+				"a2": "36",
+				"b2": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre d'internes."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"r": "14",
+				"p": "70",
+				"a1": "23",
+				"b1": "89",
+				"a2": "36",
+				"b2": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre de filles internes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"r": "8",
+				"p": "40",
+				"a1": "13",
+				"b1": "51",
+				"a2": "79",
+				"b2": "17"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"r": "8",
+				"p": "40",
+				"a1": "13",
+				"b1": "51",
+				"a2": "79",
+				"b2": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de foyers en maison."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"r": "8",
+				"p": "40",
+				"a1": "13",
+				"b1": "51",
+				"a2": "79",
+				"b2": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de foyers qui trient."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"u": "8",
+				"r": "8",
+				"p": "40",
+				"a1": "13",
+				"b1": "51",
+				"a2": "79",
+				"b2": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre de foyers en maison qui trient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"r": "9",
+				"p": "45",
+				"a1": "61",
+				"b1": "29",
+				"a2": "26",
+				"b2": "84"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"r": "9",
+				"p": "45",
+				"a1": "61",
+				"b1": "29",
+				"a2": "26",
+				"b2": "84"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de foyers en maison."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"r": "9",
+				"p": "45",
+				"a1": "61",
+				"b1": "29",
+				"a2": "26",
+				"b2": "84"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de foyers qui trient."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"r": "9",
+				"p": "45",
+				"a1": "61",
+				"b1": "29",
+				"a2": "26",
+				"b2": "84"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre de foyers en maison qui trient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"r": "2",
+				"p": "10",
+				"a1": "20",
+				"a2": "82",
+				"b1": "81",
+				"b2": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"r": "2",
+				"p": "10",
+				"a1": "20",
+				"a2": "82",
+				"b1": "81",
+				"b2": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de majeurs."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"r": "2",
+				"p": "10",
+				"a1": "20",
+				"a2": "82",
+				"b1": "81",
+				"b2": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre d'adhérents en compétition."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"r": "2",
+				"p": "10",
+				"a1": "20",
+				"a2": "82",
+				"b1": "81",
+				"b2": "17"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre d'adhérents en compétition."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"u": "11",
+				"r": "4",
+				"p": "20",
+				"a1": "44",
+				"a2": "20",
+				"b1": "78",
+				"b2": "78"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"u": "11",
+				"r": "4",
+				"p": "20",
+				"a1": "44",
+				"a2": "20",
+				"b1": "78",
+				"b2": "78"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre de majeurs."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"u": "11",
+				"r": "4",
+				"p": "20",
+				"a1": "44",
+				"a2": "20",
+				"b1": "78",
+				"b2": "78"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette phrase, on diviserait par le nombre d'adhérents en compétition."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 3,
+			"variables": {
+				"u": "11",
+				"r": "4",
+				"p": "20",
+				"a1": "44",
+				"a2": "20",
+				"b1": "78",
+				"b2": "78"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du bas convient, mais celui du haut serait le nombre d'adhérents en compétition."
+			}
+		}
+	]
+}
