@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2), en commençant par le groupe 1.
-- **En attente de David** : rien.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupe 1 proposé, puis relevé du groupe 2.
+- **En attente de David** : validation des paquets du groupe 1.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -108,3 +108,30 @@ Les 25 points attendus ont chacun au moins un objectif. Sans objectif :
 - les quatre démonstrations TCOMP-304, 305, 306, 369 : approfondissements ; leurs séries restent ;
 - la programmation en Python (triangle de Pascal, planche de Galton, surréservation) : aucun point relié au chapitre n'en
   parle ; sa série reste.
+
+## Étape 2 : les deux paquets de chaque objectif
+
+vN = variation N du modèle publié, comptée à partir de 1.
+
+**Épreuves répétées et loi uniforme : proposé le 2026-12-30, pas encore validé.** 7 modèles neufs.
+
+1. Écrire les couples ou les triplets formés avec plusieurs ensembles, et les compter
+   - M'entraîner : `71a12f45`, `db8b5dc8`, `21822e75` (Tle spé).
+   - Me tester : cocher les éléments de A × B, `2f7df238` (Tle spé) ; cocher ceux de A², `0f524b2e` (Tle spé) ; compter les
+     couples ou les triplets, piège de la somme (**à créer**).
+2. Écrire une issue d'une succession d'épreuves et compter toutes les issues
+   - M'entraîner : `bd9b293f` (Tle spé).
+   - Me tester, rien à créer : `2568ec77`, `b6df13de`, `dae1702b` (Tle spé).
+3. Dire si une variable aléatoire suit une loi uniforme
+   - M'entraîner : `37ae6b00`.
+   - Me tester, **3 à créer**, même énoncé et mêmes choix : loi uniforme ; probabilités inégales ; probabilités égales, mais
+     valeurs autres que 1, 2, …, n (cas absent de `37ae6b00`).
+4. Calculer une probabilité avec une loi uniforme
+   - M'entraîner : `3cb90b97`.
+   - Me tester, **2 à créer**, situation concrète, loi non donnée : « au moins k », « plus de k » ; « entre a et b, compris ».
+5. Calculer l'espérance d'une loi uniforme
+   - M'entraîner : `b71b4874`.
+   - Me tester, **1 à créer** : situation concrète, loi non donnée, piège de n/2.
+
+Écarté : `fea56448` (utiliser l'espérance), dont v2 et v5 portent sur la loi géométrique, un autre chapitre. Un objectif prend un
+modèle entier, sans choisir ses variations : à découper pour le n° 24.
