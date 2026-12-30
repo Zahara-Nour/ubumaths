@@ -1,26 +1,22 @@
 ---
 title: Objectifs de « Trouver toutes les solutions : équations et inéquations » (2de)
 date: 2026-12-30
-status: en cours
+status: terminé le 2026-12-30
 ---
 
 # Objectifs du chapitre « Trouver toutes les solutions : équations et inéquations » (2de)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30._
-
-- **État** : 60 modèles publiés le 2026-12-30 (vérifié en base). Fichier des 24 objectifs écrit
-  (`scripts/objectifs/chapitres/2-equations-inequations.json`), simulation sans refus.
-- **Prochaine action** : après l'écriture par David, vérifier en base (24 objectifs, 5 groupes, une section), puis
-  simuler `retirer-series-remplacees.ts` (étape 5).
-- **En attente de David** : section « Les exercices » et écriture des objectifs (`--publier`) ; puis accord pour
-  retirer 7 séries (5 Applications, 2 Problèmes).
+- **État** : terminé le 2026-12-30. 24 objectifs en 5 groupes écrits en prod, 60 modèles neufs publiés (84 employés),
+  7 séries retirées, 13 restent. PR #4884 (modèles et rangement), #4893 (objectifs).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
-- **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations-suite`.
+- Corriger les JSON des modèles, ne jamais relancer les `gN.py`, qui effacent les ids. Aucune classe liée au modèle de chapitre.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-30)
 

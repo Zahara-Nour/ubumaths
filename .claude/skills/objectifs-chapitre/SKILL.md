@@ -150,6 +150,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une
   plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
+  « Modification non enregistrée » peut être faux (L287) : seule compte la ligne « n/n publiés (statut relu en base) ».
 
 ## 4. Le fichier et l'écriture des objectifs
 
