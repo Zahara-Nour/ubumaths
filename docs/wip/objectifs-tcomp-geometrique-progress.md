@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets des groupes 1 à 3 validés, groupe 4 proposé.
-- **Prochaine action** : proposer les paquets, groupe par groupe (étape 2 du skill).
-- **En attente de David** : valider les paquets (étape 2).
+- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets des quatre groupes validés ; 34 modèles neufs à écrire.
+- **Prochaine action** : écrire les 34 modèles (étape 3 du skill), un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique`.
@@ -138,7 +138,7 @@ donnée, sans indice.
 
 Écarté : `fea56448`, dont v1, v3 et v4 portent sur les lois binomiale, uniforme et de Bernoulli (déjà écarté au chapitre binomiale).
 
-**Absence de mémoire et problèmes : proposé le 2026-12-30, à valider.** 8 modèles neufs (34 en tout).
+**Absence de mémoire et problèmes : validé par David le 2026-12-30.** 8 modèles neufs (34 en tout).
 
 15. Calculer une probabilité quand on sait que les premiers essais ont échoué
     - M'entraîner : `7d3632bb`, `ccf9d5b4`.
