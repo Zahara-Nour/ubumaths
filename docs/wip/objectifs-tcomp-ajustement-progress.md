@@ -10,9 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste (24 objectifs) et paquets des groupes A à E validés par David le 2026-12-30 ; 18 modèles à créer.
-- **Prochaine action** : étape 3, écrire les 18 modèles (B : 5, C : 3, D : 1, E : 9), deux coups de pouce (`a6cc7712`, `860f59fc`).
-- **En attente de David** : rien.
+- **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs écrits et
+  contrôlés (specs, formules, photos de toutes les variations sur téléphone), PR des fichiers ouverte.
+- **Prochaine action** : PR mergée → David crée les 18 brouillons en prod (3 dossiers), puis migration de rangement et
+  migration des deux coups de pouce (`a6cc7712`, `860f59fc`, dossier `tcomp-objectifs-ajustement-publies`).
+- **En attente de David** : la création des brouillons, après le merge.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -182,3 +184,13 @@ pouce à ajouter.
 
 Dans aucun paquet : `17f35a67` (mélange les n° 20 à 23), `50bf587d`, `68ee10e5`, `80850db7`, `007822c5` (`T_TECHNO`, logarithme décimal),
 `3f34d4f1` (Cours), `5f6f1bb6` (Méthodes).
+
+## Étape 3 : les modèles (écrits le 2026-12-30)
+
+- Dossiers `scripts/questions/tcomp-objectifs-ajustement-{correlation,droite,variable}` : 5, 4 et 9 modèles, générés par
+  `docs/wip/questions/objectifs-tcomp-ajustement/g1.py`, `g2.py`, `g3.py` (contrôle : `tour.sh <n> <dossier>`).
+- Une fois les `id` de prod écrits dans les JSON, ne plus relancer ces scripts : ils les effaceraient.
+- Contrôles : 18 verdicts « importable », simulation de création sans refus, essai en base locale, 60 variations sur 60
+  photographiées (énoncé et correction) et relues, 144 mesures de largeur sans débordement.
+- `tcomp-objectifs-ajustement-publies` : les deux modèles publiés, exportés de la prod, avec leur coup de pouce
+  (`coups-de-pouce.py`). Pas encore appliqué en prod.
