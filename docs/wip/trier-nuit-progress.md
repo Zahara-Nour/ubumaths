@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29, tri de la nuit du 2026-12-29, PR #4799 mergée._
+_Mis à jour le 2026-12-30, tri de la nuit du 2026-12-30, PR #4861 ouverte._
 
-- **État** : nuit du 2026-12-29 triée : 7 rouges nouveaux, trois tests. #2574 recalé (plus de photo Google affichée), #1599/#1600/#1588 corrigé (course à la connexion), `cahier-pastilles-auto` = E107, laissé rouge. Aucun vrai défaut neuf. Les suivis de la nuit du 28 sont tous verts, WebKit compris.
-- **Prochaine action** : à la prochaine nuit, vérifier #2574 sous WebKit (pas rejoué de jour) et `gamification` #1599/#1600/#1588 sur Chrome. E107 et E127 se prennent par `/prendre-lot`.
-- **En attente de David** : rien.
-- **Rouges à ne pas retrier** : E107, E120, E127 (`pages-prof-admin` #1764/#1767), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
+- **État** : nuit du 2026-12-30 triée : 4 rouges nouveaux. `python` #1697 corrigé (course sur le code rangé) ; #2575 « Supprimer » un brouillon = E128, vrai défaut neuf, laissé rouge ; `cahier-pastilles` = E107 ; `chapitres` #1394 déjà connu.
+- **Prochaine action** : à la prochaine nuit, vérifier `python` #1697 sur iPhone (WebKit pas rejoué de jour). E107, E127 et E128 se prennent par `/prendre-lot`.
+- **En attente de David** : merger la PR #4861 (`pnpm pr:merger 4861`).
+- **Rouges à ne pas retrier** : E107 (`cahier-pastilles`, `cahier-pastilles-auto`), E127 (`pages-prof-admin` #1764/#1767), E128 (`pages-paquet7` #2575 « Supprimer » un brouillon), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : aucun pour la nuit du 29 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-30`, `test/verifs-nuit-2026-12-30` (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -30,6 +30,38 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-30
+
+_Main joué : 34b0173611. 4 rouges nouveaux (quatre tests), 0 preuve cassée ; 6553 verts, 14 rouges,
+14 instables, 634 sautés. La nuit a ouvert le tri. Rejoué sur 34b0173611 (Chrome, Firefox, Android ;
+WebKit jamais de jour), PR #4861._
+
+- **python › #1697 « Ouvrir dans Python »** (iPhone, deux essais ; vert toutes les nuits jouées
+  d'avant) : **défaut du test, course**. L'éditeur range le code une demi-seconde après la frappe
+  (`STORAGE_SAVE_DEBOUNCE_MS`) ; le test ferme l'onglet dès que « 12 » s'affiche, 425 et 249 ms après
+  la frappe dans les deux traces. Le code n'est pas rangé, donc le second onglet ne demande pas
+  « Remplacer ton code ? ». Prouvé de jour : onglet fermé aussitôt, pas de question non plus sous
+  Chrome, Firefox et Android. Le test attend maintenant que le code soit rangé ; attendus inchangés.
+  Même attente dans le test voisin (#1697 Q1), qui a rougi une fois sur Android en rejouant, second
+  onglet ouvert trop tôt. Les deux verts trois fois sur chacun des trois navigateurs. Côté élève,
+  fermer l'onglet dans la demi-seconde perd les dernières touches : délai voulu du rangement, rien
+  inscrit au registre.
+- **pages-paquet7 › #2575 « Supprimer » un brouillon** (Firefox, deux essais ; iPhone au premier) :
+  **vrai défaut, E128**. Après la suppression, la page repart sans filtre : le champ de recherche garde
+  son terme, la liste montre tous les brouillons et la ligne supprimée reste le temps du rendu. Mesuré
+  seul : 12,3 s sous Chrome, 17,4 s sous Firefox (le test attend 15 s), 1878 lignes dessinées. Rouge
+  depuis cette nuit parce que la base locale a grossi : 1828 brouillons, dont 1611 datés des 28 et 29
+  décembre ; la prod en a 198. Test laissé rouge ; il peut passer au vert ou au rouge selon ce nombre.
+- **cahier-pastilles › `[[point:`** (Android, deux essais ; Chrome au premier) : **vrai défaut connu,
+  E107** (`Entrée` en fin de texte sans ligne dix secondes durant, même diagnostic). À noter pour
+  E107 : sur Android, `Entrée` n'est pas « empêchée » en fin de course ; sous Chrome, elle l'est. Vert
+  seul 6 fois sur Android. Rien ajouté ; test laissé rouge.
+- **chapitres › #1394 chapitre lié** (iPhone, deux essais) : **connu, non classé**, pas rejoué. Mêmes
+  butées que les nuits d'avant (les annonces couvrent l'interrupteur « Afficher ce qui est masqué »,
+  puis « Publier » introuvable au second essai).
+- **Suivis de la nuit du 29** : #2574 vert sur les cinq navigateurs, #1599/#1600/#1588 vert sous Chrome.
+  `atelier-cartes` lot 4a de nouveau instable sur Android (vert au second essai).
 
 ## Nuit du 2026-12-29
 
