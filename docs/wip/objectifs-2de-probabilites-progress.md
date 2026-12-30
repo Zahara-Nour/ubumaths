@@ -10,9 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : après la validation, écrire les 47 modèles, groupe par groupe (étape 3 du skill).
-- **En attente de David** : valider les paquets du groupe « Tests de dépistage », le dernier.
+- **État** : relevé en prod fait, liste de 29 objectifs et paquets des 5 groupes validés par David le 2026-12-30. Aucun modèle
+  écrit.
+- **Prochaine action** : écrire les 47 modèles, groupe par groupe (étape 3 du skill), en commençant par « Calculer une
+  probabilité » (12 modèles, dossier `scripts/questions/2de-objectifs-probabilites-<groupe>/`).
+- **En attente de David** : rien.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -226,7 +228,7 @@ Aucun modèle publié n'est modifié.
 quatre en fonction de n ; sert en Terminale), `f11b9fd9` et `f1a41dfa` (cours), `6dd2f133` (probabilités totales, pas de
 niveau 2de).
 
-**Tests de dépistage : proposé le 2026-12-30, pas encore validé.** 8 modèles à créer. Aucun modèle publié n'est modifié.
+**Tests de dépistage : validé par David le 2026-12-30.** 8 modèles à créer. Aucun modèle publié n'est modifié.
 
 26. Sensibilité, spécificité, faux positifs, faux négatifs
     - M'entraîner : `f571d3a5`, et les deux modèles neufs.
