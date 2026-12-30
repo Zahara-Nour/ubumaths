@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste de 24 objectifs validée ; étape 2, paquets du groupe 1 (équations du premier degré) proposés.
-- **Prochaine action** : les paquets du groupe 2 (produit nul et carrés), après la validation du groupe 1.
-- **En attente de David** : la validation des paquets du groupe 1 (10 modèles à créer).
+- **État** : liste de 24 objectifs validée ; étape 2, paquets du groupe 1 validés (10 modèles à créer).
+- **Prochaine action** : proposer les paquets du groupe 2 (produit nul et carrés).
+- **En attente de David** : rien.
 - **Pièges** : l'équation quotient (2-269) est au chapitre des tableaux de signes ; réciproque et contraposée (2-214, 2-411)
   sont à « multiples et diviseurs » ; la résolution graphique est à « notion de fonction ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-equations-inequations`, branche `feat/objectifs-2de-equations-inequations`.
@@ -82,7 +82,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 Un modèle à créer est dans les deux paquets : « Me tester » cache le coup de pouce. Aucun modèle publié n'est découpé ni
 modifié : tous servent aussi aux séries Bilan. (vN = variation N)
 
-**Équations du premier degré : proposé le 2026-12-30, PAS encore validé.** 10 modèles à créer.
+**Équations du premier degré : validé par David le 2026-12-30.** 10 modèles à créer.
 
 1. Dire si un nombre est solution
    - M'entraîner : `7560468d`, `fd20acd6` (3e), O1a, O1b.
