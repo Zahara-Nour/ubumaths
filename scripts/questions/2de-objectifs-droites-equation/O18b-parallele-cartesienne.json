@@ -1,0 +1,173 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-441"
+	},
+	"title": "Trouver une équation de la parallèle à une droite passant par un point : cas 2",
+	"description": "La droite est donnée par une équation cartésienne.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et est parallèle à la droite $d'$ d'équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nUne équation de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"xa != 0",
+				"ya != 0",
+				"xa != ya",
+				"-(a*xa+b*ya) != 0",
+				"c != -(a*xa+b*ya)",
+				"c != a*xa+b*ya"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x{{b;+}}y{{eval:-(a*xa+b*ya);+}}=0",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x{{b;+}}y{{c;+}}=0",
+							"label": "Équation de l'autre droite",
+							"message": "C'est l'équation de la droite donnée : la parallèle doit passer par A."
+						},
+						{
+							"answer": "{{a}}x{{b;+}}y{{eval:a*xa+b*ya;+}}=0",
+							"label": "Signe du terme constant",
+							"message": "Vérifie le terme constant : les coordonnées de A doivent vérifier ton équation."
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux droites sont parallèles : $d$ a une équation de la forme ${{a}}x{{b;+}}y+c=0$, avec les mêmes coefficients de $x$ et de $y$.",
+					"$A$ est sur $d$ : ${{a}}\\times{{xa;()}}{{b;+}}\\times{{ya;()}}+c=0$, donc $c={{eval:-(a*xa+b*ya)}}$.",
+					"Une équation de $d$ est ${{a}}x{{b;+}}y{{eval:-(a*xa+b*ya);+}}=0$."
+				]
+			},
+			"hint": "Deux droites parallèles ont la même pente ou des vecteurs directeurs colinéaires. Il reste à passer par $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-3",
+				"a": "4",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["4x+5y+7=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre droite",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-3",
+				"a": "4",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["4x+5y+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'équation de la droite donnée : la parallèle doit passer par A."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-3",
+				"a": "4",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["4x+5y-7=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme constant : les coordonnées de A doivent vérifier ton équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-1",
+				"ya": "4",
+				"a": "-3",
+				"b": "2",
+				"c": "6"
+			},
+			"answers": ["-3x+2y-11=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre droite",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-1",
+				"ya": "4",
+				"a": "-3",
+				"b": "2",
+				"c": "6"
+			},
+			"answers": ["-3x+2y+6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'équation de la droite donnée : la parallèle doit passer par A."
+			}
+		},
+		{
+			"description": "Signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-1",
+				"ya": "4",
+				"a": "-3",
+				"b": "2",
+				"c": "6"
+			},
+			"answers": ["-3x+2y+11=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme constant : les coordonnées de A doivent vérifier ton équation."
+			}
+		}
+	]
+}

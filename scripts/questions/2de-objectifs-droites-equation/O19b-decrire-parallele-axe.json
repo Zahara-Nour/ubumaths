@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-439"
+	},
+	"title": "Trouver l'équation d'une droite parallèle à un axe : cas 2",
+	"description": "De l'équation à la droite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite d'équation $x={{k}}$ est :\n\n```choix\nmelanger: non\n- parallèle à l'axe des ordonnées et passe par le point $({{k}}\\,;\\,0)$\n- parallèle à l'axe des abscisses et passe par le point $(0\\,;\\,{{k}})$\n- parallèle à l'axe des ordonnées et passe par le point $(0\\,;\\,{{k}})$\n- parallèle à l'axe des abscisses et passe par le point $({{k}}\\,;\\,0)$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais axe",
+							"message": "Tous les points de cette droite ont la même abscisse : place-en deux pour voir sa direction."
+						},
+						{
+							"answer": "2",
+							"label": "Point pas sur la droite",
+							"message": "La direction est bonne, mais ce point ne vérifie pas l'équation."
+						},
+						{
+							"answer": "3",
+							"label": "Direction fausse",
+							"message": "Tous les points de cette droite ont la même abscisse : place-en deux pour voir sa direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de cette droite ont l'abscisse ${{k}}$ : elle est parallèle à l'axe des ordonnées et passe par $({{k}}\\,;\\,0)$."
+				]
+			},
+			"hint": "Écris les coordonnées de deux points qui vérifient l'équation, puis place-les."
+		},
+		{
+			"statement": "La droite d'équation $y={{k}}$ est :\n\n```choix\nmelanger: non\n- parallèle à l'axe des ordonnées et passe par le point $({{k}}\\,;\\,0)$\n- parallèle à l'axe des abscisses et passe par le point $(0\\,;\\,{{k}})$\n- parallèle à l'axe des ordonnées et passe par le point $(0\\,;\\,{{k}})$\n- parallèle à l'axe des abscisses et passe par le point $({{k}}\\,;\\,0)$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais axe",
+							"message": "Tous les points de cette droite ont la même ordonnée : place-en deux pour voir sa direction."
+						},
+						{
+							"answer": "3",
+							"label": "Point pas sur la droite",
+							"message": "La direction est bonne, mais ce point ne vérifie pas l'équation."
+						},
+						{
+							"answer": "2",
+							"label": "Direction fausse",
+							"message": "Tous les points de cette droite ont la même ordonnée : place-en deux pour voir sa direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de cette droite ont l'ordonnée ${{k}}$ : elle est parallèle à l'axe des abscisses et passe par $(0\\,;\\,{{k}})$."
+				]
+			},
+			"hint": "Écris les coordonnées de deux points qui vérifient l'équation, puis place-les."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les points de cette droite ont la même abscisse : place-en deux pour voir sa direction."
+			}
+		},
+		{
+			"description": "Point pas sur la droite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La direction est bonne, mais ce point ne vérifie pas l'équation."
+			}
+		},
+		{
+			"description": "Direction fausse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les points de cette droite ont la même abscisse : place-en deux pour voir sa direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les points de cette droite ont la même ordonnée : place-en deux pour voir sa direction."
+			}
+		},
+		{
+			"description": "Point pas sur la droite",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La direction est bonne, mais ce point ne vérifie pas l'équation."
+			}
+		},
+		{
+			"description": "Direction fausse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les points de cette droite ont la même ordonnée : place-en deux pour voir sa direction."
+			}
+		}
+	]
+}

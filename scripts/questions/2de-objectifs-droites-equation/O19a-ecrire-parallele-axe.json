@@ -1,0 +1,175 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-439"
+	},
+	"title": "Trouver l'équation d'une droite parallèle à un axe : cas 1",
+	"description": "Écrire l'équation.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et est parallèle à l'axe des ordonnées.\n\nL'équation réduite de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya"],
+			"blanks": [
+				{
+					"expectedAnswer": "x={{xa}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{ya}}",
+							"label": "Mauvais axe",
+							"message": "Cette droite est parallèle à l'autre axe : fais un petit dessin."
+						},
+						{
+							"answer": "y={{xa}}",
+							"label": "Mauvaise lettre",
+							"message": "C'est l'abscisse des points qui est toujours la même : quelle lettre la désigne ?"
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "reduite"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont la même abscisse que $A$, ${{xa}}$. L'équation réduite de $d$ est $x={{xa}}$."
+				]
+			},
+			"hint": "Fais un petit dessin : quelle coordonnée est la même pour tous les points de $d$ ?"
+		},
+		{
+			"statement": "La droite $d$ passe par le point $A({{xa}}\\,;\\,{{ya}})$ et est parallèle à l'axe des abscisses.\n\nL'équation réduite de $d$ est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ya",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": ["xa != 0", "ya != 0", "xa != ya"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{ya}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{xa}}",
+							"label": "Mauvais axe",
+							"message": "Cette droite est parallèle à l'autre axe : fais un petit dessin."
+						},
+						{
+							"answer": "x={{ya}}",
+							"label": "Mauvaise lettre",
+							"message": "C'est l'ordonnée des points qui est toujours la même : quelle lettre la désigne ?"
+						}
+					],
+					"answerKind": "equation",
+					"acceptDecimal": true,
+					"requiredForm": "reduite"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points de $d$ ont la même ordonnée que $A$, ${{ya}}$. L'équation réduite de $d$ est $y={{ya}}$."
+				]
+			},
+			"hint": "Fais un petit dessin : quelle coordonnée est la même pour tous les points de $d$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "4",
+				"ya": "-3"
+			},
+			"answers": ["x=4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "4",
+				"ya": "-3"
+			},
+			"answers": ["y=-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite est parallèle à l'autre axe : fais un petit dessin."
+			}
+		},
+		{
+			"description": "Mauvaise lettre",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "4",
+				"ya": "-3"
+			},
+			"answers": ["y=4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse des points qui est toujours la même : quelle lettre la désigne ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-2",
+				"ya": "5"
+			},
+			"answers": ["y=5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais axe",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-2",
+				"ya": "5"
+			},
+			"answers": ["x=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette droite est parallèle à l'autre axe : fais un petit dessin."
+			}
+		},
+		{
+			"description": "Mauvaise lettre",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-2",
+				"ya": "5"
+			},
+			"answers": ["x=5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée des points qui est toujours la même : quelle lettre la désigne ?"
+			}
+		}
+	]
+}

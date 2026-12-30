@@ -1,0 +1,338 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-314"
+	},
+	"title": "Représenter une situation par une droite et s'en servir : cas 1",
+	"description": "Deux relevés donnés, prévoir une valeur.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un taxi demande une somme fixe au départ, puis un prix par kilomètre. Une course de ${{eval:x1}}$ km coûte ${{eval:(m)*x1+(p)}}$ €, une course de ${{eval:x2}}$ km coûte ${{eval:(m)*x2+(p)}}$ €.\n\nUne course de ${{eval:x3}}$ km coûte $?$ €.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "p",
+					"expression": "4..9"
+				},
+				{
+					"name": "x1",
+					"expression": "2..4"
+				},
+				{
+					"name": "z",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+z"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+g"
+				}
+			],
+			"conditions": [
+				"(m*x3+p) - (m*x3) != 0",
+				"(m*x3+p) - ((m*x2+p)*x3/x2) != 0",
+				"(m*x3) - ((m*x2+p)*x3/x2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*x3+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*x3}}",
+							"label": "Somme fixe oubliée",
+							"message": "Tu as oublié la somme fixe demandée au départ."
+						},
+						{
+							"answer": "{{eval:(m*x2+p)*x3/x2}}",
+							"label": "Proportionnalité",
+							"message": "Tu as fait comme si les deux grandeurs étaient proportionnelles : la droite ne passe pas par l'origine."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est $\\dfrac{ {{eval:(m)*x2+(p)}}-{{eval:(m)*x1+(p)}} }{ {{eval:x2}}-{{eval:x1}} }={{eval:m}}$.",
+					"La droite a pour équation $y={{eval:m}}x+p$, et ${{eval:(m)*x1+(p)}}={{eval:m}}\\times {{eval:x1}}+p$, donc $p={{eval:p}}$ : $y={{eval:m}}x{{eval:p;+}}$.",
+					"Pour $x={{eval:x3}}$ : $y={{eval:m}}\\times {{eval:x3}}{{eval:p;+}}={{eval:m*x3+p}}$."
+				]
+			},
+			"hint": "Les deux relevés sont deux points d'une même droite : cherche sa pente, puis son équation."
+		},
+		{
+			"statement": "Une bougie allumée raccourcit régulièrement. Après ${{eval:x1}}$ h, elle mesure ${{eval:(-m)*x1+(h)}}$ cm ; après ${{eval:x2}}$ h, elle mesure ${{eval:(-m)*x2+(h)}}$ cm.\n\nQuand on l'a allumée, la bougie mesurait $?$ cm.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "h",
+					"expression": "24..30"
+				},
+				{
+					"name": "x1",
+					"expression": "2..4"
+				},
+				{
+					"name": "z",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+z"
+				}
+			],
+			"conditions": [
+				"(h) - (-m*x1+h+m) != 0",
+				"(h) - (-m*x1+h+m*z) != 0",
+				"(-m*x1+h+m) - (-m*x1+h+m*z) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m*x1+h+m}}",
+							"label": "Une seule heure ajoutée",
+							"message": "Tu n'es revenu que d'une heure en arrière : il faut remonter jusqu'au départ."
+						},
+						{
+							"answer": "{{eval:-m*x1+h+m*z}}",
+							"label": "Écart mal utilisé",
+							"message": "Tu as ajouté la baisse entre les deux relevés : il faut la baisse depuis le départ."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est $\\dfrac{ {{eval:(-m)*x2+(h)}}-{{eval:(-m)*x1+(h)}} }{ {{eval:x2}}-{{eval:x1}} }={{eval:-m}}$.",
+					"La droite a pour équation $y={{eval:-m}}x+p$, et ${{eval:(-m)*x1+(h)}}={{eval:-m}}\\times {{eval:x1}}+p$, donc $p={{eval:h}}$ : $y={{eval:-m}}x{{eval:h;+}}$.",
+					"Au départ, $x=0$ : la bougie mesurait ${{h}}$ cm."
+				]
+			},
+			"hint": "Les deux relevés sont deux points d'une même droite : cherche sa pente, puis son équation."
+		},
+		{
+			"statement": "Une bougie allumée raccourcit régulièrement. Après ${{eval:x1}}$ h, elle mesure ${{eval:(-m)*x1+(m*t)}}$ cm ; après ${{eval:x2}}$ h, elle mesure ${{eval:(-m)*x2+(m*t)}}$ cm.\n\nElle sera entièrement consumée $?$ h après avoir été allumée.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "t",
+					"expression": "9..12"
+				},
+				{
+					"name": "x1",
+					"expression": "2..4"
+				},
+				{
+					"name": "z",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+z"
+				}
+			],
+			"conditions": ["x2 < t", "(t) - (t-x2) != 0", "(t) - (m*t) != 0", "(t-x2) - (m*t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t-x2}}",
+							"label": "Compté depuis le dernier relevé",
+							"message": "C'est le temps qui reste après le second relevé : la durée se compte depuis l'allumage."
+						},
+						{
+							"answer": "{{eval:m*t}}",
+							"label": "Hauteur au départ",
+							"message": "C'est la hauteur de la bougie au départ, pas une durée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est $\\dfrac{ {{eval:(-m)*x2+(m*t)}}-{{eval:(-m)*x1+(m*t)}} }{ {{eval:x2}}-{{eval:x1}} }={{eval:-m}}$.",
+					"La droite a pour équation $y={{eval:-m}}x+p$, et ${{eval:(-m)*x1+(m*t)}}={{eval:-m}}\\times {{eval:x1}}+p$, donc $p={{eval:m*t}}$ : $y={{eval:-m}}x{{eval:m*t;+}}$.",
+					"La bougie est consumée quand $y=0$ : $x={{eval:t}}$."
+				]
+			},
+			"hint": "Les deux relevés sont deux points d'une même droite : cherche sa pente, puis son équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "5",
+				"x1": "4",
+				"z": "3",
+				"g": "5",
+				"x2": "7",
+				"x3": "12"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme fixe oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "5",
+				"x1": "4",
+				"z": "3",
+				"g": "5",
+				"x2": "7",
+				"x3": "12"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la somme fixe demandée au départ."
+			}
+		},
+		{
+			"description": "Proportionnalité",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "5",
+				"x1": "4",
+				"z": "3",
+				"g": "5",
+				"x2": "7",
+				"x3": "12"
+			},
+			"answers": ["\\frac{228}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme si les deux grandeurs étaient proportionnelles : la droite ne passe pas par l'origine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"h": "26",
+				"x1": "2",
+				"z": "3",
+				"x2": "5"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule heure ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"h": "26",
+				"x1": "2",
+				"z": "3",
+				"x2": "5"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'es revenu que d'une heure en arrière : il faut remonter jusqu'au départ."
+			}
+		},
+		{
+			"description": "Écart mal utilisé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"h": "26",
+				"x1": "2",
+				"z": "3",
+				"x2": "5"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la baisse entre les deux relevés : il faut la baisse depuis le départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"t": "10",
+				"x1": "3",
+				"z": "4",
+				"x2": "7"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compté depuis le dernier relevé",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"t": "10",
+				"x1": "3",
+				"z": "4",
+				"x2": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le temps qui reste après le second relevé : la durée se compte depuis l'allumage."
+			}
+		},
+		{
+			"description": "Hauteur au départ",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"t": "10",
+				"x1": "3",
+				"z": "4",
+				"x2": "7"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur de la bougie au départ, pas une durée."
+			}
+		}
+	]
+}

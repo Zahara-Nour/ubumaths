@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-439"
+	},
+	"title": "Résoudre un problème de géométrie avec des équations de droites : cas 3",
+	"description": "L'aire d'un triangle formé par une droite et les axes.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé d'origine $O$, la droite $d$ a pour équation $y={{m}}x{{y0;+}}$.\n\nElle coupe les axes en deux points $A$ et $B$. L'aire du triangle $OAB$ est $?$ unités d'aire.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "x0",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:-m*x0"
+				}
+			],
+			"conditions": ["abs(m) != 2*abs(x0)", "x0 != m && x0 != -m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(x0*y0)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(x0*y0)}}",
+							"label": "Moitié oubliée",
+							"message": "C'est l'aire du rectangle : le triangle en est la moitié."
+						},
+						{
+							"answer": "{{eval:abs(m*y0)/2}}",
+							"label": "Pente prise pour une longueur",
+							"message": "La pente n'est pas une longueur du triangle : cherche où la droite coupe l'axe des abscisses."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=0$, $y={{y0}}$ ; pour $y=0$, $x={{x0}}$.",
+					"La droite coupe les axes en $A(0\\,;\\,{{y0}})$ et $B({{x0}}\\,;\\,0)$.",
+					"Le triangle $OAB$ est rectangle en $O$ : son aire est $\\dfrac{ {{eval:abs(x0)}}\\times{{eval:abs(y0)}} }{2}={{eval:abs(x0*y0)/2}}$."
+				]
+			},
+			"hint": "Cherche les points où la droite coupe les axes : avec $O$, ils forment un triangle rectangle."
+		},
+		{
+			"statement": "Dans un repère orthonormé d'origine $O$, la droite $d$ a pour équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nElle coupe les axes en deux points $A$ et $B$. L'aire du triangle $OAB$ est $?$ unités d'aire.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "y0",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-y0"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-x0"
+				},
+				{
+					"name": "c",
+					"expression": "eval:x0*y0"
+				}
+			],
+			"conditions": [
+				"gcd(abs(x0),abs(y0)) == 1",
+				"abs(x0*y0) != 2*(abs(x0)+abs(y0))",
+				"abs(x0*y0) != abs(x0)+abs(y0)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(x0*y0)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(x0*y0)}}",
+							"label": "Moitié oubliée",
+							"message": "C'est l'aire du rectangle : le triangle en est la moitié."
+						},
+						{
+							"answer": "{{eval:abs(x0)+abs(y0)}}",
+							"label": "Longueurs ajoutées",
+							"message": "Tu as ajouté les longueurs des deux côtés : pour une aire, on les multiplie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x=0$ : ${{b}}y{{c;+}}=0$, donc $y={{y0}}$. Pour $y=0$ : ${{a}}x{{c;+}}=0$, donc $x={{x0}}$.",
+					"La droite coupe les axes en $A(0\\,;\\,{{y0}})$ et $B({{x0}}\\,;\\,0)$.",
+					"Le triangle $OAB$ est rectangle en $O$ : son aire est $\\dfrac{ {{eval:abs(x0)}}\\times{{eval:abs(y0)}} }{2}={{eval:abs(x0*y0)/2}}$."
+				]
+			},
+			"hint": "Cherche les points où la droite coupe les axes : avec $O$, ils forment un triangle rectangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"x0": "4",
+				"y0": "12"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"x0": "4",
+				"y0": "12"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du rectangle : le triangle en est la moitié."
+			}
+		},
+		{
+			"description": "Pente prise pour une longueur",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"x0": "4",
+				"y0": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente n'est pas une longueur du triangle : cherche où la droite coupe l'axe des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-5",
+				"y0": "4",
+				"a": "-4",
+				"b": "5",
+				"c": "-20"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-5",
+				"y0": "4",
+				"a": "-4",
+				"b": "5",
+				"c": "-20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du rectangle : le triangle en est la moitié."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-5",
+				"y0": "4",
+				"a": "-4",
+				"b": "5",
+				"c": "-20"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les longueurs des deux côtés : pour une aire, on les multiplie."
+			}
+		}
+	]
+}

@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-317"
+	},
+	"title": "Trouver un nombre pour que des points soient alignés ou des droites parallèles : cas 1",
+	"description": "Une coordonnée, pour un alignement.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, les points $A({{xa}}\\,;\\,{{ya}})$, $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$ et $C({{eval:xa+k*u}}\\,;\\,?)$ sont alignés.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "-3|-2|-1|2|3|4"
+				}
+			],
+			"conditions": [
+				"abs(u) != abs(v)",
+				"ya != 0",
+				"(ya+k*v) - (k*v) != 0",
+				"(ya+k*v) - (ya-k*v) != 0",
+				"(ya+k*v) - (ya+k*u*u/v) != 0",
+				"(k*v) - (ya-k*v) != 0",
+				"(k*v) - (ya+k*u*u/v) != 0",
+				"(ya-k*v) - (ya+k*u*u/v) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ya+k*v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*v}}",
+							"label": "Déplacement donné",
+							"message": "Tu as trouvé le déplacement à partir de A : ajoute la coordonnée de A."
+						},
+						{
+							"answer": "{{eval:ya-k*v}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans quel sens se déplace-t-on à partir de A ?"
+						},
+						{
+							"answer": "{{eval:ya+k*u*u/v}}",
+							"label": "Pente renversée",
+							"message": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente de $(AB)$ est ${{eval:v/u}}$. Les points sont alignés quand $(AC)$ a la même pente.",
+					"$\\dfrac{y_C-{{ya;()}}}{{{eval:k*u}}}={{eval:v/u}}$, donc $y_C-{{ya;()}}={{eval:k*v}}$.",
+					"$y_C={{eval:ya+k*v}}$."
+				]
+			},
+			"hint": "La pente de $(AC)$ doit être égale à celle de $(AB)$. Tu peux aussi chercher une équation de $(AB)$."
+		},
+		{
+			"statement": "Dans un repère, les points $A({{xa}}\\,;\\,{{ya}})$, $B({{eval:xa+u}}\\,;\\,{{eval:ya+v}})$ et $C(?\\,;\\,{{eval:ya+k*v}})$ sont alignés.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "-3|-2|-1|2|3|4"
+				}
+			],
+			"conditions": [
+				"abs(u) != abs(v)",
+				"xa != 0",
+				"(xa+k*u) - (k*u) != 0",
+				"(xa+k*u) - (xa-k*u) != 0",
+				"(xa+k*u) - (xa+k*v*v/u) != 0",
+				"(k*u) - (xa-k*u) != 0",
+				"(k*u) - (xa+k*v*v/u) != 0",
+				"(xa-k*u) - (xa+k*v*v/u) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:xa+k*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*u}}",
+							"label": "Déplacement donné",
+							"message": "Tu as trouvé le déplacement à partir de A : ajoute la coordonnée de A."
+						},
+						{
+							"answer": "{{eval:xa-k*u}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans quel sens se déplace-t-on à partir de A ?"
+						},
+						{
+							"answer": "{{eval:xa+k*v*v/u}}",
+							"label": "Pente renversée",
+							"message": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente de $(AB)$ est ${{eval:v/u}}$. Les points sont alignés quand $(AC)$ a la même pente.",
+					"$\\dfrac{{{eval:k*v}}}{x_C-{{xa;()}}}={{eval:v/u}}$, donc $x_C-{{xa;()}}={{eval:k*u}}$.",
+					"$x_C={{eval:xa+k*u}}$."
+				]
+			},
+			"hint": "La pente de $(AC)$ doit être égale à celle de $(AB)$. Tu peux aussi chercher une équation de $(AB)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "-2",
+				"k": "3"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Déplacement donné",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "-2",
+				"k": "3"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le déplacement à partir de A : ajoute la coordonnée de A."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "-2",
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans quel sens se déplace-t-on à partir de A ?"
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"u": "3",
+				"v": "-2",
+				"k": "3"
+			},
+			"answers": ["-\\frac{29}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "1",
+				"u": "2",
+				"v": "5",
+				"k": "-2"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Déplacement donné",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "1",
+				"u": "2",
+				"v": "5",
+				"k": "-2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le déplacement à partir de A : ajoute la coordonnée de A."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "1",
+				"u": "2",
+				"v": "5",
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans quel sens se déplace-t-on à partir de A ?"
+			}
+		},
+		{
+			"description": "Pente renversée",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "1",
+				"u": "2",
+				"v": "5",
+				"k": "-2"
+			},
+			"answers": ["-29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la pente : c'est l'écart des ordonnées divisé par l'écart des abscisses."
+			}
+		}
+	]
+}
