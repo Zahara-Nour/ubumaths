@@ -10,12 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : les 42 modèles sont en brouillon en prod, rangés et tagués (PR #4880, migration appliquée, 42/42 vérifiés en base).
-- **Prochaine action** : corriger d'après les verdicts de David (`question_template_reviews`), puis il publie ; ensuite étape 4,
-  le fichier `scripts/objectifs/chapitres/2-variations-extremums.json`.
-- **En attente de David** : relire les 42 brouillons, puis lancer la publication (`publier-lot.ts --publier`, simulation verte
-  sur les 5 dossiers). Relecture : `https://www.chiph.re/dev/modeles?statut=draft&noeud=2~<notion>`, notions
-  `acb6a17e-fce8-4647-86bc-972dfdad0c8f` (19), `01303d39-dbe9-4183-b3bf-ed703598aec1` (19), `81cb906e-734b-4d92-b444-e64b917ed75d` (4).
+- **État** : 42 brouillons rangés, relecture validée par David le 2026-12-30 (aucun « À revoir ») ; fichier des 23 objectifs généré,
+  simulation : seuls refus, les 42 modèles pas encore publiés.
+- **Prochaine action** : après la publication, relancer la simulation (`creer-objectifs-chapitre.ts --fichier
+scripts/objectifs/chapitres/2-variations-extremums.json`), 0 refus attendu, puis PR et merge.
+- **En attente de David** : publier les 42 modèles (`publier-lot.ts --publier`, 5 dossiers).
 - **Pièges en cours** : une fois les ids écrits, ne plus relancer `g1.py` à `g5.py`. Une plage `a..b;pas` n'est pas comprise par le
   générateur (le pas est ignoré) : écrire la liste `50|100|150`.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums-ecriture`.
