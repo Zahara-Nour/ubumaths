@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 10 modèles neufs validés par David (2026-12-30, dans la session, sans verdict en base) ; fichier des 12 objectifs écrit.
-- **Prochaine action** : modèles publiés → simuler `creer-objectifs-chapitre.ts` (0 refus), ôter les séries du fichier des séries, PR.
-- **En attente de David** : publier les 10 modèles (`publier-lot.ts --publier`, deux dossiers) ; accord sur les séries à retirer.
+- **État** : 10 modèles neufs publiés (2026-12-30) ; fichier des 12 objectifs simulé sans refus.
+- **Prochaine action** : PR du fichier mergée → David écrit les objectifs, vérifier en base, puis retrait des séries.
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier` ; accord sur les 5 séries à retirer.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
@@ -125,3 +125,10 @@ Dossiers `scripts/questions/2de-objectifs-tableaux-croises-effectifs/` (6) et `�
 - Essai en base locale : les 34 variations vues au format iPhone, énoncé et correction ; aucune formule ni tableau trop large.
 - Guillemets liés à leur mot par une espace insécable (`commun.py`) : le « » » passait seul à la ligne sur téléphone.
 - Défaut trouvé dans deux modèles publiés de 1re générale (`da6cc44d`, `51fb2b84`) : inscrit au registre des écarts.
+
+## Étape 4 : les objectifs, et les séries en double
+
+Fichier [`2-tableaux-croises.json`](../../scripts/objectifs/chapitres/2-tableaux-croises.json) : 12 objectifs, 35 modèles, 0 refus.
+
+Séries que les objectifs remplacent, retrait à valider par David : les 3 Applications et les 2 Problèmes. Un seul de leurs
+modèles n'est dans aucun objectif : `9bedbaf4` (diagrammes), dans « Comparer deux groupes · Problèmes ». Restent 10 séries.
