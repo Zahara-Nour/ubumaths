@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 10 modèles neufs publiés (2026-12-30) ; fichier des 12 objectifs simulé sans refus.
-- **Prochaine action** : PR du fichier mergée → David écrit les objectifs, vérifier en base, puis retrait des séries.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier` ; accord sur les 5 séries à retirer.
+- **État** : 10 modèles neufs publiés ; fichier des 12 objectifs mergé (#4898), simulé sans refus.
+- **Prochaine action** : après les deux commandes de David, vérifier en base, puis clore (`objectifs-lots.md`, journal archivé).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-tableaux-croises`, branche `feat/objectifs-2de-tableaux-croises-fichier`.
+- **Worktree** : retiré ; le reste se fait depuis le dépôt principal (doc).
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [ajustement, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md), groupes A et B.
@@ -130,5 +130,5 @@ Dossiers `scripts/questions/2de-objectifs-tableaux-croises-effectifs/` (6) et `�
 
 Fichier [`2-tableaux-croises.json`](../../scripts/objectifs/chapitres/2-tableaux-croises.json) : 12 objectifs, 35 modèles, 0 refus.
 
-Séries que les objectifs remplacent, retrait à valider par David : les 3 Applications et les 2 Problèmes. Un seul de leurs
+Séries que les objectifs remplacent, retrait validé par David le 2026-12-30 : les 3 Applications et les 2 Problèmes. Un seul de leurs
 modèles n'est dans aucun objectif : `9bedbaf4` (diagrammes), dans « Comparer deux groupes · Problèmes ». Restent 10 séries.
