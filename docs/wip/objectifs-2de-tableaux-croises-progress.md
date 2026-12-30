@@ -10,13 +10,13 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste et paquets validés ; 10 modèles neufs écrits et vus à l'écran en local, pas encore en prod.
-- **Prochaine action** : merger la PR des modèles, puis brouillons en prod (David), ids commités ici, migration de rangement.
+- **État** : 10 modèles neufs en brouillon en prod ; migration de rangement `20261230145701` écrite, testée et auditée.
+- **Prochaine action** : merger la PR de rangement, `pnpm db:migrate`, puis relecture par David dans `/dev/modeles`.
 - **En attente de David** : rien.
 - **Pièges** : les modèles de 2de servent aussi en 1re générale (objectifs et séries de `1gen-ajustement`), et ceux de 1re
   générale dans les séries de 2de : ne rien découper sur place. Une autre session tient `2de-probabilites` (probabilités
   dans un tableau croisé) : ne pas toucher à ses modèles.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-tableaux-croises`, branche `feat/objectifs-2de-tableaux-croises`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-tableaux-croises`, branche `feat/objectifs-2de-tableaux-croises-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [ajustement, 1re générale](../archive/wip/objectifs-1gen-ajustement-progress.md), groupes A et B.

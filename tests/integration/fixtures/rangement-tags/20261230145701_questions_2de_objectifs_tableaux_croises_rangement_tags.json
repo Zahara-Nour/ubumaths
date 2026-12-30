@@ -1,0 +1,97 @@
+{
+	"migration": "supabase/migrations/20261230145701_questions_2de_objectifs_tableaux_croises_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "1fd969a7-fdb0-413e-9d7c-85e905fd3c43",
+			"title": "Compter avec « et », « ou », « non » : cas 1",
+			"fichier": "2de-objectifs-tableaux-croises-effectifs/O2a-ou.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-383"]
+		},
+		{
+			"id": "8d3261b7-1137-426b-b0e6-83e61c63f4c5",
+			"title": "Compter avec « et », « ou », « non » : cas 2",
+			"fichier": "2de-objectifs-tableaux-croises-effectifs/O2b-et-ne-pas.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-383"]
+		},
+		{
+			"id": "4605031e-8120-4720-a81a-4ff296e6c79a",
+			"title": "Compter avec « et », « ou », « non » : cas 3",
+			"fichier": "2de-objectifs-tableaux-croises-effectifs/O2c-ni-ni.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-383"]
+		},
+		{
+			"id": "679c7df6-21cd-4b3b-8a13-357fda37d27f",
+			"title": "Compléter un tableau croisé à l'aide d'un pourcentage : cas 3",
+			"fichier": "2de-objectifs-tableaux-croises-effectifs/O5c-effectif-du-groupe.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-487"]
+		},
+		{
+			"id": "4860e103-b2a9-4a50-ab1b-71fa356ab8b4",
+			"title": "Construire un tableau croisé à partir d'un texte : cas 1",
+			"fichier": "2de-objectifs-tableaux-croises-effectifs/O6a-effectifs.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-386"]
+		},
+		{
+			"id": "bc6ef2e6-6a40-4f65-94e4-3b325d0d2bc1",
+			"title": "Construire un tableau croisé à partir d'un texte : cas 2",
+			"fichier": "2de-objectifs-tableaux-croises-effectifs/O6b-pourcentages.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-487"]
+		},
+		{
+			"id": "adea0f2c-559f-4512-aca3-99926bc4ec75",
+			"title": "Choisir la phrase qui décrit une fréquence : cas 1",
+			"fichier": "2de-objectifs-tableaux-croises-frequences/O10a-divise-par-un-groupe.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-384"]
+		},
+		{
+			"id": "c0c6f3f0-83be-428e-ae70-f1208fec90bf",
+			"title": "Choisir la phrase qui décrit une fréquence : cas 2",
+			"fichier": "2de-objectifs-tableaux-croises-frequences/O10b-divise-par-le-total.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-485"]
+		},
+		{
+			"id": "76c85e01-da91-47a3-80f6-68b67e2702cc",
+			"title": "Dire par quel effectif on divise : cas 1",
+			"fichier": "2de-objectifs-tableaux-croises-frequences/O7a-un-groupe.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-384"]
+		},
+		{
+			"id": "22dd753a-68d5-45fa-b334-02eeed064340",
+			"title": "Dire par quel effectif on divise : cas 2",
+			"fichier": "2de-objectifs-tableaux-croises-frequences/O7b-toute-la-population.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-485"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
