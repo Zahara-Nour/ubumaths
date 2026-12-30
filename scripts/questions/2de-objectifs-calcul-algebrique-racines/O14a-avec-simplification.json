@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Écrire un quotient sans racine carrée au dénominateur : cas 1",
+	"description": "Quotient à simplifier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ \\sqrt{ {{m}} } }=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:k*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\sqrt{ {{m}} }",
+					"requiredForm": "exactNoRadicalDenominator",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\sqrt{ {{m}} }",
+							"label": "Dénominateur oublié",
+							"message": "Tu as multiplié le numérateur : le dénominateur change aussi."
+						},
+						{
+							"answer": "\\frac{ \\sqrt{ {{m}} } }{ {{k}} }",
+							"label": "Quotient à l'envers",
+							"message": "Le nombre obtenu en simplifiant reste au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{ \\sqrt{ {{m}} } }=\\dfrac{ {{a}}\\sqrt{ {{m}} } }{ {{m}} }$.",
+					"On simplifie par ${{m}}$ : le résultat est ${{k}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "Multiplie le numérateur et le dénominateur par la racine carrée du dénominateur. Simplifie ensuite."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ \\sqrt{ {{m}} } }=?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6|10|14|15"
+				},
+				{
+					"name": "d",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:p*d"
+				},
+				{
+					"name": "q",
+					"expression": "eval:m/d"
+				}
+			],
+			"conditions": ["mod(m,d) == 0", "gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}}\\sqrt{ {{m}} } }{ {{q}} }",
+					"requiredForm": "exactNoRadicalDenominator",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\sqrt{ {{m}} }",
+							"label": "Dénominateur oublié",
+							"message": "Tu as multiplié le numérateur : le dénominateur change aussi."
+						},
+						{
+							"answer": "\\frac{ \\sqrt{ {{m}} } }{ {{q}} }",
+							"label": "Numérateur oublié",
+							"message": "Le nombre du numérateur ne disparaît pas en entier quand on simplifie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{ \\sqrt{ {{m}} } }=\\dfrac{ {{a}}\\sqrt{ {{m}} } }{ {{m}} }$.",
+					"On simplifie par ${{d}}$ : le résultat est $\\dfrac{ {{p}}\\sqrt{ {{m}} } }{ {{q}} }$."
+				]
+			},
+			"hint": "Multiplie le numérateur et le dénominateur par la racine carrée du dénominateur. Simplifie ensuite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "6"
+			},
+			"answers": ["2\\sqrt{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "6"
+			},
+			"answers": ["6\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur : le dénominateur change aussi."
+			}
+		},
+		{
+			"description": "Quotient à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "6"
+			},
+			"answers": ["\\frac{ \\sqrt{ 3 } }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre obtenu en simplifiant reste au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"d": "2",
+				"p": "5",
+				"a": "10",
+				"q": "3"
+			},
+			"answers": ["\\frac{ 5\\sqrt{ 6 } }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"d": "2",
+				"p": "5",
+				"a": "10",
+				"q": "3"
+			},
+			"answers": ["10\\sqrt{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur : le dénominateur change aussi."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"d": "2",
+				"p": "5",
+				"a": "10",
+				"q": "3"
+			},
+			"answers": ["\\frac{ \\sqrt{ 6 } }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du numérateur ne disparaît pas en entier quand on simplifie."
+			}
+		}
+	]
+}

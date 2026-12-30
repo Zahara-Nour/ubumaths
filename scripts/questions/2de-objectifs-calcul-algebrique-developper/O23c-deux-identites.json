@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Développer et réduire une expression : cas 3",
+	"description": "Deux identités remarquables.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$(x+{{a}})^2-(x-{{b}})(x+{{b}})=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}x+{{eval:a^2+b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x{{eval:a^2-b^2;+}}",
+							"label": "Signe du second carré",
+							"message": "Le signe moins porte sur toute la différence de deux carrés : le second carré s'ajoute."
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{a}})^2=x^2+{{eval:2*a}}x+{{eval:a^2}}$ et $(x-{{b}})(x+{{b}})=x^2-{{eval:b^2}}$.",
+					"$x^2+{{eval:2*a}}x+{{eval:a^2}}-x^2+{{eval:b^2}}={{eval:2*a}}x+{{eval:a^2+b^2}}$."
+				]
+			},
+			"hint": "Reconnais deux identités remarquables. Garde des parenthèses après le signe moins."
+		},
+		{
+			"statement": "$$(x-{{a}})^2-(x-{{b}})(x+{{b}})=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{eval:2*a}}x+{{eval:a^2+b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:2*a}}x{{eval:a^2-b^2;+}}",
+							"label": "Signe du second carré",
+							"message": "Le signe moins porte sur toute la différence de deux carrés : le second carré s'ajoute."
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$ et $(x-{{b}})(x+{{b}})=x^2-{{eval:b^2}}$.",
+					"$x^2-{{eval:2*a}}x+{{eval:a^2}}-x^2+{{eval:b^2}}=-{{eval:2*a}}x+{{eval:a^2+b^2}}$."
+				]
+			},
+			"hint": "Reconnais deux identités remarquables. Garde des parenthèses après le signe moins."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["4x+13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du second carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["4x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur toute la différence de deux carrés : le second carré s'ajoute."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["-8x+25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du second carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["-8x+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur toute la différence de deux carrés : le second carré s'ajoute."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		}
+	]
+}

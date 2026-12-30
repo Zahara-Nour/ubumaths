@@ -1,0 +1,363 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
+		"point": "2-211"
+	},
+	"title": "Écrire la négation d'une proposition simple : cas 1",
+	"description": "Une inégalité.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ un réel. Quelle est la négation de la proposition « $x > {{a}}$ » ?\n\n```choix\n- $x \\leqslant {{a}}$\n- $x < {{a}}$\n- $x > -{{a}}$\n- $x\\neq{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cas d'égalité",
+							"message": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+						},
+						{
+							"answer": "2",
+							"label": "Opposé du nombre",
+							"message": "On change le signe d'inégalité, pas le nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Différent",
+							"message": "Être différent n'est pas la négation d'une inégalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ ne vérifie pas la proposition : il vérifie donc sa négation.",
+					"La négation est $x \\leqslant {{a}}$."
+				]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		},
+		{
+			"statement": "Soit $x$ un réel. Quelle est la négation de la proposition « $x < {{a}}$ » ?\n\n```choix\n- $x \\geqslant {{a}}$\n- $x > {{a}}$\n- $x < -{{a}}$\n- $x\\neq{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cas d'égalité",
+							"message": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+						},
+						{
+							"answer": "2",
+							"label": "Opposé du nombre",
+							"message": "On change le signe d'inégalité, pas le nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Différent",
+							"message": "Être différent n'est pas la négation d'une inégalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ ne vérifie pas la proposition : il vérifie donc sa négation.",
+					"La négation est $x \\geqslant {{a}}$."
+				]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		},
+		{
+			"statement": "Soit $x$ un réel. Quelle est la négation de la proposition « $x \\geqslant {{a}}$ » ?\n\n```choix\n- $x < {{a}}$\n- $x \\leqslant {{a}}$\n- $x \\geqslant -{{a}}$\n- $x\\neq{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cas d'égalité",
+							"message": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+						},
+						{
+							"answer": "2",
+							"label": "Opposé du nombre",
+							"message": "On change le signe d'inégalité, pas le nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Différent",
+							"message": "Être différent n'est pas la négation d'une inégalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ vérifie la proposition : il ne vérifie donc pas sa négation.",
+					"La négation est $x < {{a}}$."
+				]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		},
+		{
+			"statement": "Soit $x$ un réel. Quelle est la négation de la proposition « $x \\leqslant {{a}}$ » ?\n\n```choix\n- $x > {{a}}$\n- $x \\geqslant {{a}}$\n- $x \\leqslant -{{a}}$\n- $x\\neq{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cas d'égalité",
+							"message": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+						},
+						{
+							"answer": "2",
+							"label": "Opposé du nombre",
+							"message": "On change le signe d'inégalité, pas le nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Différent",
+							"message": "Être différent n'est pas la négation d'une inégalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ vérifie la proposition : il ne vérifie donc pas sa négation.",
+					"La négation est $x > {{a}}$."
+				]
+			},
+			"hint": "La négation est vraie exactement quand la proposition est fausse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cas d'égalité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+			}
+		},
+		{
+			"description": "Opposé du nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On change le signe d'inégalité, pas le nombre."
+			}
+		},
+		{
+			"description": "Différent",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être différent n'est pas la négation d'une inégalité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cas d'égalité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+			}
+		},
+		{
+			"description": "Opposé du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On change le signe d'inégalité, pas le nombre."
+			}
+		},
+		{
+			"description": "Différent",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être différent n'est pas la négation d'une inégalité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cas d'égalité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+			}
+		},
+		{
+			"description": "Opposé du nombre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On change le signe d'inégalité, pas le nombre."
+			}
+		},
+		{
+			"description": "Différent",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être différent n'est pas la négation d'une inégalité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cas d'égalité",
+			"variationIndex": 3,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le cas d'égalité : il doit être dans une seule des deux propositions."
+			}
+		},
+		{
+			"description": "Opposé du nombre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On change le signe d'inégalité, pas le nombre."
+			}
+		},
+		{
+			"description": "Différent",
+			"variationIndex": 3,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être différent n'est pas la négation d'une inégalité."
+			}
+		}
+	]
+}

@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Décrire une dépendance : la notion de fonction » (2de)
 date: 2026-12-29
-status: étape 3, 56 modèles neufs écrits, brouillons à créer en prod
+status: étape 3, 56 brouillons rangés en prod, relecture de David
 ---
 
 # Objectifs du chapitre « Décrire une dépendance : la notion de fonction » (2de)
@@ -9,13 +9,15 @@ status: étape 3, 56 modèles neufs écrits, brouillons à créer en prod
 ## Reprendre ici
 
 - **État** : étape 3. Liste (26 objectifs, 5 groupes) et paquets validés par David le 2026-12-29. Les 56 modèles sont écrits,
-  specs vertes, vus à l'écran en base locale (énoncé et corrigé de chaque variation). Rien en prod.
-- **Prochaine action** : PR des 56 modèles mergée → ouvrir un worktree de suite, puis David crée les brouillons en prod
-  (`create-questions --dir <chemin absolu> --publier`, un dossier par groupe), ids commités, migration de rangement.
-- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
+  specs vertes, vus à l'écran en base locale (énoncé et corrigé de chaque variation). PR #4856 mergée ; 56 brouillons créés en prod, ids commités.
+- **Prochaine action** : lire les verdicts en prod (`question_template_reviews`), corriger les « À revoir », puis simuler
+  `publier-lot.ts` sur les 5 dossiers ; David publie. Ensuite étape 4 (fichier des objectifs).
+- **En attente de David** : relecture des 56 brouillons, rangés en prod le 2026-12-30 (PR #4860, 51 avec un point) :
+  `/dev/modeles?statut=draft&noeud=2~acb6a17e-fce8-4647-86bc-972dfdad0c8f` (48) et
+  `/dev/modeles?statut=draft&noeud=2~6b00cf7d-3928-4080-a857-e5a3fff307c0` (8, Python).
 - **Pièges** : les JSON sortent de `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` (`essai.sh` génère et vérifie) ;
   les régénérer **efface les ids** : après la création en prod, retoucher en gardant l'`id`.
-- **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction`.
+- **Worktree** : retiré après le merge ; en ouvrir un pour l'étape 4 (branche `feat/objectifs-2de-notion-de-fonction-ecriture`).
 
 Démarche : skill `/objectifs-chapitre`.
 

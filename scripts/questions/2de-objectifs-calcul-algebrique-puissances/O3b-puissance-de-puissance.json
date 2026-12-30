@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Écrire un calcul sous la forme d'une seule puissance : cas 2",
+	"description": "Puissance d'une puissance.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$$\\left({{a}}^{ {{m}} }\\right)^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(-m*n) != 0",
+				"(-m*n) != 1",
+				"(-m*n) - (m-n) != 0",
+				"(-m*n) - (m*n) != 0",
+				"(m-n) - (m*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:-m*n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m-n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m*n}} }",
+							"label": "Erreur de signe",
+							"message": "Vérifie le signe du produit des exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les exposants : ${{m}}\\times(-{{n}})={{eval:-m*n}}$.",
+					"$\\left({{a}}^{ {{m}} }\\right)^{ -{{n}} }={{a}}^{ {{eval:-m*n}} }$."
+				]
+			},
+			"hint": "Pour une puissance de puissance, que fait-on des exposants ? Pense à la règle des signes."
+		},
+		{
+			"statement": "$$\\left({{a}}^{ -{{m}} }\\right)^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(-m*n) != 0",
+				"(-m*n) != 1",
+				"(-m*n) - (n-m) != 0",
+				"(-m*n) - (m*n) != 0",
+				"(n-m) - (m*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:-m*n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:n-m}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m*n}} }",
+							"label": "Erreur de signe",
+							"message": "Vérifie le signe du produit des exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les exposants : $-{{m}}\\times{{n}}={{eval:-m*n}}$.",
+					"$\\left({{a}}^{ -{{m}} }\\right)^{ {{n}} }={{a}}^{ {{eval:-m*n}} }$."
+				]
+			},
+			"hint": "Pour une puissance de puissance, que fait-on des exposants ? Pense à la règle des signes."
+		},
+		{
+			"statement": "$$\\left({{a}}^{ -{{m}} }\\right)^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(m*n) != 0",
+				"(m*n) != 1",
+				"(m*n) - (-m-n) != 0",
+				"(m*n) - (-m*n) != 0",
+				"(-m-n) - (-m*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m*n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:-m-n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:-m*n}} }",
+							"label": "Erreur de signe",
+							"message": "Vérifie le signe du produit des exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les exposants : $-{{m}}\\times(-{{n}})={{eval:m*n}}$.",
+					"$\\left({{a}}^{ -{{m}} }\\right)^{ -{{n}} }={{a}}^{ {{eval:m*n}} }$."
+				]
+			},
+			"hint": "Pour une puissance de puissance, que fait-on des exposants ? Pense à la règle des signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["3^{ -8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["3^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "2"
+			},
+			"answers": ["3^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit des exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["3^{ -12 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["3^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "3"
+			},
+			"answers": ["3^{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit des exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"m": "2",
+				"n": "5"
+			},
+			"answers": ["7^{ 10 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"m": "2",
+				"n": "5"
+			},
+			"answers": ["7^{ -7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"m": "2",
+				"n": "5"
+			},
+			"answers": ["7^{ -10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du produit des exposants."
+			}
+		}
+	]
+}

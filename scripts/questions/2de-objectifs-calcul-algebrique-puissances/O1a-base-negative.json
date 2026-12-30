@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Calculer la valeur d'une puissance : cas 1",
+	"description": "Base négative, avec ou sans parenthèses.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$(-{{a}})^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2|4"
+				}
+			],
+			"conditions": ["a^n <= 256", "a^n != a*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a^n}}",
+							"label": "Erreur de signe",
+							"message": "Compte les facteurs négatifs : un nombre pair de facteurs négatifs donne un produit positif."
+						},
+						{
+							"answer": "{{eval:a*n}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit a ${{n}}$ facteurs négatifs, un nombre pair : il est positif.",
+					"$(-{{a}})^{ {{n}} }={{eval:a^n}}$."
+				]
+			},
+			"hint": "Avec des parenthèses, le signe moins est répété avec le nombre. Sans parenthèses, l'exposant ne porte que sur le nombre."
+		},
+		{
+			"statement": "$$-{{a}}^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2|4"
+				}
+			],
+			"conditions": ["a^n <= 256", "a^n != a*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^n}}",
+							"label": "Erreur de signe",
+							"message": "Sans parenthèses, l'exposant ne porte pas sur le signe moins : le résultat est négatif."
+						},
+						{
+							"answer": "{{eval:-a*n}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans parenthèses, l'exposant ne porte que sur ${{a}}$ : on calcule ${{a}}^{ {{n}} }={{eval:a^n}}$, puis on prend l'opposé.",
+					"$-{{a}}^{ {{n}} }={{eval:-a^n}}$."
+				]
+			},
+			"hint": "Avec des parenthèses, le signe moins est répété avec le nombre. Sans parenthèses, l'exposant ne porte que sur le nombre."
+		},
+		{
+			"statement": "$$(-{{a}})^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "3|5"
+				}
+			],
+			"conditions": ["a^n <= 256", "a^n != a*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^n}}",
+							"label": "Erreur de signe",
+							"message": "Compte les facteurs négatifs : un nombre impair de facteurs négatifs donne un produit négatif."
+						},
+						{
+							"answer": "{{eval:-a*n}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit a ${{n}}$ facteurs négatifs, un nombre impair : il est négatif.",
+					"$(-{{a}})^{ {{n}} }={{eval:-a^n}}$."
+				]
+			},
+			"hint": "Avec des parenthèses, le signe moins est répété avec le nombre. Sans parenthèses, l'exposant ne porte que sur le nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["-81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs négatifs : un nombre pair de facteurs négatifs donne un produit positif."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["-81"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans parenthèses, l'exposant ne porte pas sur le signe moins : le résultat est négatif."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["-32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les facteurs négatifs : un nombre impair de facteurs négatifs donne un produit négatif."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		}
+	]
+}

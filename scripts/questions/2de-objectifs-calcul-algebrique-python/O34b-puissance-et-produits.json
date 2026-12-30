@@ -1,0 +1,57 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "2-220"
+	},
+	"title": "Écrire une formule en Python : cas 2",
+	"description": "Puissance et produits.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Un objet de masse $m$ (en kg) et de vitesse $v$ (en m/s) a une énergie, en joules, égale à $\\dfrac{1}{2}mv^2$.\n\nÉcris la fonction `energie(m, v)` qui renvoie cette énergie.\n\n```python-a-ecrire\nfonction: energie\ndepart: |\n  def energie(m, v):\n      return ...\nsolution: |\n  def energie(m, v):\n      return m * v ** 2 / 2\nessais: energie(2, 3) ; energie(1, 10) ; energie(80, 5)\ntolérance: 1e-9\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le carré de `v` s'écrit `v ** 2`.",
+					"La puissance passe avant les produits : `m * v ** 2 / 2`."
+				]
+			},
+			"hint": "Comment écrit-on une puissance en Python ?"
+		},
+		{
+			"statement": "Écris la fonction `image(x)` qui renvoie ${{a}}x^3-{{b}}x^2+{{c}}$.\n\n```python-a-ecrire\nfonction: image\ndepart: |\n  def image(x):\n      return ...\nsolution: |\n  def image(x):\n      return {{a}} * x ** 3 - {{b}} * x ** 2 + {{c}}\nessais: image(0) ; image(1) ; image(-2) ; image(3)\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$x^3$ s'écrit `x ** 3` et $x^2$ s'écrit `x ** 2`.",
+					"Chaque produit s'écrit avec `*` : `{{a}} * x ** 3 - {{b}} * x ** 2 + {{c}}`."
+				]
+			},
+			"hint": "Comment écrit-on une puissance en Python ? Et un produit ?"
+		}
+	]
+}

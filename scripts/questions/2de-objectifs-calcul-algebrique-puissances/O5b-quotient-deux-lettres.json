@@ -1,0 +1,249 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Réduire une expression littérale avec des puissances : cas 2",
+	"description": "Quotient avec deux lettres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris l'expression sous la forme d'un seul quotient, le plus simple possible, sans exposant négatif ($x\\neq0$ et $y\\neq0$).\n\n$$\\dfrac{ {{eval:c*q}}x^{ {{a}} }y }{ {{q}}xy^{ {{b}} } }=?$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{c}}x^{ {{eval:a-1}} } }{ y^{ {{eval:b-1}} } }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{c}}x^{ {{a}} } }{ y^{ {{b}} } }",
+							"label": "Exposant 1 oublié",
+							"message": "Une lettre sans exposant a pour exposant un : ne l'oublie pas."
+						},
+						{
+							"answer": "\\frac{ {{c}}x^{ {{eval:a+1}} } }{ y^{ {{eval:b+1}} } }",
+							"label": "Exposants ajoutés",
+							"message": "Pour un quotient, on soustrait les exposants."
+						},
+						{
+							"answer": "{{c}}x^{ {{eval:a-1}} }y^{ {{eval:b-1}} }",
+							"label": "Lettre mal placée",
+							"message": "La plus grande puissance de $y$ est au dénominateur : ce qui reste y est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres : $\\dfrac{ {{eval:c*q}} }{ {{q}} }={{c}}$.",
+					"$\\dfrac{ x^{ {{a}} } }{ x }=x^{ {{eval:a-1}} }$ et $\\dfrac{ y }{ y^{ {{b}} } }=\\dfrac{ 1 }{ y^{ {{eval:b-1}} } }$.",
+					"Le résultat est $\\dfrac{ {{c}}x^{ {{eval:a-1}} } }{ y^{ {{eval:b-1}} } }$."
+				]
+			},
+			"hint": "Traite séparément les nombres, puis chaque lettre : pour un quotient, on soustrait les exposants."
+		},
+		{
+			"statement": "Écris l'expression sous la forme d'un seul quotient, le plus simple possible, sans exposant négatif ($x\\neq0$ et $y\\neq0$).\n\n$$\\dfrac{ {{p}}x^{ {{a}} }y^{ {{b}} } }{ {{eval:p*c}}x^{ {{d}} }y }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "d",
+					"expression": "4..8"
+				}
+			],
+			"conditions": ["d-a >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ y^{ {{eval:b-1}} } }{ {{c}}x^{ {{eval:d-a}} } }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ y^{ {{b}} } }{ {{c}}x^{ {{eval:d-a}} } }",
+							"label": "Exposant 1 oublié",
+							"message": "Une lettre sans exposant a pour exposant un : ne l'oublie pas."
+						},
+						{
+							"answer": "\\frac{ {{c}}y^{ {{eval:b-1}} } }{ x^{ {{eval:d-a}} } }",
+							"label": "Nombre mal placé",
+							"message": "Le plus grand des deux nombres est au dénominateur : ce qui reste y est aussi."
+						},
+						{
+							"answer": "\\frac{ x^{ {{eval:d-a}} }y^{ {{eval:b-1}} } }{ {{c}} }",
+							"label": "Lettre mal placée",
+							"message": "La plus grande puissance de $x$ est au dénominateur : ce qui reste y est aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres : $\\dfrac{ {{p}} }{ {{eval:p*c}} }=\\dfrac{ 1 }{ {{c}} }$.",
+					"$\\dfrac{ x^{ {{a}} } }{ x^{ {{d}} } }=\\dfrac{ 1 }{ x^{ {{eval:d-a}} } }$ et $\\dfrac{ y^{ {{b}} } }{ y }=y^{ {{eval:b-1}} }$.",
+					"Le résultat est $\\dfrac{ y^{ {{eval:b-1}} } }{ {{c}}x^{ {{eval:d-a}} } }$."
+				]
+			},
+			"hint": "Traite séparément les nombres, puis chaque lettre : pour un quotient, on soustrait les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"q": "2",
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["\\frac{ 3x^{ 3 } }{ y^{ 2 } }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant 1 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"q": "2",
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["\\frac{ 3x^{ 4 } }{ y^{ 3 } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lettre sans exposant a pour exposant un : ne l'oublie pas."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"q": "2",
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["\\frac{ 3x^{ 5 } }{ y^{ 4 } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "Lettre mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"q": "2",
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3x^{ 3 }y^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus grande puissance de $y$ est au dénominateur : ce qui reste y est aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"a": "2",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["\\frac{ y^{ 3 } }{ 3x^{ 3 } }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant 1 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"a": "2",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["\\frac{ y^{ 4 } }{ 3x^{ 3 } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lettre sans exposant a pour exposant un : ne l'oublie pas."
+			}
+		},
+		{
+			"description": "Nombre mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"a": "2",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["\\frac{ 3y^{ 3 } }{ x^{ 3 } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus grand des deux nombres est au dénominateur : ce qui reste y est aussi."
+			}
+		},
+		{
+			"description": "Lettre mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"c": "3",
+				"a": "2",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["\\frac{ x^{ 3 }y^{ 3 } }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus grande puissance de $x$ est au dénominateur : ce qui reste y est aussi."
+			}
+		}
+	]
+}

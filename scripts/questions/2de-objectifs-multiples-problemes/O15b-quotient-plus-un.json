@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > division euclidienne",
+		"point": "2-237"
+	},
+	"title": "Problème avec le quotient et le reste d'une division : cas 2",
+	"description": "Le quotient plus 1.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un lycée organise une sortie pour ${{N}}$ personnes. Chaque car a ${{b}}$ places.\n\nIl faut réserver au moins $?$ cars.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "49..61"
+				},
+				{
+					"name": "q",
+					"expression": "3..8"
+				},
+				{
+					"name": "r",
+					"expression": "1..48"
+				},
+				{
+					"name": "N",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": ["N < 500", "(q+1) - (q) != 0", "(q+1) - (q+2) != 0", "(q) - (q+2) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q}}",
+							"label": "Quotient",
+							"message": "Cela ne suffit pas : il y a un reste, à placer aussi."
+						},
+						{
+							"answer": "{{eval:q+2}}",
+							"label": "Un de trop",
+							"message": "C'est assez, mais un de moins suffit déjà."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose la division euclidienne de ${{N}}$ par ${{b}}$.",
+					"${{N}}={{b}}\\times{{q}}+{{r}}$ : le quotient est ${{q}}$ et le reste ${{r}}$.",
+					"${{q}}$ cars pleins ne suffisent pas : il reste ${{r}}$ personnes. Il faut ${{eval:q+1}}$ cars."
+				]
+			},
+			"hint": "Que deviennent ceux qui restent quand tous les autres sont placés ?"
+		},
+		{
+			"statement": "Zoé veut coller ${{N}}$ photos dans un album. Chaque page contient ${{b}}$ photos au plus.\n\nElle a besoin d'au moins $?$ pages.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6|8|9|12"
+				},
+				{
+					"name": "q",
+					"expression": "11..35"
+				},
+				{
+					"name": "r",
+					"expression": "1..11"
+				},
+				{
+					"name": "N",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": [
+				"r < b",
+				"N < 400",
+				"(q+1) - (q) != 0",
+				"(q+1) - (q+2) != 0",
+				"(q) - (q+2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q}}",
+							"label": "Quotient",
+							"message": "Cela ne suffit pas : il y a un reste, à placer aussi."
+						},
+						{
+							"answer": "{{eval:q+2}}",
+							"label": "Un de trop",
+							"message": "C'est assez, mais un de moins suffit déjà."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose la division euclidienne de ${{N}}$ par ${{b}}$.",
+					"${{N}}={{b}}\\times{{q}}+{{r}}$ : le quotient est ${{q}}$ et le reste ${{r}}$.",
+					"${{q}}$ pages pleines ne suffisent pas : il reste ${{r}}$ photos. Il faut ${{eval:q+1}}$ pages."
+				]
+			},
+			"hint": "Que deviennent ceux qui restent quand tous les autres sont placés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "54",
+				"q": "4",
+				"r": "26",
+				"N": "242"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"b": "54",
+				"q": "4",
+				"r": "26",
+				"N": "242"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela ne suffit pas : il y a un reste, à placer aussi."
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 0,
+			"variables": {
+				"b": "54",
+				"q": "4",
+				"r": "26",
+				"N": "242"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est assez, mais un de moins suffit déjà."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "59",
+				"q": "3",
+				"r": "5",
+				"N": "182"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"b": "59",
+				"q": "3",
+				"r": "5",
+				"N": "182"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela ne suffit pas : il y a un reste, à placer aussi."
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 0,
+			"variables": {
+				"b": "59",
+				"q": "3",
+				"r": "5",
+				"N": "182"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est assez, mais un de moins suffit déjà."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela ne suffit pas : il y a un reste, à placer aussi."
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"q": "27",
+				"r": "4",
+				"N": "166"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est assez, mais un de moins suffit déjà."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "12",
+				"q": "13",
+				"r": "4",
+				"N": "160"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"b": "12",
+				"q": "13",
+				"r": "4",
+				"N": "160"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cela ne suffit pas : il y a un reste, à placer aussi."
+			}
+		},
+		{
+			"description": "Un de trop",
+			"variationIndex": 1,
+			"variables": {
+				"b": "12",
+				"q": "13",
+				"r": "4",
+				"N": "160"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est assez, mais un de moins suffit déjà."
+			}
+		}
+	]
+}

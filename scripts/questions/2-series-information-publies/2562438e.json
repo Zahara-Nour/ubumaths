@@ -12,14 +12,14 @@
 					"expectedAnswer": "{{a}}%",
 					"expectedErrors": [
 						{
+							"label": "Coefficient × 100",
 							"answer": "{{eval:100+a}}%",
-							"message": "Tu as écrit le coefficient en pourcentage : il contient les 100 % de départ. Le pourcentage d'augmentation est (coefficient − 1) × 100.",
-							"label": "Coefficient × 100"
+							"message": "Tu as écrit le coefficient en pourcentage : il contient les 100 % de départ. Le pourcentage d'augmentation est (coefficient − 1) × 100."
 						},
 						{
+							"label": "Signe",
 							"answer": "{{eval:-a}}%",
-							"message": "Le coefficient est plus grand que 1 : c'est une augmentation, le pourcentage est positif.",
-							"label": "Signe"
+							"message": "Le coefficient est plus grand que 1 : c'est une augmentation, le pourcentage est positif."
 						}
 					]
 				}
@@ -35,7 +35,8 @@
 				"steps": [
 					"${{eval:1+a/100;d}}=1+\\dfrac{ {{a}} }{100}$ donc le pourcentage d'augmentation est ${{a}}\\,\\%$."
 				]
-			}
+			},
+			"hint": "Si la valeur de départ est $100$, combien vaut-elle après la multiplication ? Qu'a-t-on ajouté ?"
 		}
 	],
 	"testSpecs": [
@@ -85,28 +86,28 @@
 			"variationIndex": 0
 		},
 		{
-			"description": "Erreur prévue : 134 %",
-			"variationIndex": 0,
-			"variables": {
-				"a": "34"
-			},
 			"answers": ["134\\%"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as écrit le coefficient en pourcentage : il contient les 100 % de départ. Le pourcentage d'augmentation est (coefficient − 1) × 100."
-			}
-		},
-		{
-			"description": "Erreur prévue : −34 %",
-			"variationIndex": 0,
+			},
 			"variables": {
 				"a": "34"
 			},
+			"description": "Erreur prévue : 134 %",
+			"variationIndex": 0
+		},
+		{
 			"answers": ["-34\\%"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le coefficient est plus grand que 1 : c'est une augmentation, le pourcentage est positif."
-			}
+			},
+			"variables": {
+				"a": "34"
+			},
+			"description": "Erreur prévue : −34 %",
+			"variationIndex": 0
 		}
 	]
 }

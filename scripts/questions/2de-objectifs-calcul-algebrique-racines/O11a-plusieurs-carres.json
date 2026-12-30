@@ -1,0 +1,96 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Écrire une racine carrée avec le plus petit nombre possible sous la racine : cas 1",
+	"description": "Nombre divisible par plusieurs carrés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sous la forme $a\\sqrt{b}$, avec $b$ entier le plus petit possible.\n\n$$\\sqrt{ {{eval:c^2*m}} }=?$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4|6|8|9|10|12"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"conditions": ["c^2*m <= 300"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\sqrt{ {{m}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c^2}}\\sqrt{ {{m}} }",
+							"label": "Carré sorti tel quel",
+							"message": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+						},
+						{
+							"answer": "{{m}}\\sqrt{ {{c}} }",
+							"label": "Nombres échangés",
+							"message": "Le nombre qui sort de la racine est celui dont on a reconnu le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus grand carré qui divise ${{eval:c^2*m}}$ est ${{eval:c^2}}$ : ${{eval:c^2*m}}={{eval:c^2}}\\times{{m}}$.",
+					"$\\sqrt{ {{eval:c^2*m}} }=\\sqrt{ {{eval:c^2}} }\\times\\sqrt{ {{m}} }={{c}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "Cherche le plus grand carré qui divise le nombre sous la racine : $4$, $9$, $16$, $25$, $36$…"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6",
+				"m": "2"
+			},
+			"answers": ["6\\sqrt{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré sorti tel quel",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6",
+				"m": "2"
+			},
+			"answers": ["36\\sqrt{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6",
+				"m": "2"
+			},
+			"answers": ["2\\sqrt{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre qui sort de la racine est celui dont on a reconnu le carré."
+			}
+		}
+	]
+}

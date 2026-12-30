@@ -1,0 +1,672 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-239"
+	},
+	"title": "Compléter une démonstration : cas 1",
+	"description": "Somme ou différence de deux multiples.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer que la somme de deux multiples de ${{a}}$ est un multiple de ${{a}}$. Complète.\n\nSoit $x$ et $y$ deux multiples de ${{a}}$. Il existe un entier $k$ tel que $x={{a}}k$, et un entier $m$ tel que $y=?$.\n\nDonc $x+y={{a}}\\times\\left(?\\right)$.\n\nC'est un multiple de ${{a}}$, car :\n\n```choix\n- la parenthèse contient un entier\n- la parenthèse contient un multiple de ${{a}}$\n- $k$ et $m$ sont égaux\n- $x$ et $y$ sont positifs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}m",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}k",
+							"label": "Même entier k",
+							"message": "Tu as repris le même entier que pour le premier nombre : rien ne dit que les deux nombres sont égaux."
+						},
+						{
+							"answer": "m",
+							"label": "Facteur oublié",
+							"message": "Il manque le facteur : le second nombre est aussi un multiple."
+						},
+						{
+							"answer": "m+{{a}}",
+							"label": "Addition",
+							"message": "Un multiple s'obtient en multipliant, pas en ajoutant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "k+m",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k-m",
+							"label": "Mauvais signe",
+							"message": "Relis l'opération entre les deux nombres."
+						},
+						{
+							"answer": "km",
+							"label": "Produit",
+							"message": "Tu as multiplié : quand on factorise, l'opération entre les termes reste la même."
+						},
+						{
+							"answer": "{{a}}k+{{a}}m",
+							"label": "Rien mis en facteur",
+							"message": "Tu as recopié l'expression : le facteur est déjà devant la parenthèse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiple de a",
+							"message": "La parenthèse n'est pas forcément un multiple de ce nombre, et ce n'est pas nécessaire."
+						},
+						{
+							"answer": "2",
+							"label": "k = m",
+							"message": "Rien ne dit que ces deux entiers sont égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Positifs",
+							"message": "Le signe ne joue aucun rôle ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y$ est un multiple de ${{a}}$ : $y={{a}}m$, avec $m$ entier.",
+					"$x+y={{a}}k+{{a}}m={{a}}\\times(k+m)$",
+					"$k+m$ est un entier : $x+y$ est un multiple de ${{a}}$."
+				]
+			},
+			"hint": "Un multiple de ${{a}}$ s'écrit ${{a}}$ fois un entier. Mets ensuite ${{a}}$ en facteur."
+		},
+		{
+			"statement": "On veut démontrer que la différence de deux multiples de ${{a}}$ est un multiple de ${{a}}$. Complète.\n\nSoit $x$ et $y$ deux multiples de ${{a}}$. Il existe un entier $k$ tel que $x={{a}}k$, et un entier $m$ tel que $y=?$.\n\nDonc $x-y={{a}}\\times\\left(?\\right)$.\n\nC'est un multiple de ${{a}}$, car :\n\n```choix\n- la parenthèse contient un entier\n- la parenthèse contient un multiple de ${{a}}$\n- $k$ et $m$ sont égaux\n- $x$ et $y$ sont positifs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}m",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}k",
+							"label": "Même entier k",
+							"message": "Tu as repris le même entier que pour le premier nombre : rien ne dit que les deux nombres sont égaux."
+						},
+						{
+							"answer": "m",
+							"label": "Facteur oublié",
+							"message": "Il manque le facteur : le second nombre est aussi un multiple."
+						},
+						{
+							"answer": "m+{{a}}",
+							"label": "Addition",
+							"message": "Un multiple s'obtient en multipliant, pas en ajoutant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "k-m",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k+m",
+							"label": "Mauvais signe",
+							"message": "Relis l'opération entre les deux nombres."
+						},
+						{
+							"answer": "km",
+							"label": "Produit",
+							"message": "Tu as multiplié : quand on factorise, l'opération entre les termes reste la même."
+						},
+						{
+							"answer": "{{a}}k-{{a}}m",
+							"label": "Rien mis en facteur",
+							"message": "Tu as recopié l'expression : le facteur est déjà devant la parenthèse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiple de a",
+							"message": "La parenthèse n'est pas forcément un multiple de ce nombre, et ce n'est pas nécessaire."
+						},
+						{
+							"answer": "2",
+							"label": "k = m",
+							"message": "Rien ne dit que ces deux entiers sont égaux."
+						},
+						{
+							"answer": "3",
+							"label": "Positifs",
+							"message": "Le signe ne joue aucun rôle ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y$ est un multiple de ${{a}}$ : $y={{a}}m$, avec $m$ entier.",
+					"$x-y={{a}}k-{{a}}m={{a}}\\times(k-m)$",
+					"$k-m$ est un entier : $x-y$ est un multiple de ${{a}}$."
+				]
+			},
+			"hint": "Un multiple de ${{a}}$ s'écrit ${{a}}$ fois un entier. Mets ensuite ${{a}}$ en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5m", "k+m", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même entier k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5k", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as repris le même entier que pour le premier nombre : rien ne dit que les deux nombres sont égaux."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["m", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur : le second nombre est aussi un multiple."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["m+5", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un multiple s'obtient en multipliant, pas en ajoutant."
+			}
+		},
+		{
+			"description": "Mauvais signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5m", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'opération entre les deux nombres."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5m", "km", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : quand on factorise, l'opération entre les termes reste la même."
+			}
+		},
+		{
+			"description": "Rien mis en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5m", "5k+5m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression : le facteur est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Multiple de a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5m", "k+m", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse n'est pas forcément un multiple de ce nombre, et ce n'est pas nécessaire."
+			}
+		},
+		{
+			"description": "k = m",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5m", "k+m", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que ces deux entiers sont égaux."
+			}
+		},
+		{
+			"description": "Positifs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5m", "k+m", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe ne joue aucun rôle ici."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4m", "k+m", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même entier k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4k", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as repris le même entier que pour le premier nombre : rien ne dit que les deux nombres sont égaux."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["m", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur : le second nombre est aussi un multiple."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["m+4", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un multiple s'obtient en multipliant, pas en ajoutant."
+			}
+		},
+		{
+			"description": "Mauvais signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4m", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'opération entre les deux nombres."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4m", "km", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : quand on factorise, l'opération entre les termes reste la même."
+			}
+		},
+		{
+			"description": "Rien mis en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4m", "4k+4m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression : le facteur est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Multiple de a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4m", "k+m", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse n'est pas forcément un multiple de ce nombre, et ce n'est pas nécessaire."
+			}
+		},
+		{
+			"description": "k = m",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4m", "k+m", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que ces deux entiers sont égaux."
+			}
+		},
+		{
+			"description": "Positifs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4m", "k+m", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe ne joue aucun rôle ici."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6m", "k-m", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même entier k",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6k", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as repris le même entier que pour le premier nombre : rien ne dit que les deux nombres sont égaux."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["m", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur : le second nombre est aussi un multiple."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["m+6", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un multiple s'obtient en multipliant, pas en ajoutant."
+			}
+		},
+		{
+			"description": "Mauvais signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6m", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'opération entre les deux nombres."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6m", "km", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : quand on factorise, l'opération entre les termes reste la même."
+			}
+		},
+		{
+			"description": "Rien mis en facteur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6m", "6k-6m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression : le facteur est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Multiple de a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6m", "k-m", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse n'est pas forcément un multiple de ce nombre, et ce n'est pas nécessaire."
+			}
+		},
+		{
+			"description": "k = m",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6m", "k-m", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que ces deux entiers sont égaux."
+			}
+		},
+		{
+			"description": "Positifs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["6m", "k-m", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe ne joue aucun rôle ici."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8m", "k-m", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même entier k",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8k", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as repris le même entier que pour le premier nombre : rien ne dit que les deux nombres sont égaux."
+			}
+		},
+		{
+			"description": "Facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["m", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur : le second nombre est aussi un multiple."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["m+8", "k-m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un multiple s'obtient en multipliant, pas en ajoutant."
+			}
+		},
+		{
+			"description": "Mauvais signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8m", "k+m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'opération entre les deux nombres."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8m", "km", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : quand on factorise, l'opération entre les termes reste la même."
+			}
+		},
+		{
+			"description": "Rien mis en facteur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8m", "8k-8m", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression : le facteur est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Multiple de a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8m", "k-m", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse n'est pas forcément un multiple de ce nombre, et ce n'est pas nécessaire."
+			}
+		},
+		{
+			"description": "k = m",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8m", "k-m", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que ces deux entiers sont égaux."
+			}
+		},
+		{
+			"description": "Positifs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["8m", "k-m", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe ne joue aucun rôle ici."
+			}
+		}
+	]
+}

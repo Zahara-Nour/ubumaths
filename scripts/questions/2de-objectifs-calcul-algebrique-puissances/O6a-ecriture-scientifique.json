@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Donner un résultat en écriture scientifique : cas 1",
+	"description": "Nombre décimal, grand ou petit.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Donne l'écriture scientifique de ce nombre.\n\n$${{if:p==4|{{a}}{{b}}\\,{{c}}00|{{if:p==5|{{a}}{{b}}{{c}}\\,000|{{if:p==6|{{a}}\\,{{b}}{{c}}0\\,000|{{if:p==7|{{a}}{{b}}\\,{{c}}00\\,000|{{a}}{{b}}{{c}}\\,000\\,000}}}}}}}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "M",
+					"expression": "eval:100*a+10*b+c"
+				},
+				{
+					"name": "p",
+					"expression": "4..8"
+				}
+			],
+			"conditions": [
+				"(p) - (-p) != 0",
+				"(p) - (p+1) != 0",
+				"(p) - (p-1) != 0",
+				"(-p) - (p+1) != 0",
+				"(-p) - (p-1) != 0",
+				"(p+1) - (p-1) != 0",
+				"(p) != 0",
+				"(p) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:M/100;d}}\\times10^{ {{eval:p}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas l'écriture scientifique : le premier nombre doit être plus grand que $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:-p}} }",
+							"label": "Signe de l'exposant",
+							"message": "Le nombre est plus grand que dix : l'exposant de dix est positif."
+						},
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p+1}} }",
+							"label": "Décalage d'un rang",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p-1}} }",
+							"label": "Décalage d'un rang",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier nombre est ${{eval:M/100;d}}$, entre $1$ et $10$.",
+					"La virgule se déplace de ${{eval:abs(p)}}$ rangs vers la gauche : l'exposant est ${{p}}$.",
+					"L'écriture scientifique est ${{eval:M/100;d}}\\times10^{ {{eval:p}} }$."
+				]
+			},
+			"hint": "Place la virgule juste après le premier chiffre différent de zéro. De combien de rangs s'est-elle déplacée ?"
+		},
+		{
+			"statement": "Donne l'écriture scientifique de ce nombre.\n\n$${{eval:M*10^(p-2);d}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "M",
+					"expression": "eval:100*a+10*b+c"
+				},
+				{
+					"name": "p",
+					"expression": "-5|-4|-3|-2"
+				}
+			],
+			"conditions": [
+				"(p) - (-p) != 0",
+				"(p) - (p+1) != 0",
+				"(p) - (p-1) != 0",
+				"(-p) - (p+1) != 0",
+				"(-p) - (p-1) != 0",
+				"(p+1) - (p-1) != 0",
+				"(p) != 0",
+				"(p) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:M/100;d}}\\times10^{ {{eval:p}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas l'écriture scientifique : le premier nombre doit être plus grand que $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:-p}} }",
+							"label": "Signe de l'exposant",
+							"message": "Le nombre est plus petit que un : l'exposant de dix est négatif."
+						},
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p+1}} }",
+							"label": "Décalage d'un rang",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						},
+						{
+							"answer": "{{eval:M/100;d}}\\times10^{ {{eval:p-1}} }",
+							"label": "Décalage d'un rang",
+							"message": "Recompte de combien de rangs la virgule se déplace."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier nombre est ${{eval:M/100;d}}$, entre $1$ et $10$.",
+					"La virgule se déplace de ${{eval:abs(p)}}$ rangs vers la droite : l'exposant est ${{p}}$.",
+					"L'écriture scientifique est ${{eval:M/100;d}}\\times10^{ {{eval:p}} }$."
+				]
+			},
+			"hint": "Place la virgule juste après le premier chiffre différent de zéro. De combien de rangs s'est-elle déplacée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"p": "6",
+				"M": "523"
+			},
+			"answers": ["5.23\\times10^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"p": "6",
+				"M": "523"
+			},
+			"answers": ["5.23\\times10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est plus grand que dix : l'exposant de dix est positif."
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"p": "6",
+				"M": "523"
+			},
+			"answers": ["5.23\\times10^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"p": "6",
+				"M": "523"
+			},
+			"answers": ["5.23\\times10^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "0",
+				"c": "7",
+				"p": "-4",
+				"M": "407"
+			},
+			"answers": ["4.07\\times10^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "0",
+				"c": "7",
+				"p": "-4",
+				"M": "407"
+			},
+			"answers": ["4.07\\times10^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est plus petit que un : l'exposant de dix est négatif."
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "0",
+				"c": "7",
+				"p": "-4",
+				"M": "407"
+			},
+			"answers": ["4.07\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "0",
+				"c": "7",
+				"p": "-4",
+				"M": "407"
+			},
+			"answers": ["4.07\\times10^{ -5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Recompte de combien de rangs la virgule se déplace."
+			}
+		}
+	]
+}

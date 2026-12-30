@@ -1,0 +1,429 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-237"
+	},
+	"title": "Deux évènements qui se reproduisent ensemble : cas 1",
+	"description": "Au bout de combien de temps.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un phare s'allume toutes les ${{A}}$ secondes, un autre toutes les ${{B}}$ secondes. Ils viennent de s'allumer en même temps.\n\nIls s'allumeront de nouveau en même temps dans $?$ secondes.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "x",
+					"expression": "2..7"
+				},
+				{
+					"name": "y",
+					"expression": "2..7"
+				},
+				{
+					"name": "A",
+					"expression": "eval:g*x"
+				},
+				{
+					"name": "B",
+					"expression": "eval:g*y"
+				},
+				{
+					"name": "L",
+					"expression": "eval:g*x*y"
+				}
+			],
+			"conditions": [
+				"gcd(x,y) == 1",
+				"x < y",
+				"x > 1",
+				"L < 200",
+				"(L) - (A*B) != 0",
+				"(L) - (A+B) != 0",
+				"(L) - (B-A) != 0",
+				"(A*B) - (A+B) != 0",
+				"(A*B) - (B-A) != 0",
+				"(A+B) - (B-A) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*B}}",
+							"label": "Produit",
+							"message": "À ce moment-là, cela se produit bien, mais ce n'est pas la première fois."
+						},
+						{
+							"answer": "{{eval:A+B}}",
+							"label": "Somme",
+							"message": "Tu as additionné : cherche un nombre qui est dans les deux tables."
+						},
+						{
+							"answer": "{{eval:B-A}}",
+							"label": "Différence",
+							"message": "Tu as soustrait : cherche un nombre qui est dans les deux tables."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le temps cherché est un multiple de ${{A}}$ et de ${{B}}$ : on cherche le plus petit multiple commun, autre que $0$.",
+					"${{L}}={{A}}\\times{{y}}$ et ${{L}}={{B}}\\times{{x}}$ ; aucun nombre plus petit ne convient.",
+					"Cela se reproduit au bout de ${{L}}$ secondes."
+				]
+			},
+			"hint": "Écris les premiers multiples des deux durées. Quel est le premier nombre commun aux deux listes ?"
+		},
+		{
+			"statement": "Deux cyclistes partent ensemble de la ligne de départ d'un circuit. Le premier fait un tour en ${{A}}$ minutes, le second en ${{B}}$ minutes.\n\nIls passeront de nouveau ensemble sur la ligne au bout de $?$ minutes.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "x",
+					"expression": "2..7"
+				},
+				{
+					"name": "y",
+					"expression": "2..7"
+				},
+				{
+					"name": "A",
+					"expression": "eval:g*x"
+				},
+				{
+					"name": "B",
+					"expression": "eval:g*y"
+				},
+				{
+					"name": "L",
+					"expression": "eval:g*x*y"
+				}
+			],
+			"conditions": [
+				"gcd(x,y) == 1",
+				"x < y",
+				"x > 1",
+				"L < 200",
+				"(L) - (A*B) != 0",
+				"(L) - (A+B) != 0",
+				"(L) - (B-A) != 0",
+				"(A*B) - (A+B) != 0",
+				"(A*B) - (B-A) != 0",
+				"(A+B) - (B-A) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*B}}",
+							"label": "Produit",
+							"message": "À ce moment-là, cela se produit bien, mais ce n'est pas la première fois."
+						},
+						{
+							"answer": "{{eval:A+B}}",
+							"label": "Somme",
+							"message": "Tu as additionné : cherche un nombre qui est dans les deux tables."
+						},
+						{
+							"answer": "{{eval:B-A}}",
+							"label": "Différence",
+							"message": "Tu as soustrait : cherche un nombre qui est dans les deux tables."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le temps cherché est un multiple de ${{A}}$ et de ${{B}}$ : on cherche le plus petit multiple commun, autre que $0$.",
+					"${{L}}={{A}}\\times{{y}}$ et ${{L}}={{B}}\\times{{x}}$ ; aucun nombre plus petit ne convient.",
+					"Cela se reproduit au bout de ${{L}}$ minutes."
+				]
+			},
+			"hint": "Écris les premiers multiples des deux durées. Quel est le premier nombre commun aux deux listes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"x": "3",
+				"y": "5",
+				"A": "12",
+				"B": "20",
+				"L": "60"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"x": "3",
+				"y": "5",
+				"A": "12",
+				"B": "20",
+				"L": "60"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, cela se produit bien, mais ce n'est pas la première fois."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"x": "3",
+				"y": "5",
+				"A": "12",
+				"B": "20",
+				"L": "60"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : cherche un nombre qui est dans les deux tables."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"g": "4",
+				"x": "3",
+				"y": "5",
+				"A": "12",
+				"B": "20",
+				"L": "60"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : cherche un nombre qui est dans les deux tables."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"x": "2",
+				"y": "5",
+				"A": "4",
+				"B": "10",
+				"L": "20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"x": "2",
+				"y": "5",
+				"A": "4",
+				"B": "10",
+				"L": "20"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, cela se produit bien, mais ce n'est pas la première fois."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"x": "2",
+				"y": "5",
+				"A": "4",
+				"B": "10",
+				"L": "20"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : cherche un nombre qui est dans les deux tables."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"x": "2",
+				"y": "5",
+				"A": "4",
+				"B": "10",
+				"L": "20"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : cherche un nombre qui est dans les deux tables."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "5",
+				"x": "2",
+				"y": "3",
+				"A": "10",
+				"B": "15",
+				"L": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"g": "5",
+				"x": "2",
+				"y": "3",
+				"A": "10",
+				"B": "15",
+				"L": "30"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, cela se produit bien, mais ce n'est pas la première fois."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"g": "5",
+				"x": "2",
+				"y": "3",
+				"A": "10",
+				"B": "15",
+				"L": "30"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : cherche un nombre qui est dans les deux tables."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 1,
+			"variables": {
+				"g": "5",
+				"x": "2",
+				"y": "3",
+				"A": "10",
+				"B": "15",
+				"L": "30"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : cherche un nombre qui est dans les deux tables."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"x": "4",
+				"y": "5",
+				"A": "12",
+				"B": "15",
+				"L": "60"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"x": "4",
+				"y": "5",
+				"A": "12",
+				"B": "15",
+				"L": "60"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, cela se produit bien, mais ce n'est pas la première fois."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"x": "4",
+				"y": "5",
+				"A": "12",
+				"B": "15",
+				"L": "60"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : cherche un nombre qui est dans les deux tables."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 1,
+			"variables": {
+				"g": "3",
+				"x": "4",
+				"y": "5",
+				"A": "12",
+				"B": "15",
+				"L": "60"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : cherche un nombre qui est dans les deux tables."
+			}
+		}
+	]
+}

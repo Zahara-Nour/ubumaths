@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > division euclidienne",
+		"point": "2-237"
+	},
+	"title": "Problème avec le quotient et le reste d'une division : cas 1",
+	"description": "Le quotient et le reste.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{N}}$ élèves participent à un tournoi. On forme le plus possible d'équipes de ${{b}}$ élèves.\n\nIl y a $?$ équipes complètes, et $?$ élèves sans équipe.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6..15"
+				},
+				{
+					"name": "q",
+					"expression": "12..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..14"
+				},
+				{
+					"name": "N",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": [
+				"r < b",
+				"N < 400",
+				"(q) - (q+1) != 0",
+				"(q) - (r) != 0",
+				"(q+1) - (r) != 0",
+				"(r) - (b-r) != 0",
+				"(r) - (q) != 0",
+				"(b-r) - (q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Un groupe de trop",
+							"message": "Le dernier groupe ne serait pas complet."
+						},
+						{
+							"answer": "{{eval:r}}",
+							"label": "Quotient et reste inversés",
+							"message": "Tu as inversé le quotient et le reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-r}}",
+							"label": "Ce qui manque",
+							"message": "C'est ce qui manque pour compléter un groupe de plus, pas ce qui reste."
+						},
+						{
+							"answer": "{{eval:q}}",
+							"label": "Quotient et reste inversés",
+							"message": "Tu as inversé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose la division euclidienne de ${{N}}$ par ${{b}}$.",
+					"${{N}}={{b}}\\times{{q}}+{{r}}$ : le quotient est ${{q}}$ et le reste ${{r}}$.",
+					"Il y a ${{q}}$ équipes complètes, et ${{r}}$ élèves sans équipe."
+				]
+			},
+			"hint": "Quelle division faut-il poser ? Que représente le quotient, et que représente le reste ?"
+		},
+		{
+			"statement": "Une fleuriste a ${{N}}$ roses. Elle prépare le plus possible de bouquets de ${{b}}$ roses.\n\nElle prépare $?$ bouquets, et il lui reste $?$ roses.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6..15"
+				},
+				{
+					"name": "q",
+					"expression": "12..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..14"
+				},
+				{
+					"name": "N",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": [
+				"r < b",
+				"N < 400",
+				"(q) - (q+1) != 0",
+				"(q) - (r) != 0",
+				"(q+1) - (r) != 0",
+				"(r) - (b-r) != 0",
+				"(r) - (q) != 0",
+				"(b-r) - (q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Un groupe de trop",
+							"message": "Le dernier groupe ne serait pas complet."
+						},
+						{
+							"answer": "{{eval:r}}",
+							"label": "Quotient et reste inversés",
+							"message": "Tu as inversé le quotient et le reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-r}}",
+							"label": "Ce qui manque",
+							"message": "C'est ce qui manque pour compléter un groupe de plus, pas ce qui reste."
+						},
+						{
+							"answer": "{{eval:q}}",
+							"label": "Quotient et reste inversés",
+							"message": "Tu as inversé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose la division euclidienne de ${{N}}$ par ${{b}}$.",
+					"${{N}}={{b}}\\times{{q}}+{{r}}$ : le quotient est ${{q}}$ et le reste ${{r}}$.",
+					"Elle prépare ${{q}}$ bouquets, et il lui reste ${{r}}$ roses."
+				]
+			},
+			"hint": "Quelle division faut-il poser ? Que représente le quotient, et que représente le reste ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "11",
+				"q": "16",
+				"r": "7",
+				"N": "183"
+			},
+			"answers": ["16", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un groupe de trop",
+			"variationIndex": 0,
+			"variables": {
+				"b": "11",
+				"q": "16",
+				"r": "7",
+				"N": "183"
+			},
+			"answers": ["17", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier groupe ne serait pas complet."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "11",
+				"q": "16",
+				"r": "7",
+				"N": "183"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 0,
+			"variables": {
+				"b": "11",
+				"q": "16",
+				"r": "7",
+				"N": "183"
+			},
+			"answers": ["16", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui manque pour compléter un groupe de plus, pas ce qui reste."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "11",
+				"q": "16",
+				"r": "7",
+				"N": "183"
+			},
+			"answers": ["16", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "14",
+				"q": "15",
+				"r": "6",
+				"N": "216"
+			},
+			"answers": ["15", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un groupe de trop",
+			"variationIndex": 0,
+			"variables": {
+				"b": "14",
+				"q": "15",
+				"r": "6",
+				"N": "216"
+			},
+			"answers": ["16", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier groupe ne serait pas complet."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "14",
+				"q": "15",
+				"r": "6",
+				"N": "216"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 0,
+			"variables": {
+				"b": "14",
+				"q": "15",
+				"r": "6",
+				"N": "216"
+			},
+			"answers": ["15", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui manque pour compléter un groupe de plus, pas ce qui reste."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "14",
+				"q": "15",
+				"r": "6",
+				"N": "216"
+			},
+			"answers": ["15", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "15",
+				"q": "13",
+				"r": "9",
+				"N": "204"
+			},
+			"answers": ["13", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un groupe de trop",
+			"variationIndex": 1,
+			"variables": {
+				"b": "15",
+				"q": "13",
+				"r": "9",
+				"N": "204"
+			},
+			"answers": ["14", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier groupe ne serait pas complet."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "15",
+				"q": "13",
+				"r": "9",
+				"N": "204"
+			},
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 1,
+			"variables": {
+				"b": "15",
+				"q": "13",
+				"r": "9",
+				"N": "204"
+			},
+			"answers": ["13", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui manque pour compléter un groupe de plus, pas ce qui reste."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "15",
+				"q": "13",
+				"r": "9",
+				"N": "204"
+			},
+			"answers": ["13", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"q": "13",
+				"r": "2",
+				"N": "119"
+			},
+			"answers": ["13", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un groupe de trop",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"q": "13",
+				"r": "2",
+				"N": "119"
+			},
+			"answers": ["14", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier groupe ne serait pas complet."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"q": "13",
+				"r": "2",
+				"N": "119"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"q": "13",
+				"r": "2",
+				"N": "119"
+			},
+			"answers": ["13", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce qui manque pour compléter un groupe de plus, pas ce qui reste."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"q": "13",
+				"r": "2",
+				"N": "119"
+			},
+			"answers": ["13", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		}
+	]
+}

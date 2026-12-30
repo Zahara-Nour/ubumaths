@@ -1,0 +1,381 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > pour tout, il existe",
+		"point": "2-412"
+	},
+	"title": "Dire si une proposition est vraie : cas 2",
+	"description": "Quatre « il existe ».",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les propositions vraies.\n\n```choix\nplusieurs: oui\n- Il existe un réel $x$ tel que $x^2={{p}}$.\n- Il existe un entier à la fois pair et premier.\n- Il existe un réel $x$ tel que $x^2=-{{a}}$.\n- Il existe un entier $n$ tel que $2n={{eval:2*b+1}}$.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proposition fausse",
+							"message": "Le carré d'un réel n'est jamais négatif."
+						},
+						{
+							"answer": "3",
+							"label": "Proposition fausse",
+							"message": "Le double d'un entier est pair."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{ {{p}} }$ a pour carré ${{p}}$. $2$ est pair et premier.",
+					"Un carré n'est jamais négatif ; ${{eval:2*b+1}}$ est impair, ce n'est pas le double d'un entier."
+				]
+			},
+			"hint": "Pour chaque proposition, cherche un nombre qui convient : un seul suffit."
+		},
+		{
+			"statement": "Coche toutes les propositions vraies.\n\n```choix\nplusieurs: oui\n- Il existe un réel $x$ tel que $x^2 < x$.\n- Il existe un entier $n$ tel que $n^2=n$.\n- Il existe un entier $n$ tel que $n^2={{p}}$.\n- Il existe un réel $x$ tel que $x=x+{{a}}$.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|5|7|11|13"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proposition fausse",
+							"message": "Ce nombre n'est pas le carré d'un entier."
+						},
+						{
+							"answer": "3",
+							"label": "Proposition fausse",
+							"message": "Ajouter un nombre non nul change toujours le résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0{,}5^2=0{,}25$ est plus petit que $0{,}5$. $1^2=1$.",
+					"${{p}}$ n'est pas le carré d'un entier ; $x+{{a}}$ est toujours plus grand que $x$."
+				]
+			},
+			"hint": "Pour chaque proposition, cherche un nombre qui convient : un seul suffit."
+		},
+		{
+			"statement": "Coche toutes les propositions vraies.\n\n```choix\nplusieurs: oui\n- Il existe un entier $n$ tel que ${{a}}n={{eval:a*b}}$.\n- Il existe un réel $x$ tel que $2x+{{c}}=0$.\n- Il existe un multiple de $4$ impair.\n- Il existe un entier strictement compris entre ${{a}}$ et ${{eval:a+1}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "4..12"
+				},
+				{
+					"name": "c",
+					"expression": "1|3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proposition fausse",
+							"message": "Un multiple de 4 est toujours pair."
+						},
+						{
+							"answer": "3",
+							"label": "Proposition fausse",
+							"message": "Ces deux entiers se suivent : il n'y a aucun entier entre eux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n={{b}}$ convient. $x=-{{eval:c/2;d}}$ convient : ce n'est pas un entier, mais c'est un réel.",
+					"$4k=2\\times2k$ est toujours pair ; ${{a}}$ et ${{eval:a+1}}$ se suivent."
+				]
+			},
+			"hint": "Pour chaque proposition, cherche un nombre qui convient : un seul suffit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un réel n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double d'un entier est pair."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "2",
+				"b": "11"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "2",
+				"b": "11"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un réel n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "2",
+				"b": "11"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double d'un entier est pair."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "6"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "6"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas le carré d'un entier."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "6"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un nombre non nul change toujours le résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13",
+				"a": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13",
+				"a": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas le carré d'un entier."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13",
+				"a": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter un nombre non nul change toujours le résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "7",
+				"c": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "7",
+				"c": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un multiple de 4 est toujours pair."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "7",
+				"c": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux entiers se suivent : il n'y a aucun entier entre eux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "10",
+				"c": "7"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "10",
+				"c": "7"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un multiple de 4 est toujours pair."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "10",
+				"c": "7"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux entiers se suivent : il n'y a aucun entier entre eux."
+			}
+		}
+	]
+}

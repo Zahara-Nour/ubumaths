@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Réduire une somme de racines carrées : cas 1",
+	"description": "Racines à écrire d'abord plus simplement.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Réduis.",
+	"variations": [
+		{
+			"statement": "$${{p}}\\sqrt{ {{eval:c^2*m}} }-\\sqrt{ {{eval:d^2*m}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": [
+				"c != d",
+				"c-d > 1",
+				"p*c-d > 1",
+				"(p*c-d) - (p*c^2-d^2) != 0",
+				"(p*c-d) - (c-d) != 0",
+				"(p*c^2-d^2) - (c-d) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*c-d}}\\sqrt{ {{m}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*c^2-d^2}}\\sqrt{ {{m}} }",
+							"label": "Carrés sortis tels quels",
+							"message": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+						},
+						{
+							"answer": "{{eval:c-d}}\\sqrt{ {{m}} }",
+							"label": "Premier nombre oublié",
+							"message": "N'oublie pas le nombre qui était déjà devant la première racine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}\\sqrt{ {{eval:c^2*m}} }={{p}}\\times{{c}}\\sqrt{ {{m}} }={{eval:p*c}}\\sqrt{ {{m}} }$.",
+					"$\\sqrt{ {{eval:d^2*m}} }={{d}}\\sqrt{ {{m}} }$.",
+					"${{eval:p*c}}\\sqrt{ {{m}} }-{{d}}\\sqrt{ {{m}} }={{eval:p*c-d}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "Écris d'abord chaque racine carrée avec le plus petit nombre possible sous la racine."
+		},
+		{
+			"statement": "$${{p}}\\sqrt{ {{eval:c^2*m}} }+\\sqrt{ {{eval:d^2*m}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": [
+				"c != d",
+				"c+d > 1",
+				"p*c+d > 1",
+				"(p*c+d) - (p*c^2+d^2) != 0",
+				"(p*c+d) - (c+d) != 0",
+				"(p*c^2+d^2) - (c+d) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*c+d}}\\sqrt{ {{m}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*c^2+d^2}}\\sqrt{ {{m}} }",
+							"label": "Carrés sortis tels quels",
+							"message": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+						},
+						{
+							"answer": "{{eval:c+d}}\\sqrt{ {{m}} }",
+							"label": "Premier nombre oublié",
+							"message": "N'oublie pas le nombre qui était déjà devant la première racine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}\\sqrt{ {{eval:c^2*m}} }={{p}}\\times{{c}}\\sqrt{ {{m}} }={{eval:p*c}}\\sqrt{ {{m}} }$.",
+					"$\\sqrt{ {{eval:d^2*m}} }={{d}}\\sqrt{ {{m}} }$.",
+					"${{eval:p*c}}\\sqrt{ {{m}} }+{{d}}\\sqrt{ {{m}} }={{eval:p*c+d}}\\sqrt{ {{m}} }$."
+				]
+			},
+			"hint": "Écris d'abord chaque racine carrée avec le plus petit nombre possible sous la racine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"c": "4",
+				"d": "2",
+				"m": "2"
+			},
+			"answers": ["10\\sqrt{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carrés sortis tels quels",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"c": "4",
+				"d": "2",
+				"m": "2"
+			},
+			"answers": ["44\\sqrt{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+			}
+		},
+		{
+			"description": "Premier nombre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"c": "4",
+				"d": "2",
+				"m": "2"
+			},
+			"answers": ["2\\sqrt{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le nombre qui était déjà devant la première racine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"c": "2",
+				"d": "5",
+				"m": "2"
+			},
+			"answers": ["11\\sqrt{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carrés sortis tels quels",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"c": "2",
+				"d": "5",
+				"m": "2"
+			},
+			"answers": ["37\\sqrt{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand un carré sort de la racine, c'est sa racine carrée qu'on écrit devant."
+			}
+		},
+		{
+			"description": "Premier nombre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"c": "2",
+				"d": "5",
+				"m": "2"
+			},
+			"answers": ["7\\sqrt{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le nombre qui était déjà devant la première racine."
+			}
+		}
+	]
+}

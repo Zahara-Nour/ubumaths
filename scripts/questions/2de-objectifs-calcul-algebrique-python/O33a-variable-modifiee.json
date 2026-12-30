@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "2-224"
+	},
+	"title": "Trouver la valeur d'une variable à la fin d'un programme : cas 1",
+	"description": "Une variable modifiée à partir d'elle-même.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nx = {{b}} * x + {{c}}\nx = x - {{d}}\n```\n\nÀ la fin, $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*a+c-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-d}}",
+							"label": "Ligne oubliée",
+							"message": "La deuxième ligne a changé la valeur de `x` : la troisième part de cette nouvelle valeur."
+						},
+						{
+							"answer": "{{eval:b*a+c}}",
+							"label": "Dernière ligne oubliée",
+							"message": "Il reste une ligne à exécuter."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la deuxième ligne, `x` vaut ${{eval:b*a+c}}$.",
+					"Après la troisième, `x` vaut ${{eval:b*a+c}}-{{d}}={{eval:b*a+c-d}}$."
+				]
+			},
+			"hint": "Écris la valeur de chaque variable après chaque ligne."
+		},
+		{
+			"statement": "On exécute le programme Python suivant.\n\n```python\nx = {{a}}\nx = x + {{b}}\nx = x * x\n```\n\nÀ la fin, $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["a^2 != a*(a+b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Ligne oubliée",
+							"message": "La deuxième ligne a changé la valeur de `x` : la troisième part de cette nouvelle valeur."
+						},
+						{
+							"answer": "{{eval:a*(a+b)}}",
+							"label": "Ancienne valeur",
+							"message": "Les deux `x` de la dernière ligne ont la même valeur : la dernière calculée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la deuxième ligne, `x` vaut ${{eval:a+b}}$.",
+					"Après la troisième, `x` vaut ${{eval:a+b}}\\times{{eval:a+b}}={{eval:(a+b)^2}}$."
+				]
+			},
+			"hint": "Écris la valeur de chaque variable après chaque ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ligne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La deuxième ligne a changé la valeur de `x` : la troisième part de cette nouvelle valeur."
+			}
+		},
+		{
+			"description": "Dernière ligne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste une ligne à exécuter."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ligne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La deuxième ligne a changé la valeur de `x` : la troisième part de cette nouvelle valeur."
+			}
+		},
+		{
+			"description": "Ancienne valeur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux `x` de la dernière ligne ont la même valeur : la dernière calculée."
+			}
+		}
+	]
+}

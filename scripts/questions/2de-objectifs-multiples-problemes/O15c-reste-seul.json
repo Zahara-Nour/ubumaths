@@ -1,0 +1,256 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > division euclidienne",
+		"point": "2-237"
+	},
+	"title": "Problème avec le quotient et le reste d'une division : cas 3",
+	"description": "Le reste seul : jour de la semaine, suite de couleurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Aujourd'hui, c'est {{if:j==0|lundi|{{if:j==1|mardi|{{if:j==2|mercredi|{{if:j==3|jeudi|{{if:j==4|vendredi|{{if:j==5|samedi|dimanche}}}}}}}}}}}}. Quel jour de la semaine sera-t-on dans ${{N}}$ jours ?\n\n```choix\nmelanger: non\n- lundi\n- mardi\n- mercredi\n- jeudi\n- vendredi\n- samedi\n- dimanche\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..6"
+				},
+				{
+					"name": "q",
+					"expression": "11..50"
+				},
+				{
+					"name": "r",
+					"expression": "1..6"
+				},
+				{
+					"name": "N",
+					"expression": "eval:7*q+r"
+				},
+				{
+					"name": "f",
+					"expression": "eval:mod(j+r,7)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(j+r+1,7)}}",
+							"label": "Un jour de trop",
+							"message": "Tu as compté un jour de trop : demain, c'est « dans 1 jour »."
+						},
+						{
+							"answer": "{{eval:mod(j+r+6,7)}}",
+							"label": "Un jour de moins",
+							"message": "Tu as compté aujourd'hui : commence à compter demain."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La semaine se répète tous les $7$ jours : on divise ${{N}}$ par $7$.",
+					"${{N}}=7\\times{{q}}+{{r}}$ : après ${{q}}$ semaines, on est encore {{if:j==0|lundi|{{if:j==1|mardi|{{if:j==2|mercredi|{{if:j==3|jeudi|{{if:j==4|vendredi|{{if:j==5|samedi|dimanche}}}}}}}}}}}}.",
+					"Il reste à avancer de ${{r}}$ {{if:r==1|jour|jours}} : on sera {{if:f==0|lundi|{{if:f==1|mardi|{{if:f==2|mercredi|{{if:f==3|jeudi|{{if:f==4|vendredi|{{if:f==5|samedi|dimanche}}}}}}}}}}}}."
+				]
+			},
+			"hint": "Tous les combien de jours retrouve-t-on le même jour de la semaine ?"
+		},
+		{
+			"statement": "Les ampoules d'une guirlande se suivent toujours dans cet ordre : rouge, jaune, verte, bleue, blanche, puis de nouveau rouge, jaune…\n\nDe quelle couleur est la ${{N}}$ᵉ ampoule ?\n\n```choix\nmelanger: non\n- rouge\n- jaune\n- verte\n- bleue\n- blanche\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "11..60"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				},
+				{
+					"name": "N",
+					"expression": "eval:5*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Une ampoule de trop",
+							"message": "Tu as compté une ampoule de trop : la première ampoule est rouge."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les couleurs se répètent toutes les $5$ ampoules : on divise ${{N}}$ par $5$.",
+					"${{N}}=5\\times{{q}}+{{r}}$ : après ${{q}}$ groupes complets, il faut encore ${{r}}$ {{if:r==1|ampoule|ampoules}}.",
+					"La ${{N}}$ᵉ ampoule a la même couleur que l'ampoule numéro ${{r}}$ : elle est {{if:r==0||{{if:r==1|rouge|{{if:r==2|jaune|{{if:r==3|verte|bleue}}}}}}}}."
+				]
+			},
+			"hint": "Toutes les combien d'ampoules les couleurs recommencent-elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"q": "20",
+				"r": "4",
+				"N": "144",
+				"f": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un jour de trop",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"q": "20",
+				"r": "4",
+				"N": "144",
+				"f": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un jour de trop : demain, c'est « dans 1 jour »."
+			}
+		},
+		{
+			"description": "Un jour de moins",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"q": "20",
+				"r": "4",
+				"N": "144",
+				"f": "6"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté aujourd'hui : commence à compter demain."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"q": "14",
+				"r": "1",
+				"N": "99",
+				"f": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un jour de trop",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"q": "14",
+				"r": "1",
+				"N": "99",
+				"f": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un jour de trop : demain, c'est « dans 1 jour »."
+			}
+		},
+		{
+			"description": "Un jour de moins",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"q": "14",
+				"r": "1",
+				"N": "99",
+				"f": "6"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté aujourd'hui : commence à compter demain."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "45",
+				"r": "1",
+				"N": "226"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une ampoule de trop",
+			"variationIndex": 1,
+			"variables": {
+				"q": "45",
+				"r": "1",
+				"N": "226"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une ampoule de trop : la première ampoule est rouge."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "34",
+				"r": "1",
+				"N": "171"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une ampoule de trop",
+			"variationIndex": 1,
+			"variables": {
+				"q": "34",
+				"r": "1",
+				"N": "171"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une ampoule de trop : la première ampoule est rouge."
+			}
+		}
+	]
+}

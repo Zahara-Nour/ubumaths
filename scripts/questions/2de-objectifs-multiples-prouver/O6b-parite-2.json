@@ -1,0 +1,455 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > pair ou impair",
+		"point": "2-419"
+	},
+	"title": "Expression paire ou impaire : cas 2",
+	"description": "La parité de n est donnée.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$n$ désigne un entier **impair**.\n\nL'expression ${{eval:2*u+1}}n+{{eval:2*v+1}}$ est :\n\n```choix\nmelanger: non\n- toujours paire\n- toujours impaire\n- paire ou impaire, selon $n$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "v",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Toujours impaire",
+							"message": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+						},
+						{
+							"answer": "2",
+							"label": "Selon n",
+							"message": "La parité de la lettre est donnée : on peut donc conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*u+1}}n$ est le produit de deux nombres impairs : il est impair.",
+					"On lui ajoute un nombre impair : la somme est paire."
+				]
+			},
+			"hint": "Le produit de deux nombres impairs est impair ; un produit qui contient un facteur pair est pair."
+		},
+		{
+			"statement": "$n$ désigne un entier **pair**.\n\nL'expression $n^2+{{eval:2*v+1}}$ est :\n\n```choix\nmelanger: non\n- toujours paire\n- toujours impaire\n- paire ou impaire, selon $n$\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Toujours paire",
+							"message": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+						},
+						{
+							"answer": "2",
+							"label": "Selon n",
+							"message": "La parité de la lettre est donnée : on peut donc conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n^2=n\\times n$ est pair, car $n$ est pair.",
+					"On lui ajoute un nombre impair : la somme est impaire."
+				]
+			},
+			"hint": "Le produit de deux nombres impairs est impair ; un produit qui contient un facteur pair est pair."
+		},
+		{
+			"statement": "$n$ désigne un entier **impair**.\n\nL'expression $n^2+{{eval:2*v}}$ est :\n\n```choix\nmelanger: non\n- toujours paire\n- toujours impaire\n- paire ou impaire, selon $n$\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Toujours paire",
+							"message": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+						},
+						{
+							"answer": "2",
+							"label": "Selon n",
+							"message": "La parité de la lettre est donnée : on peut donc conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n^2=n\\times n$ est impair, car $n$ est impair.",
+					"On lui ajoute un nombre pair : la somme est impaire."
+				]
+			},
+			"hint": "Le produit de deux nombres impairs est impair ; un produit qui contient un facteur pair est pair."
+		},
+		{
+			"statement": "$n$ désigne un entier **pair**.\n\nL'expression ${{eval:2*u+1}}n+{{eval:2*v}}$ est :\n\n```choix\nmelanger: non\n- toujours paire\n- toujours impaire\n- paire ou impaire, selon $n$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "v",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Toujours impaire",
+							"message": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+						},
+						{
+							"answer": "2",
+							"label": "Selon n",
+							"message": "La parité de la lettre est donnée : on peut donc conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*u+1}}n$ est pair, car $n$ est pair.",
+					"On lui ajoute un nombre pair : la somme est paire."
+				]
+			},
+			"hint": "Le produit de deux nombres impairs est impair ; un produit qui contient un facteur pair est pair."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"v": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 0,
+			"variables": {
+				"u": "4",
+				"v": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 1,
+			"variables": {
+				"v": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 1,
+			"variables": {
+				"v": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 1,
+			"variables": {
+				"v": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 1,
+			"variables": {
+				"v": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"v": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 2,
+			"variables": {
+				"v": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 2,
+			"variables": {
+				"v": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"v": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours paire",
+			"variationIndex": 2,
+			"variables": {
+				"v": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 2,
+			"variables": {
+				"v": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"u": "1",
+				"v": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 3,
+			"variables": {
+				"u": "1",
+				"v": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 3,
+			"variables": {
+				"u": "1",
+				"v": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"u": "2",
+				"v": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Toujours impaire",
+			"variationIndex": 3,
+			"variables": {
+				"u": "2",
+				"v": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace la lettre par un petit nombre de la bonne parité pour vérifier."
+			}
+		},
+		{
+			"description": "Selon n",
+			"variationIndex": 3,
+			"variables": {
+				"u": "2",
+				"v": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parité de la lettre est donnée : on peut donc conclure."
+			}
+		}
+	]
+}

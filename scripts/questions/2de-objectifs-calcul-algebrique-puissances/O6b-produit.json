@@ -1,0 +1,276 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Donner un résultat en écriture scientifique : cas 2",
+	"description": "Produit, premier nombre à ramener sous 10.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Donne l'écriture scientifique du résultat.\n\n$$({{a}}\\times10^{ {{m}} })\\times({{b}}\\times10^{ {{n}} })=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": [
+				"a*b > 10",
+				"mod(a*b,10) != 0",
+				"(m+n+1) - (m+n) != 0",
+				"(m+n+1) - (m+n-1) != 0",
+				"(m+n+1) - (m*n+1) != 0",
+				"(m+n) - (m+n-1) != 0",
+				"(m+n) - (m*n+1) != 0",
+				"(m+n-1) - (m*n+1) != 0",
+				"(m+n+1) != 0",
+				"(m+n+1) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m+n+1}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas l'écriture scientifique : le premier nombre doit être plus grand que $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m+n}} }",
+							"label": "Exposant non corrigé",
+							"message": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m+n-1}} }",
+							"label": "Exposant corrigé à l'envers",
+							"message": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m*n+1}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances de dix, on ajoute les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times{{b}}={{eval:a*b;d}}$ et $10^{ {{m}} }\\times10^{ {{n}} }=10^{ {{eval:m+n}} }$.",
+					"${{eval:a*b;d}}={{eval:a*b/10;d}}\\times10$, donc l'exposant augmente de $1$.",
+					"Le résultat est ${{eval:a*b/10;d}}\\times10^{ {{eval:m+n+1}} }$."
+				]
+			},
+			"hint": "Multiplie les premiers nombres entre eux, puis les puissances de $10$. Le premier nombre est-il plus petit que $10$ ?"
+		},
+		{
+			"statement": "Donne l'écriture scientifique du résultat.\n\n$$({{a}}\\times10^{ {{m}} })\\times({{b}}\\times10^{ {{n}} })=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1.5|2.5|3.5|4.5|6.5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": [
+				"a*b > 10",
+				"mod(a*b,10) != 0",
+				"(m+n+1) - (m+n) != 0",
+				"(m+n+1) - (m+n-1) != 0",
+				"(m+n+1) - (m*n+1) != 0",
+				"(m+n) - (m+n-1) != 0",
+				"(m+n) - (m*n+1) != 0",
+				"(m+n-1) - (m*n+1) != 0",
+				"(m+n+1) != 0",
+				"(m+n+1) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m+n+1}} }",
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais ce n'est pas l'écriture scientifique : le premier nombre doit être plus grand que $1$ et plus petit que $10$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m+n}} }",
+							"label": "Exposant non corrigé",
+							"message": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m+n-1}} }",
+							"label": "Exposant corrigé à l'envers",
+							"message": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}\\times10^{ {{eval:m*n+1}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances de dix, on ajoute les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times{{b}}={{eval:a*b;d}}$ et $10^{ {{m}} }\\times10^{ {{n}} }=10^{ {{eval:m+n}} }$.",
+					"${{eval:a*b;d}}={{eval:a*b/10;d}}\\times10$, donc l'exposant augmente de $1$.",
+					"Le résultat est ${{eval:a*b/10;d}}\\times10^{ {{eval:m+n+1}} }$."
+				]
+			},
+			"hint": "Multiplie les premiers nombres entre eux, puis les puissances de $10$. Le premier nombre est-il plus petit que $10$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"m": "7",
+				"n": "-3"
+			},
+			"answers": ["1.5\\times10^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant non corrigé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"m": "7",
+				"n": "-3"
+			},
+			"answers": ["1.5\\times10^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"m": "7",
+				"n": "-3"
+			},
+			"answers": ["1.5\\times10^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"m": "7",
+				"n": "-3"
+			},
+			"answers": ["1.5\\times10^{ -20 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances de dix, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2.5",
+				"b": "6",
+				"m": "2",
+				"n": "-8"
+			},
+			"answers": ["1.5\\times10^{ -5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant non corrigé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2.5",
+				"b": "6",
+				"m": "2",
+				"n": "-8"
+			},
+			"answers": ["1.5\\times10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposant corrigé à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2.5",
+				"b": "6",
+				"m": "2",
+				"n": "-8"
+			},
+			"answers": ["1.5\\times10^{ -7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier nombre a été divisé par dix : l'exposant augmente de un."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2.5",
+				"b": "6",
+				"m": "2",
+				"n": "-8"
+			},
+			"answers": ["1.5\\times10^{ -15 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances de dix, on ajoute les exposants."
+			}
+		}
+	]
+}

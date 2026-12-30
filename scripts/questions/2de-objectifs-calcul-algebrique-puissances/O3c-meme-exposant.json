@@ -1,0 +1,194 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Écrire un calcul sous la forme d'une seule puissance : cas 3",
+	"description": "Même exposant et nombres différents.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$${{p}}^{ {{n}} }\\times{{q}}^{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["p < q", "p*q != p+q", "q != p^2", "q != p^3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*q}}^{ {{n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*q}}^{ {{eval:2*n}} }",
+							"label": "Exposants ajoutés",
+							"message": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+						},
+						{
+							"answer": "{{eval:p+q}}^{ {{n}} }",
+							"label": "Nombres ajoutés",
+							"message": "Pour un produit, on multiplie les nombres, on ne les ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les exposants sont les mêmes : on multiplie les nombres, ${{p}}\\times{{q}}={{eval:p*q}}$.",
+					"${{p}}^{ {{n}} }\\times{{q}}^{ {{n}} }={{eval:p*q}}^{ {{n}} }$."
+				]
+			},
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : quelle règle peut-on utiliser ?"
+		},
+		{
+			"statement": "$$\\dfrac{ {{eval:k*q}}^{ {{n}} } }{ {{q}}^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["k != q", "k != k*q-q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}^{ {{n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}^{ 0 }",
+							"label": "Exposants soustraits",
+							"message": "Les exposants sont les mêmes : on divise les nombres et on garde l'exposant."
+						},
+						{
+							"answer": "{{eval:k*q-q}}^{ {{n}} }",
+							"label": "Nombres soustraits",
+							"message": "Pour un quotient, on divise les nombres, on ne les soustrait pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les exposants sont les mêmes : on divise les nombres, ${{eval:k*q}}\\div{{q}}={{k}}$.",
+					"$\\dfrac{ {{eval:k*q}}^{ {{n}} } }{ {{q}}^{ {{n}} } }={{k}}^{ {{n}} }$."
+				]
+			},
+			"hint": "Les nombres sont différents, mais les exposants sont les mêmes : quelle règle peut-on utiliser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "4"
+			},
+			"answers": ["10^{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "4"
+			},
+			"answers": ["10^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont les mêmes : on multiplie les nombres et on garde l'exposant."
+			}
+		},
+		{
+			"description": "Nombres ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "4"
+			},
+			"answers": ["7^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit, on multiplie les nombres, on ne les ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"q": "4",
+				"n": "5"
+			},
+			"answers": ["3^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"q": "4",
+				"n": "5"
+			},
+			"answers": ["3^{ 0 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont les mêmes : on divise les nombres et on garde l'exposant."
+			}
+		},
+		{
+			"description": "Nombres soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"q": "4",
+				"n": "5"
+			},
+			"answers": ["8^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient, on divise les nombres, on ne les soustrait pas."
+			}
+		}
+	]
+}

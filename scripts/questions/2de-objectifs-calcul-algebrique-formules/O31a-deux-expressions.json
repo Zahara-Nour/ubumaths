@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Comparer deux programmes de calcul : cas 1",
+	"description": "Conclure avec les deux expressions.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "**Programme A**\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$.\n- Ajouter ${{b}}$.\n- Multiplier le résultat par ${{c}}$.\n\n**Programme B**\n\n- Choisir un nombre.\n- Le multiplier par ${{eval:a*c}}$.\n- Ajouter ${{eval:b*c}}$.\n\nLe nombre choisi est $x$. Écris le résultat de chaque programme sous forme développée.\n\nProgramme A : $?$\n\nProgramme B : $?$\n\nLes deux programmes donnent-ils toujours le même résultat ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c}}x+{{eval:b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c}}x+{{b}}",
+							"label": "Parenthèses oubliées",
+							"message": "La dernière multiplication porte sur tout le résultat précédent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*c}}x+{{eval:b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c+b*c}}x",
+							"label": "Termes regroupés à tort",
+							"message": "On ne peut pas ajouter un nombre seul et un terme en $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Compare les deux expressions développées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Programme A : ${{c}}({{a}}x+{{b}})={{eval:a*c}}x+{{eval:b*c}}$. Programme B : ${{eval:a*c}}x+{{eval:b*c}}$.",
+					"Les deux expressions sont les mêmes : les résultats sont toujours égaux."
+				]
+			},
+			"hint": "Écris le résultat de chaque programme avec $x$, puis développe."
+		},
+		{
+			"statement": "**Programme A**\n\n- Choisir un nombre.\n- Le multiplier par ${{a}}$.\n- Ajouter ${{b}}$.\n- Multiplier le résultat par ${{c}}$.\n\n**Programme B**\n\n- Choisir un nombre.\n- Le multiplier par ${{eval:a*c}}$.\n- Ajouter ${{eval:b}}$.\n\nLe nombre choisi est $x$. Écris le résultat de chaque programme sous forme développée.\n\nProgramme A : $?$\n\nProgramme B : $?$\n\nLes deux programmes donnent-ils toujours le même résultat ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c}}x+{{eval:b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c}}x+{{b}}",
+							"label": "Parenthèses oubliées",
+							"message": "La dernière multiplication porte sur tout le résultat précédent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*c}}x+{{eval:b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c+b}}x",
+							"label": "Termes regroupés à tort",
+							"message": "On ne peut pas ajouter un nombre seul et un terme en $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise conclusion",
+							"message": "Compare les deux expressions développées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Programme A : ${{c}}({{a}}x+{{b}})={{eval:a*c}}x+{{eval:b*c}}$. Programme B : ${{eval:a*c}}x+{{eval:b}}$.",
+					"Les deux expressions sont différentes : les résultats ne sont pas égaux."
+				]
+			},
+			"hint": "Écris le résultat de chaque programme avec $x$, puis développe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+12", "8x+12", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+3", "8x+12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière multiplication porte sur tout le résultat précédent."
+			}
+		},
+		{
+			"description": "Termes regroupés à tort",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+12", "20x", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas ajouter un nombre seul et un terme en $x$."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+12", "8x+12", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux expressions développées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+12", "8x+3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+3", "8x+3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière multiplication porte sur tout le résultat précédent."
+			}
+		},
+		{
+			"description": "Termes regroupés à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+12", "11x", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas ajouter un nombre seul et un terme en $x$."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["8x+12", "8x+3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux expressions développées."
+			}
+		}
+	]
+}

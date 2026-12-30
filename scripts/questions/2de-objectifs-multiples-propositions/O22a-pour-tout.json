@@ -1,0 +1,351 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > pour tout, il existe",
+		"point": "2-215"
+	},
+	"title": "Dire si une proposition est vraie : cas 1",
+	"description": "Quatre « pour tout ».",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les propositions vraies.\n\n```choix\nplusieurs: oui\n- Pour tout réel $x$, $x^2+{{a}} > 0$.\n- Pour tout entier $n$, ${{eval:2*b}}n$ est pair.\n- Pour tout réel $x$, $x^2 > 0$.\n- Pour tout entier $n$, $n+{{a}}$ est pair.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proposition fausse",
+							"message": "Elle est fausse pour 0 : son carré est nul."
+						},
+						{
+							"answer": "3",
+							"label": "Proposition fausse",
+							"message": "Essaie avec deux entiers qui se suivent : un des deux résultats est impair."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré est positif ou nul : $x^2+{{a}}$ est au moins égal à ${{a}}$. ${{eval:2*b}}n=2\\times{{b}}n$ est pair.",
+					"Contre-exemples : $0^2=0$ n'est pas strictement positif ; pour $n={{eval:a+1}}$, $n+{{a}}={{eval:2*a+1}}$ est impair."
+				]
+			},
+			"hint": "Pour chaque proposition, cherche un nombre qui la rendrait fausse : essaie $0$, $1$, un négatif, un nombre entre $0$ et $1$."
+		},
+		{
+			"statement": "Coche toutes les propositions vraies.\n\n```choix\nplusieurs: oui\n- Pour tout réel $x$, $(x+{{a}})^2=x^2+{{eval:2*a}}x+{{eval:a^2}}$.\n- Pour tout entier $n$, $3n+{{eval:3*b}}$ est un multiple de $3$.\n- Pour tout réel $x$, $2x\\geqslant x$.\n- Pour tout entier naturel $n$, $n^2 > n$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proposition fausse",
+							"message": "Elle est fausse pour les nombres négatifs."
+						},
+						{
+							"answer": "3",
+							"label": "Proposition fausse",
+							"message": "Elle est fausse pour 0 et pour 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'égalité avec $(x+{{a}})^2$ est une identité remarquable. $3n+{{eval:3*b}}=3(n+{{b}})$ est un multiple de $3$.",
+					"Contre-exemples : $2\\times(-1)=-2$ est plus petit que $-1$ ; $1^2=1$ n'est pas strictement supérieur à $1$."
+				]
+			},
+			"hint": "Pour chaque proposition, cherche un nombre qui la rendrait fausse : essaie $0$, $1$, un négatif, un nombre entre $0$ et $1$."
+		},
+		{
+			"statement": "Coche toutes les propositions vraies.\n\n```choix\nplusieurs: oui\n- Pour tout entier naturel $n$, $n^2\\geqslant n$.\n- Pour tout réel $x$, $x < x+{{a}}$.\n- Pour tout réel $x$, $x^2\\geqslant x$.\n- Pour tout réel $x$, $-x\\leqslant0$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Proposition fausse",
+							"message": "Elle est fausse pour les nombres strictement compris entre 0 et 1."
+						},
+						{
+							"answer": "3",
+							"label": "Proposition fausse",
+							"message": "L'opposé d'un nombre négatif est positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $n=0$, $0\\geqslant0$ ; pour $n\\geqslant1$, multiplier $n$ par lui-même ne le diminue pas. Ajouter ${{a}}$ donne toujours un nombre plus grand.",
+					"Contre-exemples : $0{,}5^2=0{,}25$ est plus petit que $0{,}5$ ; pour $x=-1$, $-x=1$ est positif."
+				]
+			},
+			"hint": "Pour chaque proposition, cherche un nombre qui la rendrait fausse : essaie $0$, $1$, un négatif, un nombre entre $0$ et $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour 0 : son carré est nul."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec deux entiers qui se suivent : un des deux résultats est impair."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour 0 : son carré est nul."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Essaie avec deux entiers qui se suivent : un des deux résultats est impair."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour les nombres négatifs."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour 0 et pour 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour les nombres négatifs."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour 0 et pour 1."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour les nombres strictement compris entre 0 et 1."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'opposé d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle est fausse pour les nombres strictement compris entre 0 et 1."
+			}
+		},
+		{
+			"description": "Proposition fausse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'opposé d'un nombre négatif est positif."
+			}
+		}
+	]
+}

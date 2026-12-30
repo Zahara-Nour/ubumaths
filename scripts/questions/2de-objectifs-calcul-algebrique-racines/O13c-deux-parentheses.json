@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Développer une expression avec des racines carrées : cas 3",
+	"description": "Produit de deux parenthèses.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$\\left({{a}}+\\sqrt{ {{b}} }\\right)\\left({{c}}-\\sqrt{ {{b}} }\\right)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": ["abs(c-a) >= 2", "a >= 2", "a*c-b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c-b}}{{eval:c-a;+}}\\sqrt{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c+b}}{{eval:c-a;+}}\\sqrt{ {{b}} }",
+							"label": "Erreur de signe",
+							"message": "Le dernier produit est celui de deux racines carrées, dont une est précédée d'un signe moins."
+						},
+						{
+							"answer": "{{eval:a*c-b}}",
+							"label": "Produits croisés oubliés",
+							"message": "Il y a quatre produits à calculer : chaque terme de la première parenthèse avec chaque terme de la seconde."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre produits : ${{a}}\\times{{c}}={{eval:a*c}}$, $-{{a}}\\sqrt{ {{b}} }$, ${{c}}\\sqrt{ {{b}} }$ et $-{{b}}$.",
+					"${{eval:a*c}}-{{b}}={{eval:a*c-b}}$, donc le résultat est ${{eval:a*c-b}}{{eval:c-a;+}}\\sqrt{ {{b}} }$."
+				]
+			},
+			"hint": "Multiplie chaque terme de la première parenthèse par chaque terme de la seconde."
+		},
+		{
+			"statement": "$$\\left(\\sqrt{ {{b}} }-{{a}}\\right)\\left(\\sqrt{ {{b}} }+{{a}}\\right)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2-a^2}}",
+							"label": "Racine élevée deux fois au carré",
+							"message": "Le carré d'une racine carrée est le nombre sous la racine."
+						},
+						{
+							"answer": "{{eval:b+a^2}}",
+							"label": "Erreur de signe",
+							"message": "C'est une différence de deux carrés : on soustrait le second."
+						},
+						{
+							"answer": "{{eval:a^2-b}}",
+							"label": "Différence à l'envers",
+							"message": "Regarde quel terme est suivi du signe moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une différence de deux carrés : $\\left(\\sqrt{ {{b}} }\\right)^2-{{a}}^2$.",
+					"${{b}}-{{eval:a^2}}={{eval:b-a^2}}$."
+				]
+			},
+			"hint": "Quelle identité remarquable reconnais-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "4",
+				"b": "3"
+			},
+			"answers": ["5+2\\sqrt{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "4",
+				"b": "3"
+			},
+			"answers": ["11+2\\sqrt{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier produit est celui de deux racines carrées, dont une est précédée d'un signe moins."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "4",
+				"b": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a quatre produits à calculer : chaque terme de la première parenthèse avec chaque terme de la seconde."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine élevée deux fois au carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une racine carrée est le nombre sous la racine."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une différence de deux carrés : on soustrait le second."
+			}
+		},
+		{
+			"description": "Différence à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde quel terme est suivi du signe moins."
+			}
+		}
+	]
+}

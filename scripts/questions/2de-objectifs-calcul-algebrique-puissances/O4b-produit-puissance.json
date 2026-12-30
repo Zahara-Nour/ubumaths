@@ -1,0 +1,325 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Calculer la puissance d'un produit ou d'un quotient : cas 2",
+	"description": "Produit qui contient déjà une puissance.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sans parenthèses, sous la forme la plus simple.\n\n$$\\left({{k}}{{L}}^{ {{m}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^2}}{{L}}^{ {{eval:2*m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^2}}{{L}}^{ {{eval:m+2}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "{{k}}{{L}}^{ {{eval:2*m}} }",
+							"label": "Nombre non élevé à la puissance",
+							"message": "L'exposant porte aussi sur le nombre."
+						},
+						{
+							"answer": "{{eval:2*k}}{{L}}^{ {{eval:2*m}} }",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève chaque facteur à la puissance : $({{k}})^2={{eval:k^2}}$ et $\\left({{L}}^{ {{m}} }\\right)^2={{L}}^{ {{eval:2*m}} }$.",
+					"Le résultat est ${{eval:k^2}}{{L}}^{ {{eval:2*m}} }$."
+				]
+			},
+			"hint": "L'exposant porte sur chaque facteur. Pour la lettre, c'est une puissance de puissance."
+		},
+		{
+			"statement": "Écris sans parenthèses, sous la forme la plus simple.\n\n$$\\left({{k}}{{L}}^{ {{m}} }\\right)^3=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^3}}{{L}}^{ {{eval:3*m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^3}}{{L}}^{ {{eval:m+3}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "{{k}}{{L}}^{ {{eval:3*m}} }",
+							"label": "Nombre non élevé à la puissance",
+							"message": "L'exposant porte aussi sur le nombre."
+						},
+						{
+							"answer": "{{eval:3*k}}{{L}}^{ {{eval:3*m}} }",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève chaque facteur à la puissance : $({{k}})^3={{eval:k^3}}$ et $\\left({{L}}^{ {{m}} }\\right)^3={{L}}^{ {{eval:3*m}} }$.",
+					"Le résultat est ${{eval:k^3}}{{L}}^{ {{eval:3*m}} }$."
+				]
+			},
+			"hint": "L'exposant porte sur chaque facteur. Pour la lettre, c'est une puissance de puissance."
+		},
+		{
+			"statement": "Écris sans parenthèses, sous la forme la plus simple.\n\n$$\\left(-{{k}}{{L}}^{ {{m}} }\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "x|y|t|z"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^2}}{{L}}^{ {{eval:2*m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^2}}{{L}}^{ {{eval:m+2}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance de puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "-{{k}}{{L}}^{ {{eval:2*m}} }",
+							"label": "Nombre non élevé à la puissance",
+							"message": "L'exposant porte aussi sur le nombre."
+						},
+						{
+							"answer": "{{eval:-2*k}}{{L}}^{ {{eval:2*m}} }",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève chaque facteur à la puissance : $(-{{k}})^2={{eval:k^2}}$ et $\\left({{L}}^{ {{m}} }\\right)^2={{L}}^{ {{eval:2*m}} }$.",
+					"Le résultat est ${{eval:k^2}}{{L}}^{ {{eval:2*m}} }$."
+				]
+			},
+			"hint": "L'exposant porte sur chaque facteur. Pour la lettre, c'est une puissance de puissance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "5",
+				"m": "3"
+			},
+			"answers": ["25x^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "5",
+				"m": "3"
+			},
+			"answers": ["25x^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Nombre non élevé à la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "5",
+				"m": "3"
+			},
+			"answers": ["5x^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le nombre."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 0,
+			"variables": {
+				"L": "x|x",
+				"k": "5",
+				"m": "3"
+			},
+			"answers": ["10x^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"m": "4"
+			},
+			"answers": ["8x^{ 12 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"m": "4"
+			},
+			"answers": ["8x^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Nombre non élevé à la puissance",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"m": "4"
+			},
+			"answers": ["2x^{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le nombre."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"L": "x|x",
+				"k": "2",
+				"m": "4"
+			},
+			"answers": ["6x^{ 12 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"L": "t|t",
+				"k": "4",
+				"m": "3"
+			},
+			"answers": ["16t^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"L": "t|t",
+				"k": "4",
+				"m": "3"
+			},
+			"answers": ["16t^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance de puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Nombre non élevé à la puissance",
+			"variationIndex": 2,
+			"variables": {
+				"L": "t|t",
+				"k": "4",
+				"m": "3"
+			},
+			"answers": ["-4t^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant porte aussi sur le nombre."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 2,
+			"variables": {
+				"L": "t|t",
+				"k": "4",
+				"m": "3"
+			},
+			"answers": ["-8t^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit par l'exposant : c'est le nombre multiplié par lui-même."
+			}
+		}
+	]
+}

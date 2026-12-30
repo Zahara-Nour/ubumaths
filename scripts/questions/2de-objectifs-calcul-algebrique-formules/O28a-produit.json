@@ -1,0 +1,146 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": "2-273"
+	},
+	"title": "Exprimer une grandeur en fonction des autres : cas 1",
+	"description": "Dans un produit.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On donne la formule $V=abh$ (toutes les grandeurs sont non nulles). Exprime $h$ en fonction de $V$, $a$ et $b$.\n\n$h=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{V}{ab}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "V-ab",
+							"label": "Soustraction",
+							"message": "La grandeur est multipliée : on défait un produit par une division."
+						},
+						{
+							"answer": "\\frac{ab}{V}",
+							"label": "Quotient renversé",
+							"message": "On divise les deux membres par ce qui multiplie la grandeur cherchée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$h$ est multiplié par $ab$ : on divise les deux membres par $ab$.",
+					"$h=\\dfrac{V}{ab}$."
+				]
+			},
+			"hint": "Par quoi la grandeur cherchée est-elle multipliée ?"
+		},
+		{
+			"statement": "On donne la formule $L=2\\pi r$. Exprime $r$ en fonction de $L$.\n\n$r=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{L}{2\\pi}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "L-2\\pi",
+							"label": "Soustraction",
+							"message": "La grandeur est multipliée : on défait un produit par une division."
+						},
+						{
+							"answer": "\\frac{L\\pi}{2}",
+							"label": "Un facteur mal placé",
+							"message": "Il faut diviser par les deux facteurs, pas seulement par le premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r$ est multiplié par $2\\pi$ : on divise les deux membres par $2\\pi$.",
+					"$r=\\dfrac{L}{2\\pi}$."
+				]
+			},
+			"hint": "Par quoi la grandeur cherchée est-elle multipliée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{V}{ab}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["V-ab"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grandeur est multipliée : on défait un produit par une division."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{ab}{V}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise les deux membres par ce qui multiplie la grandeur cherchée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{L}{2\\pi}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["L-2\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grandeur est multipliée : on défait un produit par une division."
+			}
+		},
+		{
+			"description": "Un facteur mal placé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{L\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser par les deux facteurs, pas seulement par le premier."
+			}
+		}
+	]
+}

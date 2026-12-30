@@ -1,0 +1,415 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-237"
+	},
+	"title": "Problème de partage sans reste : cas 1",
+	"description": "Le plus grand nombre de lots et leur contenu.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une association a ${{A}}$ stylos et ${{B}}$ carnets. Elle prépare le plus possible de lots identiques, en utilisant tous les stylos et tous les carnets.\n\nElle prépare $?$ lots. Chaque lot contient $?$ stylos et $?$ carnets.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "6|8|10|12|14|16|18"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "2..9"
+				},
+				{
+					"name": "A",
+					"expression": "eval:g*x"
+				},
+				{
+					"name": "B",
+					"expression": "eval:g*y"
+				}
+			],
+			"conditions": [
+				"gcd(x,y) == 1",
+				"A != B",
+				"(g) - (g/2) != 0",
+				"(x) - (y) != 0",
+				"(y) - (x) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g/2}}",
+							"label": "Diviseur commun plus petit",
+							"message": "Ce partage est possible, mais ce n'est pas le plus grand nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y}}",
+							"label": "Contenu inversé",
+							"message": "Tu as inversé les deux quantités."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x}}",
+							"label": "Contenu inversé",
+							"message": "Tu as inversé les deux quantités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de lots doit être un diviseur de ${{A}}$ et de ${{B}}$. On cherche le plus grand diviseur commun.",
+					"${{A}}={{g}}\\times{{x}}$ et ${{B}}={{g}}\\times{{y}}$ ; ${{x}}$ et ${{y}}$ n'ont pas de diviseur commun autre que $1$, donc ${{g}}$ est le plus grand.",
+					"On fait ${{g}}$ lots, avec ${{x}}$ stylos et ${{y}}$ carnets dans chacun."
+				]
+			},
+			"hint": "Le nombre cherché doit diviser les deux quantités. Écris leurs diviseurs communs."
+		},
+		{
+			"statement": "Un pâtissier a ${{A}}$ macarons et ${{B}}$ chocolats. Il remplit le plus possible de sachets identiques, en utilisant tous les macarons et tous les chocolats.\n\nIl remplit $?$ sachets. Chaque sachet contient $?$ macarons et $?$ chocolats.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "6|8|10|12|14|16|18"
+				},
+				{
+					"name": "x",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "2..9"
+				},
+				{
+					"name": "A",
+					"expression": "eval:g*x"
+				},
+				{
+					"name": "B",
+					"expression": "eval:g*y"
+				}
+			],
+			"conditions": [
+				"gcd(x,y) == 1",
+				"A != B",
+				"(g) - (g/2) != 0",
+				"(x) - (y) != 0",
+				"(y) - (x) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g/2}}",
+							"label": "Diviseur commun plus petit",
+							"message": "Ce partage est possible, mais ce n'est pas le plus grand nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y}}",
+							"label": "Contenu inversé",
+							"message": "Tu as inversé les deux quantités."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x}}",
+							"label": "Contenu inversé",
+							"message": "Tu as inversé les deux quantités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de sachets doit être un diviseur de ${{A}}$ et de ${{B}}$. On cherche le plus grand diviseur commun.",
+					"${{A}}={{g}}\\times{{x}}$ et ${{B}}={{g}}\\times{{y}}$ ; ${{x}}$ et ${{y}}$ n'ont pas de diviseur commun autre que $1$, donc ${{g}}$ est le plus grand.",
+					"On fait ${{g}}$ sachets, avec ${{x}}$ macarons et ${{y}}$ chocolats dans chacun."
+				]
+			},
+			"hint": "Le nombre cherché doit diviser les deux quantités. Écris leurs diviseurs communs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"x": "2",
+				"y": "3",
+				"A": "32",
+				"B": "48"
+			},
+			"answers": ["16", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun plus petit",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"x": "2",
+				"y": "3",
+				"A": "32",
+				"B": "48"
+			},
+			"answers": ["8", "2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce partage est possible, mais ce n'est pas le plus grand nombre."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"x": "2",
+				"y": "3",
+				"A": "32",
+				"B": "48"
+			},
+			"answers": ["16", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"x": "2",
+				"y": "3",
+				"A": "32",
+				"B": "48"
+			},
+			"answers": ["16", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "18",
+				"x": "3",
+				"y": "7",
+				"A": "54",
+				"B": "126"
+			},
+			"answers": ["18", "3", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun plus petit",
+			"variationIndex": 0,
+			"variables": {
+				"g": "18",
+				"x": "3",
+				"y": "7",
+				"A": "54",
+				"B": "126"
+			},
+			"answers": ["9", "3", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce partage est possible, mais ce n'est pas le plus grand nombre."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "18",
+				"x": "3",
+				"y": "7",
+				"A": "54",
+				"B": "126"
+			},
+			"answers": ["18", "7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "18",
+				"x": "3",
+				"y": "7",
+				"A": "54",
+				"B": "126"
+			},
+			"answers": ["18", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "14",
+				"x": "2",
+				"y": "5",
+				"A": "28",
+				"B": "70"
+			},
+			"answers": ["14", "2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"g": "14",
+				"x": "2",
+				"y": "5",
+				"A": "28",
+				"B": "70"
+			},
+			"answers": ["7", "2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce partage est possible, mais ce n'est pas le plus grand nombre."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "14",
+				"x": "2",
+				"y": "5",
+				"A": "28",
+				"B": "70"
+			},
+			"answers": ["14", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "14",
+				"x": "2",
+				"y": "5",
+				"A": "28",
+				"B": "70"
+			},
+			"answers": ["14", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"x": "3",
+				"y": "8",
+				"A": "18",
+				"B": "48"
+			},
+			"answers": ["6", "3", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Diviseur commun plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"x": "3",
+				"y": "8",
+				"A": "18",
+				"B": "48"
+			},
+			"answers": ["3", "3", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce partage est possible, mais ce n'est pas le plus grand nombre."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"x": "3",
+				"y": "8",
+				"A": "18",
+				"B": "48"
+			},
+			"answers": ["6", "8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		},
+		{
+			"description": "Contenu inversé",
+			"variationIndex": 1,
+			"variables": {
+				"g": "6",
+				"x": "3",
+				"y": "8",
+				"A": "18",
+				"B": "48"
+			},
+			"answers": ["6", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux quantités."
+			}
+		}
+	]
+}

@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Écrire une division euclidienne : cas 1",
+	"description": "Écrire l'égalité en entier.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris la division euclidienne de ${{n}}$ par ${{b}}$ sous la forme ${{n}}={{b}}\\times q+r$.\n\n${{n}}=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6..25"
+				},
+				{
+					"name": "q",
+					"expression": "5..40"
+				},
+				{
+					"name": "r",
+					"expression": "1..24"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": ["r < b", "n <= 999", "r != q", "2*r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}\\times{{q}}+{{r}}",
+					"requiredForm": {
+						"pattern": "{{b}}*k:integer + r:integer & gte(0) & lt({{b}})",
+						"message": "C'est égal, mais on demande la division euclidienne : le reste doit être plus petit que ${{b}}$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{b}}\\times{{q}}",
+							"label": "Reste oublié",
+							"message": "Tu as oublié le reste."
+						},
+						{
+							"answer": "{{b}}\\times{{q}}+{{eval:b-r}}",
+							"label": "Ce qui manque au lieu du reste",
+							"message": "Tu as ajouté ce qui manque pour atteindre le multiple suivant, pas le reste."
+						},
+						{
+							"answer": "{{b}}\\times{{r}}+{{q}}",
+							"label": "Quotient et reste inversés",
+							"message": "Tu as inversé le quotient et le reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le plus grand multiple de ${{b}}$ qui ne dépasse pas ${{n}}$ : ${{b}}\\times{{q}}={{eval:b*q}}$, et ${{b}}\\times{{eval:q+1}}={{eval:b*(q+1)}}$ est trop grand.",
+					"Le reste est ${{n}}-{{eval:b*q}}={{r}}$, plus petit que ${{b}}$.",
+					"${{n}}=\\textcolor{{{color:primary.0}}}{ {{b}}\\times{{q}}+{{r}} }$"
+				]
+			},
+			"hint": "Cherche le plus grand multiple de ${{b}}$ qui ne dépasse pas ${{n}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "16",
+				"q": "14",
+				"r": "13",
+				"n": "237"
+			},
+			"answers": ["16\\times14+13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "16",
+				"q": "14",
+				"r": "13",
+				"n": "237"
+			},
+			"answers": ["16\\times14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "16",
+				"q": "14",
+				"r": "13",
+				"n": "237"
+			},
+			"answers": ["16\\times14+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ce qui manque pour atteindre le multiple suivant, pas le reste."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "16",
+				"q": "14",
+				"r": "13",
+				"n": "237"
+			},
+			"answers": ["16\\times13+14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "19",
+				"q": "9",
+				"r": "8",
+				"n": "179"
+			},
+			"answers": ["19\\times9+8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "19",
+				"q": "9",
+				"r": "8",
+				"n": "179"
+			},
+			"answers": ["19\\times9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le reste."
+			}
+		},
+		{
+			"description": "Ce qui manque au lieu du reste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "19",
+				"q": "9",
+				"r": "8",
+				"n": "179"
+			},
+			"answers": ["19\\times9+11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté ce qui manque pour atteindre le multiple suivant, pas le reste."
+			}
+		},
+		{
+			"description": "Quotient et reste inversés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "19",
+				"q": "9",
+				"r": "8",
+				"n": "179"
+			},
+			"answers": ["19\\times8+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient et le reste."
+			}
+		},
+		{
+			"description": "reste trop grand",
+			"variationIndex": 0,
+			"variables": {
+				"b": "12",
+				"q": "7",
+				"r": "5",
+				"n": "89"
+			},
+			"answers": ["12\\times6+17"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "facteurs échangés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "12",
+				"q": "7",
+				"r": "5",
+				"n": "89"
+			},
+			"answers": ["7\\times12+5"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

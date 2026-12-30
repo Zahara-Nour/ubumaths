@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-262"
+	},
+	"title": "Écrire une expression littérale en un seul quotient : cas 1",
+	"description": "Un nombre et un quotient.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq-{{b}}$.\n\n$${{k}}+\\dfrac{ {{a}} }{ x+{{b}} }=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["k*b+a != 0", "b+a != 0", "k+a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{k}}x{{eval:k*b+a;+}} }{ x+{{b}} }",
+					"requiredForm": {
+						"pattern": "u/v",
+						"acceptable": "-(u/v)",
+						"message": "C'est égal, mais on demande un seul quotient : une seule barre de fraction."
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:k+a}} }{ x+{{b}} }",
+							"label": "Nombre non transformé",
+							"message": "Le nombre seul n'a pas de dénominateur : écris-le d'abord avec le même dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{k}}x{{eval:b+a;+}} }{ x+{{b}} }",
+							"label": "Parenthèses oubliées",
+							"message": "Le nombre multiplie tout le dénominateur : pense aux parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}=\\dfrac{ {{k}}(x+{{b}}) }{ x+{{b}} }=\\dfrac{ {{k}}x+{{eval:k*b}} }{ x+{{b}} }$.",
+					"Le résultat est $\\dfrac{ {{k}}x{{eval:k*b+a;+}} }{ x+{{b}} }$."
+				]
+			},
+			"hint": "Écris les deux termes avec le même dénominateur."
+		},
+		{
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq-{{b}}$.\n\n$${{k}}-\\dfrac{ {{a}} }{ x+{{b}} }=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["k*b-a != 0", "b-a != 0", "k-a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{k}}x{{eval:k*b-a;+}} }{ x+{{b}} }",
+					"requiredForm": {
+						"pattern": "u/v",
+						"acceptable": "-(u/v)",
+						"message": "C'est égal, mais on demande un seul quotient : une seule barre de fraction."
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:k-a}} }{ x+{{b}} }",
+							"label": "Nombre non transformé",
+							"message": "Le nombre seul n'a pas de dénominateur : écris-le d'abord avec le même dénominateur."
+						},
+						{
+							"answer": "\\frac{ {{k}}x{{eval:b-a;+}} }{ x+{{b}} }",
+							"label": "Parenthèses oubliées",
+							"message": "Le nombre multiplie tout le dénominateur : pense aux parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}=\\dfrac{ {{k}}(x+{{b}}) }{ x+{{b}} }=\\dfrac{ {{k}}x+{{eval:k*b}} }{ x+{{b}} }$.",
+					"Le résultat est $\\dfrac{ {{k}}x{{eval:k*b-a;+}} }{ x+{{b}} }$."
+				]
+			},
+			"hint": "Écris les deux termes avec le même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{ 3x+5 }{ x+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non transformé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{ 5 }{ x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre seul n'a pas de dénominateur : écris-le d'abord avec le même dénominateur."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{ 3x+3 }{ x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre multiplie tout le dénominateur : pense aux parenthèses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\frac{ 3x+10 }{ x+4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre non transformé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\frac{ 1 }{ x+4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre seul n'a pas de dénominateur : écris-le d'abord avec le même dénominateur."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["\\frac{ 3x+2 }{ x+4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre multiplie tout le dénominateur : pense aux parenthèses."
+			}
+		}
+	]
+}

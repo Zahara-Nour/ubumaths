@@ -1,0 +1,284 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Choisir la méthode pour factoriser : cas 2",
+	"description": "Différence de deux carrés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut factoriser ${{eval:a^2}}x^2-{{eval:b^2}}$. Quelle méthode convient ?\n\n```choix\nmelanger: non\n- mettre en évidence un facteur commun\n- reconnaître une différence de deux carrés\n- reconnaître le carré d'une somme ou d'une différence\n- aucune des trois : elle ne se factorise pas ainsi\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Facteur commun",
+							"message": "Les termes n'ont pas de facteur commun."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une somme ou d'une différence",
+							"message": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune des trois",
+							"message": "Une de ces méthodes convient : cherche un facteur commun, puis une identité remarquable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["C'est $({{a}}x)^2-{{b}}^2$ : une différence de deux carrés."]
+			},
+			"hint": "Compte les termes. Ont-ils un facteur commun ? Y a-t-il des carrés, un double produit ?"
+		},
+		{
+			"statement": "On veut factoriser $(x+{{a}})^2-{{eval:b^2}}$. Quelle méthode convient ?\n\n```choix\nmelanger: non\n- mettre en évidence un facteur commun\n- reconnaître une différence de deux carrés\n- reconnaître le carré d'une somme ou d'une différence\n- aucune des trois : elle ne se factorise pas ainsi\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Facteur commun",
+							"message": "Les termes n'ont pas de facteur commun."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une somme ou d'une différence",
+							"message": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune des trois",
+							"message": "Une de ces méthodes convient : cherche un facteur commun, puis une identité remarquable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["C'est $(x+{{a}})^2-{{b}}^2$ : une différence de deux carrés."]
+			},
+			"hint": "Compte les termes. Ont-ils un facteur commun ? Y a-t-il des carrés, un double produit ?"
+		},
+		{
+			"statement": "On veut factoriser ${{eval:b^2}}-x^2$. Quelle méthode convient ?\n\n```choix\nmelanger: non\n- mettre en évidence un facteur commun\n- reconnaître une différence de deux carrés\n- reconnaître le carré d'une somme ou d'une différence\n- aucune des trois : elle ne se factorise pas ainsi\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Facteur commun",
+							"message": "Les termes n'ont pas de facteur commun."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une somme ou d'une différence",
+							"message": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune des trois",
+							"message": "Une de ces méthodes convient : cherche un facteur commun, puis une identité remarquable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["C'est ${{b}}^2-x^2$ : une différence de deux carrés."]
+			},
+			"hint": "Compte les termes. Ont-ils un facteur commun ? Y a-t-il des carrés, un double produit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur commun",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes n'ont pas de facteur commun."
+			}
+		},
+		{
+			"description": "Carré d'une somme ou d'une différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+			}
+		},
+		{
+			"description": "Aucune des trois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une de ces méthodes convient : cherche un facteur commun, puis une identité remarquable."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur commun",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes n'ont pas de facteur commun."
+			}
+		},
+		{
+			"description": "Carré d'une somme ou d'une différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+			}
+		},
+		{
+			"description": "Aucune des trois",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une de ces méthodes convient : cherche un facteur commun, puis une identité remarquable."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur commun",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes n'ont pas de facteur commun."
+			}
+		},
+		{
+			"description": "Carré d'une somme ou d'une différence",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour le carré d'une somme ou d'une différence, il faut deux carrés et leur double produit."
+			}
+		},
+		{
+			"description": "Aucune des trois",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une de ces méthodes convient : cherche un facteur commun, puis une identité remarquable."
+			}
+		}
+	]
+}

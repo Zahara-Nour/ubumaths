@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "2-238"
+	},
+	"title": "Rendre une fraction irréductible : cas 1",
+	"description": "Facteurs communs 2 et 3.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{eval:p*(2^u*3^v)}} }{ {{eval:q*(2^u*3^v)}} }=?$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..2"
+				},
+				{
+					"name": "v",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "5|7|11|13"
+				},
+				{
+					"name": "q",
+					"expression": "5|7|11|13"
+				}
+			],
+			"conditions": ["p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}} }{ {{q}} }",
+					"requiredForm": {
+						"pattern": "{{p}}/{{q}}",
+						"message": "C'est égal, mais on peut encore simplifier cette fraction."
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{q}} }{ {{p}} }",
+							"label": "Fraction renversée",
+							"message": "Tu as renversé la fraction : le numérateur reste au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux nombres sont pairs, et la somme des chiffres de chacun est un multiple de $3$ : on peut simplifier par $2$ et par $3$.",
+					"${{eval:p*(2^u*3^v)}}={{p}}\\times{{eval:2^u*3^v}}$ et ${{eval:q*(2^u*3^v)}}={{q}}\\times{{eval:2^u*3^v}}$.",
+					"$\\dfrac{ {{eval:p*(2^u*3^v)}} }{ {{eval:q*(2^u*3^v)}} }=\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{p}} }{ {{q}} } }$",
+					"${{p}}$ et ${{q}}$ n'ont pas de diviseur commun autre que $1$ : la fraction est irréductible."
+				]
+			},
+			"hint": "Utilise les critères de divisibilité par $2$ et par $3$, jusqu'à ce que tu ne puisses plus simplifier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"p": "13",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 13 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"p": "13",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 5 }{ 13 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"v": "1",
+				"p": "11",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 11 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"v": "1",
+				"p": "11",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 5 }{ 11 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le numérateur reste au numérateur."
+			}
+		},
+		{
+			"description": "simplifiée par 2 seulement",
+			"variationIndex": 0,
+			"variables": {
+				"u": "1",
+				"v": "1",
+				"p": "5",
+				"q": "7"
+			},
+			"answers": ["\\frac{15}{21}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Comparer deux programmes de calcul : cas 2",
+	"description": "Égaux pour le nombre essayé : et pour les autres ?",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "**Programme A**\n\n- Choisir un nombre.\n- Ajouter ${{p}}$.\n- Élever le résultat au carré.\n- Soustraire ${{eval:p^2}}$.\n\n**Programme B**\n\n- Choisir un nombre.\n- Le multiplier par ${{m}}$.\n\nAvec le nombre ${{t}}$, les deux programmes donnent ${{eval:t^2+2*p*t}}$. Donnent-ils toujours le même résultat ?\n\n```choix\n- Non : ils donnent $x^2+{{eval:2*p}}x$ et ${{m}}x$\n- Oui : on vient de le vérifier avec ${{t}}$\n- Oui : ils donnent tous les deux ${{m}}x$\n- Non : ils donnent $x^2$ et ${{m}}x$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "eval:t+2*p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul essai",
+							"message": "Un essai ne suffit pas à prouver que c'est toujours vrai : écris les deux expressions."
+						},
+						{
+							"answer": "2",
+							"label": "Expression fausse",
+							"message": "Le programme A contient un carré : développe-le."
+						},
+						{
+							"answer": "3",
+							"label": "Double produit oublié",
+							"message": "Développe le carré de la somme : il manque le double produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Programme A : $(x+{{p}})^2-{{eval:p^2}}=x^2+{{eval:2*p}}x$. Programme B : ${{m}}x$.",
+					"Les expressions sont différentes. Par exemple, pour $x={{eval:t+1}}$, on trouve ${{eval:(t+1)^2+2*p*(t+1)}}$ et ${{eval:m*(t+1)}}$."
+				]
+			},
+			"hint": "Appelle $x$ le nombre choisi et écris le résultat de chaque programme."
+		},
+		{
+			"statement": "**Programme A**\n\n- Choisir un nombre.\n- Ajouter ${{p}}$.\n- Élever le résultat au carré.\n- Soustraire ${{eval:p^2}}$.\n\n**Programme B**\n\n- Choisir un nombre.\n- Lui ajouter ${{eval:2*p}}$.\n- Multiplier le résultat par le nombre choisi.\n\nAvec le nombre ${{t}}$, les deux programmes donnent ${{eval:t^2+2*p*t}}$. Donnent-ils toujours le même résultat ?\n\n```choix\n- Oui : ils donnent tous les deux $x^2+{{eval:2*p}}x$\n- Oui : on vient de le vérifier avec ${{t}}$\n- Non : ils donnent $x^2$ et $x^2+{{eval:2*p}}x$\n- Non : les étapes ne sont pas les mêmes\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul essai",
+							"message": "Un essai ne suffit pas à prouver que c'est toujours vrai : écris les deux expressions."
+						},
+						{
+							"answer": "2",
+							"label": "Double produit oublié",
+							"message": "Développe le carré de la somme : il manque le double produit."
+						},
+						{
+							"answer": "3",
+							"label": "Étapes différentes",
+							"message": "Des étapes différentes peuvent donner le même résultat : compare les expressions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Programme A : $(x+{{p}})^2-{{eval:p^2}}=x^2+{{eval:2*p}}x$.",
+					"Programme B : $x(x+{{eval:2*p}})=x^2+{{eval:2*p}}x$. Les expressions sont les mêmes : les résultats sont toujours égaux."
+				]
+			},
+			"hint": "Appelle $x$ le nombre choisi et écris le résultat de chaque programme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"m": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul essai",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"m": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un essai ne suffit pas à prouver que c'est toujours vrai : écris les deux expressions."
+			}
+		},
+		{
+			"description": "Expression fausse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"m": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme A contient un carré : développe-le."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"t": "3",
+				"m": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le carré de la somme : il manque le double produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"t": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul essai",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"t": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un essai ne suffit pas à prouver que c'est toujours vrai : écris les deux expressions."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"t": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le carré de la somme : il manque le double produit."
+			}
+		},
+		{
+			"description": "Étapes différentes",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des étapes différentes peuvent donner le même résultat : compare les expressions."
+			}
+		}
+	]
+}

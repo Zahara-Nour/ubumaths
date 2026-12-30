@@ -1,0 +1,454 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-214"
+	},
+	"title": "Trouver la réciproque d'une implication : cas 1",
+	"description": "Nombres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ un réel. On considère l'implication : « si $x={{a}}$, alors $x^2={{eval:a^2}}$ ».\n\nQuelle est sa réciproque ?\n\n```choix\n- Si $x^2={{eval:a^2}}$, alors $x={{a}}$.\n- Si $x^2\\neq{{eval:a^2}}$, alors $x\\neq{{a}}$.\n- Si $x\\neq{{a}}$, alors $x^2\\neq{{eval:a^2}}$.\n- $x={{a}}$, et $x^2\\neq{{eval:a^2}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée",
+							"message": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réciproque de « si $P$, alors $Q$ » est « si $Q$, alors $P$ » : on échange les deux parties, sans rien nier.",
+					"Ici : « si $x^2={{eval:a^2}}$, alors $x={{a}}$ »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		},
+		{
+			"statement": "Soit $n$ un entier naturel. On considère l'implication : « si $n$ est un multiple de ${{A}}$, alors $n$ est un multiple de ${{m}}$ ».\n\nQuelle est sa réciproque ?\n\n```choix\n- Si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{A}}$.\n- Si $n$ n'est pas un multiple de ${{m}}$, alors $n$ n'est pas un multiple de ${{A}}$.\n- Si $n$ n'est pas un multiple de ${{A}}$, alors $n$ n'est pas un multiple de ${{m}}$.\n- $n$ est un multiple de ${{A}}$, et $n$ n'est pas un multiple de ${{m}}$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "A",
+					"expression": "eval:m*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée",
+							"message": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réciproque de « si $P$, alors $Q$ » est « si $Q$, alors $P$ » : on échange les deux parties, sans rien nier.",
+					"Ici : « si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{A}}$ »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		},
+		{
+			"statement": "Soit $x$ un réel. On considère l'implication : « si $x > {{b}}$, alors $x > {{a}}$ ».\n\nQuelle est sa réciproque ?\n\n```choix\n- Si $x > {{a}}$, alors $x > {{b}}$.\n- Si $x\\leqslant{{a}}$, alors $x\\leqslant{{b}}$.\n- Si $x\\leqslant{{b}}$, alors $x\\leqslant{{a}}$.\n- $x > {{b}}$, et $x\\leqslant{{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "7..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Contraposée",
+							"message": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+						},
+						{
+							"answer": "2",
+							"label": "Négations sans échange",
+							"message": "Tu as nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Négation",
+							"message": "C'est la négation de l'implication, pas une implication."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réciproque de « si $P$, alors $Q$ » est « si $Q$, alors $P$ » : on échange les deux parties, sans rien nier.",
+					"Ici : « si $x > {{a}}$, alors $x > {{b}}$ »."
+				]
+			},
+			"hint": "Repère la condition, après « si », et la conclusion, après « alors ». Que faut-il en faire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"c": "4",
+				"A": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"c": "2",
+				"A": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la contraposée : tu as échangé, mais aussi nié les deux parties."
+			}
+		},
+		{
+			"description": "Négations sans échange",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "Négation",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la négation de l'implication, pas une implication."
+			}
+		}
+	]
+}

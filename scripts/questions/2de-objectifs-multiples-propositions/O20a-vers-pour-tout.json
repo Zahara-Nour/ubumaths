@@ -1,0 +1,442 @@
+{
+	"rangement": {
+		"noeud": "Logique > Proposition mathématique > statut des lettres et des égalités",
+		"point": "2-209"
+	},
+	"title": "Traduire entre phrase et proposition : cas 1",
+	"description": "Phrase vers « pour tout ».",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Quelle proposition traduit la phrase « le produit d'un entier par ${{a}}$ est toujours pair » ?\n\n```choix\n- Pour tout entier $n$, ${{a}}n$ est pair.\n- Il existe un entier $n$ tel que ${{a}}n$ est pair.\n- ${{a}}n$ est pair.\n- Pour tout entier $n$, $n+{{a}}$ est pair.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "La phrase parle de tous les nombres, pas d'un seul."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre non présentée",
+							"message": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "La lettre est bien présentée, mais cette proposition dit autre chose."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle de tous les nombres : « pour tout ».",
+					"Le produit de l'entier $n$ par ${{a}}$ s'écrit ${{a}}n$."
+				]
+			},
+			"hint": "La phrase parle-t-elle de tous les nombres, ou d'au moins un ?"
+		},
+		{
+			"statement": "Quelle proposition traduit la phrase « un réel est toujours plus petit que son carré augmenté de ${{a}}$ » ?\n\n```choix\n- Pour tout réel $x$, $x < x^2+{{a}}$.\n- Il existe un réel $x$ tel que $x < x^2+{{a}}$.\n- $x < x^2+{{a}}$.\n- Pour tout réel $x$, $x < (x+{{a}})^2$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "La phrase parle de tous les nombres, pas d'un seul."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre non présentée",
+							"message": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "La lettre est bien présentée, mais cette proposition dit autre chose."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle de tous les nombres : « pour tout ».",
+					"Le carré de $x$ augmenté de ${{a}}$ s'écrit $x^2+{{a}}$."
+				]
+			},
+			"hint": "La phrase parle-t-elle de tous les nombres, ou d'au moins un ?"
+		},
+		{
+			"statement": "Quelle proposition traduit la phrase « un multiple de ${{A}}$ est toujours un multiple de ${{m}}$ » ?\n\n```choix\n- Pour tout entier $n$, ${{A}}n$ est un multiple de ${{m}}$.\n- Il existe un entier $n$ tel que ${{A}}n$ est un multiple de ${{m}}$.\n- ${{A}}n$ est un multiple de ${{m}}$.\n- Pour tout entier $n$, ${{m}}n$ est un multiple de ${{A}}$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "A",
+					"expression": "eval:m*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "La phrase parle de tous les nombres, pas d'un seul."
+						},
+						{
+							"answer": "2",
+							"label": "Lettre non présentée",
+							"message": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+						},
+						{
+							"answer": "3",
+							"label": "Autre propriété",
+							"message": "La lettre est bien présentée, mais cette proposition dit autre chose."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle de tous les nombres : « pour tout ».",
+					"Un multiple de ${{A}}$ s'écrit ${{A}}n$, avec $n$ entier."
+				]
+			},
+			"hint": "La phrase parle-t-elle de tous les nombres, ou d'au moins un ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle de tous les nombres, pas d'un seul."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle de tous les nombres, pas d'un seul."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle de tous les nombres, pas d'un seul."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle de tous les nombres, pas d'un seul."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "4",
+				"A": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "4",
+				"A": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle de tous les nombres, pas d'un seul."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "4",
+				"A": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "4",
+				"A": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "3",
+				"A": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "3",
+				"A": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase parle de tous les nombres, pas d'un seul."
+			}
+		},
+		{
+			"description": "Lettre non présentée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "3",
+				"A": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas ce que représente la lettre : il faut le dire avant de l'utiliser."
+			}
+		},
+		{
+			"description": "Autre propriété",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "3",
+				"A": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre est bien présentée, mais cette proposition dit autre chose."
+			}
+		}
+	]
+}

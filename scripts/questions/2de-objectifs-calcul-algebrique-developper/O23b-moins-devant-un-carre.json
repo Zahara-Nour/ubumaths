@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Développer et réduire une expression : cas 2",
+	"description": "Signe moins devant un carré.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$${{c}}-({{a}}x-{{b}})^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(-a^2) != 0",
+				"(2*a*b) != 0",
+				"(c-b^2) != 0",
+				"abs(-a^2) != 1",
+				"abs(2*a*b) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a^2}}x^2{{eval:2*a*b;+}}x{{eval:c-b^2;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a^2}}x^2{{eval:-2*a*b;+}}x{{eval:c+b^2;+}}",
+							"label": "Un seul signe changé",
+							"message": "Le signe moins porte sur les trois termes du carré : développe-le entre parenthèses."
+						},
+						{
+							"answer": "{{eval:-a^2}}x^2{{eval:-2*a*b;+}}x{{eval:c-b^2;+}}",
+							"label": "Signe du double produit",
+							"message": "Le double produit change lui aussi de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde des parenthèses : ${{c}}-({{eval:a^2}}x^2-{{eval:2*a*b}}x+{{eval:b^2}})$.",
+					"Chaque terme change de signe : ${{c}}-{{eval:a^2}}x^2+{{eval:2*a*b}}x-{{eval:b^2}}$.",
+					"Le résultat est ${{eval:-a^2}}x^2{{eval:2*a*b;+}}x{{eval:c-b^2;+}}$."
+				]
+			},
+			"hint": "Développe d'abord le carré en gardant des parenthèses, puis change tous les signes."
+		},
+		{
+			"statement": "$${{c}}-({{a}}x+{{b}})^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(-a^2) != 0",
+				"(-2*a*b) != 0",
+				"(c-b^2) != 0",
+				"abs(-a^2) != 1",
+				"abs(-2*a*b) != 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a^2}}x^2{{eval:-2*a*b;+}}x{{eval:c-b^2;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a^2}}x^2{{eval:2*a*b;+}}x{{eval:c+b^2;+}}",
+							"label": "Un seul signe changé",
+							"message": "Le signe moins porte sur les trois termes du carré : développe-le entre parenthèses."
+						},
+						{
+							"answer": "{{eval:-a^2}}x^2{{eval:2*a*b;+}}x{{eval:c-b^2;+}}",
+							"label": "Signe du double produit",
+							"message": "Le double produit change lui aussi de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde des parenthèses : ${{c}}-({{eval:a^2}}x^2+{{eval:2*a*b}}x+{{eval:b^2}})$.",
+					"Chaque terme change de signe : ${{c}}-{{eval:a^2}}x^2-{{eval:2*a*b}}x-{{eval:b^2}}$.",
+					"Le résultat est ${{eval:-a^2}}x^2{{eval:-2*a*b;+}}x{{eval:c-b^2;+}}$."
+				]
+			},
+			"hint": "Développe d'abord le carré en gardant des parenthèses, puis change tous les signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5"
+			},
+			"answers": ["-4x^2+4x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5"
+			},
+			"answers": ["-4x^2-4x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur les trois termes du carré : développe-le entre parenthèses."
+			}
+		},
+		{
+			"description": "Signe du double produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5"
+			},
+			"answers": ["-4x^2-4x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit change lui aussi de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["-4x^2-12x-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["-4x^2+12x+14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur les trois termes du carré : développe-le entre parenthèses."
+			}
+		},
+		{
+			"description": "Signe du double produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["-4x^2+12x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit change lui aussi de signe."
+			}
+		}
+	]
+}

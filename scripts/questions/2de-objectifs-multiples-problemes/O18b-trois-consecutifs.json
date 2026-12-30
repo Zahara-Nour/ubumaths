@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-237"
+	},
+	"title": "Retrouver des entiers consécutifs dont on connaît la somme : cas 1",
+	"description": "Trois entiers consécutifs.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Trois entiers consécutifs ont pour somme ${{eval:3*n+3}}$.\n\nLe plus petit des trois est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..95"
+				}
+			],
+			"conditions": ["(n) - (n+1) != 0", "(n) - (n+2) != 0", "(n+1) - (n+2) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Entier du milieu",
+							"message": "C'est l'entier du milieu."
+						},
+						{
+							"answer": "{{eval:n+2}}",
+							"label": "Plus grand des trois",
+							"message": "C'est le plus grand des trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On appelle $x$ le plus petit : $x+(x+1)+(x+2)=3x+3$.",
+					"$3x+3={{eval:3*n+3}}$, donc $3x={{eval:3*n}}$ et $x={{n}}$.",
+					"Les trois entiers sont ${{n}}$, ${{eval:n+1}}$ et ${{eval:n+2}}$."
+				]
+			},
+			"hint": "Appelle $x$ le plus petit. Comment s'écrivent les deux suivants ?"
+		},
+		{
+			"statement": "Trois entiers consécutifs ont pour somme ${{eval:3*n+3}}$.\n\nLe plus grand des trois est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..95"
+				}
+			],
+			"conditions": ["(n+2) - (n+1) != 0", "(n+2) - (n) != 0", "(n+1) - (n) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Entier du milieu",
+							"message": "C'est l'entier du milieu."
+						},
+						{
+							"answer": "{{eval:n}}",
+							"label": "Plus petit des trois",
+							"message": "C'est le plus petit des trois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On appelle $x$ le plus petit : $x+(x+1)+(x+2)=3x+3$.",
+					"$3x+3={{eval:3*n+3}}$, donc $3x={{eval:3*n}}$ et $x={{n}}$.",
+					"Les trois entiers sont ${{n}}$, ${{eval:n+1}}$ et ${{eval:n+2}}$."
+				]
+			},
+			"hint": "Appelle $x$ le plus petit. Comment s'écrivent les deux suivants ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "53"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier du milieu",
+			"variationIndex": 0,
+			"variables": {
+				"n": "53"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'entier du milieu."
+			}
+		},
+		{
+			"description": "Plus grand des trois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "53"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus grand des trois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "31"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier du milieu",
+			"variationIndex": 0,
+			"variables": {
+				"n": "31"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'entier du milieu."
+			}
+		},
+		{
+			"description": "Plus grand des trois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "31"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus grand des trois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "62"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier du milieu",
+			"variationIndex": 1,
+			"variables": {
+				"n": "62"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'entier du milieu."
+			}
+		},
+		{
+			"description": "Plus petit des trois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "62"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus petit des trois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "95"
+			},
+			"answers": ["97"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier du milieu",
+			"variationIndex": 1,
+			"variables": {
+				"n": "95"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'entier du milieu."
+			}
+		},
+		{
+			"description": "Plus petit des trois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "95"
+			},
+			"answers": ["95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus petit des trois."
+			}
+		}
+	]
+}

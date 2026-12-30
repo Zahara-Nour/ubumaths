@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "2-262"
+	},
+	"title": "Développer le carré d'une somme ou d'une différence : cas 3",
+	"description": "Coefficient en fraction.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "N'utilise pas de nombre décimal.\n\n$$\\left(\\dfrac{x}{ {{k}} }-{{b}}\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["2*b != k", "b != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{x^2}{ {{eval:k^2}} }-{{eval:2*b/k}}x+{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{x^2}{ {{eval:k^2}} }+{{eval:b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						},
+						{
+							"answer": "\\frac{x^2}{ {{k}} }-{{eval:2*b/k}}x+{{eval:b^2}}",
+							"label": "Dénominateur non élevé au carré",
+							"message": "Le premier carré porte aussi sur le dénominateur."
+						},
+						{
+							"answer": "\\frac{x^2}{ {{eval:k^2}} }-{{eval:b/k}}x+{{eval:b^2}}",
+							"label": "Double produit sans le double",
+							"message": "Le produit des deux termes apparaît deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les carrés : $\\left(\\dfrac{x}{ {{k}} }\\right)^2=\\dfrac{x^2}{ {{eval:k^2}} }$ et ${{b}}^2={{eval:b^2}}$.",
+					"Le double produit : $2\\times\\dfrac{x}{ {{k}} }\\times{{b}}={{eval:2*b/k}}x$.",
+					"Le résultat est $\\dfrac{x^2}{ {{eval:k^2}} }-{{eval:2*b/k}}x+{{eval:b^2}}$."
+				]
+			},
+			"hint": "Le résultat a trois termes : les deux carrés et le double produit."
+		},
+		{
+			"statement": "N'utilise pas de nombre décimal.\n\n$$\\left(\\dfrac{x}{ {{k}} }+{{b}}\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["2*b != k", "b != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{x^2}{ {{eval:k^2}} }+{{eval:2*b/k}}x+{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{x^2}{ {{eval:k^2}} }+{{eval:b^2}}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit."
+						},
+						{
+							"answer": "\\frac{x^2}{ {{k}} }+{{eval:2*b/k}}x+{{eval:b^2}}",
+							"label": "Dénominateur non élevé au carré",
+							"message": "Le premier carré porte aussi sur le dénominateur."
+						},
+						{
+							"answer": "\\frac{x^2}{ {{eval:k^2}} }+{{eval:b/k}}x+{{eval:b^2}}",
+							"label": "Double produit sans le double",
+							"message": "Le produit des deux termes apparaît deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les carrés : $\\left(\\dfrac{x}{ {{k}} }\\right)^2=\\dfrac{x^2}{ {{eval:k^2}} }$ et ${{b}}^2={{eval:b^2}}$.",
+					"Le double produit : $2\\times\\dfrac{x}{ {{k}} }\\times{{b}}={{eval:2*b/k}}x$.",
+					"Le résultat est $\\dfrac{x^2}{ {{eval:k^2}} }+{{eval:2*b/k}}x+{{eval:b^2}}$."
+				]
+			},
+			"hint": "Le résultat a trois termes : les deux carrés et le double produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["\\frac{x^2}{ 4 }-3x+9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["\\frac{x^2}{ 4 }+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "Dénominateur non élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["\\frac{x^2}{ 2 }-3x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier carré porte aussi sur le dénominateur."
+			}
+		},
+		{
+			"description": "Double produit sans le double",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["\\frac{x^2}{ 4 }-\\frac{3}{2}x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux termes apparaît deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{x^2}{ 9 }+\\frac{4}{3}x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{x^2}{ 9 }+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit."
+			}
+		},
+		{
+			"description": "Dénominateur non élevé au carré",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{x^2}{ 3 }+\\frac{4}{3}x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier carré porte aussi sur le dénominateur."
+			}
+		},
+		{
+			"description": "Double produit sans le double",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\frac{x^2}{ 9 }+\\frac{2}{3}x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit des deux termes apparaît deux fois."
+			}
+		}
+	]
+}
