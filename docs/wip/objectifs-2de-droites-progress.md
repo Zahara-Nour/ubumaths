@@ -10,7 +10,7 @@ status: en cours (étape 2, paquets)
 
 - **État** : étape 1 finie, liste de 28 objectifs validée par David le 2026-12-30. Étape 2 en cours.
 - **Prochaine action** : étape 2 : les deux paquets, groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe « Droites et graphiques » (les groupes 1 et 2 sont validés).
+- **En attente de David** : la validation des paquets du groupe « Trouver une équation de droite » (les groupes 1 à 3 sont validés).
 - **Pièges** : le chapitre `2de-vecteurs` (autre session) a déjà « Dire si trois points sont alignés », « Dire si deux droites
   sont parallèles » (par les vecteurs) et « Trouver une coordonnée pour que… » : ne pas toucher ses modèles.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-droites`, branche `feat/objectifs-2de-droites`.
@@ -152,7 +152,7 @@ Pas pris : `4542a3e5` (méthode, reste dans sa série) ; `09f0c9ec` (30 images f
 
 Pas pris : `2b8bcfaf` (méthode, reste dans sa série) ; `ddc60d24` (second degré, chapitre des fonctions).
 
-**Droites et graphiques : PROPOSÉ le 2026-12-30, pas encore validé.** 10 modèles à créer.
+**Droites et graphiques : validé par David le 2026-12-30.** 10 modèles à créer.
 
 11. Tracer une droite avec son équation réduite
     - M'entraîner : `8d4bd94d`, O11a, O11b, O11c.
@@ -170,3 +170,27 @@ Pas pris : `2b8bcfaf` (méthode, reste dans sa série) ; `ddc60d24` (second degr
       droite horizontale ou verticale.
 
 Pas pris : `dc5d7cb6` (tracer avec un point et la pente) : ses niveaux sont ceux de 1re, sans la 2de.
+
+**Trouver une équation de droite : PROPOSÉ le 2026-12-30, pas encore validé.** 10 modèles à créer. Toute équation juste est
+acceptée, réduite ou cartésienne.
+
+15. Par deux points
+    - M'entraîner : `6e074f0e`, `8725107f` (3e et 2de, fonction affine par deux images), O15a, O15b.
+    - Me tester, à créer, même énoncé : O15a, droite oblique, pente entière ou fraction ; O15b, même abscisse ou même
+      ordonnée.
+16. Avec un point et la pente
+    - M'entraîner : `e6552232`, O16a.
+    - Me tester, à créer : O16a, pente entière ou fraction, positive ou négative.
+17. Avec un point et un vecteur directeur
+    - M'entraîner : `d8a958ba`, O17a, O17b.
+    - Me tester, à créer, même énoncé : O17a, droite oblique ; O17b, vecteur dont une coordonnée est nulle.
+18. Parallèle à une droite passant par un point
+    - M'entraîner : `e6552232` (ses variations 3 et 4), O18a, O18b, O18c.
+    - Me tester, à créer : O18a, la droite est donnée par son équation réduite ; O18b, par une équation cartésienne ;
+      O18c, par deux points.
+19. Droite parallèle à un axe
+    - M'entraîner : `7f308eb4` (sa 4e variation), O19a, O19b.
+    - Me tester, à créer : O19a, écrire l'équation (un point et l'axe) ; O19b, dans l'autre sens, dire ce qu'est la droite
+      d'équation x = k ou y = k.
+
+Pas pris : `10b57514` et `2fb4c1b9` (méthodes, restent dans leur série).
