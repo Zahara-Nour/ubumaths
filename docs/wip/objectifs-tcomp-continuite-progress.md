@@ -10,7 +10,7 @@ status: étape 2, paquets à proposer groupe par groupe
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
 - **Prochaine action** : après l'accord sur le groupe 4, proposer « Compter les solutions d'une équation f(x) = k ».
-- **En attente de David** : les paquets de « Étudier une fonction ».
+- **En attente de David** : rien.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -170,7 +170,7 @@ ln (v4) : pas pris.
     - Me tester, à créer, mêmes choix partout (f(ax + b), eᵘ, u², produit, quotient) : f(ax + b) ; eᵘ ; u² ; produit ou
       quotient. Éviter (ax + b)² et e^(ax + b) : deux formules y conviennent.
 
-**Étudier une fonction : proposé le 2026-12-30.** 4 modèles à créer. Les croissances comparées et les formes indéterminées ne sont pas au
+**Étudier une fonction : validé par David le 2026-12-30.** 4 modèles à créer. Les croissances comparées et les formes indéterminées ne sont pas au
 programme de complémentaires : les tableaux « limites comprises » de Tle spé qui en demandent une ne sont pas pris (`69167da1`,
 `efe56aa3`, `5ed0aeb0`, `c45fa77c`, `498800dc`), ni ceux qui dérivent √u (`aa458e18`, `1a82084b`).
 
