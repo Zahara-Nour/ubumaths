@@ -11,8 +11,8 @@ status: en cours, étape 2
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé fait, liste de 23 objectifs validée.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe.
-- **En attente de David** : rien.
+- **Prochaine action** : écrire la date de chaque validation à l'étape 2 ; puis créer les 6 modèles (étape 3).
+- **En attente de David** : validation des paquets du groupe « Calculer avec ln ».
 - **Pièges** : pas de croissance comparée ni de forme indéterminée en complémentaires. Beaucoup de modèles servent aussi à la
   Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
@@ -96,3 +96,97 @@ Les 10 attendus sont couverts. Approfondissements, donc jamais objectifs : 240, 
 - Ajouté : 11, nombre d'essais. Le chapitre « loi binomiale » vient avant ln et ne l'a pas ; `4ee9a359` est déjà dans la
   série « Seuils · Problèmes ».
 - 21 et 22 : seulement des fonctions dont les limites se trouvent sans forme indéterminée.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Proposés le 2026-12-30, variations lues ; chaque groupe porte sa date de validation. Les
+« cas N » viennent des objectifs de Tle spé, niveau Tle spé seulement : repris tels quels. 6 modèles à créer en tout.
+
+**Calculer avec ln : à valider.** Rien à créer.
+
+1. Valeur exacte, ln et exponentielle
+   - M'entraîner : `1a57c0a4`.
+   - Me tester : `630a64b6` (logarithme d'une exponentielle), `e2d18503` (exponentielle d'un logarithme).
+2. Exprimer en fonction de logarithmes donnés
+   - M'entraîner : `ffd5c051`, `d895cd63` (quelle propriété).
+   - Me tester : `a262ac8c` (entier), `8113cf87` (quotient, inverse), `ddfd1528` (racine carrée).
+3. Un seul logarithme
+   - M'entraîner : `ffd5c051`, `8351767b`, `76b8d363`.
+   - Me tester : `8351767b` (nombres), `76b8d363` (avec x), `841bba2a` (avec un entier seul).
+4. Comparer, signe
+   - M'entraîner : `86c59a05`.
+   - Me tester : `a165b3c6` (comparer), `5e07e8ad` (signe).
+
+**Résoudre une équation ou une inéquation : à valider.** Rien à créer. `39162961`, `0fd649ce`, `37d08368` et `038b23bb` (regrouper des
+exponentielles) ne sont pas pris : ln n'y sert pas, et le chapitre « continuité » les a déjà.
+
+5. Équation avec une exponentielle
+   - M'entraîner : `66f033c1`.
+   - Me tester : `6899f581` (k > 0), `fd844501` (aucune solution).
+6. Équation avec des logarithmes
+   - M'entraîner : `d3301f2d` (v3 et v4 sur l'exponentielle), `6db86c85` (étapes).
+   - Me tester : `91e0d2ba` (ln(ax + b) = c), `221032cf` (ln A = ln B), `c8b5923d` (somme, une racine à écarter).
+7. Inéquation avec une exponentielle
+   - M'entraîner : `f0a6ec4e`, `14036c68`.
+   - Me tester : `a8bcf0ce` (k > 0), `44869432` (toujours ou jamais vraie).
+8. Inéquation avec des logarithmes
+   - M'entraîner : `14036c68`, `80c48f6c` (le sens change-t-il).
+   - Me tester : `e87fcf36` (comparé à un nombre), `08e981de` (ln A < ln B).
+
+**Trouver un seuil ou une durée : à valider.** 1 modèle à créer.
+
+9. Plus petit entier n
+   - M'entraîner : `f1963ef2`, `a9e704c1` (étapes).
+   - Me tester : `8f9dfa41` (0 < q < 1), `f2d8be1a` (q > 1).
+10. Évolution à taux fixe
+    - M'entraîner : `4f1e938f`.
+    - Me tester : `91a6437f` (baisse), `245c57b7` (hausse).
+11. Nombre d'essais
+    - M'entraîner : `4ee9a359` (v4 en Python), et le modèle neuf.
+    - Me tester, à créer : plus petit n pour « au moins un succès », en situation, p donné en pourcentage, en décimal ou par
+      « une chance sur 6 ».
+12. Durée dans une évolution exponentielle
+    - M'entraîner : `28ede1b8`, `28359b03`.
+    - Me tester : `582ace10` (doublement, demi-vie), `140e6b23` (seuil avec une constante).
+
+**Courbe et limites : à valider.** 1 modèle à créer.
+
+13. Ensemble de définition
+    - M'entraîner : `a6e58402`.
+    - Me tester : `15d8787b` (affine), `9c5767dd` (trinôme), `e1f204bc` (deux conditions).
+14. Reconnaître la courbe
+    - M'entraîner : `74b103a8`, `490df4cd`, `2a99fcc6`.
+    - Me tester : `490df4cd` (de l'expression à la courbe), `2a99fcc6` (de la courbe à l'expression).
+15. De la courbe de l'exponentielle à celle de ln
+    - M'entraîner : `9ad36217`.
+    - Me tester : `b0da9c6d` (point symétrique), `8fc6d049` (lire ln k).
+16. Limite
+    - M'entraîner : `99326dee`, `a6b6db45`, `e49adb14`.
+    - Me tester : `5bb28134` (en 0), `74dd9b90` (en +∞) ; **à créer** : ln d'une fonction, sans forme indéterminée.
+      `f4b4d7cd` n'est pas pris : sa v0, ln((ax + b)/(cx + d)) en +∞, en demande une.
+
+**Dériver et étudier une fonction : à valider.** 4 modèles à créer. `7f13ca89` n'est pas pris (v4 : limite de (ln x)/x admise, puis à
+factoriser), ni `056f5460`, `4711d0ab`, `7f3df268`, `f0d26ea3`, `10d80473` (croissances comparées).
+
+17. Somme, produit, quotient
+    - M'entraîner : `9de80159`, `723779c8`.
+    - Me tester : `d69ee6e9` (somme), `f8f3e84a` (produit), `2b21ecee` (quotient).
+18. ln(u(x))
+    - M'entraîner : `ae42147e`, `00290647` (quelle formule).
+    - Me tester : `bfcb67fa` (affine), `f46fe41a` (trinôme, exponentielle).
+19. Tangente
+    - M'entraîner et Me tester : `8c7f5a60` (avec ln x), `4641a239` (ln(u(x))).
+20. Tableau de variations
+    - M'entraîner : `447167a7` (étapes).
+    - Me tester : `a3ea9303` (ax + b + k ln x), `4d583cfa` (produit, quotient, carré), `151fdfda` (ln d'un trinôme).
+21. Tableau complet, limites comprises
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer : fonction monotone, comme 2x + 1 + 3 ln x ; fonction qui change de sens, comme (ln x)² − 4 ou
+      ln(9 − x²).
+22. Nombre de solutions de f(x) = k
+    - M'entraîner : `2491dd75`, et les deux modèles neufs.
+    - Me tester, à créer : fonction monotone sur ]0 ; +∞[ ; fonction qui change de sens sur un intervalle [a ; b], comme
+      x − 3 ln x sur [1 ; 10].
+23. Maximum ou minimum d'une grandeur
+    - M'entraîner : `58845f60`.
+    - Me tester : `4156508b` (ax + b + k ln x), `13c40343` (produit ou quotient).
