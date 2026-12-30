@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 18 objectifs **proposée**, pas encore validée.
-- **Prochaine action** : après la validation de la liste, proposer les paquets, groupe par groupe (étape 2 du skill).
-- **En attente de David** : valider la liste (étape 1).
+- **État** : relevé en prod fait, liste de 18 objectifs validée ; paquets en cours, groupe par groupe.
+- **Prochaine action** : proposer les paquets, groupe par groupe (étape 2 du skill).
+- **En attente de David** : valider les paquets (étape 2).
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique`.
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 - 9 points du programme : 8 attendus, 1 approfondissement (démonstration TCOMP-307).
 - 13 séries : [`T_COMP-geometrique.json`](../../scripts/series/chapitres/T_COMP-geometrique.json).
 
-## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Reconnaître et représenter une loi géométrique**
 
@@ -74,3 +74,30 @@ Les 8 points attendus ont chacun au moins un objectif. Sans objectif :
 
 - la démonstration TCOMP-307 : approfondissement ; sa série reste ;
 - la simulation en Python : aucun point relié au chapitre n'en parle (même choix qu'à la loi binomiale) ; sa série reste.
+
+## Étape 2 : les deux paquets de chaque objectif
+
+vN = variation N du modèle publié, comptée à partir de 1.
+
+**Reconnaître et représenter une loi géométrique : proposé le 2026-12-30, à valider.** 12 modèles neufs.
+
+1. Dire si une variable aléatoire suit une loi géométrique, et donner son paramètre
+   - M'entraîner : `ea8d7ae6`, `b19062d4`.
+   - Me tester, **3 à créer**, même question et mêmes choix (oui, de paramètre p ; oui, de paramètre 1 − p ; non, les épreuves ne
+     sont pas identiques et indépendantes ; non, X n'est pas le rang du premier succès) : loi géométrique ; tirage sans remise ou
+     probabilité qui change ; X compte les échecs, ou le nombre d'essais est limité.
+2. Choisir entre une loi binomiale, une loi géométrique ou aucune des deux
+   - M'entraîner : `9d72f1fa`, `30b597c3`.
+   - Me tester, **3 à créer**, même question et mêmes choix : binomiale ; géométrique ; aucune des deux.
+3. Traduire une phrase par une notation
+   - M'entraîner : `592249c4`, `3bd19f82`, `9c04693a` (1re spé et techno) ; « quelle notation ? » sur un temps d'attente, avec coup
+     de pouce (**à créer**).
+   - Me tester, **2 à créer**, sur un temps d'attente : « plus de 3 essais », « au moins 3 essais », « les 3 premiers essais
+     échouent » ; « au plus 3 essais », « moins de 3 essais ».
+4. Reconnaître le diagramme en bâtons d'une loi géométrique
+   - M'entraîner : `162adccd`.
+   - Me tester, **1 à créer** : trois diagrammes numérotés (géométrique ; en cloche ; décroissant, mais sans rapport constant),
+     l'élève donne le numéro.
+5. Lire le diagramme en bâtons d'une loi géométrique
+   - M'entraîner : `162adccd`.
+   - Me tester, **2 à créer** : trouver p ; calculer une probabilité comme P(X ≤ 2) ou P(X > 2).
