@@ -8,13 +8,16 @@ status: étape 3, modèles neufs
 
 ## Reprendre ici
 
-- **État** : étape 3. Les 27 modèles neufs sont écrits (`scripts/questions/tcomp-objectifs-suites-*/`, générateur
-  `docs/wip/questions/objectifs-tcomp-suites.py`), specs vertes, tous joués à l'écran en local. Pas encore en prod.
-- **Prochaine action** : brouillons créés en prod par David, ids commités, migration de rangement, relecture.
-- **En attente de David** : lancer `create-questions --publier` sur les cinq dossiers (commande donnée dans la session).
+- **État** : étape 3. Les 27 modèles neufs sont en prod, en brouillon, rangés et tagués (#4900, #4902, migration
+  `20261230154731` appliquée, 27/27 vérifiés en base le 2026-12-30).
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger les « À revoir », simuler
+  `publier-lot.ts` sur les cinq dossiers `scripts/questions/tcomp-objectifs-suites-*`, David publie ; puis étape 4
+  (`scripts/objectifs/chapitres/T_COMP-suites.json`).
+- **En attente de David** : relire les 27 modèles, tous ici :
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~bfe69202-e5bb-4f9b-9f5e-6ce92f176542`
 - **Pièges** : une fois les ids écrits, ne plus relancer le générateur sans vérifier qu'il les garde ; la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
   positive seulement ; limites en approche intuitive, sans définition.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-suites`, branche `feat/objectifs-tcomp-suites`.
+- **Worktree** : retiré au merge ; en ouvrir un neuf depuis `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Voisins : [Tle spé](../archive/wip/objectifs-tspe-suites-progress.md),
 [1re spé](../archive/wip/objectifs-1spe-suites-progress.md).
