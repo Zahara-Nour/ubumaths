@@ -9,8 +9,8 @@ status: étape 2, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : après l'accord sur le groupe 2, proposer « Dériver une fonction composée » (déjà préparé plus bas).
-- **En attente de David** : les paquets de « Calculer avec l'exponentielle ».
+- **Prochaine action** : après l'accord sur le groupe 3, proposer « Étudier une fonction ».
+- **En attente de David** : les paquets de « Dériver une fonction composée ».
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -130,7 +130,7 @@ objectifs de Tle spé, niveau Tle spé seulement : repris tels quels. `072cd561`
    - Me tester : `8c483ac4` (grandeur qui se stabilise, exponentielle) ; **à créer** : quotient (coût moyen a + b/x, dilution
      a/(x + b)), sans forme indéterminée. `36f62529` (Tle spé) n'est pas pris : ses v3 et v4 en demandent une.
 
-**Calculer avec l'exponentielle : proposé le 2026-12-30.** 2 modèles à créer. Les « cas N » viennent des objectifs de 1re spé, niveau
+**Calculer avec l'exponentielle : validé par David le 2026-12-30.** 2 modèles à créer. Les « cas N » viennent des objectifs de 1re spé, niveau
 1re spé seulement.
 
 7. Une seule exponentielle
@@ -149,7 +149,7 @@ objectifs de Tle spé, niveau Tle spé seulement : repris tels quels. `072cd561`
     - Me tester : `eddda353` (eᵘ et eᵛ), `446314a5` (1, e, 1/e), `6868caaa` (toujours ou jamais vraie) ; **à créer** :
       regrouper avant de résoudre (tiré de `038b23bb`).
 
-**Dériver une fonction composée : préparé le 2026-12-30, à proposer.** 8 modèles à créer. Le programme ne demande que f(ax + b), eᵘ et
+**Dériver une fonction composée : proposé le 2026-12-30.** 8 modèles à créer. Le programme ne demande que f(ax + b), eᵘ et
 u² : `d6f12662`, `7dd11c4a` et les quatre « Choisir la formule… » de Tle spé (√u, uⁿ) ne sont pas pris. `9eec2c3e` a une variation avec
 ln (v4) : pas pris.
 
