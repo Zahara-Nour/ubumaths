@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : liste des 23 objectifs validée ; paquets du groupe 1 en préparation.
-- **Prochaine action** : inventaire des modèles publiés et paquets du groupe 1 (étape 2 de la skill).
-- **En attente de David** : rien.
+- **État** : liste des 23 objectifs validée ; paquets du groupe 1 proposés, pas encore validés.
+- **Prochaine action** : après la validation, inventaire et paquets du groupe 2 (étape 2 de la skill).
+- **En attente de David** : la validation des paquets du groupe 1.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-variations-extremums`, `feat/objectifs-2de-variations-extremums`.
 
@@ -85,3 +85,35 @@ Démarche : skill `/objectifs-chapitre`.
   comme dans les autres chapitres) ; 361 et 362, approfondissements.
 - Le n° 21 ne vient d'aucun point du chapitre ; il reprend la série « Équations et inéquations f(x) = k · Problèmes ».
 - Le n° 18 recoupe la série « Signe de mx + p » de « tableaux de signes », plus tard dans l'année ; le point 352 le demande ici.
+
+## Étape 2 : les deux paquets
+
+Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
+
+**Variations et tableau de variations : proposé le 2026-12-30, PAS validé.** 11 modèles à créer.
+
+1. Lire sur une courbe où une fonction est croissante, décroissante
+   - M'entraîner : `93bc8b5e`, O1a, O1b.
+   - Me tester, à créer, l'élève écrit les intervalles : O1a, un changement de sens ; O1b, deux changements de sens.
+2. Dresser le tableau de variations à partir de la courbe
+   - M'entraîner : `7f82d15a`, O2a, O2b.
+   - Me tester, à créer, tout est à remplir : O2a, un changement de sens ; O2b, deux changements de sens.
+3. Lire un tableau de variations
+   - M'entraîner : `9e35f8ba`, O3a.
+   - Me tester : `9e35f8ba` (un intervalle et une image) ; à créer, O3a : cocher les phrases vraies (ensemble de
+     définition, sens de variation, images ; pièges : images prises pour des abscisses).
+4. Reconnaître la courbe d'un tableau
+   - M'entraîner : `3810a06c`, O4a.
+   - Me tester, à créer : O4a, une courbe à choisir parmi quatre (sens inversé, mauvaise abscisse, mauvaise valeur).
+5. Comparer deux images avec un tableau
+   - M'entraîner : `852e04db`, O5a à O5c.
+   - Me tester, à créer, même énoncé et mêmes choix : O5a, les deux nombres dans un même intervalle ; O5b, dans deux
+     intervalles, le tableau permet de conclure ; O5c, on ne peut pas savoir.
+6. Trouver les variations avec la calculatrice
+   - M'entraîner : `69330e26` (tableau de valeurs déjà donné), O6a, O6b.
+   - Me tester, à créer, seule la formule est donnée : O6a, un changement de sens ; O6b, deux changements de sens.
+
+- Les 6 modèles publiés ne servent qu'aux séries de ce chapitre (et `3810a06c` à une ancienne série de relecture).
+- Pas dans « Me tester » : `93bc8b5e` (choix, et une variation sans courbe) ; `7f82d15a` (une variation sur deux est un choix) ;
+  `3810a06c` (une variation sur trois part de la courbe) ; `852e04db` (un seul des trois cas serait tiré).
+- Pas pris : `4f887f53` et `275cb665`, sur les fonctions de référence.
