@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : proposer les paquets du groupe « Fréquences et simulations ».
-- **En attente de David** : rien.
+- **Prochaine action** : après la validation, les paquets du groupe « Probabilités conditionnelles ».
+- **En attente de David** : valider les paquets du groupe « Fréquences et simulations ».
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -132,3 +132,36 @@ Les modèles neufs vont dans les deux paquets ; leur coup de pouce n'est vu que 
 
 Écartés, ils restent dans leurs séries : `78dcb478` (mêle 1 et des calculs de 6e), `52796a6c` (mêle 2, un effectif à retrouver
 et une comparaison d'urnes ; sert en Terminale), `776c4918` (A privé de B), `0a1ff14f` (cardinal d'une réunion).
+
+**Fréquences et simulations : proposé le 2026-12-30, pas encore validé.** 14 modèles à créer.
+
+6. Estimer une probabilité à partir de résultats observés
+   - M'entraîner : `302655b9` (3e), `84f79eda` (3e), et les deux modèles neufs.
+   - Me tester, à créer : effectifs donnés, fréquence à calculer (erreurs : effectif recopié, une chance sur deux) ; plusieurs
+     séries d'essais, garder la plus longue.
+7. Prévoir environ combien de fois un évènement se produira
+   - M'entraîner : les deux modèles neufs.
+   - Me tester, à créer : la probabilité se calcule (dé, urne) ; elle s'estime d'abord par une fréquence.
+8. Ce qu'on peut prévoir, ou non, sur un grand nombre de répétitions
+   - M'entraîner : `7953dcfc`, et les deux modèles neufs.
+   - Me tester, à créer : retrouver la fréquence qui vient de la plus longue série ; choisir l'affirmation juste (erreurs :
+     fréquence égale à la probabilité, pièce qui « se rattrape », dé jugé truqué trop vite).
+9. Quelle expérience simule une fonction Python
+   - M'entraîner : `57d6c759` (3e), et les deux modèles neufs.
+   - Me tester, à créer : choisir l'expérience simulée ; donner la probabilité que la fonction renvoie une valeur (`randint`,
+     `random`).
+10. Écrire une fonction qui simule une expérience
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer, programme à compléter : avec `randint` et une condition ; avec `random` et une probabilité donnée.
+11. Écrire une fonction qui répète et renvoie une fréquence
+    - M'entraîner : `1ade63d6`, et les deux modèles neufs.
+    - Me tester, à créer, programme à compléter : l'expérience est écrite dans la boucle ; elle est dans une autre fonction, à
+      appeler.
+12. De quel nombre s'approche la fréquence d'une simulation
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer : un seul tirage par tour ; deux tirages par tour (deux dés, deux pièces).
+
+Écartés, ils restent dans leurs séries : `6f76aeac` (moitié 6, moitié 7), `92efdd46` (mêle 10, un gain total et une boucle
+`while` ; sert en Terminale complémentaire), `82607a3c` (moyenne, effectif, maximum), `c7928fc7` (3e, mêle 9 et 12),
+`478b0a73` et `b13443bb` (vrai ou faux de cours). `302655b9`, `84f79eda`, `57d6c759` (3e) et `7953dcfc` (1re techno) servent
+ailleurs : ne pas y toucher.
