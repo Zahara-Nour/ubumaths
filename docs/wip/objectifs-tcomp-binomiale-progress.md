@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 et 2 validés, groupe 3 proposé ; ensuite le groupe 4.
-- **En attente de David** : validation des paquets du groupe 3.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 à 3 validés, proposer le groupe 4.
+- **En attente de David** : rien.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -157,7 +157,7 @@ neufs.
     - Me tester, rien à créer : `cfa45942` (« exactement un »), `22ed9bcd` (« au moins un ») (Tle spé), trois probabilités
       différentes. La même épreuve répétée est testée aux n° 16 et 17.
 
-**Coefficients binomiaux et loi binomiale : proposé le 2026-12-30, pas encore validé.** 1 modèle neuf. Le calcul de coefficients
+**Coefficients binomiaux et loi binomiale : validé par David le 2026-12-30** (modèles de Tle spé et techno compris). 1 modèle neuf. Le calcul de coefficients
 par les factorielles (`9cdc25f2`, `68d53698`, Tle spé) n'est pas pris : hors du programme de ce niveau.
 
 12. Compter les chemins qui donnent k succès dans un arbre
