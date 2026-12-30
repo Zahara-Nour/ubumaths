@@ -10,7 +10,7 @@ status: en cours (étape 2, paquets)
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
 - **Prochaine action** : proposer les paquets du groupe « Calculer avec des vecteurs », puis des quatre suivants (groupe 1 validé).
-- **En attente de David** : rien.
+- **En attente de David** : la validation des paquets du groupe « Calculer avec des vecteurs ».
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -133,3 +133,26 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
      leurs points.
 
 `8d099a87` et `da5554a9` servent aussi à la Préparation de Tle spé, `51192dc4` et `1422eeb1` aussi : rien à y modifier.
+
+**Calculer avec des vecteurs : proposé le 2026-12-30, à valider.** 12 modèles à créer.
+
+7. Simplifier une somme avec la relation de Chasles
+   - M'entraîner : `1191f8d2` (3e), `d157dfb2` (3e), O7a à O7c.
+   - Me tester, à créer, même énoncé (« Simplifie ») : O7a, somme de deux ou trois vecteurs à remettre dans l'ordre ; O7b, avec
+     une différence, comme AB − CB ; O7c, une somme égale au vecteur nul.
+8. Exprimer un vecteur en fonction de deux autres, par le calcul
+   - M'entraîner : O8a, O8b, O8e (aucun modèle publié du plan ne le fait).
+   - Me tester, à créer, l'élève complète les deux coefficients : O8a, un point sur un côté d'un triangle ou au milieu d'un côté
+     d'un parallélogramme (AM en fonction de AB et AC) ; O8b, un vecteur MN entre deux points ainsi définis. O8e, pas à pas :
+     à créer, « M'entraîner » seulement.
+9. Traduire « I est le milieu de [AB] »
+   - M'entraîner : `37a1b7ab`, O9a, O9b.
+   - Me tester, à créer : O9a, « coche toutes les égalités qui veulent dire que I est le milieu de [AB] » (pièges : sens,
+     égalité de longueurs) ; O9b, compléter le nombre, lettres changées et coefficients négatifs compris.
+10. Reconnaître un alignement ou des droites parallèles
+    - M'entraîner : O10a à O10d (aucun modèle publié ne pose cette question).
+    - Me tester, à créer, même question et mêmes choix (points alignés, droites parallèles, on ne peut rien dire) : O10a, un
+      point commun (AB = 3 AC) ; O10b, quatre points (AB = −2 CD) ; O10c, une égalité de longueurs, qui ne prouve rien. O10d,
+      une égalité à transformer d'abord : à créer, « M'entraîner » seulement.
+
+Pas pris : `89f3b8dd` et `35f4b5cb` (3e, questions de méthode), `d4db2207` et `6bd8366f` (approfondissements).
