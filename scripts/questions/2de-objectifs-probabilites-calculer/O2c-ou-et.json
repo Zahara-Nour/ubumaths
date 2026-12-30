@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. On note $A$ l'évènement « le numéro est pair » et $B$ l'évènement « le numéro est supérieur ou égal à ${{s}}$ ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'évènement « $A$ ou $B$ » est $?$.",
+			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. On note $A$ l'évènement « le numéro est pair » et $B$ l'évènement « le numéro est supérieur ou égal à ${{s}}$ ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que $A$ ou $B$ se réalise est $?$.",
 			"variables": [
 				{
 					"name": "h",
@@ -93,7 +93,7 @@
 			"hint": "« Ou » : le numéro est dans $A$, dans $B$, ou dans les deux. Compte chaque numéro une seule fois."
 		},
 		{
-			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. On note $A$ l'évènement « le numéro est pair » et $B$ l'évènement « le numéro est supérieur ou égal à ${{s}}$ ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'évènement « $A$ et $B$ » est $?$.",
+			"statement": "On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ à ${{n}}$. On note $A$ l'évènement « le numéro est pair » et $B$ l'évènement « le numéro est supérieur ou égal à ${{s}}$ ». Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que $A$ et $B$ se réalisent tous les deux est $?$.",
 			"variables": [
 				{
 					"name": "h",

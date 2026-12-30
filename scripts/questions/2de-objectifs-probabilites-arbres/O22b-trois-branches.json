@@ -76,7 +76,7 @@
 			"hint": "Combien vaut la somme des probabilités des branches qui partent d'un même point ?"
 		},
 		{
-			"statement": "Un lycéen est en Seconde ($S$) ou non. Il vient à pied ($M$), en bus ($B$) ou à vélo ($V$).\n\n```probtree\nS:0.{{a}}\n  M:0.{{b}}\n  B:?\n  V:0.{{c}}\n\\overline{S}:0.{{eval:10-a}}\n  M:0.{{g}}\n  B:0.{{h}}\n  V:0.{{eval:10-g-h}}\n```\n\nRéponds par un nombre décimal.\n\n$P_S(B)=?$",
+			"statement": "On choisit un lycéen au hasard. On note $S$ « il est en Seconde », $M$ « il vient à pied », $B$ « il vient en bus » et $V$ « il vient à vélo ».\n\n```probtree\nS:0.{{a}}\n  M:0.{{b}}\n  B:?\n  V:0.{{c}}\n\\overline{S}:0.{{eval:10-a}}\n  M:0.{{g}}\n  B:0.{{h}}\n  V:0.{{eval:10-g-h}}\n```\n\nRéponds par un nombre décimal.\n\n$P_S(B)=?$",
 			"variables": [
 				{
 					"name": "a",

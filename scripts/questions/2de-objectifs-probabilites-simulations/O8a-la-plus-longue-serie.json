@@ -59,7 +59,7 @@
 			"hint": "Plus les essais sont nombreux, plus la fréquence est, en général, proche de la probabilité."
 		},
 		{
-			"statement": "Une urne contient $3$ boules rouges et $7$ boules vertes. On tire une boule, on la remet, et on recommence. Trois séries ont été faites : $10$, $300$ et $30\\,000$ tirages.\n\nQuelle fréquence du rouge vient, selon toute vraisemblance, des $30\\,000$ tirages ?\n\n```choix\n- $0{,}30{{a}}$\n- $0{,}3{{b}}$\n- $0{,}{{c}}$\n```",
+			"statement": "Une urne contient $3$ boules rouges et $7$ boules vertes. On tire une boule, on la remet, et on recommence. Trois séries ont été faites : $10$, $300$ et $30\\,000$ tirages.\n\nQuelle fréquence du rouge vient, selon toute vraisemblance, de la série de $30\\,000$ ?\n\n```choix\n- $0{,}30{{a}}$\n- $0{,}3{{b}}$\n- $0{,}{{c}}$\n```",
 			"variables": [
 				{
 					"name": "a",

@@ -135,7 +135,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Un succès a lieu quand le dé ne donne pas ${{m}}$ : $5$ faces sur $6$.",
+					"Un succès a lieu quand le dé ne donne pas ${{m}}$. Cela fait $5$ faces sur $6$.",
 					"`f(n)` est une fréquence, proche de la probabilité $\\dfrac56$."
 				]
 			},

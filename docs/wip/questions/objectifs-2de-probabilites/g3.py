@@ -131,7 +131,7 @@ COLONNE = 'Tu as divisé par le total de la colonne : l\'élève est choisi parm
 def cellule(texte, x, ligne, colonne, autre, message, etape):
     n = '(a+b+c+d)'
     return lecture(texte, '{{eval:%s/%s}}' % (x, n), [err('{{eval:%s/(%s)}}' % (x, ligne), 'Divisé par le total de la ligne', LIGNE), err('{{eval:%s/(%s)}}' % (x, colonne), 'Divisé par le total de la colonne', COLONNE), err('{{eval:(%s)/%s}}' % (autre, n), 'Mauvaises cases', message)],
-                   [etape, '${{%s}}$ élèves sur ${{eval:a+b+c+d}}$ : la probabilité est $\\dfrac{ {{%s}} }{ {{eval:a+b+c+d}} }{{if:gcd(%s,a+b+c+d)>1|={{eval:%s/%s}}|}}$.' % (x, x, x, x, n)], ['(%s) - (%s) != 0' % (ligne, colonne)])
+                   [etape, '${{%s}}$ élèves sur ${{eval:a+b+c+d}}$ conviennent. Probabilité : $\\dfrac{ {{%s}} }{ {{eval:a+b+c+d}} }{{if:gcd(%s,a+b+c+d)>1|={{eval:%s/%s}}|}}$.' % (x, x, x, x, n)], ['(%s) - (%s) != 0' % (ligne, colonne)])
 
 
 TROP = 'Tu as compté trop d\'élèves : les deux conditions doivent être vraies à la fois.'

@@ -91,11 +91,11 @@ CARTES = 'On tire au hasard une carte parmi ${{n}}$ cartes numérotées de $1$ �
 VC = [var('h', '5..12'), var('n', 'eval:2*h'), var('s', '4..20'), var('u', 'eval:n-s+1'), var('c', 'eval:h-floor((s-1)/2)')]
 CC = ['u > 2', 'c > 1', 's > 3'] + distinctes('h+u-c', 'h+u', 'c', 'u', 'n') + ['h != u', 'h != c']
 modele('O2c-ou-et', 'Calculer une probabilité quand les issues ont la même chance : cas 3', '« A ou B », « A et B » : des issues communes.', EQUI, '2-500',
-       [variation(CARTES + 'La probabilité de l\'évènement « $A$ ou $B$ » est $?$.', VC,
+       [variation(CARTES + 'La probabilité que $A$ ou $B$ se réalise est $?$.', VC,
                   [case('{{eval:(h+u-c)/n}}', [err('{{eval:(h+u)/n}}', 'Issues communes comptées deux fois', DEUX_FOIS), err('{{eval:c/n}}', 'Et au lieu de ou', 'Tu as compté les numéros qui sont dans A et dans B : ici, il suffit d\'être dans l\'un des deux.'), err('{{eval:u/n}}', 'B seulement', 'Ajoute les numéros pairs plus petits que la borne.')])],
                   ['Il y a ${{h}}$ numéros pairs et ${{u}}$ numéros supérieurs ou égaux à ${{s}}$. Parmi eux, ${{c}}$ sont dans les deux à la fois.', 'Numéros qui conviennent : ${{h}}+{{u}}-{{c}}={{eval:h+u-c}}$.', 'La probabilité est $\\dfrac{ {{eval:h+u-c}} }{ {{n}} }{{if:gcd(h+u-c,n)>1|={{eval:(h+u-c)/n}}|}}$.'],
                   '« Ou » : le numéro est dans $A$, dans $B$, ou dans les deux. Compte chaque numéro une seule fois.', CC),
-        variation(CARTES + 'La probabilité de l\'évènement « $A$ et $B$ » est $?$.', VC,
+        variation(CARTES + 'La probabilité que $A$ et $B$ se réalisent tous les deux est $?$.', VC,
                   [case('{{eval:c/n}}', [err('{{eval:(h+u-c)/n}}', 'Ou au lieu de et', 'Tu as compté les numéros qui sont dans A ou dans B : ici, il faut être dans les deux.'), err('{{eval:u/n}}', 'B seulement', 'Le numéro doit aussi être pair.'), err('{{eval:h/n}}', 'A seulement', 'Le numéro doit aussi atteindre la borne.')])],
                   ['On compte les numéros pairs supérieurs ou égaux à ${{s}}$ : il y en a ${{c}}$.', 'La probabilité est $\\dfrac{ {{c}} }{ {{n}} }{{if:gcd(c,n)>1|={{eval:(c)/n}}|}}$.'], '« Et » : le numéro doit être dans $A$ et dans $B$ à la fois.', CC),
         variation('Dans une classe de ${{n}}$ élèves, ${{a}}$ font du sport, ${{b}}$ font de la musique et ${{c}}$ font les deux. On choisit un élève au hasard. ' + FORME + '\n\nLa probabilité qu\'il fasse du sport ou de la musique est $?$.',

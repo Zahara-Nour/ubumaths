@@ -71,7 +71,7 @@ ETAPES = ['Les deux groupes : ${{p}}\\,\\%$ de $10\\,000$, soit ${{eval:100*p}}$
 modele('O27a-test-medical', 'Construire le tableau d\'effectifs d\'un test : cas 1', 'Test médical : sensibilité et spécificité données.', INVERSION, '2-400',
        [variation('Une maladie touche ${{p}}\\,\\%$ d\'une population. La sensibilité d\'un test est ${{s}}\\,\\%$ et sa spécificité est ${{t}}\\,\\%$. On imagine $10\\,000$ personnes testées.\n\n' + test(True) + '\n\nComplète le tableau.\n\nMalades au test positif : $?$\n\nNon malades au test positif : $?$\n\nTotal des tests positifs : $?$', VARS,
                   cases('les malades', 'les non malades', 'les tests positifs', 'les tests négatifs', 'Ce sont les non malades au test négatif : la spécificité compte les tests négatifs.'),
-                  ETAPES + ['Malades au test positif : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$.', 'Non malades au test positif : $100-{{t}}={{eval:100-t}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$.', test()], H27, CONDS)],
+                  ETAPES + ['Malades au test positif : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$.', 'Non malades au test positif : $100-{{t}}={{eval:100-t}}$, donc ${{eval:100-t}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$.', test()], H27, CONDS)],
        [{'p': 2, 's': 95, 't': 90}], delay=180)
 MSG = dict(li=('Fraudes', 'Honnêtes'), co=('Alerte', 'Rien'), coin='Achats \\ Logiciel')
 modele('O27b-autre-situation', 'Construire le tableau d\'effectifs d\'un test : cas 2', 'Alerte, contrôle : le pourcentage d\'alertes à tort est donné.', INVERSION, '2-400',

@@ -38,7 +38,7 @@ def branche(x, depart, arrivee, phrases, erreurs, etape, conditions=()):
 
 modele('O21b-en-situation', 'Dire quelle probabilité est écrite sur une branche : cas 2', 'Choisir la phrase juste, en situation.', ARBRES, '2-398',
        [branche('b', '$F$', '$C$', ['${{b}}0\\,\\%$ des filles font de la compétition.', '${{b}}0\\,\\%$ des adhérents sont des filles qui font de la compétition.', '${{b}}0\\,\\%$ des adhérents en compétition sont des filles.', '${{b}}0\\,\\%$ des adhérents font de la compétition.'], {1: ET, 2: INVERSE, 3: TOUS},
-                'La branche part de $F$ : parmi les filles, ${{b}}0\\,\\%$ font de la compétition. C\'est $P_F(C)$.'),
+                'La branche part de $F$ : parmi les filles, ${{b}}0\\,\\%$ font de la compétition. La branche porte donc $P_{F}(C)$, soit ${{eval:b/10;d}}$ ici.'),
         branche('10-c', '$G$', '$\\overline{C}$', ['${{eval:100-10*c}}\\,\\%$ des garçons ne font pas de compétition.', '${{eval:100-10*c}}\\,\\%$ des adhérents sont des garçons sans compétition.', '${{eval:100-10*c}}\\,\\%$ des adhérents sans compétition sont des garçons.', '${{eval:100-10*c}}\\,\\%$ des garçons font de la compétition.'],
                 {1: ET, 2: INVERSE, 3: 'La barre désigne le contraire : ces garçons ne font pas de compétition.'},
                 'La branche part de $G$ : parmi les garçons, ${{eval:100-10*c}}\\,\\%$ ne font pas de compétition. C\'est $P_G(\\overline{C})$.', ['c != 5']),
@@ -56,7 +56,7 @@ modele('O22b-trois-branches', 'Trouver la probabilité qui manque sur une branch
                   + '\n\n' + DECIMAL + '\n\n$P(C)=?$', [var('a', '11..49'), var('b', '11..39'), var('r', '1..9'), var('s', '1..9'), var('t', '1..9')],
                   [case('{{eval:(100-a-b)/100;d}}', [err('{{eval:(a+b)/100;d}}', 'Somme donnée', SOMME), err('{{eval:(100-b)/100;d}}', 'Une branche oubliée', UNE), err('1/3', 'Une marque sur trois', 'Les trois marques n\'ont pas la même probabilité : l\'arbre le montre.')])],
                   ['Trois branches partent de la racine : la somme de leurs probabilités est égale à $1$.', '$P(C)=1-{{eval:a/100;d}}-{{eval:b/100;d}}={{eval:(100-a-b)/100;d}}$.'], H22, ['a+b != 50', 'mod(a,10) != 0', 'mod(b,10) != 0']),
-        variation('Un lycéen est en Seconde ($S$) ou non. Il vient à pied ($M$), en bus ($B$) ou à vélo ($V$).\n\n' + arbre([('S', '0.{{a}}', [('M', '0.{{b}}'), ('B', '?'), ('V', '0.{{c}}')]), ('\\overline{S}', '0.{{eval:10-a}}', [('M', '0.{{g}}'), ('B', '0.{{h}}'), ('V', '0.{{eval:10-g-h}}')])])
+        variation('On choisit un lycéen au hasard. On note $S$ « il est en Seconde », $M$ « il vient à pied », $B$ « il vient en bus » et $V$ « il vient à vélo ».\n\n' + arbre([('S', '0.{{a}}', [('M', '0.{{b}}'), ('B', '?'), ('V', '0.{{c}}')]), ('\\overline{S}', '0.{{eval:10-a}}', [('M', '0.{{g}}'), ('B', '0.{{h}}'), ('V', '0.{{eval:10-g-h}}')])])
                   + '\n\n' + DECIMAL + '\n\n$P_S(B)=?$', [var('a', '3..7'), var('b', '1..5'), var('c', '1..4'), var('g', '1..5'), var('h', '1..4')],
                   [case('{{eval:(10-b-c)/10;d}}', [err('{{eval:(b+c)/10;d}}', 'Somme donnée', SOMME), err('{{eval:(10-b)/10;d}}', 'Une branche oubliée', UNE), err('{{eval:h/10;d}}', 'Autre groupe', 'Tu as recopié la probabilité du bus pour les élèves qui ne sont pas en Seconde.')])],
                   ['Trois branches partent de $S$ : la somme de leurs probabilités est égale à $1$.', '$P_S(B)=1-0{,}{{b}}-0{,}{{c}}={{eval:(10-b-c)/10;d}}$.'], H22, ['b+c != 5', 'h != 10-b-c', 'h != b+c', 'h != 10-b'])],

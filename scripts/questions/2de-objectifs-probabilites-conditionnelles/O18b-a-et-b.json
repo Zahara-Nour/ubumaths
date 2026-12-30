@@ -66,7 +66,7 @@
 			"correction": {
 				"steps": [
 					"$I\\cap S$ : l'élève est interne et fait du sport. C'est la case à la ligne « Internes », colonne « Sport ».",
-					"${{a}}$ élèves sur ${{eval:a+b+c+d}}$ : la probabilité est $\\dfrac{ {{a}} }{ {{eval:a+b+c+d}} }{{if:gcd(a,a+b+c+d)>1|={{eval:a/(a+b+c+d)}}|}}$."
+					"${{a}}$ élèves sur ${{eval:a+b+c+d}}$ conviennent. Probabilité : $\\dfrac{ {{a}} }{ {{eval:a+b+c+d}} }{{if:gcd(a,a+b+c+d)>1|={{eval:a/(a+b+c+d)}}|}}$."
 				]
 			},
 			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
@@ -117,7 +117,7 @@
 			"correction": {
 				"steps": [
 					"$\\overline{I}\\cap S$ : l'élève est externe et fait du sport. C'est la case à la ligne « Externes », colonne « Sport ».",
-					"${{c}}$ élèves sur ${{eval:a+b+c+d}}$ : la probabilité est $\\dfrac{ {{c}} }{ {{eval:a+b+c+d}} }{{if:gcd(c,a+b+c+d)>1|={{eval:c/(a+b+c+d)}}|}}$."
+					"${{c}}$ élèves sur ${{eval:a+b+c+d}}$ conviennent. Probabilité : $\\dfrac{ {{c}} }{ {{eval:a+b+c+d}} }{{if:gcd(c,a+b+c+d)>1|={{eval:c/(a+b+c+d)}}|}}$."
 				]
 			},
 			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"
@@ -168,7 +168,7 @@
 			"correction": {
 				"steps": [
 					"On lit la case à la ligne « Internes », colonne « Pas de sport ».",
-					"${{b}}$ élèves sur ${{eval:a+b+c+d}}$ : la probabilité est $\\dfrac{ {{b}} }{ {{eval:a+b+c+d}} }{{if:gcd(b,a+b+c+d)>1|={{eval:b/(a+b+c+d)}}|}}$."
+					"${{b}}$ élèves sur ${{eval:a+b+c+d}}$ conviennent. Probabilité : $\\dfrac{ {{b}} }{ {{eval:a+b+c+d}} }{{if:gcd(b,a+b+c+d)>1|={{eval:b/(a+b+c+d)}}|}}$."
 				]
 			},
 			"hint": "On choisit parmi toutes les personnes du tableau : par quel nombre faut-il diviser ?"

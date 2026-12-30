@@ -68,7 +68,7 @@
 			"hint": "Sur un grand nombre d'essais, la fréquence observée est proche de la probabilité."
 		},
 		{
-			"statement": "Un basketteur s'entraîne aux lancers francs : il en a réussi ${{r}}$ et manqué ${{q}}$. Réponds par un nombre décimal.\n\nUne estimation de la probabilité qu'il réussisse un lancer franc est $?$.",
+			"statement": "Un basketteur s'entraîne aux lancers francs : il a réussi ${{r}}$ tirs et en a manqué ${{q}}$ autres. Réponds par un nombre décimal.\n\nUne estimation de la probabilité qu'il réussisse un lancer franc est $?$.",
 			"variables": [
 				{
 					"name": "N",

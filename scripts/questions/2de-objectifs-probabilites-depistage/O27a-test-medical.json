@@ -126,7 +126,7 @@
 				"steps": [
 					"Les deux groupes : ${{p}}\\,\\%$ de $10\\,000$, soit ${{eval:100*p}}$, et les autres, soit ${{eval:10000-100*p}}$.",
 					"Malades au test positif : ${{s}}\\,\\%$ de ${{eval:100*p}}$, soit ${{vp}}$.",
-					"Non malades au test positif : $100-{{t}}={{eval:100-t}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$.",
+					"Non malades au test positif : $100-{{t}}={{eval:100-t}}$, donc ${{eval:100-t}}\\,\\%$ de ${{eval:10000-100*p}}$, soit ${{fp}}$.",
 					"```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{fn}}\nNon malades = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```"
 				]
 			},

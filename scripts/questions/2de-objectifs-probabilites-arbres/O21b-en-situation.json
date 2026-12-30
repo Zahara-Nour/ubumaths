@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La branche part de $F$ : parmi les filles, ${{b}}0\\,\\%$ font de la compétition. C'est $P_F(C)$."
+					"La branche part de $F$ : parmi les filles, ${{b}}0\\,\\%$ font de la compétition. La branche porte donc $P_{F}(C)$, soit ${{eval:b/10;d}}$ ici."
 				]
 			},
 			"hint": "D'où part la branche ? Ce que l'on a déjà parcouru est ce que l'on sait déjà."
