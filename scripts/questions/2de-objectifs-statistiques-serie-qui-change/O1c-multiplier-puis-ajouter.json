@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-369"
+	},
+	"title": "Calculer une moyenne quand toutes les valeurs changent : cas 3",
+	"description": "Toutes les valeurs multipliées, puis augmentées ou diminuées.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une course en taxi de $x~\\unit{km}$ coûte ${{a}}x+{{b}}$ euros. Un chauffeur a fait des courses de ${{m}}~\\unit{km}$ en moyenne.\n\nLe prix moyen de ses courses est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "m",
+					"expression": "6..18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m}}",
+							"label": "Nombre ajouté oublié",
+							"message": "Tu as oublié la partie fixe du prix : elle est comprise dans chaque course."
+						},
+						{
+							"answer": "{{eval:a*(m+b)}}",
+							"label": "Ajouté avant de multiplier",
+							"message": "Tu as ajouté avant de multiplier : la multiplication se fait d'abord."
+						},
+						{
+							"answer": "{{eval:m+b}}",
+							"label": "Multiplication oubliée",
+							"message": "Tu as oublié de multiplier par le prix d'un kilomètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque distance $x$ devient ${{a}}x+{{b}}$, donc la moyenne subit le même calcul.",
+					"${{a}}\\times{{m}}+{{b}}={{eval:a*m+b}}$."
+				]
+			},
+			"hint": "La moyenne subit la même transformation que chaque valeur : quel calcul fait-on sur une valeur ?"
+		},
+		{
+			"statement": "Une série de ${{N}}$ valeurs a pour moyenne ${{m}}$. On remplace chaque valeur $x$ par ${{eval:a/10;d}}x-{{b}}$.\n\nLa nouvelle moyenne est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "12..40"
+				},
+				{
+					"name": "a",
+					"expression": "12|15|18|25"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "w",
+					"expression": "2..8"
+				},
+				{
+					"name": "m",
+					"expression": "eval:10*w"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m/10-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*m/10}}",
+							"label": "Nombre retiré oublié",
+							"message": "Tu as oublié de retirer le nombre : on le retire à chaque valeur, donc à la moyenne."
+						},
+						{
+							"answer": "{{eval:a*(m-b)/10;d}}",
+							"label": "Retiré avant de multiplier",
+							"message": "Tu as retiré avant de multiplier : la multiplication se fait d'abord."
+						},
+						{
+							"answer": "{{eval:a*m/10-N*b}}",
+							"label": "Retiré une fois par valeur",
+							"message": "Tu as retiré le nombre autant de fois qu'il y a de valeurs : cela vaut pour la somme, pas pour la moyenne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moyenne subit le même calcul que chaque valeur.",
+					"${{eval:a/10;d}}\\times{{m}}-{{b}}={{eval:a*m/10-b}}$."
+				]
+			},
+			"hint": "La moyenne subit la même transformation que chaque valeur : quel calcul fait-on sur une valeur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "11"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "11"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe du prix : elle est comprise dans chaque course."
+			}
+		},
+		{
+			"description": "Ajouté avant de multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "11"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté avant de multiplier : la multiplication se fait d'abord."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "11"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par le prix d'un kilomètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"a": "15",
+				"b": "4",
+				"w": "4",
+				"m": "40"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre retiré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"a": "15",
+				"b": "4",
+				"w": "4",
+				"m": "40"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer le nombre : on le retire à chaque valeur, donc à la moyenne."
+			}
+		},
+		{
+			"description": "Retiré avant de multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"a": "15",
+				"b": "4",
+				"w": "4",
+				"m": "40"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré avant de multiplier : la multiplication se fait d'abord."
+			}
+		},
+		{
+			"description": "Retiré une fois par valeur",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"a": "15",
+				"b": "4",
+				"w": "4",
+				"m": "40"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré le nombre autant de fois qu'il y a de valeurs : cela vaut pour la somme, pas pour la moyenne."
+			}
+		}
+	]
+}

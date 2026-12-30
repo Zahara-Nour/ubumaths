@@ -1,0 +1,392 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Dire comment change la moyenne ou la médiane : cas 1",
+	"description": "La moyenne.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La moyenne d'une série de ${{n}}$ valeurs est ${{m}}$. On ajoute à cette série la valeur ${{v}}$.\n\nLa moyenne…\n\n```choix\nmelanger: non\n- augmente\n- ne change pas\n- diminue\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..30"
+				},
+				{
+					"name": "m",
+					"expression": "20..60"
+				},
+				{
+					"name": "t",
+					"expression": "0|1|2"
+				},
+				{
+					"name": "g",
+					"expression": "eval:1-t"
+				},
+				{
+					"name": "k",
+					"expression": "1..15"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+g*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "Compare la valeur ajoutée à la moyenne : est-elle plus grande, plus petite ou égale ?"
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "Compare la valeur ajoutée à la moyenne : est-elle plus grande, plus petite ou égale ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:t==0|La valeur ajoutée, ${{v}}$, est plus grande que la moyenne, ${{m}}$ : la moyenne augmente.|{{if:t==1|La valeur ajoutée est égale à la moyenne : la moyenne ne change pas.|La valeur ajoutée, ${{v}}$, est plus petite que la moyenne, ${{m}}$ : la moyenne diminue.}}}}"
+				]
+			},
+			"hint": "Ce qui compte, c'est de savoir si les valeurs qui changent tirent la moyenne vers le haut ou vers le bas."
+		},
+		{
+			"statement": "La moyenne d'une série de ${{n}}$ valeurs est ${{m}}$. On retire de cette série la valeur ${{v}}$.\n\nLa moyenne…\n\n```choix\nmelanger: non\n- augmente\n- ne change pas\n- diminue\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..30"
+				},
+				{
+					"name": "m",
+					"expression": "20..60"
+				},
+				{
+					"name": "t",
+					"expression": "0|1|2"
+				},
+				{
+					"name": "g",
+					"expression": "eval:1-t"
+				},
+				{
+					"name": "k",
+					"expression": "1..15"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m-g*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "Imagine que l'on retire une très petite valeur : la moyenne de celles qui restent est-elle plus grande ou plus petite ?"
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "Imagine que l'on retire une très petite valeur : la moyenne de celles qui restent est-elle plus grande ou plus petite ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:t==0|On retire une valeur plus petite que la moyenne : la moyenne augmente.|{{if:t==1|On retire une valeur égale à la moyenne : la moyenne ne change pas.|On retire une valeur plus grande que la moyenne : la moyenne diminue.}}}}"
+				]
+			},
+			"hint": "Ce qui compte, c'est de savoir si les valeurs qui changent tirent la moyenne vers le haut ou vers le bas."
+		},
+		{
+			"statement": "Dans la série ${{x3}}\\ ;\\ {{x1}}\\ ;\\ {{x5}}\\ ;\\ {{x2}}\\ ;\\ {{x4}}$, on remplace ${{x1}}$ par ${{p}}$ et ${{x4}}$ par ${{q}}$.\n\nLa moyenne…\n\n```choix\nmelanger: non\n- augmente\n- ne change pas\n- diminue\n```",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "12..18"
+				},
+				{
+					"name": "d2",
+					"expression": "2..6"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d2"
+				},
+				{
+					"name": "d3",
+					"expression": "2..6"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+d3"
+				},
+				{
+					"name": "d4",
+					"expression": "2..6"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+d4"
+				},
+				{
+					"name": "d5",
+					"expression": "2..6"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+d5"
+				},
+				{
+					"name": "t",
+					"expression": "0|1|2"
+				},
+				{
+					"name": "g",
+					"expression": "eval:1-t"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:x1+a+max(g,0)*k"
+				},
+				{
+					"name": "q",
+					"expression": "eval:x4-a-max(-g,0)*k"
+				}
+			],
+			"conditions": ["q > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "Compare ce que l'on ajoute à une valeur et ce que l'on retire à l'autre : que devient la somme ?"
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "Compare ce que l'on ajoute à une valeur et ce que l'on retire à l'autre : que devient la somme ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'une des valeurs augmente de ${{eval:p-x1}}$, l'autre diminue de ${{eval:x4-q}}$.",
+					"{{if:t==0|La somme augmente, donc la moyenne augmente.|{{if:t==1|La somme ne change pas, donc la moyenne non plus.|La somme diminue, donc la moyenne diminue.}}}}"
+				]
+			},
+			"hint": "Le nombre de valeurs ne change pas : que devient la somme ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "30",
+				"t": "0",
+				"k": "5",
+				"g": "1",
+				"v": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "30",
+				"t": "0",
+				"k": "5",
+				"g": "1",
+				"v": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur ajoutée à la moyenne : est-elle plus grande, plus petite ou égale ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"m": "30",
+				"t": "0",
+				"k": "5",
+				"g": "1",
+				"v": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur ajoutée à la moyenne : est-elle plus grande, plus petite ou égale ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"m": "30",
+				"t": "0",
+				"k": "5",
+				"g": "1",
+				"v": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"m": "30",
+				"t": "0",
+				"k": "5",
+				"g": "1",
+				"v": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Imagine que l'on retire une très petite valeur : la moyenne de celles qui restent est-elle plus grande ou plus petite ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"m": "30",
+				"t": "0",
+				"k": "5",
+				"g": "1",
+				"v": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Imagine que l'on retire une très petite valeur : la moyenne de celles qui restent est-elle plus grande ou plus petite ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "12",
+				"d2": "3",
+				"d3": "4",
+				"d4": "2",
+				"d5": "5",
+				"t": "1",
+				"a": "4",
+				"k": "2",
+				"x2": "15",
+				"x3": "19",
+				"x4": "21",
+				"x5": "26",
+				"g": "0",
+				"p": "16",
+				"q": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "12",
+				"d2": "3",
+				"d3": "4",
+				"d4": "2",
+				"d5": "5",
+				"t": "1",
+				"a": "4",
+				"k": "2",
+				"x2": "15",
+				"x3": "19",
+				"x4": "21",
+				"x5": "26",
+				"g": "0",
+				"p": "16",
+				"q": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare ce que l'on ajoute à une valeur et ce que l'on retire à l'autre : que devient la somme ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "12",
+				"d2": "3",
+				"d3": "4",
+				"d4": "2",
+				"d5": "5",
+				"t": "1",
+				"a": "4",
+				"k": "2",
+				"x2": "15",
+				"x3": "19",
+				"x4": "21",
+				"x5": "26",
+				"g": "0",
+				"p": "16",
+				"q": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare ce que l'on ajoute à une valeur et ce que l'on retire à l'autre : que devient la somme ?"
+			}
+		}
+	]
+}

@@ -1,0 +1,550 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Dire comment change la moyenne ou la médiane : cas 3",
+	"description": "La moyenne et la médiane, quand une seule valeur extrême change.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans la série ${{x4}}\\ ;\\ {{x1}}\\ ;\\ {{x5}}\\ ;\\ {{x3}}\\ ;\\ {{x2}}$, on remplace ${{u}}$ par ${{v}}$.\n\nLa moyenne…\n\n```choix\nmelanger: non\n- augmente\n- ne change pas\n- diminue\n```\n\nLa médiane…\n\n```choix\nmelanger: non\n- augmente\n- ne change pas\n- diminue\n```",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "9..14"
+				},
+				{
+					"name": "d2",
+					"expression": "2..5"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d2"
+				},
+				{
+					"name": "d3",
+					"expression": "2..5"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+d3"
+				},
+				{
+					"name": "d4",
+					"expression": "2..5"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+d4"
+				},
+				{
+					"name": "d5",
+					"expression": "2..5"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+d5"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "0|1|2"
+				},
+				{
+					"name": "h",
+					"expression": "eval:max(1-c,0)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:max(c-1,0)"
+				},
+				{
+					"name": "o",
+					"expression": "eval:1-h-b"
+				},
+				{
+					"name": "u",
+					"expression": "eval:o*x1+(1-o)*x5"
+				},
+				{
+					"name": "v",
+					"expression": "eval:h*(x5+5*k)+o*(x1-k)+b*(x3-k)"
+				},
+				{
+					"name": "t",
+					"expression": "eval:2-2*h"
+				},
+				{
+					"name": "r",
+					"expression": "eval:1+b"
+				}
+			],
+			"conditions": ["v > 0", "v - x1 != 0", "v - x2 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(r+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+						},
+						{
+							"answer": "{{eval:mod(r+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:v>u|La somme augmente, donc la moyenne augmente.|La somme diminue, donc la moyenne diminue.}}",
+					"{{if:c==2|La valeur changée passe sous la médiane, ${{x3}}$ : la médiane diminue.|Il y a toujours deux valeurs de chaque côté de ${{x3}}$ : la médiane ne change pas.}}"
+				]
+			},
+			"hint": "Regarde séparément la somme des valeurs, puis la valeur du milieu."
+		},
+		{
+			"statement": "Voici les salaires, en euros, des cinq employés d'un magasin :\n\n${{x2}}\\ ;\\ {{x5}}\\ ;\\ {{x1}}\\ ;\\ {{x3}}\\ ;\\ {{x4}}$\n\nUn seul salaire change : celui de ${{u}}~\\unit{€}$ passe à ${{v}}~\\unit{€}$.\n\nLa moyenne…\n\n```choix\nmelanger: non\n- augmente\n- ne change pas\n- diminue\n```\n\nLa médiane…\n\n```choix\nmelanger: non\n- augmente\n- ne change pas\n- diminue\n```",
+			"variables": [
+				{
+					"name": "y",
+					"expression": "181..195"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:10*y"
+				},
+				{
+					"name": "d2",
+					"expression": "5..15"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+10*d2"
+				},
+				{
+					"name": "d3",
+					"expression": "5..15"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+10*d3"
+				},
+				{
+					"name": "d4",
+					"expression": "5..15"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+10*d4"
+				},
+				{
+					"name": "d5",
+					"expression": "5..15"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+10*d5"
+				},
+				{
+					"name": "k",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "0|1|2"
+				},
+				{
+					"name": "h",
+					"expression": "eval:max(1-c,0)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:max(c-1,0)"
+				},
+				{
+					"name": "o",
+					"expression": "eval:1-h-b"
+				},
+				{
+					"name": "u",
+					"expression": "eval:o*x1+(1-o)*x5"
+				},
+				{
+					"name": "v",
+					"expression": "eval:h*(x5+100*k)+o*(x1-10*k)+b*(x3-10*k)"
+				},
+				{
+					"name": "t",
+					"expression": "eval:2-2*h"
+				},
+				{
+					"name": "r",
+					"expression": "eval:1+b"
+				}
+			],
+			"conditions": ["v > 0", "v - x1 != 0", "v - x2 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(t+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+						},
+						{
+							"answer": "{{eval:mod(t+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(r+1,3)}}",
+							"label": "Mauvais choix (option suivante)",
+							"message": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+						},
+						{
+							"answer": "{{eval:mod(r+2,3)}}",
+							"label": "Mauvais choix (option précédente)",
+							"message": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:v>u|La somme augmente, donc la moyenne augmente.|La somme diminue, donc la moyenne diminue.}}",
+					"{{if:c==2|La valeur changée passe sous la médiane, ${{x3}}$ : la médiane diminue.|Il y a toujours deux valeurs de chaque côté de ${{x3}}$ : la médiane ne change pas.}}"
+				]
+			},
+			"hint": "Regarde séparément la somme des valeurs, puis la valeur du milieu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "3",
+				"d3": "4",
+				"d4": "5",
+				"d5": "2",
+				"k": "3",
+				"c": "0",
+				"x2": "13",
+				"x3": "17",
+				"x4": "22",
+				"x5": "24",
+				"h": "1",
+				"b": "0",
+				"o": "0",
+				"u": "24",
+				"v": "39",
+				"t": "0",
+				"r": "1"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "3",
+				"d3": "4",
+				"d4": "5",
+				"d5": "2",
+				"k": "3",
+				"c": "0",
+				"x2": "13",
+				"x3": "17",
+				"x4": "22",
+				"x5": "24",
+				"h": "1",
+				"b": "0",
+				"o": "0",
+				"u": "24",
+				"v": "39",
+				"t": "0",
+				"r": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "3",
+				"d3": "4",
+				"d4": "5",
+				"d5": "2",
+				"k": "3",
+				"c": "0",
+				"x2": "13",
+				"x3": "17",
+				"x4": "22",
+				"x5": "24",
+				"h": "1",
+				"b": "0",
+				"o": "0",
+				"u": "24",
+				"v": "39",
+				"t": "0",
+				"r": "1"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "3",
+				"d3": "4",
+				"d4": "5",
+				"d5": "2",
+				"k": "3",
+				"c": "0",
+				"x2": "13",
+				"x3": "17",
+				"x4": "22",
+				"x5": "24",
+				"h": "1",
+				"b": "0",
+				"o": "0",
+				"u": "24",
+				"v": "39",
+				"t": "0",
+				"r": "1"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "10",
+				"d2": "3",
+				"d3": "4",
+				"d4": "5",
+				"d5": "2",
+				"k": "3",
+				"c": "0",
+				"x2": "13",
+				"x3": "17",
+				"x4": "22",
+				"x5": "24",
+				"h": "1",
+				"b": "0",
+				"o": "0",
+				"u": "24",
+				"v": "39",
+				"t": "0",
+				"r": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"y": "185",
+				"d2": "6",
+				"d3": "7",
+				"d4": "8",
+				"d5": "9",
+				"k": "3",
+				"c": "2",
+				"x1": "1850",
+				"x2": "1910",
+				"x3": "1980",
+				"x4": "2060",
+				"x5": "2150",
+				"h": "0",
+				"b": "1",
+				"o": "0",
+				"u": "2150",
+				"v": "1950",
+				"t": "2",
+				"r": "2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 1,
+			"variables": {
+				"y": "185",
+				"d2": "6",
+				"d3": "7",
+				"d4": "8",
+				"d5": "9",
+				"k": "3",
+				"c": "2",
+				"x1": "1850",
+				"x2": "1910",
+				"x3": "1980",
+				"x4": "2060",
+				"x5": "2150",
+				"h": "0",
+				"b": "1",
+				"o": "0",
+				"u": "2150",
+				"v": "1950",
+				"t": "2",
+				"r": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 1,
+			"variables": {
+				"y": "185",
+				"d2": "6",
+				"d3": "7",
+				"d4": "8",
+				"d5": "9",
+				"k": "3",
+				"c": "2",
+				"x1": "1850",
+				"x2": "1910",
+				"x3": "1980",
+				"x4": "2060",
+				"x5": "2150",
+				"h": "0",
+				"b": "1",
+				"o": "0",
+				"u": "2150",
+				"v": "1950",
+				"t": "2",
+				"r": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moyenne dépend de toutes les valeurs : la somme a-t-elle augmenté ou diminué ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option suivante)",
+			"variationIndex": 1,
+			"variables": {
+				"y": "185",
+				"d2": "6",
+				"d3": "7",
+				"d4": "8",
+				"d5": "9",
+				"k": "3",
+				"c": "2",
+				"x1": "1850",
+				"x2": "1910",
+				"x3": "1980",
+				"x4": "2060",
+				"x5": "2150",
+				"h": "0",
+				"b": "1",
+				"o": "0",
+				"u": "2150",
+				"v": "1950",
+				"t": "2",
+				"r": "2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+			}
+		},
+		{
+			"description": "Mauvais choix (option précédente)",
+			"variationIndex": 1,
+			"variables": {
+				"y": "185",
+				"d2": "6",
+				"d3": "7",
+				"d4": "8",
+				"d5": "9",
+				"k": "3",
+				"c": "2",
+				"x1": "1850",
+				"x2": "1910",
+				"x3": "1980",
+				"x4": "2060",
+				"x5": "2150",
+				"h": "0",
+				"b": "1",
+				"o": "0",
+				"u": "2150",
+				"v": "1950",
+				"t": "2",
+				"r": "2"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiane dépend de la place des valeurs : combien y en a-t-il encore de chaque côté ?"
+			}
+		}
+	]
+}

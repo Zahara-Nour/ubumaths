@@ -1,0 +1,340 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-369"
+	},
+	"title": "Calculer une moyenne quand toutes les valeurs changent : cas 2",
+	"description": "Toutes les valeurs multipliées, ou changées d'un même pourcentage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le prix moyen des articles d'un magasin est de ${{m}}~\\unit{€}$. Tous les prix augmentent de ${{t}}\\,\\%$.\n\nLe nouveau prix moyen est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "4..30"
+				},
+				{
+					"name": "m",
+					"expression": "eval:5*w"
+				},
+				{
+					"name": "t",
+					"expression": "10|20|30|40"
+				}
+			],
+			"conditions": [
+				"(m*(1+t/100)) - (m+t) != 0",
+				"(m*(1+t/100)) - (m*t/100) != 0",
+				"(m*(1+t/100)) - (m) != 0",
+				"(m+t) - (m*t/100) != 0",
+				"(m+t) - (m) != 0",
+				"(m*t/100) - (m) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*(1+t/100);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+t}}",
+							"label": "Pourcentage pris pour un nombre",
+							"message": "Un pourcentage de chaque prix n'est pas un nombre d'euros : multiplie la moyenne par le coefficient de l'évolution."
+						},
+						{
+							"answer": "{{eval:m*t/100;d}}",
+							"label": "Évolution seule",
+							"message": "C'est seulement l'augmentation : il reste à calculer le nouveau prix moyen."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Moyenne inchangée",
+							"message": "Toutes les valeurs changent : la moyenne change avec elles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque prix est multiplié par ${{eval:1+t/100;d}}$, donc la moyenne aussi.",
+					"${{m}}\\times{{eval:1+t/100;d}}={{eval:m*(1+t/100);d}}$."
+				]
+			},
+			"hint": "Si chaque valeur est multipliée par un même nombre, que devient leur somme ? Et la moyenne ?"
+		},
+		{
+			"statement": "Pendant les soldes, un magasin baisse tous ses prix de ${{t}}\\,\\%$. Avant les soldes, le prix moyen d'un article était de ${{m}}~\\unit{€}$.\n\nPendant les soldes, le prix moyen est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "4..30"
+				},
+				{
+					"name": "m",
+					"expression": "eval:5*w"
+				},
+				{
+					"name": "t",
+					"expression": "10|20|30|40"
+				}
+			],
+			"conditions": [
+				"(m*(1-t/100)) - (m-t) != 0",
+				"(m*(1-t/100)) - (m*t/100) != 0",
+				"(m*(1-t/100)) - (m) != 0",
+				"(m-t) - (m*t/100) != 0",
+				"(m-t) - (m) != 0",
+				"(m*t/100) - (m) != 0",
+				"m > t"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*(1-t/100);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m-t}}",
+							"label": "Pourcentage pris pour un nombre",
+							"message": "Un pourcentage de chaque prix n'est pas un nombre d'euros : multiplie la moyenne par le coefficient de l'évolution."
+						},
+						{
+							"answer": "{{eval:m*t/100;d}}",
+							"label": "Évolution seule",
+							"message": "C'est seulement la baisse : il reste à calculer le nouveau prix moyen."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Moyenne inchangée",
+							"message": "Toutes les valeurs changent : la moyenne change avec elles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque prix est multiplié par ${{eval:1-t/100;d}}$, donc la moyenne aussi.",
+					"${{m}}\\times{{eval:1-t/100;d}}={{eval:m*(1-t/100);d}}$."
+				]
+			},
+			"hint": "Si chaque valeur est multipliée par un même nombre, que devient leur somme ? Et la moyenne ?"
+		},
+		{
+			"statement": "Un devoir est noté sur ${{s}}$. La moyenne des notes est ${{m}}$. Le professeur ramène chaque note sur $20$.\n\nLa moyenne des notes sur $20$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "40|50|80|100"
+				},
+				{
+					"name": "r",
+					"expression": "9..15"
+				},
+				{
+					"name": "m",
+					"expression": "eval:r*s/20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Moyenne inchangée",
+							"message": "Toutes les valeurs changent : la moyenne change avec elles."
+						},
+						{
+							"answer": "{{eval:m*s/20;d}}",
+							"label": "Rapport à l'envers",
+							"message": "Tu as multiplié par le rapport à l'envers : une note sur vingt est plus petite que la note de départ."
+						},
+						{
+							"answer": "{{eval:m-s+20;d}}",
+							"label": "Barème soustrait",
+							"message": "On ne retire pas des points à chaque note : on la multiplie par un même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque note est multipliée par $\\dfrac{20}{ {{s}} }={{eval:20/s;d}}$, donc la moyenne aussi.",
+					"${{eval:m;d}}\\times{{eval:20/s;d}}={{r}}$."
+				]
+			},
+			"hint": "Si chaque valeur est multipliée par un même nombre, que devient leur somme ? Et la moyenne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "10",
+				"t": "20",
+				"m": "50"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage pris pour un nombre",
+			"variationIndex": 0,
+			"variables": {
+				"w": "10",
+				"t": "20",
+				"m": "50"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage de chaque prix n'est pas un nombre d'euros : multiplie la moyenne par le coefficient de l'évolution."
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 0,
+			"variables": {
+				"w": "10",
+				"t": "20",
+				"m": "50"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement l'augmentation : il reste à calculer le nouveau prix moyen."
+			}
+		},
+		{
+			"description": "Moyenne inchangée",
+			"variationIndex": 0,
+			"variables": {
+				"w": "10",
+				"t": "20",
+				"m": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs changent : la moyenne change avec elles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "30",
+				"m": "60"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage pris pour un nombre",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "30",
+				"m": "60"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage de chaque prix n'est pas un nombre d'euros : multiplie la moyenne par le coefficient de l'évolution."
+			}
+		},
+		{
+			"description": "Évolution seule",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "30",
+				"m": "60"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la baisse : il reste à calculer le nouveau prix moyen."
+			}
+		},
+		{
+			"description": "Moyenne inchangée",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "30",
+				"m": "60"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs changent : la moyenne change avec elles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "40",
+				"r": "12",
+				"m": "24"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne inchangée",
+			"variationIndex": 2,
+			"variables": {
+				"s": "40",
+				"r": "12",
+				"m": "24"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Toutes les valeurs changent : la moyenne change avec elles."
+			}
+		},
+		{
+			"description": "Rapport à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"s": "40",
+				"r": "12",
+				"m": "24"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le rapport à l'envers : une note sur vingt est plus petite que la note de départ."
+			}
+		},
+		{
+			"description": "Barème soustrait",
+			"variationIndex": 2,
+			"variables": {
+				"s": "40",
+				"r": "12",
+				"m": "24"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne retire pas des points à chaque note : on la multiplie par un même nombre."
+			}
+		}
+	]
+}

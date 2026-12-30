@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Trouver la valeur à ajouter pour obtenir une moyenne : cas 2",
+	"description": "On connaît seulement la moyenne et le nombre de valeurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Après ${{n}}$ contrôles notés sur $20$, Hugo a ${{m}}$ de moyenne.\n\nPour avoir exactement ${{M}}$ de moyenne, il doit avoir $?$ au contrôle suivant.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..6"
+				},
+				{
+					"name": "m",
+					"expression": "8..15"
+				},
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "M",
+					"expression": "eval:m+k"
+				},
+				{
+					"name": "v",
+					"expression": "eval:M+n*k"
+				}
+			],
+			"conditions": [
+				"v <= 20",
+				"(v) - (M) != 0",
+				"(v) - (n*k) != 0",
+				"(v) - (M+k) != 0",
+				"(M) - (n*k) != 0",
+				"(M) - (M+k) != 0",
+				"(n*k) - (M+k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{M}}",
+							"label": "Moyenne voulue",
+							"message": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+						},
+						{
+							"answer": "{{eval:n*k}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+						},
+						{
+							"answer": "{{eval:M+k}}",
+							"label": "Écart compté une seule fois",
+							"message": "Dépasser la moyenne voulue du même écart ne suffit pas : l'ancienne moyenne résume plusieurs valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme actuelle : ${{n}}\\times{{m}}={{eval:n*m}}$.",
+					"Somme voulue, avec une valeur de plus : ${{eval:n+1}}\\times{{M}}={{eval:(n+1)*M}}$.",
+					"Valeur à ajouter : ${{eval:(n+1)*M}}-{{eval:n*m}}={{v}}$."
+				]
+			},
+			"hint": "Quelle somme les valeurs doivent-elles avoir en tout, une fois la nouvelle ajoutée ?"
+		},
+		{
+			"statement": "Une libraire a vendu en moyenne ${{m}}$ livres par jour pendant ${{n}}$ jours.\n\nPour que la moyenne passe à ${{M}}$ livres par jour, elle doit vendre $?$ livres le jour suivant.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..9"
+				},
+				{
+					"name": "m",
+					"expression": "30..60"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "M",
+					"expression": "eval:m+k"
+				},
+				{
+					"name": "v",
+					"expression": "eval:M+n*k"
+				}
+			],
+			"conditions": [
+				"(v) - (M) != 0",
+				"(v) - (n*k) != 0",
+				"(v) - (M+k) != 0",
+				"(M) - (n*k) != 0",
+				"(M) - (M+k) != 0",
+				"(n*k) - (M+k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{M}}",
+							"label": "Moyenne voulue",
+							"message": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+						},
+						{
+							"answer": "{{eval:n*k}}",
+							"label": "Ancien nombre de valeurs",
+							"message": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+						},
+						{
+							"answer": "{{eval:M+k}}",
+							"label": "Écart compté une seule fois",
+							"message": "Dépasser la moyenne voulue du même écart ne suffit pas : l'ancienne moyenne résume plusieurs valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme actuelle : ${{n}}\\times{{m}}={{eval:n*m}}$.",
+					"Somme voulue, avec une valeur de plus : ${{eval:n+1}}\\times{{M}}={{eval:(n+1)*M}}$.",
+					"Valeur à ajouter : ${{eval:(n+1)*M}}-{{eval:n*m}}={{v}}$."
+				]
+			},
+			"hint": "Quelle somme les valeurs doivent-elles avoir en tout, une fois la nouvelle ajoutée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "12",
+				"k": "1",
+				"M": "13",
+				"v": "17"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne voulue",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "12",
+				"k": "1",
+				"M": "13",
+				"v": "17"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "12",
+				"k": "1",
+				"M": "13",
+				"v": "17"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+			}
+		},
+		{
+			"description": "Écart compté une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "12",
+				"k": "1",
+				"M": "13",
+				"v": "17"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dépasser la moyenne voulue du même écart ne suffit pas : l'ancienne moyenne résume plusieurs valeurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "40",
+				"k": "3",
+				"M": "43",
+				"v": "58"
+			},
+			"answers": ["58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne voulue",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "40",
+				"k": "3",
+				"M": "43",
+				"v": "58"
+			},
+			"answers": ["43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne voulue : ajouter cette valeur ne suffit pas à l'atteindre."
+			}
+		},
+		{
+			"description": "Ancien nombre de valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "40",
+				"k": "3",
+				"M": "43",
+				"v": "58"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de compter la nouvelle valeur : la somme voulue porte sur une valeur de plus."
+			}
+		},
+		{
+			"description": "Écart compté une seule fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "40",
+				"k": "3",
+				"M": "43",
+				"v": "58"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dépasser la moyenne voulue du même écart ne suffit pas : l'ancienne moyenne résume plusieurs valeurs."
+			}
+		}
+	]
+}

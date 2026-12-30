@@ -1,0 +1,382 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "2-479"
+	},
+	"title": "Trouver une médiane après un ajout ou un retrait : cas 2",
+	"description": "La nouvelle série a un nombre impair de valeurs.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On ajoute la valeur ${{v}}$ à cette série de $6$ valeurs :\n\n${{x4}}\\ ;\\ {{x1}}\\ ;\\ {{x6}}\\ ;\\ {{x2}}\\ ;\\ {{x5}}\\ ;\\ {{x3}}$\n\nLa médiane de la nouvelle série est $?$.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "4..9"
+				},
+				{
+					"name": "d2",
+					"expression": "2..6"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d2"
+				},
+				{
+					"name": "d3",
+					"expression": "2..6"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+d3"
+				},
+				{
+					"name": "d4",
+					"expression": "2..6"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+d4"
+				},
+				{
+					"name": "d5",
+					"expression": "2..6"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+d5"
+				},
+				{
+					"name": "d6",
+					"expression": "2..6"
+				},
+				{
+					"name": "x6",
+					"expression": "eval:x5+d6"
+				},
+				{
+					"name": "k",
+					"expression": "1..18"
+				},
+				{
+					"name": "v",
+					"expression": "eval:x1+k"
+				},
+				{
+					"name": "w",
+					"expression": "eval:min(max(v,x3),x4)"
+				}
+			],
+			"conditions": [
+				"v - x1 != 0",
+				"v - x2 != 0",
+				"v - x3 != 0",
+				"v - x4 != 0",
+				"v - x5 != 0",
+				"v - x6 != 0",
+				"(w) - ((x3+x4)/2) != 0",
+				"(w) - (x2) != 0",
+				"(w) - (x3+x4-w) != 0",
+				"((x3+x4)/2) - (x2) != 0",
+				"((x3+x4)/2) - (x3+x4-w) != 0",
+				"(x2) - (x3+x4-w) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x3+x4)/2;d}}",
+							"label": "Ancienne médiane",
+							"message": "C'est la médiane de l'ancienne série : range la nouvelle série et cherche son milieu."
+						},
+						{
+							"answer": "{{x2}}",
+							"label": "Liste non rangée",
+							"message": "Tu as pris le milieu de la liste sans la ranger : écris d'abord les valeurs dans l'ordre croissant."
+						},
+						{
+							"answer": "{{eval:x3+x4-w}}",
+							"label": "Valeur voisine",
+							"message": "Tu es à une place près : la nouvelle série a sept valeurs, avec trois valeurs de chaque côté de la médiane."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La nouvelle série a $7$ valeurs : la médiane est la $4^\\text{e}$ dans l'ordre croissant.",
+					"Médiane : ${{w}}$."
+				]
+			},
+			"hint": "Écris la nouvelle série dans l'ordre croissant, puis compte ses valeurs."
+		},
+		{
+			"statement": "On retire la valeur ${{v}}$ de cette série de $6$ valeurs :\n\n${{x4}}\\ ;\\ {{x1}}\\ ;\\ {{x6}}\\ ;\\ {{x2}}\\ ;\\ {{x5}}\\ ;\\ {{x3}}$\n\nLa médiane de la nouvelle série est $?$.",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "4..9"
+				},
+				{
+					"name": "d2",
+					"expression": "1..6"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d2"
+				},
+				{
+					"name": "d3",
+					"expression": "1..6"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+d3"
+				},
+				{
+					"name": "d4",
+					"expression": "1..6"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:x3+d4"
+				},
+				{
+					"name": "d5",
+					"expression": "1..6"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:x4+d5"
+				},
+				{
+					"name": "d6",
+					"expression": "1..6"
+				},
+				{
+					"name": "x6",
+					"expression": "eval:x5+d6"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:s*x2+(1-s)*x5"
+				},
+				{
+					"name": "w",
+					"expression": "eval:s*x4+(1-s)*x3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x3+x4)/2;d}}",
+							"label": "Ancienne médiane",
+							"message": "C'est la médiane de l'ancienne série : range la nouvelle série et cherche son milieu."
+						},
+						{
+							"answer": "{{eval:x3+x4-w}}",
+							"label": "Valeur voisine",
+							"message": "Tu es à une place près : la nouvelle série a cinq valeurs, avec deux valeurs de chaque côté de la médiane."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La nouvelle série a $5$ valeurs : la médiane est la $3^\\text{e}$ dans l'ordre croissant.",
+					"Médiane : ${{w}}$."
+				]
+			},
+			"hint": "Écris la nouvelle série dans l'ordre croissant, puis compte ses valeurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "5",
+				"d2": "3",
+				"d3": "4",
+				"d4": "4",
+				"d5": "3",
+				"d6": "2",
+				"k": "10",
+				"x2": "8",
+				"x3": "12",
+				"x4": "16",
+				"x5": "19",
+				"x6": "21",
+				"v": "15",
+				"w": "15"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ancienne médiane",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "5",
+				"d2": "3",
+				"d3": "4",
+				"d4": "4",
+				"d5": "3",
+				"d6": "2",
+				"k": "10",
+				"x2": "8",
+				"x3": "12",
+				"x4": "16",
+				"x5": "19",
+				"x6": "21",
+				"v": "15",
+				"w": "15"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiane de l'ancienne série : range la nouvelle série et cherche son milieu."
+			}
+		},
+		{
+			"description": "Liste non rangée",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "5",
+				"d2": "3",
+				"d3": "4",
+				"d4": "4",
+				"d5": "3",
+				"d6": "2",
+				"k": "10",
+				"x2": "8",
+				"x3": "12",
+				"x4": "16",
+				"x5": "19",
+				"x6": "21",
+				"v": "15",
+				"w": "15"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de la liste sans la ranger : écris d'abord les valeurs dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Valeur voisine",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "5",
+				"d2": "3",
+				"d3": "4",
+				"d4": "4",
+				"d5": "3",
+				"d6": "2",
+				"k": "10",
+				"x2": "8",
+				"x3": "12",
+				"x4": "16",
+				"x5": "19",
+				"x6": "21",
+				"v": "15",
+				"w": "15"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es à une place près : la nouvelle série a sept valeurs, avec trois valeurs de chaque côté de la médiane."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "4",
+				"d2": "2",
+				"d3": "3",
+				"d4": "2",
+				"d5": "4",
+				"d6": "1",
+				"s": "1",
+				"x2": "6",
+				"x3": "9",
+				"x4": "11",
+				"x5": "15",
+				"x6": "16",
+				"v": "6",
+				"w": "11"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ancienne médiane",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "4",
+				"d2": "2",
+				"d3": "3",
+				"d4": "2",
+				"d5": "4",
+				"d6": "1",
+				"s": "1",
+				"x2": "6",
+				"x3": "9",
+				"x4": "11",
+				"x5": "15",
+				"x6": "16",
+				"v": "6",
+				"w": "11"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiane de l'ancienne série : range la nouvelle série et cherche son milieu."
+			}
+		},
+		{
+			"description": "Valeur voisine",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "4",
+				"d2": "2",
+				"d3": "3",
+				"d4": "2",
+				"d5": "4",
+				"d6": "1",
+				"s": "1",
+				"x2": "6",
+				"x3": "9",
+				"x4": "11",
+				"x5": "15",
+				"x6": "16",
+				"v": "6",
+				"w": "11"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es à une place près : la nouvelle série a cinq valeurs, avec deux valeurs de chaque côté de la médiane."
+			}
+		}
+	]
+}
