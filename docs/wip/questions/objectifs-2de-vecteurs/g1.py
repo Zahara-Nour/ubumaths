@@ -35,7 +35,7 @@ def fleches_egales(ordre):
         else:
             justes.append(i)
     noms = ' et '.join(f'${v(NOMS[i])}$' for i in justes)
-    return cocher('Coche **tous** les vecteurs égaux à $\\vec{u}$.\n\n'
+    return cocher('Coche **tous** les vecteurs qui sont égaux à $\\vec{u}$.\n\n'
                   + figure('0 ; 18 ; 0 ; 12', '\n'.join(corps), 'Quadrillage ; six flèches nommées u, v, w, s, t et z.'),
                   [f'${v(n)}$' for n in NOMS], justes, erreurs, AB,
                   ['De son origine à son extrémité, $\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.',
@@ -59,7 +59,7 @@ def reseau():
 
 def noms_egaux(cible, justes, faux):
     options = justes + [f[0] for f in faux]
-    return cocher('Les quatre petits parallélogrammes sont identiques.\n\n' + reseau() + f'\n\nCoche **tous** les vecteurs égaux à ${v(cible)}$.',
+    return cocher('Les quatre petits parallélogrammes sont identiques.\n\n' + reseau() + f'\n\nCoche **tous** les vecteurs qui sont égaux à ${v(cible)}$.',
                   [f'${v(o)}$' for o in options], list(range(len(justes))),
                   {len(justes) + i: f[1:] for i, f in enumerate(faux)}, RES,
                   [f'On cherche les vecteurs qui font le même déplacement que ${v(cible)}$ : même direction, même sens, même longueur.',
@@ -111,7 +111,7 @@ A = [var('xa', '-4..4'), var('ya', '-4..4')]
 PQ = [var('px', '-5..5'), var('py', '-5..5')]
 HAUT = [var('xa', '-3..3'), var('ya', '-4..-1'), *UV, var('px', 'eval:-4-floor(a/2)'), var('py', 'eval:3-floor(b/2)'),
         var('rx', 'eval:3-floor(c/2)'), var('ry', 'eval:3-floor(d/2)')]
-LIB = ['a*d-b*c != 0', 'c*d != 0']
+LIB = ['abs(a*d-b*c) >= 4', 'c*d != 0']
 TRACE = 'Trace le représentant d\'origine $A$ du vecteur ${}$ : place son extrémité.'
 
 
@@ -155,40 +155,41 @@ modele('O3c-difference', 'Construire la différence de deux vecteurs', 'u − v,
        + gestes(1, J3L, '0;-1/1;3', {'Erreur : somme': '0;-1/3;-3', 'Erreur : v − u': '0;-1/-1;-5'}))
 
 # --- Objectif 4 : produit par un nombre ---------------------------------------------------------------------
-U4 = A + [var('a', '-3..3'), var('b', '-3..3')] + PQ
-C4 = ['abs(a)+abs(b) >= 1', 'abs(a) != abs(b) || a == 1', 'abs(px-xa)+abs(py-ya) >= 4', 'abs(px+a-xa)+abs(py+b-ya) >= 3'] + dedans('px+a', 'py+b')
-J4 = {'xa': 1, 'ya': -1, 'a': 2, 'b': 1, 'px': -5, 'py': 3}
+# Tout est placé par construction : flèche u à gauche, A et la réponse à droite ; g = 1 ou −1 échange le haut et le bas.
+J4 = {'a': 2, 'b': 1, 'g': 1}
 
 
 def multiple(k, tex, phrase, hint):
-    cond = C4 + [f'abs(px-xa-({k})*a)+abs(py-ya-({k})*b) >= 2']
-    return tracer('', f'{k}u', tex, [PA, PP, PQ_], 'u = PQ', U4, f'xa+({k})*a', f'ya+({k})*b',
-                  ['$\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.', phrase], hint, cond, SOM + 'le point A et la flèche u (de P à Q).')
+    variables = [var('a', '-3..3'), var('b', '-3..3'), var('g', '1|-1'), var('px', 'eval:-4-floor(a/2)'), var('py', 'eval:3*g-floor(b/2)'),
+                 var('xa', f'eval:2-floor(({k})*a/2)'), var('ya', f'eval:-2*g-floor(({k})*b/2)')]
+    return tracer('', f'{k}u', tex, [PA, PP, PQ_], 'u = PQ', variables, f'xa+({k})*a', f'ya+({k})*b',
+                  ['$\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement.', phrase], hint,
+                  ['abs(a)+abs(b) >= 2', 'abs(a) != abs(b)'] + dedans('px', 'py', 'px+a', 'py+b', 'xa', 'ya'), SOM + 'le point A et la flèche u (de P à Q).')
 
 
 modele('O4a-multiple-positif', 'Construire le produit d\'un vecteur par un nombre : cas 1', 'Nombre entier positif.', '2-289',
        [multiple('2', '2\\vec{u}', 'On fait deux fois ce déplacement à partir de $A$.', '$2\\vec{u}=\\vec{u}+\\vec{u}$ : fais deux fois le déplacement de $\\vec{u}$.'),
         multiple('3', '3\\vec{u}', 'On fait trois fois ce déplacement à partir de $A$.', '$3\\vec{u}=\\vec{u}+\\vec{u}+\\vec{u}$ : fais trois fois le déplacement de $\\vec{u}$.')],
-       [J4, {**J4, 'xa': -1, 'ya': -4, 'a': 2, 'b': 1}], noeud=PRODUIT, delay=45,
-       en_plus=gestes(0, J4, '1;-1/5;1', {'Erreur : une seule fois': '1;-1/3;0', 'Erreur : sens contraire': '1;-1/-3;-3', 'Erreur : un seul déplacement doublé': '1;-1/5;0'})
-       + gestes(1, {**J4, 'xa': -1, 'ya': -4}, '-1;-4/5;-1', {'Erreur : deux fois': '-1;-4/3;-2', 'Erreur : on ajoute 3': '-1;-4/4;0'}))
+       [J4] * 2, noeud=PRODUIT, delay=45,
+       en_plus=gestes(0, J4, '0;-3/4;-1', {'Erreur : une seule fois': '0;-3/2;-2', 'Erreur : sens contraire': '0;-3/-4;-5', 'Erreur : un seul déplacement doublé': '0;-3/4;-2'})
+       + gestes(1, J4, '-1;-3/5;0', {'Erreur : deux fois': '-1;-3/3;-1', 'Erreur : on ajoute 3': '-1;-3/4;1'}))
 OPP = 'Le nombre est négatif : on fait ce déplacement '
 HNEG = 'Le signe « − » change le sens de la flèche ; sa direction reste la même.'
 modele('O4b-multiple-negatif', 'Construire le produit d\'un vecteur par un nombre : cas 2', 'Nombre entier négatif.', '2-289',
        [multiple('-1', '-\\vec{u}', OPP + 'dans le sens contraire, à partir de $A$.', HNEG),
         multiple('-2', '-2\\vec{u}', OPP + 'deux fois, dans le sens contraire, à partir de $A$.', HNEG),
         multiple('-3', '-3\\vec{u}', OPP + 'trois fois, dans le sens contraire, à partir de $A$.', HNEG)],
-       [J4, J4, {**J4, 'xa': 4, 'ya': 1}], noeud=PRODUIT, delay=45,
-       en_plus=gestes(0, J4, '1;-1/-1;-2', {'Erreur : sens': '1;-1/3;0'})
-       + gestes(1, J4, '1;-1/-3;-3', {'Erreur : sens': '1;-1/5;1', 'Erreur : un seul signe changé': '1;-1/-3;1', 'Erreur : une seule fois': '1;-1/-1;-2'})
-       + gestes(2, {**J4, 'xa': 4, 'ya': 1}, '4;1/-2;-2', {'Erreur : deux fois': '4;1/0;-1'}))
+       [J4] * 3, noeud=PRODUIT, delay=45,
+       en_plus=gestes(0, J4, '3;-1/1;-2', {'Erreur : sens': '3;-1/5;0'})
+       + gestes(1, J4, '4;-1/0;-3', {'Erreur : un seul signe changé': '4;-1/0;1', 'Erreur : une seule fois': '4;-1/2;-2'})
+       + gestes(2, J4, '5;0/-1;-3', {'Erreur : deux fois': '5;0/1;-2'}))
 
 
 def fraction(q, p, ps, hint):
     x, y = 'xa+p*a', 'ya+p*b'
     k = '\\dfrac{ {{p}} }{ %d }' % q if p > 0 else '-\\dfrac{ {{eval:-p}} }{ %d }' % q
     mots = {2: 'deux', 3: 'trois'}[q]
-    return variation(f'Place le point $M$ tel que $\\overrightarrow{{AM}}={k}\\overrightarrow{{AB}}$.\n\n'
+    return variation(f'Place le point $M$ défini par l\'égalité $\\overrightarrow{{AM}}={k}\\overrightarrow{{AB}}$.\n\n'
                      + repere([PA, pt('B', f'xa+{q}*a', f'ya+{q}*b')], f'placer: M=({{{{eval:{x}}}}} ; {{{{eval:{y}}}}})', SOM + 'les points A et B.', f'AB'),
                      A + [var('a', '-3..3'), var('b', '-3..3'), var('p', ps)], [],
                      [f'On partage le segment $[AB]$ en {mots} parts égales : une part avance de ${{{{a}}}}$ horizontalement et de ${{{{b}}}}$ verticalement.',
@@ -238,7 +239,7 @@ PAS = 'Aucun nombre ne convient à la fois pour les deux déplacements : les vec
 UNSEUL = 'Vérifie aussi le déplacement vertical : ce nombre ne convient que pour le déplacement horizontal.'
 modele('O5c-non-colineaires', 'Dire si deux vecteurs sont colinéaires, et trouver le nombre : cas 3', None, '2-290',
        [coefficient([var('a', '1..2;±'), var('b', '1..2;±'), var('k', '2|-2|3|-3'), var('h', '1|-1'), var('ux', 'eval:a'), var('uy', 'eval:b'), var('vx', 'eval:k*a'), var('vy', 'eval:k*b+h')], IMPO,
-                    [err('{{k}}', 'Un seul déplacement regardé', UNSEUL)], PAS, ['abs(k*b+h) <= 5', 'abs(a) != 2 || abs(b) != 2']),
+                    [err('{{k}}', 'Un seul déplacement regardé', UNSEUL)], PAS, ['abs(k*b+h) <= 5', 'abs(a)+abs(b) == 3']),
         coefficient([var('a', '1..3;±'), var('b', '1..3;±'), var('k', '1|-1'), var('ux', 'eval:a'), var('uy', 'eval:b'), var('vx', 'eval:k*a'), var('vy', 'eval:-k*b')], IMPO,
                     [err('{{k}}', 'Un seul déplacement regardé', UNSEUL)], PAS, ['abs(a) != abs(b)'])],
        [{'a': 2, 'b': 1, 'k': 2, 'h': 1}, {'a': 3, 'b': 1, 'k': -1}], noeud=COLIN, delay=45)
@@ -254,7 +255,7 @@ def signes(x, y):
 
 
 def decomposer(base, x, y, xv, yv, conditions):
-    corps = '\n'.join([centree('p', 'q', 2, 2, 'i'), centree('r', 's', 2, 7, 'j'), centree('wx', 'wy', 9, 5, 'w')])
+    corps = '\n'.join([centree('p', 'q', 3, 2, 'i'), centree('r', 's', 3, 7, 'j'), centree('wx', 'wy', 9, 5, 'w')])
     return variation('Écris $\\vec{w}$ en fonction de $\\vec{i}$ et de $\\vec{j}$.\n\n' + figure('0 ; 14 ; 0 ; 10', corps, 'Quadrillage ; à gauche les flèches i et j, à droite la flèche w.')
                      + '\n\n$$\\vec{w}=?\\,\\vec{i}+?\\,\\vec{j}$$',
                      base + [var('x', xv), var('y', yv), var('wx', f'eval:({x})*p+({y})*r'), var('wy', f'eval:({x})*q+({y})*s')], signes(x, y)('\\vec{i}', '\\vec{j}'),
@@ -277,7 +278,7 @@ def sur_reseau(cible, chemin):
     b, d = '\\overrightarrow{AB}', '\\overrightarrow{AD}'
     ech = lambda autre, moi: [err(str(autre), 'Nombres échangés', 'Tu as échangé les deux nombres.')] if autre != moi and autre != -moi else []
     return variation('Les quatre petits parallélogrammes sont identiques.\n\n' + reseau()
-                     + f'\n\nÉcris ${v(cible)}$ en fonction de ${b}$ et de ${d}$.\n\n$${v(cible)}=?\\,{b}+?\\,{d}$$', RES,
+                     + f'\n\nÉcris ${v(cible)}$ en fonction des vecteurs ${b}$ et ${d}$.\n\n$${v(cible)}=?\\,{b}+?\\,{d}$$', RES,
                      [case(str(x), [err(str(-x), 'Sens du premier vecteur', m % b)] + ech(y, x)), case(str(y), [err(str(-y), 'Sens du second vecteur', m % d)] + ech(x, y))],
                      [f'Pour aller de ${cible[0]}$ à ${cible[1]}$, on peut passer par ${chemin}$ : ${v(cible)}={v(cible[0] + chemin)}+{v(chemin + cible[1])}$.',
                       f'Or ${v(cible[0] + chemin)}={x if abs(x) > 1 else "-" if x < 0 else ""}{b}$ et ${v(chemin + cible[1])}={y if abs(y) > 1 else "-" if y < 0 else ""}{d}$.'],

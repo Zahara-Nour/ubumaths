@@ -42,7 +42,7 @@
 				}
 			],
 			"conditions": [
-				"a*d-b*c != 0",
+				"abs(a*d-b*c) >= 4",
 				"c*d != 0",
 				"abs(xa+a) <= 5",
 				"abs(ya+b) <= 5",
@@ -88,7 +88,7 @@
 				}
 			],
 			"conditions": [
-				"a*d-b*c != 0",
+				"abs(a*d-b*c) >= 4",
 				"c*d != 0",
 				"abs(xa+a) <= 5",
 				"abs(ya+b) <= 5",

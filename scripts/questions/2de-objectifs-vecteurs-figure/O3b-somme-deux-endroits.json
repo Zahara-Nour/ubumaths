@@ -58,7 +58,7 @@
 				}
 			],
 			"conditions": [
-				"a*d-b*c != 0",
+				"abs(a*d-b*c) >= 4",
 				"c*d != 0",
 				"abs(px+a) <= 5",
 				"abs(py+b) <= 5",

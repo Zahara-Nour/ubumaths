@@ -49,7 +49,7 @@
 					"expression": "eval:k*b+h"
 				}
 			],
-			"conditions": ["abs(k*b+h) <= 5", "abs(a) != 2 || abs(b) != 2"],
+			"conditions": ["abs(k*b+h) <= 5", "abs(a)+abs(b) == 3"],
 			"blanks": [
 				{
 					"expectedAnswer": "impossible",

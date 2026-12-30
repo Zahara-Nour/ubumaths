@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Place le point $M$ tel que $\\overrightarrow{AM}=\\dfrac{ {{p}} }{ 2 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+2*a}} ; {{eval:ya+2*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
+			"statement": "Place le point $M$ défini par l'égalité $\\overrightarrow{AM}=\\dfrac{ {{p}} }{ 2 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+2*a}} ; {{eval:ya+2*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
 			"variables": [
 				{
 					"name": "xa",
@@ -53,7 +53,7 @@
 			"hint": "Partage $[AB]$ en parts égales : le dénominateur dit combien. Puis pars de $A$."
 		},
 		{
-			"statement": "Place le point $M$ tel que $\\overrightarrow{AM}=\\dfrac{ {{p}} }{ 3 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+3*a}} ; {{eval:ya+3*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
+			"statement": "Place le point $M$ défini par l'égalité $\\overrightarrow{AM}=\\dfrac{ {{p}} }{ 3 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+3*a}} ; {{eval:ya+3*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
 			"variables": [
 				{
 					"name": "xa",
@@ -92,7 +92,7 @@
 			"hint": "Partage $[AB]$ en parts égales : le dénominateur dit combien. Puis pars de $A$."
 		},
 		{
-			"statement": "Place le point $M$ tel que $\\overrightarrow{AM}=-\\dfrac{ {{eval:-p}} }{ 2 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+2*a}} ; {{eval:ya+2*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
+			"statement": "Place le point $M$ défini par l'égalité $\\overrightarrow{AM}=-\\dfrac{ {{eval:-p}} }{ 2 }\\overrightarrow{AB}$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{eval:xa}} ; {{eval:ya}}), B({{eval:xa+2*a}} ; {{eval:ya+2*b}})\nvecteurs: AB\nplacer: M=({{eval:xa+p*a}} ; {{eval:ya+p*b}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et B.\n```",
 			"variables": [
 				{
 					"name": "xa",
