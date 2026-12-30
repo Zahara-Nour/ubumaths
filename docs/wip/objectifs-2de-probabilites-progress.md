@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-30.
-- **Prochaine action** : après la validation, les paquets du groupe « Tests de dépistage ».
-- **En attente de David** : valider les paquets du groupe « Arbres pondérés ».
+- **Prochaine action** : après la validation, écrire les 47 modèles, groupe par groupe (étape 3 du skill).
+- **En attente de David** : valider les paquets du groupe « Tests de dépistage », le dernier.
 - **Pièges** : la formule des probabilités totales n'est pas un attendu de 2de (dit par le BO) : la probabilité d'être malade
   quand le test est positif passe par un tableau d'effectifs. Beaucoup de modèles servent aussi en 1re spé
   (`1_SPE-quantifier-le-hasard`) et en 1re générale : créer à côté. Chapitre voisin pris par une autre session :
@@ -198,7 +198,7 @@ modèles des paquets de 1re spé, tous de niveau 2de ; dans 13 et 19, quelques-u
 `6fc7ef68` (chapitre `2de-tableaux-croises`). `23b6bb77` et `94b22887` (tests de dépistage) : à revoir au dernier groupe.
 Aucun modèle publié n'est modifié.
 
-**Arbres pondérés : proposé le 2026-12-30, pas encore validé.** 7 modèles à créer. Aucun modèle publié n'est modifié.
+**Arbres pondérés : validé par David le 2026-12-30.** 7 modèles à créer. Aucun modèle publié n'est modifié.
 
 20. Construire un arbre pondéré
     - M'entraîner : `1317fe6f`, `b28f4a68`.
@@ -225,3 +225,26 @@ Aucun modèle publié n'est modifié.
 `d7507e78` a une variation sur trois de simple lecture : seulement pour s'entraîner. Écartés : `6ddd7dfc` (une variation sur
 quatre en fonction de n ; sert en Terminale), `f11b9fd9` et `f1a41dfa` (cours), `6dd2f133` (probabilités totales, pas de
 niveau 2de).
+
+**Tests de dépistage : proposé le 2026-12-30, pas encore validé.** 8 modèles à créer. Aucun modèle publié n'est modifié.
+
+26. Sensibilité, spécificité, faux positifs, faux négatifs
+    - M'entraîner : `f571d3a5`, et les deux modèles neufs.
+    - Me tester, à créer : un pourcentage est donné par une phrase, dire ce qu'il mesure ; tableau d'effectifs donné, trouver
+      le nombre de faux positifs ou de faux négatifs.
+27. Construire le tableau d'effectifs d'un test
+    - M'entraîner : les deux modèles neufs.
+    - Me tester, à créer : test médical, sensibilité et spécificité données ; autre situation (alarme, contrôle, fraude), avec
+      le pourcentage d'alertes à tort (erreur : pourcentage pris sur toute la population).
+28. Probabilité d'être malade quand le test est positif
+    - M'entraîner : `9e85acd7`, `94b22887`, `6e1f606a`, et les deux modèles neufs.
+    - Me tester, à créer : le tableau est donné ; seuls les pourcentages sont donnés, une seule question, sans étapes
+      (erreur : donner la sensibilité).
+29. Une affirmation confond-elle « B sachant A » et « A sachant B »
+    - M'entraîner : `23b6bb77`, et les deux modèles neufs.
+    - Me tester, à créer : une donnée, puis une conclusion : juste ou non, et pourquoi (mêmes choix à chaque question) ; un
+      tableau, choisir l'affirmation vraie.
+
+Écartés : `b90cefd3` (cours, avec un calcul de l'objectif 16), `209861fb` et `a9c71276` (probabilités totales).
+
+**Total : 47 modèles à créer, 2 modèles publiés à retoucher (coup de pouce).**
