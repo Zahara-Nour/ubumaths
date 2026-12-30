@@ -1,0 +1,514 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Exprimer y en fonction de x après un ajustement de ln(y)",
+	"description": "De z = ax + b à une exponentielle : constante au dixième et coefficient de l'exposant.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On étudie une série $(x\\,;y)$. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nOn en déduit $y\\approx k\\,\\mathrm{e}^{mx}$, avec $k\\approx ?$ (arrondi au dixième) et $m=?$.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "12..68"
+				},
+				{
+					"name": "B",
+					"expression": "121..389"
+				}
+			],
+			"conditions": [
+				"mod(A,10) != 0",
+				"mod(B,10) != 0",
+				"(round(10*(B/100))/10) != (round(10*(exp(A/100)))/10)",
+				"(round(10*(ln(B/100)))/10) != (round(10*(exp(A/100)))/10)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:exp(B/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(B/100))/10}}",
+							"label": "k = b",
+							"message": "C'est la valeur de $\\ln(k)$ : pour trouver $k$, prends l'exponentielle."
+						},
+						{
+							"answer": "{{eval:round(10*(ln(B/100)))/10}}",
+							"label": "Logarithme au lieu de l'exponentielle",
+							"message": "Pour revenir de $z$ à $y$, utilise l'exponentielle, pas le logarithme."
+						},
+						{
+							"answer": "{{eval:round(10*(exp(A/100)))/10}}",
+							"label": "Mauvais coefficient",
+							"message": "Tu as utilisé le coefficient de $x$ : $k$ vient du terme constant."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:A/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B/100;d}}",
+							"label": "Terme constant",
+							"message": "C'est le terme constant : $m$ est le nombre qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:-A/100;d}}",
+							"label": "Signe",
+							"message": "Le signe ne change pas quand on prend l'exponentielle."
+						},
+						{
+							"answer": "{{eval:round(100*exp(A/100))/100;d}}",
+							"label": "Exponentielle en trop",
+							"message": "L'exponentielle est déjà écrite : $m$ reste en exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Puisque $z=\\ln(y)$, on a $y=\\mathrm{e}^{z}$.",
+					"Donc $y\\approx \\mathrm{e}^{ {{eval:A/100;d}}x+{{eval:B/100;d}} }$, soit $y\\approx \\mathrm{e}^{ {{eval:B/100;d}} }\\times \\mathrm{e}^{ {{eval:A/100;d}}x }$.",
+					"Ainsi $k=\\mathrm{e}^{ {{eval:B/100;d}} }\\approx{{eval:exp(B/100);a1}}$ et $m={{eval:A/100;d}}$."
+				]
+			},
+			"hint": "Comment revenir de $z=\\ln(y)$ à $y$ ? L'exponentielle d'une somme est un produit."
+		},
+		{
+			"statement": "On a relevé la concentration $y$ d'un médicament dans le sang (en mg/L) au bout de $x$ heures. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nOn en déduit $y\\approx k\\,\\mathrm{e}^{mx}$, avec $k\\approx ?$ (arrondi au dixième) et $m=?$.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "-48..-12"
+				},
+				{
+					"name": "B",
+					"expression": "151..389"
+				}
+			],
+			"conditions": [
+				"mod(A,10) != 0",
+				"mod(B,10) != 0",
+				"(round(10*(ln(B/100)))/10) != (round(10*(exp(A/100)))/10)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:exp(B/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(B/100))/10}}",
+							"label": "k = b",
+							"message": "C'est la valeur de $\\ln(k)$ : pour trouver $k$, prends l'exponentielle."
+						},
+						{
+							"answer": "{{eval:round(10*(ln(B/100)))/10}}",
+							"label": "Logarithme au lieu de l'exponentielle",
+							"message": "Pour revenir de $z$ à $y$, utilise l'exponentielle, pas le logarithme."
+						},
+						{
+							"answer": "{{eval:round(10*(exp(A/100)))/10}}",
+							"label": "Mauvais coefficient",
+							"message": "Tu as utilisé le coefficient de $x$ : $k$ vient du terme constant."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:A/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B/100;d}}",
+							"label": "Terme constant",
+							"message": "C'est le terme constant : $m$ est le nombre qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:-A/100;d}}",
+							"label": "Signe",
+							"message": "Le signe ne change pas quand on prend l'exponentielle."
+						},
+						{
+							"answer": "{{eval:round(100*exp(A/100))/100;d}}",
+							"label": "Exponentielle en trop",
+							"message": "L'exponentielle est déjà écrite : $m$ reste en exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Puisque $z=\\ln(y)$, on a $y=\\mathrm{e}^{z}$.",
+					"Donc $y\\approx \\mathrm{e}^{ {{eval:A/100;d}}x+{{eval:B/100;d}} }$, soit $y\\approx \\mathrm{e}^{ {{eval:B/100;d}} }\\times \\mathrm{e}^{ {{eval:A/100;d}}x }$.",
+					"Ainsi $k=\\mathrm{e}^{ {{eval:B/100;d}} }\\approx{{eval:exp(B/100);a1}}$ et $m={{eval:A/100;d}}$."
+				]
+			},
+			"hint": "Comment revenir de $z=\\ln(y)$ à $y$ ? L'exponentielle d'une somme est un produit."
+		},
+		{
+			"statement": "On a relevé le nombre $y$ de bactéries (en milliers) au bout de $x$ heures. On pose $z=\\ln(y)$. La calculatrice donne l'ajustement $z={{eval:A/100;d}}x{{if:B>0|+|-}}{{eval:abs(B)/100;d}}$.\n\nOn en déduit $y\\approx k\\,\\mathrm{e}^{mx}$, avec $k\\approx ?$ (arrondi au dixième) et $m=?$.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "21..69"
+				},
+				{
+					"name": "B",
+					"expression": "111..249"
+				}
+			],
+			"conditions": [
+				"mod(A,10) != 0",
+				"mod(B,10) != 0",
+				"(round(10*(B/100))/10) != (round(10*(exp(A/100)))/10)",
+				"(B/100) != (round(100*exp(A/100))/100)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:exp(B/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(B/100))/10}}",
+							"label": "k = b",
+							"message": "C'est la valeur de $\\ln(k)$ : pour trouver $k$, prends l'exponentielle."
+						},
+						{
+							"answer": "{{eval:round(10*(ln(B/100)))/10}}",
+							"label": "Logarithme au lieu de l'exponentielle",
+							"message": "Pour revenir de $z$ à $y$, utilise l'exponentielle, pas le logarithme."
+						},
+						{
+							"answer": "{{eval:round(10*(exp(A/100)))/10}}",
+							"label": "Mauvais coefficient",
+							"message": "Tu as utilisé le coefficient de $x$ : $k$ vient du terme constant."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:A/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B/100;d}}",
+							"label": "Terme constant",
+							"message": "C'est le terme constant : $m$ est le nombre qui multiplie $x$."
+						},
+						{
+							"answer": "{{eval:-A/100;d}}",
+							"label": "Signe",
+							"message": "Le signe ne change pas quand on prend l'exponentielle."
+						},
+						{
+							"answer": "{{eval:round(100*exp(A/100))/100;d}}",
+							"label": "Exponentielle en trop",
+							"message": "L'exponentielle est déjà écrite : $m$ reste en exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Puisque $z=\\ln(y)$, on a $y=\\mathrm{e}^{z}$.",
+					"Donc $y\\approx \\mathrm{e}^{ {{eval:A/100;d}}x+{{eval:B/100;d}} }$, soit $y\\approx \\mathrm{e}^{ {{eval:B/100;d}} }\\times \\mathrm{e}^{ {{eval:A/100;d}}x }$.",
+					"Ainsi $k=\\mathrm{e}^{ {{eval:B/100;d}} }\\approx{{eval:exp(B/100);a1}}$ et $m={{eval:A/100;d}}$."
+				]
+			},
+			"hint": "Comment revenir de $z=\\ln(y)$ à $y$ ? L'exponentielle d'une somme est un produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "55",
+				"B": "257"
+			},
+			"answers": ["13{,}1", "0{,}55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = b (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "55",
+				"B": "257"
+			},
+			"answers": ["2{,}6", "0{,}55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\ln(k)$ : pour trouver $k$, prends l'exponentielle."
+			}
+		},
+		{
+			"description": "Logarithme au lieu de l'exponentielle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "55",
+				"B": "257"
+			},
+			"answers": ["0{,}9", "0{,}55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir de $z$ à $y$, utilise l'exponentielle, pas le logarithme."
+			}
+		},
+		{
+			"description": "Mauvais coefficient (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "55",
+				"B": "257"
+			},
+			"answers": ["1{,}7", "0{,}55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le coefficient de $x$ : $k$ vient du terme constant."
+			}
+		},
+		{
+			"description": "Terme constant (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "55",
+				"B": "257"
+			},
+			"answers": ["13{,}1", "2{,}57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le terme constant : $m$ est le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "55",
+				"B": "257"
+			},
+			"answers": ["13{,}1", "-0{,}55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe ne change pas quand on prend l'exponentielle."
+			}
+		},
+		{
+			"description": "Exponentielle en trop (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "55",
+				"B": "257"
+			},
+			"answers": ["13{,}1", "1{,}73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est déjà écrite : $m$ reste en exposant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-25",
+				"B": "303"
+			},
+			"answers": ["20{,}7", "-0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = b (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-25",
+				"B": "303"
+			},
+			"answers": ["3{,}0", "-0{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\ln(k)$ : pour trouver $k$, prends l'exponentielle."
+			}
+		},
+		{
+			"description": "Logarithme au lieu de l'exponentielle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-25",
+				"B": "303"
+			},
+			"answers": ["1{,}1", "-0{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir de $z$ à $y$, utilise l'exponentielle, pas le logarithme."
+			}
+		},
+		{
+			"description": "Mauvais coefficient (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-25",
+				"B": "303"
+			},
+			"answers": ["0{,}8", "-0{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le coefficient de $x$ : $k$ vient du terme constant."
+			}
+		},
+		{
+			"description": "Terme constant (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-25",
+				"B": "303"
+			},
+			"answers": ["20{,}7", "3{,}03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le terme constant : $m$ est le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-25",
+				"B": "303"
+			},
+			"answers": ["20{,}7", "0{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe ne change pas quand on prend l'exponentielle."
+			}
+		},
+		{
+			"description": "Exponentielle en trop (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-25",
+				"B": "303"
+			},
+			"answers": ["20{,}7", "0{,}78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est déjà écrite : $m$ reste en exposant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"A": "68",
+				"B": "163"
+			},
+			"answers": ["5{,}1", "0{,}68"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = b (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "68",
+				"B": "163"
+			},
+			"answers": ["1{,}6", "0{,}68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\ln(k)$ : pour trouver $k$, prends l'exponentielle."
+			}
+		},
+		{
+			"description": "Logarithme au lieu de l'exponentielle (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "68",
+				"B": "163"
+			},
+			"answers": ["0{,}5", "0{,}68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour revenir de $z$ à $y$, utilise l'exponentielle, pas le logarithme."
+			}
+		},
+		{
+			"description": "Mauvais coefficient (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "68",
+				"B": "163"
+			},
+			"answers": ["2{,}0", "0{,}68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le coefficient de $x$ : $k$ vient du terme constant."
+			}
+		},
+		{
+			"description": "Terme constant (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "68",
+				"B": "163"
+			},
+			"answers": ["5{,}1", "1{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le terme constant : $m$ est le nombre qui multiplie $x$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "68",
+				"B": "163"
+			},
+			"answers": ["5{,}1", "-0{,}68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe ne change pas quand on prend l'exponentielle."
+			}
+		},
+		{
+			"description": "Exponentielle en trop (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "68",
+				"B": "163"
+			},
+			"answers": ["5{,}1", "1{,}97"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est déjà écrite : $m$ reste en exposant."
+			}
+		}
+	]
+}

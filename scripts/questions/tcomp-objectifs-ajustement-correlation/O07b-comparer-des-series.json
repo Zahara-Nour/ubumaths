@@ -1,0 +1,356 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > coefficient de corrélation",
+		"point": "TCOMP-322"
+	},
+	"title": "Interpréter un coefficient de corrélation : cas 2",
+	"description": "Trouver la série la mieux ajustée par une droite ; le signe ne compte pas.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On a calculé le coefficient de corrélation de quatre séries.\n\n| Série | $r$ |\n| --- | --- |\n| A | ${{eval:t/100;d}}$ |\n| B | ${{eval:u/100;d}}$ |\n| C | ${{eval:-s/100;d}}$ |\n| D | ${{eval:-w/100;d}}$ |\n\nLa série dont le nuage est le mieux ajusté par une droite est :\n\n```choix\nmelanger: non\n- la série A\n- la série B\n- la série C\n- la série D\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "94..98"
+				},
+				{
+					"name": "t",
+					"expression": "78..88"
+				},
+				{
+					"name": "u",
+					"expression": "5..15"
+				},
+				{
+					"name": "w",
+					"expression": "40..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus grand nombre",
+							"message": "C'est le plus grand nombre, mais un coefficient négatif plus proche de $-1$ indique un meilleur ajustement."
+						},
+						{
+							"answer": "1",
+							"label": "Proche de 0",
+							"message": "Un coefficient proche de $0$ signifie que les points sont éloignés de toute droite."
+						},
+						{
+							"answer": "3",
+							"label": "Liaison plus faible",
+							"message": "Une autre série a un coefficient plus éloigné de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus $r$ est proche de $1$ ou de $-1$, plus les points sont proches d'une droite.",
+					"Ici, c'est la série C : ${{eval:-s/100;d}}$ est la valeur la plus éloignée de $0$."
+				]
+			},
+			"hint": "Le signe de $r$ donne seulement le sens de la droite. Quelle valeur est la plus proche de $1$ ou de $-1$ ?"
+		},
+		{
+			"statement": "On a calculé le coefficient de corrélation de quatre séries.\n\n| Série | $r$ |\n| --- | --- |\n| A | ${{eval:-s/100;d}}$ |\n| B | ${{eval:w/100;d}}$ |\n| C | ${{eval:t/100;d}}$ |\n| D | ${{eval:-u/100;d}}$ |\n\nLa série dont le nuage est le mieux ajusté par une droite est :\n\n```choix\nmelanger: non\n- la série A\n- la série B\n- la série C\n- la série D\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "94..98"
+				},
+				{
+					"name": "t",
+					"expression": "78..88"
+				},
+				{
+					"name": "u",
+					"expression": "5..15"
+				},
+				{
+					"name": "w",
+					"expression": "40..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Liaison plus faible",
+							"message": "Une autre série a un coefficient plus éloigné de $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Plus grand nombre",
+							"message": "C'est le plus grand nombre, mais un coefficient négatif plus proche de $-1$ indique un meilleur ajustement."
+						},
+						{
+							"answer": "3",
+							"label": "Proche de 0",
+							"message": "Un coefficient proche de $0$ signifie que les points sont éloignés de toute droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus $r$ est proche de $1$ ou de $-1$, plus les points sont proches d'une droite.",
+					"Ici, c'est la série A : ${{eval:-s/100;d}}$ est la valeur la plus éloignée de $0$."
+				]
+			},
+			"hint": "Le signe de $r$ donne seulement le sens de la droite. Quelle valeur est la plus proche de $1$ ou de $-1$ ?"
+		},
+		{
+			"statement": "On a calculé le coefficient de corrélation de quatre séries.\n\n| Série | $r$ |\n| --- | --- |\n| A | ${{eval:-t/100;d}}$ |\n| B | ${{eval:w/100;d}}$ |\n| C | ${{eval:-u/100;d}}$ |\n| D | ${{eval:s/100;d}}$ |\n\nLa série dont le nuage est le mieux ajusté par une droite est :\n\n```choix\nmelanger: non\n- la série A\n- la série B\n- la série C\n- la série D\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "94..98"
+				},
+				{
+					"name": "t",
+					"expression": "78..88"
+				},
+				{
+					"name": "u",
+					"expression": "5..15"
+				},
+				{
+					"name": "w",
+					"expression": "40..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus petit nombre",
+							"message": "C'est le plus petit nombre : cherche plutôt celui qui est le plus éloigné de $0$."
+						},
+						{
+							"answer": "1",
+							"label": "Liaison plus faible",
+							"message": "Une autre série a un coefficient plus éloigné de $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Proche de 0",
+							"message": "Un coefficient proche de $0$ signifie que les points sont éloignés de toute droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus $r$ est proche de $1$ ou de $-1$, plus les points sont proches d'une droite.",
+					"Ici, c'est la série D : ${{eval:s/100;d}}$ est la valeur la plus éloignée de $0$."
+				]
+			},
+			"hint": "Le signe de $r$ donne seulement le sens de la droite. Quelle valeur est la plus proche de $1$ ou de $-1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "94",
+				"t": "79",
+				"u": "9",
+				"w": "51"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus grand nombre",
+			"variationIndex": 0,
+			"variables": {
+				"s": "94",
+				"t": "79",
+				"u": "9",
+				"w": "51"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus grand nombre, mais un coefficient négatif plus proche de $-1$ indique un meilleur ajustement."
+			}
+		},
+		{
+			"description": "Proche de 0",
+			"variationIndex": 0,
+			"variables": {
+				"s": "94",
+				"t": "79",
+				"u": "9",
+				"w": "51"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient proche de $0$ signifie que les points sont éloignés de toute droite."
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 0,
+			"variables": {
+				"s": "94",
+				"t": "79",
+				"u": "9",
+				"w": "51"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une autre série a un coefficient plus éloigné de $0$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "95",
+				"t": "84",
+				"u": "6",
+				"w": "51"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 1,
+			"variables": {
+				"s": "95",
+				"t": "84",
+				"u": "6",
+				"w": "51"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une autre série a un coefficient plus éloigné de $0$."
+			}
+		},
+		{
+			"description": "Plus grand nombre",
+			"variationIndex": 1,
+			"variables": {
+				"s": "95",
+				"t": "84",
+				"u": "6",
+				"w": "51"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus grand nombre, mais un coefficient négatif plus proche de $-1$ indique un meilleur ajustement."
+			}
+		},
+		{
+			"description": "Proche de 0",
+			"variationIndex": 1,
+			"variables": {
+				"s": "95",
+				"t": "84",
+				"u": "6",
+				"w": "51"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient proche de $0$ signifie que les points sont éloignés de toute droite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "95",
+				"t": "88",
+				"u": "13",
+				"w": "52"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus petit nombre",
+			"variationIndex": 2,
+			"variables": {
+				"s": "95",
+				"t": "88",
+				"u": "13",
+				"w": "52"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le plus petit nombre : cherche plutôt celui qui est le plus éloigné de $0$."
+			}
+		},
+		{
+			"description": "Liaison plus faible",
+			"variationIndex": 2,
+			"variables": {
+				"s": "95",
+				"t": "88",
+				"u": "13",
+				"w": "52"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une autre série a un coefficient plus éloigné de $0$."
+			}
+		},
+		{
+			"description": "Proche de 0",
+			"variationIndex": 2,
+			"variables": {
+				"s": "95",
+				"t": "88",
+				"u": "13",
+				"w": "52"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient proche de $0$ signifie que les points sont éloignés de toute droite."
+			}
+		}
+	]
+}

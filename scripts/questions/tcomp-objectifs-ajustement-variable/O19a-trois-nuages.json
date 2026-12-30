@@ -1,0 +1,330 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Choisir un changement de variable : cas 1",
+	"description": "Trois nuages obtenus par changement de variable : lequel est aligné ?",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On essaie trois changements de variable.\n\n```nuage\ntitre: Nuage 1, z = ln(y)\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(100*(ln(c)+k*1/10))/100;d}} ; {{eval:round(100*(ln(c)+k*2/10))/100;d}} ; {{eval:round(100*(ln(c)+k*3/10))/100;d}} ; {{eval:round(100*(ln(c)+k*4/10))/100;d}} ; {{eval:round(100*(ln(c)+k*5/10))/100;d}} ; {{eval:round(100*(ln(c)+k*6/10))/100;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 2, t = x²\nnom x: t\nnom y: y\nx: 1 ; 4 ; 9 ; 16 ; 25 ; 36\ny: {{eval:round(10*(c*exp(k*1/10)))/10;d}} ; {{eval:round(10*(c*exp(k*2/10)))/10;d}} ; {{eval:round(10*(c*exp(k*3/10)))/10;d}} ; {{eval:round(10*(c*exp(k*4/10)))/10;d}} ; {{eval:round(10*(c*exp(k*5/10)))/10;d}} ; {{eval:round(10*(c*exp(k*6/10)))/10;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 3, z = 1/y\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(1000*(1/(c*exp(k*1/10))))/1000;d}} ; {{eval:round(1000*(1/(c*exp(k*2/10))))/1000;d}} ; {{eval:round(1000*(1/(c*exp(k*3/10))))/1000;d}} ; {{eval:round(1000*(1/(c*exp(k*4/10))))/1000;d}} ; {{eval:round(1000*(1/(c*exp(k*5/10))))/1000;d}} ; {{eval:round(1000*(1/(c*exp(k*6/10))))/1000;d}}\ntaille: petite\n```\n\nLe changement de variable qui permet un ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "8..10"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						},
+						{
+							"answer": "2",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points du nuage 1 sont presque alignés ; les deux autres nuages sont courbés.",
+					"Le changement de variable qui convient est $z=\\ln(y)$."
+				]
+			},
+			"hint": "Un ajustement par une droite convient quand les points sont presque alignés."
+		},
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On essaie trois changements de variable.\n\n```nuage\ntitre: Nuage 1, z = ln(y)\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(100*(ln(10*c)-k*1/10))/100;d}} ; {{eval:round(100*(ln(10*c)-k*2/10))/100;d}} ; {{eval:round(100*(ln(10*c)-k*3/10))/100;d}} ; {{eval:round(100*(ln(10*c)-k*4/10))/100;d}} ; {{eval:round(100*(ln(10*c)-k*5/10))/100;d}} ; {{eval:round(100*(ln(10*c)-k*6/10))/100;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 2, t = x²\nnom x: t\nnom y: y\nx: 1 ; 4 ; 9 ; 16 ; 25 ; 36\ny: {{eval:round(100*(10*c*exp(-k*1/10)))/100;d}} ; {{eval:round(100*(10*c*exp(-k*2/10)))/100;d}} ; {{eval:round(100*(10*c*exp(-k*3/10)))/100;d}} ; {{eval:round(100*(10*c*exp(-k*4/10)))/100;d}} ; {{eval:round(100*(10*c*exp(-k*5/10)))/100;d}} ; {{eval:round(100*(10*c*exp(-k*6/10)))/100;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 3, z = 1/y\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(1000*(1/(10*c*exp(-k*1/10))))/1000;d}} ; {{eval:round(1000*(1/(10*c*exp(-k*2/10))))/1000;d}} ; {{eval:round(1000*(1/(10*c*exp(-k*3/10))))/1000;d}} ; {{eval:round(1000*(1/(10*c*exp(-k*4/10))))/1000;d}} ; {{eval:round(1000*(1/(10*c*exp(-k*5/10))))/1000;d}} ; {{eval:round(1000*(1/(10*c*exp(-k*6/10))))/1000;d}}\ntaille: petite\n```\n\nLe changement de variable qui permet un ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "7..9"
+				},
+				{
+					"name": "c",
+					"expression": "20..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						},
+						{
+							"answer": "2",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points du nuage 1 sont presque alignés ; les deux autres nuages sont courbés.",
+					"Le changement de variable qui convient est $z=\\ln(y)$."
+				]
+			},
+			"hint": "Un ajustement par une droite convient quand les points sont presque alignés."
+		},
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On essaie trois changements de variable.\n\n```nuage\ntitre: Nuage 1, z = ln(y)\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(100*(ln(a*1^2+b)))/100;d}} ; {{eval:round(100*(ln(a*2^2+b)))/100;d}} ; {{eval:round(100*(ln(a*3^2+b)))/100;d}} ; {{eval:round(100*(ln(a*4^2+b)))/100;d}} ; {{eval:round(100*(ln(a*5^2+b)))/100;d}} ; {{eval:round(100*(ln(a*6^2+b)))/100;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 2, t = x²\nnom x: t\nnom y: y\nx: 1 ; 4 ; 9 ; 16 ; 25 ; 36\ny: {{eval:a*1^2+b;d}} ; {{eval:a*2^2+b;d}} ; {{eval:a*3^2+b;d}} ; {{eval:a*4^2+b;d}} ; {{eval:a*5^2+b;d}} ; {{eval:a*6^2+b;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 3, z = 1/y\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(1000*(1/(a*1^2+b)))/1000;d}} ; {{eval:round(1000*(1/(a*2^2+b)))/1000;d}} ; {{eval:round(1000*(1/(a*3^2+b)))/1000;d}} ; {{eval:round(1000*(1/(a*4^2+b)))/1000;d}} ; {{eval:round(1000*(1/(a*5^2+b)))/1000;d}} ; {{eval:round(1000*(1/(a*6^2+b)))/1000;d}}\ntaille: petite\n```\n\nLe changement de variable qui permet un ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						},
+						{
+							"answer": "2",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points du nuage 2 sont presque alignés ; les deux autres nuages sont courbés.",
+					"Le changement de variable qui convient est $t=x^2$."
+				]
+			},
+			"hint": "Un ajustement par une droite convient quand les points sont presque alignés."
+		},
+		{
+			"statement": "Le nuage d'une série $(x\\,;y)$ dessine une courbe. On essaie trois changements de variable.\n\n```nuage\ntitre: Nuage 1, z = ln(y)\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(100*(ln(100/(a*1+b))))/100;d}} ; {{eval:round(100*(ln(100/(a*2+b))))/100;d}} ; {{eval:round(100*(ln(100/(a*3+b))))/100;d}} ; {{eval:round(100*(ln(100/(a*4+b))))/100;d}} ; {{eval:round(100*(ln(100/(a*5+b))))/100;d}} ; {{eval:round(100*(ln(100/(a*6+b))))/100;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 2, t = x²\nnom x: t\nnom y: y\nx: 1 ; 4 ; 9 ; 16 ; 25 ; 36\ny: {{eval:round(10*(100/(a*1+b)))/10;d}} ; {{eval:round(10*(100/(a*2+b)))/10;d}} ; {{eval:round(10*(100/(a*3+b)))/10;d}} ; {{eval:round(10*(100/(a*4+b)))/10;d}} ; {{eval:round(10*(100/(a*5+b)))/10;d}} ; {{eval:round(10*(100/(a*6+b)))/10;d}}\ntaille: petite\n```\n\n```nuage\ntitre: Nuage 3, z = 1/y\nnom x: x\nnom y: z\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: {{eval:round(100*((a*1+b)/100))/100;d}} ; {{eval:round(100*((a*2+b)/100))/100;d}} ; {{eval:round(100*((a*3+b)/100))/100;d}} ; {{eval:round(100*((a*4+b)/100))/100;d}} ; {{eval:round(100*((a*5+b)/100))/100;d}} ; {{eval:round(100*((a*6+b)/100))/100;d}}\ntaille: petite\n```\n\nLe changement de variable qui permet un ajustement par une droite est :\n\n```choix\nmelanger: non\n- $z=\\ln(y)$\n- $t=x^2$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						},
+						{
+							"answer": "1",
+							"label": "Nuage courbé",
+							"message": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points du nuage 3 sont presque alignés ; les deux autres nuages sont courbés.",
+					"Le changement de variable qui convient est $z=\\dfrac{1}{y}$."
+				]
+			},
+			"hint": "Un ajustement par une droite convient quand les points sont presque alignés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"c": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"c": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"c": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		},
+		{
+			"description": "Nuage courbé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce nuage : ses points dessinent une courbe, pas une droite."
+			}
+		}
+	]
+}

@@ -1,0 +1,405 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-321"
+	},
+	"title": "Calculer la somme des carrés des écarts",
+	"description": "Trois ou quatre points et une droite.",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On ajuste une série par la droite d'équation $y={{a}}x{{b;+}}$.\n\n| $x$ | $y$ |\n| --- | --- |\n| ${{eval:1}}$ | ${{eval:a*(1)+b+d1}}$ |\n| ${{eval:2}}$ | ${{eval:a*(2)+b+d2}}$ |\n| ${{eval:3}}$ | ${{eval:a*(3)+b+d3}}$ |\n\nLa somme des carrés des écarts entre les points et la droite est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "d1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d3",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"d1*d2*d3 != 0",
+				"(d1+d2+d3) != ((d1+d2+d3)^2)",
+				"(d1+d2+d3) != ((d1^2+d2^2+d3^2)/3)",
+				"((d1+d2+d3)^2) != ((d1^2+d2^2+d3^2)/3)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d1^2+d2^2+d3^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d1+d2+d3}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner : sinon, les écarts positifs et négatifs se compensent."
+						},
+						{
+							"answer": "{{eval:(d1+d2+d3)^2}}",
+							"label": "Carré de la somme",
+							"message": "Élève chaque écart au carré, puis additionne : ce n'est pas le carré de la somme."
+						},
+						{
+							"answer": "{{eval:(d1^2+d2^2+d3^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ordonnées sur la droite : ${{eval:a*(1)+b}}$ ; ${{eval:a*(2)+b}}$ ; ${{eval:a*(3)+b}}$.",
+					"Écarts : ${{d1}}$ ; ${{d2}}$ ; ${{d3}}$.",
+					"Somme des carrés : ${{d1;()}}^2+{{d2;()}}^2+{{d3;()}}^2={{eval:d1^2+d2^2+d3^2}}$."
+				]
+			},
+			"hint": "Pour chaque point, calcule l'écart entre son ordonnée et celle de la droite pour le même $x$. Que faut-il faire avant d'additionner ?"
+		},
+		{
+			"statement": "On ajuste une série par la droite d'équation $y={{a}}x{{b;+}}$.\n\n| $x$ | $y$ |\n| --- | --- |\n| ${{eval:1}}$ | ${{eval:a*(1)+b+d1}}$ |\n| ${{eval:2}}$ | ${{eval:a*(2)+b+d2}}$ |\n| ${{eval:4}}$ | ${{eval:a*(4)+b+d3}}$ |\n| ${{eval:5}}$ | ${{eval:a*(5)+b+d4}}$ |\n\nLa somme des carrés des écarts entre les points et la droite est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "d1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d3",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d4",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"d1*d2*d3*d4 != 0",
+				"(d1+d2+d3+d4) != ((d1+d2+d3+d4)^2)",
+				"(d1+d2+d3+d4) != ((d1^2+d2^2+d3^2+d4^2)/4)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d1^2+d2^2+d3^2+d4^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d1+d2+d3+d4}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner : sinon, les écarts positifs et négatifs se compensent."
+						},
+						{
+							"answer": "{{eval:(d1+d2+d3+d4)^2}}",
+							"label": "Carré de la somme",
+							"message": "Élève chaque écart au carré, puis additionne : ce n'est pas le carré de la somme."
+						},
+						{
+							"answer": "{{eval:(d1^2+d2^2+d3^2+d4^2)/4}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ordonnées sur la droite : ${{eval:a*(1)+b}}$ ; ${{eval:a*(2)+b}}$ ; ${{eval:a*(4)+b}}$ ; ${{eval:a*(5)+b}}$.",
+					"Écarts : ${{d1}}$ ; ${{d2}}$ ; ${{d3}}$ ; ${{d4}}$.",
+					"Somme des carrés : ${{d1;()}}^2+{{d2;()}}^2+{{d3;()}}^2+{{d4;()}}^2={{eval:d1^2+d2^2+d3^2+d4^2}}$."
+				]
+			},
+			"hint": "Pour chaque point, calcule l'écart entre son ordonnée et celle de la droite pour le même $x$. Que faut-il faire avant d'additionner ?"
+		},
+		{
+			"statement": "On ajuste une série par la droite d'équation $y={{a}}x{{b;+}}$.\n\n| $x$ | $y$ |\n| --- | --- |\n| ${{eval:2}}$ | ${{eval:a*(2)+b+d1}}$ |\n| ${{eval:4}}$ | ${{eval:a*(4)+b+d2}}$ |\n| ${{eval:5}}$ | ${{eval:a*(5)+b+d3}}$ |\n\nLa somme des carrés des écarts entre les points et la droite est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..-2"
+				},
+				{
+					"name": "b",
+					"expression": "25..35"
+				},
+				{
+					"name": "d1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d3",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"d1*d2*d3 != 0",
+				"(d1+d2+d3) != ((d1+d2+d3)^2)",
+				"(d1+d2+d3) != ((d1^2+d2^2+d3^2)/3)",
+				"((d1+d2+d3)^2) != ((d1^2+d2^2+d3^2)/3)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d1^2+d2^2+d3^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d1+d2+d3}}",
+							"label": "Sans carré",
+							"message": "Élève chaque écart au carré avant d'additionner : sinon, les écarts positifs et négatifs se compensent."
+						},
+						{
+							"answer": "{{eval:(d1+d2+d3)^2}}",
+							"label": "Carré de la somme",
+							"message": "Élève chaque écart au carré, puis additionne : ce n'est pas le carré de la somme."
+						},
+						{
+							"answer": "{{eval:(d1^2+d2^2+d3^2)/3}}",
+							"label": "Moyenne",
+							"message": "On demande la somme : ne divise pas par le nombre de points."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ordonnées sur la droite : ${{eval:a*(2)+b}}$ ; ${{eval:a*(4)+b}}$ ; ${{eval:a*(5)+b}}$.",
+					"Écarts : ${{d1}}$ ; ${{d2}}$ ; ${{d3}}$.",
+					"Somme des carrés : ${{d1;()}}^2+{{d2;()}}^2+{{d3;()}}^2={{eval:d1^2+d2^2+d3^2}}$."
+				]
+			},
+			"hint": "Pour chaque point, calcule l'écart entre son ordonnée et celle de la droite pour le même $x$. Que faut-il faire avant d'additionner ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"d1": "3",
+				"d2": "-1",
+				"d3": "3"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"d1": "3",
+				"d2": "-1",
+				"d3": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner : sinon, les écarts positifs et négatifs se compensent."
+			}
+		},
+		{
+			"description": "Carré de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"d1": "3",
+				"d2": "-1",
+				"d3": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré, puis additionne : ce n'est pas le carré de la somme."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"d1": "3",
+				"d2": "-1",
+				"d3": "3"
+			},
+			"answers": ["\\frac{19}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"d1": "1",
+				"d2": "-3",
+				"d3": "-3",
+				"d4": "-3"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"d1": "1",
+				"d2": "-3",
+				"d3": "-3",
+				"d4": "-3"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner : sinon, les écarts positifs et négatifs se compensent."
+			}
+		},
+		{
+			"description": "Carré de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"d1": "1",
+				"d2": "-3",
+				"d3": "-3",
+				"d4": "-3"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré, puis additionne : ce n'est pas le carré de la somme."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"d1": "1",
+				"d2": "-3",
+				"d3": "-3",
+				"d4": "-3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "34",
+				"d1": "3",
+				"d2": "2",
+				"d3": "1"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "34",
+				"d1": "3",
+				"d2": "2",
+				"d3": "1"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré avant d'additionner : sinon, les écarts positifs et négatifs se compensent."
+			}
+		},
+		{
+			"description": "Carré de la somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "34",
+				"d1": "3",
+				"d2": "2",
+				"d3": "1"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque écart au carré, puis additionne : ce n'est pas le carré de la somme."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-4",
+				"b": "34",
+				"d1": "3",
+				"d2": "2",
+				"d3": "1"
+			},
+			"answers": ["\\frac{14}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la somme : ne divise pas par le nombre de points."
+			}
+		}
+	]
+}
