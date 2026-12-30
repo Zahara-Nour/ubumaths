@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : étape 1, liste de 25 objectifs en 6 groupes proposée à David. Rien d'autre n'est commencé.
-- **En attente de David** : valider la liste, et dire si les révisions de 4e et 3e restent hors des objectifs.
-- **Prochaine action** : une fois la liste validée, les paquets, groupe par groupe (étape 2).
+- **État** : étape 1 finie, 25 objectifs en 6 groupes validés le 2026-12-30. Étape 2 en cours : les paquets.
+- **En attente de David** : valider les paquets, un groupe à la fois.
+- **Prochaine action** : paquets du groupe « Moyenne et médiane d'une série qui change ».
 - **Pièges** : `4ce02817` sert aussi en 1re techno ; les modèles de 3e et de 4e (médiane, quartiles, boîtes) servent aux
   chapitres de ces niveaux : créer à côté, jamais découper sur place. `77305937` (histogramme à classes inégales) : le BO
   de 2de se limite aux classes de même amplitude.
@@ -27,7 +27,10 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 - 16 points du programme, tous attendus, aucun approfondissement.
 - Séries : [`2-statistiques.json`](../../scripts/series/chapitres/2-statistiques.json).
 
-## Étape 1 : la liste (proposée le 2026-12-30, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
+
+Les révisions de 4e et de 3e (calculer une moyenne pondérée, une médiane, des quartiles) restent hors des objectifs, dans la
+série « Préparation ».
 
 **Moyenne et médiane d'une série qui change**
 
