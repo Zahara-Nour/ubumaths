@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe A.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -82,3 +82,21 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 
 Les 10 points attendus ont chacun au moins un objectif. Sans objectif, car ce sont des approfondissements : déciles (202),
 rapport interdécile (331), démonstration des moindres carrés (329). Leurs séries restent.
+
+## Étape 2 : les deux paquets de chaque objectif
+
+vN = variation N du modèle publié, comptée à partir de 1 ; ids courts.
+
+**A. Le nuage de points : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** Rien à créer, aucun coup de pouce à ajouter.
+
+1. Représenter des données par un nuage de points
+   - M'entraîner et me tester : `f3cb0c7a` (un seul type de question).
+2. Lire une information sur un nuage de points
+   - M'entraîner et me tester : lire une valeur, `efd73064` ; compter les points qui vérifient une condition, `a14338e2`.
+3. Décider si on peut ajuster un nuage par une droite
+   - M'entraîner et me tester : `749d623c` (trois cas : droite, courbe, points dispersés).
+4. Calculer les coordonnées du point moyen d'un nuage
+   - M'entraîner et me tester : données en tableau, `1c65d58e` ; données à lire sur le nuage, `811c984b`.
+
+`grades` sans `T_COMP` : `efd73064`, `a14338e2`, `749d623c`, `811c984b` (tous `1_GEN`). Dans aucun paquet : `7461bb44` (mélange
+les n° 2 et 3) et `4f328c8c` (sa v2, trouver b, relève du n° 12) ; ils restent dans leurs séries.
