@@ -18,8 +18,8 @@ _Mis à jour le 2026-12-30._
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-logarithme`, branche `feat/objectifs-tcomp-logarithme`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
-Voisins : [Tle spé, logarithme](../archive/objectifs-tspe-logarithme-progress.md),
-[Tle complémentaires, continuité](../archive/objectifs-tcomp-continuite-progress.md).
+Voisins : [Tle spé, logarithme](../archive/wip/objectifs-tspe-logarithme-progress.md),
+[Tle complémentaires, continuité](../archive/wip/objectifs-tcomp-continuite-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
