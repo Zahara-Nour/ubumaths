@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe D.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -139,3 +139,23 @@ bonne réponse se reconnait à sa forme). Dans aucun paquet : `a7bd6deb` (Cours)
 
 `grades` sans `T_COMP` : `b77b1738`, `4d16a1fa`, `6c84d34c`, `3f955032` (`1_GEN`). Dans aucun paquet : `f88cc70d` et `43f1fd84`
 (`T_TECHNO`, mélangent calcul, Python et tableur), `48e2e682` (Cours), `726c15b3` (Méthodes), `582f94b1` (démonstration).
+
+**D. Prévoir avec une droite : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** 1 à créer, aucun coup de pouce à ajouter.
+
+14. Estimer une valeur à l'aide d'une droite d'ajustement
+    - M'entraîner et me tester : valeur de x donnée, `aacc47ec` ; année donnée, il faut trouver son rang, `5bf714b2`.
+15. Déterminer quand une valeur sera atteinte ou dépassée
+    - M'entraîner : `ffabe2ce`, `38e54400`, `f074d648`.
+    - Me tester : quantité qui augmente, `38e54400` ; quantité qui diminue, `f074d648`.
+16. Reconnaître une interpolation ou une extrapolation
+    - M'entraîner : `ef8ade24`, `d75c5a72`.
+    - Me tester : `d75c5a72` (cocher toutes les extrapolations).
+17. Dire si une estimation est fiable
+    - M'entraîner et me tester : `6eda9168` (trois cas : fiable, trop loin des valeurs observées, points loin de la droite).
+18. Déterminer un ajustement affine, puis l'utiliser pour prévoir
+    - M'entraîner : `a7b9e4c7` (droite de coefficient donné) et le modèle neuf ci-dessous, avec indice.
+    - Me tester, **1 à créer** : un relevé sur plusieurs années, trouver la droite des moindres carrés, puis estimer une année.
+
+`grades` sans `T_COMP` : `aacc47ec`, `5bf714b2`, `38e54400`, `f074d648`, `d75c5a72`, `6eda9168`, `a7b9e4c7` (`1_GEN`). Dans aucun
+paquet : `814ef673` (droite de Mayer, hors programme de Tle complémentaire), `a573d517` (mélange les n° 14 et 15),
+`387e71e4` (Méthodes).
