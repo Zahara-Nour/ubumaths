@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 23 objectifs validée, paquets à proposer groupe par groupe, rien de codé.
-- **Prochaine action** : après validation, proposer les paquets du groupe « Courbes et problèmes ».
-- **En attente de David** : la validation des paquets du groupe « Résoudre une équation différentielle ».
+- **Prochaine action** : après validation, étape 3 : écrire les 13 modèles neufs, un dossier par groupe.
+- **En attente de David** : la validation des paquets du groupe « Courbes et problèmes ».
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
@@ -137,7 +137,7 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
     - Me tester : `f55cdb2a` (u affine) ; à créer : u non affine, facteur à ajuster, comme xe^(−x²) (tiré de `b2df91ff`, sans sa v3
       avec sin et cos).
 
-**Résoudre une équation différentielle : proposé le 2026-12-30, à valider.** 4 modèles à créer, 13 en tout.
+**Résoudre une équation différentielle : validé par David le 2026-12-30.** 4 modèles à créer, 13 en tout.
 
 12. Vérifier si une fonction est solution
     - M'entraîner : `efb12f4b`, `233f68c0`.
@@ -162,3 +162,21 @@ Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs varia
     - Me tester, à créer, mêmes trois choix partout (chercher les primitives d'une fonction ; écrire directement Ceᵃˣ ; chercher la
       solution constante et lui ajouter Ceᵃˣ), y′ parfois à isoler : y′ = f ; y′ = ay ; y′ = ay + b. `00fb3651`, `774365fb` et
       `5c24880a` (Tle spé) ne sont pas pris : leur quatrième choix parle de y′ = ay + f, et `00fb3651` a un cosinus.
+
+**Courbes et problèmes : proposé le 2026-12-30, à valider.** Aucun modèle à créer, 13 en tout.
+
+19. Allure de la courbe d'une solution
+    - M'entraîner : `16974687`, `624bf511`.
+    - Me tester : `79d39de8` (y′ = ay), `d9eef36d` (y′ = ay + b).
+20. Retrouver une équation à partir de la courbe
+    - M'entraîner : `16974687`, `624bf511`.
+    - Me tester : `0bc489c3` (y′ = ay, tangente en 0), `bc3d4dcb` (y′ = ay + b, asymptote).
+21. Traduire une situation
+    - M'entraîner et Me tester : `10b04a0e` (vitesse proportionnelle à la quantité), `eca33a85` (à l'écart avec une valeur fixe),
+      `3ed2ef72` (apport constant et perte).
+22. Exprimer une grandeur en fonction du temps
+    - M'entraîner : `2595443d`.
+    - Me tester : `e508a83a` (y′ = ay), `2b8b3b7d` (y′ = ay + b).
+23. Durée ou valeur limite
+    - M'entraîner : `2595443d` (valeur limite), `d34dbc36` (durée).
+    - Me tester : `d34dbc36` (durée, avec ln), `5b840e33` (valeur limite).
