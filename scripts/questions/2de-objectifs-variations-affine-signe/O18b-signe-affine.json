@@ -1,0 +1,373 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-352"
+	},
+	"title": "Dire où une fonction affine est positive, négative : cas 2",
+	"description": "Avec la droite.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\n$f(x)>0$ sur $?$ et $f(x)<0$ sur $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3!0"
+				},
+				{
+					"name": "m",
+					"expression": "eval:k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:-m*r"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Signes échangés",
+							"message": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+						},
+						{
+							"answer": "]{{p}};+\\infty[",
+							"label": "Axe vertical lu",
+							"message": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f(x)$ vaut $0$."
+						},
+						{
+							"answer": "[{{r}};+\\infty[",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Signes échangés",
+							"message": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[",
+							"label": "Axe vertical lu",
+							"message": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f(x)$ vaut $0$."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe horizontal au point d'abscisse ${{r}}$ : $f({{r}})=0$.",
+					"Elle monte : $f(x)>0$ sur $\\left]{{r}}\\,;+\\infty\\right[$ et $f(x)<0$ sur $\\left]-\\infty\\,;{{r}}\\right[$."
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ a-t-on $f(x)=0$ ? Ensuite, $f$ est-elle croissante ou décroissante ?"
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D représentant une fonction affine f.\n```\n\n$f(x)>0$ sur $?$ et $f(x)<0$ sur $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3!0"
+				},
+				{
+					"name": "m",
+					"expression": "eval:-k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:-m*r"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Signes échangés",
+							"message": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+						},
+						{
+							"answer": "]-\\infty;{{p}}[",
+							"label": "Axe vertical lu",
+							"message": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f(x)$ vaut $0$."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Signes échangés",
+							"message": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+						},
+						{
+							"answer": "]{{p}};+\\infty[",
+							"label": "Axe vertical lu",
+							"message": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f(x)$ vaut $0$."
+						},
+						{
+							"answer": "[{{r}};+\\infty[",
+							"label": "Borne comprise",
+							"message": "Les inégalités sont strictes : en ${{r}}$, $f(x)$ est nul, cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe horizontal au point d'abscisse ${{r}}$ : $f({{r}})=0$.",
+					"Elle descend : $f(x)>0$ sur $\\left]-\\infty\\,;{{r}}\\right[$ et $f(x)<0$ sur $\\left]{{r}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Pour quelle valeur de $x$ a-t-on $f(x)=0$ ? Ensuite, $f$ est-elle croissante ou décroissante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "2",
+				"m": "2",
+				"p": "-4"
+			},
+			"answers": ["]2;+\\infty[", "]-\\infty;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "2",
+				"m": "2",
+				"p": "-4"
+			},
+			"answers": ["]-\\infty;2[", "]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+			}
+		},
+		{
+			"description": "Axe vertical lu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "2",
+				"m": "2",
+				"p": "-4"
+			},
+			"answers": ["]-4;+\\infty[", "]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f\\left( x \\right)$ vaut $0$."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "2",
+				"m": "2",
+				"p": "-4"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $2$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "2",
+				"m": "2",
+				"p": "-4"
+			},
+			"answers": ["]2;+\\infty[", "]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+			}
+		},
+		{
+			"description": "Axe vertical lu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "2",
+				"m": "2",
+				"p": "-4"
+			},
+			"answers": ["]2;+\\infty[", "]-\\infty;-4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f\\left( x \\right)$ vaut $0$."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "2",
+				"m": "2",
+				"p": "-4"
+			},
+			"answers": ["]2;+\\infty[", "]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $2$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"r": "-3",
+				"m": "-2",
+				"p": "-6"
+			},
+			"answers": ["]-\\infty;-3[", "]-3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"r": "-3",
+				"m": "-2",
+				"p": "-6"
+			},
+			"answers": ["]-3;+\\infty[", "]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+			}
+		},
+		{
+			"description": "Axe vertical lu",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"r": "-3",
+				"m": "-2",
+				"p": "-6"
+			},
+			"answers": ["]-\\infty;-6[", "]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f\\left( x \\right)$ vaut $0$."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"r": "-3",
+				"m": "-2",
+				"p": "-6"
+			},
+			"answers": ["]-\\infty;-3]", "]-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $-3$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"r": "-3",
+				"m": "-2",
+				"p": "-6"
+			},
+			"answers": ["]-\\infty;-3[", "]-\\infty;-3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite est au-dessus ou au-dessous de l'axe horizontal sur cet intervalle."
+			}
+		},
+		{
+			"description": "Axe vertical lu",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"r": "-3",
+				"m": "-2",
+				"p": "-6"
+			},
+			"answers": ["]-\\infty;-3[", "]-6;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point où la droite coupe l'axe vertical : c'est sur l'axe horizontal que $f\\left( x \\right)$ vaut $0$."
+			}
+		},
+		{
+			"description": "Borne comprise",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"r": "-3",
+				"m": "-2",
+				"p": "-6"
+			},
+			"answers": ["]-\\infty;-3[", "[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les inégalités sont strictes : en $-3$, $f\\left( x \\right)$ est nul, cette borne est exclue."
+			}
+		}
+	]
+}

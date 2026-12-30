@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > √x = k, √x < k",
+		"point": "2-469"
+	},
+	"title": "Résoudre une inéquation √x < k : cas 1",
+	"description": "k positif, signe < ou ⩽.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\sqrt{x}<{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:k^2}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:k^2}}[",
+							"label": "x ⩾ 0 oublié",
+							"message": "Un nombre négatif n'a pas de racine carrée : il n'est pas solution."
+						},
+						{
+							"answer": "[0;{{eval:k^2}}]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "[0;\\sqrt{ {{k}} }[",
+							"label": "Racine au lieu du carré",
+							"message": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ existe seulement si $x\\geqslant 0$.",
+					"La fonction racine carrée est croissante et $\\sqrt{ {{eval:k^2}} }={{k}}$. On garde les abscisses des points de la courbe situés strictement en dessous de la droite.",
+					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 2 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur [0 ; {{k}}^2[   vert\nt(x) = 0 sur [0 ; {{k}}^2[   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[0\\,;{{eval:k^2}}\\right[$"
+				]
+			},
+			"hint": "Pour quels nombres $\\sqrt{x}$ existe-t-elle ? Quel nombre a pour racine carrée le second membre ?"
+		},
+		{
+			"statement": "$$\\sqrt{x}\\leqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{eval:k^2}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:k^2}}]",
+							"label": "x ⩾ 0 oublié",
+							"message": "Un nombre négatif n'a pas de racine carrée : il n'est pas solution."
+						},
+						{
+							"answer": "[0;{{eval:k^2}}[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[0;\\sqrt{ {{k}} }]",
+							"label": "Racine au lieu du carré",
+							"message": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ existe seulement si $x\\geqslant 0$.",
+					"La fonction racine carrée est croissante et $\\sqrt{ {{eval:k^2}} }={{k}}$. On garde les abscisses des points de la courbe situés en dessous de la droite, points communs compris.",
+					"```courbe\nx: -2 ; {{eval:k^2+5}}\ny: -1 ; {{eval:k+2}}\ngrille: 2 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\nh(x) = sqrt(x) sur [0 ; {{k}}^2]   vert\nt(x) = 0 sur [0 ; {{k}}^2]   vert\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillés, partie cherchée en vert.\n```",
+					"$S=\\left[0\\,;{{eval:k^2}}\\right]$"
+				]
+			},
+			"hint": "Pour quels nombres $\\sqrt{x}$ existe-t-elle ? Quel nombre a pour racine carrée le second membre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x ⩾ 0 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;9["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée : il n'est pas solution."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Racine au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;\\sqrt{ 3 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x ⩾ 0 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre négatif n'a pas de racine carrée : il n'est pas solution."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;9["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Racine au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["[0;\\sqrt{ 3 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est le nombre dont la racine carrée est le second membre : c'est un carré."
+			}
+		}
+	]
+}

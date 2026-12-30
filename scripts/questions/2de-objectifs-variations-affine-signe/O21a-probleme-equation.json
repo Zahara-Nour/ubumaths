@@ -1,0 +1,303 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > équations",
+		"point": "2-455"
+	},
+	"title": "Résoudre un problème avec une fonction affine : cas 1",
+	"description": "Une équation à écrire et à résoudre.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une cuve contient ${{P}}$ litres d'eau. On la vide à la vitesse de ${{d}}$ litres par minute.\n\nIl reste ${{K}}$ litres dans la cuve au bout de $?$ minutes.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..15"
+				},
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "j",
+					"expression": "3..12"
+				},
+				{
+					"name": "K",
+					"expression": "eval:d*j"
+				},
+				{
+					"name": "P",
+					"expression": "eval:K+d*n"
+				}
+			],
+			"conditions": ["n != j"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+j}}",
+							"label": "Cuve vide",
+							"message": "C'est le temps nécessaire pour vider toute la cuve."
+						},
+						{
+							"answer": "{{j}}",
+							"label": "Volume restant divisé",
+							"message": "Tu as divisé le volume qui reste : c'est le volume parti qui s'écoule pendant ce temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ minutes, il reste ${{P}}-{{d}}x$ litres.",
+					"${{P}}-{{d}}x={{K}}$ donne ${{d}}x={{eval:P-K}}$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. Quelle équation ou quelle inéquation obtiens-tu ?"
+		},
+		{
+			"statement": "La salle Tonus demande ${{A}}~\\unit{€}$ d'inscription, puis ${{s}}~\\unit{€}$ par séance. La salle Forme demande ${{q}}~\\unit{€}$ par séance, sans inscription.\n\nLes deux salles coûtent le même prix pour $?$ séances.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "3..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:s+w"
+				},
+				{
+					"name": "n",
+					"expression": "6..15"
+				},
+				{
+					"name": "A",
+					"expression": "eval:w*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A/q}}",
+							"label": "Prix de la séance oublié",
+							"message": "Les séances de la première salle sont payantes aussi : compare les deux prix pour $x$ séances."
+						},
+						{
+							"answer": "{{eval:A/(s+q)}}",
+							"label": "Prix ajoutés",
+							"message": "On n'ajoute pas les deux prix : on cherche quand ils sont égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ séances, on paie ${{s}}x+{{A}}$ euros chez Tonus et ${{q}}x$ euros chez Forme.",
+					"${{s}}x+{{A}}={{q}}x$ donne ${{w}}x={{A}}$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. Quelle équation ou quelle inéquation obtiens-tu ?"
+		},
+		{
+			"statement": "Un bambou mesure ${{A}}$ cm. Il grandit de ${{d}}$ cm par jour.\n\nIl mesurera ${{K}}$ cm au bout de $?$ jours.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "20..60"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "7..20"
+				},
+				{
+					"name": "K",
+					"expression": "eval:A+d*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:K/d}}",
+							"label": "Taille de départ oubliée",
+							"message": "Le bambou mesure déjà quelque chose au départ."
+						},
+						{
+							"answer": "{{eval:K-A}}",
+							"label": "Centimètres donnés",
+							"message": "C'est ce que le bambou doit gagner, en centimètres : on demande un nombre de jours."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $x$ jours, il mesure ${{A}}+{{d}}x$ cm.",
+					"${{A}}+{{d}}x={{K}}$ donne ${{d}}x={{eval:K-A}}$, donc $x={{n}}$."
+				]
+			},
+			"hint": "Note $x$ le nombre cherché et écris la quantité étudiée en fonction de $x$. Quelle équation ou quelle inéquation obtiens-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"n": "10",
+				"j": "5",
+				"K": "40",
+				"P": "120"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cuve vide",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"n": "10",
+				"j": "5",
+				"K": "40",
+				"P": "120"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le temps nécessaire pour vider toute la cuve."
+			}
+		},
+		{
+			"description": "Volume restant divisé",
+			"variationIndex": 0,
+			"variables": {
+				"d": "8",
+				"n": "10",
+				"j": "5",
+				"K": "40",
+				"P": "120"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le volume qui reste : c'est le volume parti qui s'écoule pendant ce temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"w": "3",
+				"n": "10",
+				"q": "7",
+				"A": "30"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix de la séance oublié",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"w": "3",
+				"n": "10",
+				"q": "7",
+				"A": "30"
+			},
+			"answers": ["\\frac{30}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les séances de la première salle sont payantes aussi : compare les deux prix pour $x$ séances."
+			}
+		},
+		{
+			"description": "Prix ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "4",
+				"w": "3",
+				"n": "10",
+				"q": "7",
+				"A": "30"
+			},
+			"answers": ["\\frac{30}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les deux prix : on cherche quand ils sont égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"A": "30",
+				"d": "5",
+				"n": "12",
+				"K": "90"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taille de départ oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"A": "30",
+				"d": "5",
+				"n": "12",
+				"K": "90"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bambou mesure déjà quelque chose au départ."
+			}
+		},
+		{
+			"description": "Centimètres donnés",
+			"variationIndex": 2,
+			"variables": {
+				"A": "30",
+				"d": "5",
+				"n": "12",
+				"K": "90"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que le bambou doit gagner, en centimètres : on demande un nombre de jours."
+			}
+		}
+	]
+}

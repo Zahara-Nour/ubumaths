@@ -1,0 +1,919 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Encadrer f(x) avec un tableau de variations : cas 1",
+	"description": "La fonction garde le même sens.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{b}}\\,;{{c}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+z"
+				}
+			],
+			"conditions": ["b != r", "c != q", "b != q", "c != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{b}}\\,;{{c}}\\right]$, $f$ est décroissante : la plus petite image est $f({{c}})={{r}}$, la plus grande est $f({{b}})={{q}}$.",
+					"Pour tout $x$ de $\\left[{{b}}\\,;{{c}}\\right]$, ${{r}}\\leqslant f(x)\\leqslant {{q}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{b}}\\,;{{c}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-z"
+				}
+			],
+			"conditions": ["b != q", "c != r", "b != r", "c != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{b}}\\,;{{c}}\\right]$, $f$ est croissante : la plus petite image est $f({{b}})={{q}}$, la plus grande est $f({{c}})={{r}}$.",
+					"Pour tout $x$ de $\\left[{{b}}\\,;{{c}}\\right]$, ${{q}}\\leqslant f(x)\\leqslant {{r}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, bottom\n  {{b}}: {{q}}, top\n  {{c}}: {{r}}, bottom\n  {{d}}: {{t}}, top\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{a}}\\,;{{b}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q-u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q-w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+z"
+				}
+			],
+			"conditions": ["a != p", "b != q", "a != q", "b != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{a}}\\,;{{b}}\\right]$, $f$ est croissante : la plus petite image est $f({{a}})={{p}}$, la plus grande est $f({{b}})={{q}}$.",
+					"Pour tout $x$ de $\\left[{{a}}\\,;{{b}}\\right]$, ${{p}}\\leqslant f(x)\\leqslant {{q}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{a}}, {{b}}, {{c}}, {{d}}\n\nvariation: f(x)\n  {{a}}: {{p}}, top\n  {{b}}: {{q}}, bottom\n  {{c}}: {{r}}, top\n  {{d}}: {{t}}, bottom\n```\n\nDonne l'encadrement le plus précis possible.\n\nPour tout $x$ de $\\left[{{c}}\\,;{{d}}\\right]$, $?\\leqslant f(x)\\leqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-3"
+				},
+				{
+					"name": "g",
+					"expression": "3..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+g"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:b+h"
+				},
+				{
+					"name": "l",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+l"
+				},
+				{
+					"name": "q",
+					"expression": "-2..2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+u"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r-z"
+				}
+			],
+			"conditions": ["c != t", "d != r", "c != r", "d != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Ordre des images",
+							"message": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Borne de l'intervalle",
+							"message": "Tu as donné une borne de l'intervalle : on encadre $f(x)$, pas $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{c}}\\,;{{d}}\\right]$, $f$ est décroissante : la plus petite image est $f({{d}})={{t}}$, la plus grande est $f({{c}})={{r}}$.",
+					"Pour tout $x$ de $\\left[{{c}}\\,;{{d}}\\right]$, ${{t}}\\leqslant f(x)\\leqslant {{r}}$."
+				]
+			},
+			"hint": "Sur cet intervalle, quelle est la plus petite image ? La plus grande ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "-1",
+				"r": "-1",
+				"t": "1"
+			},
+			"answers": ["-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		},
+		{
+			"description": "Ordre des images",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plus petit nombre s'écrit à gauche : regarde le sens de la flèche."
+			}
+		},
+		{
+			"description": "Borne de l'intervalle",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"g": "3",
+				"h": "3",
+				"l": "3",
+				"q": "2",
+				"u": "3",
+				"w": "3",
+				"z": "2",
+				"b": "-2",
+				"c": "1",
+				"d": "4",
+				"p": "5",
+				"r": "5",
+				"t": "3"
+			},
+			"answers": ["3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne de l'intervalle : on encadre $f\\left( x \\right)$, pas $x$."
+			}
+		}
+	]
+}

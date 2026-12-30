@@ -132,12 +132,17 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   d'asymptote en x = 0 (cachée par l'axe).
 - « Donne une fraction irréductible » : interdire par une condition (`mod(…) != 0`) les tirages au résultat entier.
 - Expression longue avant `=?` : coupée sur téléphone ; la nommer (`A = …`, puis `A = ?`).
+- Choix mélangés : ni « la première » ni « la deuxième » dans une correction ; citer la proposition.
+- Somme de chiffres calculée dans une correction : les zéros disparaissent (« 7+2 » pour 702) ; l'écrire en mots.
+- Contre-exemple écrit par l'élève : accepter aussi 0 et les négatifs s'ils conviennent, avec une spec pour chacun.
 - Une fois l'`id` écrit dans le JSON, ne plus relancer le script qui l'a généré (il efface l'`id`) : corriger le JSON.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
+- Migration de rangement : relire la dernière migration appliquée juste avant de merger. Une autre session en a appliqué une
+  plus récente → horodatage neuf (fichier et fixture), pour rester dans l'ordre.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
 
 ## 4. Le fichier et l'écriture des objectifs

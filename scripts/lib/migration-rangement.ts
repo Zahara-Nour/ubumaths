@@ -36,7 +36,7 @@
  *    relevé », TOUT ou RIEN, `updated_at` préservé, modèles absents (base locale) tolérés, rollback
  *    en commentaire (`ROLLBACK:BEGIN` / `ROLLBACK:END`), qui saute un modèle dont le statut a
  *    changé depuis (publié : les élèves le voient déjà rangé ainsi) et laisse nœud et tags à un
- *    modèle rangé puis déplacé à la main.
+ *    modèle rangé puis déplacé, ou tagué en plus, à la main.
  * SQL repris du gabarit éprouvé sur les lots écrits à la main
  * (`20261122183733_questions_6e_decimaux_rangement_tags.sql`).
  * Tests : scripts/__tests__/migration-rangement.test.ts (logique),
@@ -521,19 +521,26 @@ function rollback(lot: Lot): string {
 		`select 1 from public.question_templates`,
 		` where id in (${modeles.map((id) => `'${id}'`).join(', ')}) order by id for update;`
 	);
-	// Même garde que le nœud, plus bas : un modèle déplacé à la main garde aussi ses tags (L245)
+	// Même garde que le nœud, plus bas : un modèle déplacé à la main garde aussi ses tags (L245), et
+	// un modèle qui a reçu un tag à la main n'est pas touché : la base refuse de retirer le nœud d'un
+	// modèle tagué, et ce refus ferait échouer tout le bloc (L282)
 	const tagsRanges = ranges.flatMap((m) =>
-		m.points.map((code) => `	('${m.id}'::uuid, ${cheminSql(m)}, ${texte(code)})`)
+		m.points.map(
+			(code) => `	('${m.id}'::uuid, ${cheminSql(m)}, ${texte(code)}, ${tableau(m.points)})`
+		)
 	);
 	if (tagsRanges.length > 0) {
 		lignes.push(
 			`delete from public.question_template_points q`,
 			` using public.curriculum_points p, public.question_templates t, (values`,
 			tagsRanges.join(',\n'),
-			` ) as r(id, branche, notion, sous_notion, code)`,
+			` ) as r(id, branche, notion, sous_notion, code, poses)`,
 			...JOINTURES_CHEMIN,
 			` where q.template_id = r.id and p.id = q.point_id and p.code = r.code`,
 			`   and t.id = r.id and t.status = ${texte(BROUILLON)}`,
+			`   and not exists (select 1 from public.question_template_points a`,
+			`                     join public.curriculum_points c on c.id = a.point_id`,
+			`                    where a.template_id = r.id and (c.code = any (r.poses)) is not true)`,
 			NOEUD_POSE
 		);
 	}
@@ -555,7 +562,8 @@ function rollback(lot: Lot): string {
 		`alter table public.question_templates disable trigger update_question_templates_updated_at;`
 	);
 	if (ranges.length > 0) {
-		// Gardé : un modèle déplacé à la main depuis la migration garde son nouveau nœud
+		// Gardé : un modèle déplacé à la main depuis la migration garde son nouveau nœud ; un modèle
+		// encore tagué ici est un modèle sauté plus haut, il garde le sien (L282)
 		lignes.push(
 			`update public.question_templates t set classification_node_id = null`,
 			`  from (values`,
@@ -564,6 +572,7 @@ function rollback(lot: Lot): string {
 			...JOINTURES_CHEMIN,
 			` where t.id = r.id`,
 			`   and t.status = ${texte(BROUILLON)}`,
+			`   and not exists (select 1 from public.question_template_points a where a.template_id = t.id)`,
 			NOEUD_POSE
 		);
 	}
@@ -876,7 +885,8 @@ ${lignes.join('\n')}
 -- aussi pour ce point du programme. Données d'élèves : aucune.
 --
 -- Rollback : retire les tags posés (ceux d'avant restent) et rend les modèles sans nœud (gardé :
--- un modèle rangé ici puis déplacé à la main garde son nœud ET ses tags), rend les niveaux
+-- un modèle rangé ici puis déplacé à la main, ou qui a reçu un autre tag à la main, garde son
+-- nœud ET tous ses tags), rend les niveaux
 -- d'avant (gardé : seulement si les niveaux sont encore ceux posés ici). Un modèle dont le statut
 -- a changé depuis (publié : les élèves le voient) n'est PAS touché : le défaire à la main. Bloc éprouvé par le test d'intégration.
 -- ⚠️ Coller TOUT le bloc, d'un seul envoi, entre \`begin;\` et \`commit;\` (ou \`psql -1 -v

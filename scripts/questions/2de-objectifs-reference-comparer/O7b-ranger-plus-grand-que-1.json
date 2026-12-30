@@ -1,0 +1,182 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "2-358"
+	},
+	"title": "Ranger x, x², x³ et √x : cas 2",
+	"description": "Nombre plus grand que 1.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On pose $x={{u}}{,}{{a}}$.\n\nSans calculer, range dans l'ordre croissant.\n\n```ranger\nsigne: <\n- $\\sqrt{x}$\n- $x$\n- $x^2$\n- $x^3$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$x$ est plus grand que $1$ : multiplier par $x$ rend plus grand. Donc $x<x^2$, puis $x^2<x^3$.",
+					"$\\sqrt{x}$ est aussi plus grand que $1$, et son carré est $x$ : donc $\\sqrt{x}<x$.",
+					"$\\sqrt{x}<x<x^2<x^3$"
+				]
+			},
+			"hint": "Multiplier un nombre positif par $x$, est-ce que cela l'agrandit ou le rapetisse, ici ?"
+		},
+		{
+			"statement": "On pose $x=\\dfrac{ {{p}} }{ {{q}} }$.\n\nSans calculer, range dans l'ordre croissant.\n\n```ranger\nsigne: <\n- $\\sqrt{x}$\n- $x$\n- $x^2$\n- $x^3$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..7"
+				},
+				{
+					"name": "g",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+g"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"correction": {
+				"steps": [
+					"$x$ est plus grand que $1$ : multiplier par $x$ rend plus grand. Donc $x<x^2$, puis $x^2<x^3$.",
+					"$\\sqrt{x}$ est aussi plus grand que $1$, et son carré est $x$ : donc $\\sqrt{x}<x$.",
+					"$\\sqrt{x}<x<x^2<x^3$"
+				]
+			},
+			"hint": "Multiplier un nombre positif par $x$, est-ce que cela l'agrandit ou le rapetisse, ici ?"
+		},
+		{
+			"statement": "$x$ est un nombre tel que $x>1$.\n\nSans calculer, range dans l'ordre croissant.\n\n```ranger\nsigne: <\n- $\\sqrt{x}$\n- $x$\n- $x^2$\n- $x^3$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$x$ est plus grand que $1$ : multiplier par $x$ rend plus grand. Donc $x<x^2$, puis $x^2<x^3$.",
+					"$\\sqrt{x}$ est aussi plus grand que $1$, et son carré est $x$ : donc $\\sqrt{x}<x$.",
+					"$\\sqrt{x}<x<x^2<x^3$"
+				]
+			},
+			"hint": "Multiplier un nombre positif par $x$, est-ce que cela l'agrandit ou le rapetisse, ici ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"a": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"a": "4"
+			},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"a": "4"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"g": "2",
+				"p": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"g": "2",
+				"p": "5"
+			},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"g": "2",
+				"p": "5"
+			},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre inversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "1", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine mal placée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

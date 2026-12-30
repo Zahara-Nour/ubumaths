@@ -1,0 +1,370 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-352"
+	},
+	"title": "Donner les signes de m et de p avec la droite",
+	"description": "Deux choix : positif, négatif ou nul.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ représente la fonction affine $f$ définie par $f(x)=mx+p$. Les graduations ne sont pas écrites.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D dans un repère sans graduations.\n```\n\nLe nombre $m$ est :\n\n```choix\nmelanger: non\n- positif\n- négatif\n- nul\n```\n\nLe nombre $p$ est :\n\n```choix\nmelanger: non\n- positif\n- négatif\n- nul\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0.5|1|2|-0.5|-1|-2"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m>0|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m>0|1|0}}",
+							"label": "Signe de m",
+							"message": "Suis la droite de gauche à droite : monte-t-elle ou descend-elle ?"
+						},
+						{
+							"answer": "2",
+							"label": "m nul",
+							"message": "$m$ serait nul si la droite était horizontale."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:p>0|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:p>0|1|0}}",
+							"label": "Signe de p",
+							"message": "Regarde le point où la droite coupe l'axe vertical : au-dessus ou au-dessous de l'origine ?"
+						},
+						{
+							"answer": "2",
+							"label": "p nul",
+							"message": "$p$ serait nul si la droite passait par l'origine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite {{if:m>0|monte|descend}} : $m$ est {{if:m>0|positif|négatif}}.",
+					"Elle coupe l'axe vertical {{if:p>0|au-dessus|au-dessous}} de l'origine : $p$ est {{if:p>0|positif|négatif}}."
+				]
+			},
+			"hint": "Pour $m$, regarde si la droite monte ou descend. Pour $p$, regarde où elle coupe l'axe vertical."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ représente la fonction affine $f$ définie par $f(x)=mx+p$. Les graduations ne sont pas écrites.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D dans un repère sans graduations.\n```\n\nLe nombre $m$ est :\n\n```choix\nmelanger: non\n- positif\n- négatif\n- nul\n```\n\nLe nombre $p$ est :\n\n```choix\nmelanger: non\n- positif\n- négatif\n- nul\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "m positif",
+							"message": "La droite ne monte pas : elle est horizontale."
+						},
+						{
+							"answer": "1",
+							"label": "m négatif",
+							"message": "La droite ne descend pas : elle est horizontale."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:p>0|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:p>0|1|0}}",
+							"label": "Signe de p",
+							"message": "Regarde le point où la droite coupe l'axe vertical : au-dessus ou au-dessous de l'origine ?"
+						},
+						{
+							"answer": "2",
+							"label": "p nul",
+							"message": "$p$ serait nul si la droite passait par l'origine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite est horizontale : $m$ est nul.",
+					"Elle coupe l'axe vertical {{if:p>0|au-dessus|au-dessous}} de l'origine : $p$ est {{if:p>0|positif|négatif}}."
+				]
+			},
+			"hint": "Pour $m$, regarde si la droite monte ou descend. Pour $p$, regarde où elle coupe l'axe vertical."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ représente la fonction affine $f$ définie par $f(x)=mx+p$. Les graduations ne sont pas écrites.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D dans un repère sans graduations.\n```\n\nLe nombre $m$ est :\n\n```choix\nmelanger: non\n- positif\n- négatif\n- nul\n```\n\nLe nombre $p$ est :\n\n```choix\nmelanger: non\n- positif\n- négatif\n- nul\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0.5|1|2|-0.5|-1|-2"
+				},
+				{
+					"name": "p",
+					"expression": "0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m>0|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m>0|1|0}}",
+							"label": "Signe de m",
+							"message": "Suis la droite de gauche à droite : monte-t-elle ou descend-elle ?"
+						},
+						{
+							"answer": "2",
+							"label": "m nul",
+							"message": "$m$ serait nul si la droite était horizontale."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "p positif",
+							"message": "La droite passe par l'origine : quelle est l'image de $0$ ?"
+						},
+						{
+							"answer": "1",
+							"label": "p négatif",
+							"message": "La droite passe par l'origine : quelle est l'image de $0$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite {{if:m>0|monte|descend}} : $m$ est {{if:m>0|positif|négatif}}.",
+					"Elle passe par l'origine : $p$ est nul."
+				]
+			},
+			"hint": "Pour $m$, regarde si la droite monte ou descend. Pour $p$, regarde où elle coupe l'axe vertical."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de m",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis la droite de gauche à droite : monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "m nul",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m$ serait nul si la droite était horizontale."
+			}
+		},
+		{
+			"description": "Signe de p",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le point où la droite coupe l'axe vertical : au-dessus ou au-dessous de l'origine ?"
+			}
+		},
+		{
+			"description": "p nul",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$p$ serait nul si la droite passait par l'origine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"p": "-2"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "m positif",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"p": "-2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite ne monte pas : elle est horizontale."
+			}
+		},
+		{
+			"description": "m négatif",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"p": "-2"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite ne descend pas : elle est horizontale."
+			}
+		},
+		{
+			"description": "Signe de p",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"p": "-2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le point où la droite coupe l'axe vertical : au-dessus ou au-dessous de l'origine ?"
+			}
+		},
+		{
+			"description": "p nul",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"p": "-2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$p$ serait nul si la droite passait par l'origine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "0"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de m",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "0"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Suis la droite de gauche à droite : monte-t-elle ou descend-elle ?"
+			}
+		},
+		{
+			"description": "m nul",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "0"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m$ serait nul si la droite était horizontale."
+			}
+		},
+		{
+			"description": "p positif",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "0"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par l'origine : quelle est l'image de $0$ ?"
+			}
+		},
+		{
+			"description": "p négatif",
+			"variationIndex": 2,
+			"variables": {
+				"m": "1",
+				"p": "0"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite passe par l'origine : quelle est l'image de $0$ ?"
+			}
+		}
+	]
+}

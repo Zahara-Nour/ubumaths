@@ -776,6 +776,47 @@ describe('cas synthétique (générateur)', () => {
 		});
 	});
 
+	it('rollback : un modèle qui a reçu un tag à la main depuis la migration garde nœud et tags ; les autres sont défaits (L282)', async () => {
+		await enTransaction(pg, async () => {
+			// Le modèle aux deux programmes, relevé avec un seul point : l'autre est ajouté à la main
+			const complet = cas.ranges[3];
+			const [pose = '', ajoute = ''] = complet.points;
+			// Rangé sans tag : là aussi, un tag ajouté à la main retient le nœud
+			const sansTag = { ...complet, id: SYNTHETIQUES[2], title: 'Sans tag', points: [] };
+			const lot = {
+				ranges: [cas.ranges[0], { ...complet, points: [pose] }, sansTag],
+				niveaux: [],
+				tags: []
+			};
+			const migration = join(mkdtempSync(join(tmpdir(), 'rangement-tags-')), 'tag-a-la-main.sql');
+			writeFileSync(
+				migration,
+				genererMigration({ lot: 'l282', source: 'synthetique', date: '2026-12-30' }, lot)
+			);
+			const essai: Cas = { migration, ...lot };
+			await poserEtatProd(pg, essai);
+			await pg.query(readFileSync(migration, 'utf-8'));
+			const retouches = [complet.id, sansTag.id];
+			await pg.query(
+				`insert into public.question_template_points (template_id, point_id)
+				 select m.id, p.id from unnest($1::uuid[]) as m(id), public.curriculum_points p
+				  where p.code = $2`,
+				[retouches, ajoute]
+			);
+			await pg.query(extractRollback(migration));
+			const annule = await lireEtat(pg, essai);
+			expect(retouches.map((id) => annule.noeuds.get(id))).toEqual(
+				retouches.map(() => cheminDe(complet))
+			);
+			expect(annule.tags).toEqual(
+				[`${complet.id}§${pose}`, `${complet.id}§${ajoute}`, `${sansTag.id}§${ajoute}`].sort()
+			);
+			// Témoin : le modèle non retouché est bien défait
+			expect(annule.noeuds.get(cas.ranges[0].id)).toBe('∅');
+			expect(annule.trigger).toBe('O');
+		});
+	});
+
 	it('un point du lot archivé fait échouer la migration (résolution stricte)', async () => {
 		await enTransaction(pg, async () => {
 			await poserEtatProd(pg, cas);

@@ -1,0 +1,698 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-448"
+	},
+	"title": "Résoudre une inéquation comme 2x² + 3 < 11 : cas 1",
+	"description": "Avec x² ou |x|, coefficient positif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$${{a}}x^2{{c;+}}<{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^2+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-{{r}};{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-{{r}}[\\cup]{{r}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[-{{r}};{{r}}]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2<{{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x^2<{{eval:r^2}}$",
+					"$S=\\left]-{{r}}\\,;{{r}}\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}x^2{{c;+}}\\leqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^2+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[-{{r}};{{r}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-{{r}}]\\cup[{{r}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-{{r}};{{r}}[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2\\leqslant {{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x^2\\leqslant {{eval:r^2}}$",
+					"$S=\\left[-{{r}}\\,;{{r}}\\right]$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}x^2{{c;+}}>{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^2+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-{{r}}[\\cup]{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-{{r}};{{r}}[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-{{r}}]\\cup[{{r}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]{{r}};+\\infty[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2>{{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x^2>{{eval:r^2}}$",
+					"$S=\\left]-\\infty\\,;-{{r}}\\right[\\cup\\left]{{r}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}x^2{{c;+}}\\geqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r^2+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-{{r}}]\\cup[{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[-{{r}};{{r}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-{{r}}[\\cup]{{r}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[{{r}};+\\infty[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2\\geqslant {{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $x^2\\geqslant {{eval:r^2}}$",
+					"$S=\\left]-\\infty\\,;-{{r}}\\right]\\cup\\left[{{r}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}\\lvert x\\rvert{{c;+}}<{{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-{{r}};{{r}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;-{{r}}[\\cup]{{r}};+\\infty[",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "[-{{r}};{{r}}]",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+						},
+						{
+							"answer": "]-\\infty;{{r}}[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\lvert x\\rvert<{{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $\\lvert x\\rvert<{{eval:r}}$",
+					"$S=\\left]-{{r}}\\,;{{r}}\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		},
+		{
+			"statement": "$${{a}}\\lvert x\\rvert{{c;+}}\\geqslant {{k}}$$\n\n(Écris $\\varnothing$ s'il n'y a aucune solution.)\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*r+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-{{r}}]\\cup[{{r}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[-{{r}};{{r}}]",
+							"label": "Mauvais côté",
+							"message": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+						},
+						{
+							"answer": "]-\\infty;-{{r}}[\\cup]{{r}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+						},
+						{
+							"answer": "[{{r}};+\\infty[",
+							"label": "Nombres négatifs oubliés",
+							"message": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+						}
+					],
+					"answerKind": "intervalles",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\lvert x\\rvert\\geqslant {{eval:k-c}}$",
+					"On divise par ${{a}}$, positif : le sens ne change pas. $\\lvert x\\rvert\\geqslant {{eval:r}}$",
+					"$S=\\left]-\\infty\\,;-{{r}}\\right]\\cup\\left[{{r}}\\,;+\\infty\\right[$"
+				]
+			},
+			"hint": "Isole le terme qui contient $x$. Quand on divise par un nombre négatif, que devient le sens de l'inégalité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-2;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;-2[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["[-2;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["[-2;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;-2]\\cup[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-2;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;-2[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-2;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;-2]\\cup[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;-2]\\cup[2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["[-2;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["]-\\infty;-2[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "11"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["]-2;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["]-\\infty;-2[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[-2;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : on n'accepte pas l'égalité, les crochets sont ouverts."
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["]-\\infty;-2]\\cup[2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[-2;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté : teste un nombre de ta réponse dans l'inéquation."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["]-\\infty;-2[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : on accepte l'égalité, les crochets sont fermés."
+			}
+		},
+		{
+			"description": "Nombres négatifs oubliés",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"c": "3",
+				"r": "2",
+				"k": "7"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aux nombres négatifs : teste −100 dans l'inéquation."
+			}
+		}
+	]
+}
