@@ -1,0 +1,250 @@
+{
+	"migration": "supabase/migrations/20261230154731_questions_tcomp_objectifs_suites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cf4bd869-902c-4b35-8452-aa3abd9f8e90",
+			"title": "Encadrer la limite d'une suite : cas 1",
+			"fichier": "tcomp-objectifs-suites-limite/O3a-inegalites-larges.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TCOMP-332"]
+		},
+		{
+			"id": "38eb21de-9965-4f00-b960-007bb49d9134",
+			"title": "Encadrer la limite d'une suite : cas 2",
+			"fichier": "tcomp-objectifs-suites-limite/O3b-inegalite-stricte.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TCOMP-332"]
+		},
+		{
+			"id": "60e643b3-6ed9-4bee-8205-3fcf6b00960c",
+			"title": "Encadrer la limite d'une suite : cas 3",
+			"fichier": "tcomp-objectifs-suites-limite/O3c-borne-qui-depend-de-n.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TCOMP-332"]
+		},
+		{
+			"id": "be774ffe-4ee0-4899-8ee1-adab93e5bf51",
+			"title": "Trouver la limite d'une suite qui contient une puissance : cas 1",
+			"fichier": "tcomp-objectifs-suites-geometriques/O6a-raison-entre-zero-et-un.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-209"]
+		},
+		{
+			"id": "4972c04c-85a2-4e89-90c6-69e1f54285fa",
+			"title": "Trouver la limite d'une suite qui contient une puissance : cas 2",
+			"fichier": "tcomp-objectifs-suites-geometriques/O6b-puissance-au-denominateur.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-209"]
+		},
+		{
+			"id": "76679fa7-c2aa-474d-9263-a4ad449cf64c",
+			"title": "Trouver la limite d'une somme de termes d'une suite géométrique qui commence au rang 1",
+			"fichier": "tcomp-objectifs-suites-geometriques/O7b-somme-sans-le-premier-terme.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-210"]
+		},
+		{
+			"id": "d994339f-8b71-4bd7-be10-0d416cf7b381",
+			"title": "Choisir la méthode pour trouver une limite : cas 1",
+			"fichier": "tcomp-objectifs-suites-geometriques/O8a-operations.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TCOMP-204"]
+		},
+		{
+			"id": "7b92a79e-eec5-4c84-b9a2-d739b308d39d",
+			"title": "Choisir la méthode pour trouver une limite : cas 2",
+			"fichier": "tcomp-objectifs-suites-geometriques/O8b-encadrement.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TCOMP-205"]
+		},
+		{
+			"id": "4c548647-5bc7-42cd-966b-c7b4ea23b8f8",
+			"title": "Choisir la méthode pour trouver une limite : cas 3",
+			"fichier": "tcomp-objectifs-suites-geometriques/O8c-limite-de-q-puissance-n.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-209"]
+		},
+		{
+			"id": "74a63602-2634-49f5-9b6c-cc4e3946a91f",
+			"title": "Choisir la méthode pour trouver une limite : cas 4",
+			"fichier": "tcomp-objectifs-suites-geometriques/O8d-formule-de-la-somme.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-210"]
+		},
+		{
+			"id": "a7a2fa3f-f63f-44ec-a87b-eaafafc92d7f",
+			"title": "Trouver la suite constante qui vérifie uₙ₊₁ = a uₙ + b : cas 1",
+			"fichier": "tcomp-objectifs-suites-affines/O10a-a-entre-zero-et-un.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": "solution constante",
+			"points": ["TCOMP-213"]
+		},
+		{
+			"id": "ecd24404-26b2-409a-bead-9c1879560cfd",
+			"title": "Trouver la suite constante qui vérifie uₙ₊₁ = a uₙ + b : cas 2",
+			"fichier": "tcomp-objectifs-suites-affines/O10b-a-plus-grand-que-un.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": "solution constante",
+			"points": ["TCOMP-213"]
+		},
+		{
+			"id": "41a8f435-01ab-4e1b-937a-2bed9a1de343",
+			"title": "Exprimer uₙ en fonction de n sans suite auxiliaire donnée",
+			"fichier": "tcomp-objectifs-suites-affines/O12c-sans-suite-auxiliaire.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": "suite auxiliaire",
+			"points": ["TCOMP-214"]
+		},
+		{
+			"id": "06636745-fcf9-435c-98da-bf480df3b99a",
+			"title": "Reconnaître la nature d'une suite définie par récurrence : cas 1",
+			"fichier": "tcomp-objectifs-suites-affines/O9a-formes-habituelles.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": null,
+			"points": ["TCOMP-208"]
+		},
+		{
+			"id": "dbac20fe-477c-4b2a-8c4e-0f6b7d14d08c",
+			"title": "Reconnaître la nature d'une suite définie par récurrence : cas 2",
+			"fichier": "tcomp-objectifs-suites-affines/O9b-relations-a-transformer.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": null,
+			"points": ["TCOMP-208"]
+		},
+		{
+			"id": "2b9f3568-d695-437d-b037-fd4f4fff8e8f",
+			"title": "Construire les premiers termes d'une suite sur un graphique : cas 1",
+			"fichier": "tcomp-objectifs-suites-graphique/O14a-fonction-croissante.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "escalier",
+			"points": ["TCOMP-211"]
+		},
+		{
+			"id": "0246a92b-8767-4cfd-b3ad-62d0006c40a5",
+			"title": "Construire les premiers termes d'une suite sur un graphique : cas 2",
+			"fichier": "tcomp-objectifs-suites-graphique/O14b-fonction-decroissante.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "escalier",
+			"points": ["TCOMP-211"]
+		},
+		{
+			"id": "c3515a90-a904-4953-97b4-d6eafb921131",
+			"title": "Conjecturer la limite d'une suite sur un graphique : cas 1",
+			"fichier": "tcomp-objectifs-suites-graphique/O16b-limite-infinie.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TCOMP-212"]
+		},
+		{
+			"id": "a5fb0195-6e56-4339-a730-137a04508af3",
+			"title": "Conjecturer la limite d'une suite sur un graphique : cas 2",
+			"fichier": "tcomp-objectifs-suites-graphique/O16c-pas-de-limite.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TCOMP-212"]
+		},
+		{
+			"id": "79f9bb12-d0e5-405f-8053-f61ed7448488",
+			"title": "Prévoir l'effet du premier terme d'une suite : cas 1",
+			"fichier": "tcomp-objectifs-suites-graphique/O17a-premier-terme-donne.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TCOMP-212"]
+		},
+		{
+			"id": "352a132e-5bdd-4f09-bf2f-ffd540d656c2",
+			"title": "Prévoir l'effet du premier terme d'une suite : cas 2",
+			"fichier": "tcomp-objectifs-suites-graphique/O17b-choisir-le-premier-terme.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TCOMP-212"]
+		},
+		{
+			"id": "e39925d6-2bd4-443a-bcb5-c55438977bfb",
+			"title": "Prévoir l'effet du premier terme d'une suite : cas 3",
+			"fichier": "tcomp-objectifs-suites-graphique/O17c-point-fixe.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TCOMP-212"]
+		},
+		{
+			"id": "a4e17276-2668-4347-bc10-d7734063e5d7",
+			"title": "Traduire une évolution par une relation de récurrence : écart à une valeur fixe",
+			"fichier": "tcomp-objectifs-suites-evolution/O18d-ecart-multiplie.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["TCOMP-377"]
+		},
+		{
+			"id": "fe88f74b-b458-43f7-9a45-f784083fc978",
+			"title": "Traduire une évolution en pourcentage par une formule",
+			"fichier": "tcomp-objectifs-suites-evolution/O19c-pourcentage.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["TCOMP-377"]
+		},
+		{
+			"id": "53c7c76f-eb6f-4ca9-baa1-536bbd954d07",
+			"title": "Trouver la valeur d'équilibre d'une évolution : cas 1",
+			"fichier": "tcomp-objectifs-suites-evolution/O20a-baisse-puis-ajout.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": "solution constante",
+			"points": ["TCOMP-213"]
+		},
+		{
+			"id": "233552be-6a7c-40c5-965c-a444bc211548",
+			"title": "Trouver la valeur d'équilibre d'une évolution : cas 2",
+			"fichier": "tcomp-objectifs-suites-evolution/O20b-hausse-puis-retrait.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": "solution constante",
+			"points": ["TCOMP-213"]
+		},
+		{
+			"id": "d200dad9-ef05-49f3-abab-7d60e4edc0ec",
+			"title": "Trouver la valeur d'équilibre d'une évolution : cas 3",
+			"fichier": "tcomp-objectifs-suites-evolution/O20c-verhulst.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "point fixe",
+			"points": ["TCOMP-212"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
