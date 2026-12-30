@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 1, liste proposée, en attente de David
+status: étape 2, paquets à proposer groupe par groupe
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 1. Liste de 30 objectifs proposée le 2026-12-30, pas encore validée.
-- **Prochaine action** : après la validation, étape 2 (les paquets, groupe par groupe).
-- **En attente de David** : la liste des objectifs.
+- **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
+- **Prochaine action** : proposer les paquets du groupe « Trouver une limite et l'interpréter ».
+- **En attente de David** : rien.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -26,7 +26,7 @@ Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objecti
 - BO : approche intuitive de la continuité et des limites ; composition et comparaison des limites « en contexte » ;
   réciproque sans développement théorique, illustrée par carré, racine carrée, exponentielle, logarithme.
 
-## Étape 1 : la liste (proposée le 2026-12-30)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Trouver une limite et l'interpréter**
 
