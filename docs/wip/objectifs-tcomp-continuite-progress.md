@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 2, paquets à proposer groupe par groupe
+status: étape 3, 27 modèles à écrire
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : liste de 30 objectifs validée le 2026-12-30 ; étape 2 commencée.
-- **Prochaine action** : après l'accord, étape 3, écrire les 27 modèles neufs.
-- **En attente de David** : les paquets des deux derniers groupes (25 à 30).
+- **État** : liste (30 objectifs) et tous les paquets validés le 2026-12-30 ; étape 3 commencée.
+- **Prochaine action** : étape 3, écrire les 27 modèles neufs.
+- **En attente de David** : rien.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : `ubumaths-wt-objectifs-tcomp-continuite`, branche `feat/objectifs-tcomp-continuite`.
 
@@ -213,7 +213,7 @@ programme de complémentaires : les tableaux « limites comprises » de Tle spé
     - Me tester : `536f6c2e` (monotone sur un intervalle) ; **à créer** : degré 3 qui change de sens sur [a ; b] ; fonction avec
       exponentielle sur ℝ, limites sans forme indéterminée, comme eˣ + 2x.
 
-**Approcher une solution et s'en servir : proposé le 2026-12-30.** 3 modèles à créer.
+**Approcher une solution et s'en servir : validé par David le 2026-12-30.** 3 modèles à créer.
 
 25. Encadrer avec un tableau de valeurs
     - M'entraîner : `d3ae0f61`, `d5252b76`, `2874ad8b`.
@@ -229,7 +229,7 @@ programme de complémentaires : les tableaux « limites comprises » de Tle spé
     - M'entraîner : `0c7c7952`, `59e6f468`, `ba930bf5`.
     - Me tester : `59e6f468` (monte ou descend), `ba930bf5` (monte puis descend).
 
-**Utiliser une fonction réciproque : proposé le 2026-12-30.** 4 modèles à créer, 27 en tout.
+**Utiliser une fonction réciproque : validé par David le 2026-12-30.** 4 modèles à créer, 27 en tout.
 
 29. Image par une fonction réciproque
     - M'entraîner : `b52763c5`, et les deux modèles neufs.
