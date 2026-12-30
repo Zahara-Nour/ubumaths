@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, avant toute PR._
+_Mis à jour le 2026-12-30, avant toute PR._
 
 - **État** : phase 0 proposée le 2026-12-08, **pas validée** ; aucun code, aucun worktree. La base de
   prod n'a aujourd'hui aucune sauvegarde (offre gratuite de Supabase, rien de notre côté).
@@ -41,6 +41,27 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   (`protect_*`, `enforce_*`, `wake_lifecycle_*`, `update_objects_updated_at`) : à filtrer, ne pas les
   rejouer.
 
+## Recontrôlé le 2026-12-30 (prod en lecture seule, 348 migrations depuis le 2026-12-08)
+
+- Base : **166 Mo** (126), 279 tables dans `public`, 99 comptes. Fichiers : 409, 42 Mo ; **8
+  compartiments** dont 3 vides (`bug-report-screenshots`, `chat-attachments`, `message-attachments`).
+- Inchangé : les 8 tâches `pg_cron`, les 2 déclencheurs de `auth.users`, les 30 règles de `storage`,
+  aucun secret dans `vault`. Aucune migration récente ne crée de tâche, de schéma ni d'extension.
+- ⚠️ **La politique de confidentialité (v1.9, § 7) parle des sauvegardes** : « jusqu'à leur
+  remplacement par notre hébergeur ». Faux dès la première sauvegarde du Mac mini : la durée de
+  conservation devient un engagement publié (politique, `registre-traitements.md`, `aipd-dpia.md`,
+  `registre-sous-traitants.md`, qui disent encore « sauvegardes automatiques Supabase »).
+- ⚠️ **Effacements** (chantier conformité, décembre) : suppression de compte, purges du dimanche,
+  effacements nocturnes des jeux, 6 tâches planifiées du site (`vercel.json`). Une restauration fait
+  revenir ce qui a été effacé depuis la sauvegarde : la fiche doit rejouer les purges et les
+  suppressions de compte demandées entre-temps.
+- La base change en continu (tâches toutes les 10 min et toutes les heures) : la répétition ne peut
+  pas comparer à la prod du moment, seulement aux comptes relevés à l'heure de la sauvegarde.
+- Hors de la base, donc hors sauvegarde : les notes de cours (Drive du prof, ADR 0061). Sa clé de
+  compte de service s'ajoute aux clés à changer après un piratage.
+- Ne pas confondre avec « Sauvegarde / restauration de la banque d'exercices » de l'admin
+  (`admin/exercise-backup.ts`) : autre outil, exercices seulement.
+
 ## Phase 0 proposée, PAS validée par David
 
 - Chaque nuit (tâche de nuit du Mac mini) : structure, données, objets hors `public` et fichiers
@@ -66,3 +87,5 @@ David le jour même, journal créé à sa demande le 2026-12-24.
   trois points tranchés. David remet le chantier à plus tard.
 - 2026-12-24 — Journal créé à la demande de David (les notes étaient dans la procédure de
   restauration et dans la liste des futurs chantiers).
+- 2026-12-30 — Reprise. À la demande de David, recontrôle de ce qui a changé sur le site avant de
+  répondre aux questions (section « Recontrôlé le 2026-12-30 »).
