@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
 date: 2026-12-30
-status: étape 5, retrait des séries à valider
+status: étape 5, retrait des séries validé
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle complémentaires)
@@ -10,10 +10,8 @@ status: étape 5, retrait des séries à valider
 
 - **État** : 11 objectifs écrits en prod par David le 2026-12-30, relus en base (4 + 7, section « Les exercices », 0 modèle non
   publié). Fichier : #4917.
-- **Prochaine action** : après l'accord, ôter les séries retirées de `scripts/series/chapitres/T_COMP-convexite.json` (PR), puis
-  David lance `retirer-series-remplacees.ts --publier`.
-- **En attente de David** : validation 4, retrait de quatre séries (les trois « Applications » et « Convexité en situation ·
-  Problèmes »). Sans cette dernière, la courbe de Lorenz (`fdbc6cb0`) ne reste que dans le Bilan.
+- **Prochaine action** : une fois les séries retirées en prod, vérifier en base, puis clore (étape 6).
+- **En attente de David** : lancer `retirer-series-remplacees.ts --publier` (retrait de quatre séries validé le 2026-12-30).
 - **Pièges** : presque tous les modèles servent aussi à la Tle spé, dont le chapitre a une classe liée : ne pas les modifier
   sur place. Le logarithme est déjà vu (chapitre 4) : il est permis ici, contrairement à la Tle spé.
 - **Worktree** : aucun (retiré au merge de #4917) ; en rouvrir un pour le retrait des séries.
@@ -113,3 +111,9 @@ viennent des objectifs de Tle spé (chapitres « convexité » et « logarithme 
     - M'entraîner : `7b5a733c`, `08a60264`.
     - Me tester : `de3f41f9` (traduire un rythme par les signes de f′ et de f″), `dd6d2b44` (calculer le point d'inflexion et
       dire ce qu'il signifie).
+
+## Étape 5 : séries retirées (validé par David le 2026-12-30)
+
+« Dérivée seconde · Applications », « Point d'inflexion · Applications », « Lectures graphiques · Applications », « Convexité en
+situation · Problèmes ». Aucune ne sert dans une classe, un autre chapitre, une évaluation ou un devoir. Restent : trois Cours,
+Méthodes, Bilan, Préparation. La courbe de Lorenz (`fdbc6cb0`) ne reste que dans le Bilan, par sa première variation.
