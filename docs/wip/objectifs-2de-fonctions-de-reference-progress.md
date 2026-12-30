@@ -9,9 +9,9 @@ status: étape 2, les paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 23 objectifs validée.
-- **Prochaine action** : étape 2, les deux paquets : groupe 1 validé, groupe 2 proposé, puis groupes 3 à 5.
-- **En attente de David** : les paquets du groupe « Comparer et encadrer ».
-- **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé.
+- **Prochaine action** : étape 2, les deux paquets : groupes 1 et 2 validés, groupe 3 proposé, puis groupes 4 et 5.
+- **En attente de David** : les paquets du groupe « Équations ».
+- **Pièges** : x² = a est aussi au chapitre « équations et inéquations » (session parallèle) : ne pas retoucher un modèle partagé ; le n° 10 reprendrait ses modèles O7a à O7c, à attendre avant l'étape 4.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-fonctions-de-reference`, branche `feat/objectifs-2de-fonctions-de-reference`.
 
 Démarche : skill `/objectifs-chapitre`.
@@ -114,7 +114,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 Pas pris : `602bd8d7` et `1048e462` mélangent courbe, image, définition et variations ; ils restent dans Cours et Bilan.
 `e372112e` donne le tableau de variations : chapitre « variations et extrémums ». `7407f328` est de 3e (Préparation).
 
-**Comparer et encadrer : proposé le 2026-12-30, pas validé.** 11 modèles à créer.
+**Comparer et encadrer : validé par David le 2026-12-30.** 11 modèles à créer.
 
 6. Comparer les images de deux nombres
    - M'entraîner : `275cb665` (sur la courbe), `4f887f53`, `4a9d6e7c`, O6a à O6d.
@@ -133,3 +133,27 @@ Pas pris : `602bd8d7` et `1048e462` mélangent courbe, image, définition et var
 
 `4f887f53` sert aussi au chapitre « variations et extrémums » (une variation affine) : ne pas le modifier. `852e04db` donne
 un tableau de variations : même chapitre.
+
+**Équations : proposé le 2026-12-30, pas validé.** 8 modèles à créer, 3 repris du chapitre « équations et inéquations ».
+Même énoncé partout : « Résous dans ℝ l'équation … ».
+
+10. x² = k
+    - M'entraîner : `9c4f6b4f` (sur la courbe), `37f39db3`, et les trois de « Me tester ».
+    - Me tester : les modèles O7a à O7c que crée la session `objectifs-2de-equations-inequations` (k carré parfait ou
+      quotient de carrés ; k qui n'est pas un carré ; k négatif ou nul). Son groupe n'est pas encore validé.
+11. |x| = k
+    - M'entraîner : `b807cc6c` (sur la courbe), `e0249b03`, O11a, O11b.
+    - Me tester, à créer : O11a, k positif ; O11b, k négatif ou nul.
+12. 1/x = k
+    - M'entraîner : `60207cfd` (sur la courbe), `a491a380`, O12a, O12b.
+    - Me tester, à créer : O12a, k non nul, entier, décimal ou fraction, négatifs compris ; O12b, k = 0.
+13. √x = k
+    - M'entraîner : `1ac09759` (sur la courbe), `05e8453d`, O13a, O13b.
+    - Me tester, à créer : O13a, k positif ; O13b, k négatif ou nul.
+14. x³ = k
+    - M'entraîner : `98892db9` (sur la courbe), `e7b37987`, O14a, O14b.
+    - Me tester, à créer : O14a, k positif ; O14b, k négatif.
+
+- `37669651` et `2c7f6c4d` (méthodes) mêlent équations et inéquations : ils restent dans les séries « Méthodes ».
+- Pas pris : `ac9579d6`, qui mêle x² = a et (x − c)² = k ; `62b99aa7`, dont les deux cases supposent deux solutions ;
+  `419887ff` et `b0ef6947`, du type a/x = b.
