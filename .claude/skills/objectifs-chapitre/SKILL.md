@@ -145,6 +145,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Somme de chiffres calculée dans une correction : les zéros disparaissent (« 7+2 » pour 702) ; l'écrire en mots.
 - Contre-exemple écrit par l'élève : accepter aussi 0 et les négatifs s'ils conviennent, avec une spec pour chacun.
 - Bloc `courbe` : pas d'apostrophe dans `nom=` (`d'` refusé) : `d_1`, `d_2`. Variable `e` réservée (nombre d'Euler) : autre lettre.
+- Variable calculée par `eval` : la placer après celles dont elle dépend.
 - Variable `i` réservée aussi (nombre complexe) : un tableau de cas `{{if:i==0|…}}` tombe toujours sur le dernier.
 - Bloc `barres` à lire à l'unité : `valeurs: oui`, sinon la hauteur est illisible ; au plus 7 bâtons, la dernière étiquette est coupée au-delà.
 - Escalier à construire (`construire 3`) : u₁, u₂, u₃ doivent rester bien séparés à l'écran (pente de 2/3 et u₀ loin du point
@@ -187,6 +188,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 
 - Avant : pour chaque série, rattachements ailleurs, copies dans des classes, évaluations.
 - `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier <f>` : lire « À retirer » **et** « Restent ».
+- Bilans gardés : y chercher les modèles écartés des paquets à l'étape 2 (ln vu plus tard…) ; le Bilan les tire encore.
 - Séries gardées : un modèle hors programme s'y juge sur les **variations que la série tire** (`variations`), pas sur le modèle entier.
   Corriger le fichier des séries, puis `creer-series-chapitre.ts --retoucher <id>,<id>` (simulation, puis David).
 - Accord de David, puis il lance `--publier`. Une série déjà publiée dans une classe y **reste** : le script le dit.

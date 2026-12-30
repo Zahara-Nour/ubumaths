@@ -1,28 +1,23 @@
 ---
 title: Objectifs de « Résoudre f(x) = k sans formule » (Tle complémentaires)
 date: 2026-12-30
-status: étape 5, retrait de 14 séries accepté, à lancer par David
+status: clos le 2026-12-30
 ---
 
 # Objectifs du chapitre « Résoudre f(x) = k sans formule : continuité et variations » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : les 30 objectifs sont en prod (écrits par David le 2026-12-30), vérifiés : 7 groupes, section « Les exercices »,
-  0 modèle non publié, « conformes au fichier » (#4910).
-- **Prochaine action** : après la commande de David, vérifier en base (24 séries rattachées, variations des deux Bilans), regarder
-  l'aperçu, puis étape 6 (`objectifs-lots.md`, pièges dans la skill, journal archivé).
-- **En attente de David** : lancer le retrait des 14 séries (accord donné le 2026-12-30, #4915 mergée, simulations vertes) et la
-  correction des deux Bilans, depuis le dépôt principal : `retirer-series-remplacees.ts --fichier
-scripts/objectifs/chapitres/T_COMP-continuite.json --publier`, puis `creer-series-chapitre.ts --fichier
-scripts/series/chapitres/T_COMP-continuite.json --retoucher
-b80acf59-509a-4c24-a98f-b39e7efc6efc,ee8f8bf0-6afe-408b-ad33-9988d504361c --publier`.
-- **Pas revu à l'écran** : les textes raccourcis après l'essai (O6b, O11a, O13a/b, O16d, O27a-c) ; largeur remesurée seulement.
+- **État** : clos le 2026-12-30. En prod, relu en base : 27 modèles neufs publiés (#4901, #4904), 30 objectifs en sept groupes
+  (#4910), 14 séries en double retirées du modèle de chapitre et 24 gardées (#4915) ; deux Bilans ne tirent plus de question sur ln.
+- **Prochaine action** : aucune. Pas vus à l'écran : l'aperçu du chapitre, et les textes raccourcis après l'essai (O6b, O11a,
+  O13a/b, O16d, O27a-c), dont seule la largeur a été remesurée.
+- **En attente de David** : rien.
 - **Pièges** : les fonctions avec ln viennent après ce chapitre (`04f3fc54` et `2491dd75` en ont une variation chacun).
 - **Worktree** : aucun (retiré au merge de #4915).
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
-Chapitre voisin de Tle spé : [objectifs-tspe-continuite](../archive/wip/objectifs-tspe-continuite-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
+Chapitre voisin de Tle spé : [objectifs-tspe-continuite](objectifs-tspe-continuite-progress.md).
 
 ## Relevé en prod (2026-12-30)
 
