@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 19 objectifs proposée (étape 1).
-- **Prochaine action** : après la validation de la liste, composer les paquets du premier groupe (étape 2).
-- **En attente de David** : la validation de la liste.
+- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1).
+- **Prochaine action** : composer les paquets du premier groupe, « Dresser un tableau de signes » (étape 2).
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
 
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`.
   20 séries, aucun document, aucun objectif.
 - 10 points du programme, tous attendus : 268, 269, 328, 330, 337, 426, 446, 449, 450, 451.
 
-## Étape 1 : la liste (proposée, PAS encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-30, telle quelle)
 
 **Dresser un tableau de signes**
 
