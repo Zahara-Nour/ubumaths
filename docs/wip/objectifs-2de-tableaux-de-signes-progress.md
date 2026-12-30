@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1).
-- **Prochaine action** : après validation des paquets de « Dresser un tableau de signes », composer ceux de « Inéquations avec un produit ».
-- **En attente de David** : la validation des paquets du premier groupe, « Dresser un tableau de signes ».
+- **État** : relevé en prod fait, liste de 19 objectifs validée (étape 1), paquets du premier groupe validés (étape 2).
+- **Prochaine action** : après validation des paquets de « Inéquations avec un produit », composer ceux de « Équations et inéquations avec un quotient ».
+- **En attente de David** : la validation des paquets du deuxième groupe, « Inéquations avec un produit ».
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-tableaux-de-signes`, `feat/objectifs-2de-tableaux-de-signes`.
 
@@ -79,7 +79,7 @@ Démarche : skill `/objectifs-chapitre`.
 
 Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me tester » cache le coup de pouce.
 
-**Dresser un tableau de signes : proposé, PAS encore validé.** 14 modèles à créer.
+**Dresser un tableau de signes : validé par David le 2026-12-30.** 14 modèles à créer.
 
 1. Tableau d'une expression comme −2x + 6
    - M'entraîner : `0f673c27`, O1a, O1b.
@@ -115,3 +115,32 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
   `6bb5ff09` et `80826238` (deux choix seulement dans certaines variations).
 - Pas pris : `bba95c2d` (deux images figées au choix : une chance sur deux) ; `4cc21ccd` et `c7cdca01` (« si x est positif,
   quel est le signe de… », sans tableau) ; les fiches « Méthode », qui restent dans leurs séries.
+
+**Inéquations avec un produit : proposé, PAS encore validé.** 10 modèles à créer.
+
+8. Lire les solutions dans un tableau de signes
+   - M'entraîner : `2a7201af`, `d80a7d42`, `284bc012`, O8a, O8b.
+   - Me tester, à créer, même énoncé : le tableau n'a que la ligne de f(x), l'élève donne les solutions de f(x) = 0, puis
+     d'une inéquation (<, ⩽, > ou ⩾). O8a, seulement des 0 ; O8b, un 0 et une double barre, crochet toujours ouvert.
+9. Résoudre une inéquation comme (2x − 4)(x + 3) > 0
+   - M'entraîner : `71174c9c`, O9a, O9b.
+   - Me tester, à créer, même énoncé, les quatre signes, coefficients de x positifs ou négatifs : O9a, la solution est un
+     seul intervalle ; O9b, une réunion de deux intervalles.
+10. Résoudre (x − 1)²(x + 4) ⩽ 0 ou x(x − 2)(x + 5) > 0
+    - M'entraîner : `71174c9c`, O10a, O10b.
+    - Me tester, à créer, même énoncé : O10a, un facteur au carré, donc parfois un nombre isolé à ajouter ou à enlever ;
+      O10b, trois facteurs.
+11. Résoudre une inéquation comme x² > 3x
+    - M'entraîner : `5e610a7e`, `0ebf2e70` (l'équation correspondante), O11a à O11c.
+    - Me tester, à créer, même énoncé : O11a, x en facteur (piège : diviser par x) ; O11b, un facteur commun entre
+      parenthèses, comme (x − 1)(x + 4) > 3(x − 1) ; O11c, une différence de deux carrés, comme (x + 1)² < 9.
+12. Résoudre un problème avec une inéquation produit
+    - M'entraîner : `cc5b27a9`, O12a.
+    - Me tester : `cc5b27a9` (la forme factorisée est donnée, il faut tenir compte de la situation) ; à créer, O12a : recette
+      et coût donnés, l'élève écrit l'inéquation et factorise.
+
+- Modèles partagés, donc jamais modifiés ici : `71174c9c` (préparation de 1re spé), `5e610a7e` et `0ebf2e70` (équations et
+  inéquations).
+- Pas dans « Me tester » : `d80a7d42` et `284bc012` (l'équation seule, expression donnée) ; `71174c9c` (il mélange les
+  objectifs 8, 9 et 10) ; `2a7201af` (choix, valeurs fixes).
+- Pas pris : les équations produit nul `bb3b8e76`, `ae04a28c`, `39ad8de0`, `2296fd79` (« équations et inéquations »).
