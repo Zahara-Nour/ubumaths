@@ -9,8 +9,8 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 22 objectifs en cinq groupes validée le 2026-12-30.
-- **Prochaine action** : après l'accord de David sur les paquets du groupe 1, proposer ceux du groupe 2.
-- **En attente de David** : la validation des paquets de « Trouver la limite d'une suite » (étape 2).
+- **Prochaine action** : après l'accord de David sur les paquets du groupe 2, proposer ceux du groupe 3.
+- **En attente de David** : la validation des paquets de « Suites géométriques et limites » (étape 2).
 - **Pièges** : la plupart des modèles servent aussi en Tle spé ou en 1re spé : ne pas les découper sur place. Raison
   positive seulement ; limites en approche intuitive, sans définition.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-suites`, branche `feat/objectifs-tcomp-suites`.
@@ -85,7 +85,8 @@ Laissés de côté, absents du programme : lever une forme indéterminée ; rais
 Les « Me tester » écrits pour les chapitres de suites de Tle spé et de 1re spé couvrent une bonne part de la liste. Ils se
 reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de David à chaque groupe.
 
-**Trouver la limite d'une suite : proposé le 2026-12-30, à valider.** 3 modèles à créer.
+**Trouver la limite d'une suite : validé par David le 2026-12-30**, reprise des modèles de 1re spé et de Tle spé comprise.
+3 modèles à créer.
 
 1. Conjecturer la limite
    - M'entraîner : `43f277b2`, `849aabbc`, `494426b8`.
@@ -103,3 +104,22 @@ reprennent tels quels, leur niveau restant celui d'origine, avec l'accord de Dav
    - M'entraîner : `98ba277c`, `2b29942c`.
    - Me tester : `6edc20c6` (encadrement donné), `5f8c796f` (encadrement à trouver, avec cos n, sin n, (−1)ⁿ), `5a62e11b`
      (deux limites différentes, on ne peut pas conclure). Niveau Tle spé.
+
+**Suites géométriques et limites : proposé le 2026-12-30, à valider.** 7 modèles à créer.
+
+5. Limite de qⁿ, q positif
+   - M'entraîner : `22d00398`.
+   - Me tester : `ec260b37` (q > 1), `210f14d7` (0 < q < 1). Niveau Tle spé.
+6. Formule qui contient qⁿ
+   - M'entraîner : `1ebd1c86`.
+   - Me tester : `448b9e27` (raison plus grande que 1, coefficient négatif ; niveau Tle spé) ; à créer : a × qⁿ + b, raison
+     entre 0 et 1 ; quotient avec qⁿ au dénominateur, 600 / (1 + 4 × 0,5ⁿ).
+   - Écartés : `f6b54e36` (une variation sur deux à raison négative), `4e73ba54` et `3c51311e` (formes indéterminées).
+7. Somme de termes
+   - M'entraîner : `708f8a08`, `9105f61f`.
+   - Me tester : `73dd7d54` (premier terme différent de 1 ; niveau Tle spé) ; à créer : somme qui commence à u₁.
+   - Écartés : `593d7fad` (raison négative), `ff8cd441` (raison plus grande que 1), hors programme.
+8. Choisir la méthode
+   - M'entraîner : `2895379c`.
+   - Me tester, à créer, mêmes quatre choix partout : opérations ; gendarmes ; limite de qⁿ ; formule de la somme.
+   - Écartés : ceux de Tle spé, dont les six choix citent la factorisation, la comparaison et la convergence monotone.
