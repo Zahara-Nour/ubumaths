@@ -1,0 +1,39 @@
+---
+title: Lot d'écarts questions-reponses-arrondi-vecteur (V435, V436, V437) — journal
+date: 2026-12-30
+status: en cours — phase 0 posée à David
+---
+
+# Lot `questions-reponses-arrondi-vecteur` : V435, V436, V437
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-30, avant toute PR._
+
+- **État** : les trois écarts sont confirmés (V435 et V437 reproduits, V436 lu dans le code) ; aucun code écrit.
+- **Prochaine action** : après la réponse de David, tests rouges puis correctifs, une seule PR.
+- **En attente de David** : valider la phase 0 ci-dessous (posée le 2026-12-30).
+- **Pièges en cours** : V437 est dans mathAST (`transforms.ts`) : pas en même temps qu'un autre lot mathAST (aucun en cours le 2026-12-30). Revue `code-reviewer` en `opus` (correction des réponses, mathAST).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-questions-reponses-arrondi-vecteur`, `fix/ecarts-questions-reponses-arrondi-vecteur`.
+
+## Constats (sonde du 2026-12-30, vrai générateur et vrai juge)
+
+- **V435** : attendu `{{eval:972/3125}}`, arrondi à 3 décimales, réponse fausse → solution montrée `\dfrac{972}{3125}`. Même chose avec `\sqrt{2}` et avec un arrondi en chiffres significatifs. Le juge arrondit bien (`0,311` juste, la fraction fausse). Le QCM montre déjà l'arrondi (`correctAnswerShown`, `choice-from-errors.ts`, choix de David du 2026-11-22). Lisent l'attendu brut : `blankViews` (`simple-correction.ts`), `buildInputStatesForCorrection` (`fill-blanks-utils.ts`), `FillBlanksInput.svelte` (deux endroits), `reponse` (`serie-automatismes.ts`, PDF).
+- **V436** : `VECTOR_FEEDBACK.notVector` est un texte figé à deux coordonnées ; la dimension attendue est connue à cet endroit.
+- **V437** : `needsBracketsAsPowerBase` (`transforms.ts`) ne garde les parenthèses que pour une fraction ou une racine. Plus large que le registre :
+
+| Attendu                | Réponse                | Verdict aujourd'hui                          |
+| ---------------------- | ---------------------- | -------------------------------------------- |
+| `\frac{(\sin x)^3}{3}` | la même                | demi-point, « parenthèses inutiles »         |
+| `\frac{\sin^3(x)}{3}`  | `\frac{(\sin x)^3}{3}` | mauvaise forme (0), « parenthèses inutiles » |
+| `\frac{(\sin x)^3}{3}` | `\frac{\sin^3(x)}{3}`  | mauvaise forme (0)                           |
+| `\frac{\ln^3(x)}{3}`   | `\frac{(\ln x)^3}{3}`  | mauvaise forme (0)                           |
+| `\frac{(\ln x)^3}{3}`  | la même                | juste                                        |
+
+Même constat pour cos et tan (comme sin), log et exp (comme ln).
+
+## Phase 0 (à valider)
+
+- **V435** : case à arrondir (décimales ou chiffres significatifs) → la bonne réponse montrée est l'arrondi, zéros utiles compris (3,50 au centième), à l'écran et dans le PDF. Ordre de grandeur, tolérance ou valeur que le juge refuserait : inchangé. La note ne change pas.
+- **V436** : dans l'espace, le message dit « (a ; b ; c) » ; dans le plan, inchangé.
+- **V437** : `(\sin x)^3`, `\sin(x)^3` et `\sin^3(x)` sont trois écritures de la même réponse, toutes justes, sans remarque ; de même pour les autres fonctions. Exclu : l'exposant −1 (`\sin^{-1}`), jugé comme avant. Des parenthèses en double, `((\sin x))^3`, restent signalées.
