@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 30 objectifs validée par David le 2026-12-30. Étape 2 en cours.
-- **Prochaine action** : proposer les paquets du groupe « Calculer avec des vecteurs », puis des quatre suivants (groupe 1 validé).
-- **En attente de David** : la validation des paquets du groupe « Calculer avec des vecteurs ».
+- **Prochaine action** : proposer les paquets du groupe « Coordonnées d'un vecteur », puis des trois suivants (groupes 1 et 2 validés).
+- **En attente de David** : la validation des paquets du groupe « Coordonnées d'un vecteur ».
 - **Pièges** : le modèle `d157dfb2` (relation de Chasles) est de 3e et sert aussi ailleurs. L'alignement par une équation de
   droite et le test d'alignement en Python (`7a3b209d`, `6564c2bf`) relèvent du chapitre `2de-droites`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-vecteurs`, branche `feat/objectifs-2de-vecteurs`.
@@ -134,7 +134,7 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
 
 `8d099a87` et `da5554a9` servent aussi à la Préparation de Tle spé, `51192dc4` et `1422eeb1` aussi : rien à y modifier.
 
-**Calculer avec des vecteurs : proposé le 2026-12-30, à valider.** 12 modèles à créer.
+**Calculer avec des vecteurs : validé par David le 2026-12-30.** 12 modèles à créer.
 
 7. Simplifier une somme avec la relation de Chasles
    - M'entraîner : `1191f8d2` (3e), `d157dfb2` (3e), O7a à O7c.
@@ -156,3 +156,26 @@ Un modèle à créer est dans les deux paquets, sauf mention contraire : « Me t
       une égalité à transformer d'abord : à créer, « M'entraîner » seulement.
 
 Pas pris : `89f3b8dd` et `35f4b5cb` (3e, questions de méthode), `d4db2207` et `6bd8366f` (approfondissements).
+
+**Coordonnées d'un vecteur : proposé le 2026-12-30, à valider.** 11 modèles à créer.
+
+11. Lire les coordonnées d'un vecteur
+    - M'entraîner : `22e8272e`, `583398f7`, O11a, O11b.
+    - Me tester : `22e8272e` (flèche oblique ; ses tirages excluent la coordonnée nulle) ; à créer : O11a, flèche horizontale
+      ou verticale ; O11b, vecteur écrit avec i et j, comme u = −4j ou u = 2j − 3i.
+12. Représenter un vecteur dont on connaît les coordonnées
+    - M'entraîner : `dd286c93`, O12a, O12b.
+    - Me tester, à créer, l'élève trace : O12a, origine imposée, une coordonnée nulle comprise ; O12b, extrémité imposée.
+13. Calculer les coordonnées du vecteur AB
+    - M'entraîner : `5a97d95a` (mélange six questions), O13a.
+    - Me tester, à créer : O13a, coordonnées entières, négatives comprises.
+14. Coordonnées d'une somme ou d'un produit par un nombre
+    - M'entraîner : `b9f06686`, `f26e24b9`, O14a à O14c.
+    - Me tester, à créer : O14a, u + v ou u − v ; O14b, k u, avec k négatif ou une fraction ; O14c, une combinaison comme
+      2u − 3v.
+15. Coordonnées d'un point défini par une égalité de vecteurs
+    - M'entraîner : `5a97d95a`, `c30aba98` (3e), O15a à O15c.
+    - Me tester, à créer, même énoncé (« Calcule les coordonnées du point M tel que… ») : O15a, AM = u ; O15b, MA = u ;
+      O15c, CM = k AB ou AM = 2 AB − AC.
+
+`5a97d95a` sert aussi aux Préparations de 1re et de Tle spé : rien à y modifier.
