@@ -9,8 +9,8 @@ status: en cours (étape 2, paquets)
 ## Reprendre ici
 
 - **État** : étape 2. Liste de 23 objectifs validée, paquets à proposer groupe par groupe, rien de codé.
-- **Prochaine action** : proposer les paquets du groupe « Trouver une primitive ».
-- **En attente de David** : rien.
+- **Prochaine action** : après validation, proposer les paquets du groupe « fonction composée ».
+- **En attente de David** : la validation des paquets du groupe « Trouver une primitive ».
 - **Pièges** : les modèles « cas N » de Tle spé (niveau `T_SPE` seulement) mêlent parfois des formes hors programme ici
   (u′uⁿ, u′/u², u′/√u, cos, sin, y′ = ay + f) : lire les variations avant de les reprendre, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-equa-diff`, branche `feat/objectifs-tcomp-equa-diff`.
@@ -86,3 +86,34 @@ Chapitre voisin de Tle spé : [objectifs-tspe-equa-diff](../archive/wip/objectif
 - Tous les attendus sont couverts. Approfondissements, donc jamais objectifs : 256 et 257 (deux démonstrations), 258 (méthode
   d'Euler). Les séries « Démonstrations » et « Algorithmes » restent.
 - 3, 21 et 23 : aucun point ne les demande mot pour mot. 21 à 23 viennent du thème « Modèles d'évolution » du BO.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**. Les modèles « cas N » viennent des objectifs de
+Tle spé, niveau Tle spé seulement : repris tels quels quand toutes leurs variations sont au programme.
+
+**Trouver une primitive : proposé le 2026-12-30, à valider.** 4 modèles à créer.
+
+1. Vérifier si une fonction est une primitive d'une autre
+   - M'entraîner : `4329e837` (oui ou non).
+   - Me tester, à créer, quatre fonctions F proposées : F est un produit (tiré de `c63d01f1`, sans sa v2 avec cos) ; F est une
+     composée (tiré de `9a5ca1c4`, sans sa v3 en √u).
+2. Trouver une primitive à partir d'une autre
+   - M'entraîner : `3dbc5a7b`.
+   - Me tester, à créer : F donnée, G(a) = b (tiré de `171e0243`, sans sa v2 avec sin et cos).
+3. Variations d'une primitive à partir de la courbe de f
+   - M'entraîner : `e6f2aed3` (sa v1 demande la convexité de F, vue avant dans l'année), `02ee0bb5`.
+   - Me tester : `3204063a` (f change de signe), `02ee0bb5` (f garde un signe constant).
+4. Primitive d'un polynôme
+   - M'entraîner : `fe25be0a`, `e256f07a`.
+   - Me tester : `b089cd0e` (somme de termes), `e256f07a` (produit à développer d'abord).
+5. 1/x, 1/xⁿ ou 1/√x
+   - M'entraîner : `d0930e8c`, `9f47bf89`, `10c6d48e`, `bc577ba3`, `6d1ab405`.
+   - Me tester : `15145b42` (1/x), `bc577ba3` (1/xⁿ), `8d9cbd05` (1/√x), `6d1ab405` (quotient à séparer).
+6. eˣ
+   - M'entraîner : `b46ed512`, `d0930e8c` (v1 et v5 seulement portent sur eˣ).
+   - Me tester : `1a6ae53c`. Son titre cite « sin x ou cos x », pas ses questions.
+7. La primitive qui prend une valeur donnée
+   - M'entraîner : `fe25be0a`, `d0930e8c`.
+   - Me tester : `03d754b3` (polynôme), `0865c8cb` (1/x, 1/x², 1/√x, condition en 1) ; **à créer** : avec eˣ, condition en 0
+     (tiré de `0511443f`, dont v1 et v2 ont sin et cos).
