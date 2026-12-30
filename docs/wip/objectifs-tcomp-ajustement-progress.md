@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-30._
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée (étape 1).
 - **Prochaine action** : étape 2, les paquets « M'entraîner » et « Me tester », groupe par groupe.
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe E.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement`.
 
@@ -159,3 +159,26 @@ bonne réponse se reconnait à sa forme). Dans aucun paquet : `a7bd6deb` (Cours)
 `grades` sans `T_COMP` : `aacc47ec`, `5bf714b2`, `38e54400`, `f074d648`, `d75c5a72`, `6eda9168`, `a7b9e4c7` (`1_GEN`). Dans aucun
 paquet : `814ef673` (droite de Mayer, hors programme de Tle complémentaire), `a573d517` (mélange les n° 14 et 15),
 `387e71e4` (Méthodes).
+
+**E. Le changement de variable : proposé le 2026-12-30, PAS ENCORE VALIDÉ.** 9 à créer (18 en tout, groupes A à E), aucun coup de
+pouce à ajouter.
+
+19. Choisir le changement de variable qui permet un ajustement par une droite
+    - M'entraîner et me tester, **2 à créer**, mêmes choix (z = ln(y), t = x², z = 1/y) : à partir des nuages ; à partir des
+      coefficients de corrélation.
+20. Calculer les valeurs de la nouvelle variable, comme z = ln(y)
+    - M'entraîner et me tester, **1 à créer** : tableau à compléter, avec z = ln(y), t = x² ou z = 1/y. Erreur prévue :
+      transformer x à la place de y, ou l'inverse.
+21. Exprimer y en fonction de x à partir d'un ajustement de ln(y)
+    - M'entraîner : `86acff60` et le modèle neuf ci-dessous, avec indice.
+    - Me tester, **1 à créer** : de z = ax + b à y = k e^(ax). Erreurs prévues : k = b, k = ln(b).
+22. Estimer une valeur à l'aide d'un ajustement obtenu par changement de variable
+    - M'entraîner et me tester, **2 à créer**, même énoncé : z = ln(y) ; t = x² ou z = 1/y. Erreur prévue : donner z au lieu de y.
+23. Déterminer quand une valeur sera atteinte ou dépassée avec un ajustement exponentiel
+    - M'entraîner et me tester, **2 à créer**, même énoncé : quantité qui augmente ; quantité qui diminue (le sens de
+      l'inégalité change).
+24. Déterminer un ajustement exponentiel à partir de données, puis l'utiliser pour prévoir
+    - M'entraîner et me tester, **1 à créer** : relevé en tableau, droite de ln(y) en x à la calculatrice, puis estimation.
+
+Dans aucun paquet : `17f35a67` (mélange les n° 20 à 23), `50bf587d`, `68ee10e5`, `80850db7`, `007822c5` (`T_TECHNO`, logarithme décimal),
+`3f34d4f1` (Cours), `5f6f1bb6` (Méthodes).
