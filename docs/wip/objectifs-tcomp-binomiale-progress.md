@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : liste de 31 objectifs validée ; étape 2 (paquets) en cours.
-- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupe 1 validé, groupe 2 proposé ; ensuite le groupe 3.
-- **En attente de David** : validation des paquets du groupe 2.
+- **Prochaine action** : proposer les paquets groupe par groupe (étape 2) ; groupes 1 et 2 validés, proposer le groupe 3.
+- **En attente de David** : rien.
 - **Pièges** : ne pas confondre avec le modèle de même titre en Tle spé (`9af1f828`, objectifs déjà faits). Beaucoup de
   modèles de questions sont partagés avec la 1re et la Tle spé : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-binomiale`, branche `feat/objectifs-tcomp-binomiale`.
@@ -134,7 +134,7 @@ neufs.
    - M'entraîner : `b71b4874`.
    - Me tester, **1 à créer** : situation concrète, loi non donnée, piège de n/2.
 
-**Épreuve et schéma de Bernoulli : proposé le 2026-12-30, pas encore validé.** 1 modèle neuf.
+**Épreuve et schéma de Bernoulli : validé par David le 2026-12-30** (modèles de 1re et de Tle spé compris). 1 modèle neuf.
 
 6. Dire si une variable aléatoire suit une loi de Bernoulli, et donner cette loi
    - M'entraîner : `ef34cc66`, `77498f1b`.
