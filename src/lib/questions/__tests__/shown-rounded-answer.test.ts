@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import { generateInstance } from '../generator/instance-generator';
 import { buildSimpleCorrection } from '../simple-correction';
+import { blankErrorGuess } from '../error-kinds';
 import { validateAnswerDetailed, type StudentAnswer } from '#lib/utils/answer-validator.ts';
 import type { QuestionInstance, QuestionTemplate, TemplateBlank } from '../types';
 
@@ -102,5 +103,26 @@ describe('valeur montrée inchangée', () => {
 	] as [string, string, Partial<TemplateBlank>][])('%s', (_name, expected, extra) => {
 		const { precision: _precision, ...rest } = extra;
 		expect(shown(expected, extra)).toBe(shown(expected, rest));
+	});
+});
+
+describe('type d’erreur deviné : sur l’arrondi, sinon sur la valeur exacte', () => {
+	function guessKind(expected: string, digits: number, value: string): string | undefined {
+		const instance = generate([{ expectedAnswer: expected, ...decimal(digits) }]);
+		const verdict = validateAnswerDetailed(instance, { values: [value], latex: [value] });
+		return blankErrorGuess(instance, verdict.blanks[0])?.kind;
+	}
+
+	it.each([
+		['carré en trop', '\\sqrt{2}', 2, '2'],
+		['inverse', '\\frac{1}{3}', 2, '3'],
+		['double', '\\frac{5}{2}', 0, '5'],
+		['carré oublié', '\\frac{4}{9}', 2, '\\frac23']
+	])('%s, visible sur la valeur exacte seulement', (_name, expected, digits, value) => {
+		expect(guessKind(expected, digits, value)).toBeDefined();
+	});
+
+	it('× 10 sur l’arrondi', () => {
+		expect(guessKind('\\sqrt{2}', 2, '14.1')).toBe('power-of-ten');
 	});
 });

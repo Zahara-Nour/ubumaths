@@ -77,7 +77,12 @@ export function withShownRoundedAnswers(instance: QuestionInstance): QuestionIns
 		...instance,
 		blanks: blanks.map((blank) => {
 			const rounded = blank ? roundedAnswer(blank, instance) : null;
-			return rounded === null ? blank : { ...blank, expectedAnswerLatex: rounded };
+			if (rounded === null) return blank;
+			return {
+				...blank,
+				expectedAnswerLatex: rounded,
+				exactAnswerLatex: blank.expectedAnswerLatex ?? blank.expectedAnswer
+			};
 		})
 	};
 }

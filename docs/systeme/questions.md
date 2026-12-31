@@ -2410,7 +2410,8 @@ sans regarder la case (`questions/meaningful-zeros.ts`, option `meaningfulTraili
   demandé, zéros utiles compris (`0.311`, `3.50`), jamais la valeur exacte de l'attendu
   (`\dfrac{972}{3125}`), que le juge refuserait à l'élève (David, 2026-12-31, V435). Posée par le
   générateur dans `expectedAnswerLatex` (`withShownRoundedAnswers`, `shown-rounded-answer.ts`) ;
-  `expectedAnswer`, que lit le juge, reste exact. L'arrondi ne remplace l'attendu que s'il est mieux
+  `expectedAnswer`, que lit le juge, reste exact, et `exactAnswerLatex` garde la valeur exacte pour
+  deviner le type d'erreur (sur l'arrondi, puis sur elle). L'arrondi ne remplace l'attendu que s'il est mieux
   jugé (une forme exigée reste) ; pourcentage, unité, ordre de grandeur, tolérance : inchangés.
   Garde : `shown-rounded-answer.test.ts` ;
 - **grandeur en euros** (unité tapée `€`, `euro(s)`, `EUR`) : exactement deux décimales (`3,70 €`)
