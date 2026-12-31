@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets des groupes 1 et 2 validés, ceux du groupe 3 (objectifs 10 à 15) proposés.
-- **Prochaine action** : étape 2, paquets du groupe 4 (objectifs 16 à 22), une fois le groupe 3 validé.
-- **En attente de David** : valider les paquets du groupe 3 (étape 2).
+- **État** : liste de 27 objectifs validée ; paquets des groupes 1 à 3 validés, ceux du groupe 4 (objectifs 16 à 22) proposés.
+- **Prochaine action** : étape 2, paquets du groupe 5 (objectifs 23 à 27), une fois le groupe 4 validé.
+- **En attente de David** : valider les paquets du groupe 4 (étape 2).
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
 
@@ -141,7 +141,7 @@ vN = variation N du modèle publié, comptée à partir de 1.
    - Me tester, **1 à créer** : formule non rappelée, densité à deux termes ou intervalle qui ne part pas de 0 ; pièges du milieu
      de l'intervalle et de l'intégrale de f seule.
 
-**Loi uniforme : proposé le 2026-12-31, à valider.** 10 modèles neufs.
+**Loi uniforme : validé par David le 2026-12-31.** 10 modèles neufs.
 
 10. Donner la densité d'une loi uniforme sur [a ; b]
     - M'entraîner : `dcb2ce9c`.
@@ -162,3 +162,28 @@ vN = variation N du modèle publié, comptée à partir de 1.
     - M'entraîner : `3d3327df`.
     - Me tester, **2 à créer**, loi non donnée, sans indice : arrivée au hasard et plusieurs passages de bus (réunion de deux
       intervalles) ; l'attente moyenne est donnée, l'élève retrouve l'intervalle puis calcule une probabilité.
+
+**Loi exponentielle : proposé le 2026-12-31, à valider.** 10 modèles neufs.
+
+16. Trouver le paramètre d'une loi exponentielle à partir de sa densité ou de sa courbe
+    - M'entraîner : `ee932813`.
+    - Me tester, **2 à créer**, sans indice : par la formule, y compris écrite avec x/5 dans l'exposant ; par la courbe (valeur en 0).
+17. Donner la densité et la fonction de répartition d'une loi exponentielle
+    - M'entraîner : `ee932813`, `970c2469`.
+    - Me tester, **2 à créer** : écrire la densité, piège du facteur λ oublié ; écrire F(x), pièges de P(X > x) et de la densité.
+18. Calculer P(X ≤ t) avec une loi exponentielle
+    - M'entraîner : `970c2469`, `c6b5894c`.
+    - Me tester, **1 à créer** : situation concrète, sans indice, piège de l'évènement contraire.
+19. Calculer P(X > t) avec une loi exponentielle
+    - M'entraîner : `970c2469`, `c6b5894c`.
+    - Me tester, **1 à créer** : « fonctionne encore au bout de t ans », sans indice, même piège.
+20. Calculer P(a ≤ X ≤ b) avec une loi exponentielle
+    - M'entraîner : `c6b5894c` (sans indice) ; un calcul avec coup de pouce (**à créer**).
+    - Me tester, **1 à créer** : situation concrète, pièges des bornes échangées et de F(b) seul.
+21. Calculer une durée moyenne avec une loi exponentielle
+    - M'entraîner : `b49baba0` ; passer du paramètre à la durée moyenne et inversement, avec coup de pouce (**à créer**, commun
+      avec l'objectif 22).
+    - Me tester, rien à créer : `63ee5d66` (situation concrète, nombres tirés au hasard, aucun indice).
+22. Retrouver le paramètre d'une loi exponentielle quand on connait la durée moyenne
+    - M'entraîner : `01a856f8` ; le modèle neuf commun avec l'objectif 21.
+    - Me tester, **1 à créer**, sans indice, piège de λ = E(X).
