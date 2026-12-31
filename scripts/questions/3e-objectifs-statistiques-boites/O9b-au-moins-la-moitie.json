@@ -1,0 +1,743 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-062"
+	},
+	"title": "Comparer deux séries avec leurs boîtes à moustaches : cas 2",
+	"description": "Dans quelle classe au moins la moitié, ou les trois quarts, des élèves atteignent une note.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Ces boîtes à moustaches résument les notes sur $20$ de deux classes au même contrôle.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\n3e A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\n3e B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nOn est sûr qu'au moins la moitié des élèves ont ${{t}}$ ou plus :\n\n```choix\nmelanger: non\n- dans la 3e A seulement\n- dans la 3e B seulement\n- dans les deux classes\n- dans aucune des deux classes\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "t",
+					"expression": "10..12"
+				},
+				{
+					"name": "e1",
+					"expression": "1..2"
+				},
+				{
+					"name": "e2",
+					"expression": "1..2"
+				},
+				{
+					"name": "e3",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "1..2"
+				},
+				{
+					"name": "f1",
+					"expression": "1..2"
+				},
+				{
+					"name": "f2",
+					"expression": "1..2"
+				},
+				{
+					"name": "f3",
+					"expression": "1..2"
+				},
+				{
+					"name": "f4",
+					"expression": "1..2"
+				},
+				{
+					"name": "alo",
+					"expression": "eval:(1-g)*(t-e1-e2)+g*(t-w-f1-f2)"
+				},
+				{
+					"name": "aqa",
+					"expression": "eval:(1-g)*(t-e1)+g*(t-w-f1)"
+				},
+				{
+					"name": "ame",
+					"expression": "eval:(1-g)*(t)+g*(t-w)"
+				},
+				{
+					"name": "aqc",
+					"expression": "eval:(1-g)*(t+e3)+g*(t+f3)"
+				},
+				{
+					"name": "ahi",
+					"expression": "eval:(1-g)*(t+e3+1)+g*(t+e3+1+f4)"
+				},
+				{
+					"name": "blo",
+					"expression": "eval:g*(t-e1-e2)+(1-g)*(t-w-f1-f2)"
+				},
+				{
+					"name": "bqa",
+					"expression": "eval:g*(t-e1)+(1-g)*(t-w-f1)"
+				},
+				{
+					"name": "bme",
+					"expression": "eval:g*(t)+(1-g)*(t-w)"
+				},
+				{
+					"name": "bqc",
+					"expression": "eval:g*(t+e3)+(1-g)*(t+f3)"
+				},
+				{
+					"name": "bhi",
+					"expression": "eval:g*(t+e3+1)+(1-g)*(t+e3+1+f4)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-g}}",
+							"label": "L'autre classe",
+							"message": "Compare la médiane de chaque classe à la note donnée, pas les plus grandes notes."
+						},
+						{
+							"answer": "2",
+							"label": "Les deux",
+							"message": "Compare la médiane de chaque classe à la note donnée, pas les plus grandes notes."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune",
+							"message": "Regarde la médiane de chaque classe : dans l'une des deux, elle atteint cette note."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins la moitié des valeurs sont supérieures ou égales à la médiane.",
+					"Médiane : ${{ame}}$ pour la 3e A et ${{bme}}$ pour la 3e B.",
+					"Seule la {{if:g==0|3e A|3e B}} atteint ${{t}}$."
+				]
+			},
+			"hint": "Quel repère de la boîte laisse au moins la moitié des valeurs à sa droite ? Compare-le à la note donnée."
+		},
+		{
+			"statement": "Ces boîtes à moustaches résument les notes sur $20$ de deux classes au même contrôle.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\n3e A = {{alo}} ; {{aqa}} ; {{ame}} ; {{aqc}} ; {{ahi}}\n3e B = {{blo}} ; {{bqa}} ; {{bme}} ; {{bqc}} ; {{bhi}}\ndescription: Deux boîtes à moustaches, une pour chaque série.\n```\n\nOn est sûr qu'au moins les trois quarts des élèves ont ${{t}}$ ou plus :\n\n```choix\nmelanger: non\n- dans la 3e A seulement\n- dans la 3e B seulement\n- dans les deux classes\n- dans aucune des deux classes\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "t",
+					"expression": "10..12"
+				},
+				{
+					"name": "e1",
+					"expression": "1..2"
+				},
+				{
+					"name": "e2",
+					"expression": "1..2"
+				},
+				{
+					"name": "e3",
+					"expression": "1..2"
+				},
+				{
+					"name": "w",
+					"expression": "1..2"
+				},
+				{
+					"name": "f1",
+					"expression": "1..2"
+				},
+				{
+					"name": "f2",
+					"expression": "1..2"
+				},
+				{
+					"name": "f3",
+					"expression": "1..2"
+				},
+				{
+					"name": "f4",
+					"expression": "1..2"
+				},
+				{
+					"name": "alo",
+					"expression": "eval:(1-g)*(t-e1)+g*(t-w-f1)"
+				},
+				{
+					"name": "aqa",
+					"expression": "eval:(1-g)*(t)+g*(t-w)"
+				},
+				{
+					"name": "ame",
+					"expression": "eval:(1-g)*(t+e2)+g*(t+f2-1)"
+				},
+				{
+					"name": "aqc",
+					"expression": "eval:(1-g)*(t+e2+e3)+g*(t+f2+f3)"
+				},
+				{
+					"name": "ahi",
+					"expression": "eval:(1-g)*(t+e2+e3+1)+g*(t+max(e2+e3,f2+f3)+1+f4)"
+				},
+				{
+					"name": "blo",
+					"expression": "eval:g*(t-e1)+(1-g)*(t-w-f1)"
+				},
+				{
+					"name": "bqa",
+					"expression": "eval:g*(t)+(1-g)*(t-w)"
+				},
+				{
+					"name": "bme",
+					"expression": "eval:g*(t+e2)+(1-g)*(t+f2-1)"
+				},
+				{
+					"name": "bqc",
+					"expression": "eval:g*(t+e2+e3)+(1-g)*(t+f2+f3)"
+				},
+				{
+					"name": "bhi",
+					"expression": "eval:g*(t+e2+e3+1)+(1-g)*(t+max(e2+e3,f2+f3)+1+f4)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-g}}",
+							"label": "L'autre classe",
+							"message": "Compare le premier quartile de chaque classe à la note donnée, pas les plus grandes notes."
+						},
+						{
+							"answer": "2",
+							"label": "Les deux",
+							"message": "Compare le premier quartile de chaque classe à la note donnée, pas les plus grandes notes."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune",
+							"message": "Regarde le premier quartile de chaque classe : dans l'une des deux, il atteint cette note."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins les trois quarts des valeurs sont supérieures ou égales au premier quartile.",
+					"Premier quartile : ${{aqa}}$ pour la 3e A et ${{bqa}}$ pour la 3e B.",
+					"Seule la {{if:g==0|3e A|3e B}} atteint ${{t}}$."
+				]
+			},
+			"hint": "Quel repère de la boîte laisse au moins les trois quarts des valeurs à sa droite ? Compare-le à la note donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "11",
+				"ame": "12",
+				"aqc": "13",
+				"ahi": "14",
+				"blo": "7",
+				"bqa": "9",
+				"bme": "10",
+				"bqc": "14",
+				"bhi": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre classe",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "11",
+				"ame": "12",
+				"aqc": "13",
+				"ahi": "14",
+				"blo": "7",
+				"bqa": "9",
+				"bme": "10",
+				"bqc": "14",
+				"bhi": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la médiane de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Les deux",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "11",
+				"ame": "12",
+				"aqc": "13",
+				"ahi": "14",
+				"blo": "7",
+				"bqa": "9",
+				"bme": "10",
+				"bqc": "14",
+				"bhi": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la médiane de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "11",
+				"ame": "12",
+				"aqc": "13",
+				"ahi": "14",
+				"blo": "7",
+				"bqa": "9",
+				"bme": "10",
+				"bqc": "14",
+				"bhi": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la médiane de chaque classe : dans l'une des deux, elle atteint cette note."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "7",
+				"aqa": "9",
+				"ame": "10",
+				"aqc": "14",
+				"ahi": "15",
+				"blo": "9",
+				"bqa": "11",
+				"bme": "12",
+				"bqc": "13",
+				"bhi": "14"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre classe",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "7",
+				"aqa": "9",
+				"ame": "10",
+				"aqc": "14",
+				"ahi": "15",
+				"blo": "9",
+				"bqa": "11",
+				"bme": "12",
+				"bqc": "13",
+				"bhi": "14"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la médiane de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Les deux",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "7",
+				"aqa": "9",
+				"ame": "10",
+				"aqc": "14",
+				"ahi": "15",
+				"blo": "9",
+				"bqa": "11",
+				"bme": "12",
+				"bqc": "13",
+				"bhi": "14"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la médiane de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "7",
+				"aqa": "9",
+				"ame": "10",
+				"aqc": "14",
+				"ahi": "15",
+				"blo": "9",
+				"bqa": "11",
+				"bme": "12",
+				"bqc": "13",
+				"bhi": "14"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la médiane de chaque classe : dans l'une des deux, elle atteint cette note."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "11",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "15",
+				"ahi": "16",
+				"blo": "9",
+				"bqa": "10",
+				"bme": "13",
+				"bqc": "16",
+				"bhi": "18"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre classe",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "11",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "15",
+				"ahi": "16",
+				"blo": "9",
+				"bqa": "10",
+				"bme": "13",
+				"bqc": "16",
+				"bhi": "18"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le premier quartile de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Les deux",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "11",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "15",
+				"ahi": "16",
+				"blo": "9",
+				"bqa": "10",
+				"bme": "13",
+				"bqc": "16",
+				"bhi": "18"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le premier quartile de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "11",
+				"aqa": "12",
+				"ame": "14",
+				"aqc": "15",
+				"ahi": "16",
+				"blo": "9",
+				"bqa": "10",
+				"bme": "13",
+				"bqc": "16",
+				"bhi": "18"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le premier quartile de chaque classe : dans l'une des deux, il atteint cette note."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "10",
+				"ame": "13",
+				"aqc": "16",
+				"ahi": "18",
+				"blo": "11",
+				"bqa": "12",
+				"bme": "14",
+				"bqc": "15",
+				"bhi": "16"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "L'autre classe",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "10",
+				"ame": "13",
+				"aqc": "16",
+				"ahi": "18",
+				"blo": "11",
+				"bqa": "12",
+				"bme": "14",
+				"bqc": "15",
+				"bhi": "16"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le premier quartile de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Les deux",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "10",
+				"ame": "13",
+				"aqc": "16",
+				"ahi": "18",
+				"blo": "11",
+				"bqa": "12",
+				"bme": "14",
+				"bqc": "15",
+				"bhi": "16"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le premier quartile de chaque classe à la note donnée, pas les plus grandes notes."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t": "12",
+				"e1": "1",
+				"e2": "2",
+				"e3": "1",
+				"w": "2",
+				"f1": "1",
+				"f2": "2",
+				"f3": "2",
+				"f4": "1",
+				"alo": "9",
+				"aqa": "10",
+				"ame": "13",
+				"aqc": "16",
+				"ahi": "18",
+				"blo": "11",
+				"bqa": "12",
+				"bme": "14",
+				"bqc": "15",
+				"bhi": "16"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le premier quartile de chaque classe : dans l'une des deux, il atteint cette note."
+			}
+		}
+	]
+}

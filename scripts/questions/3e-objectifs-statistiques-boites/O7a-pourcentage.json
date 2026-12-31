@@ -1,0 +1,650 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-062"
+	},
+	"title": "Dire quelle part des valeurs est entre deux repères : cas 1",
+	"description": "En pourcentage.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La boîte à moustaches résume la durée du trajet, en minutes, des élèves d'une classe.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nTrajet = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\ndescription: Boîte à moustaches, de gauche à droite : minimum, premier quartile, médiane, troisième quartile, maximum.\n```\n\nEnviron $?\\,\\%$ des élèves mettent entre ${{qa}}$ et ${{hi}}$ minutes.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:0+2*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+2*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+2*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+2*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+2*g4"
+				}
+			],
+			"conditions": [
+				"(25) - (50) != 0",
+				"(25) - (75) != 0",
+				"(25) - (round(100*(hi-qa)/(hi-lo))) != 0",
+				"(50) - (75) != 0",
+				"(50) - (round(100*(hi-qa)/(hi-lo))) != 0",
+				"(75) - (round(100*(hi-qa)/(hi-lo))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:75}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:25}}",
+							"label": "Les autres élèves",
+							"message": "C'est la part des autres élèves, ceux qui ne sont pas entre ces deux valeurs."
+						},
+						{
+							"answer": "{{eval:50}}",
+							"label": "Une partie oubliée",
+							"message": "Il manque une partie : compte toutes celles qui sont entre les deux valeurs."
+						},
+						{
+							"answer": "{{eval:round(100*(hi-qa)/(hi-lo))}}",
+							"label": "Longueurs comparées",
+							"message": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{qa}}$ est $Q_1$ et ${{hi}}$ est le maximum.",
+					"Entre les deux, il y a trois parties de la boîte à moustaches : environ $75\\,\\%$ des valeurs."
+				]
+			},
+			"hint": "Les cinq repères partagent la série en quatre parties. Chacune contient environ un quart des valeurs, qu'elle soit longue ou courte."
+		},
+		{
+			"statement": "La boîte à moustaches résume les notes sur $20$ d'une classe à un contrôle.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\ndescription: Boîte à moustaches, de gauche à droite : minimum, premier quartile, médiane, troisième quartile, maximum.\n```\n\nEnviron $?\\,\\%$ des élèves ont entre ${{qa}}$ et ${{qc}}$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:0+1*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+1*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+1*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+1*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+1*g4"
+				}
+			],
+			"conditions": [
+				"(75) - (25) != 0",
+				"(75) - (50) != 0",
+				"(75) - (round(100*(qc-qa)/(hi-lo))) != 0",
+				"(25) - (50) != 0",
+				"(25) - (round(100*(qc-qa)/(hi-lo))) != 0",
+				"(50) - (round(100*(qc-qa)/(hi-lo))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:50}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:75}}",
+							"label": "Une partie de trop",
+							"message": "Tu as compté une partie de trop : compte les parties entre les deux valeurs, pas les repères."
+						},
+						{
+							"answer": "{{eval:25}}",
+							"label": "Une partie oubliée",
+							"message": "Il manque une partie : compte toutes celles qui sont entre les deux valeurs."
+						},
+						{
+							"answer": "{{eval:round(100*(qc-qa)/(hi-lo))}}",
+							"label": "Longueurs comparées",
+							"message": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{qa}}$ est $Q_1$ et ${{qc}}$ est $Q_3$.",
+					"Entre les deux, il y a deux parties de la boîte à moustaches : environ $50\\,\\%$ des valeurs."
+				]
+			},
+			"hint": "Les cinq repères partagent la série en quatre parties. Chacune contient environ un quart des valeurs, qu'elle soit longue ou courte."
+		},
+		{
+			"statement": "La boîte à moustaches résume la durée du trajet, en minutes, des élèves d'une classe.\n\n```boite-a-moustaches\naxe: 0 à 50, de 2 en 2\ntitre: Durée du trajet (min)\nTrajet = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\ndescription: Boîte à moustaches, de gauche à droite : minimum, premier quartile, médiane, troisième quartile, maximum.\n```\n\nEnviron $?\\,\\%$ des élèves mettent entre ${{me}}$ et ${{qc}}$ minutes.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:0+2*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+2*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+2*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+2*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+2*g4"
+				}
+			],
+			"conditions": [
+				"(50) - (25) != 0",
+				"(50) - (round(100*(qc-me)/(hi-lo))) != 0",
+				"(25) - (round(100*(qc-me)/(hi-lo))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:25}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:50}}",
+							"label": "Une partie de trop",
+							"message": "Tu as compté une partie de trop : compte les parties entre les deux valeurs, pas les repères."
+						},
+						{
+							"answer": "{{eval:round(100*(qc-me)/(hi-lo))}}",
+							"label": "Longueurs comparées",
+							"message": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{me}}$ est la médiane et ${{qc}}$ est $Q_3$.",
+					"Entre les deux, il y a une seule partie de la boîte à moustaches : environ $25\\,\\%$ des valeurs."
+				]
+			},
+			"hint": "Les cinq repères partagent la série en quatre parties. Chacune contient environ un quart des valeurs, qu'elle soit longue ou courte."
+		},
+		{
+			"statement": "La boîte à moustaches résume la taille, en centimètres, des élèves d'un collège.\n\n```boite-a-moustaches\naxe: 130 à 190, de 5 en 5\ntitre: Taille (cm)\nTailles = {{lo}} ; {{qa}} ; {{me}} ; {{qc}} ; {{hi}}\ndescription: Boîte à moustaches, de gauche à droite : minimum, premier quartile, médiane, troisième quartile, maximum.\n```\n\nEnviron $?\\,\\%$ des élèves mesurent entre ${{lo}}$ et ${{me}}$ centimètres.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "0..2"
+				},
+				{
+					"name": "g1",
+					"expression": "1..2"
+				},
+				{
+					"name": "g2",
+					"expression": "1..2"
+				},
+				{
+					"name": "g3",
+					"expression": "1..2"
+				},
+				{
+					"name": "g4",
+					"expression": "1..2"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:130+5*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+5*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+5*g2"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:me+5*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qc+5*g4"
+				}
+			],
+			"conditions": [
+				"(75) - (25) != 0",
+				"(75) - (50) != 0",
+				"(75) - (round(100*(me-lo)/(hi-lo))) != 0",
+				"(25) - (50) != 0",
+				"(25) - (round(100*(me-lo)/(hi-lo))) != 0",
+				"(50) - (round(100*(me-lo)/(hi-lo))) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:50}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:75}}",
+							"label": "Une partie de trop",
+							"message": "Tu as compté une partie de trop : compte les parties entre les deux valeurs, pas les repères."
+						},
+						{
+							"answer": "{{eval:25}}",
+							"label": "Une partie oubliée",
+							"message": "Il manque une partie : compte toutes celles qui sont entre les deux valeurs."
+						},
+						{
+							"answer": "{{eval:round(100*(me-lo)/(hi-lo))}}",
+							"label": "Longueurs comparées",
+							"message": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{lo}}$ est le minimum et ${{me}}$ est la médiane.",
+					"Entre les deux, il y a deux parties de la boîte à moustaches : environ $50\\,\\%$ des valeurs."
+				]
+			},
+			"hint": "Les cinq repères partagent la série en quatre parties. Chacune contient environ un quart des valeurs, qu'elle soit longue ou courte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les autres élèves",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part des autres élèves, ceux qui ne sont pas entre ces deux valeurs."
+			}
+		},
+		{
+			"description": "Une partie oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une partie : compte toutes celles qui sont entre les deux valeurs."
+			}
+		},
+		{
+			"description": "Longueurs comparées",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une partie de trop",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une partie de trop : compte les parties entre les deux valeurs, pas les repères."
+			}
+		},
+		{
+			"description": "Une partie oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une partie : compte toutes celles qui sont entre les deux valeurs."
+			}
+		},
+		{
+			"description": "Longueurs comparées",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "2",
+				"qa": "5",
+				"me": "7",
+				"qc": "11",
+				"hi": "12"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une partie de trop",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une partie de trop : compte les parties entre les deux valeurs, pas les repères."
+			}
+		},
+		{
+			"description": "Longueurs comparées",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "1",
+				"lo": "4",
+				"qa": "10",
+				"me": "14",
+				"qc": "22",
+				"hi": "24"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "2",
+				"g3": "1",
+				"g4": "1",
+				"lo": "135",
+				"qa": "145",
+				"me": "155",
+				"qc": "160",
+				"hi": "165"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une partie de trop",
+			"variationIndex": 3,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "2",
+				"g3": "1",
+				"g4": "1",
+				"lo": "135",
+				"qa": "145",
+				"me": "155",
+				"qc": "160",
+				"hi": "165"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une partie de trop : compte les parties entre les deux valeurs, pas les repères."
+			}
+		},
+		{
+			"description": "Une partie oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "2",
+				"g3": "1",
+				"g4": "1",
+				"lo": "135",
+				"qa": "145",
+				"me": "155",
+				"qc": "160",
+				"hi": "165"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une partie : compte toutes celles qui sont entre les deux valeurs."
+			}
+		},
+		{
+			"description": "Longueurs comparées",
+			"variationIndex": 3,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "2",
+				"g3": "1",
+				"g4": "1",
+				"lo": "135",
+				"qa": "145",
+				"me": "155",
+				"qc": "160",
+				"hi": "165"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé des longueurs : une partie longue contient autant de valeurs qu'une partie courte, environ un quart."
+			}
+		}
+	]
+}
