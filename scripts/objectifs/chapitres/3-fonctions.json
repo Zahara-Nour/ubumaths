@@ -1,0 +1,515 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire une dépendance : la notion de fonction",
+		"id": "c6382096-af98-4b72-8ddb-8f1befe9dd31"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "e976abbb-9040-4b4a-8220-187138218e4a",
+			"titre": "3e · Avec une formule · Applications"
+		},
+		{
+			"id": "7f2c5fa7-ddd3-498d-99ab-d4a55964d845",
+			"titre": "3e · Avec un tableau de valeurs · Applications"
+		},
+		{
+			"id": "e5449f9b-c01a-46c1-9a78-bc817ed7c673",
+			"titre": "3e · Avec une courbe · Applications"
+		},
+		{
+			"id": "ea44ec39-ea42-47c1-af78-b29ee058b88e",
+			"titre": "3e · Une grandeur en fonction d'une autre · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Traduire une égalité comme f(2) = 5 avec les mots « image » et « antécédent »",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "6897aa8b-6685-4a6a-95ff-25c155e1578d",
+					"modele": "Traduire f(a) = b avec image et antécédent"
+				},
+				{
+					"templateId": "15bffb49-d09b-4c3f-9bb2-635ab3ced0e0",
+					"modele": "Écrire une égalité f(a) = b à partir d'une phrase"
+				},
+				{
+					"templateId": "f8da5e5a-9f98-40a4-b92e-9175708072ab",
+					"modele": "Compléter une phrase avec image et antécédent"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "15bffb49-d09b-4c3f-9bb2-635ab3ced0e0",
+					"modele": "Écrire une égalité f(a) = b à partir d'une phrase"
+				},
+				{
+					"templateId": "f8da5e5a-9f98-40a4-b92e-9175708072ab",
+					"modele": "Compléter une phrase avec image et antécédent"
+				}
+			]
+		},
+		{
+			"content": "Calculer une image avec la formule d'une fonction",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "21340b60-5820-4c9e-bdff-b68d1e2af3fa",
+					"modele": "Méthode : calculer une image, les étapes"
+				},
+				{
+					"templateId": "3a5e4e20-e12b-45e7-921f-20459e2f8ca4",
+					"modele": "Calculer une image : formule du premier degré"
+				},
+				{
+					"templateId": "b0e71751-4f5f-4e46-ab0b-a5e9c82d2ada",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 1"
+				},
+				{
+					"templateId": "6bbd1e37-5759-4893-9c6d-c1371fdeceb4",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 2"
+				},
+				{
+					"templateId": "d675cb66-e1be-44bb-aee4-00c6468b86d6",
+					"modele": "Calculer une image : formule avec deux parenthèses"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0e71751-4f5f-4e46-ab0b-a5e9c82d2ada",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 1"
+				},
+				{
+					"templateId": "6bbd1e37-5759-4893-9c6d-c1371fdeceb4",
+					"modele": "Calculer une image avec la formule d'une fonction : cas 2"
+				},
+				{
+					"templateId": "d675cb66-e1be-44bb-aee4-00c6468b86d6",
+					"modele": "Calculer une image : formule avec deux parenthèses"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'antécédent d'un nombre avec la formule d'une fonction",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "f12528c8-429e-40ed-9e8f-4eceef11e15d",
+					"modele": "Calculer l'antécédent d'un nombre : fonction affine"
+				},
+				{
+					"templateId": "e5ef7fc4-adf1-449d-91cd-d375d6eeb271",
+					"modele": "Calculer l'antécédent d'un nombre : formule avec parenthèses"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f12528c8-429e-40ed-9e8f-4eceef11e15d",
+					"modele": "Calculer l'antécédent d'un nombre : fonction affine"
+				}
+			]
+		},
+		{
+			"content": "Dire si une question demande une image ou un antécédent",
+			"group_name": "Images et antécédents",
+			"entrainer": [
+				{
+					"templateId": "c94c0a9d-e904-4c0e-9476-fc6fb3ea554e",
+					"modele": "Méthode : image ou antécédent, quel calcul ?"
+				},
+				{
+					"templateId": "a480c9f6-91f7-4c88-bfb7-e73c71a0fb62",
+					"modele": "Image ou antécédent dans une situation : cas 1"
+				},
+				{
+					"templateId": "f7ad41a4-7e8b-494b-8218-89627ac4cab4",
+					"modele": "Image ou antécédent dans une situation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a480c9f6-91f7-4c88-bfb7-e73c71a0fb62",
+					"modele": "Image ou antécédent dans une situation : cas 1"
+				},
+				{
+					"templateId": "f7ad41a4-7e8b-494b-8218-89627ac4cab4",
+					"modele": "Image ou antécédent dans une situation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire une image dans un tableau de valeurs",
+			"group_name": "Tableaux de valeurs",
+			"entrainer": [
+				{
+					"templateId": "c519d0b8-a9bb-46a6-8a50-811b1079cbee",
+					"modele": "Méthode : lire une image ou des antécédents dans un tableau de valeurs"
+				},
+				{
+					"templateId": "7b33526d-d766-46a0-a637-a01121182394",
+					"modele": "Lire une image dans un tableau de valeurs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7b33526d-d766-46a0-a637-a01121182394",
+					"modele": "Lire une image dans un tableau de valeurs"
+				}
+			]
+		},
+		{
+			"content": "Trouver les antécédents d'un nombre dans un tableau de valeurs",
+			"group_name": "Tableaux de valeurs",
+			"entrainer": [
+				{
+					"templateId": "c519d0b8-a9bb-46a6-8a50-811b1079cbee",
+					"modele": "Méthode : lire une image ou des antécédents dans un tableau de valeurs"
+				},
+				{
+					"templateId": "e349bbd4-0413-4bd0-908e-31f26c3d30f9",
+					"modele": "Trouver des antécédents dans un tableau de valeurs : cas 1"
+				},
+				{
+					"templateId": "8b6f984a-1717-4684-a43d-73e4a5fe44bf",
+					"modele": "Trouver des antécédents dans un tableau de valeurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e349bbd4-0413-4bd0-908e-31f26c3d30f9",
+					"modele": "Trouver des antécédents dans un tableau de valeurs : cas 1"
+				},
+				{
+					"templateId": "8b6f984a-1717-4684-a43d-73e4a5fe44bf",
+					"modele": "Trouver des antécédents dans un tableau de valeurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compléter un tableau de valeurs avec la formule d'une fonction",
+			"group_name": "Tableaux de valeurs",
+			"entrainer": [
+				{
+					"templateId": "a9193f89-36f2-43fa-9c01-aa3adcdced58",
+					"modele": "Compléter un tableau de valeurs avec une formule : cas 1"
+				},
+				{
+					"templateId": "6ea06a7f-7196-4a59-bbd8-308672e67c2d",
+					"modele": "Compléter un tableau de valeurs avec une formule : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a9193f89-36f2-43fa-9c01-aa3adcdced58",
+					"modele": "Compléter un tableau de valeurs avec une formule : cas 1"
+				},
+				{
+					"templateId": "6ea06a7f-7196-4a59-bbd8-308672e67c2d",
+					"modele": "Compléter un tableau de valeurs avec une formule : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la formule qui correspond à un tableau de valeurs",
+			"group_name": "Tableaux de valeurs",
+			"entrainer": [
+				{
+					"templateId": "3dc34ac7-f605-4ab2-9283-25ac80043336",
+					"modele": "Trouver la formule d'un tableau de valeurs : cas 1"
+				},
+				{
+					"templateId": "4a40502c-bc15-46bf-9477-a9235fa91aea",
+					"modele": "Trouver la formule d'un tableau de valeurs : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3dc34ac7-f605-4ab2-9283-25ac80043336",
+					"modele": "Trouver la formule d'un tableau de valeurs : cas 1"
+				},
+				{
+					"templateId": "4a40502c-bc15-46bf-9477-a9235fa91aea",
+					"modele": "Trouver la formule d'un tableau de valeurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire une image sur une courbe",
+			"group_name": "Courbes",
+			"entrainer": [
+				{
+					"templateId": "354e327c-df84-4361-ac80-26483b08f1f7",
+					"modele": "Méthode : lire une image ou des antécédents sur une courbe (3e)"
+				},
+				{
+					"templateId": "a399d3c0-26fe-492f-9f35-f45affd29de6",
+					"modele": "Lire une image sur une courbe : cas 1"
+				},
+				{
+					"templateId": "a03dec0a-c449-4656-a96e-95c427f24bf2",
+					"modele": "Lire une image sur une courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a399d3c0-26fe-492f-9f35-f45affd29de6",
+					"modele": "Lire une image sur une courbe : cas 1"
+				},
+				{
+					"templateId": "a03dec0a-c449-4656-a96e-95c427f24bf2",
+					"modele": "Lire une image sur une courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire les antécédents d'un nombre sur une courbe",
+			"group_name": "Courbes",
+			"entrainer": [
+				{
+					"templateId": "354e327c-df84-4361-ac80-26483b08f1f7",
+					"modele": "Méthode : lire une image ou des antécédents sur une courbe (3e)"
+				},
+				{
+					"templateId": "4b80957a-8746-4b64-8c9c-99786a6c5e06",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 1"
+				},
+				{
+					"templateId": "c2882548-63e1-4529-8b04-00f7f5bf2835",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4b80957a-8746-4b64-8c9c-99786a6c5e06",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 1"
+				},
+				{
+					"templateId": "c2882548-63e1-4529-8b04-00f7f5bf2835",
+					"modele": "Lire les antécédents d'un nombre sur une courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Placer des points de la courbe d'une fonction à partir de sa formule",
+			"group_name": "Courbes",
+			"entrainer": [
+				{
+					"templateId": "b66aef33-ebe4-4722-9b4f-149c6db18ebb",
+					"modele": "Placer les points d'un tableau de valeurs"
+				},
+				{
+					"templateId": "4aaa75c0-835b-43c4-bd19-19b03fba0fcd",
+					"modele": "Calculer des images puis placer les points de la courbe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4aaa75c0-835b-43c4-bd19-19b03fba0fcd",
+					"modele": "Calculer des images puis placer les points de la courbe"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point est sur la courbe d'une fonction",
+			"group_name": "Courbes",
+			"entrainer": [
+				{
+					"templateId": "7c66b3fa-ae52-401d-a69d-3c694ec820ba",
+					"modele": "Un point est-il sur la courbe ? Formule du premier degré"
+				},
+				{
+					"templateId": "b941b068-7ceb-466d-b520-783ed89ef4a2",
+					"modele": "Repérer les points de la courbe d'une fonction : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b941b068-7ceb-466d-b520-783ed89ef4a2",
+					"modele": "Repérer les points de la courbe d'une fonction : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Exprimer une grandeur en fonction d'une autre",
+			"group_name": "Une grandeur en fonction d'une autre",
+			"entrainer": [
+				{
+					"templateId": "2c7c2bc1-7130-4aa5-8591-4e80c0b1621b",
+					"modele": "Méthode : écrire une formule à partir d'une situation"
+				},
+				{
+					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
+					"modele": "Produire une formule"
+				},
+				{
+					"templateId": "0b8bc905-fda6-4bec-8801-b91926edbe2c",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 1"
+				},
+				{
+					"templateId": "8b0c4cbd-11a5-4192-92f1-f6c1b8936169",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 2"
+				},
+				{
+					"templateId": "cf57d03f-9643-44ef-98bc-10d49a8597af",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b8bc905-fda6-4bec-8801-b91926edbe2c",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 1"
+				},
+				{
+					"templateId": "cf57d03f-9643-44ef-98bc-10d49a8597af",
+					"modele": "Exprimer une grandeur en fonction d'une autre : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Traduire un programme de calcul par une fonction",
+			"group_name": "Une grandeur en fonction d'une autre",
+			"entrainer": [
+				{
+					"templateId": "e75e03f3-2c1d-4405-a772-24ca601cab18",
+					"modele": "Méthode : traduire un programme de calcul"
+				},
+				{
+					"templateId": "15dd2a0f-2dc0-45af-974e-e58af07f468a",
+					"modele": "Programme de calcul et lettre"
+				},
+				{
+					"templateId": "7948c26b-4806-497e-95da-20d5b2bbda32",
+					"modele": "Traduire un programme de calcul par une fonction : cas 1"
+				},
+				{
+					"templateId": "5d405174-a7d2-4674-8be5-cac34ed740b7",
+					"modele": "Traduire un programme de calcul par une fonction : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7948c26b-4806-497e-95da-20d5b2bbda32",
+					"modele": "Traduire un programme de calcul par une fonction : cas 1"
+				},
+				{
+					"templateId": "5d405174-a7d2-4674-8be5-cac34ed740b7",
+					"modele": "Traduire un programme de calcul par une fonction : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Interpréter la courbe d'une situation concrète",
+			"group_name": "Une grandeur en fonction d'une autre",
+			"entrainer": [
+				{
+					"templateId": "4e2defd2-ad85-444a-8338-52319feee2a9",
+					"modele": "Problème : hauteur d'une balle lue sur sa courbe"
+				},
+				{
+					"templateId": "d7283f95-3122-4f6c-81f4-fddacc9de099",
+					"modele": "Interpréter la courbe d'une situation : cas 1"
+				},
+				{
+					"templateId": "ee6c678b-73b2-4f78-bbd7-8d9e8d7ac15c",
+					"modele": "Interpréter la courbe d'une situation : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d7283f95-3122-4f6c-81f4-fddacc9de099",
+					"modele": "Interpréter la courbe d'une situation : cas 1"
+				},
+				{
+					"templateId": "ee6c678b-73b2-4f78-bbd7-8d9e8d7ac15c",
+					"modele": "Interpréter la courbe d'une situation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une fonction",
+			"group_name": "Une grandeur en fonction d'une autre",
+			"entrainer": [
+				{
+					"templateId": "f287422e-eff1-4942-a380-60efd957c076",
+					"modele": "Problème : aire d'un rectangle de périmètre fixé"
+				},
+				{
+					"templateId": "4bada881-3358-4e4c-ab5f-34b26c4150aa",
+					"modele": "Résoudre un problème avec une fonction : cas 1"
+				},
+				{
+					"templateId": "4c95b27a-a163-4462-92a4-3d76fa9496a5",
+					"modele": "Problème : aire d'un rectangle lue sur sa courbe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4bada881-3358-4e4c-ab5f-34b26c4150aa",
+					"modele": "Résoudre un problème avec une fonction : cas 1"
+				},
+				{
+					"templateId": "4c95b27a-a163-4462-92a4-3d76fa9496a5",
+					"modele": "Problème : aire d'un rectangle lue sur sa courbe"
+				}
+			]
+		},
+		{
+			"content": "Prévoir ce que fait un programme qui utilise un bloc personnalisé",
+			"group_name": "Blocs personnalisés en Scratch",
+			"entrainer": [
+				{
+					"templateId": "0a470416-e296-4f2b-b11d-dee7150ebc7a",
+					"modele": "Bloc personnalisé"
+				},
+				{
+					"templateId": "b723a630-4461-463b-ab17-687dd81188a4",
+					"modele": "Bloc personnalisé qui calcule une image"
+				},
+				{
+					"templateId": "6f45ef5a-86c5-4ee6-9078-f2e472461b86",
+					"modele": "Prévoir ce que fait un bloc personnalisé : cas 1"
+				},
+				{
+					"templateId": "fa562b9b-0b2f-4a74-b83f-a1c044e3389d",
+					"modele": "Prévoir ce que fait un bloc personnalisé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6f45ef5a-86c5-4ee6-9078-f2e472461b86",
+					"modele": "Prévoir ce que fait un bloc personnalisé : cas 1"
+				},
+				{
+					"templateId": "fa562b9b-0b2f-4a74-b83f-a1c044e3389d",
+					"modele": "Prévoir ce que fait un bloc personnalisé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compléter un bloc personnalisé pour qu'il fasse ce qu'on veut",
+			"group_name": "Blocs personnalisés en Scratch",
+			"entrainer": [
+				{
+					"templateId": "6cbfe26c-be7c-435e-b378-1cdaf7d188af",
+					"modele": "Compléter un bloc personnalisé : cas 1"
+				},
+				{
+					"templateId": "df6e6cba-8a22-4813-8de3-5ce0f7beca14",
+					"modele": "Compléter un bloc personnalisé : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6cbfe26c-be7c-435e-b378-1cdaf7d188af",
+					"modele": "Compléter un bloc personnalisé : cas 1"
+				},
+				{
+					"templateId": "df6e6cba-8a22-4813-8de3-5ce0f7beca14",
+					"modele": "Compléter un bloc personnalisé : cas 2"
+				}
+			]
+		}
+	]
+}
