@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V451 · L289 · M85 · C72 · D67 · T63 · E128
+Derniers numéros : V452 · L289 · M85 · C72 · D67 · T63 · E128
 
 ## Écarts
 
@@ -962,3 +962,4 @@ Derniers numéros : V451 · L289 · M85 · C72 · D67 · T63 · E128
 - V450 · bug visible · questions · Modèle publié « Simplifier un quotient d'expressions littérales » (3e, 9282919f) : l'énoncé dit qu'une fraction encore simplifiable « est refusée », mais 6x/2 et 4b/6 donnent des points partiels (unoptimal_form) · preuve : à la main · à faire
 - V451 · bug visible · questions · Carte de correction, réponse fausse à une case « vecteur » : la solution encadrée s'affiche sur une ligne, (123), au lieu d'une colonne 1, 2, 3 ; le dos de la flash-card, sans cadre, est juste. Vu le 2026-12-31 sur /dev/correction-simple (Chrome, ordinateur) ; piste : pmatrix dans le cadre mesuré (framedLatex) dans un aligned, matrices sans doute aussi · preuve : à la main · à faire
 - L289 · bug latent · tests · tests/integration/sauvegarde-modeles-questions.test.ts (« point que la base refuse (autre notion) ») rouge au hasard en CI, sans rapport avec la PR : le décor prend une notion par niveau en triant sur n.id, tiré au hasard à chaque base (gen_random_uuid) ; 3 notions sont communes à 1_GEN et 1_SPE, les deux points tombent parfois sur la même notion et la base ne refuse plus rien (environ 1 fois sur 5). Exiger deux notions différentes dans la requête du beforeAll. Vu sur #4970 le 2026-12-31 · preuve : à la main · à faire
+- V452 · bug visible · courriels · Sur un serveur de développement ou de test (base locale), l'admin qui invite un élève en cours particulier lit « Invitation envoyée » alors que le courriel est seulement enregistré dans .captures/courriels : il croit le parent prévenu. sendEmail (src/lib/server/email/brevo.ts) rend success sans dire que le courriel a été capturé, et la page (dashboard/admin/cours-particuliers) ne le signale pas. Attendu : dire que rien n'est parti ; regarder aussi les autres pages qui envoient un courriel. Arrivé pour de vrai le 2026-12-26 · preuve : à la main · à faire
