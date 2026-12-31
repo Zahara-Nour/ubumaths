@@ -10,13 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés ; les 55 modèles neufs sont en prod, en brouillon ; migration de rangement `20261231011308` écrite.
-- **Prochaine action** : merger la PR de la branche (CI verte), `db:migrate` depuis le dépôt principal (lister avant), puis donner à
-  David l'adresse de relecture ; ensuite `publier-lot` (simulation, David publie) et étape 4 dans un worktree neuf.
-- **En attente de David** : rien avant la relecture des brouillons.
+- **État** : 27 objectifs et paquets validés ; 55 modèles neufs en prod, en brouillon, rangés et tagués (PR 4935, migration
+  `20261231011308` appliquée, relue en base : 55 nœuds, 55 tags).
+- **Prochaine action** : après la relecture, David publie (`publier-lot.ts`) ; puis étape 4, générer
+  `scripts/objectifs/chapitres/T_COMP-densite.json` (modèle : `docs/wip/questions/objectifs-tcomp-geometrique/gen-objectifs.mts`).
+- **En attente de David** : relire les 55 brouillons :
+  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~99d61abc-f362-43c1-b745-d3e3da9003dd`.
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite`, branche `feat/objectifs-tcomp-densite-objectifs` (étape 4).
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
 [loi géométrique, Tle complémentaire](../archive/wip/objectifs-tcomp-geometrique-progress.md).
