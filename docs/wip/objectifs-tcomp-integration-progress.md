@@ -8,17 +8,16 @@ status: en cours (étape 4, objectifs à écrire en prod)
 
 ## Reprendre ici
 
-- **État** : étape 3. Listes et paquets validés. Les 4 modèles neufs sont en prod, en brouillon et rangés (#4930, #4933, migration
-  appliquée et relue en base le 2026-12-31).
-- **Prochaine action** : (1) V446 : une fois #4934 mergée, appliquer sa migration `20261231010620` (accord de David donné le
-  2026-12-31), relire en base, clore V446 au registre ; (2) une fois les 4 modèles publiés, simuler
-  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-integration.json` (0 refus attendu), donner la commande
-  à David ; (3) étape 5, retrait des 9 séries en double, avec son accord.
-- **En attente de David** : publier les 4 modèles (relus et validés le 2026-12-31), par `publier-lot.ts --publier`.
+- **État** : étape 4. Fichier des 23 objectifs mergé (#4936). Les 4 modèles neufs sont relus et validés par David, encore en
+  brouillon. V446 corrigé en prod et clos (#4934).
+- **Prochaine action** : une fois les 4 modèles publiés, depuis le dépôt principal : simuler `creer-objectifs-chapitre.ts --fichier
+scripts/objectifs/chapitres/T_COMP-integration.json` (0 refus attendu) et donner la commande `--publier` à David ; relire en
+  base ; puis étape 5, retrait des 9 séries en double, avec son accord ; puis étape 6.
+- **En attente de David** : publier les 4 modèles, `publier-lot.ts --dir scripts/questions/tcomp-objectifs-integration --publier`.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-integration`, branche `feat/objectifs-tcomp-integration-objectifs`.
+- **Worktree** : aucun, retiré au merge. La suite se fait depuis le dépôt principal (scripts lancés par David, doc).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé, à reprendre en partie :
