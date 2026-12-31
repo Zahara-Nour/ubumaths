@@ -9,12 +9,14 @@ status: en cours (étape 3, modèles à créer)
 ## Reprendre ici
 
 - **État** : étape 3. Liste de 23 objectifs et paquets des 4 groupes validés par David le 2026-12-31.
-- **Prochaine action** : PR des 4 modèles neufs mergée, puis brouillons créés par David, rangement par migration, relecture.
-- **En attente de David** : rien.
+- **Prochaine action** : une fois les 4 brouillons créés (ids écrits dans les fichiers du worktree), les commiter, puis générer la
+  migration de rangement (`migration-rangement.ts`). Modèles mergés : #4930.
+- **En attente de David** : (1) lancer la création des 4 brouillons en prod ; (2) dire si V446 (réponses justes refusées par des
+  modèles publiés) se corrige dans ce chantier. V447 reste au registre.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-integration`, branche `feat/objectifs-tcomp-integration`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-integration`, branche `feat/objectifs-tcomp-integration-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé, à reprendre en partie :
