@@ -11,10 +11,9 @@ status: en cours
 _Mis à jour le 2026-12-30._
 
 - **État** : 24 objectifs écrits en prod par David le 2026-12-31 (#4928), « conformes » à la relecture.
-- **Prochaine action** : étape 5. Accord reçu → ôter les 9 séries de `scripts/series/chapitres/T_COMP-ajustement.json`, simuler
-  `creer-series-chapitre.ts`, PR, puis David lance `retirer-series-remplacees.ts --publier` ; puis étape 6.
-- **En attente de David** : accord pour retirer les 9 séries Applications et Problèmes (aucun usage ailleurs, chacun de leurs
-  modèles reste dans un objectif ou un Bilan).
+- **Prochaine action** : PR du fichier des séries mergée → David lance `retirer-series-remplacees.ts --publier`, vérifier (20
+  séries restent), puis étape 6 : `objectifs-lots.md`, journal archivé.
+- **En attente de David** : le retrait des 9 séries en prod, après le merge (accord donné le 2026-12-31).
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-retrait`.
 
@@ -197,3 +196,9 @@ Dans aucun paquet : `17f35a67` (mélange les n° 20 à 23), `50bf587d`, `68ee10e
 - Étape 5, à proposer : `gen-objectifs.mts` met dans `seriesRemplacees` les 9 séries Applications et Problèmes, sauf celles des
   déciles et du rapport interdécile (approfondissements sans objectif, elles restent).
 - Migrations `20261231000414` et `20261231000417` : données de contenu seulement, schéma et accès inchangés.
+
+## Étape 5 : séries retirées (validé par David le 2026-12-31)
+
+Les 9 séries Applications et Problèmes, rattachées à ce seul chapitre, sans classe ni évaluation. Neuf de leurs modèles ne sont
+dans aucun objectif, mais restent chacun dans un Bilan : `7461bb44`, `4f328c8c`, `43f1fd84`, `f88cc70d`, `a573d517`, `17f35a67`,
+`80850db7`, `68ee10e5`, `007822c5`.
