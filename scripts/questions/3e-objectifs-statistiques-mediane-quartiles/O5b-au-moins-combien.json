@@ -1,0 +1,370 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > quartiles",
+		"point": "3-029"
+	},
+	"title": "Dire ce que signifient la médiane et les quartiles : cas 2",
+	"description": "Donner le nombre minimal d'élèves concernés.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "${{N}}$ élèves ont passé un contrôle noté sur $20$. La médiane des notes est ${{q}}$.\n\nAu moins $?$ élèves ont ${{q}}$ ou moins.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "6..40"
+				},
+				{
+					"name": "r",
+					"expression": "0|1|2|3"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k+r"
+				},
+				{
+					"name": "q",
+					"expression": "9..12"
+				}
+			],
+			"conditions": [
+				"(floor((N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((N+3)/4)) - (floor((3*N+3)/4)) != 0",
+				"(floor((N+3)/4)) - (50) != 0",
+				"(floor((N+1)/2)) - (floor((3*N+3)/4)) != 0",
+				"(floor((N+1)/2)) - (50) != 0",
+				"(floor((3*N+3)/4)) - (50) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((N+1)/2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((N+3)/4)}}",
+							"label": "Un quart",
+							"message": "Tu as pris un quart : c'est pour le premier quartile."
+						},
+						{
+							"answer": "{{eval:floor((3*N+3)/4)}}",
+							"label": "Trois quarts",
+							"message": "Tu as pris trois quarts : c'est pour le troisième quartile."
+						},
+						{
+							"answer": "50",
+							"label": "Pourcentage",
+							"message": "C'est le pourcentage : calcule ce qu'il représente parmi ces élèves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins la moitié des notes sont inférieures ou égales à cette valeur.",
+					"$\\dfrac{ {{N}} }{2}={{eval:N/2;d}}${{if:mod(2*N,4)==0|.| : il faut donc au moins ${{eval:floor((N+1)/2)}}$ élèves.}}"
+				]
+			},
+			"hint": "La médiane partage la série rangée en deux moitiés. Les quartiles la partagent en quarts : le premier vers le début, le troisième vers la fin."
+		},
+		{
+			"statement": "${{N}}$ élèves ont passé un contrôle noté sur $20$. Le premier quartile des notes est ${{q}}$.\n\nAu moins $?$ élèves ont ${{q}}$ ou moins.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "6..40"
+				},
+				{
+					"name": "r",
+					"expression": "0|0|2"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k+r"
+				},
+				{
+					"name": "q",
+					"expression": "6..9"
+				}
+			],
+			"conditions": [
+				"(floor((N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((N+3)/4)) - (floor((3*N+3)/4)) != 0",
+				"(floor((N+3)/4)) - (25) != 0",
+				"(floor((N+1)/2)) - (floor((3*N+3)/4)) != 0",
+				"(floor((N+1)/2)) - (25) != 0",
+				"(floor((3*N+3)/4)) - (25) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((N+3)/4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((N+1)/2)}}",
+							"label": "La moitié",
+							"message": "Tu as pris la moitié : c'est pour la médiane."
+						},
+						{
+							"answer": "{{eval:floor((3*N+3)/4)}}",
+							"label": "Trois quarts",
+							"message": "Tu as pris trois quarts : c'est pour le troisième quartile."
+						},
+						{
+							"answer": "25",
+							"label": "Pourcentage",
+							"message": "C'est le pourcentage : calcule ce qu'il représente parmi ces élèves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un quart des notes sont inférieures ou égales à cette valeur.",
+					"$\\dfrac{ {{N}} }{4}={{eval:N/4;d}}${{if:mod(1*N,4)==0|.| : il faut donc au moins ${{eval:floor((N+3)/4)}}$ élèves.}}"
+				]
+			},
+			"hint": "La médiane partage la série rangée en deux moitiés. Les quartiles la partagent en quarts : le premier vers le début, le troisième vers la fin."
+		},
+		{
+			"statement": "${{N}}$ élèves ont passé un contrôle noté sur $20$. Le troisième quartile des notes est ${{q}}$.\n\nAu moins $?$ élèves ont ${{q}}$ ou moins.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "6..40"
+				},
+				{
+					"name": "r",
+					"expression": "0|0|2"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k+r"
+				},
+				{
+					"name": "q",
+					"expression": "13..16"
+				}
+			],
+			"conditions": [
+				"(floor((N+3)/4)) - (floor((N+1)/2)) != 0",
+				"(floor((N+3)/4)) - (floor((3*N+3)/4)) != 0",
+				"(floor((N+3)/4)) - (75) != 0",
+				"(floor((N+1)/2)) - (floor((3*N+3)/4)) != 0",
+				"(floor((N+1)/2)) - (75) != 0",
+				"(floor((3*N+3)/4)) - (75) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((3*N+3)/4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((N+3)/4)}}",
+							"label": "Un quart",
+							"message": "Tu as pris un quart : c'est pour le premier quartile."
+						},
+						{
+							"answer": "{{eval:floor((N+1)/2)}}",
+							"label": "La moitié",
+							"message": "Tu as pris la moitié : c'est pour la médiane."
+						},
+						{
+							"answer": "75",
+							"label": "Pourcentage",
+							"message": "C'est le pourcentage : calcule ce qu'il représente parmi ces élèves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins trois quarts des notes sont inférieures ou égales à cette valeur.",
+					"$\\dfrac{ 3\\times {{N}} }{4}={{eval:3*N/4;d}}${{if:mod(3*N,4)==0|.| : il faut donc au moins ${{eval:floor((3*N+3)/4)}}$ élèves.}}"
+				]
+			},
+			"hint": "La médiane partage la série rangée en deux moitiés. Les quartiles la partagent en quarts : le premier vers le début, le troisième vers la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"r": "1",
+				"q": "11",
+				"N": "29"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un quart",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"r": "1",
+				"q": "11",
+				"N": "29"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un quart : c'est pour le premier quartile."
+			}
+		},
+		{
+			"description": "Trois quarts",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"r": "1",
+				"q": "11",
+				"N": "29"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris trois quarts : c'est pour le troisième quartile."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"r": "1",
+				"q": "11",
+				"N": "29"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage : calcule ce qu'il représente parmi ces élèves."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"r": "0",
+				"q": "8",
+				"N": "32"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "La moitié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"r": "0",
+				"q": "8",
+				"N": "32"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié : c'est pour la médiane."
+			}
+		},
+		{
+			"description": "Trois quarts",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"r": "0",
+				"q": "8",
+				"N": "32"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris trois quarts : c'est pour le troisième quartile."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"k": "8",
+				"r": "0",
+				"q": "8",
+				"N": "32"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage : calcule ce qu'il représente parmi ces élèves."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"r": "2",
+				"q": "14",
+				"N": "30"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un quart",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"r": "2",
+				"q": "14",
+				"N": "30"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un quart : c'est pour le premier quartile."
+			}
+		},
+		{
+			"description": "La moitié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"r": "2",
+				"q": "14",
+				"N": "30"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié : c'est pour la médiane."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"r": "2",
+				"q": "14",
+				"N": "30"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage : calcule ce qu'il représente parmi ces élèves."
+			}
+		}
+	]
+}
