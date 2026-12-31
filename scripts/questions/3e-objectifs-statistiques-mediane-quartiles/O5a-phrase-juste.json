@@ -1,0 +1,355 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > quartiles",
+		"point": "3-029"
+	},
+	"title": "Dire ce que signifient la médiane et les quartiles : cas 1",
+	"description": "Choisir la phrase juste, en situation.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé la durée du trajet de chaque élève d'un collège. La médiane de ces durées est ${{q}}$ minutes.\n\nQuelle phrase est forcément juste ?\n\n```choix\n- Au moins la moitié des élèves mettent ${{q}}$ minutes ou moins.\n- En moyenne, un élève met ${{q}}$ minutes.\n- Exactement la moitié des élèves mettent ${{q}}$ minutes.\n- Au moins les trois quarts des élèves mettent ${{q}}$ minutes ou moins.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "14..22"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Moyenne",
+							"message": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+						},
+						{
+							"answer": "2",
+							"label": "Valeurs égales",
+							"message": "La médiane et les quartiles ne disent pas combien d'élèves ont exactement cette durée : ils partagent la série rangée."
+						},
+						{
+							"answer": "3",
+							"label": "Troisième quartile",
+							"message": "Les trois quarts, c'est pour un quartile : ici, on donne la médiane."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Au moins la moitié des valeurs sont inférieures ou égales à la médiane."]
+			},
+			"hint": "La médiane partage la série rangée en deux moitiés. Les quartiles la partagent en quarts : le premier vers le début, le troisième vers la fin."
+		},
+		{
+			"statement": "On a relevé la durée du trajet de chaque élève d'un collège. Le premier quartile de ces durées est ${{q}}$ minutes.\n\nQuelle phrase est forcément juste ?\n\n```choix\n- Au moins un quart des élèves mettent ${{q}}$ minutes ou moins.\n- Au moins les trois quarts des élèves mettent ${{q}}$ minutes ou moins.\n- Au moins la moitié des élèves mettent ${{q}}$ minutes ou moins.\n- En moyenne, un élève met ${{q}}$ minutes.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "8..13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parts échangées",
+							"message": "Tu as échangé un quart et trois quarts : de quel côté du quartile se trouve la plus grande part ?"
+						},
+						{
+							"answer": "2",
+							"label": "Médiane",
+							"message": "La moitié, c'est pour la médiane : ici, on donne un quartile."
+						},
+						{
+							"answer": "3",
+							"label": "Moyenne",
+							"message": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Au moins un quart des valeurs sont inférieures ou égales au premier quartile."]
+			},
+			"hint": "La médiane partage la série rangée en deux moitiés. Les quartiles la partagent en quarts : le premier vers le début, le troisième vers la fin."
+		},
+		{
+			"statement": "On a relevé la durée du trajet de chaque élève d'un collège. Le troisième quartile de ces durées est ${{q}}$ minutes.\n\nQuelle phrase est forcément juste ?\n\n```choix\n- Au moins les trois quarts des élèves mettent ${{q}}$ minutes ou moins.\n- Au moins les trois quarts des élèves mettent ${{q}}$ minutes ou plus.\n- Au moins la moitié des élèves mettent ${{q}}$ minutes ou plus.\n- En moyenne, un élève met ${{q}}$ minutes.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "23..35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais côté",
+							"message": "Tu as échangé un quart et trois quarts : de quel côté du quartile se trouve la plus grande part ?"
+						},
+						{
+							"answer": "2",
+							"label": "Médiane",
+							"message": "La moitié, c'est pour la médiane : ici, on donne un quartile."
+						},
+						{
+							"answer": "3",
+							"label": "Moyenne",
+							"message": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins trois quarts des valeurs sont inférieures ou égales au troisième quartile."
+				]
+			},
+			"hint": "La médiane partage la série rangée en deux moitiés. Les quartiles la partagent en quarts : le premier vers le début, le troisième vers la fin."
+		},
+		{
+			"statement": "On a relevé la durée du trajet de chaque élève d'un collège. Le premier quartile de ces durées est ${{q}}$ minutes.\n\nQuelle phrase est forcément juste ?\n\n```choix\n- Au moins les trois quarts des élèves mettent ${{q}}$ minutes ou plus.\n- Au moins les trois quarts des élèves mettent ${{q}}$ minutes ou moins.\n- Au moins la moitié des élèves mettent ${{q}}$ minutes ou moins.\n- En moyenne, un élève met ${{q}}$ minutes.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "8..13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvais côté",
+							"message": "Tu as échangé un quart et trois quarts : de quel côté du quartile se trouve la plus grande part ?"
+						},
+						{
+							"answer": "2",
+							"label": "Médiane",
+							"message": "La moitié, c'est pour la médiane : ici, on donne un quartile."
+						},
+						{
+							"answer": "3",
+							"label": "Moyenne",
+							"message": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un quart des valeurs sont inférieures ou égales au premier quartile, et au moins trois quarts lui sont supérieures ou égales."
+				]
+			},
+			"hint": "La médiane partage la série rangée en deux moitiés. Les quartiles la partagent en quarts : le premier vers le début, le troisième vers la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "18"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"q": "18"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+			}
+		},
+		{
+			"description": "Valeurs égales",
+			"variationIndex": 0,
+			"variables": {
+				"q": "18"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiane et les quartiles ne disent pas combien d'élèves ont exactement cette durée : ils partagent la série rangée."
+			}
+		},
+		{
+			"description": "Troisième quartile",
+			"variationIndex": 0,
+			"variables": {
+				"q": "18"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois quarts, c'est pour un quartile : ici, on donne la médiane."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parts échangées",
+			"variationIndex": 1,
+			"variables": {
+				"q": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé un quart et trois quarts : de quel côté du quartile se trouve la plus grande part ?"
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 1,
+			"variables": {
+				"q": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié, c'est pour la médiane : ici, on donne un quartile."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"q": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "28"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"q": "28"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé un quart et trois quarts : de quel côté du quartile se trouve la plus grande part ?"
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 2,
+			"variables": {
+				"q": "28"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié, c'est pour la médiane : ici, on donne un quartile."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 2,
+			"variables": {
+				"q": "28"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"q": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 3,
+			"variables": {
+				"q": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé un quart et trois quarts : de quel côté du quartile se trouve la plus grande part ?"
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 3,
+			"variables": {
+				"q": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié, c'est pour la médiane : ici, on donne un quartile."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 3,
+			"variables": {
+				"q": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une phrase sur la moyenne : la médiane et les quartiles dépendent seulement de la place des valeurs."
+			}
+		}
+	]
+}

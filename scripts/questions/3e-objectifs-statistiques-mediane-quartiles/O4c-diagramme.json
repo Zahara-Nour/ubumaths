@@ -1,0 +1,773 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > quartiles",
+		"point": "3-029"
+	},
+	"title": "Trouver les quartiles d'une série : cas 3",
+	"description": "Un diagramme en barres.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le diagramme donne le nombre de buts marqués à chaque match d'un tournoi.\n\n```barres\ntitre: Buts par match\naxes: Nombre de buts ; Nombre de matchs\naxe: 0 à 10, de 1 en 1\n{{eval:x0+0*s}} = {{n1}}\n{{eval:x0+1*s}} = {{n2}}\n{{eval:x0+2*s}} = {{n3}}\n{{eval:x0+3*s}} = {{n4}}\n{{eval:x0+4*s}} = {{n5}}\nvaleurs: oui\ndescription: Diagramme en barres des effectifs de chaque valeur.\n```\n\nLe premier quartile est $Q_1=?$ et le troisième quartile est $Q_3=?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|1"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:floor((c5+3)/4)"
+				},
+				{
+					"name": "rc",
+					"expression": "eval:floor((3*c5+3)/4)"
+				},
+				{
+					"name": "ia",
+					"expression": "eval:min(max(ra-c1,0),1)+min(max(ra-c2,0),1)+min(max(ra-c3,0),1)+min(max(ra-c4,0),1)"
+				},
+				{
+					"name": "ic",
+					"expression": "eval:min(max(rc-c1,0),1)+min(max(rc-c2,0),1)+min(max(rc-c3,0),1)+min(max(rc-c4,0),1)"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x0+ia*s"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x0+ic*s"
+				},
+				{
+					"name": "ib",
+					"expression": "eval:min(max(floor((c5+1)/2)-c1,0),1)+min(max(floor((c5+1)/2)-c2,0),1)+min(max(floor((c5+1)/2)-c3,0),1)+min(max(floor((c5+1)/2)-c4,0),1)"
+				},
+				{
+					"name": "ie",
+					"expression": "eval:min(max((floor(c5/2)+1)-c1,0),1)+min(max((floor(c5/2)+1)-c2,0),1)+min(max((floor(c5/2)+1)-c3,0),1)+min(max((floor(c5/2)+1)-c4,0),1)"
+				},
+				{
+					"name": "me",
+					"expression": "eval:x0+ib*s"
+				}
+			],
+			"conditions": [
+				"ib == ie",
+				"(qa) - (qc) != 0",
+				"(qa) - (ra) != 0",
+				"(qa) - (me) != 0",
+				"(qc) - (ra) != 0",
+				"(qc) - (me) != 0",
+				"(ra) - (me) != 0",
+				"(qc) - (qa) != 0",
+				"(qc) - (rc) != 0",
+				"(qc) - (me) != 0",
+				"(qa) - (rc) != 0",
+				"(qa) - (me) != 0",
+				"(rc) - (me) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{qc}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+						},
+						{
+							"answer": "{{ra}}",
+							"label": "Rang",
+							"message": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qc}}",
+					"expectedErrors": [
+						{
+							"answer": "{{qa}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+						},
+						{
+							"answer": "{{rc}}",
+							"label": "Rang",
+							"message": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"Pour $Q_1$ : $\\dfrac{ {{c5}} }{4}={{eval:c5/4;d}}$, on prend la valeur de rang ${{ra}}$, donc $Q_1={{qa}}$.",
+					"Pour $Q_3$ : $\\dfrac{ 3\\times {{c5}} }{4}={{eval:3*c5/4;d}}$, on prend la valeur de rang ${{rc}}$, donc $Q_3={{qc}}$."
+				]
+			},
+			"hint": "Un quart de l'effectif total donne la place de $Q_1$, trois quarts celle de $Q_3$. Sers-toi des effectifs cumulés."
+		},
+		{
+			"statement": "Le diagramme donne l'âge des élèves d'un club de théâtre.\n\n```barres\ntitre: Âge des élèves\naxes: Âge (ans) ; Nombre d'élèves\naxe: 0 à 10, de 1 en 1\n{{eval:x0+0*s}} = {{n1}}\n{{eval:x0+1*s}} = {{n2}}\n{{eval:x0+2*s}} = {{n3}}\n{{eval:x0+3*s}} = {{n4}}\n{{eval:x0+4*s}} = {{n5}}\nvaleurs: oui\ndescription: Diagramme en barres des effectifs de chaque valeur.\n```\n\nLe premier quartile est $Q_1=?$ et le troisième quartile est $Q_3=?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "10..12"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n1",
+					"expression": "2..9"
+				},
+				{
+					"name": "n2",
+					"expression": "2..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..9"
+				},
+				{
+					"name": "n4",
+					"expression": "2..9"
+				},
+				{
+					"name": "n5",
+					"expression": "2..9"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:floor((c5+3)/4)"
+				},
+				{
+					"name": "rc",
+					"expression": "eval:floor((3*c5+3)/4)"
+				},
+				{
+					"name": "ia",
+					"expression": "eval:min(max(ra-c1,0),1)+min(max(ra-c2,0),1)+min(max(ra-c3,0),1)+min(max(ra-c4,0),1)"
+				},
+				{
+					"name": "ic",
+					"expression": "eval:min(max(rc-c1,0),1)+min(max(rc-c2,0),1)+min(max(rc-c3,0),1)+min(max(rc-c4,0),1)"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:x0+ia*s"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:x0+ic*s"
+				},
+				{
+					"name": "ib",
+					"expression": "eval:min(max(floor((c5+1)/2)-c1,0),1)+min(max(floor((c5+1)/2)-c2,0),1)+min(max(floor((c5+1)/2)-c3,0),1)+min(max(floor((c5+1)/2)-c4,0),1)"
+				},
+				{
+					"name": "ie",
+					"expression": "eval:min(max((floor(c5/2)+1)-c1,0),1)+min(max((floor(c5/2)+1)-c2,0),1)+min(max((floor(c5/2)+1)-c3,0),1)+min(max((floor(c5/2)+1)-c4,0),1)"
+				},
+				{
+					"name": "me",
+					"expression": "eval:x0+ib*s"
+				}
+			],
+			"conditions": [
+				"ib == ie",
+				"(qa) - (qc) != 0",
+				"(qa) - (ra) != 0",
+				"(qa) - (me) != 0",
+				"(qc) - (ra) != 0",
+				"(qc) - (me) != 0",
+				"(ra) - (me) != 0",
+				"(qc) - (qa) != 0",
+				"(qc) - (rc) != 0",
+				"(qc) - (me) != 0",
+				"(qa) - (rc) != 0",
+				"(qa) - (me) != 0",
+				"(rc) - (me) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{qa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{qc}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+						},
+						{
+							"answer": "{{ra}}",
+							"label": "Rang",
+							"message": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{qc}}",
+					"expectedErrors": [
+						{
+							"answer": "{{qa}}",
+							"label": "Quartiles échangés",
+							"message": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+						},
+						{
+							"answer": "{{rc}}",
+							"label": "Rang",
+							"message": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+						},
+						{
+							"answer": "{{me}}",
+							"label": "Médiane",
+							"message": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c5}}$. Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"Pour $Q_1$ : $\\dfrac{ {{c5}} }{4}={{eval:c5/4;d}}$, on prend la valeur de rang ${{ra}}$, donc $Q_1={{qa}}$.",
+					"Pour $Q_3$ : $\\dfrac{ 3\\times {{c5}} }{4}={{eval:3*c5/4;d}}$, on prend la valeur de rang ${{rc}}$, donc $Q_3={{qc}}$."
+				]
+			},
+			"hint": "Un quart de l'effectif total donne la place de $Q_1$, trois quarts celle de $Q_3$. Sers-toi des effectifs cumulés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n1": "3",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "3",
+				"c1": "3",
+				"c2": "9",
+				"c3": "18",
+				"c4": "26",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "1",
+				"qc": "3",
+				"ib": "2",
+				"ie": "2",
+				"me": "2"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n1": "3",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "3",
+				"c1": "3",
+				"c2": "9",
+				"c3": "18",
+				"c4": "26",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "1",
+				"qc": "3",
+				"ib": "2",
+				"ie": "2",
+				"me": "2"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+			}
+		},
+		{
+			"description": "Rang",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n1": "3",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "3",
+				"c1": "3",
+				"c2": "9",
+				"c3": "18",
+				"c4": "26",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "1",
+				"qc": "3",
+				"ib": "2",
+				"ie": "2",
+				"me": "2"
+			},
+			"answers": ["8", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n1": "3",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "3",
+				"c1": "3",
+				"c2": "9",
+				"c3": "18",
+				"c4": "26",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "1",
+				"qc": "3",
+				"ib": "2",
+				"ie": "2",
+				"me": "2"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n1": "3",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "3",
+				"c1": "3",
+				"c2": "9",
+				"c3": "18",
+				"c4": "26",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "1",
+				"qc": "3",
+				"ib": "2",
+				"ie": "2",
+				"me": "2"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+			}
+		},
+		{
+			"description": "Rang",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n1": "3",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "3",
+				"c1": "3",
+				"c2": "9",
+				"c3": "18",
+				"c4": "26",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "1",
+				"qc": "3",
+				"ib": "2",
+				"ie": "2",
+				"me": "2"
+			},
+			"answers": ["1", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n1": "3",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "3",
+				"c1": "3",
+				"c2": "9",
+				"c3": "18",
+				"c4": "26",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "1",
+				"qc": "3",
+				"ib": "2",
+				"ie": "2",
+				"me": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "11",
+				"s": "1",
+				"n1": "4",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "2",
+				"c1": "4",
+				"c2": "10",
+				"c3": "19",
+				"c4": "27",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "12",
+				"qc": "14",
+				"ib": "2",
+				"ie": "2",
+				"me": "13"
+			},
+			"answers": ["12", "14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "11",
+				"s": "1",
+				"n1": "4",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "2",
+				"c1": "4",
+				"c2": "10",
+				"c3": "19",
+				"c4": "27",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "12",
+				"qc": "14",
+				"ib": "2",
+				"ie": "2",
+				"me": "13"
+			},
+			"answers": ["14", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+			}
+		},
+		{
+			"description": "Rang",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "11",
+				"s": "1",
+				"n1": "4",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "2",
+				"c1": "4",
+				"c2": "10",
+				"c3": "19",
+				"c4": "27",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "12",
+				"qc": "14",
+				"ib": "2",
+				"ie": "2",
+				"me": "13"
+			},
+			"answers": ["8", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "11",
+				"s": "1",
+				"n1": "4",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "2",
+				"c1": "4",
+				"c2": "10",
+				"c3": "19",
+				"c4": "27",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "12",
+				"qc": "14",
+				"ib": "2",
+				"ie": "2",
+				"me": "13"
+			},
+			"answers": ["13", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+			}
+		},
+		{
+			"description": "Quartiles échangés",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "11",
+				"s": "1",
+				"n1": "4",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "2",
+				"c1": "4",
+				"c2": "10",
+				"c3": "19",
+				"c4": "27",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "12",
+				"qc": "14",
+				"ib": "2",
+				"ie": "2",
+				"me": "13"
+			},
+			"answers": ["12", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux quartiles : le premier est vers le début de la série rangée, le troisième vers la fin."
+			}
+		},
+		{
+			"description": "Rang",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "11",
+				"s": "1",
+				"n1": "4",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "2",
+				"c1": "4",
+				"c2": "10",
+				"c3": "19",
+				"c4": "27",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "12",
+				"qc": "14",
+				"ib": "2",
+				"ie": "2",
+				"me": "13"
+			},
+			"answers": ["12", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang du quartile dans la série rangée : donne la valeur qui est à ce rang."
+			}
+		},
+		{
+			"description": "Médiane",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "11",
+				"s": "1",
+				"n1": "4",
+				"n2": "6",
+				"n3": "9",
+				"n4": "8",
+				"n5": "2",
+				"c1": "4",
+				"c2": "10",
+				"c3": "19",
+				"c4": "27",
+				"c5": "29",
+				"ra": "8",
+				"rc": "22",
+				"ia": "1",
+				"ic": "3",
+				"qa": "12",
+				"qc": "14",
+				"ib": "2",
+				"ie": "2",
+				"me": "13"
+			},
+			"answers": ["12", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la médiane : elle partage la série en deux moitiés, pas en quarts."
+			}
+		}
+	]
+}

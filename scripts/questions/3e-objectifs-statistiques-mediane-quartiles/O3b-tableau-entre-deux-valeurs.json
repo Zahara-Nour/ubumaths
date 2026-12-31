@@ -1,0 +1,405 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "3-056"
+	},
+	"title": "Trouver la médiane d'une série : cas 2",
+	"description": "Un tableau d'effectifs : la médiane est entre deux valeurs différentes.",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les notes d'une classe à un contrôle noté sur $20$.\n\n| Note | Effectif |\n| --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ |\n\nLa note médiane est $?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "8..12"
+				},
+				{
+					"name": "s",
+					"expression": "1|2"
+				},
+				{
+					"name": "n1",
+					"expression": "1..4"
+				},
+				{
+					"name": "n2",
+					"expression": "2..6"
+				},
+				{
+					"name": "n3",
+					"expression": "2..7"
+				},
+				{
+					"name": "n4",
+					"expression": "1..9"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:n1+n2+n3-n4"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:c5/2"
+				}
+			],
+			"conditions": [
+				"n5 >= 1",
+				"n5 <= 16",
+				"((x0+2*s+x0+3*s)/2) - (x0+2*s) != 0",
+				"((x0+2*s+x0+3*s)/2) - (x0+3*s) != 0",
+				"((x0+2*s+x0+3*s)/2) - (ra) != 0",
+				"(x0+2*s) - (x0+3*s) != 0",
+				"(x0+2*s) - (ra) != 0",
+				"(x0+3*s) - (ra) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0+2*s+x0+3*s)/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+2*s}}",
+							"label": "Première des deux valeurs",
+							"message": "La moitié des valeurs ne suffit pas : l'effectif total est pair, regarde aussi la valeur suivante."
+						},
+						{
+							"answer": "{{eval:x0+3*s}}",
+							"label": "Seconde des deux valeurs",
+							"message": "L'effectif total est pair : regarde les deux valeurs du milieu de la série rangée."
+						},
+						{
+							"answer": "{{ra}}",
+							"label": "Rang",
+							"message": "C'est le rang de la médiane dans la série rangée : donne la valeur qui est à ce rang."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c5}}$, un nombre pair : la médiane est au milieu des valeurs de rangs ${{ra}}$ et ${{eval:ra+1}}$.",
+					"Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"La valeur de rang ${{ra}}$ est ${{eval:x0+2*s}}$, la suivante est ${{eval:x0+3*s}}$.",
+					"$\\dfrac{ {{eval:x0+2*s}}+{{eval:x0+3*s}} }{2}={{eval:(x0+2*s+x0+3*s)/2;d}}$"
+				]
+			},
+			"hint": "Calcule l'effectif total, puis cherche la valeur qui est au milieu de la série rangée. Les effectifs cumulés aident à la trouver."
+		},
+		{
+			"statement": "On a demandé à des élèves combien de livres ils ont lus cet été.\n\n| Livres lus | Effectif |\n| --- | --- |\n| ${{eval:x0+0*s}}$ | ${{n1}}$ |\n| ${{eval:x0+1*s}}$ | ${{n2}}$ |\n| ${{eval:x0+2*s}}$ | ${{n3}}$ |\n| ${{eval:x0+3*s}}$ | ${{n4}}$ |\n| ${{eval:x0+4*s}}$ | ${{n5}}$ |\n\nLe nombre médian de livres lus est $?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|1"
+				},
+				{
+					"name": "s",
+					"expression": "1|1"
+				},
+				{
+					"name": "n2",
+					"expression": "1..9"
+				},
+				{
+					"name": "n3",
+					"expression": "2..7"
+				},
+				{
+					"name": "n4",
+					"expression": "2..6"
+				},
+				{
+					"name": "n5",
+					"expression": "1..4"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:n3+n4+n5-n2"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:n1"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:c1+n2"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:c2+n3"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:c3+n4"
+				},
+				{
+					"name": "c5",
+					"expression": "eval:c4+n5"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:c5/2"
+				}
+			],
+			"conditions": [
+				"n1 >= 1",
+				"n1 <= 16",
+				"((x0+1*s+x0+2*s)/2) - (x0+1*s) != 0",
+				"((x0+1*s+x0+2*s)/2) - (x0+2*s) != 0",
+				"((x0+1*s+x0+2*s)/2) - (ra) != 0",
+				"(x0+1*s) - (x0+2*s) != 0",
+				"(x0+1*s) - (ra) != 0",
+				"(x0+2*s) - (ra) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0+1*s+x0+2*s)/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+1*s}}",
+							"label": "Première des deux valeurs",
+							"message": "La moitié des valeurs ne suffit pas : l'effectif total est pair, regarde aussi la valeur suivante."
+						},
+						{
+							"answer": "{{eval:x0+2*s}}",
+							"label": "Seconde des deux valeurs",
+							"message": "L'effectif total est pair : regarde les deux valeurs du milieu de la série rangée."
+						},
+						{
+							"answer": "{{ra}}",
+							"label": "Rang",
+							"message": "C'est le rang de la médiane dans la série rangée : donne la valeur qui est à ce rang."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est ${{c5}}$, un nombre pair : la médiane est au milieu des valeurs de rangs ${{ra}}$ et ${{eval:ra+1}}$.",
+					"Effectifs cumulés : ${{c1}}$ ; ${{c2}}$ ; ${{c3}}$ ; ${{c4}}$ ; ${{c5}}$.",
+					"La valeur de rang ${{ra}}$ est ${{eval:x0+1*s}}$, la suivante est ${{eval:x0+2*s}}$.",
+					"$\\dfrac{ {{eval:x0+1*s}}+{{eval:x0+2*s}} }{2}={{eval:(x0+1*s+x0+2*s)/2;d}}$"
+				]
+			},
+			"hint": "Calcule l'effectif total, puis cherche la valeur qui est au milieu de la série rangée. Les effectifs cumulés aident à la trouver."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "1",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "7",
+				"n5": "5",
+				"c1": "2",
+				"c2": "6",
+				"c3": "12",
+				"c4": "19",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["10.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première des deux valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "1",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "7",
+				"n5": "5",
+				"c1": "2",
+				"c2": "6",
+				"c3": "12",
+				"c4": "19",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié des valeurs ne suffit pas : l'effectif total est pair, regarde aussi la valeur suivante."
+			}
+		},
+		{
+			"description": "Seconde des deux valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "1",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "7",
+				"n5": "5",
+				"c1": "2",
+				"c2": "6",
+				"c3": "12",
+				"c4": "19",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'effectif total est pair : regarde les deux valeurs du milieu de la série rangée."
+			}
+		},
+		{
+			"description": "Rang",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "8",
+				"s": "1",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "7",
+				"n5": "5",
+				"c1": "2",
+				"c2": "6",
+				"c3": "12",
+				"c4": "19",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang de la médiane dans la série rangée : donne la valeur qui est à ce rang."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "2",
+				"n1": "7",
+				"c1": "7",
+				"c2": "12",
+				"c3": "18",
+				"c4": "22",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première des deux valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "2",
+				"n1": "7",
+				"c1": "7",
+				"c2": "12",
+				"c3": "18",
+				"c4": "22",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié des valeurs ne suffit pas : l'effectif total est pair, regarde aussi la valeur suivante."
+			}
+		},
+		{
+			"description": "Seconde des deux valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "2",
+				"n1": "7",
+				"c1": "7",
+				"c2": "12",
+				"c3": "18",
+				"c4": "22",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'effectif total est pair : regarde les deux valeurs du milieu de la série rangée."
+			}
+		},
+		{
+			"description": "Rang",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "0",
+				"s": "1",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "2",
+				"n1": "7",
+				"c1": "7",
+				"c2": "12",
+				"c3": "18",
+				"c4": "22",
+				"c5": "24",
+				"ra": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang de la médiane dans la série rangée : donne la valeur qui est à ce rang."
+			}
+		}
+	]
+}
