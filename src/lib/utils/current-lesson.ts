@@ -7,8 +7,11 @@
 
 import type { CurrentLesson } from '#lib/utils/class-lessons.ts';
 
-/** `null` : aucun cours, ou lecture impossible (l'emploi du temps répond alors seul). */
-export async function fetchCurrentLesson(): Promise<CurrentLesson | null> {
+/**
+ * `null` : aucun cours, l'emploi du temps répond. `undefined` : lecture impossible, rien n'est
+ * proposé (la classe de l'emploi du temps pourrait être la mauvaise).
+ */
+export async function fetchCurrentLesson(): Promise<CurrentLesson | null | undefined> {
 	try {
 		const response = await fetch('/api/teacher/current-lesson');
 		if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -16,6 +19,6 @@ export async function fetchCurrentLesson(): Promise<CurrentLesson | null> {
 		return lesson;
 	} catch (reason) {
 		console.error('Cours en cours illisible :', reason);
-		return null;
+		return undefined;
 	}
 }

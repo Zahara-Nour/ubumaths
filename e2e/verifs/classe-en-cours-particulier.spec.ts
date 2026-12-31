@@ -6,7 +6,8 @@ import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
  * ===================================================================================
  *
  * Base LOCALE seulement. Le test crée SA classe et un cours qui dure toute la journée de Paris,
- * puis l'efface à la fin. Un cours annulé n'est plus proposé.
+ * puis l'efface à la fin. Le navigateur est réglé un samedi : le cours est proposé quand même ;
+ * annulé, il ne l'est plus.
  */
 
 test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale seulement');
@@ -28,7 +29,7 @@ test.beforeAll(async () => {
 	classId = row.id;
 	await sql(
 		`insert into class_lessons (class_id, lesson_date, start_time, end_time)
-		 values ($1, (now() at time zone 'Europe/Paris')::date, '00:00', '23:59')`,
+		 values ($1, (now() at time zone 'Europe/Paris')::date, '00:00', '24:00')`,
 		[classId]
 	);
 });
@@ -40,23 +41,25 @@ test.afterAll(async () => {
 test('la classe du cours particulier est proposée ; annulé, elle ne l’est plus', async ({
 	page
 }) => {
+	const saturday = new Date();
+	saturday.setDate(saturday.getDate() - ((saturday.getDay() + 1) % 7));
 	await login(page, TEACHER.email, TEACHER.password);
+	await page.clock.setFixedTime(saturday);
 	await page.goto('/dashboard');
 	await page.waitForLoadState('networkidle');
 
 	const detect = page.getByRole('button', { name: 'Auto-détecter' });
 	await detect.click();
-	await expect(page.getByText(`Classe trouvée : ${CLASS_NAME} - (0h00-23h59)`)).toBeVisible();
+	await expect(page.getByText(`Classe trouvée : ${CLASS_NAME} - (0h00-24h00)`)).toBeVisible();
 	await expect(page.getByLabel('Classe affichée')).toContainText(CLASS_NAME);
 
 	await sql(`update class_lessons set status = 'cancelled' where class_id = $1`, [classId]);
 	await page.reload();
 	await page.waitForLoadState('networkidle');
 	await detect.click();
+	// La base locale peut avoir un autre cours au même moment : seule la classe du test compte
 	await expect(
-		page.getByText(
-			/Pas de cours aujourd'hui|Aucun emploi du temps|Aucune classe programmée|Classe trouvée/
-		)
+		page.getByText(/Pas de cours aujourd'hui \(week-end\)|Classe trouvée/)
 	).toBeVisible();
 	await expect(page.getByText(`Classe trouvée : ${CLASS_NAME}`)).toHaveCount(0);
 });

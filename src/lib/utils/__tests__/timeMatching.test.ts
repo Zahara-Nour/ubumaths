@@ -114,6 +114,10 @@ describe('findCurrentClass : cours particuliers (M85)', () => {
 		expect(findCurrentClass([lycee, particulier], null, 6, '08:30:00')).toBeNull();
 	});
 
+	it('lecture en panne : ne propose rien, même pendant un créneau', () => {
+		expect(findCurrentClass([lycee], undefined, 1, '08:30:00')).toBeNull();
+	});
+
 	// Envoi vers Classroom : la liste n'a que les classes reliées. Proposer celle du lycée
 	// pendant un cours particulier enverrait le document à la mauvaise classe.
 	it('cours daté d’une classe absente de la liste : ne propose rien', () => {

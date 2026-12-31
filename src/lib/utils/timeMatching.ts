@@ -218,14 +218,16 @@ export function findCurrentSchedule<S extends GridSlot, T extends ClassWithGrid<
  * pendant les vacances. Si sa classe manque dans `classes` (écran qui n'en liste qu'une partie),
  * rien n'est proposé : la classe de la grille serait la mauvaise.
  *
- * @param lesson - Cours daté en cours (`fetchCurrentLesson`), `null` s'il n'y en a pas
+ * @param lesson - Réponse de `fetchCurrentLesson` : le cours daté en cours, `null` s'il n'y en a
+ *   pas, `undefined` si la lecture a échoué (rien n'est proposé)
  */
 export function findCurrentClass<S extends GridSlot & MatchedTimes, T extends ClassWithGrid<S>>(
 	classes: (T & { schedules?: S[] })[],
-	lesson: CurrentLesson | null,
+	lesson: CurrentLesson | null | undefined,
 	currentDay?: number,
 	currentTime?: string
 ): ScheduleMatch<T> | null {
+	if (lesson === undefined) return null;
 	if (lesson) {
 		const cls = classes.find((c) => c.id === lesson.class_id);
 		return cls ? { class: cls, schedule: lesson } : null;

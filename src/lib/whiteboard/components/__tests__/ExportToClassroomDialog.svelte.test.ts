@@ -8,7 +8,7 @@ const slot = (day: number) => ({
 	id: `s${day}`,
 	day_of_week: day,
 	start_time: '00:00:00',
-	end_time: '23:59:00',
+	end_time: '24:00:00',
 	period_number: null,
 	subject: null,
 	room: null

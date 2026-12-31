@@ -358,6 +358,11 @@
 		const lesson = await fetchCurrentLesson();
 		isFindingClass = false;
 
+		if (lesson === undefined) {
+			toaster.error('Impossible de chercher la classe en cours. Réessayez.');
+			return;
+		}
+
 		// Un cours particulier a lieu aussi le week-end, et sans emploi du temps
 		if (!lesson) {
 			// Edge case 2 : jour chômé, selon la semaine de CETTE école
@@ -386,6 +391,9 @@
 			// Format: "Math 6A - Mathématiques - Salle 101 (8h00-9h00)"
 			const details = formatScheduleMatch(match);
 			toaster.success(`Classe trouvée : ${details}`);
+		} else if (lesson) {
+			// Liste gardée en mémoire, lue avant la création de cette classe
+			toaster.info('Un cours particulier a lieu, mais sa classe manque ici : rechargez la page.');
 		} else {
 			// NO MATCH: Valid school day/time, but no class scheduled
 			toaster.info(getNoClassMessage(classes, data.weekConfig));

@@ -1,4 +1,4 @@
-/** Lecture du cours en cours par les écrans : une panne laisse l'emploi du temps répondre (M85). */
+/** Lecture du cours en cours par les écrans : une panne n'est pas « aucun cours » (M85). */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchCurrentLesson } from '../current-lesson.ts';
 
@@ -20,15 +20,15 @@ describe('fetchCurrentLesson', () => {
 		expect(fetch).toHaveBeenCalledWith('/api/teacher/current-lesson');
 	});
 
-	it('aucun cours, réponse en erreur, réseau coupé : null', async () => {
+	it('aucun cours : null ; réponse en erreur ou réseau coupé : undefined', async () => {
 		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
 		answer({ lesson: null });
 		expect(await fetchCurrentLesson()).toBeNull();
 		expect(log).not.toHaveBeenCalled();
 		answer({ message: 'x' }, 500);
-		expect(await fetchCurrentLesson()).toBeNull();
+		expect(await fetchCurrentLesson()).toBeUndefined();
 		vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('réseau')));
-		expect(await fetchCurrentLesson()).toBeNull();
+		expect(await fetchCurrentLesson()).toBeUndefined();
 		expect(log).toHaveBeenCalledTimes(2);
 	});
 });
