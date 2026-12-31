@@ -159,6 +159,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Essai local refait après correction : `create-questions.ts --mettre-a-jour --publier`, sinon l'écran montre l'ancien texte.
 - Deux nombres autour de « : » dans une correction (« Exactement 4 : 3 échecs ») se lisent comme un rapport : écrire une phrase.
 - Phrase finie par `\ldots$.` : quatre points à l'écran ; ôter le point final.
+- Correction qui réduit une fraction : `= …` seulement si `gcd(n,d)>1`, sinon l'élève lit « 7/11 = 7/11 ». Heure « 7 h 30 » : espaces
+  insécables. Graduation `1/n` d'un graphique : éviter n = 3, 6, 7, 9 (l'axe affiche 0,111111).
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
 - Réponse exacte avec e ou ln, ou fraction qui a une écriture décimale (0,6 pour 3/5) : sans `options.constraints`

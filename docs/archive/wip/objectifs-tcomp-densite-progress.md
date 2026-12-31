@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Modéliser une durée aléatoire : les lois à densité » (Tle complémentaire)
 date: 2026-12-31
-status: en cours
+status: terminé le 2026-12-31
 ---
 
 # Objectifs du chapitre « Modéliser une durée aléatoire : les lois à densité » (Tle complémentaire)
@@ -10,15 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : les 27 objectifs sont écrits en prod et les 7 séries retirées (David, 2026-12-31) ; relus en base, conformes.
-- **Prochaine action** : merger la PR des séries, puis étape 6 : lot « fait » dans `objectifs-lots.md`, journal archivé.
-- **En attente de David** : rien.
+- **État** : terminé le 2026-12-31. En prod : 55 modèles neufs publiés, 27 objectifs en cinq groupes dans « Les exercices »,
+  7 séries en double détachées du modèle de chapitre, 13 restent (vérifié en base). PR 4935, 4937, 4938.
+- **Prochaine action** : aucune. Pas vus à l'écran : l'aperçu du chapitre, la saisie des réponses, les coups de pouce.
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-densite-series`, branche `chore/objectifs-tcomp-densite-series` (étape 5).
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
-[loi géométrique, Tle complémentaire](../archive/wip/objectifs-tcomp-geometrique-progress.md).
+[loi géométrique, Tle complémentaire](objectifs-tcomp-geometrique-progress.md).
 
 ## Relevé en prod (2026-12-31, lecture seule)
 
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Chapitre le plus proche :
   classe liée, aucun document, aucune fiche, aucun objectif.
 - Sections : Préparation, Le cours, Les exercices, Méthodes, Résumé, Bilan.
 - 18 points du programme : 16 attendus, 2 approfondissements (algorithmes TCOMP-317 et 318).
-- 20 séries : [`T_COMP-densite.json`](../../scripts/series/chapitres/T_COMP-densite.json).
+- 20 séries : [`T_COMP-densite.json`](../../../scripts/series/chapitres/T_COMP-densite.json).
 - 28 modèles publiés rangés sous les notions du chapitre, tous de Tle complémentaire.
 
 ## Étape 1 : la liste (validée par David le 2026-12-31, telle quelle)
@@ -217,7 +217,7 @@ Total : 55 modèles neufs (13, 9, 10, 10 et 13).
 
 Dossiers `scripts/questions/tcomp-objectifs-densite-…` : `probabilites` (13 : n° 1 à 5), `repartition` (9 : n° 6 à 9),
 `uniforme` (10 : n° 10 à 15), `exponentielle` (10 : n° 16 à 22) et `durees` (13 : n° 23 à 27), écrits par `g1.py` à `g5.py`
-([dossier](questions/objectifs-tcomp-densite/)).
+([dossier](../../wip/questions/objectifs-tcomp-densite/)).
 
 - Specs vertes ; simulation de création en prod : 55 à créer, 0 refus.
 - Essai en base locale : les 133 variations vues au format iPhone, énoncé et correction, sur un tirage chacune ; aucune correction
@@ -248,7 +248,7 @@ cd /Users/david/Coding/js/ubumaths-wt-objectifs-tcomp-densite && for d in probab
 
 ## Étape 4 : le fichier des objectifs
 
-[`gen-objectifs.mts`](questions/objectifs-tcomp-densite/gen-objectifs.mts) `<racine> <sortie>` écrit
+[`gen-objectifs.mts`](../../wip/questions/objectifs-tcomp-densite/gen-objectifs.mts) `<racine> <sortie>` écrit
 `scripts/objectifs/chapitres/T_COMP-densite.json` : 27 objectifs, les 55 modèles neufs tous utilisés.
 
 Simulation du 2026-12-31, après publication : 27 objectifs, 78 modèles, 0 refus.
