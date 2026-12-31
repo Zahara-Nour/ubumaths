@@ -281,6 +281,34 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est le double de l'intégrale : relis la formule de $G$."
 			}
+		},
+		{
+			"description": "Réponse juste en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0,6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0,2"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

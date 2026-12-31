@@ -354,6 +354,25 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Il y a $4$ rectangles, donc $4$ hauteurs : tu en as pris une de trop."
 			}
+		},
+		{
+			"description": "Réponse juste en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"s": "1"
+			},
+			"answers": ["8,75"],
+			"expected": {
+				"status": "correct"
+			}
 		}
-	]
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
 }

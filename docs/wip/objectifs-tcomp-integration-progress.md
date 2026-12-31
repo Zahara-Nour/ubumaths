@@ -201,3 +201,18 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
 - `form: off` sur O10c et O21b : sans lui, une réponse développée juste était refusée pour sa forme.
 - Trouvé en sondant les modèles publiés repris dans les paquets (inscrit au registre des écarts) : `1f41cc57`, `e1633c5c` (v0) et
   `809475a2` (v1, v2) refusent des écritures justes pour leur forme ; `e1633c5c` (v1) juge fausse 2ln(e + 3) − 2ln 4.
+
+## Rangement et V446 (2026-12-31)
+
+- Brouillons créés en prod par David : O6a `8a658adf`, O10c `5438645b`, O21b `967f4afc`, O23a `d8e19028`. Rangement : PR #4933,
+  migration `20261231010007` ; test vert, rouge sans la migration ; revue de sécurité sans bloquant.
+- O6a et O23a refusaient l'écriture décimale (0,6 pour 3/5) : `form: off` ajouté dans les JSON, avec specs. Les brouillons de
+  prod sont à mettre à jour par David (`create-questions.ts … --mettre-a-jour --publier`). Ne plus relancer `gen.py` : il efface les ids
+  et ces deux réglages.
+- V446, sonde des modèles « Me tester » du chapitre à réponse calculée (écritures justes, avec et sans `form: off`) :
+  - valeurs avec e ou ln refusées, toutes acceptées avec le réglage : `54554fef` (v2), `87f801c1`, `83c9a816`, `1f41cc57`,
+    `e1633c5c`, `681b0b6a`, `809475a2` ;
+  - écriture décimale d'une fraction refusée (10,5 pour 21/2), acceptée avec le réglage : `bc4350df`, `fd37d5ee`, `eb859e56`,
+    `54554fef` (v0) ;
+  - rien à corriger d'après la sonde : `82cc2740`, `577feaad`, `7f325b8d`, `a54f0df0` (seules des écritures inhabituelles y sont refusées) ;
+  - une fraction non simplifiée (42/4) reste signalée « à simplifier » dans tous les cas.
