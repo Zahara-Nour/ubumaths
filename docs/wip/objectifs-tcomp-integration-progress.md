@@ -8,9 +8,9 @@ status: en cours (étape 2, paquets)
 
 ## Reprendre ici
 
-- **État** : étape 2. Liste de 23 objectifs et paquets du groupe 1 (« Intégrale et aire ») validés par David le 2026-12-31.
-- **Prochaine action** : paquets des groupes 3 et 4, puis étape 3 (modèles à créer).
-- **En attente de David** : la validation des paquets du groupe 2, « Calculer une intégrale ».
+- **État** : étape 2. Liste de 23 objectifs et paquets des groupes 1 et 2 validés par David le 2026-12-31.
+- **Prochaine action** : paquets du groupe 4, puis étape 3 (modèles à créer).
+- **En attente de David** : la validation des paquets du groupe 3, « Calculer une aire ».
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
@@ -122,7 +122,7 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
 
 Écarté partout : `caa5cd6f` (choix de la démarche), gardé dans sa série Méthodes.
 
-**Calculer une intégrale : proposé le 2026-12-31, à valider.** 1 modèle à créer, 2 en tout.
+**Calculer une intégrale : validé par David le 2026-12-31.** 1 modèle à créer, 2 en tout.
 
 7. Calculer l'intégrale d'un polynôme
    - M'entraîner : `cbf68747` (F donnée ou à utiliser ; sa v0 est une question de cours), `3edad84f`.
@@ -146,10 +146,23 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
     - M'entraîner : `5e702745` (sa v1 demande F(a)), `b3dd9a6d`.
     - Me tester : `cc0ac9ae` (expression, signe à étudier), `b3dd9a6d` (courbe).
 
-**Les deux derniers groupes : brouillon, pas encore montré à David.** 1 modèle à créer.
+**Calculer une aire : proposé le 2026-12-31, à valider.** Aucun modèle à créer, 2 en tout.
 
-- 14 : E `2bab4895` ; T `b1a03164`, `1a23a1c7`. 15 : E `2c643669`, `7f325b8d` ; T `7f325b8d`, `681b0b6a`. 16 : E `164edf6b` ; T
-  `82cc2740`. 17 : E et T `5aaf3add`, `eb859e56`.
+14. Écrire une aire à l'aide d'intégrales
+    - M'entraîner : `2bab4895`.
+    - Me tester : `b1a03164` (courbe et axe, f change de signe), `1a23a1c7` (deux courbes qui se croisent).
+15. Aire entre une courbe et l'axe des abscisses
+    - M'entraîner : `2c643669` (f toujours positive), `7f325b8d`.
+    - Me tester : `7f325b8d` (f négative ou qui change de signe), `681b0b6a` (aire en cm²).
+16. Aire entre deux courbes, position relative connue
+    - M'entraîner : `164edf6b`.
+    - Me tester : `82cc2740`.
+17. Aire entre deux courbes, position relative à trouver
+    - M'entraîner et Me tester : `5aaf3add` (domaine fermé, intersections à trouver), `eb859e56` (courbes qui se croisent dans
+      l'intervalle).
+
+**Le dernier groupe : brouillon, pas encore montré à David.** 1 modèle à créer.
+
 - 18 : E `76843d15` ; T `809475a2`. 19 : E `b9d542d5` ; T `3ee56c96`. 20 : E `7a0b795c`, `0793afad` ; T `577feaad`, `0793afad`.
 - 21 : E `f26151ff`, `ef513335` ; T `99b5f784`, `0e4c6696`. 22 : E `298e2335`, `ef513335` ; T `5ea93b9e`. 23 : E `fdbc6cb0`
   (Tle spé, v0 et v3 : reconnaître et lire une courbe de Lorenz) ; T à créer, calcul de l'indice (tiré de ses v1 et v2).
