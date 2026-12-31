@@ -11,8 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-31._
 
 - **État** : liste de 27 objectifs validée ; paquets des cinq groupes validés ; les 55 modèles neufs sont en prod, en brouillon ; migration de rangement `20261231011308` écrite.
-- **Prochaine action** : lire l'audit de sécurité et le test d'intégration (vert avec la migration, rouge sans : lancés, résultats à
-  relever) ; commiter la migration et sa fixture ; ouvrir la PR, la merger ; `db:migrate` ; donner à David l'adresse de relecture.
+- **Prochaine action** : audit de sécurité de la migration, puis PR, merge, `db:migrate`, et adresse de relecture à David.
 - **En attente de David** : rien avant la relecture des brouillons.
 - **Pièges** : `2bf630e5`, `b107cbf1`, `c1e35c06` servent aussi à d'autres niveaux : ne pas les modifier sur place. Une fois les `id` écrits,
   corriger le JSON à la main : `g*.py` et `tour.sh` les effaceraient.
@@ -237,3 +236,5 @@ Brouillons créés par David le 2026-12-31 (13 + 9 + 10 + 10 + 13).
 
 Rangement : TCOMP-315 est sur « densité et aire », la migration le refuse pour un modèle de loi uniforme ou exponentielle. Les
 O12 et O15 portent donc TCOMP-372 et les O27 TCOMP-375, comme les problèmes déjà publiés (`3d3327df`, `01a856f8`).
+
+Migration `20261231011308` : test d'intégration vert avec elle, rouge (2 échecs) quand on lui ôte ses écritures.
