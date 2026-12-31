@@ -12,10 +12,9 @@ _Mis à jour le 2026-12-30._
 
 - **État** : liste (24 objectifs) et paquets A à E validés par David le 2026-12-30 ; 18 modèles neufs en brouillon en prod,
   rangés et reliés à leur point ; coups de pouce des deux publiés en ligne (#4919, #4925, migrations appliquées le 2026-12-31).
-- **Prochaine action** : après la relecture, David publie (3 dossiers, `publier-lot.ts`, simulation verte), puis étape 4 :
-  `gen-objectifs.mts <racine> <sortie>`, déjà essayé (24 objectifs, 18 neufs).
-- **En attente de David** : relecture des 18 brouillons,
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_COMP~492d0ee4-d488-4a34-877d-6c569bbd881d` (aucun autre brouillon mêlé).
+- **Prochaine action** : une fois les 18 publiés, étape 4 : `gen-objectifs.mts <racine> <sortie>`, déjà essayé (24 objectifs,
+  18 neufs), simulation, PR, puis écriture par David.
+- **En attente de David** : publier les 18 modèles (3 dossiers, `publier-lot.ts --publier`), relus et validés le 2026-12-31.
 - **Pièges** : beaucoup de modèles servent aussi en `1_GEN`, `1_TECHNO` ou `T_TECHNO` : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-ajustement`, branche `feat/objectifs-tcomp-ajustement-fichier`.
 
