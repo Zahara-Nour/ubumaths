@@ -9,9 +9,9 @@ status: étape 2, paquets groupe par groupe
 ## Reprendre ici
 
 - **État** : chapitre réservé, inventaire lu en prod, liste de 18 objectifs **validée par David le 2026-12-31**.
-- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), en commençant par
-  « Images et antécédents ».
-- **En attente de David** : paquets du groupe « Images et antécédents » (proposés plus bas).
+- **Prochaine action** : les paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`), groupe 1 validé,
+  groupe suivant : « Tableaux de valeurs ».
+- **En attente de David** : rien.
 - **Pièges** : presque tous les modèles « cas 1, 2… » du sujet sont de Seconde (`grades` = 2) : ne pas les prendre sans
   le dire ; `6897aa8b`, `21340b60`, `cb545bd7`, `4e2defd2` servent aussi aux objectifs de Seconde, donc rien à y
   découper ni à y retoucher sur place.
@@ -62,7 +62,7 @@ status: étape 2, paquets groupe par groupe
 
 ## Paquets (validation 2)
 
-### Images et antécédents — proposé le 2026-12-31, pas encore validé
+### Images et antécédents — validé par David (2026-12-31), reprise des cinq modèles de Seconde comprise
 
 E = « M'entraîner », T = « Me tester ». (2de) = modèle de Seconde, repris tel quel, sans y toucher.
 
