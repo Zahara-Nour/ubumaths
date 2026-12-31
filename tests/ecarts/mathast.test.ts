@@ -16,6 +16,7 @@ import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { toLatex } from '#lib/mathAST/index.ts';
 import { parseLatex } from '#lib/mathAST/parser/index.ts';
+import { areEquivalent } from '#lib/mathAST/equivalence.ts';
 import { normalize } from '#lib/mathAST/normal/normalize.ts';
 import { containsValue, excludePoints, intersect, union } from '#lib/mathAST/domain/algebra.ts';
 import { cotDomain, tanDomain, UNIVERSAL_SET } from '#lib/mathAST/domain/factory.ts';
@@ -656,5 +657,20 @@ describe('V399 — la dérivée garde ln(x²), défini pour x < 0', () => {
 
 	it('témoin : ln(x³) s’écrit toujours 3 ln(x)', () => {
 		expect(textOf(run('.dériver x ln(x^3)'))).toContain('3ln(x)+3');
+	});
+});
+
+describe('V447 — un facteur numérique sort du logarithme', () => {
+	// Aujourd'hui : la réponse juste 2ln(e+3) − 2ln 4 est jugée fausse
+	it.each([
+		['2\\ln\\left(\\frac{e+3}{4}\\right)', '2\\ln(e+3)-2\\ln(4)'],
+		['\\ln(2e)', '1+\\ln 2'],
+		['\\ln(\\sqrt{2})', '\\frac{1}{2}\\ln 2']
+	])('%s = %s', (a, b) => {
+		expect(areEquivalent(parseLatex(a), parseLatex(b))).toBe(true);
+	});
+
+	it('témoin : ln(x+2) n’est pas ln x + ln 2', () => {
+		expect(areEquivalent(parseLatex('\\ln(x+2)'), parseLatex('\\ln x+\\ln 2'))).toBe(false);
 	});
 });
