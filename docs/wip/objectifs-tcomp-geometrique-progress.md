@@ -10,9 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-30._
 
-- **État** : 34 modèles neufs relus et validés par David (2026-12-31) ; fichier des 18 objectifs généré.
-- **Prochaine action** : modèles publiés → simulation du fichier des objectifs (0 refus), PR, écriture par David, puis étape 5.
-- **En attente de David** : publier les quatre lots (`publier-lot.ts --publier`).
+- **État** : 34 modèles neufs publiés (2026-12-31) ; fichier des 18 objectifs généré, simulation à 0 refus.
+- **Prochaine action** : écriture des objectifs vérifiée en base, puis étape 5 (retrait des 6 séries, `retirer-series-remplacees.ts`).
+- **En attente de David** : écrire les objectifs, depuis le dépôt principal à jour :
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-geometrique.json --publier`.
 - **Pièges** : `13e2d419`, `ea8d7ae6`, `76b4061b`, `7d3632bb` servent aussi à la Tle spé, et `fea56448`, `30b597c3` au chapitre de
   la loi binomiale : ne pas les modifier sur place. Ne plus relancer `g1.py` à `g4.py` une fois les `id` écrits sans vérifier qu'ils restent.
 - **Worktree** : `../ubumaths-wt-objectifs-tcomp-geometrique`, branche `feat/objectifs-tcomp-geometrique-suite`.
