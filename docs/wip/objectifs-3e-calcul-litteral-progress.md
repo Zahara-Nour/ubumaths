@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-31._
 
-- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupes 1 à 3 validés, groupe 4 proposé.
+- **État** : étape 1 finie (21 objectifs validés) ; étape 2 en cours, groupes 1 à 4 validés, groupe 5 (le dernier) proposé.
 - **Prochaine action** : étape 2, proposer les deux paquets groupe par groupe.
-- **En attente de David** : les paquets du groupe « Utiliser le calcul littéral ».
+- **En attente de David** : les paquets du groupe « Variables dans un programme ».
 - **Pièges** : `93a5f7a9` et `77b82211` mêlent des variations très différentes, `962da675` et `dbab36af` aussi ; aucun
   modèle publié ne se découpe sur place. `59ab65d6` (Sophie Germain) est un prolongement : jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-3e-calcul-litteral`, branche `feat/objectifs-3e-calcul-litteral`.
@@ -139,7 +139,7 @@ Dans aucun paquet : `2c1401ae`, `e5c75a82` (cartes de cours), `7017fb8b`, `9480a
 Dans aucun paquet : `0bac8c02` (carte), `1708007c` (vrai ou faux de cours), `d7f2568a`, `11607586`, `dac2e771` (4e, plus
 simples que `2120ce5f`), `59ab65d6` (prolongement).
 
-**Utiliser le calcul littéral : proposé le 2026-12-31.** 8 modèles à créer, 2 modèles de 2de repris.
+**Utiliser le calcul littéral : validé par David le 2026-12-31**, modèles de 2de compris. 8 modèles à créer, 2 modèles de 2de repris.
 
 15. Écriture la plus pratique pour calculer une valeur (aucun modèle de 3e ; ceux de 2de écrivent f(x), pas encore vu)
     - M'entraîner et Me tester, mêmes trois modèles à créer (choisir l'écriture, puis calculer) : A = (x − 3)(x + 5)
@@ -155,3 +155,20 @@ simples que `2120ce5f`), `59ab65d6` (prolongement).
     - M'entraîner : `bfbd40fc`.
     - Me tester, rien à créer, deux modèles de 2de : `50c173cb` (les deux expressions, puis oui ou non), `e86789c7` (égaux
       pour un nombre essayé, mais pas toujours).
+
+**Variables dans un programme : proposé le 2026-12-31.** 7 modèles à créer (43 en tout pour le chapitre).
+
+19. Valeur d'une variable à la fin
+    - M'entraîner : `20cb9b55` (4e, une variable) et le premier modèle neuf.
+    - Me tester, à créer, en Scratch : deux variables modifiées l'une après l'autre ; une boucle qui modifie deux
+      variables ; un échange de valeurs, réussi ou raté.
+20. Résultat en fonction de x
+    - M'entraîner : `15dd2a0f` (4e), `793d322e` (nombres fixes).
+    - Me tester, à créer, réponse développée et réduite : y = x + a, puis y × y, puis − b ; deux variables, puis leur produit.
+21. Écrire un programme avec deux variables
+    - M'entraîner : `01109f75` (4e, une variable), `dbab36af`, `a0b27395`.
+    - Me tester, à créer, en blocs : deux variables calculées à partir du nombre choisi, afficher leur produit ; deux
+      variables qui évoluent dans une boucle (deux tirelires), afficher les deux.
+
+Dans aucun paquet : `962da675` : quatre variations sur sept font trouver le nombre à saisir (Thalès, équation, produit nul,
+Pythagore) ; les trois autres restent dans la série Algorithmes si elle est gardée.
