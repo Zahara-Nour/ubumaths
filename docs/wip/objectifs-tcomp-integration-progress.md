@@ -1,23 +1,24 @@
 ---
 title: Objectifs de « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 date: 2026-12-31
-status: en cours (étape 3, modèles à créer)
+status: en cours (étape 3, relecture des 4 modèles neufs)
 ---
 
 # Objectifs du chapitre « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 3. Liste de 23 objectifs et paquets des 4 groupes validés par David le 2026-12-31.
-- **Prochaine action** : (1) ranger les 4 brouillons (créés le 2026-12-31) par la migration `20261231010007` ; (2) pendant la
-  relecture, V446 : sonder tous les modèles « Me tester » du chapitre, montrer la liste à David, puis corriger leur réglage par
-  une migration de contenu ; (3) étape 4, les objectifs, une fois les 4 modèles publiés et V446 corrigé.
-- **En attente de David** : la question d'accès du rangement, puis la relecture. V446 dans ce chantier, V447 au registre : décidé
-  par David le 2026-12-31.
+- **État** : étape 3. Listes et paquets validés. Les 4 modèles neufs sont en prod, en brouillon et rangés (#4930, #4933, migration
+  appliquée et relue en base le 2026-12-31).
+- **Prochaine action** : (1) V446 : une fois #4934 mergée, appliquer sa migration `20261231010620` (accord de David donné le
+  2026-12-31), relire en base, clore V446 au registre ; (2) après la relecture, simuler `publier-lot.ts` ; (3) étape 4, le fichier
+  des objectifs, une fois les 4 modèles publiés.
+- **En attente de David** : lancer la mise à jour des brouillons O6a et O23a (`create-questions.ts … --mettre-a-jour --publier`),
+  relire les 4 modèles, puis les publier.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-integration`, branche `feat/objectifs-tcomp-integration-rangement`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-integration`, branche `feat/objectifs-tcomp-integration-objectifs`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé, à reprendre en partie :
