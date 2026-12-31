@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-30, avant toute PR._
+_Mis à jour le 2027-01-01, après #4972._
 
-- **État** : phase 0 validée pour V440, V441, V432 ; les quatre écarts sont corrigés dans les fichiers, migration `20261231222502_questions_ecarts_modeles_textes_contenu.sql` prête, test d'intégration vert.
-- **Prochaine action** : PR, merge, `db:migrate`, relire les trois modèles en prod, puis clore le lot (registre, `ecarts-lots.md`, archive).
-- **En attente de David** : après le merge, l'écriture de la série Bilan en prod (V432), commande `--retoucher` ci-dessous.
+- **État** : #4972 mergée, migration `20261231222502` jouée et relue en prod. V433, V440, V441 clos au registre. V432 : fichier de la série corrigé, prod inchangée.
+- **Prochaine action** : après le geste de David, relire la série d7809d6a en prod (`variations: [0, 2]` sur 3fa3af6c), barrer V432, écrire `fait (#4972, date)` dans `ecarts-lots.md`, archiver ce journal.
+- **En attente de David** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-derivation.json --retoucher d7809d6a-7b5d-4cb5-9207-b1fc9da67604 --publier`, depuis le dépôt principal.
 - **Pièges** : une variation publiée ne se retire ni ne se déplace ; `migration-contenu.ts` lit la PROD (`.env`) ; écriture d'une série en prod = David.
-- **Worktree** : `../ubumaths-wt-ecarts-modeles-textes`, branche `fix/ecarts-modeles-textes`.
+- **Worktree** : retiré après le merge.
 
 ## Constats (prod lue le 2026-12-30)
 
