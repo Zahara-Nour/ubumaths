@@ -1,0 +1,531 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer une aire, une moyenne : l'intégration",
+		"id": "9fc8063d-db6f-413f-bbc0-84f34174d333"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "3c31ef4b-abd6-4b5c-9268-e66ef47f9046",
+			"titre": "Term Comp · L'intégrale, une aire · Applications"
+		},
+		{
+			"id": "3f9fc41b-c51e-4549-b940-efcd640a4033",
+			"titre": "Term Comp · Relation de Chasles · Applications"
+		},
+		{
+			"id": "0ede386d-19f1-4ff0-8ddc-28b45073bf59",
+			"titre": "Term Comp · Estimer et encadrer une intégrale · Applications"
+		},
+		{
+			"id": "742cfb03-20d8-4903-be33-137ba8a4db5d",
+			"titre": "Term Comp · Méthode des rectangles · Applications"
+		},
+		{
+			"id": "bbb8474c-5081-4545-8b93-806890935a8d",
+			"titre": "Term Comp · Calculer avec une primitive · Applications"
+		},
+		{
+			"id": "7838e9f5-b5e4-41a0-bcf1-8e6955e6855b",
+			"titre": "Term Comp · Aire sous une courbe, entre deux courbes · Applications"
+		},
+		{
+			"id": "fa0325ab-e6d5-4f5f-9041-31f9202b8e2a",
+			"titre": "Term Comp · Fonction intégrale · Applications"
+		},
+		{
+			"id": "da32454b-2ece-485c-ac5e-3e0722c185b6",
+			"titre": "Term Comp · Valeur moyenne · Applications"
+		},
+		{
+			"id": "1e16538f-c58f-4cfa-953a-d67b8e74615b",
+			"titre": "Term Comp · Interpréter en contexte · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer une intégrale à partir de l'aire d'une figure simple",
+			"group_name": "Intégrale et aire",
+			"entrainer": [
+				{
+					"templateId": "6ed907d7-03b3-43b2-b737-37bf7c633f16",
+					"modele": "Intégrale d'une fonction positive : aire d'une figure simple"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bc4350df-49f6-4397-a31f-a708babc3857",
+					"modele": "Calculer une intégrale à partir de l'aire d'une figure : cas 1"
+				},
+				{
+					"templateId": "2a01c24d-e39d-4efe-8dc8-caddc62680d9",
+					"modele": "Calculer une intégrale à partir de l'aire d'une figure : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une intégrale à partir d'aires quand la fonction change de signe",
+			"group_name": "Intégrale et aire",
+			"entrainer": [
+				{
+					"templateId": "a32e6d38-6472-41fe-8499-cb4a85a9b718",
+					"modele": "Intégrale d'une fonction de signe quelconque : aire algébrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "76565bc6-eb4c-432f-b371-0fd47507c1f6",
+					"modele": "Calculer une intégrale quand la fonction change de signe : cas 1"
+				},
+				{
+					"templateId": "5cde8be1-5b2b-4a26-92fc-7ebefd4eb141",
+					"modele": "Calculer une intégrale quand la fonction change de signe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le signe d'une intégrale",
+			"group_name": "Intégrale et aire",
+			"entrainer": [
+				{
+					"templateId": "b5923d5d-9b69-4d19-a878-01e1b6862fdd",
+					"modele": "Trouver le signe d'une intégrale : cas 1"
+				},
+				{
+					"templateId": "2e59aaf9-4323-4acc-9613-09c825f8e17a",
+					"modele": "Trouver le signe d'une intégrale : cas 2"
+				},
+				{
+					"templateId": "94df82e3-42b0-424d-a03f-ac6aa2c093a6",
+					"modele": "Trouver le signe d'une intégrale : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b5923d5d-9b69-4d19-a878-01e1b6862fdd",
+					"modele": "Trouver le signe d'une intégrale : cas 1"
+				},
+				{
+					"templateId": "2e59aaf9-4323-4acc-9613-09c825f8e17a",
+					"modele": "Trouver le signe d'une intégrale : cas 2"
+				},
+				{
+					"templateId": "94df82e3-42b0-424d-a03f-ac6aa2c093a6",
+					"modele": "Trouver le signe d'une intégrale : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Estimer graphiquement une intégrale",
+			"group_name": "Intégrale et aire",
+			"entrainer": [
+				{
+					"templateId": "affbbde3-d883-401a-a190-6145bfac350f",
+					"modele": "Estimer graphiquement une intégrale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ceef1f2a-35ed-4bfc-8d3b-939261cc1599",
+					"modele": "Estimer une intégrale avec un quadrillage : cas 1"
+				},
+				{
+					"templateId": "912a0792-1e83-4339-b0a4-afac89e19a9c",
+					"modele": "Estimer une intégrale avec un quadrillage : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Encadrer une intégrale à partir d'un encadrement de la fonction",
+			"group_name": "Intégrale et aire",
+			"entrainer": [
+				{
+					"templateId": "dd0ee69a-2203-47a3-b2b8-af70a77281d3",
+					"modele": "Encadrer une intégrale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "df513cae-433a-48fb-bf14-75ab5421daaf",
+					"modele": "Encadrer une intégrale : cas 1"
+				},
+				{
+					"templateId": "54554fef-b0b3-4487-9c87-5606fe73f2f3",
+					"modele": "Encadrer une intégrale : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la somme des aires des rectangles qui approche une intégrale",
+			"group_name": "Intégrale et aire",
+			"entrainer": [
+				{
+					"templateId": "822d0318-0c4d-4e60-9c4d-1082302e09f3",
+					"modele": "Méthode des rectangles : calculer la somme pour n petit"
+				},
+				{
+					"templateId": "8a658adf-5341-4c1c-83df-9903a64b7c47",
+					"modele": "Calculer la somme des aires des rectangles : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8a658adf-5341-4c1c-83df-9903a64b7c47",
+					"modele": "Calculer la somme des aires des rectangles : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'intégrale d'un polynôme",
+			"group_name": "Calculer une intégrale",
+			"entrainer": [
+				{
+					"templateId": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+					"modele": "∫ = F(b) − F(a) avec une primitive donnée"
+				},
+				{
+					"templateId": "3edad84f-9850-44aa-9365-e66f6da9e614",
+					"modele": "Calculer l'intégrale d'un polynôme : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3edad84f-9850-44aa-9365-e66f6da9e614",
+					"modele": "Calculer l'intégrale d'un polynôme : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'intégrale d'une fonction qui contient 1/x, 1/xⁿ ou 1/√x",
+			"group_name": "Calculer une intégrale",
+			"entrainer": [
+				{
+					"templateId": "87f801c1-9fa5-46e9-879a-791a727be175",
+					"modele": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 1"
+				},
+				{
+					"templateId": "fd37d5ee-4afe-4e24-9fa5-003a73f96b73",
+					"modele": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 2"
+				},
+				{
+					"templateId": "b9cbbce0-282e-4cda-b017-10e7d9cf12d0",
+					"modele": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "87f801c1-9fa5-46e9-879a-791a727be175",
+					"modele": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 1"
+				},
+				{
+					"templateId": "fd37d5ee-4afe-4e24-9fa5-003a73f96b73",
+					"modele": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 2"
+				},
+				{
+					"templateId": "b9cbbce0-282e-4cda-b017-10e7d9cf12d0",
+					"modele": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'intégrale d'une fonction qui contient eˣ",
+			"group_name": "Calculer une intégrale",
+			"entrainer": [
+				{
+					"templateId": "83c9a816-e45c-499a-849b-329d146e19e7",
+					"modele": "Calculer une intégrale avec eˣ, sin x ou cos x : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "83c9a816-e45c-499a-849b-329d146e19e7",
+					"modele": "Calculer une intégrale avec eˣ, sin x ou cos x : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'intégrale d'une fonction composée, de la forme 2uu′, u′eᵘ ou u′/u",
+			"group_name": "Calculer une intégrale",
+			"entrainer": [
+				{
+					"templateId": "b52c53d8-df28-48a3-b494-56fb1cd72009",
+					"modele": "Calculer une intégrale à l'aide d'une primitive"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1f41cc57-38f4-4dd7-9526-68e7949f4391",
+					"modele": "Calculer l'intégrale d'une fonction composée : cas 1"
+				},
+				{
+					"templateId": "e1633c5c-69e2-448c-a272-818f2eee8339",
+					"modele": "Calculer l'intégrale d'une fonction composée : cas 2"
+				},
+				{
+					"templateId": "5438645b-ef3a-43af-9beb-6a053b72bbac",
+					"modele": "Calculer l'intégrale d'une fonction composée : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Calculer une intégrale à partir d'intégrales de la même fonction sur d'autres intervalles",
+			"group_name": "Calculer une intégrale",
+			"entrainer": [
+				{
+					"templateId": "3b396d9c-5e35-42dd-8c21-f63323418f37",
+					"modele": "Relation de Chasles pour les intégrales"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7bfdd9a1-49dd-47a7-a3bc-d8219671e124",
+					"modele": "Calculer une intégrale à partir d'autres intervalles : cas 1"
+				},
+				{
+					"templateId": "1b6f0219-b883-41f6-b01a-24be15febbbe",
+					"modele": "Calculer une intégrale à partir d'autres intervalles : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la dérivée d'une fonction définie par une intégrale",
+			"group_name": "Calculer une intégrale",
+			"entrainer": [
+				{
+					"templateId": "95ee8348-8d34-4cf4-a798-544ee0622aa7",
+					"modele": "Dérivée de x ↦ ∫ₐˣ f(t) dt"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a54f0df0-b5a8-429b-9d4c-0c7612109ed3",
+					"modele": "Trouver la dérivée d'une fonction définie par une intégrale : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Trouver les variations d'une fonction définie par une intégrale",
+			"group_name": "Calculer une intégrale",
+			"entrainer": [
+				{
+					"templateId": "5e702745-c4ba-4d75-9188-902ac7373531",
+					"modele": "Fonction x ↦ ∫ₐˣ f(t) dt : sens de variation et valeur en a"
+				},
+				{
+					"templateId": "b3dd9a6d-a99f-43cd-bf95-d22c7dd97fc9",
+					"modele": "Trouver les variations d'une fonction définie par une intégrale : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cc0ac9ae-dcc4-43de-a5a6-1a8800ce768e",
+					"modele": "Trouver les variations d'une fonction définie par une intégrale : cas 1"
+				},
+				{
+					"templateId": "b3dd9a6d-a99f-43cd-bf95-d22c7dd97fc9",
+					"modele": "Trouver les variations d'une fonction définie par une intégrale : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une aire à l'aide d'intégrales",
+			"group_name": "Calculer une aire",
+			"entrainer": [
+				{
+					"templateId": "2bab4895-561d-4f01-b90f-ae211708a3d7",
+					"modele": "Méthode : une aire, quelle intégrale écrire ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b1a03164-7d4c-461e-8acf-b12e3477dc3c",
+					"modele": "Écrire une aire avec des intégrales : cas 1"
+				},
+				{
+					"templateId": "1a23a1c7-c09b-4c26-98b4-e038f43cab01",
+					"modele": "Écrire une aire avec des intégrales : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'aire entre une courbe et l'axe des abscisses",
+			"group_name": "Calculer une aire",
+			"entrainer": [
+				{
+					"templateId": "2c643669-9389-4ee0-b99a-16f91a7df3d0",
+					"modele": "Calculer l'aire sous une courbe"
+				},
+				{
+					"templateId": "7f325b8d-7588-4d3c-af39-87b2fd049ff3",
+					"modele": "Calculer l'aire entre une courbe et l'axe des abscisses : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7f325b8d-7588-4d3c-af39-87b2fd049ff3",
+					"modele": "Calculer l'aire entre une courbe et l'axe des abscisses : cas 1"
+				},
+				{
+					"templateId": "681b0b6a-7860-40a1-a65e-d7f8f0929538",
+					"modele": "Calculer l'aire entre une courbe et l'axe des abscisses : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'aire entre deux courbes dont la position relative est connue",
+			"group_name": "Calculer une aire",
+			"entrainer": [
+				{
+					"templateId": "164edf6b-d68c-4a19-8f81-1a0d596496a4",
+					"modele": "Aire entre deux courbes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "82cc2740-bedf-4338-93c0-8ceeedcb0030",
+					"modele": "Calculer l'aire entre deux courbes : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'aire entre deux courbes dont il faut trouver la position relative",
+			"group_name": "Calculer une aire",
+			"entrainer": [
+				{
+					"templateId": "5aaf3add-9b04-4b09-bc0e-fcf4b1c3c78d",
+					"modele": "Calculer l'aire entre deux courbes sans figure : cas 1"
+				},
+				{
+					"templateId": "eb859e56-fbb4-4bb5-8ffd-cc67011e976f",
+					"modele": "Calculer l'aire entre deux courbes sans figure : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5aaf3add-9b04-4b09-bc0e-fcf4b1c3c78d",
+					"modele": "Calculer l'aire entre deux courbes sans figure : cas 1"
+				},
+				{
+					"templateId": "eb859e56-fbb4-4bb5-8ffd-cc67011e976f",
+					"modele": "Calculer l'aire entre deux courbes sans figure : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la valeur moyenne d'une fonction",
+			"group_name": "Valeur moyenne et problèmes",
+			"entrainer": [
+				{
+					"templateId": "76843d15-31fa-42a3-9da3-8ee1490d6018",
+					"modele": "Valeur moyenne d'une fonction sur un intervalle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "809475a2-9f2e-4cd4-992b-db2922673a8b",
+					"modele": "Calculer la valeur moyenne d'une fonction : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Estimer graphiquement une valeur moyenne",
+			"group_name": "Valeur moyenne et problèmes",
+			"entrainer": [
+				{
+					"templateId": "b9d542d5-467c-429e-a4ef-dbc918067673",
+					"modele": "Estimer graphiquement une valeur moyenne"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3ee56c96-e3c3-44ce-a21d-2bff4f0bffa4",
+					"modele": "Estimer graphiquement une valeur moyenne : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Encadrer une valeur moyenne",
+			"group_name": "Valeur moyenne et problèmes",
+			"entrainer": [
+				{
+					"templateId": "7a0b795c-b802-44c2-b06c-e3631610908c",
+					"modele": "Encadrer une valeur moyenne"
+				},
+				{
+					"templateId": "0793afad-5aac-464b-a94a-1b5a8fed7e09",
+					"modele": "Encadrer une valeur moyenne : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "577feaad-78cc-46c5-869f-a721ac42b282",
+					"modele": "Encadrer une valeur moyenne : cas 1"
+				},
+				{
+					"templateId": "0793afad-5aac-464b-a94a-1b5a8fed7e09",
+					"modele": "Encadrer une valeur moyenne : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une grandeur à l'aide d'une intégrale dans une situation concrète",
+			"group_name": "Valeur moyenne et problèmes",
+			"entrainer": [
+				{
+					"templateId": "f26151ff-9b70-414b-9c92-b53a1839bd79",
+					"modele": "Interpréter une intégrale en contexte"
+				},
+				{
+					"templateId": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+					"modele": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "99b5f784-ec2c-41aa-a3d2-c955ee0fbd14",
+					"modele": "Calculer une grandeur avec une intégrale : cas 1"
+				},
+				{
+					"templateId": "967f4afc-c779-4e87-b188-b91053ceade4",
+					"modele": "Calculer une grandeur avec une intégrale : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une grandeur moyenne dans une situation concrète",
+			"group_name": "Valeur moyenne et problèmes",
+			"entrainer": [
+				{
+					"templateId": "298e2335-130a-4121-ab16-51c800b2edb0",
+					"modele": "Interpréter une valeur moyenne en contexte : vitesse moyenne"
+				},
+				{
+					"templateId": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+					"modele": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5ea93b9e-a912-4286-a7b5-8ac58023653d",
+					"modele": "Calculer une grandeur moyenne : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Calculer un indice de Gini à partir d'une courbe de Lorenz",
+			"group_name": "Valeur moyenne et problèmes",
+			"entrainer": [
+				{
+					"templateId": "fdbc6cb0-7612-4c8a-8028-5028b16548df",
+					"modele": "Courbe de Lorenz et indice de Gini"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d8e19028-04cb-46ed-834f-545f022fda4d",
+					"modele": "Calculer un indice de Gini : cas 1"
+				}
+			]
+		}
+	]
+}

@@ -1,23 +1,24 @@
 ---
 title: Objectifs de « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 date: 2026-12-31
-status: en cours (étape 3, modèles à créer)
+status: en cours (étape 4, objectifs à écrire en prod)
 ---
 
 # Objectifs du chapitre « Calculer une aire, une moyenne : l'intégration » (Tle complémentaires)
 
 ## Reprendre ici
 
-- **État** : étape 3. Liste de 23 objectifs et paquets des 4 groupes validés par David le 2026-12-31.
-- **Prochaine action** : (1) ranger les 4 brouillons (créés le 2026-12-31) par la migration `20261231010007` ; (2) pendant la
-  relecture, V446 : sonder tous les modèles « Me tester » du chapitre, montrer la liste à David, puis corriger leur réglage par
-  une migration de contenu ; (3) étape 4, les objectifs, une fois les 4 modèles publiés et V446 corrigé.
-- **En attente de David** : la question d'accès du rangement, puis la relecture. V446 dans ce chantier, V447 au registre : décidé
-  par David le 2026-12-31.
+- **État** : étape 3. Listes et paquets validés. Les 4 modèles neufs sont en prod, en brouillon et rangés (#4930, #4933, migration
+  appliquée et relue en base le 2026-12-31).
+- **Prochaine action** : (1) V446 : une fois #4934 mergée, appliquer sa migration `20261231010620` (accord de David donné le
+  2026-12-31), relire en base, clore V446 au registre ; (2) une fois les 4 modèles publiés, simuler
+  `creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_COMP-integration.json` (0 refus attendu), donner la commande
+  à David ; (3) étape 5, retrait des 9 séries en double, avec son accord.
+- **En attente de David** : publier les 4 modèles (relus et validés le 2026-12-31), par `publier-lot.ts --publier`.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
-- **Worktree** : `../ubumaths-wt-objectifs-tcomp-integration`, branche `feat/objectifs-tcomp-integration-rangement`.
+- **Worktree** : `../ubumaths-wt-objectifs-tcomp-integration`, branche `feat/objectifs-tcomp-integration-objectifs`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 Chapitre voisin de Tle spé, à reprendre en partie :
@@ -216,3 +217,10 @@ spé, niveau `T_SPE` seulement : repris tels quels quand toutes leurs variations
     `54554fef` (v0) ;
   - rien à corriger d'après la sonde : `82cc2740`, `577feaad`, `7f325b8d`, `a54f0df0` (seules des écritures inhabituelles y sont refusées) ;
   - une fraction non simplifiée (42/4) reste signalée « à simplifier » dans tous les cas.
+
+## Étape 4 : le fichier des objectifs (2026-12-31)
+
+- `scripts/objectifs/chapitres/T_COMP-integration.json`, généré depuis la liste et les paquets ci-dessus : 23 objectifs, 60 modèles,
+  les 4 neufs utilisés. Simulation : 4 refus, les 4 modèles neufs encore en brouillon.
+- Séries à retirer à l'étape 5 (accord de David à demander) : les 8 « Applications » et « Interpréter en contexte · Problèmes »,
+  déjà ôtées de `scripts/series/chapitres/T_COMP-integration.json`. Restent 15 séries.
