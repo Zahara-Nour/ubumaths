@@ -9,10 +9,11 @@ status: en cours (étape 3, modèles à créer)
 ## Reprendre ici
 
 - **État** : étape 3. Liste de 23 objectifs et paquets des 4 groupes validés par David le 2026-12-31.
-- **Prochaine action** : une fois les 4 brouillons créés (ids écrits dans les fichiers du worktree), les commiter, puis générer la
-  migration de rangement (`migration-rangement.ts`). Modèles mergés : #4930.
-- **En attente de David** : (1) lancer la création des 4 brouillons en prod ; (2) dire si V446 (réponses justes refusées par des
-  modèles publiés) se corrige dans ce chantier. V447 reste au registre.
+- **Prochaine action** : (1) ranger les 4 brouillons (créés le 2026-12-31) par la migration `20261231010007` ; (2) pendant la
+  relecture, V446 : sonder tous les modèles « Me tester » du chapitre, montrer la liste à David, puis corriger leur réglage par
+  une migration de contenu ; (3) étape 4, les objectifs, une fois les 4 modèles publiés et V446 corrigé.
+- **En attente de David** : la question d'accès du rangement, puis la relecture. V446 dans ce chantier, V447 au registre : décidé
+  par David le 2026-12-31.
 - **Pièges** : la plupart des modèles servent aussi à la Tle spé, ne pas les modifier sur place. Les modèles « cas N » de Tle spé
   (niveau `T_SPE` seulement) peuvent avoir sin, cos ou des formes hors programme ici : lire leurs variations avant de les
   reprendre. Le lot voisin `tcomp-densite` (autre session) se sert aussi des intégrales.
