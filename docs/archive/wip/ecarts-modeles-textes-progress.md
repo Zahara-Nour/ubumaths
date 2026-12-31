@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2027-01-01, après #4972._
+_Mis à jour le 2027-01-01 : lot fini, journal archivé._
 
-- **État** : #4972 mergée, migration `20261231222502` jouée et relue en prod. V433, V440, V441 clos au registre. V432 : fichier de la série corrigé, prod inchangée.
-- **Prochaine action** : après le geste de David, relire la série d7809d6a en prod (`variations: [0, 2]` sur 3fa3af6c), barrer V432, écrire `fait (#4972, date)` dans `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-derivation.json --retoucher d7809d6a-7b5d-4cb5-9207-b1fc9da67604 --publier`, depuis le dépôt principal.
+- **État** : #4972 mergée, migration `20261231222502` jouée et relue en prod, série Bilan (d7809d6a) retouchée par David et relue en prod. V432, V433, V440, V441 clos au registre.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : une variation publiée ne se retire ni ne se déplace ; `migration-contenu.ts` lit la PROD (`.env`) ; écriture d'une série en prod = David.
 - **Worktree** : retiré après le merge.
 
